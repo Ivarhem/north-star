@@ -1,0 +1,1 @@
+{"run_id": "41e7526d5fc04caf9d54badcfc6131e6", "loop": "L1-pt-observe", "level": "D1", "code": "delivery_test", "created": "2026-10-13T08:51:32.523922+09:00", "summary": "전달 경로 시험 파일. 루프 회차가 만든 알림이 아니며 조치할 것 없음.", "detail": {"test": true, "note": "베이스라인 v0.2 8절 4a 전달 확인용"}}
