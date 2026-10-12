@@ -1,0 +1,6 @@
+.lock
+*.tmp
+*/runs/
+publish.log
+.publish.lock
+__pycache__/

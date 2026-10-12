@@ -1,0 +1,8 @@
+[Unit]
+Description=Polestar loop L0 weekly review
+[Service]
+Type=oneshot
+UnsetEnvironment=ANTHROPIC_API_KEY
+WorkingDirectory=/home/ivarhem/north-star
+ExecStart=/bin/bash -lc '/home/ivarhem/north-star/bin/polestar-run L0-weekly-review; rc=$$?; /home/ivarhem/north-star/bin/polestar-publish || true; exit $$rc'
+TimeoutStartSec=1800

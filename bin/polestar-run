@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+import argparse
+import fcntl
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+from datetime import date, datetime, timedelta
+from pathlib import Path
+import yaml
+
+ROOT = Path(os.environ.get('POLESTAR_ROOT', Path(__file__).resolve().parents[1])).resolve()
+sys.path.insert(0, str(ROOT / 'loops'))
+from lib import models
+from lib.common import OutboxTooLarge, TZ, append, escalate, now, process, read, redact, write
+
+
+def prune(folder, today, days):
+    for child in folder.iterdir():
+        if child.is_symlink() or not child.is_dir() or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', child.name):
+            continue
+        try:
+            old = date.fromisoformat(child.name)
+        except ValueError:
+            continue
+        if old < today - timedelta(days=days):
+            shutil.rmtree(child)
+
+
+def run(args, folder, version):
+    start, clock = now(), time.monotonic()
+    run_id = uuid.uuid4().hex
+    entry = dict(run_id=run_id, loop=args.loop, spec_version=version, started=start.isoformat(),
+                 ended=None, status='ok', reason=None, steps=[], verdict=None, escalation=None,
+                 metric_delta=None, unattended=not args.manual)
+    state, limits, runpath, check = {}, None, folder, None
+    calls, token_values, disagreed = 0, [], None
+    report, state_valid = None, False
+    try:
+        state = read(folder / 'state.json', {})
+        state_valid = isinstance(state, dict)
+        if not state_valid:
+            raise ValueError('invalid_state')
+        if state.get('halted'):
+            entry.update(status='skipped', reason='halted')
+        else:
+            spec = yaml.safe_load((folder / 'spec.yaml').read_text())
+            if spec['version'] != version:
+                raise ValueError('spec_version_mismatch')
+            knobs = spec['knobs']
+            limits = {key: knobs[value] for key, value in spec['limits'].items()}
+            deadline = clock + limits['max_runtime_min'] * 60
+            day = date.fromisoformat(args.date) if args.date else start.date()
+            asof = datetime.combine(day, datetime.fromisoformat('2000-01-01T' + knobs['observation_time']).time(), TZ) if args.date else start
+            runpath = folder / 'runs' / day.isoformat()
+            (folder / 'runs').mkdir(exist_ok=True)
+            prune(folder / 'runs', start.date(), knobs['retention_days'])
+            if runpath.exists():
+                archive = runpath / ('previous-' + run_id)
+                archive.mkdir()
+                for old in runpath.iterdir():
+                    if old.is_file():
+                        old.rename(archive / old.name)
+            runpath.mkdir(exist_ok=True)
+            for step in spec['steps']:
+                item = dict(name=step['name'], kind=step['kind'], model=step.get('model'),
+                            seconds=0, tokens=None, exit=None, skipped=False)
+                entry['steps'].append(item)
+                anomaly = bool(check and check['anomalies'])
+                eligible = {'always': True, 'on_anomaly': anomaly,
+                            'weekly_or_anomaly': anomaly or asof.weekday() == knobs['verify_weekday']}[step['when']]
+                if time.monotonic() >= deadline:
+                    item.update(skipped=True, reason='max_runtime_min')
+                    entry.update(status='failed', reason='max_runtime_min')
+                    continue
+                if entry['status'] == 'failed' or not eligible:
+                    item.update(skipped=True, reason='prior_failure' if entry['status'] == 'failed' else 'condition')
+                    continue
+                tick = time.monotonic()
+                if step['kind'] == 'script':
+                    script = folder / step['file']
+                    if script.resolve().parent != folder.resolve() or script.suffix != '.py':
+                        raise ValueError('invalid_script_path')
+                    command = [sys.executable, str(script), str(runpath), asof.isoformat()]
+                    if step['name'] == 'collect' and args.input_file:
+                        command.append(str(Path(args.input_file).resolve()))
+                    try:
+                        code, _ = process(command, folder, deadline - time.monotonic())
+                        item['exit'] = code
+                        if code:
+                            entry.update(status='failed', reason='script_failed:' + step['name'])
+                        elif step['name'] == 'check':
+                            check = read(runpath / 'check.json')
+                    except subprocess.TimeoutExpired:
+                        entry.update(status='failed', reason='max_runtime_min')
+                    finally:
+                        item['seconds'] = time.monotonic() - tick
+                elif step['kind'] == 'model':
+                    why = 'models_disabled' if args.no_models else 'max_model_calls' if calls >= limits['max_model_calls'] else None
+                    if why:
+                        item.update(skipped=True, reason=why)
+                        continue
+                    prompt = (folder / step['prompt']).read_text().replace('{max_decision_requests}', str(knobs.get('max_decision_requests', '')))
+                    for name in step['inputs']:
+                        path = runpath / name
+                        if path.exists():
+                            prompt += '\n\n' + name + '\n' + path.read_text()
+                    calls += 1
+                    result = {'claude': models.call_claude, 'agy': models.call_agy}[step['model']](prompt, runpath, deadline - time.monotonic())
+                    item.update({key: result[key] for key in ('seconds', 'tokens', 'exit')})
+                    token_values.append(result['tokens'])
+                    decision = models.verdict(result['text'], step['verdicts'])
+                    saved_text = redact(result['text'])
+                    (runpath / step['output']).write_text(saved_text)
+                    item['verdict'] = decision
+                    entry['verdict'] = decision
+                    if step['name'] in ('verify', 'review'):
+                        disagreed = decision == 'disagree' if decision != 'invalid' else None
+                    if not result['ok'] or decision == 'invalid':
+                        entry.update(status='failed', reason='model_failed:' + step['name'])
+                    elif step['name'] == 'propose':
+                        count = len(re.findall(r'^## 결정 요청 \d+(?!\d)', result['text'], re.M))
+                        if count > knobs['max_decision_requests']:
+                            entry.update(status='failed', reason='decision_request_limit')
+                        else:
+                            report = saved_text
+                            entry['metric_delta'] = {'decision_requests': count}
+                else:
+                    raise ValueError('invalid_step_kind')
+            if time.monotonic() >= deadline:
+                entry.update(status='failed', reason='max_runtime_min')
+            if check:
+                state.update(check['state_update'])
+                entry['metric_delta'] = check['metrics'] if check['new_session'] else None
+                if check['anomalies']:
+                    first = min(check['anomalies'], key=lambda a: a['level'])
+                    entry['escalation'] = {k: first[k] for k in ('level', 'code')}
+                    if entry['status'] != 'failed':
+                        entry.update(status='escalated', reason=first['code'])
+                elif not check['new_session'] and entry['status'] == 'ok':
+                    entry.update(status='skipped', reason='no_new_session')
+            if args.loop == 'L0-weekly-review' and entry['status'] != 'failed':
+                if report is None:
+                    entry.update(status='skipped', reason='report_not_generated')
+                else:
+                    entry.update(status='escalated', reason='weekly_report', escalation=dict(level='D2', code='weekly_report'))
+            if disagreed and (entry['escalation'] is None or entry['escalation']['level'] == 'D2'):
+                entry['escalation'] = dict(level='D1', code='verify_disagreed')
+                if entry['status'] != 'failed':
+                    entry.update(status='escalated', reason='verify_disagreed')
+    except Exception as exc:
+        entry.update(status='failed', reason=type(exc).__name__)
+    finally:
+        state_saved = False
+        previous_failures = state.get('consecutive_failures', 0) if state_valid else 0
+        try:
+            if state_valid:
+                if entry['status'] != 'skipped':
+                    state['consecutive_failures'] = state.get('consecutive_failures', 0) + 1 if entry['status'] == 'failed' else 0
+                    state['acts_without_outcome'] = state.get('acts_without_outcome', 0) + 1 if entry['status'] == 'ok' and entry['metric_delta'] is None else 0
+                if limits and not state.get('halted'):
+                    for field, limit in [('consecutive_failures', 'max_consecutive_failures'), ('acts_without_outcome', 'max_acts_without_outcome')]:
+                        if state.get(field, 0) >= limits[limit]:
+                            state.update(halted=True, halt_reason=limit)
+                            entry['escalation'] = dict(level='D1', code=limit)
+                            if entry['status'] != 'failed':
+                                entry.update(status='escalated', reason=limit)
+                            break
+                state.setdefault('halted', False)
+                state.setdefault('halt_reason', None)
+                state.update(last_run_id=run_id, last_status=entry['status'])
+                if len((json.dumps(state, ensure_ascii=False, separators=(',', ':')) + '\n').encode()) > 1024:
+                    raise ValueError('state_size_limit')
+                write(folder / 'state.json', state)
+                state_saved = True
+            if entry['escalation']:
+                detail = None
+                if entry['escalation']['code'] in ('max_consecutive_failures', 'max_acts_without_outcome'):
+                    detail = {key: state.get(key, 0) for key in ('consecutive_failures', 'acts_without_outcome')}
+                elif args.loop == 'L1-pt-observe' and check is not None:
+                    detail = {key: check[key] for key in ('anomalies', 'metrics')}
+                summary = entry['reason'] or '검토 필요'
+                if disagreed:
+                    summary += '; verification=disagree'
+                escalate(ROOT, args.loop, run_id, **entry['escalation'], summary=summary, detail=detail, report=report)
+        except Exception as exc:
+            entry.update(status='failed', reason='outbox_too_large' if isinstance(exc, OutboxTooLarge)
+                         else 'finalize:' + type(exc).__name__)
+            if state_saved:
+                state['consecutive_failures'] = previous_failures + 1
+                state['acts_without_outcome'] = 0
+                if limits and state.get('consecutive_failures', 0) >= limits['max_consecutive_failures']:
+                    state.update(halted=True, halt_reason='max_consecutive_failures')
+                state.update(last_run_id=run_id, last_status='failed')
+                write(folder / 'state.json', state)
+        entry['ended'] = now().isoformat()
+        append(folder / 'ledger.jsonl', entry)
+        append(ROOT / 'metrics/operating.jsonl', dict(ts=entry['ended'], loop=args.loop, run_id=run_id,
+               status=entry['status'], unattended=entry['unattended'], runtime_seconds=time.monotonic() - clock,
+               model_calls=calls, tokens=sum(token_values) if all(t is not None for t in token_values) else None,
+               escalation_level=(entry['escalation'] or {}).get('level'), verify_disagreed=disagreed))
+    return 1 if entry['status'] == 'failed' else 0
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('loop')
+    parser.add_argument('--date', type=date.fromisoformat)
+    parser.add_argument('--no-models', action='store_true')
+    parser.add_argument('--manual', action='store_true')
+    parser.add_argument('--input-file')
+    args = parser.parse_args()
+    if args.date:
+        args.date = args.date.isoformat()
+    registry = yaml.safe_load((ROOT / 'loops/registry.yaml').read_text())['loops']
+    if args.loop not in registry or not registry[args.loop]['active']:
+        return 2
+    folder = ROOT / 'loops' / args.loop
+    with (folder / '.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return 3
+        return run(args, folder, registry[args.loop]['version'])
+
+
+if __name__ == '__main__':
+    sys.exit(main())

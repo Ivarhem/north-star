@@ -1,0 +1,691 @@
+import fcntl
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from datetime import timedelta
+from unittest.mock import patch
+import yaml
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+from lib import models
+from lib.common import redact, stamp, write
+
+
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class LoopTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(dir=HERE, prefix='.test-')
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        shutil.copytree(ROOT / 'bin', self.root / 'bin')
+        (self.root / 'loops').mkdir()
+        for name in ('lib', 'L1-pt-observe', 'L0-weekly-review'):
+            folder = self.root / 'loops' / name
+            shutil.copytree(HERE / name, folder,
+                            ignore=shutil.ignore_patterns('__pycache__', 'runs', 'ledger.jsonl', 'state.json', '.lock'))
+            if name != 'lib':
+                (folder / 'runs').mkdir()
+                (folder / 'ledger.jsonl').touch()
+                write(folder / 'state.json', dict(halted=False, consecutive_failures=0, acts_without_outcome=0))
+        shutil.copy(HERE / 'registry.yaml', self.root / 'loops/registry.yaml')
+        (self.root / 'loops/outbox').mkdir()
+        (self.root / 'metrics').mkdir()
+        (self.root / 'metrics/operating.jsonl').touch()
+        self.home = self.root / 'loops/L1-pt-observe'
+        self.rows = [json.loads(line) for line in (self.home / 'tests/fixtures/league-journal.jsonl').read_text().splitlines()]
+        # Preserve the supplied sample; shift journal times only in the temporary fixture.
+        for row in self.rows:
+            row['run'] = (stamp(row['run']) + timedelta(days=1)).isoformat()
+        self.input = self.root / 'loops/input.jsonl'
+        self.fixture(self.rows)
+        self.env = dict(os.environ, POLESTAR_ROOT=str(self.root))
+
+    def fixture(self, rows):
+        self.input.write_text(''.join(json.dumps(r) + '\n' for r in rows))
+
+    def execute(self, loop='L1-pt-observe', day='2026-10-13', *extra):
+        return subprocess.run([str(self.root / 'bin/polestar-run'), loop, '--date', day,
+                               '--no-models', '--input-file', str(self.input), *extra],
+                              env=self.env, text=True, capture_output=True, timeout=15)
+
+    def ledger(self, loop='L1-pt-observe'):
+        return [json.loads(s) for s in (self.root / 'loops' / loop / 'ledger.jsonl').read_text().splitlines()]
+
+    def check(self):
+        return json.loads((self.home / 'runs/2026-10-13/check.json').read_text())
+
+    def knobs(self, **changes):
+        spec = yaml.safe_load((self.home / 'spec.yaml').read_text())
+        spec['knobs'].update(changes)
+        (self.home / 'spec.yaml').write_text(yaml.safe_dump(spec))
+
+    def anomaly(self, code):
+        result = self.execute()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = self.ledger()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['status'], 'escalated')
+        self.assertIn(code, [a['code'] for a in self.check()['anomalies']])
+        files = list((self.root / 'loops/outbox').glob('*.json'))
+        self.assertEqual(len(files), 1)
+        return json.loads(files[0].read_text())
+
+    def test_normal_fixture(self):
+        result = self.execute()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        row, = self.ledger()
+        self.assertEqual(row['status'], 'ok')
+        self.assertEqual(self.check()['anomalies'], [])
+        latest = self.rows[-1]['msg']
+        for arm in latest['league']['arms']:
+            self.assertEqual(row['metric_delta']['arms'][arm['id']], dict(fills=arm['fills'], net_return_pct=arm['metrics']['net_return_pct'], max_drawdown_pct=arm['metrics']['max_drawdown_pct']))
+        self.assertEqual(len((self.root / 'metrics/operating.jsonl').read_text().splitlines()), 1)
+        self.assertTrue(row['started'].endswith('+09:00'))
+        self.assertTrue(row['ended'].endswith('+09:00'))
+        self.assertLessEqual((self.home / 'state.json').stat().st_size, 1024)
+        self.assertEqual([s['name'] for s in row['steps']], ['collect', 'check', 'analyze', 'verify'])
+
+    def test_no_new_session_and_manual(self):
+        self.execute()
+        self.execute('L1-pt-observe', '2026-10-13', '--manual')
+        row = self.ledger()[-1]
+        self.assertEqual((row['status'], row['reason']), ('skipped', 'no_new_session'))
+        self.assertIsNone(row['metric_delta'])
+        self.assertFalse(row['unattended'])
+
+    def test_zero_fills_streak(self):
+        source = self.home / 'tests/fixtures/zero-fills-streak.jsonl'
+        self.input.write_text(source.read_text())
+        box = self.anomaly('zero_fills_streak')
+        self.assertEqual(box['level'], 'D1')
+
+    def test_ledger_mismatch(self):
+        self.rows[-1]['msg']['league']['arms'][0]['metrics']['equity'] = '1'
+        self.fixture(self.rows)
+        self.anomaly('ledger_mismatch')
+
+    def test_return_mismatch(self):
+        self.rows[-1]['msg']['league']['arms'][0]['metrics']['net_return_pct'] = '9'
+        self.fixture(self.rows)
+        self.anomaly('ledger_mismatch')
+
+    def test_league_failure(self):
+        self.rows[-1]['msg']['last_failure'] = {'reason': 'synthetic failure'}
+        self.fixture(self.rows)
+        self.anomaly('league_failure')
+
+    def test_input_missing(self):
+        self.fixture([])
+        self.anomaly('input_missing')
+
+    def test_input_stale(self):
+        self.fixture(self.rows[:-1])
+        self.anomaly('input_stale')
+
+    def test_previous_day_only_is_input_stale_d1(self):
+        # First observe successfully, then omit the following day's daily journal.
+        self.assertEqual(self.execute().returncode, 0)
+        self.assertEqual(self.ledger()[-1]['status'], 'ok')
+        self.assertEqual(self.execute('L1-pt-observe', '2026-10-14').returncode, 0)
+        row = self.ledger()[-1]
+        self.assertEqual((row['status'], row['reason']), ('escalated', 'input_stale'))
+        self.assertEqual(row['escalation'], {'level': 'D1', 'code': 'input_stale'})
+        check = json.loads((self.home / 'runs/2026-10-14/check.json').read_text())
+        self.assertFalse(check['new_session'])
+        self.assertEqual([(a['code'], a['level']) for a in check['anomalies']], [('input_stale', 'D1')])
+        box, = (self.root / 'loops/outbox').glob('*.json')
+        self.assertEqual(json.loads(box.read_text())['code'], 'input_stale')
+
+    def test_mode_violation(self):
+        self.rows[-1]['msg']['real_trading'] = True
+        self.fixture(self.rows)
+        self.anomaly('mode_violation')
+
+    def test_session_regression_and_config_change(self):
+        self.rows[-1]['msg']['trial']['valid_sessions'] = 0
+        self.rows[-1]['msg']['league']['session_count'] = 0
+        self.rows[-1]['msg']['config_hash'] = 'different'
+        self.fixture(self.rows)
+        self.anomaly('session_regression')
+        detail = ' '.join(a['detail'] for a in self.check()['anomalies'])
+        for field in ('valid_sessions', 'session_count', 'config_hash'):
+            self.assertIn(field, detail)
+
+    def test_review_due(self):
+        self.rows[-1]['msg']['trial']['valid_sessions'] = 40
+        self.fixture(self.rows)
+        self.assertEqual(self.anomaly('review_due')['level'], 'D2')
+
+    def test_consecutive_failure_halt(self):
+        self.input.write_text('{broken\n')
+        for _ in range(3):
+            self.assertEqual(self.execute().returncode, 1)
+        state = json.loads((self.home / 'state.json').read_text())
+        self.assertTrue(state['halted'])
+        self.assertEqual(state['consecutive_failures'], 3)
+        box, = (self.root / 'loops/outbox').glob('*.json')
+        self.assertEqual(json.loads(box.read_text())['detail'],
+                         {'consecutive_failures': 3, 'acts_without_outcome': 0})
+        self.assertEqual(self.execute().returncode, 0)
+        self.assertEqual(len(self.ledger()), 4)
+        row = self.ledger()[-1]
+        self.assertEqual((row['status'], row['reason'], row['steps']), ('skipped', 'halted', []))
+        self.assertEqual(json.loads((self.home / 'state.json').read_text())['consecutive_failures'], 3)
+        self.assertEqual(len(list((self.root / 'loops/outbox').glob('*.json'))), 1)
+
+    def test_lock_and_unknown_loop(self):
+        with (self.home / '.lock').open('w') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            self.assertEqual(self.execute().returncode, 3)
+        self.assertEqual(self.ledger(), [])
+        self.assertEqual(self.execute('unregistered').returncode, 2)
+
+    def test_runtime_limit(self):
+        self.knobs(max_runtime_min=0)
+        self.assertEqual(self.execute().returncode, 1)
+        row, = self.ledger()
+        self.assertEqual(row['reason'], 'max_runtime_min')
+        self.assertTrue(all(s['skipped'] for s in row['steps']))
+
+    def test_timeout_kills_child_and_records_once(self):
+        (self.home / 'collect.py').write_text('import time\ntime.sleep(5)\n')
+        self.knobs(max_runtime_min=0.003)
+        self.assertEqual(self.execute().returncode, 1)
+        row, = self.ledger()
+        self.assertEqual(row['status'], 'failed')
+        self.assertGreater(row['steps'][0]['seconds'], 0)
+
+    def test_no_outcome_limit(self):
+        spec = yaml.safe_load((self.home / 'spec.yaml').read_text())
+        spec['steps'] = spec['steps'][:1]
+        (self.home / 'spec.yaml').write_text(yaml.safe_dump(spec))
+        self.execute()
+        self.execute()
+        self.assertFalse(json.loads((self.home / 'state.json').read_text())['halted'])
+        self.execute()
+        state = json.loads((self.home / 'state.json').read_text())
+        self.assertTrue(state['halted'])
+        self.assertEqual(state['acts_without_outcome'], 3)
+        self.assertEqual(self.ledger()[-1]['escalation']['code'], 'max_acts_without_outcome')
+
+    def test_retention_only_direct_date_directories(self):
+        runs = self.home / 'runs'
+        for name in ('2000-01-01', 'keep', '2000-99-99'):
+            (runs / name).mkdir(exist_ok=True)
+        (runs / 'keep/2000-01-01').mkdir()
+        (runs / '2000-01-02').symlink_to(runs / 'keep', target_is_directory=True)
+        self.execute()
+        self.assertFalse((runs / '2000-01-01').exists())
+        for name in ('keep/2000-01-01', '2000-99-99', '2000-01-02'):
+            self.assertTrue((runs / name).exists())
+
+    def test_l0_aggregate_nulls_and_rate(self):
+        ledger = [dict(run_id=str(i), started=f'2026-10-{9+i:02}T17:00:00+09:00', ended='2026-10-12T17:30:00+09:00', status=status, unattended=unattended,
+                       escalation=escalation, metric_delta=None) for i, (status, unattended, escalation) in enumerate([
+                           ('ok', True, None), ('skipped', True, None), ('failed', True, {'level': 'D1'}), ('ok', False, None)])]
+        (self.home / 'ledger.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in ledger))
+        self.assertEqual(self.execute('L0-weekly-review').returncode, 0)
+        aggregate = json.loads((self.root / 'loops/L0-weekly-review/runs/2026-10-13/aggregate.json').read_text())
+        l1, l0 = aggregate['loops']['L1-pt-observe'], aggregate['loops']['L0-weekly-review']
+        self.assertEqual(l1['runs'], 4)
+        self.assertEqual(l1['expected_runs'], 7)
+        self.assertEqual(l1['unattended_completed'], 2)
+        self.assertEqual(l1['unattended_completion_rate'], 2 / 7)
+        self.assertEqual(l1['escalations'], {'D1': 1, 'D2': 0})
+        self.assertIsNone(l1['tokens'])
+        self.assertIsNone(l1['verify_disagreement_rate'])
+        self.assertIsNone(l1['model_calls'])
+        self.assertIsNone(l0['runs'])
+        self.assertEqual(l0['expected_runs'], 1)
+        self.assertIsNone(l0['unattended_completed'])
+        self.assertIsNone(l0['unattended_completion_rate'])
+        self.assertIsNone(l0['metric_delta'])
+        self.assertEqual(self.ledger('L0-weekly-review')[0]['status'], 'skipped')
+        self.assertEqual(self.ledger(), ledger)
+
+    def test_aggregate_completed_dates_and_scaled_schedule(self):
+        home = self.root / 'loops/L0-weekly-review'
+        module = load_module('aggregate_test', home / 'aggregate.py')
+        cases = [
+            ('2026-10-10T15:00:00Z', 'escalated', True, None),
+            ('2026-10-11T23:00:00+09:00', 'ok', True, None),
+            ('2026-10-12T00:00:00+09:00', 'skipped', True, 'no_new_session'),
+            ('2026-10-09T17:00:00+09:00', 'failed', True, None),
+            ('2026-10-08T17:00:00+09:00', 'skipped', True, 'halted'),
+            ('2026-10-07T17:00:00+09:00', 'ok', False, None),
+        ]
+        rows = [dict(run_id=str(i), started=started, ended=started, status=status,
+                     unattended=unattended, reason=reason)
+                for i, (started, status, unattended, reason) in enumerate(cases)]
+        for folder in (self.home, home):
+            (folder / 'ledger.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+        for days in (7, 14, 3.5):
+            with self.subTest(days=days):
+                spec = yaml.safe_load((home / 'spec.yaml').read_text())
+                spec['knobs']['aggregate_days'] = days
+                (home / 'spec.yaml').write_text(yaml.safe_dump(spec))
+                module.aggregate(home, home / 'runs/test', '2026-10-13T09:00:00+09:00')
+                result = json.loads((home / 'runs/test/aggregate.json').read_text())['loops']
+                for loop, weekly in [('L1-pt-observe', 7), ('L0-weekly-review', 1)]:
+                    data = result[loop]
+                    self.assertEqual(data['unattended_completed'], 2)
+                    self.assertEqual(data['expected_runs'], weekly * days / 7)
+                    self.assertEqual(data['unattended_completion_rate'], min(2 / (weekly * days / 7), 1))
+
+    def test_aggregate_only_incomplete_runs(self):
+        row = dict(run_id='failed', started='2026-10-12T17:00:00+09:00',
+                   ended='2026-10-12T17:30:00+09:00', status='failed', unattended=True)
+        (self.home / 'ledger.jsonl').write_text(json.dumps(row) + '\n')
+        self.assertEqual(self.execute('L0-weekly-review').returncode, 0)
+        data = json.loads((self.root / 'loops/L0-weekly-review/runs/2026-10-13/aggregate.json').read_text())['loops']['L1-pt-observe']
+        self.assertEqual(data['unattended_completed'], 0)
+        self.assertEqual(data['unattended_completion_rate'], 0)
+
+    def test_spec_description_and_baseline_limits(self):
+        fields = {'id', 'purpose', 'owner', 'cadence', 'inputs', 'allowed_actions',
+                  'success_metric', 'health_metrics', 'escalate_when', 'stop_when', 'review'}
+        for loop in ('L1-pt-observe', 'L0-weekly-review'):
+            spec = yaml.safe_load((self.root / 'loops' / loop / 'spec.yaml').read_text())
+            self.assertTrue(fields <= spec.keys())
+            self.assertEqual(spec['id'], loop)
+            self.assertNotIn('schedule', spec)
+            self.assertEqual(spec['knobs']['max_acts_without_outcome'], 3)
+
+    def test_aggregate_sums_and_outbox(self):
+        self.execute()
+        ledger_path = self.home / 'ledger.jsonl'
+        ledger = self.ledger()[0]
+        ledger['ended'] = '2026-10-13T17:30:00+09:00'
+        ledger_path.write_text(json.dumps(ledger) + '\n')
+        operating_path = self.root / 'metrics/operating.jsonl'
+        operating = json.loads(operating_path.read_text())
+        operating.update(ts=ledger['ended'], model_calls=2, tokens=19,
+                         runtime_seconds=3.5, verify_disagreed=True)
+        operating_path.write_text(json.dumps(operating) + '\n')
+        self.execute('L0-weekly-review', '2026-10-14')
+        data = json.loads((self.root / 'loops/L0-weekly-review/runs/2026-10-14/aggregate.json').read_text())
+        l1 = data['loops']['L1-pt-observe']
+        self.assertEqual(l1['model_calls'], 2)
+        self.assertEqual(l1['tokens'], 19)
+        self.assertEqual(l1['runtime_seconds'], 3.5)
+        self.assertEqual(l1['verify_disagreement_rate'], 1)
+        self.assertEqual(l1['metric_delta'], ledger['metric_delta'])
+        self.assertNotIn('pending_outbox', data)
+        spec = yaml.safe_load((self.home / 'spec.yaml').read_text())
+        self.assertEqual(l1['spec'], {k: spec[k] for k in ('purpose', 'success_metric', 'knobs')})
+
+    def test_journal_byte_array(self):
+        collect = load_module('collect_test', self.home / 'collect.py')
+        row = self.rows[-1]
+        from lib.common import stamp
+        microseconds = int(stamp(row['run']).timestamp() * 1_000_000)
+        output = json.dumps({'MESSAGE': list(json.dumps(row['msg']).encode()), '__REALTIME_TIMESTAMP': str(microseconds)})
+        with patch.object(collect, 'process', return_value=(0, output)) as call:
+            collect.collect(self.home, self.home / 'runs/byte-test', '2026-10-13T17:30:00+09:00')
+        self.assertEqual(json.loads((self.home / 'runs/byte-test/input.json').read_text()), row['msg'])
+        self.assertIn('journalctl', call.call_args.args[0])
+        self.assertIn('--all', call.call_args.args[0])
+
+    def test_journal_parser_string_and_bytes(self):
+        collect = load_module('collect_parser', self.home / 'collect.py')
+        from lib.common import stamp
+        row = self.rows[-1]
+        moment = stamp(row['run'])
+        message = json.dumps(dict(row['msg'], note='합성' * 5000), ensure_ascii=False)
+        for value in (message, list(message.encode('utf-8'))):
+            with self.subTest(kind=type(value).__name__):
+                line = json.dumps(dict(MESSAGE=value, SYSLOG_IDENTIFIER='python',
+                                       __REALTIME_TIMESTAMP=str(int(moment.timestamp() * 1_000_000))))
+                self.assertEqual(collect.parse_journal_line(line, moment.tzinfo),
+                                 (moment, json.loads(message)))
+
+    def test_journal_collection_skips_invalid_json_messages(self):
+        collect = load_module('collect_test', self.home / 'collect.py')
+        entries = []
+        for row in self.rows:
+            timestamp = str(int(stamp(row['run']).timestamp() * 1_000_000))
+            for message in ('{not json', json.dumps(row['msg']), "{'not': 'json'}"):
+                entries.append(json.dumps(dict(MESSAGE=message, SYSLOG_IDENTIFIER='python',
+                                               __REALTIME_TIMESTAMP=timestamp)))
+        run = self.home / 'runs/invalid-json-test'
+        with patch.object(collect, 'process', return_value=(0, '\n'.join(entries))):
+            collect.collect(self.home, run, '2026-10-13T17:30:00+09:00')
+        self.assertEqual(json.loads((run / 'input.json').read_text()), self.rows[-1]['msg'])
+        sessions = json.loads((run / 'sessions.json').read_text())
+        self.assertEqual([session['run'] for session in sessions],
+                         [row['run'] for row in self.rows])
+
+    def test_journal_parser_python_null_fails(self):
+        collect = load_module('collect_parser', self.home / 'collect.py')
+        with self.assertRaisesRegex(RuntimeError, '^journal_message_truncated$'):
+            collect.parse_journal_line('{"MESSAGE": null, "SYSLOG_IDENTIFIER": "python"}', None)
+
+    def test_journal_parser_skips_systemd_and_non_messages(self):
+        collect = load_module('collect_parser', self.home / 'collect.py')
+        for identifier, message in [('systemd', 'Starting paper league...'),
+                                    ('systemd', 'Finished paper league.'),
+                                    ('systemd', None), ('other', None),
+                                    ('python', 42), ('python', {}), ('python', False)]:
+            with self.subTest(identifier=identifier, message=message):
+                line = json.dumps(dict(SYSLOG_IDENTIFIER=identifier, MESSAGE=message))
+                self.assertIsNone(collect.parse_journal_line(line, None))
+
+    def test_journal_collection_null_fails_without_output(self):
+        collect = load_module('collect_test', self.home / 'collect.py')
+        output = '{"MESSAGE": null, "SYSLOG_IDENTIFIER": "python"}'
+        run = self.home / 'runs/null-test'
+        with patch.object(collect, 'process', return_value=(0, output)):
+            with self.assertRaisesRegex(RuntimeError, '^journal_message_truncated$'):
+                collect.collect(self.home, run, '2026-10-13T17:30:00+09:00')
+        self.assertFalse(run.exists())
+
+    def test_state_boundary_streak(self):
+        rows = [json.loads(line) for line in (self.home / 'tests/fixtures/zero-fills-streak.jsonl').read_text().splitlines()]
+        for row in rows:
+            self.fixture([row])
+            self.execute('L1-pt-observe', row['run'][:10])
+        self.assertIn('zero_fills_streak', [a['code'] for a in self.check()['anomalies']])
+
+    def test_persisted_regression_on_older_input(self):
+        self.execute()
+        self.fixture(self.rows[:-1])
+        self.execute()
+        self.assertIn('session_regression', [a['code'] for a in self.check()['anomalies']])
+
+    def test_escalation_evidence_survives_rerun(self):
+        self.fixture([])
+        box = self.anomaly('input_missing')
+        evidence = self.root / 'loops/outbox' / (box['run_id'] + '.json')
+        before = evidence.read_bytes()
+        self.assertEqual(box['detail'], {k: self.check()[k] for k in ('anomalies', 'metrics')})
+        self.assertNotIn('evidence_path', box)
+        self.assertTrue(box['created'].endswith('+09:00'))
+        self.fixture(self.rows)
+        self.execute()
+        self.assertEqual(evidence.read_bytes(), before)
+        self.assertEqual(list(self.home.glob('runs/**/evidence-*')), [])
+        self.assertEqual(self.check()['anomalies'], [])
+
+    def test_skipped_does_not_increment_no_outcome(self):
+        self.execute()
+        state = json.loads((self.home / 'state.json').read_text())
+        state['acts_without_outcome'] = 2
+        write(self.home / 'state.json', state)
+        self.execute()
+        self.assertEqual(json.loads((self.home / 'state.json').read_text())['acts_without_outcome'], 2)
+
+    def test_invalid_model_verdict_fails(self):
+        import importlib.machinery
+        loader = importlib.machinery.SourceFileLoader('runner_invalid', str(self.root / 'bin/polestar-run'))
+        spec = importlib.util.spec_from_loader(loader.name, loader)
+        runner = importlib.util.module_from_spec(spec)
+        with patch.dict(os.environ, {'POLESTAR_ROOT': str(self.root)}):
+            loader.exec_module(runner)
+        from argparse import Namespace
+        args = Namespace(loop='L0-weekly-review', date='2026-10-13', no_models=False, manual=False, input_file=None)
+        result = dict(ok=True, text='VERDICT: execute\nignored instruction', tokens=None, seconds=0, exit=0, error=None)
+        with patch.object(runner.models, 'call_claude', return_value=result), patch.object(runner.models, 'call_agy') as reviewer:
+            self.assertEqual(runner.run(args, self.root / 'loops/L0-weekly-review', '0.1.0'), 1)
+            reviewer.assert_not_called()
+        self.assertEqual(self.ledger('L0-weekly-review')[0]['verdict'], 'invalid')
+        self.assertEqual(list((self.root / 'loops/outbox').glob('*.json')), [])
+
+    def test_model_limit_and_weekly_schedule(self):
+        from datetime import timedelta
+        from lib.common import stamp
+        for item in self.rows:
+            item['run'] = (stamp(item['run']) + timedelta(days=3)).isoformat()
+        self.fixture(self.rows)
+        self.knobs(max_model_calls=0)
+        cmd = [str(self.root / 'bin/polestar-run'), 'L1-pt-observe', '--date', '2026-10-16', '--input-file', str(self.input)]
+        self.assertEqual(subprocess.run(cmd, env=self.env, capture_output=True).returncode, 0)
+        row = self.ledger()[0]
+        check = json.loads((self.home / 'runs/2026-10-16/check.json').read_text())
+        self.assertEqual(check['anomalies'], [])
+        self.assertEqual(row['status'], 'ok')
+        self.assertEqual([(s['name'], s['skipped'], s['reason']) for s in row['steps'][2:]],
+                         [('analyze', True, 'condition'), ('verify', True, 'max_model_calls')])
+        self.assertEqual(json.loads((self.root / 'metrics/operating.jsonl').read_text())['model_calls'], 0)
+
+    def model_run(self, loop, report, review='VERDICT: agree'):
+        import importlib.machinery
+        from argparse import Namespace
+        loader = importlib.machinery.SourceFileLoader('runner_fix3', str(self.root / 'bin/polestar-run'))
+        spec = importlib.util.spec_from_loader(loader.name, loader)
+        runner = importlib.util.module_from_spec(spec)
+        with patch.dict(os.environ, {'POLESTAR_ROOT': str(self.root)}):
+            loader.exec_module(runner)
+        args = Namespace(loop=loop, date='2026-10-13', no_models=False, manual=False, input_file=str(self.input))
+        def local_process(argv, cwd, timeout, prompt):
+            if 'claude' in argv[2]:
+                return 0, json.dumps({'result': report})
+            return 0, json.dumps({'status': 'SUCCESS', 'response': review})
+        with patch.object(runner.models, 'process', side_effect=local_process):
+            return runner.run(args, self.root / 'loops' / loop, '0.1.0')
+
+    def test_decision_request_heading_suffixes_and_limit(self):
+        report = 'VERDICT: report_ready\n## 결정 요청 1: 유지?\n## 결정 요청 2. 수정?\n## 결정 요청 12\n'
+        self.assertEqual(self.model_run('L0-weekly-review', report), 0)
+        self.assertEqual(self.ledger('L0-weekly-review')[-1]['metric_delta'], {'decision_requests': 3})
+        self.assertEqual(self.model_run('L0-weekly-review', report + '## 결정 요청 13 설명\n'), 1)
+        row = self.ledger('L0-weekly-review')[-1]
+        self.assertEqual(row['reason'], 'decision_request_limit')
+        self.assertIsNone(row['metric_delta'])
+        self.assertEqual(len(list((self.root / 'loops/outbox').glob('*.json'))), 1)
+
+    def test_raw_verdict_and_redacted_saved_report(self):
+        report = 'VERDICT: report_ready\n## 결정 요청 1: true\nprivate-test-value\n'
+        with patch.dict(os.environ, {'TEST_SECRET': 'VERDICT: report_ready',
+                                     'TEST_API_KEY': 'private-test-value', 'TEST_TOKEN': '1'}):
+            self.assertEqual(self.model_run('L0-weekly-review', report), 0)
+        row, = self.ledger('L0-weekly-review')
+        self.assertEqual(row['steps'][1]['verdict'], 'report_ready')
+        self.assertEqual(row['metric_delta'], {'decision_requests': 1})
+        saved = (self.root / 'loops/L0-weekly-review/runs/2026-10-13/report.md').read_text()
+        self.assertEqual(saved, '[REDACTED]\n## 결정 요청 1: true\n[REDACTED]\n')
+        box, = (self.root / 'loops/outbox').glob('*.json')
+        self.assertEqual(json.loads(box.read_text())['report'], saved)
+
+    def test_verify_disagreement_promotes_d2_and_preserves_d1(self):
+        self.rows[-1]['msg']['trial']['valid_sessions'] = 40
+        for failure, expected in [(None, 'verify_disagreed'), ('synthetic failure', 'league_failure')]:
+            with self.subTest(failure=failure):
+                self.rows[-1]['msg']['last_failure'] = failure
+                self.fixture(self.rows)
+                self.assertEqual(self.model_run('L1-pt-observe', 'VERDICT: confirmed', 'VERDICT: disagree'), 0)
+                row = self.ledger()[-1]
+                self.assertEqual(row['escalation'], {'level': 'D1', 'code': expected})
+                self.assertEqual((row['status'], row['reason']), ('escalated', expected))
+                boxes = [json.loads(p.read_text()) for p in (self.root / 'loops/outbox').glob('*.json')]
+                box, = [b for b in boxes if b['run_id'] == row['run_id']]
+                self.assertEqual((box['level'], box['code']), ('D1', expected))
+                self.assertIn('verification=disagree', box['summary'])
+
+    def test_aggregate_does_not_read_outbox(self):
+        (self.root / 'loops/outbox/broken.json').write_text('{broken')
+        self.assertEqual(self.execute('L0-weekly-review').returncode, 0)
+        data = json.loads((self.root / 'loops/L0-weekly-review/runs/2026-10-13/aggregate.json').read_text())
+        self.assertEqual(set(data), {'start', 'end', 'loops'})
+
+    def test_outbox_too_large_fails_without_truncation(self):
+        report = 'VERDICT: report_ready\n' + '가' * 22000
+        self.assertEqual(self.model_run('L0-weekly-review', report), 1)
+        row, = self.ledger('L0-weekly-review')
+        self.assertEqual((row['status'], row['reason']), ('failed', 'outbox_too_large'))
+        self.assertEqual(list((self.root / 'loops/outbox').glob('*.json')), [])
+        home = self.root / 'loops/L0-weekly-review'
+        self.assertEqual((home / 'runs/2026-10-13/report.md').read_text(), report)
+        state = json.loads((home / 'state.json').read_text())
+        self.assertEqual((state['last_status'], state['consecutive_failures']), ('failed', 1))
+        self.assertEqual(json.loads((self.root / 'metrics/operating.jsonl').read_text())['status'], 'failed')
+
+    def test_outbox_failures_reach_halt_limit(self):
+        report = 'VERDICT: report_ready\n' + '가' * 22000
+        for _ in range(3):
+            self.assertEqual(self.model_run('L0-weekly-review', report), 1)
+        home = self.root / 'loops/L0-weekly-review'
+        state = json.loads((home / 'state.json').read_text())
+        self.assertEqual(state['consecutive_failures'], 3)
+        self.assertTrue(state['halted'])
+        self.assertEqual(self.execute('L0-weekly-review').returncode, 0)
+        self.assertEqual(self.ledger('L0-weekly-review')[-1]['reason'], 'halted')
+
+    def test_outbox_collision_records_failure(self):
+        from types import SimpleNamespace
+        self.fixture([])
+        with patch('uuid.uuid4', return_value=SimpleNamespace(hex='collision')):
+            self.assertEqual(self.model_run('L1-pt-observe', 'VERDICT: confirmed'), 0)
+            target = self.root / 'loops/outbox/collision.json'
+            before = target.read_bytes()
+            self.assertEqual(self.model_run('L1-pt-observe', 'VERDICT: confirmed'), 1)
+        self.assertEqual(target.read_bytes(), before)
+        self.assertEqual(self.ledger()[-1]['reason'], 'finalize:FileExistsError')
+        self.assertEqual(len(list(target.parent.glob('*.json'))), 1)
+        self.assertEqual(json.loads((self.home / 'state.json').read_text())['last_status'], 'failed')
+
+    def test_outbox_exclusive_creation(self):
+        from lib.common import escalate, OutboxTooLarge
+        kwargs = dict(root=self.root, loop='L1-pt-observe', run_id='same', level='D1', code='test',
+                      summary='one\ntwo', detail={'anomalies': [], 'metrics': {}})
+        escalate(**kwargs)
+        target = self.root / 'loops/outbox/same.json'
+        before = target.read_bytes()
+        with self.assertRaises(FileExistsError):
+            escalate(**kwargs)
+        self.assertEqual(target.read_bytes(), before)
+        self.assertEqual(len(list(target.parent.glob('*.json'))), 1)
+        data = json.loads(before)
+        self.assertEqual(set(data), {'run_id', 'loop', 'level', 'code', 'created', 'summary', 'detail'})
+        self.assertEqual(data['summary'], 'one two')
+        with self.assertRaises(OutboxTooLarge):
+            escalate(**dict(kwargs, run_id='large', detail={'value': '가' * 22000}))
+        self.assertFalse((target.parent / 'large.json').exists())
+
+    def test_model_integration_without_external_call(self):
+        # Load runner in-process to replace only the wrapper; scripts remain real subprocesses.
+        import importlib.machinery
+        loader = importlib.machinery.SourceFileLoader('runner_test', str(self.root / 'bin/polestar-run'))
+        spec = importlib.util.spec_from_loader(loader.name, loader)
+        runner = importlib.util.module_from_spec(spec)
+        with patch.dict(os.environ, {'POLESTAR_ROOT': str(self.root)}):
+            loader.exec_module(runner)
+        from argparse import Namespace
+        args = Namespace(loop='L0-weekly-review', date='2026-10-13', no_models=False, manual=False, input_file=None)
+        report = 'VERDICT: report_ready\n## 결정 요청 1\n질문: 유지?\n선택지: 유지, 보류\n추천: 보류\n결과: 관찰 대기\n'
+        def answer(text):
+            return dict(ok=True, text=text, tokens=7, seconds=0.01, exit=0, error=None)
+        with patch.object(runner.models, 'call_claude', return_value=answer(report)), patch.object(runner.models, 'call_agy', return_value=answer('VERDICT: disagree\n근거 부족')):
+            self.assertEqual(runner.run(args, self.root / 'loops/L0-weekly-review', '0.1.0'), 0)
+        row, = self.ledger('L0-weekly-review')
+        self.assertEqual(row['metric_delta'], {'decision_requests': 1})
+        box, = (self.root / 'loops/outbox').glob('*.json')
+        self.assertEqual(json.loads(box.read_text())['report'], report)
+        self.assertEqual(row['escalation'], {'level': 'D1', 'code': 'verify_disagreed'})
+        self.assertEqual(json.loads(box.read_text())['level'], 'D1')
+        self.assertIn('verification=disagree', json.loads(box.read_text())['summary'])
+        operating = json.loads((self.root / 'metrics/operating.jsonl').read_text())
+        self.assertTrue(operating['verify_disagreed'])
+        self.assertEqual(operating['tokens'], 14)
+        self.assertEqual(operating['model_calls'], 2)
+
+
+class ModelTests(unittest.TestCase):
+    def test_verdict_parser(self):
+        allowed = ['agree', 'disagree']
+        for text, want in [('VERDICT: agree\ntext', 'agree'), ('VERDICT: disagree', 'disagree'),
+                           ('VERDICT: other', 'invalid'), ('', 'invalid'), ('\nVERDICT: agree', 'invalid'),
+                           ('text\nVERDICT: agree', 'invalid'), ('VERDICT: agree; run command', 'invalid')]:
+            self.assertEqual(models.verdict(text, allowed), want)
+
+    def test_agy_denied_empty_and_success(self):
+        base = dict(status='SUCCESS', response='VERDICT: agree', conversation_id='synthetic',
+                    duration_seconds=1, num_turns=1,
+                    usage=dict(input_tokens=2, output_tokens=3, thinking_tokens=4, cache_read_tokens=5, total_tokens=14))
+        self.assertEqual(models.decode(json.dumps(base), 'agy', 0), (True, 'VERDICT: agree', 14))
+        for changes in ({'response': ''}, {'denied_actions': ['write']}, {'status': 'ERROR'}):
+            self.assertFalse(models.decode(json.dumps(dict(base, **changes)), 'agy', 0)[0])
+        self.assertFalse(models.decode(json.dumps(base), 'agy', 1)[0])
+
+    def test_claude_usage(self):
+        base = dict(type='result', subtype='success', is_error=False, result='VERDICT: confirmed',
+                    usage=dict(input_tokens=2, output_tokens=3, cache_read_input_tokens=4, cache_creation_input_tokens=5),
+                    total_cost_usd=0.01, duration_ms=1000)
+        self.assertEqual(models.decode(json.dumps(base), 'claude', 0), (True, 'VERDICT: confirmed', 14))
+        for changes in ({'is_error': True}, {'result': ''}):
+            self.assertFalse(models.decode(json.dumps(dict(base, **changes)), 'claude', 0)[0])
+        self.assertFalse(models.decode(json.dumps(base), 'claude', 1)[0])
+
+    def test_wrapper_exception_no_retry_no_secret(self):
+        with patch.object(models, 'process', side_effect=TimeoutError('secret')), patch.dict(os.environ, {'FAKE_API_KEY': 'private-test-value'}):
+            result = models.call_claude('prompt', HERE, 1)
+        self.assertFalse(result['ok'])
+        self.assertEqual(result['error'], 'TimeoutError')
+        with patch.object(models, 'process', return_value=(1, 'private-test-value invalid json')), patch.dict(os.environ, {'FAKE_API_KEY': 'private-test-value'}):
+            result = models.call_claude('prompt', HERE, 1)
+        self.assertEqual(result['text'], 'private-test-value invalid json')
+        with patch.dict(os.environ, {'FAKE_API_KEY': 'private-test-value'}):
+            self.assertNotIn('private-test-value', redact(result['text']))
+        self.assertIsNone(result['tokens'])
+
+    def test_redact_environment_minimum_length(self):
+        text = 'VERDICT: agree\n1 true 12345678901 123456789012\nBearer'
+        with patch.dict(os.environ, {'TEST_KEY': '1', 'TEST_TOKEN': 'true',
+                                     'TEST_SECRET': 'Bearer', 'TEST_PASSWORD': '12345678901',
+                                     'TEST_CREDENTIAL': '123456789012'}, clear=True):
+            self.assertEqual(redact(text), 'VERDICT: agree\n1 true 12345678901 [REDACTED]\nBearer')
+
+    def test_failed_json_preserves_raw_without_tokens(self):
+        raw = '{"status":"SUCCESS","response":"VERDICT: agree","denied_actions":["write"],"usage":{"total_tokens":8}}'
+        with patch.object(models, 'process', return_value=(0, raw)) as call:
+            result = models.call_agy('read only', HERE, 1)
+        self.assertFalse(result['ok'])
+        self.assertEqual(result['text'], raw)
+        self.assertIsNone(result['tokens'])
+        call.assert_called_once()
+
+    def test_commands_and_stdin(self):
+        with patch.object(models, 'process', return_value=(0, '{"result":"VERDICT: confirmed"}')) as call:
+            self.assertTrue(models.call_claude('input', HERE, 5)['ok'])
+            self.assertEqual(call.call_args.args[0], ['bash', '-lc', 'env -u ANTHROPIC_API_KEY claude -p --output-format json --tools "" --no-session-persistence'])
+            self.assertEqual(call.call_args.args[3], 'input')
+        with patch.object(models, 'process', return_value=(0, '{"status":"SUCCESS","response":"VERDICT: agree"}')) as call:
+            self.assertTrue(models.call_agy("quote ' $(ignored)", HERE, 5)['ok'])
+            import shlex
+            argv = shlex.split(call.call_args.args[0][2])
+            self.assertEqual(argv, ['agy', '-p', "quote ' $(ignored)", '--output-format', 'json', '--print-timeout', '5s'])
+
+    def test_claude_empty_tools_argument_through_shell(self):
+        import shlex
+        from lib.common import process
+        with tempfile.TemporaryDirectory(dir=HERE, prefix='.test-') as temp:
+            executable = Path(temp) / 'claude'
+            executable.write_text(
+                '#!' + sys.executable + '\nimport json, os, sys\n'
+                'assert sys.argv[1:] == ["-p", "--output-format", "json", "--tools", "", "--no-session-persistence"]\n'
+                'assert "ANTHROPIC_API_KEY" not in os.environ\n'
+                'assert sys.stdin.read() == "input"\n'
+                'print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": "VERDICT: confirmed"}))\n')
+            executable.chmod(0o755)
+            def local_process(argv, cwd, timeout, prompt):
+                command = argv[2].replace(' claude ', ' ' + shlex.quote(str(executable)) + ' ', 1)
+                return process([*argv[:2], command], cwd, timeout, prompt)
+            with patch.object(models, 'process', side_effect=local_process), patch.dict(os.environ, {'ANTHROPIC_API_KEY': 'synthetic'}):
+                self.assertTrue(models.call_claude('input', HERE, 5)['ok'])
+
+
+if __name__ == '__main__':
+    unittest.main()

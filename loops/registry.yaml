@@ -1,0 +1,3 @@
+loops:
+  L1-pt-observe: {active: true, version: 0.1.0, expected_runs_per_7d: 7}
+  L0-weekly-review: {active: true, version: 0.1.0, expected_runs_per_7d: 1}
