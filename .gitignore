@@ -10,8 +10,6 @@
 *.key
 .DS_Store
 .polestar-native-goal-*.lock
-# 우분투에만 두고 git·GitHub에는 올리지 않는 파일(이름에 token/secret/credential 포함, 2026-10-13 결정)
-tokens.css
-kis_credentials.py
-2026-08-11-krx-secret-activation.md
-/experiments/pt-daily-publication-20260908/artifacts/token-recovery-20260928/
+# 우분투에만 두고 git·GitHub에는 올리지 않는 파일(기밀값 여부 미확정, 2026-10-13)
+/experiments/pt-daily-publication-20260908/artifacts/token-recovery-20260928/test_token_preflight.py
+/experiments/pt-daily-publication-20260908/artifacts/token-recovery-20260928/95-token-preflight.conf
