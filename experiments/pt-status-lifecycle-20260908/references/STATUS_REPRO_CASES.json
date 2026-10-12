@@ -1,0 +1,62 @@
+{
+  "schema": "paper_trader.status_lifecycle_review_cases.v1",
+  "purpose": "synthetic contract reproductions based on aggregate audit",
+  "cases": [
+    {
+      "name": "inactive_shadow_missing",
+      "feature": "shadow_recommendations",
+      "policy": "default_off",
+      "manually_executed": false,
+      "artifact_present": false,
+      "expected": "not_applicable_not_six_safety_failures"
+    },
+    {
+      "name": "active_missing_protection",
+      "feature": "shadow_recommendations",
+      "policy": "active",
+      "artifact_present": false,
+      "expected": "required_output_or_protection_failure"
+    },
+    {
+      "name": "manual_missing_protection",
+      "feature": "shadow_recommendations",
+      "policy": "default_off",
+      "manually_executed": true,
+      "artifact_present": true,
+      "protection_fields": null,
+      "expected": "blocked_not_safe_defaults"
+    },
+    {
+      "name": "different_attempts",
+      "last_valid_run_id": "2026-09-08T08:15:05.844659+00:00",
+      "last_valid_completed_at": "2026-09-08T08:31:56.832996+00:00",
+      "last_fail_at": "2026-09-08T18:15:03+09:00",
+      "latest_attempt_id": null,
+      "expected": "preserve_later_failure_and_prior_valid_result_separately"
+    },
+    {
+      "name": "registration_is_not_analysis",
+      "run_at": "2026-09-08T08:31:56.832996+00:00",
+      "updated_at": "2026-09-08T09:45:19+00:00",
+      "expected": "analysis_time_stays_original"
+    },
+    {
+      "name": "old_disabled_artifact",
+      "run_at": "2026-05-29T04:20:38.655089+00:00",
+      "candidate_count": 435,
+      "item_count": 10,
+      "expected": "historical_only_not_current_counts"
+    },
+    {
+      "name": "no_aggregation",
+      "queue_count": null,
+      "expected": "unknown_not_no_pending"
+    },
+    {
+      "name": "confirmed_zero",
+      "aggregation_status": "ok",
+      "queue_count": 0,
+      "expected": "no_pending"
+    }
+  ]
+}

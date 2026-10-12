@@ -1,0 +1,78 @@
+{
+  "phase": "implemented_deployed_observation_pending",
+  "summary": "CR018 3성향×2비교군 실제 시세 기반 모의운용 배포 완료. 333검사·독립 검토 통과. 실제 1세션·6조직·매수의도14·체결0, 중복 불변과 cycle 자동 연결 확인. 종료 판정은 비선택군 매수차단·후속청산에 연결. 실거래 비활성, 이후 자연 체결·투자 효과는 관측 대기.",
+  "artifact_refs": [
+    "RESEARCH_LEVELS_REVIEW_20260927.md",
+    "artifacts/research-levels-review-20260927-01/checks.json",
+    "artifacts/research-levels-review-20260927-01/source-before.json",
+    "artifacts/research-levels-review-20260927-01/source-after.json",
+    "RESEARCH_LEVELS_OPERATOR_ACCEPTANCE.json",
+    "paper-trader/docs/task-specs/2026-10-06-investment-loop.md",
+    "artifacts/investment-loop-20261006/before/manifest.json",
+    "artifacts/investment-loop-20261006/",
+    "INVESTMENT_LOOP_IMPLEMENTATION_20261006.md",
+    "artifacts/investment-loop-20261006/closure-verification-result.json",
+    "artifacts/investment-loop-20261006/closure-deployment.json",
+    "artifacts/investment-loop-20261006/post-cycle.json",
+    "artifacts/investment-loop-20261006/final-readback.json"
+  ],
+  "current_change": "CR018",
+  "updated_at": "2026-10-06T14:35:45.239704+00:00",
+  "current_step": "Observe later market sessions; review the fixed comparison when evidence matures. No live orders or automatic live transition.",
+  "previous_status": {
+    "phase": "implementation_complete",
+    "summary": "2026-09-27 소유자 요청의 단일 CR014/P2-A 로컬 검토 완료. Python29·renderer9통과, 확인한169파일 무변경 및 CR015~017보존. 범위 내 새 차단결함 미발견. 9월16일 operator 게시검증은 역사근거이며 현재운영·Chrome·수익성은 재검증하지 않았다.",
+    "artifact_refs": [
+      "RESEARCH_LEVELS_REVIEW_20260927.md",
+      "artifacts/research-levels-review-20260927-01/checks.json",
+      "artifacts/research-levels-review-20260927-01/source-before.json",
+      "artifacts/research-levels-review-20260927-01/source-after.json",
+      "RESEARCH_LEVELS_OPERATOR_ACCEPTANCE.json"
+    ]
+  },
+  "verification_state": {
+    "implementation": "verified",
+    "focused_tests": "333_passed",
+    "independent_review": "findings_fixed",
+    "deployment": "terminal-20261006-investment-loop-02",
+    "first_actual_input": "verified_one_session",
+    "existing_cycle_hook": "observed_exit_zero",
+    "acquisition": "200_planned_200_success_or_cache_no_collection_errors",
+    "publication_scope": "partial_explicit_subset_of_universe",
+    "prospective_fills": "awaiting_later_market_sessions",
+    "economic_effectiveness": "unproven",
+    "real_trading": false
+  },
+  "connection": {
+    "host": "172.31.255.10",
+    "port": 22,
+    "account": "clawd",
+    "observed_hostname": "ivarhem-XPS-8900",
+    "release": "/service/services/paper_trader_releases/terminal-20261006-investment-loop-02",
+    "ledger": "/service/state/paper_trader_terminal/terminal/fund-loop.sqlite3"
+  },
+  "development_handoff": {
+    "schema": "paper-trader.development-handoff.v1",
+    "authorization": "User approved the recommended arrangement: 추천안 진행해 줘",
+    "recordedAt": "2026-10-06T15:12:56.367204+00:00",
+    "coordinationThread": "01a11186-d1cd-74b4-88da-aa5f4893a02b",
+    "developmentHost": "ivarhem.asuscomm.com",
+    "sshPort": 2222,
+    "sshUser": "ivarhem",
+    "workspace": "/home/ivarhem/paper-trader-development",
+    "source": "/home/ivarhem/paper-trader-development/paper-trader",
+    "venv": "/home/ivarhem/paper-trader-development/.venv",
+    "macRole": "preserved reference and rollback source; no parallel product edits",
+    "writerPolicy": "one authorized development writer in the Ubuntu checkout; inspect active tasks and uncommitted changes before editing",
+    "baselineCommit": "905fe6fa3adfc99a715c3b0d90e40cb3fb0cec75",
+    "verification": "handoff/ubuntu-verification.json",
+    "productionRelease": "/service/services/paper_trader_releases/terminal-20261006-investment-loop-02",
+    "productionChanged": false,
+    "deploymentAuthorized": false,
+    "realTradingAuthorized": false,
+    "oldSessionMessaged": false,
+    "oldSessionInterrupted": false,
+    "enforcedWriterLock": false,
+    "historicalNorthStarOwnerModified": false
+  }
+}

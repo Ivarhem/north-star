@@ -1,0 +1,91 @@
+{
+  "observed_at": "2026-10-06T13:31:40.311443+00:00",
+  "service": "inactive",
+  "execution": {
+    "execution_id": "20807439ac6740feae180b5b0ce3733a",
+    "state": "partial",
+    "semantic_status": "partial",
+    "started_at": "2026-10-06T13:26:21.730078+00:00",
+    "completed_at": "2026-10-06T13:31:38.966073+00:00",
+    "cleanup_verified": true,
+    "lock_released": true,
+    "returncode": 0
+  },
+  "scopes": {
+    "recommendations": {
+      "state": "partial",
+      "records": 10,
+      "expired_count": 0,
+      "attempt": {
+        "run_id": "20807439ac6740feae180b5b0ce3733a",
+        "outcome": "partial",
+        "excluded_reasons": [
+          "liquidity_below_policy",
+          "price_risk_limit",
+          "recommendation_not_eligible",
+          "selection_nonpositive_trend"
+        ],
+        "eligible_count": 10
+      },
+      "published_at": "2026-10-06T13:31:22.097614+00:00",
+      "coverage": {
+        "success": 200,
+        "network_requested": 200,
+        "failed": 0,
+        "deferred": 0,
+        "request_reasons": {},
+        "source_days": [
+          "2026-10-06"
+        ]
+      }
+    },
+    "issues": {
+      "state": "expired",
+      "records": 299,
+      "expired_count": 299,
+      "attempt": {
+        "run_id": "20807439ac6740feae180b5b0ce3733a",
+        "outcome": "expired_before_publication",
+        "excluded_reasons": [
+          "expired"
+        ],
+        "eligible_count": 294
+      },
+      "published_at": "2026-10-01T08:14:58.403166+00:00",
+      "coverage": {
+        "success": 200,
+        "network_requested": 200,
+        "failed": 0,
+        "deferred": 0,
+        "request_reasons": {},
+        "source_days": [
+          "2026-10-01"
+        ]
+      }
+    },
+    "gainers": {
+      "state": "partial",
+      "records": 5,
+      "expired_count": 0,
+      "attempt": {
+        "run_id": "20807439ac6740feae180b5b0ce3733a",
+        "outcome": "partial",
+        "excluded_reasons": [
+          "price_risk_limit"
+        ],
+        "eligible_count": 5
+      },
+      "published_at": "2026-10-06T13:31:22.931050+00:00",
+      "coverage": {
+        "success": 200,
+        "network_requested": 200,
+        "failed": 0,
+        "deferred": 0,
+        "request_reasons": {},
+        "source_days": [
+          "2026-10-06"
+        ]
+      }
+    }
+  }
+}

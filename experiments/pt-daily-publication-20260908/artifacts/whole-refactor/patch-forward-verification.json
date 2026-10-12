@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "source_files": 43,
+  "all_source_hashes_match": true,
+  "all_retired_paths_absent": true,
+  "patch_sha256": "952dd922d92124c6b1644db9d3097957e20f125e5443d27b71e415d993e1d2af"
+}

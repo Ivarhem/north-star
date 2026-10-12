@@ -1,0 +1,256 @@
+{
+  "at": "2026-09-10T06:17:39.390971+00:00",
+  "tested_manifest_sha256": "d6b64e12c8a66eccd3d03703da4e9f260c2ede4d385c1c230c0afab4400be976",
+  "browser_checks_passed": 20,
+  "node_tests_passed": 48,
+  "mac_http_tests_passed": 2,
+  "full_render_comparisons_passed": 16,
+  "visual_acceptance_passed": true,
+  "reviewers": [
+    "root",
+    "ui_review"
+  ],
+  "synthetic_only": true,
+  "production_records_exported": false,
+  "geometry": [
+    {
+      "name": "1440-compact-layout",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentHeight": 1212,
+      "screen": {
+        "x": 24,
+        "y": 162.390625,
+        "width": 1377,
+        "height": 954.40625,
+        "bottom": 1116.796875,
+        "right": 1401
+      },
+      "summary": {
+        "x": 24,
+        "y": 210.78125,
+        "width": 1377,
+        "height": 289.90625,
+        "bottom": 500.6875,
+        "right": 1401
+      },
+      "cta": {
+        "x": 45,
+        "y": 378.296875,
+        "width": 135.796875,
+        "height": 44.390625,
+        "bottom": 422.6875,
+        "right": 180.796875
+      },
+      "tileScopes": [
+        "issues",
+        "gainers"
+      ],
+      "tiles": [
+        {
+          "x": 24,
+          "y": 516.6875,
+          "width": 680.5,
+          "height": 259.515625,
+          "bottom": 776.203125,
+          "right": 704.5
+        },
+        {
+          "x": 720.5,
+          "y": 516.6875,
+          "width": 680.5,
+          "height": 259.515625,
+          "bottom": 776.203125,
+          "right": 1401
+        }
+      ],
+      "tileCardCount": 0,
+      "sections": [
+        {
+          "scope": "issues",
+          "x": 24,
+          "y": 800.203125,
+          "width": 1377,
+          "height": 316.59375,
+          "bottom": 1116.796875,
+          "right": 1401
+        }
+      ],
+      "cards": [
+        {
+          "x": 24,
+          "y": 881.9375,
+          "width": 448.328125,
+          "height": 234.859375,
+          "bottom": 1116.796875,
+          "right": 472.328125
+        },
+        {
+          "x": 488.328125,
+          "y": 881.9375,
+          "width": 448.328125,
+          "height": 234.859375,
+          "bottom": 1116.796875,
+          "right": 936.65625
+        },
+        {
+          "x": 952.65625,
+          "y": 881.9375,
+          "width": 448.34375,
+          "height": 234.859375,
+          "bottom": 1116.796875,
+          "right": 1401
+        }
+      ],
+      "excerpts": [
+        {
+          "height": 59.375,
+          "lineHeight": 29.7
+        },
+        {
+          "height": 26.390625,
+          "lineHeight": 26.4
+        },
+        {
+          "height": 59.375,
+          "lineHeight": 29.7
+        },
+        {
+          "height": 26.390625,
+          "lineHeight": 26.4
+        },
+        {
+          "height": 59.375,
+          "lineHeight": 29.7
+        },
+        {
+          "height": 26.390625,
+          "lineHeight": 26.4
+        }
+      ]
+    },
+    {
+      "name": "390-compact-layout",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentHeight": 2005,
+      "screen": {
+        "x": 16,
+        "y": 220.125,
+        "width": 358,
+        "height": 1691.015625,
+        "bottom": 1911.140625,
+        "right": 374
+      },
+      "summary": {
+        "x": 16,
+        "y": 264.3125,
+        "width": 358,
+        "height": 303.359375,
+        "bottom": 567.671875,
+        "right": 374
+      },
+      "cta": {
+        "x": 33,
+        "y": 449.28125,
+        "width": 324,
+        "height": 44.390625,
+        "bottom": 493.671875,
+        "right": 357
+      },
+      "tileScopes": [
+        "issues",
+        "gainers"
+      ],
+      "tiles": [
+        {
+          "x": 16,
+          "y": 583.671875,
+          "width": 358,
+          "height": 246.578125,
+          "bottom": 830.25,
+          "right": 374
+        },
+        {
+          "x": 16,
+          "y": 846.25,
+          "width": 358,
+          "height": 246.578125,
+          "bottom": 1092.828125,
+          "right": 374
+        }
+      ],
+      "tileCardCount": 0,
+      "sections": [
+        {
+          "scope": "issues",
+          "x": 16,
+          "y": 1116.828125,
+          "width": 358,
+          "height": 794.3125,
+          "bottom": 1911.140625,
+          "right": 374
+        }
+      ],
+      "cards": [
+        {
+          "x": 16,
+          "y": 1198.5625,
+          "width": 358,
+          "height": 226.859375,
+          "bottom": 1425.421875,
+          "right": 374
+        },
+        {
+          "x": 16,
+          "y": 1441.421875,
+          "width": 358,
+          "height": 226.859375,
+          "bottom": 1668.28125,
+          "right": 374
+        },
+        {
+          "x": 16,
+          "y": 1684.28125,
+          "width": 358,
+          "height": 226.859375,
+          "bottom": 1911.140625,
+          "right": 374
+        }
+      ],
+      "excerpts": [
+        {
+          "height": 59.375,
+          "lineHeight": 29.7
+        },
+        {
+          "height": 26.390625,
+          "lineHeight": 26.4
+        },
+        {
+          "height": 59.375,
+          "lineHeight": 29.7
+        },
+        {
+          "height": 26.390625,
+          "lineHeight": 26.4
+        },
+        {
+          "height": 59.375,
+          "lineHeight": 29.7
+        },
+        {
+          "height": 26.390625,
+          "lineHeight": 26.4
+        }
+      ]
+    }
+  ],
+  "production_deployed": false,
+  "ubuntu_candidate_staged": false,
+  "deployment_blocker": "Automatic approval review rejected source and deploy-script SSH staging; requested explicit payload and destination approval."
+}

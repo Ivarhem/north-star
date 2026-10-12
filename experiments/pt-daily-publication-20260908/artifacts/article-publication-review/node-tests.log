@@ -1,0 +1,618 @@
+✔ actual producer subset renders one article, excludes two and separates unverified prices (76.471667ms)
+✖ expired pointer is unavailable, not normal zero; partial history retains excluded records (40.552042ms)
+✔ canonical scopes replace duplicate visible controls while legacy shortcuts still select (88.738334ms)
+✔ normal global status is compact but one disclosure retains original clocks and per-result evidence (16.958792ms)
+✔ dirty market explains generic zero and one retained card; independent scenarios preserve exact expectations (68.241084ms)
+✔ Korean technical facts, source times, counters, root-path and read-only fetch (14.675416ms)
+✔ rich UI fixture retains all six records, units, sources, formulas and exact raw data (31.463541ms)
+✔ related analysis return preserves explicit market, ticker and scope (28.659958ms)
+✖ explicit market filter does not infer market from a ticker (19.371542ms)
+✔ first fetch failure exposes a retry control without fake success (4.298292ms)
+✔ three scopes connect and exact symbol filtering excludes substring matches (15.467875ms)
+✖ untrusted title URL correction note render as text, never HTML (17.289917ms)
+✔ failed HTTP keeps displayed results and explicit stale warning (11.886375ms)
+✔ failed stage, partial scope and not-run have distinct messages (26.184292ms)
+✔ history control requests immutable snapshot using encoded query (12.17475ms)
+✖ research-only and original vs retrospective rationale are explicitly separated (17.322208ms)
+✖ stale observations and metadata conflicts remain explicit and safe (13.094917ms)
+✔ collapsed card uses actual compact observations, Korean labels and retained contrary evidence (8.068125ms)
+✔ native labelled details retain all evidence, exact timestamps, precision and raw fields (5.009459ms)
+✖ known instants use Asia/Seoul, retain subsecond originals, and distinguish date-only and naive time (7.205709ms)
+✖ missing observations and publication limits remain visible without invented values (11.601375ms)
+✖ collapsed research badge and exclusion remain visible with every original reason in details (16.018792ms)
+✔ stale no-op last-good and three scope usability stay above disclosures (17.264375ms)
+✔ new valid zero scope hides previous recommendation cards and preserves its identity (15.19125ms)
+✔ retained category exposes original identity and limitation independently (17.435375ms)
+✔ explicit dark title and ticker colors exceed 4.5 contrast by declared CSS, not visual QA (11.281708ms)
+✔ browser inPage evaluates selectors with quotes as arguments, not nested literals (10.137459ms)
+✔ browser resetScenario navigates to a new document, awaits render and resets request fixtures (3.7775ms)
+✔ four groups expose every original tab and detail, with one canonical panel (6.07175ms)
+✔ three visible scopes route to evidence and group return keeps destination (2.495208ms)
+✔ worker cadence is not evidence for scheduled execution; absent counts remain unknown (2.25925ms)
+✔ empty performance folds missing KPIs; rich data opens them; operator choice retained on repeat (3.242416ms)
+✔ failed endpoints settle, preserve valid cached input and expose retry; ordinary navigation reuses data (3.402792ms)
+✔ both failed API and failed static snapshot reject, not silently become empty success (1.918958ms)
+✔ table headers and localized scroll have meaningful accessible names (1.753833ms)
+✔ performance price preserves decimal precision, declared unit and unknown vs zero (45.510458ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 28
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 749.060083
+
+✖ failing tests:
+
+test at paper-trader/tests/test_article_publication_ui.mjs:24:1
+✖ expired pointer is unavailable, not normal zero; partial history retains excluded records (40.552042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 3
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_article_publication_ui.mjs:33:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at paper-trader/tests/test_investment_evidence_ui.mjs:105:1
+✖ explicit market filter does not infer market from a ticker (19.371542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_investment_evidence_ui.mjs:108:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at paper-trader/tests/test_investment_evidence_ui.mjs:123:1
+✖ untrusted title URL correction note render as text, never HTML (17.289917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_investment_evidence_ui.mjs:129:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at paper-trader/tests/test_investment_evidence_ui.mjs:147:1
+✖ research-only and original vs retrospective rationale are explicitly separated (17.322208ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /연구 관찰 전용 · 승인 추천 아님/. Input:
+  
+  '현재 기준 유효 자료 · 기존 분석 재사용현재 자료 유효 · 생성 당시 전체 완료본 보존처리량·자료 상태·원본 시각급등 관측: 유효 · 시장 이슈: 유효 · 추천 근거: 유효마지막 유효 성공 2026.09.08 21:00 KST추천 근거 generation eb7fa62ab4cd1a12ea2e0963d69fe54c380ac8674f72af0f8ea860feff2680e6 · 실행 미확인 · 게시 2026-09-08T12:00:00+00:00 · 분석 2026-09-08T12:00:00+00:00현재 기준 유효 자료 · 기존 분석 재사용최근 시도 2026-09-08T12:00:00+00:00 · 마지막 실제 유효 성공 2026-09-08T12:00:00+00:00자료 처리: checked_no_change · 오늘 사용 가능: 예표시 분석 생성 2026-09-08T12:00:00+00:00 · 생성 당시 전체 완료본 · 현재 유효이번 처리: 신규 출처 0 · 신규 분석 0 · 재사용 6 · 변경 0 · 0.006346초 · 모델 0회 / 0토큰급등 관측: 오늘 유효한 입력 확보 · 2건 / 2026-09-08T12:00:00+00:00 / fresh시장 이슈: 오늘 유효한 입력 확보 · 1건 / 2026-09-08T12:00:00+00:00 / fresh · 1건 / 2026-09-08T12:00:00+00:00 / fresh추천 근거: 오늘 유효한 입력 확보 · 1건 / 2026-09-08T01:00:00+00:00 / fresh추천 근거시장 이슈급등 관측명시된 시장 전체 시장한국미국시장 미확인정확한 티커 상태 새로 확인변경 이력 최근 정상 결과2026.09.08 21:00 KST · 완료현재 자료를 바탕으로 한 관측·해석입니다. 뒤늦게 알려진 사실과 급등 설명은 추천 당시 근거 또는 예측 성과로 사용하지 않습니다.합성 기업 A005930.KS기존 추천 목록 · 승인 아님/미확인차단/제외 사유 미제공자료 기준 2026.09.08 21:00 KST추천 시각 2026.09.08 10:00 KST분석 시각 2026.09.08 21:00 KST핵심 관측가격 71,000 통화 미확인MFI: 84CMF: -0.15해석기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.반대·약화 근거뉴스 방향(부정적)과 관측 등락(9.4%)이 상충합니다.약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)재검토 조건다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공전체 근거·지표 계산식·원본 시각합성 기업 A · 005930.KS기존 gate/제외 사유gate/제외 사유 입력 미제공추천 근거 · 개정 1 · 자료 기준 2026-09-08T12:00:00+00:00최초 관측 2026-09-08T12:00:00+00:00 · 수락 2026-09-08T12:00:00+00:00 · 분석 2026-09-08T12:00:00+00:00자료 종류 intraday_price · 시장 KR · 거래일 미확인 · 원본 2026-09-08T12:00:00+00:00 (second) · 수집 미확인원본 추천 시각 2026-09-08T01:00:00+00:00 · 기존 판정 watch · 승인 가능 아니오/미확인최초 수락 사유 (2026-09-08T12:00:00+00:00): 합성 기존 gated 관찰 사유최초 수집 정보집합을 보존합니다. 추천 당시 알려졌음을 독립 검증한 정보집합은 아닙니다.관측 사실가격 71000 · 기준 2026-09-08T12:00:00+00:00가격 자료 경로: 기존 recommendation_agent의 사전 계산 가격기술/가격은 현재 수집한 upstream 추천 입력입니다. 추천 당시 이용가능 여부는 독립 검증되지 않았으며 사전 성과 근거로 사용하지 않습니다.실제 기술 관측ATR 비율: 5.3% · 14 거래일 단순 TR 평균 / 현재 종가 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context방향 강도 (upstream adx14): 26.2 · 14 거래일 DI의 단일 DX; Wilder ADX 아님 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_contextMFI: 84 · 14 거래일 양/음 typical-price 거래대금 비율 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_contextCMF: -0.15 · 20 거래일 종가 위치 가중 거래량 / 총거래량 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context5일 수익률: 12.5% · 5 거래일 전 종가 대비 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context20일 수익률: 22% · 20 거래일 전 종가 대비 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context거래량 배율: 2.3배 · 당일 / 당일 제외 직전 20 거래일 평균 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context해석과 기업 연결해석: 기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 trade_eligible와 gate 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.기업 연결 근거: 005930.KS / upstream affected_symbols, 005930.KS / upstream members (연관, 인과 미확인)기업 연결 근거: 005930.KS / upstream mentioned_symbols (연관, 인과 미확인)반대·약화 근거가격·거래량 지표는 상관된 보조 관측이며 독립 투표가 아닙니다. 거래량만으로 기관 매수를 추정하지 않습니다.약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)약화 관측: CMF 0 아래 전환 여부 조건에 해당 (현재 -0.15)약화 관측: ATR 비율 5% 이상 변동성 확대 여부 조건에 해당 (현재 5.3)뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.아직 모르는 점절대 거래량 미제공가격 원문 링크/공급자 입력 미제공재검토 조건다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)다음 일봉에서 ATR 비율 5% 이상 변동성 확대 여부 재확인 (현재 5.3)연관 이슈: 합성 공급 차질연관 이슈: 합성 공급 차질현재 추천 상세로 이동출처와 시점 (1)합성 기업 공급 차질 발표발표시각 있는 자료 · 발표 2026-09-08T10:00:00+00:00 · 최초 관측 2026-09-08T12:00:00+00:00 · 수락 2026-09-08T12:00:00+00:00 · 개정 1src_3a38eb5e56ca262e7a41c89b · 원본 ID synthetic-news-1생산자별 ID/개정: synthetic-news-1 / 1, synthetic-news-1 / 1수집된 기사 제목/요약입니다. 원문 사실·종목별 영향은 독립 검증되지 않았습니다.추천 후 수집/발표: 사후 맥락감사용 전체 필드 (원본 값·정밀도 유지){\n' +
+    '  "record": {\n' +
+    '    "accepted_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "action": "watch",\n' +
+    '    "analysis_completed_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "analysis_generated_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "analysis_started_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '    "candidate_observed_at": null,\n' +
+    '    "cause_status": "not_applicable",\n' +
+    '    "change_pct": null,\n' +
+    '    "data_timing": null,\n' +
+    '    "facts": [\n' +
+    '      "가격 71000 · 기준 2026-09-08T12:00:00+00:00",\n' +
+    '      "가격 자료 경로: 기존 recommendation_agent의 사전 계산 가격",\n' +
+    '      "기술/가격은 현재 수집한 upstream 추천 입력입니다. 추천 당시 이용가능 여부는 독립 검증되지 않았으며 사전 성과 근거로 사용하지 않습니다."\n' +
+    '    ],\n' +
+    '    "first_seen_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "gate_reasons": [],\n' +
+    '    "id": "rec_72390b6ea8c7d0b068c5e868",\n' +
+    '    "interpretation": "해석: 기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 trade_eligible와 gate 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.",\n' +
+    '    "issue_links": [\n' +
+    '      {\n' +
+    '        "basis": [\n' +
+    '          {\n' +
+    '            "basis": "affected_symbols",\n' +
+    '            "symbol": "005930.KS"\n' +
+    '          },\n' +
+    '          {\n' +
+    '            "basis": "members",\n' +
+    '            "symbol": "005930.KS"\n' +
+    '          }\n' +
+    '        ],\n' +
+    '        "issue_id": "issue_36340ccac7d80c825fe216bd",\n' +
+    '        "relationship": "upstream_company_association_not_causation"\n' +
+    '      },\n' +
+    '      {\n' +
+    '        "basis": [\n' +
+    '          {\n' +
+    '            "basis": "mentioned_symbols",\n' +
+    '            "symbol": "005930.KS"\n' +
+    '          }\n' +
+    '        ],\n' +
+    '        "issue_id": "issue_01ac2b494d6b864bba99afef",\n' +
+    '        "relationship": "upstream_company_association_not_causation"\n' +
+    '      }\n' +
+    '    ],\n' +
+    '    "local_first_recorded_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "market": "KR",\n' +
+    '    "name": "합성 기업 A",\n' +
+    '    "obv_trend": null,\n' +
+    '    "opposing_evidence": [\n' +
+    '      "가격·거래량 지표는 상관된 보조 관측이며 독립 투표가 아닙니다. 거래량만으로 기관 매수를 추정하지 않습니다.",\n' +
+    '      "약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)",\n' +
+    '      "약화 관측: CMF 0 아래 전환 여부 조건에 해당 (현재 -0.15)",\n' +
+    '      "약화 관측: ATR 비율 5% 이상 변동성 확대 여부 조건에 해당 (현재 5.3)",\n' +
+    '      "뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.",\n' +
+    '      "뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다."\n' +
+    '    ],\n' +
+    '    "original_rationale": {\n' +
+    '      "first_accepted_at": "2026-09-08T12:00:00+00:00",\n' +
+    '      "information_set_status": "first_collected_context_not_verified_recommendation_time_information",\n' +
+    '      "pre_event_performance_eligible": false,\n' +
+    '      "reason": "합성 기존 gated 관찰 사유",\n' +
+    '      "recommended_at": "2026-09-08T01:00:00+00:00",\n' +
+    '      "source_ids": [\n' +
+    '        "src_3a38eb5e56ca262e7a41c89b"\n' +
+    '      ],\n' +
+    '      "source_revisions": {\n' +
+    '        "src_3a38eb5e56ca262e7a41c89b": 1\n' +
+    '      },\n' +
+    '      "technical_observations": [\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "atr14_pct",\n' +
+    '          "label": "ATR 비율",\n' +
+    '          "period_and_basis": "14 거래일 단순 TR 평균 / 현재 종가",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "%",\n' +
+    '          "value": 5.3\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "adx14",\n' +
+    '          "label": "방향 강도 (upstream adx14)",\n' +
+    '          "period_and_basis": "14 거래일 DI의 단일 DX; Wilder ADX 아님",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "",\n' +
+    '          "value": 26.2\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "mfi14",\n' +
+    '          "label": "MFI",\n' +
+    '          "period_and_basis": "14 거래일 양/음 typical-price 거래대금 비율",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "",\n' +
+    '          "value": 84\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "cmf20",\n' +
+    '          "label": "CMF",\n' +
+    '          "period_and_basis": "20 거래일 종가 위치 가중 거래량 / 총거래량",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "",\n' +
+    '          "value": -0.15\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "return_5d_pct",\n' +
+    '          "label": "5일 수익률",\n' +
+    '          "period_and_basis": "5 거래일 전 종가 대비",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "%",\n' +
+    '          "value": 12.5\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "return_20d_pct",\n' +
+    '          "label": "20일 수익률",\n' +
+    '          "period_and_basis": "20 거래일 전 종가 대비",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "%",\n' +
+    '          "value": 22\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "volume_surge_vs_20d",\n' +
+    '          "label": "거래량 배율",\n' +
+    '          "period_and_basis": "당일 / 당일 제외 직전 20 거래일 평균",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "배",\n' +
+    '          "value": 2.3\n' +
+    '        }\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    "pre_event_performance_eligible": false,\n' +
+    '    "price": 71000,\n' +
+    '    "rationale_status": "first_accepted",\n' +
+    '    "reason": "합성 기존 gated 관찰 사유",\n' +
+    '    "recommendation_history_id": "42",\n' +
+    '    "recommended_at": "2026-09-08T01:00:00+00:00",\n' +
+    '    "reconsideration": [\n' +
+    '      "다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)",\n' +
+    '      "다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)",\n' +
+    '      "다음 일봉에서 ATR 비율 5% 이상 변동성 확대 여부 재확인 (현재 5.3)"\n' +
+    '    ],\n' +
+    '    "record_kind": "recommendation",\n' +
+    '    "revision": 1,\n' +
+    '    "risk_summary": null,\n' +
+    '    "scope": "recommendations",\n' +
+    '    "source": null,\n' +
+    '    "source_ids": [\n' +
+    '      "src_3a38eb5e56ca262e7a41c89b"\n' +
+    '    ],\n' +
+    '    "source_revisions": {\n' +
+    '      "src_3a38eb5e56ca262e7a41c89b": 1\n' +
+    '    },\n' +
+    '    "source_time": {\n' +
+    '      "content_hash": null,\n' +
+    '      "exchange": null,\n' +
+    '      "exchange_timezone": null,\n' +
+    '      "fetched_at": null,\n' +
+    '      "first_collected_at": null,\n' +
+    '      "market": "KR",\n' +
+    '      "modified_at": null,\n' +
+    '      "precision": "second",\n' +
+    '      "provider_value": "2026-09-08T12:00:00+00:00",\n' +
+    '      "published_at": null,\n' +
+    '      "session": null,\n' +
+    '      "session_final": null,\n' +
+    '      "source_id": null,\n' +
+    '      "source_kind": "intraday_price",\n' +
+    '      "source_ref": null,\n' +
+    '      "supersedes": null,\n' +
+    '      "trading_date": null,\n' +
+    '      "validity_contract": {\n' +
+    '        "max_age_seconds": 43200,\n' +
+    '        "source_ref": "https://example.invalid/fixture-contract",\n' +
+    '        "version": "synthetic-v1"\n' +
+    '      }\n' +
+    '    },\n' +
+    '    "stored_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "symbol": "0'... 8426 more characters
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_investment_evidence_ui.mjs:152:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '현재 기준 유효 자료 · 기존 분석 재사용현재 자료 유효 · 생성 당시 전체 완료본 보존처리량·자료 상태·원본 시각급등 관측: 유효 · 시장 이슈: 유효 · 추천 근거: 유효마지막 유효 성공 2026.09.08 21:00 KST추천 근거 generation eb7fa62ab4cd1a12ea2e0963d69fe54c380ac8674f72af0f8ea860feff2680e6 · 실행 미확인 · 게시 2026-09-08T12:00:00+00:00 · 분석 2026-09-08T12:00:00+00:00현재 기준 유효 자료 · 기존 분석 재사용최근 시도 2026-09-08T12:00:00+00:00 · 마지막 실제 유효 성공 2026-09-08T12:00:00+00:00자료 처리: checked_no_change · 오늘 사용 가능: 예표시 분석 생성 2026-09-08T12:00:00+00:00 · 생성 당시 전체 완료본 · 현재 유효이번 처리: 신규 출처 0 · 신규 분석 0 · 재사용 6 · 변경 0 · 0.006346초 · 모델 0회 / 0토큰급등 관측: 오늘 유효한 입력 확보 · 2건 / 2026-09-08T12:00:00+00:00 / fresh시장 이슈: 오늘 유효한 입력 확보 · 1건 / 2026-09-08T12:00:00+00:00 / fresh · 1건 / 2026-09-08T12:00:00+00:00 / fresh추천 근거: 오늘 유효한 입력 확보 · 1건 / 2026-09-08T01:00:00+00:00 / fresh추천 근거시장 이슈급등 관측명시된 시장 전체 시장한국미국시장 미확인정확한 티커 상태 새로 확인변경 이력 최근 정상 결과2026.09.08 21:00 KST · 완료현재 자료를 바탕으로 한 관측·해석입니다. 뒤늦게 알려진 사실과 급등 설명은 추천 당시 근거 또는 예측 성과로 사용하지 않습니다.합성 기업 A005930.KS기존 추천 목록 · 승인 아님/미확인차단/제외 사유 미제공자료 기준 2026.09.08 21:00 KST추천 시각 2026.09.08 10:00 KST분석 시각 2026.09.08 21:00 KST핵심 관측가격 71,000 통화 미확인MFI: 84CMF: -0.15해석기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.반대·약화 근거뉴스 방향(부정적)과 관측 등락(9.4%)이 상충합니다.약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)재검토 조건다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공전체 근거·지표 계산식·원본 시각합성 기업 A · 005930.KS기존 gate/제외 사유gate/제외 사유 입력 미제공추천 근거 · 개정 1 · 자료 기준 2026-09-08T12:00:00+00:00최초 관측 2026-09-08T12:00:00+00:00 · 수락 2026-09-08T12:00:00+00:00 · 분석 2026-09-08T12:00:00+00:00자료 종류 intraday_price · 시장 KR · 거래일 미확인 · 원본 2026-09-08T12:00:00+00:00 (second) · 수집 미확인원본 추천 시각 2026-09-08T01:00:00+00:00 · 기존 판정 watch · 승인 가능 아니오/미확인최초 수락 사유 (2026-09-08T12:00:00+00:00): 합성 기존 gated 관찰 사유최초 수집 정보집합을 보존합니다. 추천 당시 알려졌음을 독립 검증한 정보집합은 아닙니다.관측 사실가격 71000 · 기준 2026-09-08T12:00:00+00:00가격 자료 경로: 기존 recommendation_agent의 사전 계산 가격기술/가격은 현재 수집한 upstream 추천 입력입니다. 추천 당시 이용가능 여부는 독립 검증되지 않았으며 사전 성과 근거로 사용하지 않습니다.실제 기술 관측ATR 비율: 5.3% · 14 거래일 단순 TR 평균 / 현재 종가 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context방향 강도 (upstream adx14): 26.2 · 14 거래일 DI의 단일 DX; Wilder ADX 아님 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_contextMFI: 84 · 14 거래일 양/음 typical-price 거래대금 비율 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_contextCMF: -0.15 · 20 거래일 종가 위치 가중 거래량 / 총거래량 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context5일 수익률: 12.5% · 5 거래일 전 종가 대비 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context20일 수익률: 22% · 20 거래일 전 종가 대비 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context거래량 배율: 2.3배 · 당일 / 당일 제외 직전 20 거래일 평균 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context해석과 기업 연결해석: 기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 trade_eligible와 gate 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.기업 연결 근거: 005930.KS / upstream affected_symbols, 005930.KS / upstream members (연관, 인과 미확인)기업 연결 근거: 005930.KS / upstream mentioned_symbols (연관, 인과 미확인)반대·약화 근거가격·거래량 지표는 상관된 보조 관측이며 독립 투표가 아닙니다. 거래량만으로 기관 매수를 추정하지 않습니다.약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)약화 관측: CMF 0 아래 전환 여부 조건에 해당 (현재 -0.15)약화 관측: ATR 비율 5% 이상 변동성 확대 여부 조건에 해당 (현재 5.3)뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.아직 모르는 점절대 거래량 미제공가격 원문 링크/공급자 입력 미제공재검토 조건다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)다음 일봉에서 ATR 비율 5% 이상 변동성 확대 여부 재확인 (현재 5.3)연관 이슈: 합성 공급 차질연관 이슈: 합성 공급 차질현재 추천 상세로 이동출처와 시점 (1)합성 기업 공급 차질 발표발표시각 있는 자료 · 발표 2026-09-08T10:00:00+00:00 · 최초 관측 2026-09-08T12:00:00+00:00 · 수락 2026-09-08T12:00:00+00:00 · 개정 1src_3a38eb5e56ca262e7a41c89b · 원본 ID synthetic-news-1생산자별 ID/개정: synthetic-news-1 / 1, synthetic-news-1 / 1수집된 기사 제목/요약입니다. 원문 사실·종목별 영향은 독립 검증되지 않았습니다.추천 후 수집/발표: 사후 맥락감사용 전체 필드 (원본 값·정밀도 유지){\n  "record": {\n    "accepted_at": "2026-09-08T12:00:00+00:00",\n    "action": "watch",\n    "analysis_completed_at": "2026-09-08T12:00:00+00:00",\n    "analysis_generated_at": "2026-09-08T12:00:00+00:00",\n    "analysis_started_at": "2026-09-08T12:00:00+00:00",\n    "as_of": "2026-09-08T12:00:00+00:00",\n    "candidate_observed_at": null,\n    "cause_status": "not_applicable",\n    "change_pct": null,\n    "data_timing": null,\n    "facts": [\n      "가격 71000 · 기준 2026-09-08T12:00:00+00:00",\n      "가격 자료 경로: 기존 recommendation_agent의 사전 계산 가격",\n      "기술/가격은 현재 수집한 upstream 추천 입력입니다. 추천 당시 이용가능 여부는 독립 검증되지 않았으며 사전 성과 근거로 사용하지 않습니다."\n    ],\n    "first_seen_at": "2026-09-08T12:00:00+00:00",\n    "gate_reasons": [],\n    "id": "rec_72390b6ea8c7d0b068c5e868",\n    "interpretation": "해석: 기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 trade_eligible와 gate 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.",\n    "issue_links": [\n      {\n        "basis": [\n          {\n            "basis": "affected_symbols",\n            "symbol": "005930.KS"\n          },\n          {\n            "basis": "members",\n            "symbol": "005930.KS"\n          }\n        ],\n        "issue_id": "issue_36340ccac7d80c825fe216bd",\n        "relationship": "upstream_company_association_not_causation"\n      },\n      {\n        "basis": [\n          {\n            "basis": "mentioned_symbols",\n            "symbol": "005930.KS"\n          }\n        ],\n        "issue_id": "issue_01ac2b494d6b864bba99afef",\n        "relationship": "upstream_company_association_not_causation"\n      }\n    ],\n    "local_first_recorded_at": "2026-09-08T12:00:00+00:00",\n    "market": "KR",\n    "name": "합성 기업 A",\n    "obv_trend": null,\n    "opposing_evidence": [\n      "가격·거래량 지표는 상관된 보조 관측이며 독립 투표가 아닙니다. 거래량만으로 기관 매수를 추정하지 않습니다.",\n      "약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)",\n      "약화 관측: CMF 0 아래 전환 여부 조건에 해당 (현재 -0.15)",\n      "약화 관측: ATR 비율 5% 이상 변동성 확대 여부 조건에 해당 (현재 5.3)",\n      "뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.",\n      "뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다."\n    ],\n    "original_rationale": {\n      "first_accepted_at": "2026-09-08T12:00:00+00:00",\n      "information_set_status": "first_collected_context_not_verified_recommendation_time_information",\n      "pre_event_performance_eligible": false,\n      "reason": "합성 기존 gated 관찰 사유",\n      "recommended_at": "2026-09-08T01:00:00+00:00",\n      "source_ids": [\n        "src_3a38eb5e56ca262e7a41c89b"\n      ],\n      "source_revisions": {\n        "src_3a38eb5e56ca262e7a41c89b": 1\n      },\n      "technical_observations": [\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "atr14_pct",\n          "label": "ATR 비율",\n          "period_and_basis": "14 거래일 단순 TR 평균 / 현재 종가",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "%",\n          "value": 5.3\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "adx14",\n          "label": "방향 강도 (upstream adx14)",\n          "period_and_basis": "14 거래일 DI의 단일 DX; Wilder ADX 아님",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "",\n          "value": 26.2\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "mfi14",\n          "label": "MFI",\n          "period_and_basis": "14 거래일 양/음 typical-price 거래대금 비율",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "",\n          "value": 84\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "cmf20",\n          "label": "CMF",\n          "period_and_basis": "20 거래일 종가 위치 가중 거래량 / 총거래량",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "",\n          "value": -0.15\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "return_5d_pct",\n          "label": "5일 수익률",\n          "period_and_basis": "5 거래일 전 종가 대비",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "%",\n          "value": 12.5\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "return_20d_pct",\n          "label": "20일 수익률",\n          "period_and_basis": "20 거래일 전 종가 대비",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "%",\n          "value": 22\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "volume_surge_vs_20d",\n          "label": "거래량 배율",\n          "period_and_basis": "당일 / 당일 제외 직전 20 거래일 평균",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "배",\n          "value": 2.3\n        }\n      ]\n    },\n    "pre_event_performance_eligible": false,\n    "price": 71000,\n    "rationale_status": "first_accepted",\n    "reason": "합성 기존 gated 관찰 사유",\n    "recommendation_history_id": "42",\n    "recommended_at": "2026-09-08T01:00:00+00:00",\n    "reconsideration": [\n      "다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)",\n      "다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)",\n      "다음 일봉에서 ATR 비율 5% 이상 변동성 확대 여부 재확인 (현재 5.3)"\n    ],\n    "record_kind": "recommendation",\n    "revision": 1,\n    "risk_summary": null,\n    "scope": "recommendations",\n    "source": null,\n    "source_ids": [\n      "src_3a38eb5e56ca262e7a41c89b"\n    ],\n    "source_revisions": {\n      "src_3a38eb5e56ca262e7a41c89b": 1\n    },\n    "source_time": {\n      "content_hash": null,\n      "exchange": null,\n      "exchange_timezone": null,\n      "fetched_at": null,\n      "first_collected_at": null,\n      "market": "KR",\n      "modified_at": null,\n      "precision": "second",\n      "provider_value": "2026-09-08T12:00:00+00:00",\n      "published_at": null,\n      "session": null,\n      "session_final": null,\n      "source_id": null,\n      "source_kind": "intraday_price",\n      "source_ref": null,\n      "supersedes": null,\n      "trading_date": null,\n      "validity_contract": {\n        "max_age_seconds": 43200,\n        "source_ref": "https://example.invalid/fixture-contract",\n        "version": "synthetic-v1"\n      }\n    },\n    "stored_at": "2026-09-08T12:00:00+00:00",\n    "symbol": "0'... 8426 more characters,
+    expected: /연구 관찰 전용 · 승인 추천 아님/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at paper-trader/tests/test_investment_evidence_ui.mjs:158:1
+✖ stale observations and metadata conflicts remain explicit and safe (13.094917ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /해당 출처 해석 보류/. Input:
+  
+  '부분·과거·시점 미확인 자료현재 자료 유효성 확인 필요 · 생성 당시 전체 완료본 보존마지막 유효 성공 2026.09.08 21:00 KST최근 자료는 불완전합니다. 이전 전체 완료본을 보존해 표시하며 최신 부분 결과는 별도로 볼 수 있습니다.급등 관측: 유효 · 시장 이슈: 유효 · 추천 근거: 자료 유효성 미충족추천 근거 분석 2026.09.08 21:00 KST · 현재 유효처리량·자료 상태·원본 시각급등 관측: 유효 · 시장 이슈: 유효 · 추천 근거: 자료 유효성 미충족마지막 유효 성공 2026.09.08 21:00 KST추천 근거 generation eb7fa62ab4cd1a12ea2e0963d69fe54c380ac8674f72af0f8ea860feff2680e6 · 실행 미확인 · 게시 2026-09-08T12:00:00+00:00 · 분석 2026-09-08T12:00:00+00:00부분·과거·시점 미확인 자료최근 시도 2026-09-08T12:00:00+00:00 · 마지막 실제 유효 성공 2026-09-08T12:00:00+00:00자료 처리: checked_no_change · 오늘 사용 가능: 아니오 / 확인 필요표시 분석 생성 2026-09-08T12:00:00+00:00 · 생성 당시 전체 완료본 · 현재 유효최근 입력 전체 분석이 완료되지 않았습니다. 이전 전체 완료본이 있으면 보존하여 표시합니다.이번 처리: 신규 출처 0 · 신규 분석 0 · 재사용 6 · 변경 0 · 0.006346초 · 모델 0회 / 0토큰급등 관측: 오늘 유효한 입력 확보 · 2건 / 2026-09-08T12:00:00+00:00 / fresh시장 이슈: 오늘 유효한 입력 확보 · 1건 / 2026-09-08T12:00:00+00:00 / fresh · 1건 / 2026-09-08T12:00:00+00:00 / fresh추천 근거: 자료 유효성 미충족 · 1건 / 2026-09-08T01:00:00+00:00 / fresh추천 근거 개별 관측시점 확인 (1)컨테이너 생성시각과 별도 평가005930.KS technical: 2026-09-07 (stale)추천 근거시장 이슈급등 관측명시된 시장 전체 시장한국미국시장 미확인정확한 티커 상태 새로 확인변경 이력 최근 정상 결과2026.09.08 21:00 KST · 완료현재 자료를 바탕으로 한 관측·해석입니다. 뒤늦게 알려진 사실과 급등 설명은 추천 당시 근거 또는 예측 성과로 사용하지 않습니다.합성 기업 A005930.KS기존 추천 목록 · 승인 아님/미확인차단/제외 사유 미제공자료 기준 2026.09.08 21:00 KST추천 시각 2026.09.08 10:00 KST분석 시각 2026.09.08 21:00 KST핵심 관측가격 71,000 통화 미확인MFI: 84CMF: -0.15해석기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.반대·약화 근거뉴스 방향(부정적)과 관측 등락(9.4%)이 상충합니다.약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)재검토 조건다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공전체 근거·지표 계산식·원본 시각합성 기업 A · 005930.KS기존 gate/제외 사유gate/제외 사유 입력 미제공추천 근거 · 개정 1 · 자료 기준 2026-09-08T12:00:00+00:00최초 관측 2026-09-08T12:00:00+00:00 · 수락 2026-09-08T12:00:00+00:00 · 분석 2026-09-08T12:00:00+00:00자료 종류 intraday_price · 시장 KR · 거래일 미확인 · 원본 2026-09-08T12:00:00+00:00 (second) · 수집 미확인원본 추천 시각 2026-09-08T01:00:00+00:00 · 기존 판정 watch · 승인 가능 아니오/미확인최초 수락 사유 (2026-09-08T12:00:00+00:00): 합성 기존 gated 관찰 사유최초 수집 정보집합을 보존합니다. 추천 당시 알려졌음을 독립 검증한 정보집합은 아닙니다.관측 사실가격 71000 · 기준 2026-09-08T12:00:00+00:00가격 자료 경로: 기존 recommendation_agent의 사전 계산 가격기술/가격은 현재 수집한 upstream 추천 입력입니다. 추천 당시 이용가능 여부는 독립 검증되지 않았으며 사전 성과 근거로 사용하지 않습니다.실제 기술 관측ATR 비율: 5.3% · 14 거래일 단순 TR 평균 / 현재 종가 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context방향 강도 (upstream adx14): 26.2 · 14 거래일 DI의 단일 DX; Wilder ADX 아님 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_contextMFI: 84 · 14 거래일 양/음 typical-price 거래대금 비율 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_contextCMF: -0.15 · 20 거래일 종가 위치 가중 거래량 / 총거래량 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context5일 수익률: 12.5% · 5 거래일 전 종가 대비 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context20일 수익률: 22% · 20 거래일 전 종가 대비 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context거래량 배율: 2.3배 · 당일 / 당일 제외 직전 20 거래일 평균 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context해석과 기업 연결해석: 기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 trade_eligible와 gate 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.기업 연결 근거: 005930.KS / upstream affected_symbols, 005930.KS / upstream members (연관, 인과 미확인)기업 연결 근거: 005930.KS / upstream mentioned_symbols (연관, 인과 미확인)반대·약화 근거가격·거래량 지표는 상관된 보조 관측이며 독립 투표가 아닙니다. 거래량만으로 기관 매수를 추정하지 않습니다.약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)약화 관측: CMF 0 아래 전환 여부 조건에 해당 (현재 -0.15)약화 관측: ATR 비율 5% 이상 변동성 확대 여부 조건에 해당 (현재 5.3)뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.아직 모르는 점절대 거래량 미제공가격 원문 링크/공급자 입력 미제공재검토 조건다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)다음 일봉에서 ATR 비율 5% 이상 변동성 확대 여부 재확인 (현재 5.3)연관 이슈: 합성 공급 차질연관 이슈: 합성 공급 차질현재 추천 상세로 이동출처와 시점 (1)합성 기업 공급 차질 발표발표시각 있는 자료 · 발표 2026-09-08T10:00:00+00:00 · 최초 관측 2026-09-08T12:00:00+00:00 · 수락 2026-09-08T12:00:00+00:00 · 개정 1src_3a38eb5e56ca262e7a41c89b · 원본 ID synthetic-news-1생산자별 ID/개정: synthetic-news-1 / 1, synthetic-news-1 / 1수집된 기사 제목/요약입니다. 원문 사실·종목별 영향은 독립 검증되지 않았습니다.추천 후 수집/발표: 사후 맥락감사용 전체 필드 (원본 값·정밀도 유지){\n' +
+    '  "record": {\n' +
+    '    "accepted_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "action": "watch",\n' +
+    '    "analysis_completed_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "analysis_generated_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "analysis_started_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '    "candidate_observed_at": null,\n' +
+    '    "cause_status": "not_applicable",\n' +
+    '    "change_pct": null,\n' +
+    '    "data_timing": null,\n' +
+    '    "facts": [\n' +
+    '      "가격 71000 · 기준 2026-09-08T12:00:00+00:00",\n' +
+    '      "가격 자료 경로: 기존 recommendation_agent의 사전 계산 가격",\n' +
+    '      "기술/가격은 현재 수집한 upstream 추천 입력입니다. 추천 당시 이용가능 여부는 독립 검증되지 않았으며 사전 성과 근거로 사용하지 않습니다."\n' +
+    '    ],\n' +
+    '    "first_seen_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "gate_reasons": [],\n' +
+    '    "id": "rec_72390b6ea8c7d0b068c5e868",\n' +
+    '    "interpretation": "해석: 기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 trade_eligible와 gate 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.",\n' +
+    '    "issue_links": [\n' +
+    '      {\n' +
+    '        "basis": [\n' +
+    '          {\n' +
+    '            "basis": "affected_symbols",\n' +
+    '            "symbol": "005930.KS"\n' +
+    '          },\n' +
+    '          {\n' +
+    '            "basis": "members",\n' +
+    '            "symbol": "005930.KS"\n' +
+    '          }\n' +
+    '        ],\n' +
+    '        "issue_id": "issue_36340ccac7d80c825fe216bd",\n' +
+    '        "relationship": "upstream_company_association_not_causation"\n' +
+    '      },\n' +
+    '      {\n' +
+    '        "basis": [\n' +
+    '          {\n' +
+    '            "basis": "mentioned_symbols",\n' +
+    '            "symbol": "005930.KS"\n' +
+    '          }\n' +
+    '        ],\n' +
+    '        "issue_id": "issue_01ac2b494d6b864bba99afef",\n' +
+    '        "relationship": "upstream_company_association_not_causation"\n' +
+    '      }\n' +
+    '    ],\n' +
+    '    "local_first_recorded_at": "2026-09-08T12:00:00+00:00",\n' +
+    '    "market": "KR",\n' +
+    '    "name": "합성 기업 A",\n' +
+    '    "obv_trend": null,\n' +
+    '    "opposing_evidence": [\n' +
+    '      "가격·거래량 지표는 상관된 보조 관측이며 독립 투표가 아닙니다. 거래량만으로 기관 매수를 추정하지 않습니다.",\n' +
+    '      "약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)",\n' +
+    '      "약화 관측: CMF 0 아래 전환 여부 조건에 해당 (현재 -0.15)",\n' +
+    '      "약화 관측: ATR 비율 5% 이상 변동성 확대 여부 조건에 해당 (현재 5.3)",\n' +
+    '      "뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.",\n' +
+    '      "뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다."\n' +
+    '    ],\n' +
+    '    "original_rationale": {\n' +
+    '      "first_accepted_at": "2026-09-08T12:00:00+00:00",\n' +
+    '      "information_set_status": "first_collected_context_not_verified_recommendation_time_information",\n' +
+    '      "pre_event_performance_eligible": false,\n' +
+    '      "reason": "합성 기존 gated 관찰 사유",\n' +
+    '      "recommended_at": "2026-09-08T01:00:00+00:00",\n' +
+    '      "source_ids": [\n' +
+    '        "src_3a38eb5e56ca262e7a41c89b"\n' +
+    '      ],\n' +
+    '      "source_revisions": {\n' +
+    '        "src_3a38eb5e56ca262e7a41c89b": 1\n' +
+    '      },\n' +
+    '      "technical_observations": [\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "atr14_pct",\n' +
+    '          "label": "ATR 비율",\n' +
+    '          "period_and_basis": "14 거래일 단순 TR 평균 / 현재 종가",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "%",\n' +
+    '          "value": 5.3\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "adx14",\n' +
+    '          "label": "방향 강도 (upstream adx14)",\n' +
+    '          "period_and_basis": "14 거래일 DI의 단일 DX; Wilder ADX 아님",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "",\n' +
+    '          "value": 26.2\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "mfi14",\n' +
+    '          "label": "MFI",\n' +
+    '          "period_and_basis": "14 거래일 양/음 typical-price 거래대금 비율",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "",\n' +
+    '          "value": 84\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "cmf20",\n' +
+    '          "label": "CMF",\n' +
+    '          "period_and_basis": "20 거래일 종가 위치 가중 거래량 / 총거래량",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "",\n' +
+    '          "value": -0.15\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "return_5d_pct",\n' +
+    '          "label": "5일 수익률",\n' +
+    '          "period_and_basis": "5 거래일 전 종가 대비",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "%",\n' +
+    '          "value": 12.5\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "return_20d_pct",\n' +
+    '          "label": "20일 수익률",\n' +
+    '          "period_and_basis": "20 거래일 전 종가 대비",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "%",\n' +
+    '          "value": 22\n' +
+    '        },\n' +
+    '        {\n' +
+    '          "as_of": "2026-09-08T12:00:00+00:00",\n' +
+    '          "key": "volume_surge_vs_20d",\n' +
+    '          "label": "거래량 배율",\n' +
+    '          "period_and_basis": "당일 / 당일 제외 직전 20 거래일 평균",\n' +
+    '          "source": "recommendation_agent.technical_risk_context",\n' +
+    '          "unit": "배",\n' +
+    '          "value": 2.3\n' +
+    '        }\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    "pre_event_performance_eligible": false,\n' +
+    '    "price": 71000,\n' +
+    '    "rationale_status": "first_accepted",\n' +
+    '    "reason": "합성 기존 gated 관찰 사유",\n' +
+    '    "recommendation_history_id": "42",\n' +
+    '    "recommended_at": "2026-09-08T01:00:00+00:00",\n' +
+    '    "reconsideration": [\n' +
+    '      "다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)",\n' +
+    '      "다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)",\n' +
+    '      "다음 일봉에서 ATR 비율 5% 이상 변동성 확대 여부 재확인 (현재 5.3)"\n' +
+    '    ],\n' +
+    '    "record_kind": "recommendation",\n' +
+    '    "revision": 1,\n' +
+    '    "risk_summary": null,\n' +
+    '    "scope": "recommendations",\n' +
+    '    "source": null,\n' +
+    '    "source_ids": [\n' +
+    '      "src_3a38eb5e56ca262e7a41c89b"\n' +
+    '    ],\n' +
+    '    "source_revisions": {\n' +
+    '      "src_3a38eb5e56ca262e7a41c89b": 1\n' +
+    '    },\n' +
+    '    "source_time": {\n' +
+    '      "content_hash": null,\n' +
+    '      "exchange": null,\n' +
+    '      "exchange_timezone": null,\n' +
+    '      "fetched_at": null,\n' +
+    '      "first_collected_at": null,\n' +
+    '      "market": "KR",\n' +
+    '      "modified_at": null,\n' +
+    '      "precision": "second",\n' +
+    '      "provider_value": "2026-09-08T12:00:00+00:00",\n' +
+    '      "published_at": null,\n' +
+    '      "session": null,\n' +
+    '      "session_final": null,\n' +
+    '      "source_id": null,\n' +
+    '      "source_kind": "intraday_price",\n' +
+    '      "source_ref": n'... 8725 more characters
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_investment_evidence_ui.mjs:166:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '부분·과거·시점 미확인 자료현재 자료 유효성 확인 필요 · 생성 당시 전체 완료본 보존마지막 유효 성공 2026.09.08 21:00 KST최근 자료는 불완전합니다. 이전 전체 완료본을 보존해 표시하며 최신 부분 결과는 별도로 볼 수 있습니다.급등 관측: 유효 · 시장 이슈: 유효 · 추천 근거: 자료 유효성 미충족추천 근거 분석 2026.09.08 21:00 KST · 현재 유효처리량·자료 상태·원본 시각급등 관측: 유효 · 시장 이슈: 유효 · 추천 근거: 자료 유효성 미충족마지막 유효 성공 2026.09.08 21:00 KST추천 근거 generation eb7fa62ab4cd1a12ea2e0963d69fe54c380ac8674f72af0f8ea860feff2680e6 · 실행 미확인 · 게시 2026-09-08T12:00:00+00:00 · 분석 2026-09-08T12:00:00+00:00부분·과거·시점 미확인 자료최근 시도 2026-09-08T12:00:00+00:00 · 마지막 실제 유효 성공 2026-09-08T12:00:00+00:00자료 처리: checked_no_change · 오늘 사용 가능: 아니오 / 확인 필요표시 분석 생성 2026-09-08T12:00:00+00:00 · 생성 당시 전체 완료본 · 현재 유효최근 입력 전체 분석이 완료되지 않았습니다. 이전 전체 완료본이 있으면 보존하여 표시합니다.이번 처리: 신규 출처 0 · 신규 분석 0 · 재사용 6 · 변경 0 · 0.006346초 · 모델 0회 / 0토큰급등 관측: 오늘 유효한 입력 확보 · 2건 / 2026-09-08T12:00:00+00:00 / fresh시장 이슈: 오늘 유효한 입력 확보 · 1건 / 2026-09-08T12:00:00+00:00 / fresh · 1건 / 2026-09-08T12:00:00+00:00 / fresh추천 근거: 자료 유효성 미충족 · 1건 / 2026-09-08T01:00:00+00:00 / fresh추천 근거 개별 관측시점 확인 (1)컨테이너 생성시각과 별도 평가005930.KS technical: 2026-09-07 (stale)추천 근거시장 이슈급등 관측명시된 시장 전체 시장한국미국시장 미확인정확한 티커 상태 새로 확인변경 이력 최근 정상 결과2026.09.08 21:00 KST · 완료현재 자료를 바탕으로 한 관측·해석입니다. 뒤늦게 알려진 사실과 급등 설명은 추천 당시 근거 또는 예측 성과로 사용하지 않습니다.합성 기업 A005930.KS기존 추천 목록 · 승인 아님/미확인차단/제외 사유 미제공자료 기준 2026.09.08 21:00 KST추천 시각 2026.09.08 10:00 KST분석 시각 2026.09.08 21:00 KST핵심 관측가격 71,000 통화 미확인MFI: 84CMF: -0.15해석기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.반대·약화 근거뉴스 방향(부정적)과 관측 등락(9.4%)이 상충합니다.약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)재검토 조건다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공전체 근거·지표 계산식·원본 시각합성 기업 A · 005930.KS기존 gate/제외 사유gate/제외 사유 입력 미제공추천 근거 · 개정 1 · 자료 기준 2026-09-08T12:00:00+00:00최초 관측 2026-09-08T12:00:00+00:00 · 수락 2026-09-08T12:00:00+00:00 · 분석 2026-09-08T12:00:00+00:00자료 종류 intraday_price · 시장 KR · 거래일 미확인 · 원본 2026-09-08T12:00:00+00:00 (second) · 수집 미확인원본 추천 시각 2026-09-08T01:00:00+00:00 · 기존 판정 watch · 승인 가능 아니오/미확인최초 수락 사유 (2026-09-08T12:00:00+00:00): 합성 기존 gated 관찰 사유최초 수집 정보집합을 보존합니다. 추천 당시 알려졌음을 독립 검증한 정보집합은 아닙니다.관측 사실가격 71000 · 기준 2026-09-08T12:00:00+00:00가격 자료 경로: 기존 recommendation_agent의 사전 계산 가격기술/가격은 현재 수집한 upstream 추천 입력입니다. 추천 당시 이용가능 여부는 독립 검증되지 않았으며 사전 성과 근거로 사용하지 않습니다.실제 기술 관측ATR 비율: 5.3% · 14 거래일 단순 TR 평균 / 현재 종가 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context방향 강도 (upstream adx14): 26.2 · 14 거래일 DI의 단일 DX; Wilder ADX 아님 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_contextMFI: 84 · 14 거래일 양/음 typical-price 거래대금 비율 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_contextCMF: -0.15 · 20 거래일 종가 위치 가중 거래량 / 총거래량 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context5일 수익률: 12.5% · 5 거래일 전 종가 대비 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context20일 수익률: 22% · 20 거래일 전 종가 대비 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context거래량 배율: 2.3배 · 당일 / 당일 제외 직전 20 거래일 평균 · 기준 2026-09-08T12:00:00+00:00 · recommendation_agent.technical_risk_context해석과 기업 연결해석: 기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 trade_eligible와 gate 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.기업 연결 근거: 005930.KS / upstream affected_symbols, 005930.KS / upstream members (연관, 인과 미확인)기업 연결 근거: 005930.KS / upstream mentioned_symbols (연관, 인과 미확인)반대·약화 근거가격·거래량 지표는 상관된 보조 관측이며 독립 투표가 아닙니다. 거래량만으로 기관 매수를 추정하지 않습니다.약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)약화 관측: CMF 0 아래 전환 여부 조건에 해당 (현재 -0.15)약화 관측: ATR 비율 5% 이상 변동성 확대 여부 조건에 해당 (현재 5.3)뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.아직 모르는 점절대 거래량 미제공가격 원문 링크/공급자 입력 미제공재검토 조건다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)다음 일봉에서 ATR 비율 5% 이상 변동성 확대 여부 재확인 (현재 5.3)연관 이슈: 합성 공급 차질연관 이슈: 합성 공급 차질현재 추천 상세로 이동출처와 시점 (1)합성 기업 공급 차질 발표발표시각 있는 자료 · 발표 2026-09-08T10:00:00+00:00 · 최초 관측 2026-09-08T12:00:00+00:00 · 수락 2026-09-08T12:00:00+00:00 · 개정 1src_3a38eb5e56ca262e7a41c89b · 원본 ID synthetic-news-1생산자별 ID/개정: synthetic-news-1 / 1, synthetic-news-1 / 1수집된 기사 제목/요약입니다. 원문 사실·종목별 영향은 독립 검증되지 않았습니다.추천 후 수집/발표: 사후 맥락감사용 전체 필드 (원본 값·정밀도 유지){\n  "record": {\n    "accepted_at": "2026-09-08T12:00:00+00:00",\n    "action": "watch",\n    "analysis_completed_at": "2026-09-08T12:00:00+00:00",\n    "analysis_generated_at": "2026-09-08T12:00:00+00:00",\n    "analysis_started_at": "2026-09-08T12:00:00+00:00",\n    "as_of": "2026-09-08T12:00:00+00:00",\n    "candidate_observed_at": null,\n    "cause_status": "not_applicable",\n    "change_pct": null,\n    "data_timing": null,\n    "facts": [\n      "가격 71000 · 기준 2026-09-08T12:00:00+00:00",\n      "가격 자료 경로: 기존 recommendation_agent의 사전 계산 가격",\n      "기술/가격은 현재 수집한 upstream 추천 입력입니다. 추천 당시 이용가능 여부는 독립 검증되지 않았으며 사전 성과 근거로 사용하지 않습니다."\n    ],\n    "first_seen_at": "2026-09-08T12:00:00+00:00",\n    "gate_reasons": [],\n    "id": "rec_72390b6ea8c7d0b068c5e868",\n    "interpretation": "해석: 기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 trade_eligible와 gate 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.",\n    "issue_links": [\n      {\n        "basis": [\n          {\n            "basis": "affected_symbols",\n            "symbol": "005930.KS"\n          },\n          {\n            "basis": "members",\n            "symbol": "005930.KS"\n          }\n        ],\n        "issue_id": "issue_36340ccac7d80c825fe216bd",\n        "relationship": "upstream_company_association_not_causation"\n      },\n      {\n        "basis": [\n          {\n            "basis": "mentioned_symbols",\n            "symbol": "005930.KS"\n          }\n        ],\n        "issue_id": "issue_01ac2b494d6b864bba99afef",\n        "relationship": "upstream_company_association_not_causation"\n      }\n    ],\n    "local_first_recorded_at": "2026-09-08T12:00:00+00:00",\n    "market": "KR",\n    "name": "합성 기업 A",\n    "obv_trend": null,\n    "opposing_evidence": [\n      "가격·거래량 지표는 상관된 보조 관측이며 독립 투표가 아닙니다. 거래량만으로 기관 매수를 추정하지 않습니다.",\n      "약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)",\n      "약화 관측: CMF 0 아래 전환 여부 조건에 해당 (현재 -0.15)",\n      "약화 관측: ATR 비율 5% 이상 변동성 확대 여부 조건에 해당 (현재 5.3)",\n      "뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다.",\n      "뉴스 방향(negative)과 관측 등락(9.4%)이 상충합니다."\n    ],\n    "original_rationale": {\n      "first_accepted_at": "2026-09-08T12:00:00+00:00",\n      "information_set_status": "first_collected_context_not_verified_recommendation_time_information",\n      "pre_event_performance_eligible": false,\n      "reason": "합성 기존 gated 관찰 사유",\n      "recommended_at": "2026-09-08T01:00:00+00:00",\n      "source_ids": [\n        "src_3a38eb5e56ca262e7a41c89b"\n      ],\n      "source_revisions": {\n        "src_3a38eb5e56ca262e7a41c89b": 1\n      },\n      "technical_observations": [\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "atr14_pct",\n          "label": "ATR 비율",\n          "period_and_basis": "14 거래일 단순 TR 평균 / 현재 종가",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "%",\n          "value": 5.3\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "adx14",\n          "label": "방향 강도 (upstream adx14)",\n          "period_and_basis": "14 거래일 DI의 단일 DX; Wilder ADX 아님",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "",\n          "value": 26.2\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "mfi14",\n          "label": "MFI",\n          "period_and_basis": "14 거래일 양/음 typical-price 거래대금 비율",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "",\n          "value": 84\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "cmf20",\n          "label": "CMF",\n          "period_and_basis": "20 거래일 종가 위치 가중 거래량 / 총거래량",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "",\n          "value": -0.15\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "return_5d_pct",\n          "label": "5일 수익률",\n          "period_and_basis": "5 거래일 전 종가 대비",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "%",\n          "value": 12.5\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "return_20d_pct",\n          "label": "20일 수익률",\n          "period_and_basis": "20 거래일 전 종가 대비",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "%",\n          "value": 22\n        },\n        {\n          "as_of": "2026-09-08T12:00:00+00:00",\n          "key": "volume_surge_vs_20d",\n          "label": "거래량 배율",\n          "period_and_basis": "당일 / 당일 제외 직전 20 거래일 평균",\n          "source": "recommendation_agent.technical_risk_context",\n          "unit": "배",\n          "value": 2.3\n        }\n      ]\n    },\n    "pre_event_performance_eligible": false,\n    "price": 71000,\n    "rationale_status": "first_accepted",\n    "reason": "합성 기존 gated 관찰 사유",\n    "recommendation_history_id": "42",\n    "recommended_at": "2026-09-08T01:00:00+00:00",\n    "reconsideration": [\n      "다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)",\n      "다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)",\n      "다음 일봉에서 ATR 비율 5% 이상 변동성 확대 여부 재확인 (현재 5.3)"\n    ],\n    "record_kind": "recommendation",\n    "revision": 1,\n    "risk_summary": null,\n    "scope": "recommendations",\n    "source": null,\n    "source_ids": [\n      "src_3a38eb5e56ca262e7a41c89b"\n    ],\n    "source_revisions": {\n      "src_3a38eb5e56ca262e7a41c89b": 1\n    },\n    "source_time": {\n      "content_hash": null,\n      "exchange": null,\n      "exchange_timezone": null,\n      "fetched_at": null,\n      "first_collected_at": null,\n      "market": "KR",\n      "modified_at": null,\n      "precision": "second",\n      "provider_value": "2026-09-08T12:00:00+00:00",\n      "published_at": null,\n      "session": null,\n      "session_final": null,\n      "source_id": null,\n      "source_kind": "intraday_price",\n      "source_ref": n'... 8725 more characters,
+    expected: /해당 출처 해석 보류/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at paper-trader/tests/test_investment_evidence_ui.mjs:202:1
+✖ known instants use Asia/Seoul, retain subsecond originals, and distinguish date-only and naive time (7.205709ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /자료 기준 2026.09.09 03:42 KST/. Input:
+  
+  '합성 기업 A\n' +
+    '005930.KS\n' +
+    '기존 추천 목록 · 승인 아님/미확인\n' +
+    '차단/제외 사유 미제공\n' +
+    '자료 기준 2026.09.08 21:00 KST\n' +
+    '추천 시각 2026.09.08 10:00 KST\n' +
+    '분석 시각 2026.09.08 21:00 KST\n' +
+    '핵심 관측\n' +
+    '가격 71,000 통화 미확인\n' +
+    'MFI: 84\n' +
+    'CMF: -0.15\n' +
+    '해석\n' +
+    '기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.\n' +
+    '반대·약화 근거\n' +
+    '뉴스 방향(부정적)과 관측 등락(9.4%)이 상충합니다.\n' +
+    '약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)\n' +
+    '재검토 조건\n' +
+    '다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)\n' +
+    '다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)\n' +
+    '연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님\n' +
+    '미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공\n' +
+    '전체 근거·지표 계산식·원본 시각\n' +
+    '연관 이슈: 합성 공급 차질\n' +
+    '연관 이슈: 합성 공급 차질\n' +
+    '현재 추천 상세로 이동\n' +
+    '출처와 시점 (1)\n' +
+    '감사용 전체 필드 (원본 값·정밀도 유지)'
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_investment_evidence_ui.mjs:208:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '합성 기업 A\n005930.KS\n기존 추천 목록 · 승인 아님/미확인\n차단/제외 사유 미제공\n자료 기준 2026.09.08 21:00 KST\n추천 시각 2026.09.08 10:00 KST\n분석 시각 2026.09.08 21:00 KST\n핵심 관측\n가격 71,000 통화 미확인\nMFI: 84\nCMF: -0.15\n해석\n기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.\n반대·약화 근거\n뉴스 방향(부정적)과 관측 등락(9.4%)이 상충합니다.\n약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)\n재검토 조건\n다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)\n다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)\n연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님\n미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공\n전체 근거·지표 계산식·원본 시각\n연관 이슈: 합성 공급 차질\n연관 이슈: 합성 공급 차질\n현재 추천 상세로 이동\n출처와 시점 (1)\n감사용 전체 필드 (원본 값·정밀도 유지)',
+    expected: /자료 기준 2026.09.09 03:42 KST/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at paper-trader/tests/test_investment_evidence_ui.mjs:214:1
+✖ missing observations and publication limits remain visible without invented values (11.601375ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /가격 관측값 미제공/. Input:
+  
+  '합성 기업 A\n' +
+    '005930.KS\n' +
+    '기존 추천 목록 · 승인 아님/미확인\n' +
+    '차단/제외 사유 미제공\n' +
+    '자료 기준 2026.09.08 21:00 KST\n' +
+    '추천 시각 2026.09.08 10:00 KST\n' +
+    '분석 시각 2026.09.08 21:00 KST\n' +
+    '핵심 관측\n' +
+    '가격 71,000 통화 미확인\n' +
+    'MFI: 84\n' +
+    'CMF: -0.15\n' +
+    '해석\n' +
+    '기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.\n' +
+    '반대·약화 근거\n' +
+    '뉴스 방향(부정적)과 관측 등락(9.4%)이 상충합니다.\n' +
+    '약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)\n' +
+    '재검토 조건\n' +
+    '다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)\n' +
+    '다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)\n' +
+    '연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님\n' +
+    '미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공\n' +
+    '전체 근거·지표 계산식·원본 시각\n' +
+    '연관 이슈: 합성 공급 차질\n' +
+    '연관 이슈: 합성 공급 차질\n' +
+    '현재 추천 상세로 이동\n' +
+    '출처와 시점 (1)\n' +
+    '감사용 전체 필드 (원본 값·정밀도 유지)'
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_investment_evidence_ui.mjs:220:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '합성 기업 A\n005930.KS\n기존 추천 목록 · 승인 아님/미확인\n차단/제외 사유 미제공\n자료 기준 2026.09.08 21:00 KST\n추천 시각 2026.09.08 10:00 KST\n분석 시각 2026.09.08 21:00 KST\n핵심 관측\n가격 71,000 통화 미확인\nMFI: 84\nCMF: -0.15\n해석\n기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.\n반대·약화 근거\n뉴스 방향(부정적)과 관측 등락(9.4%)이 상충합니다.\n약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)\n재검토 조건\n다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)\n다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)\n연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님\n미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공\n전체 근거·지표 계산식·원본 시각\n연관 이슈: 합성 공급 차질\n연관 이슈: 합성 공급 차질\n현재 추천 상세로 이동\n출처와 시점 (1)\n감사용 전체 필드 (원본 값·정밀도 유지)',
+    expected: /가격 관측값 미제공/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at paper-trader/tests/test_investment_evidence_ui.mjs:224:1
+✖ collapsed research badge and exclusion remain visible with every original reason in details (16.018792ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /연구 관찰 전용 · 승인 추천 아님/. Input:
+  
+  '합성 기업 A\n' +
+    '005930.KS\n' +
+    '기존 추천 목록 · 승인 아님/미확인\n' +
+    '차단/제외 사유 미제공\n' +
+    '자료 기준 2026.09.08 21:00 KST\n' +
+    '추천 시각 2026.09.08 10:00 KST\n' +
+    '분석 시각 2026.09.08 21:00 KST\n' +
+    '핵심 관측\n' +
+    '가격 71,000 통화 미확인\n' +
+    'MFI: 84\n' +
+    'CMF: -0.15\n' +
+    '해석\n' +
+    '기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.\n' +
+    '반대·약화 근거\n' +
+    '뉴스 방향(부정적)과 관측 등락(9.4%)이 상충합니다.\n' +
+    '약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)\n' +
+    '재검토 조건\n' +
+    '다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)\n' +
+    '다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)\n' +
+    '연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님\n' +
+    '미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공\n' +
+    '전체 근거·지표 계산식·원본 시각\n' +
+    '연관 이슈: 합성 공급 차질\n' +
+    '연관 이슈: 합성 공급 차질\n' +
+    '현재 추천 상세로 이동\n' +
+    '출처와 시점 (1)\n' +
+    '감사용 전체 필드 (원본 값·정밀도 유지)'
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_investment_evidence_ui.mjs:230:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '합성 기업 A\n005930.KS\n기존 추천 목록 · 승인 아님/미확인\n차단/제외 사유 미제공\n자료 기준 2026.09.08 21:00 KST\n추천 시각 2026.09.08 10:00 KST\n분석 시각 2026.09.08 21:00 KST\n핵심 관측\n가격 71,000 통화 미확인\nMFI: 84\nCMF: -0.15\n해석\n기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.\n반대·약화 근거\n뉴스 방향(부정적)과 관측 등락(9.4%)이 상충합니다.\n약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)\n재검토 조건\n다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)\n다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)\n연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님\n미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공\n전체 근거·지표 계산식·원본 시각\n연관 이슈: 합성 공급 차질\n연관 이슈: 합성 공급 차질\n현재 추천 상세로 이동\n출처와 시점 (1)\n감사용 전체 필드 (원본 값·정밀도 유지)',
+    expected: /연구 관찰 전용 · 승인 추천 아님/,
+    operator: 'match',
+    diff: 'simple'
+  }

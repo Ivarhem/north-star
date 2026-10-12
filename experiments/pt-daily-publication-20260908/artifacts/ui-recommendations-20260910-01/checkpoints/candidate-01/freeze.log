@@ -1,0 +1,9 @@
+{
+  "candidate_count": 96,
+  "changes": 12,
+  "manifest_sha256": "2d8a7e304fee85b4051169709c9781c046d195fe1219251c07275dbd0867c1c4",
+  "bundle_sha256": "2c3120dd60707ab9fa570c33f1a62549cc66fdca7d25b43a3ba6ec8ba84eda6b",
+  "backend_unchanged": true,
+  "release_ready": false,
+  "remaining": "actual Chrome UI-04"
+}

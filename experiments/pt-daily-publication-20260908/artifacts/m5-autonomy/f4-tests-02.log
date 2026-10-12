@@ -1,0 +1,15 @@
+test_all_three_commit_interruptions_recover_in_next_cycle (tests_terminal.test_autonomy.Autonomy.test_all_three_commit_interruptions_recover_in_next_cycle) ... ok
+test_automatic_first_wait_next_completion_and_reexecution (tests_terminal.test_autonomy.Autonomy.test_automatic_first_wait_next_completion_and_reexecution) ... ok
+test_calendar_missing_tampered_future_and_identity_only_block_prices (tests_terminal.test_autonomy.Autonomy.test_calendar_missing_tampered_future_and_identity_only_block_prices) ... ok
+test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity (tests_terminal.test_autonomy.Autonomy.test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity) ... ok
+test_cost_fixed_and_revision_holds_with_last_valid_result (tests_terminal.test_autonomy.Autonomy.test_cost_fixed_and_revision_holds_with_last_valid_result) ... ok
+test_missing_cost_zero_and_failed_latest_preserve_previous_result (tests_terminal.test_autonomy.Autonomy.test_missing_cost_zero_and_failed_latest_preserve_previous_result) ... ok
+test_missing_delay_eod_positive_intraday_rejected_and_original_times (tests_terminal.test_autonomy.Autonomy.test_missing_delay_eod_positive_intraday_rejected_and_original_times) ... ok
+test_no_manual_verified_flag_in_production (tests_terminal.test_autonomy.Autonomy.test_no_manual_verified_flag_in_production) ... ok
+test_provider_1500_never_overrides_1530_or_grace (tests_terminal.test_autonomy.Autonomy.test_provider_1500_never_overrides_1530_or_grace) ... ok
+test_stale_out_of_range_collection_contradiction_and_hash_forgery (tests_terminal.test_autonomy.Autonomy.test_stale_out_of_range_collection_contradiction_and_hash_forgery) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.796s
+
+OK

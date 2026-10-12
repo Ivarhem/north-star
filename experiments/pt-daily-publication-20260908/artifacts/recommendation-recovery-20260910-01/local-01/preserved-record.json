@@ -1,0 +1,6 @@
+{
+  "all_prior_recommendation_fields_equal": true,
+  "source_price": 111,
+  "published_price": 111,
+  "target_stop": "unavailable; no compatible strategy formula"
+}

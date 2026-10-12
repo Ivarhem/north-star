@@ -1,0 +1,15 @@
+{
+  "base-fixture/fixture.json": "5045cc839ea6bcd0c2185f3d4b5382c21da8c5ef2d4cd0fc9ec5574b68b7eb6a",
+  "ui-fixture/fixture.json": "79040276359ce7fcb8050f7f794e86ff38814965fc1f5ed1e906dc0d7b0b7c34",
+  "p1-fixture/paper-simulation.json": "07d97a1f75992bdf99e97e8d14eab9e0911625e78bc5dec8ae2e1d7b97e2efdf",
+  "p2-fixture/paper-repeat.json": "3bde83eed973bf3df7a598c8c38f23fcbd825bc71cb18fe768ea8cb7c3a3d1c5",
+  "ui-fixture/rendered/all_expired.html": "64f050e34fdc46aa8721b116de79aae27321d96f2255155d4e553e1e7d97d9c2",
+  "ui-fixture/rendered/blocked.html": "43e8c8eaaf7237025ba31b2d1df318c3db99dc8bb2bafd4ea7254c94fd9b532f",
+  "ui-fixture/rendered/list.html": "da918db3a7cdf76f68bfcd20854864e3696d0834ae780f3952c6909a7271dfa1",
+  "ui-fixture/rendered/normal_zero.html": "54a7d5c903ee64ee4b1ffa0a9f31d9271ef2b52fc6522250ea708d71ca56e3e7",
+  "ui-fixture/rendered/previous.html": "e43344d2c1efee0073d218452870569b31ed01022058789c325475af6a43367b",
+  "ui-fixture/rendered/rate_limited.html": "ef79d7472be28a07610f45e92d706224f6449b6de15a954d93e841f4ab558377",
+  "ui-fixture/rendered/search-zero.html": "2b54999b271671c33d71932faf5de31ca39af0095129044c81487f5ad191f2c9",
+  "ui-fixture/rendered/unknown.html": "5768bf53c26ea78e1fc71fc4887f1bc6eb8e18ad4797586537cde5f8cc71455d",
+  "ui-fixture/rendered/valid.html": "bd316997bc9d1af9fd70ff6230c6ead7b2c63bd147c5b6af4d252c0c9359ce65"
+}

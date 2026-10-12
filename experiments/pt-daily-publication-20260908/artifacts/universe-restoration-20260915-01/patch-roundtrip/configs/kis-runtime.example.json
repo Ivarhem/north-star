@@ -1,0 +1,9 @@
+{
+  "KIS_ENABLE_READONLY": "true",
+  "KIS_BASE_URL": "https://openapi.koreainvestment.com:9443",
+  "KIS_TOKEN_CACHE_MODE": "legacy_readonly",
+  "KIS_TOKEN_CACHE": "/tmp/paper_trader_kis_token.json",
+  "KIS_CREDENTIAL_ENV_FILE": "/service/services/paper_trader/.secrets/kis.env",
+  "KIS_MIN_REQUEST_INTERVAL_SECONDS": "1",
+  "KIS_HTTP_GET_RETRIES": "0"
+}

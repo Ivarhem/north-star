@@ -1,0 +1,125 @@
+/* UI readability layer: shared typography, navigation and screen-specific layouts. */
+:root { --read-body: #e5e7eb; --read-muted: #cbd5e1; --read-surface: #111827; --read-line: #475569; --read-link: #93c5fd; --read-warning: #fde68a; }
+html { color-scheme: dark; }
+.ui-system.ui-readability #recommendations-cards :is(p, li, span, em, small, dt, dd, label, summary, button) { font-size: 15px !important; line-height: 1.6 !important; }
+.ui-system.ui-readability #recommendations-cards :is(small, dt, .hint, .badge, .tag, .rec-decision-meta span) { font-size: 13px !important; }
+.ui-system.ui-readability #recommendations-cards :is(.decision-price-summary, .rec-product-card, .decision-card) { overflow: visible !important; }
+/* Legacy recommendation rules use !important. These bounded overrides retain
+   their layout/protection hooks while removing tiny labels and clipped facts. */
+.ui-system.ui-readability #recommendations-cards :is(.authority-badge, .decision-price-summary dt, .decision-price-summary small, .decision-price-summary > p, .decision-summary b, .decision-meta b, .decision-fact-list b, .validation-summary-row > b, .rec-decision-score span, .rec-decision-score em) { font-size: 13px !important; line-height: 1.5 !important; }
+.ui-system.ui-readability #recommendations-cards :is(.decision-summary span, .decision-meta span) { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; font-size: 15px !important; line-height: 1.65 !important; }
+.ui-system.ui-readability #recommendations-cards .decision-price-summary dd { flex-wrap: wrap !important; }
+.ui-system.ui-readability :is(.org-axis-card > span, .org-priority-card span, .org-domain-card span, .fund-voice-breakdown b, .fund-voice-breakdown small) { font-size: 13px !important; line-height: 1.5 !important; }
+.ui-system.ui-readability :is(.outcome-symbol-name b, .outcome-symbol-name span, .outcome-symbol-name em, .outcome-labeled-cell > span, .outcome-day-stats span) { font-size: 13px !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+.ui-system.ui-readability :is(.outcome-labeled-cell > b, .outcome-price-pair b) { font-size: 15px !important; white-space: normal !important; overflow-wrap: anywhere !important; }
+.ui-system.ui-readability #investment-evidence-content :is(.ie-time, .ie-meta, .ie-kind, .ie-caution) { font-size: 13px; line-height: 1.6; }
+.ui-system.ui-readability #investment-evidence-content .ie-title { font-size: 19px; line-height: 1.45; }
+.ui-system.ui-readability #investment-evidence-content .ie-card h4 { font-size: 15px; margin-top: 18px; }
+.ui-system.ui-readability #investment-evidence-content .ie-observations { padding: 0; }
+body { margin: 0; background: #0b1220; color: var(--read-body); font-size: 16px; line-height: 1.6; }
+.ui-system.ui-readability { max-width: 1240px; margin-inline: auto; padding: 24px; }
+.ui-system.ui-readability *, .ui-system.ui-readability *::before, .ui-system.ui-readability *::after { box-sizing: border-box; }
+.ui-system.ui-readability [hidden] { display: none !important; }
+.ui-system.ui-readability .topbar { align-items: flex-start; gap: 16px; }
+.ui-system.ui-readability h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.3; }
+.ui-system.ui-readability h2 { font-size: 22px; line-height: 1.4; }
+.ui-system.ui-readability h3, .ui-system.ui-readability .ie-title { font-size: 19px; line-height: 1.45; }
+.ui-system.ui-readability p, .ui-system.ui-readability li { line-height: 1.65; }
+.ui-system.ui-readability p { max-width: 76ch; }
+.ui-system.ui-readability .header-subtitle { font-size: 15px; color: var(--read-muted); }
+.ui-system.ui-readability .main-navigation { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 24px 0 12px; }
+.ui-system.ui-readability .monitor-tabs, .ui-system.ui-readability #group-detail-links, .ui-system.ui-readability .today-scopes, .ui-system.ui-readability #detail-tabs { display: flex; flex-wrap: wrap; overflow: visible; gap: 8px; white-space: normal; }
+.ui-system.ui-readability .monitor-tabs { margin: 12px 0 8px; border: 0; }
+.ui-system.ui-readability .monitor-tabs { overflow: visible !important; flex-wrap: wrap !important; white-space: normal !important; }
+.ui-system.ui-readability.monitor-compact > .monitor-tabs { position: static !important; height: auto !important; }
+.ui-system.ui-readability .monitor-tabs .monitor-tab { font-size: 14px !important; height: auto !important; min-height: 44px !important; min-width: 0 !important; white-space: normal !important; padding: 10px 14px !important; }
+.ui-system.ui-readability .monitor-tabs .monitor-tab[data-tab]::after { content: none !important; }
+.ui-system.ui-readability #group-detail-links:empty { display: none; }
+.ui-system.ui-readability .today-scopes { margin: 12px 0 20px; }
+.ui-system.ui-readability button, .ui-system.ui-readability .button, .ui-system.ui-readability select, .ui-system.ui-readability input, .ui-system.ui-readability summary { min-height: 44px; font: inherit; font-size: 14px; }
+.ui-system.ui-readability button, .ui-system.ui-readability .button, .ui-system.ui-readability summary { padding: 10px 14px; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
+.ui-system.ui-readability button, .ui-system.ui-readability .button { color: var(--read-body); background: #1e293b; border: 1px solid var(--read-line); border-radius: 9px; }
+.ui-system.ui-readability button[aria-pressed=true], .ui-system.ui-readability .monitor-tab.active, .ui-system.ui-readability .inner-tab.active { background: #1e3a5f; color: #eff6ff; border-color: #93c5fd; font-weight: 700; }
+.ui-system.ui-readability .main-navigation button { font-size: 16px; }
+/* Operator computed-size findings: legacy button min-height:34px and 11px
+   badges/12px eyebrows/12.5px mobile summaries were all !important. */
+.ui-system.ui-readability .main-navigation > button,
+.ui-system.ui-readability .today-scopes > button { min-height: 44px !important; height: auto !important; padding: 10px 14px !important; line-height: 1.5 !important; box-sizing: border-box !important; }
+.ui-system.ui-readability .tab-panel :is(.tag, .badge, .pill, .decision-badge, .eyebrow) { font-size: 13px !important; line-height: 1.5 !important; }
+.ui-system.ui-readability .tab-panel .summary-sentence { font-size: 15px !important; line-height: 1.6 !important; }
+.ui-system.ui-readability :focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+.ui-system.ui-readability a { color: var(--read-link); overflow-wrap: anywhere; }
+.ui-system.ui-readability .panel, .ui-system.ui-readability .nested-panel, .ui-system.ui-readability article { min-width: 0; }
+.ui-system.ui-readability .layout { display: block; }
+.ui-system.ui-readability .panel { padding: 24px; margin-block: 16px; }
+.ui-system.ui-readability .tab-panel:not(.active), .ui-system.ui-readability .detail-tab-panel:not(.active) { display: none !important; }
+.ui-system.ui-readability .section-header { flex-wrap: wrap; gap: 12px; }
+.ui-system.ui-readability .summary-sentence, .ui-system.ui-readability .audit-sub, .ui-system.ui-readability .rec-decision-copy, .ui-system.ui-readability .ie-card p, .ui-system.ui-readability .ie-card li { font-size: 15px; }
+.ui-system.ui-readability .hint, .ui-system.ui-readability .tag, .ui-system.ui-readability .badge, .ui-system.ui-readability .eyebrow, .ui-system.ui-readability small, .ui-system.ui-readability .metric-label, .ui-system.ui-readability .audit-foot, .ui-system.ui-readability .ie-meta, .ui-system.ui-readability .ie-kind, .ui-system.ui-readability .ie-time, .ui-system.ui-readability .outcome-cell-label { font-size: 13px; line-height: 1.5; color: var(--read-muted); }
+.ui-system.ui-readability .metric-card { padding: 16px; min-width: 0; }
+.ui-system.ui-readability .metric-value { font-size: 24px; line-height: 1.4; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ui-system.ui-readability .metric-grid { grid-template-columns: repeat(auto-fit,minmax(min(190px,100%),1fr)); gap: 12px; }
+.ui-system.ui-readability .ie-card, .ui-system.ui-readability .rec-product-card, .ui-system.ui-readability .recommendation-card { background: var(--read-surface); padding: 22px; margin-block: 18px; border: 1px solid var(--read-line); border-radius: 12px; }
+.ui-system.ui-readability .ie-card { max-width: 900px; }
+.ui-system.ui-readability .ie-card-head, .ui-system.ui-readability .rec-product-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+.ui-system.ui-readability .ie-card-head .ie-title { margin: 0; flex: 1 1 240px; }
+.ui-system.ui-readability .ie-symbol, .ui-system.ui-readability code { overflow-wrap: anywhere; white-space: normal; }
+.ui-system.ui-readability .ie-status { background: #172033; color: var(--read-body); padding: 18px; border-left: 4px solid #93c5fd; }
+.ui-system.ui-readability .ie-status p { margin-block: 6px; font-size: 14px; }
+.ui-system.ui-readability .ie-status strong { font-size: 17px; }
+.ui-system.ui-readability .ie-caution, .ui-system.ui-readability .ie-warning { color: var(--read-warning); font-size: 14px; }
+.ui-system.ui-readability .ie-interpretation { margin-block: 20px; padding: 0 0 0 14px; border-left: 3px solid #93c5fd; background: transparent; }
+.ui-system.ui-readability .ie-interpretation h4, .ui-system.ui-readability .ie-card h4 { font-size: 15px; margin: 18px 0 8px; }
+.ui-system.ui-readability .ie-observations { display: grid; gap: 0; padding: 0; list-style: none; }
+.ui-system.ui-readability .ie-observations li { padding: 10px 0; border-bottom: 1px solid #334155; font-variant-numeric: tabular-nums; }
+.ui-system.ui-readability .ie-controls { gap: 10px; align-items: end; margin-block: 16px; }
+.ui-system.ui-readability .ie-controls label { display: grid; gap: 4px; font-size: 13px; }
+.ui-system.ui-readability .ie-controls input, .ui-system.ui-readability .ie-controls select { max-width: 100%; min-width: 0; width: 220px; }
+.ui-system.ui-readability details { margin-block: 12px; border: 1px solid #334155; border-radius: 8px; }
+.ui-system.ui-readability summary { color: #dbeafe; font-size: 14px; }
+.ui-system.ui-readability details[open] > :not(summary) { margin-inline: 14px; }
+.ui-system.ui-readability details details { margin-inline: 14px; }
+.ui-system.ui-readability .ie-source { padding-block: 14px; border-bottom: 1px solid #334155; }
+.ui-system.ui-readability pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; font-size: 13px; }
+.ui-system.ui-readability .table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid #475569; border-radius: 8px; }
+.ui-system.ui-readability .table-wrap { scrollbar-width: auto; }
+.ui-system.ui-readability .table-wrap::-webkit-scrollbar { display: block; width: 10px; height: 10px; }
+.ui-system.ui-readability table { border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.ui-system.ui-readability .data-table th, .ui-system.ui-readability .data-table td { padding: 12px; font-size: 14px; white-space: normal; min-width: 100px; max-width: 360px; overflow-wrap: anywhere; }
+.ui-system.ui-readability .data-table th { color: #f8fafc; background: #1e293b; text-align: left; }
+.ui-system.ui-readability .data-table td { color: var(--read-body); font-variant-numeric: tabular-nums; }
+.ui-system.ui-readability .table-scroll-hint { color: var(--read-muted); font-size: 13px; margin: 8px 0; }
+.ui-system.ui-readability .outcome-symbol-row { min-width: 0; gap: 12px; }
+.ui-system.ui-readability .outcome-symbol-row > * { min-width: 0; overflow-wrap: anywhere; white-space: normal; text-overflow: clip; font-size: 14px; }
+.ui-system.ui-readability .outcome-labeled-cell > span { color: #cbd5e1 !important; }
+.ui-system.ui-readability :is(.outcome-chip, .outcome-symbol-header, .outcome-price-pair em) { font-size: 13px; line-height: 1.5; }
+.ui-system.ui-readability .outcome-price-pair { display: flex; flex-wrap: wrap; white-space: normal; min-width: 0; max-width: 100%; }
+.ui-system.ui-readability .outcome-price-pair > * { min-width: 0; max-width: 100%; }
+.ui-system.ui-readability .outcome-price-pair small { flex-basis: 100%; }
+.ui-system.ui-readability .outcome-day-card { min-width: 0; padding: 16px; }
+.ui-system.ui-readability .outcome-cell-label { display: block; }
+.ui-system.ui-readability .rec-evidence-strip { display: flex; flex-wrap: wrap; gap: 12px; }
+.ui-system.ui-readability .rec-evidence-strip > * { min-width: 130px; flex: 1; }
+.ui-system.ui-readability .rec-evidence-strip small { font-size: 15px; color: var(--read-body); }
+.ui-system.ui-readability .empty-state, .ui-system.ui-readability .screen-load-state { padding: 18px; font-size: 15px; color: var(--read-body); background: #172033; border-left: 3px solid #93c5fd; }
+.ui-system.ui-readability .screen-load-state:empty { display: none; }
+.ui-system.ui-readability .screen-load-state button { margin-left: 12px; }
+@media(max-width: 700px) {
+  .ui-system.ui-readability .org-axis-grid { grid-template-columns: 1fr !important; }
+  .ui-system.ui-readability :is(.org-domain-grid, .fund-extra-grid) { grid-template-columns: 1fr !important; }
+  .ui-system.ui-readability { padding: 12px; }
+  .ui-system.ui-readability .main-navigation { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ui-system.ui-readability .topbar { flex-direction: column; }
+  .ui-system.ui-readability .panel { padding: 16px; }
+  .ui-system.ui-readability .ie-card, .ui-system.ui-readability .rec-product-card, .ui-system.ui-readability .recommendation-card { padding: 16px; }
+  .ui-system.ui-readability .today-scopes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .ui-system.ui-readability .today-scopes button { padding: 10px 6px; }
+  .ui-system.ui-readability .outcome-symbol-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ui-system.ui-readability .outcome-symbol-header { display: none; }
+  .ui-system.ui-readability .outcome-symbol-row > :first-child { grid-column: 1 / -1; }
+  .ui-system.ui-readability .split-workarea, .ui-system.ui-readability .symbol-workarea { display: block; }
+  .ui-system.ui-readability .side-panel { width: auto; max-width: 100%; }
+  .ui-system.ui-readability .strategy-controls, .ui-system.ui-readability .symbol-filter-grid { flex-wrap: wrap; }
+  .ui-system.ui-readability input, .ui-system.ui-readability select { max-width: 100%; }
+  .ui-system.ui-readability .rec-product-title, .ui-system.ui-readability .audit-card-top { flex-wrap: wrap; }
+}

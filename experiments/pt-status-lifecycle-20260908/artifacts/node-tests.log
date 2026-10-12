@@ -1,0 +1,30 @@
+✔ Korean technical facts, source times, counters, root-path and read-only fetch (61.62725ms)
+✔ three scopes connect and exact symbol filtering excludes substring matches (11.330333ms)
+✔ untrusted title URL correction note render as text, never HTML (9.36925ms)
+✔ failed HTTP keeps displayed results and explicit stale warning (7.620708ms)
+✔ failed stage, partial scope and not-run have distinct messages (15.634833ms)
+✔ history control requests immutable snapshot using encoded query (5.8385ms)
+✔ research-only and original vs retrospective rationale are explicitly separated (10.3245ms)
+✔ stale observations and metadata conflicts remain explicit and safe (10.582208ms)
+✔ collapsed card uses actual compact observations, Korean labels and retained contrary evidence (7.528167ms)
+✔ native labelled details retain all evidence, exact timestamps, precision and raw fields (12.403834ms)
+✔ known instants use Asia/Seoul, retain subsecond originals, and distinguish date-only and naive time (13.127209ms)
+✔ missing observations and publication limits remain visible without invented values (12.052334ms)
+✔ collapsed research badge and exclusion remain visible with every original reason in details (15.474916ms)
+✔ stale no-op last-good and three scope usability stay above disclosures (10.741541ms)
+✔ explicit dark title and ticker colors exceed 4.5 contrast by declared CSS, not visual QA (10.816125ms)
+✔ empty/failed aggregation cannot render confirmed zero (6.620333ms)
+✔ only successful zero aggregation renders no pending (1.314291ms)
+✔ later failed attempt remains visible alongside zero prior recommendation count and historical success (0.702667ms)
+✔ unknown count and hostile empty-state reason are rendered safely (1.051833ms)
+✔ all existing tabs and both monitor URLs retain same HTML (4.330292ms)
+✔ operating card cannot replace a later failure with quality-gated success (1.908291ms)
+✔ feature lifecycle displayed from API policy, independent of file absence (1.348084ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 441.424625

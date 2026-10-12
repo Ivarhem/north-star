@@ -1,0 +1,18 @@
+test_all_excluded_is_not_confirmed_zero_and_zero_replaces_previous (test_article_publication.ArticlePublicationTests.test_all_excluded_is_not_confirmed_zero_and_zero_replaces_previous) ... ok
+test_article_price_facts_are_separate_and_valid_price_can_show (test_article_publication.ArticlePublicationTests.test_article_price_facts_are_separate_and_valid_price_can_show) ... ok
+test_default_config_actual_producer_mirrors_core_cli_and_query (test_article_publication.ArticlePublicationTests.test_default_config_actual_producer_mirrors_core_cli_and_query) ... ok
+test_exact_24h_and_missing_other_producer (test_article_publication.ArticlePublicationTests.test_exact_24h_and_missing_other_producer) ... ok
+test_expiry_rechecks_without_mutation_and_failed_attempt_retains_last_good (test_article_publication.ArticlePublicationTests.test_expiry_rechecks_without_mutation_and_failed_attempt_retains_last_good) ... ok
+test_mixed_subset_all_used_articles_must_pass_and_partial_history_retains_exclusions (test_article_publication.ArticlePublicationTests.test_mixed_subset_all_used_articles_must_pass_and_partial_history_retains_exclusions) ... /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ad5e3e0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ad5e4d0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_unknown_or_malformed_policy_and_source_conflicts_do_not_admit (test_article_publication.ArticlePublicationTests.test_unknown_or_malformed_policy_and_source_conflicts_do_not_admit) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.676s
+
+OK

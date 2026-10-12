@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "purpose": "Phase 2 semantic acceptance cases; adapt fixture field names to existing public contracts without weakening the expected behavior.",
+  "data_classification": "Synthetic values only; no production source, runtime records, account data, or credentials.",
+  "calendar_notice": "All calendar sessions below are test fixtures. Even when a market label is KR or US, these rows are not authoritative exchange calendars and must never become production fallback data.",
+  "baseline_requirement": "Operator fills the verified phase 1 baseline and QA/deployment receipts before starting phase 2. No baseline completion is asserted here.",
+  "cases": [
+    {
+      "id": "daily_bar_date_precision_is_valid_for_daily_use",
+      "risk": "A legitimate daily bar is rejected merely because the provider supplies a date instead of a timestamp.",
+      "input": {
+        "market": "KR",
+        "source_kind": "daily_bar",
+        "provider_value": "2026-09-08",
+        "precision": "date",
+        "as_of": "2026-09-08T20:05:00+09:00",
+        "calendar_fixture": {"version": "test-v1", "last_completed_session": "2026-09-08"},
+        "intended_use": "daily_analysis"
+      },
+      "expected": [
+        "The bar can be current for daily analysis when all other required quality and eligibility conditions hold.",
+        "The source remains date precision; no source timestamp is invented.",
+        "Freshness does not grant recommendation eligibility or disable risk gates."
+      ]
+    },
+    {
+      "id": "daily_bar_does_not_become_realtime_quote",
+      "input": {
+        "market": "KR",
+        "source_kind": "daily_bar",
+        "provider_value": "2026-09-08",
+        "precision": "date",
+        "as_of": "2026-09-09T10:00:00+09:00",
+        "calendar_fixture": {"last_completed_session": "2026-09-08", "current_session_state": "open"},
+        "intended_use": "intraday_quote"
+      },
+      "expected": [
+        "The prior completed daily bar can be identified as daily context but is not a current intraday quote.",
+        "No fabricated collection or market-close timestamp conceals the precision limitation."
+      ]
+    },
+    {
+      "id": "weekend_and_synthetic_holiday_follow_explicit_calendar",
+      "input": {
+        "source_kind": "daily_bar",
+        "provider_value": "2026-09-11",
+        "as_of": "2026-09-14T20:00:00+09:00",
+        "calendar_fixture": {
+          "version": "fictional-holiday-v1",
+          "completed_sessions": ["2026-09-10", "2026-09-11"],
+          "closed_dates": ["2026-09-12", "2026-09-13", "2026-09-14"],
+          "last_completed_session": "2026-09-11"
+        }
+      },
+      "expected": [
+        "The bar matches the most recent completed session according to the explicit fixture.",
+        "Calendar age alone does not make it stale for daily use.",
+        "The fictional holiday remains test data and is not installed as a production rule."
+      ]
+    },
+    {
+      "id": "us_session_is_not_korean_local_date",
+      "input": {
+        "market": "US",
+        "exchange_timezone": "America/New_York",
+        "source_kind": "daily_bar",
+        "provider_value": "2026-09-08",
+        "as_of": "2026-09-09T06:00:00+09:00",
+        "calendar_fixture": {
+          "version": "test-us-v1",
+          "last_completed_session": "2026-09-08",
+          "session_close_utc": "2026-09-08T20:00:00Z"
+        }
+      },
+      "expected": [
+        "The US September 8 session can be current although the viewer's local date is September 9.",
+        "The displayed source date, exchange context, and as-of date remain distinct."
+      ]
+    },
+    {
+      "id": "session_close_handles_dst_and_short_session_metadata",
+      "input": {
+        "calendar_fixture": {
+          "version": "test-explicit-close-v1",
+          "sessions": [
+            {"session": "2026-03-06", "close_utc": "2026-03-06T21:00:00Z"},
+            {"session": "2026-03-09", "close_utc": "2026-03-09T20:00:00Z"},
+            {"session": "2026-03-10", "close_utc": "2026-03-10T17:00:00Z", "shortened": true}
+          ]
+        },
+        "checks": [
+          {"as_of": "2026-03-09T19:30:00Z", "expected_last_completed": "2026-03-06"},
+          {"as_of": "2026-03-09T20:30:00Z", "expected_last_completed": "2026-03-09"},
+          {"as_of": "2026-03-10T17:30:00Z", "expected_last_completed": "2026-03-10"}
+        ]
+      },
+      "expected": [
+        "Explicit session boundaries determine completion; no fixed UTC close time is used for every session.",
+        "A date on an incomplete session does not prove a finalized daily bar."
+      ]
+    },
+    {
+      "id": "missing_calendar_or_market_stays_unknown",
+      "input_variants": [
+        {"source_kind": "daily_bar", "provider_value": "2026-09-08", "market": null, "calendar": null},
+        {"source_kind": "daily_bar", "provider_value": "2026-09-08", "market": "KR", "calendar": null}
+      ],
+      "expected": [
+        "Insufficient basis remains unknown with a specific missing-dependency reason.",
+        "A ticker shape, server timezone, or Monday-Friday shortcut does not silently establish an authoritative market calendar.",
+        "Known source date precision remains available even when currentness is unknown."
+      ]
+    },
+    {
+      "id": "new_collection_does_not_refresh_old_source",
+      "input": {
+        "source_kind": "daily_bar",
+        "provider_value": "2026-09-04",
+        "fetched_at": "2026-09-08T20:04:00+09:00",
+        "stored_at": "2026-09-08T20:05:00+09:00",
+        "calendar_fixture": {"last_completed_session": "2026-09-08"}
+      },
+      "expected": [
+        "The bar is older than the required completed session.",
+        "Fetching or storing it again does not make its source date or analysis time current.",
+        "First-seen time remains unknown unless a real prior observation exists."
+      ]
+    },
+    {
+      "id": "intraday_source_time_is_required",
+      "input_variants": [
+        {"source_kind": "intraday_price", "provider_value": "2026-09-08", "precision": "date", "fetched_at": "2026-09-08T14:00:00+09:00"},
+        {"source_kind": "intraday_price", "provider_value": "2026-09-08T09:00:00+09:00", "precision": "second", "fetched_at": "2026-09-08T14:00:00+09:00", "fixture_max_age_seconds": 300}
+      ],
+      "expected": [
+        "Date-only intraday data remains insufficient for a precise freshness claim.",
+        "An old precise quote stays stale under the fixture's explicit age contract despite a recent fetch.",
+        "The fixture age threshold does not silently replace production policy."
+      ]
+    },
+    {
+      "id": "future_or_conflicting_source_time_is_not_repaired_silently",
+      "input": {
+        "source_kind": "intraday_price",
+        "provider_value": "2026-09-09T14:00:00+09:00",
+        "as_of": "2026-09-08T14:00:00+09:00",
+        "fetched_at": "2026-09-08T14:00:00+09:00"
+      },
+      "expected": [
+        "A material future timestamp is inconsistent and cannot become valid via the fetch timestamp.",
+        "Original values and the reason for exclusion are retained."
+      ]
+    },
+    {
+      "id": "old_article_remains_background_evidence",
+      "input": {
+        "source_kind": "article",
+        "published_at": "2026-08-10T10:00:00Z",
+        "fetched_at": "2026-09-08T10:00:00Z",
+        "price_move_at": "2026-09-08T06:00:00Z",
+        "article_fixture_status": "outside_current_event_window"
+      },
+      "expected": [
+        "The original publication time and source reference remain intact.",
+        "The article may remain background context but is not promoted to the immediate cause of today's move by recent collection.",
+        "Chronological proximity alone never establishes causal certainty."
+      ]
+    },
+    {
+      "id": "article_correction_preserves_original_version",
+      "input": {
+        "source_id": "synthetic-article-1",
+        "original": {"published_at": "2026-09-08T01:00:00Z", "content_hash": "synthetic-original"},
+        "correction": {"modified_at": "2026-09-08T08:00:00Z", "content_hash": "synthetic-corrected"},
+        "prior_analysis_at": "2026-09-08T03:00:00Z"
+      },
+      "expected": [
+        "The later correction has a version relationship to the original.",
+        "The prior analysis retains the source version it actually used.",
+        "A correction is not retroactively available to a prior recommendation."
+      ]
+    },
+    {
+      "id": "unchanged_input_reuses_analysis",
+      "input": {
+        "runs": [
+          {"id": "reuse-a", "source_hash": "same", "strategy_version": "v1", "contract_version": "v1", "calendar_version": "v1", "required_session": "2026-09-08"},
+          {"id": "reuse-b", "source_hash": "same", "strategy_version": "v1", "contract_version": "v1", "calendar_version": "v1", "required_session": "2026-09-08"}
+        ]
+      },
+      "expected": [
+        "The repeated input reuses immutable analysis details rather than creating duplicate evidence revisions or snapshots.",
+        "Attempt/check metadata may advance without advancing the original analysis time.",
+        "No new model call is made for the repeated check."
+      ]
+    },
+    {
+      "id": "unchanged_content_new_session_rechecks_freshness",
+      "input": {
+        "source_hash": "unchanged-daily-bar",
+        "source_date": "2026-09-08",
+        "checks": [
+          {"as_of": "2026-09-08T20:05:00+09:00", "calendar_fixture_last_completed": "2026-09-08"},
+          {"as_of": "2026-09-09T20:05:00+09:00", "calendar_fixture_last_completed": "2026-09-09"}
+        ]
+      },
+      "expected": [
+        "The first daily-use check can be current and the later check must recognize the missing completed session.",
+        "A cached fresh classification is not reused indefinitely merely because source bytes are unchanged.",
+        "The original analysis and source timestamps remain unchanged; a status recheck is not a new analysis."
+      ]
+    },
+    {
+      "id": "contract_or_calendar_change_invalidates_relevant_cached_decision",
+      "input": {
+        "source_hash": "same-content",
+        "prior_versions": {"contract": "v1", "calendar": "v1"},
+        "new_versions": {"contract": "v2", "calendar": "v2"}
+      },
+      "expected": [
+        "A changed relevant contract/calendar version causes the affected derived judgment to be reevaluated.",
+        "Previously published versions remain immutable and traceable.",
+        "No irrelevant detail duplication is required merely to record the reevaluation."
+      ]
+    },
+    {
+      "id": "proven_optional_research_no_longer_delays_core_publication",
+      "input": {
+        "fixture_stages": [
+          {"id": "input", "required_for_core": true},
+          {"id": "historical_research", "required_for_core": false, "consumers_in_core": [], "simulated_delay_ms": 120000},
+          {"id": "recommendation_and_required_gates", "required_for_core": true, "result": "valid"},
+          {"id": "publish", "requires": ["input", "recommendation_and_required_gates"]}
+        ]
+      },
+      "expected": [
+        "The observed publish event precedes completion of the proven nonessential historical research.",
+        "Required gates complete before the publish event and remain semantically unchanged.",
+        "Research retains a tracked lifecycle; it is not silently dropped.",
+        "The delay is simulated or injected through a fixture clock; a real two-minute sleep is unnecessary."
+      ]
+    },
+    {
+      "id": "optional_label_does_not_override_actual_required_dependency",
+      "input": {
+        "stage": {"id": "labelled_optional_context", "label": "optional", "result": "missing"},
+        "core_consumer": {"id": "required_gate", "requires_current_output_from": "labelled_optional_context", "allowed_prior_output_policy": null}
+      },
+      "expected": [
+        "The missing actual prerequisite blocks the dependent decision or is reported as a scoped implementation blocker.",
+        "The stage is not moved behind publication solely because its label says optional.",
+        "A stale previous output is not substituted without an existing explicit permissible-use contract."
+      ]
+    },
+    {
+      "id": "post_publication_research_failure_preserves_published_result",
+      "input": {
+        "core": {"run_id": "core-valid-1", "required_gates": "passed", "published_at": "2026-09-08T11:07:00Z"},
+        "optional_research": {"run_id": "research-1", "finished_at": "2026-09-08T11:09:00Z", "result": "timeout"}
+      },
+      "expected": [
+        "The valid core publication remains readable with its original identity and time.",
+        "The research timeout remains visible; the full attempt is not falsely reported as wholly successful.",
+        "A later failure does not erase or rewrite the successful core publication."
+      ]
+    },
+    {
+      "id": "required_gate_failure_preserves_previous_valid_generation",
+      "input": {
+        "previous": {"generation": "good-1", "valid": true},
+        "attempt": {"generation": "attempt-2", "required_gate": "missing_protection", "candidate_count": 8}
+      },
+      "expected": [
+        "The new attempt cannot publish eligible recommendations despite having candidates.",
+        "The previous valid generation is preserved and clearly identified as previous, with its original source/analysis times.",
+        "The latest failed attempt remains independently visible with the exact required-gate reason."
+      ]
+    },
+    {
+      "id": "normal_zero_recommendations_differs_from_failure_empty_array",
+      "input_variants": [
+        {"generation": "normal-zero", "input_quality": "valid", "required_gates": "evaluated", "execution": "success", "eligible_count": 0},
+        {"generation": "failed-empty", "input_quality": "unknown", "required_gates": "not_evaluated", "execution": "failed", "items": []}
+      ],
+      "expected": [
+        "A successful zero-recommendation result may become the current result with a reason; previous recommendations are not kept as today's recommendations.",
+        "An error-derived empty list is not treated as successful zero or used to erase the last valid publication.",
+        "If no last valid result exists, the failure is unavailable/unknown instead of zero."
+      ]
+    },
+    {
+      "id": "partial_scopes_keep_their_actual_generation_and_source_time",
+      "input": {
+        "recommendations": {"generation": "prior-r", "source_date": "2026-09-07", "latest_attempt": "failed"},
+        "issues": {"generation": "new-i", "source_date": "2026-09-08", "latest_attempt": "valid"},
+        "gainers": {"generation": "new-g", "source_date": "2026-09-08", "latest_attempt": "valid"}
+      },
+      "expected": [
+        "If the documented partial publication policy permits this response, each scope exposes its true generation, time, and limitation.",
+        "The overall response cannot claim a fully current successful run.",
+        "Recommendation safety and eligibility are not bypassed through issue/gainer presentation."
+      ]
+    },
+    {
+      "id": "interrupted_publication_is_atomic_and_retry_is_idempotent",
+      "input": {
+        "current_generation": "good-1",
+        "new_generation": "candidate-2",
+        "fault_injection_point": "after_new_details_write_before_latest_pointer_commit",
+        "retry_input_hash": "same-as-candidate-2"
+      },
+      "expected": [
+        "Readers continue to resolve a complete good-1 generation while the new publication is incomplete.",
+        "A reader never assembles a falsely unified result from incomplete generations.",
+        "Retry can finish safely without duplicate immutable detail or conflicting latest pointers.",
+        "The fault injection is isolated test state, never the production database."
+      ]
+    },
+    {
+      "id": "overlapping_attempts_preserve_writer_ownership_and_newer_valid_result",
+      "input": {
+        "attempts": [
+          {"id": "older-slow", "source_version": "v1", "finishes_order": 2},
+          {"id": "newer-fast", "source_version": "v2", "finishes_order": 1}
+        ],
+        "shared_writer_contract": "existing_lock_and_ownership_policy"
+      },
+      "expected": [
+        "Existing overlap prevention or explicit version-aware commit semantics keep the older slow result from silently replacing a newer valid publication.",
+        "Undeclared writer detection remains active.",
+        "No duplicate background worker or untracked process is introduced merely to shorten core latency."
+      ]
+    },
+    {
+      "id": "fixed_input_decisions_auth_and_phase1_state_contracts_are_preserved",
+      "input": {
+        "fixture_suite": ["eligible", "held", "rejected", "missing_protection", "inactive_feature", "different_attempts", "unknown_count", "confirmed_zero"],
+        "api_paths": "existing_read_routes_and_proxy_paths",
+        "auth_states": ["unauthenticated", "authenticated_fixture"]
+      },
+      "expected": [
+        "Recommendation, hold, rejection and required protection outcomes match the verified baseline under equal inputs.",
+        "Any intended date-precision freshness correction is separately explained and does not weaken recommendation gates.",
+        "Unauthenticated access retains its previous denial/redirect contract; fixture authentication does not read real credentials.",
+        "Phase 1 lifecycle, last-attempt/last-valid, source/store-time and unknown/zero distinctions remain intact."
+      ]
+    },
+    {
+      "id": "resource_measurement_and_natural_run_claims_are_evidence_scoped",
+      "input": {
+        "measurement_environments": ["before_fixture", "after_fixture", "operator_production_observation"],
+        "required_metrics": ["start_to_core_publish_ms", "total_run_ms", "stage_durations", "reused_detail_count", "additional_model_calls", "additional_model_tokens", "inserted_rows", "stored_byte_delta"],
+        "natural_execution": "not_assumed"
+      },
+      "expected": [
+        "Before/after comparisons state their baseline, input hash, environment, and measured event boundaries.",
+        "Unobserved metrics are null with a reason, not zero.",
+        "Synthetic timing is not described as production speedup.",
+        "A planned cron time or a manual fixture run is not described as a completed natural daily execution.",
+        "Actual production observation records run identity, input/session context, core publication and later research outcome separately."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "investment_evidence.changed_files.v1",
+  "snapshot_git_head": "7f3203e66cfa22c52fcbf44825c3b351d07abca4",
+  "source_baseline": "SOURCE_BASELINE.json",
+  "baseline_integrity": "all_unlisted_baseline_files_unchanged",
+  "application_files": [
+    {
+      "path": "app/main.py",
+      "operation": "modify",
+      "baseline_sha256": "a0f7a3dbfb7228dc8a2bc1484794179102a2d4766b419fa8f511d56aa76eb2ac",
+      "implemented_sha256": "3436047b48deb2f8d29fa849d109683c967ea93bfbc38ff165808e03647a6592",
+      "bytes": 119442
+    },
+    {
+      "path": "app/evidence_routes.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "7c0945cb8b92152a60225e39aed62975115bf4c7c52b192723c0cac205d11329",
+      "bytes": 1349
+    },
+    {
+      "path": "scripts/check_monitor_ui_contract.py",
+      "operation": "modify",
+      "baseline_sha256": "8e8fef70448ffbc2b6f0a66d3a0bbaa20a553eacb96c56d7f72a71a866b7a332",
+      "implemented_sha256": "05afba30a9f8c305336eabefff85aa498aac678164ff6746810ac26d08d0a6f1",
+      "bytes": 48596
+    },
+    {
+      "path": "scripts/run_aftermarket_review_cron.sh",
+      "operation": "modify",
+      "baseline_sha256": "4c19b7ac0758d4946d015dc0955188ab73027b09b9b58d5521668576a7dbb079",
+      "implemented_sha256": "7af7b9d2015b10b4b75994a53d63a5d66f388af9d9ef3fb51ac965fd25deac09",
+      "bytes": 1713
+    },
+    {
+      "path": "scripts/smoke_investment_evidence.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "e868eb24e0f66b5003f7cce22c881e77c65356fa31779bc8dfa5ec14c660c45d",
+      "bytes": 1540
+    },
+    {
+      "path": "scripts/browser_investment_evidence.mjs",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "8a4eb9ab8edcd3cd95de8d481265401d53346b6ff575d1d9aa33b817be701001",
+      "bytes": 17795
+    },
+    {
+      "path": "static/monitor.html",
+      "operation": "modify",
+      "baseline_sha256": "40ff47bac2b966bc05e1f02d4974b08e1cb61b3bfe59ccaa2d4c00b327ec0080",
+      "implemented_sha256": "0f191861a5becb7d693317984ce2c452a79b3ef0ca1a43f7cac7e39d7fe094de",
+      "bytes": 19092
+    },
+    {
+      "path": "static/monitor-mobile-live.html",
+      "operation": "modify",
+      "baseline_sha256": "40ff47bac2b966bc05e1f02d4974b08e1cb61b3bfe59ccaa2d4c00b327ec0080",
+      "implemented_sha256": "0f191861a5becb7d693317984ce2c452a79b3ef0ca1a43f7cac7e39d7fe094de",
+      "bytes": 19092
+    },
+    {
+      "path": "static/monitor.js",
+      "operation": "modify",
+      "baseline_sha256": "f49fc12d0310851896af630d20785456fa82b49ebac9107b93b334a5a753b53d",
+      "implemented_sha256": "48d09cc31c605ed18f22f73dbe091a0bcbb76afedb418cdcf83454fd989a8f84",
+      "bytes": 351254
+    },
+    {
+      "path": "static/investment-evidence.js",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "dcd7df6de9ff4eb177ba6001a6171ba539d9807fcc45f1a888f940f9ee57287b",
+      "bytes": 23406
+    },
+    {
+      "path": "static/investment-evidence.css",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "f22831fd0c0475093eb9f2604a2e3e5f073e3a10dcfe07e35e788af08a12465f",
+      "bytes": 3047
+    },
+    {
+      "path": "tools/agents/investment_evidence_agent.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "314a81e457de542eb75696356667f01effb67b0a71d56ee579d562b4d6500e41",
+      "bytes": 1293
+    },
+    {
+      "path": "tools/agents/lib/investment_evidence.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "16a7a1f1d037c2355ad2618e5017c9f5342062753908d438f6326e24c75cdde7",
+      "bytes": 42593
+    },
+    {
+      "path": "tests/test_investment_evidence.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "442bdf6fe3f54db57072e70237a2405b311edbccff6d28463e464aae854104b9",
+      "bytes": 17033
+    },
+    {
+      "path": "tests/test_investment_evidence_routes.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "b9fbc89fae4097eb69fc443610907b182cb3d41ad5dba892a2ce6cf03cb222c9",
+      "bytes": 2328
+    },
+    {
+      "path": "tests/test_investment_evidence_ui.mjs",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "39a3137928a4217b7ed5866487fe5745826bf89f7651f0282ef2539c25b1637b",
+      "bytes": 14884
+    },
+    {
+      "path": "tests/test_investment_evidence_review.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "0075067c9261333d62166b7b0b5d93545724f29cb453ff4aac90f19aa3687ac7",
+      "bytes": 10118
+    }
+  ],
+  "excluded_from_deployment": [
+    "artifacts/",
+    "references/",
+    "state/",
+    "*.sqlite3",
+    "status.json",
+    ".git/"
+  ],
+  "warning": "Apply only exact hash-matching files after operator live dirty-worktree backup; never replace entire repo."
+}

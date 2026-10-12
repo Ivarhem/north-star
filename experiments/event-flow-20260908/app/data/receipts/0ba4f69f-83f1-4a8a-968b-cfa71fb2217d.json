@@ -1,0 +1,17 @@
+{
+  "attempt_id": "0ba4f69f-83f1-4a8a-968b-cfa71fb2217d",
+  "started_at": "2026-09-08T04:08:32.186Z",
+  "status": "initial",
+  "processing_counts": {
+    "sources": 8,
+    "events": 6,
+    "edges": 4,
+    "flows": 2,
+    "changes": 20
+  },
+  "operator_review_time_ms": null,
+  "input_sha256": "797a63018483839e1b69c800ef59163fbd9fd9c19221cc4a75a1c1bb2d546109",
+  "accepted_digest": "5cdfaff7b50b0216fb939a709a97943323e88eba2015ab697466566a994b9c49",
+  "finished_at": "2026-09-08T04:08:32.249Z",
+  "elapsed_ms": 62.86
+}

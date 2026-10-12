@@ -1,0 +1,36 @@
+{
+  "synthetic_only": true,
+  "same_command_replay_row_delta": {
+    "paper_simulations": 0,
+    "paper_simulation_events": 0,
+    "paper_simulation_outbox": 0,
+    "auto_paper_decisions": 0,
+    "auto_paper_results": 0
+  },
+  "rows_before": {
+    "paper_simulations": 1,
+    "paper_simulation_events": 9,
+    "paper_simulation_outbox": 9,
+    "auto_paper_decisions": 1,
+    "auto_paper_results": 2
+  },
+  "latest_projection_revision": 9,
+  "projection_json_bytes": 9814,
+  "analysis_db_bytes": 565248,
+  "read_db_bytes": 208896,
+  "price_model_calls": 0,
+  "actual_provider_calls": 0,
+  "limits": {
+    "orders_per_evaluation": 100,
+    "commands_per_evaluation": 300,
+    "valuation_slots": 100,
+    "deposits": 20,
+    "input_bytes": 200000
+  },
+  "not_measured": [
+    "production input load",
+    "long-term archive growth",
+    "actual browser geometry",
+    "live trading outcomes"
+  ]
+}

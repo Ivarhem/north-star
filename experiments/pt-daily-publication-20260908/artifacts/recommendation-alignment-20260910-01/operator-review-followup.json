@@ -1,0 +1,8 @@
+{
+  "at": "2026-09-10T10:10:29.823401+00:00",
+  "kind": "operator_review_followup",
+  "product_modified_by_operator": false,
+  "finding": "연구시나리오 생성일과 가격기준일이 다를 수 있다. 최초 생성 이후 관측만 성과로 인정해야 한다. 현재 미래평가는 미구현이지만 저장계약에 start=first_completed_session_after_basis_trading_day만 있으면 과거분석에 나중에 붙인계획을 소급평가할 우려가 있다.",
+  "requested_fix": "기록될 미래 관찰 시작은 가격 기준일 이후이면서 최초 generated_at 이후 완료되는 세션이어야 한다. 명시적인 not_before generated_at 조건을 저장하고, UI/PRD의 향후20거래일 설명도 최초기록 이후임을 명확히 해달라. 현재 평가엔진을 새로 구현할 필요는 없다. 최초바인딩 이후불변 조건은 유지한다.",
+  "precision_review": "components.js number maximumFractionDigits6 확인. 내부6자리관계검사와 같은 표시정밀도이므로2자리collapse문제는 현재없음."
+}

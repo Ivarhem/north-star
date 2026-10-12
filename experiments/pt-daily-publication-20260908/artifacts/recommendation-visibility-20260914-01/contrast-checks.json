@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "method": "sRGB relative luminance for explicit text/background pairs; not a browser layout or complete accessibility audit",
+  "minimum_ratio": 4.5,
+  "pairs": [
+    {
+      "foreground": "text",
+      "background": "bg",
+      "contrast_ratio": 16.409
+    },
+    {
+      "foreground": "text",
+      "background": "panel",
+      "contrast_ratio": 15.081
+    },
+    {
+      "foreground": "text",
+      "background": "card",
+      "contrast_ratio": 13.782
+    },
+    {
+      "foreground": "text",
+      "background": "raised",
+      "contrast_ratio": 12.77
+    },
+    {
+      "foreground": "muted",
+      "background": "bg",
+      "contrast_ratio": 10.103
+    },
+    {
+      "foreground": "muted",
+      "background": "panel",
+      "contrast_ratio": 9.285
+    },
+    {
+      "foreground": "muted",
+      "background": "card",
+      "contrast_ratio": 8.485
+    },
+    {
+      "foreground": "muted",
+      "background": "raised",
+      "contrast_ratio": 7.863
+    },
+    {
+      "foreground": "accent",
+      "background": "bg",
+      "contrast_ratio": 11.153
+    },
+    {
+      "foreground": "accent",
+      "background": "panel",
+      "contrast_ratio": 10.251
+    },
+    {
+      "foreground": "accent",
+      "background": "card",
+      "contrast_ratio": 9.367
+    },
+    {
+      "foreground": "accent",
+      "background": "raised",
+      "contrast_ratio": 8.68
+    },
+    {
+      "foreground": "text",
+      "background": "#302329",
+      "contrast_ratio": 13.233
+    },
+    {
+      "foreground": "text",
+      "background": "#1e302f",
+      "contrast_ratio": 12.18
+    },
+    {
+      "foreground": "muted",
+      "background": "#302329",
+      "contrast_ratio": 8.148
+    },
+    {
+      "foreground": "muted",
+      "background": "#1e302f",
+      "contrast_ratio": 7.499
+    },
+    {
+      "foreground": "warn",
+      "background": "#28261f",
+      "contrast_ratio": 9.355
+    },
+    {
+      "foreground": "bad",
+      "background": "#3a232a",
+      "contrast_ratio": 7.265
+    },
+    {
+      "foreground": "bg",
+      "background": "#83d8c3",
+      "contrast_ratio": 11.153
+    }
+  ]
+}

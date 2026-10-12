@@ -1,0 +1,40 @@
+{
+  "same_as_first_140": {
+    "configs/terminal-jobs.json": "4260dcdbe6117a5e2cb1e769e9e4cfbbd0f46d2dac0182bf2d55f287356d7d1b",
+    "configs/terminal-policy.json": "5b283d588d3513f92bac326f75b5b4d98e284e0caed2022cf341aff95b10daee",
+    "terminal/assets/app.js": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4",
+    "terminal/assets/components.js": "9b44609828fe8ed1100e264259abaf0c403f3f99a87f83a64b6dd9d7f0e8dd43",
+    "terminal/assets/paper-repeat.js": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41",
+    "terminal/assets/paper-simulation.js": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3",
+    "terminal/assets/tokens.css": "33be7081f41806b9a8709896ff409a14c9cb7748a036bb8eec8ef7122153d19c",
+    "terminal/assets/views.js": "623da7a95390ffca8fd1462efa73cfcf768592cb7a12fdf135107439858c337a",
+    "terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+    "terminal/kis_credentials.py": "c6bef453a60d612837b5709ab3e4fa4398c4452d96b51766969a9800e4414716",
+    "terminal/kis_prices.py": "c383fa8de71e55f60a45446710a688b964f34c9799cea30b16ed93d039358349",
+    "terminal/kis_transport.py": "ac1f95d85ea51afffee384f0da65402d21c841177d3a098c463fd656573015a6",
+    "terminal/paper_execution.py": "e19d5e79f5c475c49852f83e1a2bfc65eb158005bb55500de24b56a5e207849e",
+    "terminal/paper_order_store.py": "611a4217ff546d08b46fa9abb85c15766931ade9f9b4f127ef2d5c8524f7e04e",
+    "terminal/paper_plan.py": "be46d424c0e4bf1f2ba1df77d2e706d4f68b2ec2d2963625ca2820c0e163df5a",
+    "terminal/paper_portfolio.py": "6406a6267534075b21117392e29cad9b8bb03fe90c6298d592429b23db12e459",
+    "terminal/paper_risk.py": "e84f1f40a64378f9c2f007daf67822e52427cdef738aee4490ad8d5b76944402",
+    "terminal/paper_run_store.py": "419c728197bc3c1604bac05e6292744ddee5437b73de30f668c8cc2dde927084",
+    "terminal/paper_runner.py": "bd8da09423e25388159b175641fa0a675fcc2f98a413e1d222d9b0449c3738a9",
+    "terminal/paper_simulation.py": "aad20d4c5f37c4703712891a5c5477636ad4515556ed7246bd92996aef4dc8f5",
+    "terminal/paper_store.py": "8b7d734a1a6746114290a0c799f3ef34b0096ffcb157247227efa5df4acc39fe",
+    "terminal/policy.py": "9c351d998bff21bc772dce76ab620e7a17d44876504ab96f3d7c99e4fbac46b6",
+    "terminal/provider_throttle.py": "bf021b82131b7e5fa2ce21103a7f9211d7b3964b4cf4fcbbe4c3c71644d9570d",
+    "terminal/publication.py": "d09077e7b67e7092124e2c12eabd345054c444c4962d583bdc702ac0cd72ac60",
+    "terminal/qualification.py": "c43ca453523a72ca98f54a7280ea76b70628ebc84b7d976cd494434ebfef0107",
+    "terminal/query.py": "a783d704600301577d1cefceeb1c7f15e6c1efb842ffc2cdc7549ef23121cc86",
+    "terminal/research_price_plan.py": "2f456403b8b7b615d53e20cbdc2702bfe7d918f37e02833db6608cb9b8beb8d1",
+    "terminal/web.py": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058"
+  },
+  "source_bundle_excludes": [
+    "credentials",
+    "token cache",
+    "state",
+    "database",
+    "article bodies",
+    "operational data"
+  ]
+}

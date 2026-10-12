@@ -1,0 +1,149 @@
+{
+  "schema": "pt.whole_refactor_validation.v1",
+  "updated_at": "2026-09-09T05:09:28.588972+00:00",
+  "authority": "pt_whole_project_redesign_20260909_01",
+  "local_implementation": "M0-M4 complete",
+  "python": {
+    "passed": 48,
+    "failed": 0,
+    "log": "artifacts/whole-refactor/complete-python.log",
+    "runtime": "3.14.7"
+  },
+  "node": {
+    "passed": 17,
+    "failed": 0,
+    "log": "artifacts/whole-refactor/complete-node.log",
+    "runtime": "24.15.0",
+    "actual_renderer": true,
+    "actual_browser": false
+  },
+  "acceptance": [
+    {
+      "id": "producer_to_read_model",
+      "contract": "RSS/Atom/file→normalize→analysis DB→reread→subset publication→query→renderer",
+      "status": "local_pass",
+      "evidence": "test_acquisition; test_publication; test_ui"
+    },
+    {
+      "id": "temporal_contract",
+      "contract": "발행/수정/수집/날짜 정밀도·원래 분석·평가/저장 분리",
+      "status": "local_pass",
+      "evidence": "test_boundaries; test_acquisition"
+    },
+    {
+      "id": "no_laundering",
+      "contract": "모든 사용 기사 검증, 미확인 가격·미래/만료 기사 제외",
+      "status": "local_pass",
+      "evidence": "test_publication; test_boundaries"
+    },
+    {
+      "id": "reuse",
+      "contract": "상세 분석·원래 run/stage/time 보존, 304 수집시각 보존",
+      "status": "local_pass",
+      "evidence": "test_acquisition; test_boundaries"
+    },
+    {
+      "id": "validity",
+      "contract": "조회 중 만료·새 완료 세션·정책 hash/version 변경",
+      "status": "local_pass",
+      "evidence": "test_boundaries; test_publication"
+    },
+    {
+      "id": "atomicity",
+      "contract": "포인터 직전 실패와 read commit 이후 ack 실패 재시도",
+      "status": "local_pass",
+      "evidence": "test_publication"
+    },
+    {
+      "id": "ordering",
+      "contract": "늦은 옛 회차 차단, run identity 충돌 오류",
+      "status": "local_pass",
+      "evidence": "test_publication"
+    },
+    {
+      "id": "zero_last_good",
+      "contract": "정상 hold→추천0 전환, 실패/제외/unknown/last-good 분리",
+      "status": "local_pass",
+      "evidence": "test_publication; test_ui"
+    },
+    {
+      "id": "safety",
+      "contract": "critic/regime/risk/committee/lifecycle/integrity/writer 미확인 시 추천 보류",
+      "status": "local_pass",
+      "evidence": "test_publication"
+    },
+    {
+      "id": "pure_query",
+      "contract": "GET readonly/no init/no network/no subprocess, analysis lock 중 조회",
+      "status": "local_pass",
+      "evidence": "test_product; test_boundaries; test_publication"
+    },
+    {
+      "id": "auth",
+      "contract": "PBKDF2/HMAC, external POST-only login contract, root_path, unauthorized401",
+      "status": "local_pass",
+      "evidence": "test_product"
+    },
+    {
+      "id": "execution",
+      "contract": "paused/unknown/duplicate 차단, 실제 합성 child/별도세션 grandchild 종료",
+      "status": "local_pass",
+      "evidence": "test_execution; test_product"
+    },
+    {
+      "id": "semantic_status",
+      "contract": "process returncode0과 blocked/partial/failed 분리",
+      "status": "local_pass",
+      "evidence": "test_execution; test_ui"
+    },
+    {
+      "id": "paper_outcomes",
+      "contract": "판단시점 실제 게시 연결·이후 관측·명시 비용·미확인 구분",
+      "status": "local_pass",
+      "evidence": "test_product; build_fixture"
+    },
+    {
+      "id": "migration",
+      "contract": "원본 읽기전용, 모든 테이블/타입·opaque 보존, 멱등, 역사만 투영",
+      "status": "local_pass",
+      "evidence": "test_product; build_fixture; test_ui"
+    },
+    {
+      "id": "boundaries",
+      "contract": "단방향 의존·단일 registry·구형 app 진입점 제거",
+      "status": "local_pass",
+      "evidence": "test_boundaries"
+    },
+    {
+      "id": "source_release",
+      "contract": "43개 source-only manifest와 정·역 patch, 302개 baseline 복원",
+      "status": "local_pass",
+      "evidence": "patch-forward/reverse-verification.json"
+    }
+  ],
+  "operator_pending": [
+    {
+      "scope": "M5",
+      "item": "actual_browser",
+      "reason": "기존 worker sandbox 제한 유지. 실제 Chrome harness/200% native zoom/시각 확인은 operator 미실행"
+    },
+    {
+      "scope": "M5",
+      "item": "linux_process_inventory",
+      "reason": "실제 ps inventory/subreaper 미검증. 로컬은 메타데이터만 합성; OS 자식·신호·잠금은 실제 사용"
+    },
+    {
+      "scope": "M5",
+      "item": "production_activation",
+      "reason": "운영 auth/proxy·DB 사본 이관·실제 feed/가격 계약/보호 receipt 연결·배포·제한 게시 회차·필요 예약 재개 미수행"
+    }
+  ],
+  "source_manifest_sha256": "a00f59b816acb52644a39e9c038da156c9ba67d459c1145b3f3d01a5ed23a644",
+  "resource_comparison": "artifacts/whole-refactor/complete-resources/resource-comparison.json",
+  "ui_artifacts": "artifacts/whole-refactor/final-fixture/rendered",
+  "production_deployed": false,
+  "schedules_enabled": false,
+  "natural_nonempty_publication_verified": false,
+  "economic_outcome_verified": false,
+  "legacy_known_failure": "preserved historical 111-suite watch/research_watch failure; retired suite not rerun or reclassified as a new-product pass"
+}

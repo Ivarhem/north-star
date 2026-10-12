@@ -1,0 +1,40 @@
+test_credential_allowlist_no_environment_write_account_or_order_propagation (tests_terminal.test_kis_compat.KISCompatibility.test_credential_allowlist_no_environment_write_account_or_order_propagation) ... ok
+test_credential_syntax_duplicates_conflicts_and_secret_errors (tests_terminal.test_kis_compat.KISCompatibility.test_credential_syntax_duplicates_conflicts_and_secret_errors) ... ok
+test_false_at_either_boundary_wins_and_true_one_are_equivalent (tests_terminal.test_kis_compat.KISCompatibility.test_false_at_either_boundary_wins_and_true_one_are_equivalent) ... ok
+test_legacy_credential_reference_collect_publish_reread_without_secret_storage (tests_terminal.test_kis_compat.KISCompatibility.test_legacy_credential_reference_collect_publish_reread_without_secret_storage) ... ERROR
+test_legacy_missing_expired_invalid_and_env_token_never_fall_back (tests_terminal.test_kis_compat.KISCompatibility.test_legacy_missing_expired_invalid_and_env_token_never_fall_back) ... ok
+test_legacy_reuses_reads_rotation_and_never_writes_or_posts (tests_terminal.test_kis_compat.KISCompatibility.test_legacy_reuses_reads_rotation_and_never_writes_or_posts) ... ok
+test_old_source_no_request_time_is_not_rewritten (tests_terminal.test_kis_compat.KISCompatibility.test_old_source_no_request_time_is_not_rewritten) ... ok
+test_private_file_mode_owner_type_symlink_size_and_changed_snapshot (tests_terminal.test_kis_compat.KISCompatibility.test_private_file_mode_owner_type_symlink_size_and_changed_snapshot) ... ok
+test_request_snapshot_survives_grace_boundary_and_latest_validity_remains_stale (tests_terminal.test_kis_compat.KISCompatibility.test_request_snapshot_survives_grace_boundary_and_latest_validity_remains_stale) ... ok
+test_tampered_requests_and_future_request_time_rejected (tests_terminal.test_kis_compat.KISCompatibility.test_tampered_requests_and_future_request_time_rejected) ... ok
+test_auth_http_business_failures_no_refresh_and_no_secret_text (tests_terminal.test_kis_transport.KISTransport.test_auth_http_business_failures_no_refresh_and_no_secret_text) ... ok
+test_exact_capabilities_no_account_environment_or_redirects (tests_terminal.test_kis_transport.KISTransport.test_exact_capabilities_no_account_environment_or_redirects) ... ok
+test_explicit_configuration_never_defaults_enabled_or_retries (tests_terminal.test_kis_transport.KISTransport.test_explicit_configuration_never_defaults_enabled_or_retries) ... ok
+test_http_business_rate_and_retry_after_preserved_without_body (tests_terminal.test_kis_transport.KISTransport.test_http_business_rate_and_retry_after_preserved_without_body) ... ok
+test_low_level_transport_also_refuses_other_routes_and_never_reads_error_body (tests_terminal.test_kis_transport.KISTransport.test_low_level_transport_also_refuses_other_routes_and_never_reads_error_body) ... ok
+test_success_quote_echoing_auth_material_is_never_returned (tests_terminal.test_kis_transport.KISTransport.test_success_quote_echoing_auth_material_is_never_returned) ... ok
+test_token_cache_single_issuance_reuse_expiry_lock_and_spacing (tests_terminal.test_kis_transport.KISTransport.test_token_cache_single_issuance_reuse_expiry_lock_and_spacing) ... ok
+test_token_failure_rate_bad_permissions_and_symlink_never_request_again (tests_terminal.test_kis_transport.KISTransport.test_token_failure_rate_bad_permissions_and_symlink_never_request_again) ... ok
+test_bad_shape_ownership_days_and_prices (tests_terminal.test_kis_prices.KISPrices.test_bad_shape_ownership_days_and_prices) ... ok
+test_date_intraday_policy_raw_precision_and_basis_forgery_fail_closed (tests_terminal.test_kis_prices.KISPrices.test_date_intraday_policy_raw_precision_and_basis_forgery_fail_closed) ... ok
+test_forged_normalization_not_a_pass_boolean (tests_terminal.test_kis_prices.KISPrices.test_forged_normalization_not_a_pass_boolean) ... ok
+test_http_and_business_rate_stop_twelve_cross_cycle_independent_news (tests_terminal.test_kis_prices.KISPrices.test_http_and_business_rate_stop_twelve_cross_cycle_independent_news) ... ok
+test_normal_zero_partial_failure_and_last_good (tests_terminal.test_kis_prices.KISPrices.test_normal_zero_partial_failure_and_last_good) ... ok
+test_shipped_examples_require_explicit_us_evidence_then_twelve_symbols_work (tests_terminal.test_kis_prices.KISPrices.test_shipped_examples_require_explicit_us_evidence_then_twelve_symbols_work) ... ok
+test_stale_grace_future_calendar_missing_and_adjusted_basis (tests_terminal.test_kis_prices.KISPrices.test_stale_grace_future_calendar_missing_and_adjusted_basis) ... ok
+test_twenty_bars_both_markets_atomic_reread_readonly_references (tests_terminal.test_kis_prices.KISPrices.test_twenty_bars_both_markets_atomic_reread_readonly_references) ... ok
+
+======================================================================
+ERROR: test_legacy_credential_reference_collect_publish_reread_without_secret_storage (tests_terminal.test_kis_compat.KISCompatibility.test_legacy_credential_reference_collect_publish_reread_without_secret_storage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_kis_compat.py", line 121, in test_legacy_credential_reference_collect_publish_reread_without_secret_storage
+    self.assertEqual(records[0]['price_reference']['provider'],'kis_daily')
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'provider'
+
+----------------------------------------------------------------------
+Ran 26 tests in 4.860s
+
+FAILED (errors=1)

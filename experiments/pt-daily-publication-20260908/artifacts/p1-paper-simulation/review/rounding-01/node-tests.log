@@ -1,0 +1,15 @@
+✔ S1/S6 real projection renders paper accounting and meaningful cost values (59.860208ms)
+✔ S1 judgment evidence and original source times remain visible and traceable (5.336583ms)
+✔ S4 partial fills show requested quantity remaining and actual fee (6.145125ms)
+✔ S6 missing intermediate marks are unknown drawdown not zero (3.794458ms)
+✔ S2 normal hold with zero orders is different from price failure and last-good (8.976583ms)
+✔ read-only simulation UI escapes source text and has no order submission controls (5.53ms)
+✔ export actual renderer HTML with existing tokens; not an actual browser claim (28.089292ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 337.817

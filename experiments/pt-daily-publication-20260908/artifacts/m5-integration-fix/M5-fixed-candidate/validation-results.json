@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-09-09T06:36:17.867377+00:00",
+  "scope": "M5 integration fixes F1-F3",
+  "python": {
+    "runtime": "3.14.7",
+    "passed": 49,
+    "failed": 0,
+    "log": "affected-python.log",
+    "modules": {
+      "archive": 4,
+      "prices": 6,
+      "events": 5,
+      "publication": 14,
+      "boundaries": 9,
+      "product": 8,
+      "acquisition": 3
+    }
+  },
+  "node": {
+    "runtime": "24.15.0",
+    "passed": 21,
+    "failed": 0,
+    "fresh_fixture": "fresh-ui-02/fixture.json",
+    "log": "affected-node.log",
+    "actual_renderer_html_count": 6
+  },
+  "browser": {
+    "executed_by_worker": false,
+    "reason": "existing worker sandbox restriction; no retry, install or bypass",
+    "harness_syntax": "passed",
+    "operator_cases": 30,
+    "operator_command_document": "OPERATOR.md"
+  },
+  "patch": {
+    "forward_all_51_hashes_match": true,
+    "source_bundle_all_51_hashes_match": true,
+    "rollback_E_exact43": true,
+    "first_rollback_without_E": "BSD patch left eight zero-byte files; preserved logs and corrected operator command, no product failure hidden"
+  },
+  "protected_hashes_unchanged": {
+    "configs/terminal-jobs.json": "4260dcdbe6117a5e2cb1e769e9e4cfbbd0f46d2dac0182bf2d55f287356d7d1b",
+    "terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+    "terminal/auth.py": "93a425018b916c5ebcc80e151f14aab4f6e1577cc0afb2f35a2fcd572a7454df",
+    "terminal/assets/tokens.css": "429d3499998e7aab62c26418b23554942a0e9ed4cd3eedc149b30eeb5baded5c",
+    "terminal/query.py": "4f2c1afe9462cdaac58fd404da83ccd51eb67ba56b3f9ad9a2321c24e57ac992",
+    "terminal/performance.py": "40603ba0293f1adebaba0612baf0228119962ae536bf60941e621757679cea9e",
+    "start.sh": "b0c260c99eae18b3a27e8e52304555c8791ec54182b5caaa777217a96717e475"
+  },
+  "prior43_and_M4_checkpoint_unchanged": true,
+  "candidate_manifest_sha256": "8a9fa1fe7e6e977282167fa58b6add261b8556bdf6cb5b7608e4369793ba22dd",
+  "resource_comparison": "resource-comparison.json",
+  "network_requests": 0,
+  "model_calls": 0,
+  "production_db_accessed": false,
+  "production_deployed": false,
+  "schedules_enabled": false,
+  "operational_limits": [
+    "Ubuntu3.12 changed-boundary QA",
+    "new page/event actual browser verification",
+    "consistent main/evidence archive registration and real32GiB page measurement",
+    "actual provider response, delay units, market/timezone/price/session policies",
+    "Caddy/root/auth cutover",
+    "nonempty real article subset and limited cycle",
+    "schedule resumption after integration",
+    "economic outcomes unverified"
+  ]
+}

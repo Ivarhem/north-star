@@ -1,0 +1,6 @@
+test_diagnostic_follows_real_shim_and_missing_manager_is_not_guarded (test_research_execution.ResearchExecutionTests.test_diagnostic_follows_real_shim_and_missing_manager_is_not_guarded) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+OK

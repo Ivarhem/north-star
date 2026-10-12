@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "relative_links": 137,
+  "changed_python_compile": true,
+  "changed_json_valid": true,
+  "runtime_example_secret_free_keys": [
+    "KIS_BASE_URL",
+    "KIS_CREDENTIAL_ENV_FILE",
+    "KIS_ENABLE_READONLY",
+    "KIS_HTTP_GET_RETRIES",
+    "KIS_MIN_REQUEST_INTERVAL_SECONDS",
+    "KIS_TOKEN_CACHE",
+    "KIS_TOKEN_CACHE_MODE"
+  ]
+}

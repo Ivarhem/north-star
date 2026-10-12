@@ -1,0 +1,2 @@
+# Optional calendar dependency; installed only by operator in a separate runtime.
+exchange_calendars==4.13.2

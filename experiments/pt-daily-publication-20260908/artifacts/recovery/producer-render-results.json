@@ -1,0 +1,25 @@
+{
+  "synthetic_only": true,
+  "actual_renderer": true,
+  "browser_layout_verified": false,
+  "scopes": [
+    {
+      "scope": "recommendations",
+      "cards": 1,
+      "run_id": "2026-09-08T08:15:05.844659+00:00",
+      "status": "passed"
+    },
+    {
+      "scope": "issues",
+      "cards": 2,
+      "run_id": "2026-09-08T08:15:05.844659+00:00",
+      "status": "passed"
+    },
+    {
+      "scope": "gainers",
+      "cards": 2,
+      "run_id": "2026-09-08T08:15:05.844659+00:00",
+      "status": "passed"
+    }
+  ]
+}

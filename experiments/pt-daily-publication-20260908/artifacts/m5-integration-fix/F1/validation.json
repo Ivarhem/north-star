@@ -1,0 +1,9 @@
+{
+  "tests": 11,
+  "passed": 11,
+  "command": "python -B -m unittest tests_terminal.test_archive tests_terminal.test_product -v",
+  "synthetic_rows": 12000,
+  "registration_peak_limit_bytes": 4000000,
+  "page_peak_limit_bytes": 2000000,
+  "production_db_read": false
+}

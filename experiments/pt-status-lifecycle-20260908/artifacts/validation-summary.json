@@ -1,0 +1,39 @@
+{
+  "phase_tests": {
+    "tests": 25,
+    "failures": [],
+    "errors": [],
+    "skipped": []
+  },
+  "python_baseline": {
+    "tests": 86,
+    "failures": [
+      "unittest.case.FunctionTestCase (test_trade_gate_never_promotes_committee_support)"
+    ],
+    "errors": [],
+    "skipped": []
+  },
+  "python_implemented": {
+    "tests": 111,
+    "failures": [
+      "unittest.case.FunctionTestCase (test_trade_gate_never_promotes_committee_support)"
+    ],
+    "errors": [],
+    "skipped": []
+  },
+  "monitor_loading_tests": {
+    "tests": 8,
+    "failures": [],
+    "errors": [],
+    "skipped": []
+  },
+  "existing_monitor_contract": "passed",
+  "node_tests": 22,
+  "new_regressions": [],
+  "differential_regression_check": "passed",
+  "all_python_tests_passed": false,
+  "worker_browser_render_verified": false,
+  "operator_reported_browser_dom_and_390x844": "passed_outside_worker_sandbox",
+  "python312_runtime_verified": false,
+  "deployment_performed": false
+}

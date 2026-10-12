@@ -1,0 +1,6 @@
+test_master_transport_exact_urls_no_redirect_and_rate_header_only (tests_terminal.test_universe.OfficialMaster.test_master_transport_exact_urls_no_redirect_and_rate_header_only) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

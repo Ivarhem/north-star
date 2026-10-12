@@ -1,0 +1,18 @@
+{
+  "phase": "waiting_user",
+  "summary": "공개 조사·경로 비교·RFP 판매안·가상 샘플 준비 완료. Native Goal의 blocked 상태 확인. 사용자 사업 결정 대기; 외부 행동·실제 수금·가치 제공 검증 없음.",
+  "artifact_refs": [
+    "decision.json",
+    "market-evidence.md",
+    "macro-plan.md",
+    "offer-draft.md",
+    "sample-deliverable.md",
+    "sample-requirements.csv",
+    "verification-plan.md",
+    "preparation-review.md",
+    ".codex-task-specs/2026-09-08-first-revenue.md"
+  ],
+  "decision_request": {
+    "question": "공개 IT RFP 요구사항·질문 정리 1건을 150,000원에 판매하는 안을 채택하시겠습니까? 최소 실험 현금기여 100,000원, 준비 포함 사용자 총 6시간, 광고·새 도구 등 선지출 0원, 판매·결제 비용 총 35,000원 이하, 승인 후 모집 14일·검증 28일을 제안합니다. 기존 준비 비용·시간과 판매 가능 여부를 확인한 뒤 사용자가 크몽 상품 1개를 직접 게시하고 유입 문의 최대 3명·주문 최대 1건으로 진행하는 조건입니다."
+  }
+}

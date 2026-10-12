@@ -1,0 +1,164 @@
+{
+  "started_at": "2026-09-18T04:11:38.266281+00:00",
+  "backup": "/home/clawd/ui-readability-deploy-20260918/pre-deploy-assets",
+  "previous_directory": "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/assets-cr015-previous-20260918",
+  "target": "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/assets",
+  "changed": [
+    "app.js",
+    "components.js",
+    "tokens.css",
+    "views.js"
+  ],
+  "restart_performed": false,
+  "database_changed": false,
+  "http": [
+    {
+      "url": "http://127.0.0.1:8001/health",
+      "status": 200,
+      "sha256": "40e750e83c6b654bdaa83dfb8a1912e4ffc6ab3e7573800e3874fff88f53fc6b",
+      "content_type": "application/json",
+      "cache_control": "no-cache"
+    },
+    {
+      "url": "http://127.0.0.1:8001/api/overview",
+      "status": 401,
+      "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889",
+      "content_type": "application/json",
+      "cache_control": null
+    },
+    {
+      "url": "http://127.0.0.1:8001/assets/app.js",
+      "status": 200,
+      "sha256": "c7f07de2f86649b4019755c9698c3cba7c69743867f273c98c2449d70c82af33",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "url": "http://127.0.0.1:8001/assets/components.js",
+      "status": 200,
+      "sha256": "68c0442e1a30d285fd9bed0e5b61c5f4cc66bbf028482923436e1471a667474e",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "url": "http://127.0.0.1:8001/assets/tokens.css",
+      "status": 200,
+      "sha256": "d540c8276c8280d3dc364221c311c211a8c3e7987bc03b440e46a84dfb5889c3",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "url": "http://127.0.0.1:8001/assets/views.js",
+      "status": 200,
+      "sha256": "07548de3d9b8047ab498e8723a07cd959a699f06e385cf0fa115c01b52035c5d",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/health",
+      "status": 200,
+      "sha256": "40e750e83c6b654bdaa83dfb8a1912e4ffc6ab3e7573800e3874fff88f53fc6b",
+      "content_type": "application/json",
+      "cache_control": "no-cache"
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/api/overview",
+      "status": 401,
+      "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889",
+      "content_type": "application/json",
+      "cache_control": null
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/assets/app.js",
+      "status": 200,
+      "sha256": "c7f07de2f86649b4019755c9698c3cba7c69743867f273c98c2449d70c82af33",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/assets/components.js",
+      "status": 200,
+      "sha256": "68c0442e1a30d285fd9bed0e5b61c5f4cc66bbf028482923436e1471a667474e",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/assets/tokens.css",
+      "status": 200,
+      "sha256": "d540c8276c8280d3dc364221c311c211a8c3e7987bc03b440e46a84dfb5889c3",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/assets/views.js",
+      "status": 200,
+      "sha256": "07548de3d9b8047ab498e8723a07cd959a699f06e385cf0fa115c01b52035c5d",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    }
+  ],
+  "state": "deployed_verified",
+  "finished_at": "2026-09-18T04:11:39.470452+00:00",
+  "runtime": "MainPID=1973649\nActiveState=active",
+  "protected_hashes": {
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/acquisition.py": "cf10553ece676db9ddbf4b45f1512072b8bd394d14c17b5634c4fde1b390b3f6",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/paper_runner.py": "bd8da09423e25388159b175641fa0a675fcc2f98a413e1d222d9b0449c3738a9",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/publication.py": "d09077e7b67e7092124e2c12eabd345054c444c4962d583bdc702ac0cd72ac60",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/archive.py": "60236d66f1299cb8338d20b59ed764d38f27585a8d94886480bbd904b773cc8b",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/paper_order_store.py": "611a4217ff546d08b46fa9abb85c15766931ade9f9b4f127ef2d5c8524f7e04e",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/universe_names.py": "b66182227d256f1d39803f320e00538e1f4164c8b2707ec9c24040a08bf6f6f7",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/events.py": "a10266a3cf75f50098ee58a2f59a4bf5fec280edf7f78245631b10793c6127ca",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/web.py": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/kis_transport.py": "ac1f95d85ea51afffee384f0da65402d21c841177d3a098c463fd656573015a6",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/service.py": "9994ad0a6ae71360f37ce5588476ff940963b7cea776c413945f07942827a5fb",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/paper_risk.py": "e84f1f40a64378f9c2f007daf67822e52427cdef738aee4490ad8d5b76944402",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/migration.py": "921638f1d09c6b99ca56a933482729e2a420700e1e02f886203d7d1bf0accaf8",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/session_calendar.py": "73a8cfc8fa224f87cff206f1ef927d5c0cf9a0b42376f0a48c8535159b54a32f",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/producer.py": "d70a18be0ae6564d45578b61df864ef4bfb51ed0feff13bb72cd74a1fb6dc011",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/auth.py": "93a425018b916c5ebcc80e151f14aab4f6e1577cc0afb2f35a2fcd572a7454df",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/paper_run_store.py": "419c728197bc3c1604bac05e6292744ddee5437b73de30f668c8cc2dde927084",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/paper_plan.py": "be46d424c0e4bf1f2ba1df77d2e706d4f68b2ec2d2963625ca2820c0e163df5a",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/query.py": "a783d704600301577d1cefceeb1c7f15e6c1efb842ffc2cdc7549ef23121cc86",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/news_entities.py": "8c2a760aed3412e8bb0c723b0c6ccdf723a414fb240745ac98f1c58bf9877564",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/cli.py": "ef93cbd1479e7d05e98da1c44459e0fa0379ae5878c03cede2d5e9339d18410e",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/paper_portfolio.py": "6406a6267534075b21117392e29cad9b8bb03fe90c6298d592429b23db12e459",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/auto_performance.py": "7af06024b85ca80e49a61e6b9d6881d5da010428501e6c70d0c5fad4ec38b76e",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/kis_prices.py": "c383fa8de71e55f60a45446710a688b964f34c9799cea30b16ed93d039358349",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/analysis.py": "1286b3768780070c839e7f73ab5d82208754e8cd845bd5ad9a7a6ce1b03ad200",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/research_price_plan.py": "e7ec87070fc1b1f277e8b99231e8d26fd236fa07e43bd338511ab178d0f4a507",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/ingestion.py": "34ced396b9ef5bb97bd10e002ba17170bd5ed8d27fb9587c505eed0931138cf2",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/paper_simulation.py": "aad20d4c5f37c4703712891a5c5477636ad4515556ed7246bd92996aef4dc8f5",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/__init__.py": "710c614134c4163385a2d3049eda5d0a290fce02cf7a6b9812302928ce55510f",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/policy.py": "9c351d998bff21bc772dce76ab620e7a17d44876504ab96f3d7c99e4fbac46b6",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/performance.py": "40603ba0293f1adebaba0612baf0228119962ae536bf60941e621757679cea9e",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/kis_credentials.py": "c6bef453a60d612837b5709ab3e4fa4398c4452d96b51766969a9800e4414716",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/qualification.py": "c43ca453523a72ca98f54a7280ea76b70628ebc84b7d976cd494434ebfef0107",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/price_reference.py": "6fee2897bdc7a21352f45b070d169b89c96cf85f851b68342b2f0a2082624a33",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/universe_store.py": "cfd493b61d7c99d55331cc397afc77e338ea8c23ddbded270735fabdcde8b395",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/domain.py": "b5fce34704afbbdd0fdc05ceb838c8394716819f2a965a729871a72a55789303",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/provider_throttle.py": "bf021b82131b7e5fa2ce21103a7f9211d7b3964b4cf4fcbbe4c3c71644d9570d",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/paper_execution.py": "e19d5e79f5c475c49852f83e1a2bfc65eb158005bb55500de24b56a5e207849e",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/universe_cycle.py": "3182610234d62ac187f87ba597d1fd60aabd475f28965b794fb37ea8e0d80119",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/analysis_store.py": "f42abc38599e9140f30fad427d9cb910a920ce6ee67728f8bd28168b853196ff",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/universe_screen.py": "d67bedb33dc972fe50f1407cac9d9ee0c5ffd3a1add9959dab9efd6c87293df0",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/paper_store.py": "8b7d734a1a6746114290a0c799f3ef34b0096ffcb157247227efa5df4acc39fe",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/universe_master.py": "52f1d0178ae881223249ab602ff712e27952a8254dc5014b32c8c68bd7d08d84",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/prices.py": "533c00f81f0dba0b09c10520e64743355000c866ab698e91f3d80a88175f5f2f",
+    "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/price_observations.py": "6a7b430fcce629990e578c12bdafee30ff7f140863e5af44120257a76125b16e",
+    "/etc/systemd/system/paper-trader-terminal.service": "c1f2143e81573f360788fd721d64f30880bb12b3f988817ff4739fbd65b59de9",
+    "/etc/systemd/system/paper-trader-terminal-cycle.service": "009445c87831e030c457a5e87d3d1717130e2035714532b123318467337fce02",
+    "/etc/systemd/system/paper-trader-terminal-cycle.timer": "ec8d810debc1f45741514ad03d238b1f472dada4dbe70c7e4c8733e8c426acc9"
+  },
+  "candidate_hashes": {
+    "paper-simulation.js": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3",
+    "universe.js": "19413b9e1b6922cdcfc98ba067cafa958b8ed0bd6d14b2d8db820da6609d24a5",
+    "package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+    "views.js": "07548de3d9b8047ab498e8723a07cd959a699f06e385cf0fa115c01b52035c5d",
+    "app.js": "c7f07de2f86649b4019755c9698c3cba7c69743867f273c98c2449d70c82af33",
+    "tokens.css": "d540c8276c8280d3dc364221c311c211a8c3e7987bc03b440e46a84dfb5889c3",
+    "paper-repeat.js": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41",
+    "index.html": "6eac71ea184148e4f22ac2fc65fe8fc58bf48169aa87133aee3edb1d24e42d51",
+    "components.js": "68c0442e1a30d285fd9bed0e5b61c5f4cc66bbf028482923436e1471a667474e"
+  }
+}

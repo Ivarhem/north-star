@@ -1,0 +1,63 @@
+{
+  "at": "2026-09-08T11:24:44.046273+00:00",
+  "python": "Python 3.12.3",
+  "baseline_known_failure_only": true,
+  "implemented_known_failure_only": true,
+  "accepted": true,
+  "checks": [
+    {
+      "check": "baseline-python",
+      "exit_code": 1,
+      "summary": [
+        "FAIL: unittest.case.FunctionTestCase (test_trade_gate_never_promotes_committee_support)",
+        "Traceback (most recent call last):",
+        "AssertionError",
+        "Ran 86 tests in 2.008s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "check": "implemented-python",
+      "exit_code": 1,
+      "summary": [
+        "FAIL: unittest.case.FunctionTestCase (test_trade_gate_never_promotes_committee_support)",
+        "Traceback (most recent call last):",
+        "AssertionError",
+        "Ran 111 tests in 2.067s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "check": "status-python",
+      "exit_code": 0,
+      "summary": [
+        "Ran 25 tests in 0.686s",
+        "OK"
+      ]
+    },
+    {
+      "check": "monitor-loading",
+      "exit_code": 0,
+      "summary": [
+        "Ran 8 tests in 0.612s",
+        "OK"
+      ]
+    },
+    {
+      "check": "monitor-contract",
+      "exit_code": 0,
+      "summary": [
+        "OK: monitor UI contract"
+      ]
+    },
+    {
+      "check": "research-cron-syntax",
+      "exit_code": 0,
+      "summary": []
+    }
+  ],
+  "changed_files": 18,
+  "source_unchanged": true,
+  "production_modified": false,
+  "manifest_sha256": "a6a4f37daeb32b0c8bf801757be419197b0a2cc94268c0403381452d27a191d2"
+}

@@ -1,0 +1,227 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3,6 +3,7 @@
+ ## Product requirements first
+ - Canonical requirements: [PRD v0.1](docs/PRD.md); current responsibilities and evidence: [requirement/module map](docs/PRD.md#module-map).
+ - Start a task with PRD version, requirement IDs and its acceptance boundary. P0/P1 rounding-01 evidence is preserved. Current authorized CR-010 (PT-002/003/007/010) adds the separate research-close-low20-2r-v1 scenario and immutable display record, while preserving recommendation selection, risk, source/calendar/TTL,429, paper/order/accounting and readonly/auth. Selection and orders must never consume research_price_plan. See docs/research-price-plan.md. Required recommendation/price/date/target/stop/evidence/market-context functions are intermediate verification tools for the final investment objective; deletion/hiding/semantic changes are regressions requiring impact and replacement explanation first. Existing P2-A composes finite synthetic isolated plans, first input binding, durable command reconciliation and readonly status. P2-B/P3 and operating cycle activation are excluded. Historical WHOLE/M5 briefs are evidence, not the active task queue.
++- Current binding-01 freezes future observation boundaries at first plan storage: trading day strictly after basis day AND session close strictly after generated_at. Never retrofit bound historical plans or implement an evaluator under this fix. See docs/research-price-plan.md.
+ - Follow explicit owner scope changes; record replaced scope/reason and affected IDs. New ideas go to the next candidate; defects within the authorized requirement stay tied to that ID. Inspect only affected modules/tests unless a concrete dependency requires more.
+ - Keep criteria and prior evidence. Requirement meaning changes need a dated PRD revision with affected IDs. No repeated approval for ordinary choices within the authorized scope; live trading/new account access requires its own concrete authority.
+ - Batch execution is not order execution. Price-change observations are not fills, cash/positions or portfolio profit. Separate implementation, local tests, deployment, dated operation observations and investment results.
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,11 @@
++# CR-010 binding-01 — 최초 기록 이후 관찰
++
++현재 인계는 [binding-01 실행·검증 안내](../artifacts/recommendation-alignment-20260910-01/review/binding-01/OPERATOR.md)다. 새 연구계획은 가격 기준일 이후이고 최초 기록 시각보다 엄격히 나중에 마감되는 처음20거래일만 향후 관찰하도록 경계를 고정한다. 같은 시각 마감은 제외한다. 과거 바인딩·P/S/T·추천/주문 조건은 보존하며 이후 평가 엔진은 구현하지 않는다. 이전107 후보의 operator Chrome30 통과와 이번 후보 검증은 구분한다. 실제 입력429 복구·실추천·이번 배포·투자성과는 미확인이다.
++
++로컬 재현은 제품 폴더에서 `python -B -m unittest tests_terminal.test_research_price_plan -v` 후 안내의 **새 폴더** fixture 생성→Node renderer 순서로 수행한다. Chrome은 operator가 기존 허용 환경에서 실행한다.
++
++## 이전 CR-010 최초 인계 기록
++
+ # 연구 가격 계획 — PRD CR-010
+ 
+ 추천과 가격·근거는 최종 자동 투자 목적을 검증하는 필수 중간 기능이다. 현재 구현은 [20거래일 종가저점·2R 연구 시나리오](docs/research-price-plan.md)의 최초 기록과 표시다. 기존 추천조건/주문은 이 값을 사용하지 않는다. [고정 후보·검사·operator 인계](../artifacts/recommendation-alignment-20260910-01/OPERATOR.md)를 따른다. 실제 입력429 복구·추천 생성·Chrome·배포·미래20세션 비교·투자성과는 별도 미완료다.
+--- a/docs/PRD.md
++++ b/docs/PRD.md
+@@ -256,3 +256,12 @@
+ 정렬상태: 제품 PRD/실행 GOAL_BRIEF는 이번 요청과정렬됨. config.objective는operator담당으로Native미수정/미검증. 내부Native objective는이전P2-A문구가관측되었고카운터보존의미가확인되지않아변경하지않음. 새Goal/campaign/예산/누적사용량을만들거나초기화하지않음.
+ 
+ CR-010 로컬 검증: Python43개 고유(42개 묶음+계획 HTTP1개), Node43개 통과. 최종 미산정 시각 표시 연결 변경 후관련15개를 중복 재확인했다. 최초fixture의거래일/마감복합모순과시간역전실패2개는 원래로그를보존하고 각보호조건을분리해검사했다. [계약/모듈지도](research-price-plan.md)·[검증](../../artifacts/recommendation-alignment-20260910-01/validation-results.json)·[operator 인계](../../artifacts/recommendation-alignment-20260910-01/OPERATOR.md). 실제Chrome30개/시각수용·입력복구·실제추천·배포·후속20세션관측·투자성과는미완료다.
++
++
++## CR-010 binding-01 / 2026-09-10 — 최초 기록 이후 관찰 경계
++
++PT-002/003/007/010의 단일 의미 보완이다. 분석가격 기준일과 최초 계획 기록시각을 구분하고, 최초 바인딩에서 `future_evaluation.not_before_at=generated_at`을 불변 저장한다. 관찰 시작 계약 `after_first_binding_v1`은 **trading_day > basis_trading_day AND session_close_at > not_before_at**이다. 동시 마감도 제외하며 두 조건을 만족하는 처음20거래일을 향후 관찰한다. 재시도·재조회·복구로 하한을 바꾸지 않는다.
++
++기존 P/S/T, 공식/정책 버전, 추천조건과 출처/달력/TTL/429/주문/회계/readonly/auth는 보존한다. 이미 바인딩된 과거계획에 경계를 소급 추가하지 않는다. 상세는 신규 경계를 설명하고 예전 계약에는 경계 미기록을 명시한다. 이후20세션 평가 엔진·성과 생성은 이번 범위가 아니다.
++
++검증: 수정 전107에서 누락 재현, 수정 후 관련 Python10개(지연바인딩/재시도/과거계약/게시복구/readonly HTTP 포함) 통과. 새 fixture의 actual renderer 결과와 최종 해시는 [binding-01 검증](../../artifacts/recommendation-alignment-20260910-01/review/binding-01/validation-results.json)에 고정한다. 이전107의 독립 Python/Node·실제Chrome30 통과는 사용자 제공 operator 관측이며 이전 로컬 보고서의 Chrome 대기를 대체한다. 이번 수정본 Chrome/시각수용·운영배포는 operator가 별도 수행한다. provider429·실추천생성0·후속평가미구현·투자성과미검증은 계속 남는다.
+--- a/docs/research-price-plan.md
++++ b/docs/research-price-plan.md
+@@ -6,7 +6,7 @@
+ 
+ P는 실제 분석에 쓰인 최근 완료 거래일 종가다. 분석일을 포함한 최근20개 완료 거래세션 종가의 최저가 S, R=P−S>0, T=P+2R을 계산한다. 예: 종가100…118,125 → P125/S100/R25/T175. 21개 자료의 첫 저점은 최신20창 밖이면 제외한다. 같은 입력에 통화 단위 배수만 바꾸면 P/S/T도 그 배수로 변한다.
+ 
+-`목표가` T와 `손절가` S 옆에 “20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오”를 표시한다. 20과2R은 초기 연구 정책 선택값으로 최적성·수익성·기업가치·상승예측을 보증하지 않는다. 미래평가는 다음20완료 거래일 종가가 T이상/S이하인지 비교하는 기준만 최초 기록에 고정했다. 장중 도달·실제 체결·비용 포함 손익이 아니다. 이번에 미래 평가를 실행하지 않는다.
++`목표가` T와 `손절가` S 옆에 “20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오”를 표시한다. 20과2R은 초기 연구 정책 선택값으로 최적성·수익성·기업가치·상승예측을 보증하지 않는다. 미래평가는 가격 기준 거래일보다 뒤이며 최초 기록 시각보다 엄격히 나중에 마감되는 거래일 중 처음20개 완료 종가가 T이상/S이하인지 비교하는 기준만 최초 기록에 고정했다. 최초 기록과 같은 시각에 마감된 세션은 제외한다. 장중 도달·실제 체결·비용 포함 손익이 아니다. 이번에 미래 평가를 실행하지 않는다.
+ 
+ Decimal 원본 십진 표현으로 공식을 계산하고 정확한 P/S/R/T 문자열을 보존한다. S/T 표시값은 소수6자리 half-up이며 표시 P/S/T가 0<S<P<T를 만족하지 않으면 미산정한다. 관계를 맞추려고 숫자를 밀어 올리거나 위험거리를 보정하지 않는다. 분석가격 P의 원래 숫자는 그대로 보존한다. 주문/회계 반올림은 바뀌지 않는다.
+ 
+@@ -21,14 +21,25 @@
+ ## 불변 기록과 저장 경계
+ 
+ 1. 분석은 `research_price_plan`에 공식 정책/해시, 원본 snapshot/source/hash, 공급자·시장·거래소·통화·단위·가격기준, 거래일 범위20/창 hash, P/S/R/T와향후20세션 비교정의를 만든다.
+-2. `analysis_store.stage`의 기존 BEGIN IMMEDIATE 트랜잭션 안에서 해당 analysis ID의 JSON에 `research_price_plans[version:record_id]`를 **최초 한 번 추가**한다. 기존 input/metadata는 변경하지 않는다. 기존 분석에 계획이 없었던 경우에도 과거에 알고 있었다고 꾸미지 않고 실제 최초 저장의 `generated_at=utcnow()`를 별도로 남긴다. `basis_at/analysis_completed_at/collected_at`은 원래 분석/수집에 맞춘다.
+-3. 같은 입력·분석 ID·계획 버전의 재시도는 첫 바인딩을 재사용한다. 미산정 사유도 최초 기록으로 보존한다. 새 입력/정책으로 새 분석이 생기면 새 계획을 만들고 과거 candidate/generation은 그대로다. 버전 의미를 바꿀 때는 새 버전이 필요하다.
++2. `analysis_store.stage`의 기존 BEGIN IMMEDIATE 트랜잭션 안에서 해당 analysis ID의 JSON에 `research_price_plans[version:record_id]`를 **최초 한 번 추가**한다. 기존 input/metadata는 변경하지 않는다. 기존 분석에 계획이 없었던 경우에도 과거에 알고 있었다고 꾸미지 않고 실제 최초 저장의 `generated_at=utcnow()`를 별도로 남긴다. `basis_at/analysis_completed_at/collected_at`은 원래 분석/수집에 맞춘다. 새 최초 바인딩은 `future_evaluation.not_before_at=generated_at`을 plan ID 해시 계산 전에 같은 트랜잭션에서 고정한다.
++3. 같은 입력·분석 ID·계획 버전의 재시도는 첫 바인딩을 재사용한다. 미산정 사유도 최초 기록으로 보존한다. 새 입력/정책으로 새 분석이 생기면 새 계획을 만들고 과거 candidate/generation은 그대로다. 공식 버전과 정책 해시는 유지한다. 관찰 시작 계약은 별도 `start_contract_version=after_first_binding_v1`로 식별한다. 예전 계약으로 이미 바인딩된 계획은 시작 경계를 소급 추가하지 않으며, UI는 경계 미기록과 소급 평가 불가를 표시한다.
+ 4. 후보의 plan과 `price_reference.target_price/stop_price/levels_*`를 함께 고정한다. 기존 후보 재읽기→원자적 publication→readonly query는 JSON을 전달한다. GET·화면은 계산하지 않는다. 게시 직전 중단에도 outbox/바인딩을 재사용한다.
+ 
+ 분석 JSON의 부가 키만 추가하므로 DDL/migration/새 테이블/초기화 변경은 없다. 이전 게시에 계획을 소급 삽입하지 않는다. 원래 분석 ID, source/정책 hash, 추천 자격·근거는 새 필드 외 동일하다. 자동 관측과 P1/P2는 이 계획을 소비하지 않는다.
++
++## 최초 기록 이후 관찰 시작 계약 / binding-01 (2026-09-10)
++
++새 `future_evaluation.start=first_20_sessions_after_basis_day_and_first_binding`은 두 조건의 AND다:
++
++- 거래소의 원래 `trading_day > basis_trading_day` (`trading_day_comparison='>'`).
++- 검증된 해당 세션의 `session_close_at > not_before_at` (`session_close_comparison='>'`). 서로 다른 UTC offset은 실제 시점으로 비교해야 한다.
++
++두 조건 모두 엄격한 부등호이며, 최초 기록과 같은 시각의 마감도 제외한다. 둘을 만족하는 세션 중 시간순 처음20개를 관찰한다. 기준일 뒤20개를 먼저 고른 후 일부를 버리는 뜻이 아니다. 장 시작·수집·분석 완료시각을 세션 마감으로 대체하지 않는다. 예: 기준일9/9, 최초 기록9/12 06:30Z라면 9/10·9/11 마감과 정확히9/12 06:30Z 마감은 관찰 대상이 아니다. 재시도/복구/조회는 처음 경계를 이동하지 않는다.
++
++수정 전 107개 후보에는 이 경계가 없었다. 그 후보의 독립 Python/Node 및 Chrome30 통과는 사용자 제공 사실이며 이번 신규 후보의 Chrome 수용으로 대체하지 않는다. 기존 과거계획·후보·가격은 수정하지 않는다. 계획의 시작 정의만 저장했으며 세션 선택/성과 계산 엔진은 여전히 미구현이다.
+ 
+ ## 후속 관측의 미구현 범위
+ 
+ `auto_performance.verified_points`와 `paper_store`의 완료시각·원본/정정·중복보존을 재사용할 수 있지만 현재 첫 후속관측은 연구계획20세션 평가가 아니다. 후속 단계는 첫 plan/publication을 고정하고20완료종가 수집순서독립/부족·미성숙/정정·기업행사·목표/손절/미충족을 검사해야 한다. 이후 P1 모의체결·비용·현금/포지션 결과를 별도 원장 의미로 연결한다. 실제 계좌 수익과 구분한다. 새 평가엔진·예약은 이번에 만들지 않았다.
+ 
+-[검사](../tests_terminal/test_research_price_plan.py) · [actual renderer 검사](../tests_terminal/test_research_plan_ui.mjs) · [고정 인계](../../artifacts/recommendation-alignment-20260910-01/OPERATOR.md). Chrome/운영429해제·실추천·배포·투자성과는 operator 별도 확인이며 합성 성공으로 대체하지 않는다.
++[검사](../tests_terminal/test_research_price_plan.py) · [actual renderer 검사](../tests_terminal/test_research_plan_ui.mjs) · [binding-01 고정 인계](../../artifacts/recommendation-alignment-20260910-01/review/binding-01/OPERATOR.md). Chrome/운영429해제·실추천·배포·투자성과는 operator 별도 확인이며 합성 성공으로 대체하지 않는다.
+--- a/docs/task-specs/2026-09-10-research-price-plan.md
++++ b/docs/task-specs/2026-09-10-research-price-plan.md
+@@ -5,3 +5,9 @@
+ P=최신 완료 종가, S=분석일 포함 최신20완료 세션 종가 최저, R=P-S>0, T=P+2R. 후속 기준은 다음20거래일 완료 종가의 T이상/S이하이며 이번에 평가하지 않는다. 값/입력·정책·시각을 처음 기록에 고정한다. 기존 추천 선정·순위·주문·회계는 이를 소비하지 않는다. 20미만/누락/중복/미래·미완성/잘못된 가격·기준/기업행사/반올림 관계 붕괴는 보정하지 않고 미산정한다.
+ 
+ 수용: 정상·20/21경계·배수·미래정보·오류와 저장 재읽기/원자적 게시/재사용 불변성, 실제 renderer, readonly/auth, 기존 결과 보존을 합성 검증한다. 101기준/운영96기준 두 patch·rollback·manifest와 고정 후보를 제공한다. Chrome은 operator가 기존 허용 환경에서 검증한다. Native는 알려진 SIGABRT를 재실행하지 않는다. 운영입력429·실제추천·배포·수익은 별도 미확인이다.
++
++## binding-01 후속 수용 / 2026-09-10
++
++단일 결함: 기준 거래일 이후만 지정한 관찰 정의가 최초 기록 이전 마감을 포함할 수 있다.
++새 최초 바인딩에 generated_at과 같은 not_before_at을 고정하고 기준일·마감 모두 엄격한 > 조건으로 처음20세션을 정의한다. 기존 계획은 수정하지 않는다. 공식/추천/평가엔진/운영 범위는 바꾸지 않는다.
++수용 근거: 직전107에서 누락 재현, 관련 Python10/새 fixture renderer4 통과, readonly·재시도·게시복구·과거기록 보존. 실제 Chrome은 operator에게 넘긴다. 최종 인계는 workspace artifacts/recommendation-alignment-20260910-01/review/binding-01.
+--- a/terminal/analysis_store.py
++++ b/terminal/analysis_store.py
+@@ -71,6 +71,9 @@
+                         key=proposed['version']+':'+record['record_id']
+                         if key not in plans:
+                             plan=dict(proposed,generated_at=utcnow(),analysis_completed_at=metadata['completed_at'],basis_at=metadata['completed_at'])
++                            # Strictly later session closes only; freeze before hashing.
++                            # Bound historical plans (including older contracts) are not upgraded.
++                            plan['future_evaluation']=dict(plan['future_evaluation'],not_before_at=plan['generated_at'])
+                             source=originals.get(plan.get('source_id'),{})
+                             plan['collected_at']=source.get('collected_at')
+                             plan['plan_id']=identity(plan)
+--- a/terminal/assets/components.js
++++ b/terminal/assets/components.js
+@@ -25,7 +25,12 @@
+ Object.assign(reasons,{strategy_price_levels_undefined:'산출 근거 미설정',research_price_basis_unverified:'연구 가격 기준 미확인',research_history_insufficient:'완료 종가 20거래일 미만',research_calendar_history_insufficient:'20거래일 달력 근거 부족',research_expected_session_missing:'기대 거래일 종가 누락',research_session_missing:'거래일 근거 누락',research_duplicate_or_reversed_days:'중복 또는 역순 거래일',research_session_incomplete_or_future:'미완성 또는 미래 거래일 포함',research_price_basis_conflict:'종가의 통화·가격 기준 불일치',research_corporate_action_incomparable:'기업행사로 종가 비교 보류',research_zero_risk_distance:'종가 저점과 분석가격이 같아 미산정',research_rounding_relation_invalid:'표시 정밀도에서 가격 관계가 성립하지 않아 미산정',research_collection_after_analysis:'분석 이후 수집한 가격',research_input_malformed:'연구 가격 입력 형식 미확인',research_precision_unknown:'가격 원본 정밀도 미확인',daily_close_source_required:'완료 일봉 원본 필요',research_history_limit:'연구 가격 입력 범위 초과',future_analysis:'분석 기준시각 모순'});
+ function researchDetails(plan){
+   if(!plan)return '';
+-  return `<details><summary>연구 시나리오 계산 근거와 이후 관찰 기준</summary><p>20일과 손익비 2:1은 초기 연구 정책 선택값이야. 최적성·수익성이 검증된 값이 아니고 기업가치 목표·상승 예측·실주문 가격도 아니야.</p><dl><dt>입력 거래일</dt><dd>${escape(plan.input_trading_day_start||'미확인')} ~ ${escape(plan.input_trading_day_end||'미확인')} · ${escape(plan.input_count??'미확인')}개</dd><dt>계산</dt><dd>S = 최근20완료 종가 최솟값, R = P − S, T = P + 2R</dd><dt>원래 P / S / R / T</dt><dd>${escape(plan.exact?['P','S','R','T'].map(k=>plan.exact[k]).join(' / '):'미산정')}</dd><dt>처음 기록 시각</dt><dd>${escape(plan.generated_at||'미기록')}</dd><dt>연구 정책</dt><dd>${escape(plan.version)}</dd><dt>가격 계약</dt><dd>${escape(plan.price_contract_version||'미확인')}</dd><dt>입력 스냅숏 해시</dt><dd class="mono">${escape(plan.input_snapshot_hash||'미확인')}</dd><dt>거래일 근거</dt><dd>${escape(plan.calendar_source_ref||'미확인')} · ${escape(plan.calendar_version||'미확인')}</dd></dl><p>다음 20거래일 완료 종가가 목표 이상 또는 손절 이하인지 비교하는 관찰 기준이야. 장중 도달·체결 손익과 달라. 이후 결과 비교 기능은 아직 구현되지 않았어.</p></details>`;
++  const future=plan.future_evaluation;
++  const bound=future?.start_contract_version==='after_first_binding_v1' && future.not_before_at===plan.generated_at && !!future.not_before_at && future.trading_day_comparison==='>' && future.session_close_comparison==='>';
++  const observation=bound
++    ? '가격 기준 거래일보다 뒤이며, 최초 기록 시각보다 엄격히 나중에 마감되는 거래일만 처음 20개 관찰해. 최초 기록 시각과 같은 시각에 마감된 거래일도 제외해.'
++    : '이 과거 계획에는 최초 기록 이후의 관찰 시작 경계가 미기록되어 있어. 기존 가격은 보존하지만 당시 이미 끝난 거래일을 사전 성과로 소급 평가할 수 없어.';
++  return `<details><summary>연구 시나리오 계산 근거와 이후 관찰 기준</summary><p>20일과 손익비 2:1은 초기 연구 정책 선택값이야. 최적성·수익성이 검증된 값이 아니고 기업가치 목표·상승 예측·실주문 가격도 아니야.</p><dl><dt>입력 거래일</dt><dd>${escape(plan.input_trading_day_start||'미확인')} ~ ${escape(plan.input_trading_day_end||'미확인')} · ${escape(plan.input_count??'미확인')}개</dd><dt>계산</dt><dd>S = 최근20완료 종가 최솟값, R = P − S, T = P + 2R</dd><dt>원래 P / S / R / T</dt><dd>${escape(plan.exact?['P','S','R','T'].map(k=>plan.exact[k]).join(' / '):'미산정')}</dd><dt>처음 기록 시각</dt><dd>${escape(plan.generated_at||'미기록')}</dd><dt>관찰 시작 하한</dt><dd>${escape(bound?future.not_before_at:'미기록')}</dd><dt>연구 정책</dt><dd>${escape(plan.version)}</dd><dt>가격 계약</dt><dd>${escape(plan.price_contract_version||'미확인')}</dd><dt>입력 스냅숏 해시</dt><dd class="mono">${escape(plan.input_snapshot_hash||'미확인')}</dd><dt>거래일 근거</dt><dd>${escape(plan.calendar_source_ref||'미확인')} · ${escape(plan.calendar_version||'미확인')}</dd></dl><p>${observation} 완료 종가가 목표 이상 또는 손절 이하인지 비교하는 기준이며, 수집 시각을 마감 시각으로 대신하지 않아. 장중 도달·체결 손익과 달라. 이후 결과 비교 기능은 아직 구현되지 않았어.</p></details>`;
+ }
+ export function priceSummary(record, detailed=false) {
+   if(record.scope!=='recommendations')return '';
+--- a/terminal/research_price_plan.py
++++ b/terminal/research_price_plan.py
+@@ -20,7 +20,10 @@
+             'analysis_id':record['analysis_id'],'record_id':record['record_id'],
+             'analysis_completed_at':record['analysis_completed_at'],'basis_at':record['analysis_completed_at'],
+             'generated_at':None,'future_evaluation':{'state':'not_started','sessions':20,
+-                'start':'first_completed_session_after_basis_trading_day',
++                'start':'first_20_sessions_after_basis_day_and_first_binding',
++                'start_contract_version':'after_first_binding_v1',
++                'trading_day_comparison':'>','session_close_comparison':'>',
++                'not_before_at':None,
+                 'basis':'completed_close_not_intraday_touch_or_fill','target_comparison':'>=','stop_comparison':'<='}}
+     def unavailable(reason): return dict(result,reason=reason)
+     try:
+--- a/tests_terminal/browser.mjs
++++ b/tests_terminal/browser.mjs
+@@ -178,7 +178,7 @@
+      await page(()=>document.querySelector('.compact-preview').scrollIntoView());await capture(`${width}-research-card-${state}`);
+      await page(()=>document.querySelector('.compact-preview a.back').click());await wait(()=>!!document.querySelector('.evidence-grid'));
+      await page(()=>{for(const d of document.querySelectorAll('details'))d.open=true;});await measure(`${width}-research-detail-${state}`);
+-     assert.ok(await page(()=>document.querySelector('#screen').innerText.includes('이후 결과 비교 기능은 아직 구현되지 않았어')));await capture(`${width}-research-detail-${state}`);
++     assert.ok(await page(()=>['이후 결과 비교 기능은 아직 구현되지 않았어','가격 기준 거래일보다 뒤이며','최초 기록 시각보다 엄격히 나중에','같은 시각에 마감된 거래일도 제외','관찰 시작 하한'].every(t=>document.querySelector('#screen').innerText.includes(t))));await capture(`${width}-research-detail-${state}`);
+      await page(()=>document.querySelector('#screen a.back').click());await wait(()=>!!document.querySelector('.recommendation-summary'));
+     }else assert.ok(await page(()=>!document.querySelector('#screen').innerText.includes('175 KRW')));
+     await capture(`${width}-research-${state}`);
+--- a/tests_terminal/test_research_plan_ui.mjs
++++ b/tests_terminal/test_research_plan_ui.mjs
+@@ -6,6 +6,14 @@
+  for(const html of [overview(f.current),browse(f.current,{scope:'recommendations'}),detail(f.detail)])
+   for(const t of ['합성 연구기업','SYNTH','125 KRW / 주','175 KRW','100 KRW','2026-09-09 거래일','20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오'])assert.ok(html.includes(t),t);
+  const html=detail(f.detail);for(const t of ['수익성이 검증된 값이 아니','이후 결과 비교 기능은 아직 구현되지 않았어','반대 근거','원문과 시점','research-close-low20-2r-v1',f.detail.research_price_plan.input_snapshot_hash])assert.ok(html.includes(t),t);
++ assert.equal(f.detail.research_price_plan.future_evaluation.not_before_at,f.detail.research_price_plan.generated_at);
++ for(const t of ['가격 기준 거래일보다 뒤이며','최초 기록 시각보다 엄격히 나중에','같은 시각에 마감된 거래일도 제외','관찰 시작 하한',f.detail.research_price_plan.generated_at])assert.ok(html.includes(t),t);
++});
++test('historical plan without bound observation cutoff is not silently upgraded in display',()=>{
++ const legacy=structuredClone(f.detail);delete legacy.research_price_plan.future_evaluation.not_before_at;
++ const html=detail(legacy);assert.match(html,/관찰 시작 경계가 미기록/);assert.match(html,/소급 평가할 수 없어/);
++ assert.doesNotMatch(html,/엄격히 나중에 마감되는/);assert.match(html,/175 KRW/);
++ assert.ok(html.includes(legacy.research_price_plan.generated_at));
+ });
+ test('past keeps original levels; insufficient history differs from normal zero and 429',()=>{
+  assert.match(overview(f.past),/175 KRW/);assert.doesNotMatch(overview(f.past),/현재 유효 추천 1건/);
+--- a/tests_terminal/test_research_price_plan.py
++++ b/tests_terminal/test_research_price_plan.py
+@@ -5,6 +5,7 @@
+ from contextlib import closing
+ from datetime import datetime,timedelta,timezone
+ from pathlib import Path
++from unittest.mock import patch
+ from terminal import acquisition,service,query,analysis_store
+ from terminal.analysis import analyze
+ from terminal.domain import identity
+@@ -64,6 +65,8 @@
+         self.assertEqual(r['price_reference']['research_plan_id'],plan['plan_id'])
+         self.assertEqual(plan['raw_hash'],r['sources'][0]['raw_hash'])
+         self.assertIsNotNone(plan['generated_at'])
++        self.assertEqual(plan['future_evaluation']['not_before_at'],plan['generated_at'])
++        self.assertEqual(plan['plan_id'],identity({k:v for k,v in plan.items() if k!='plan_id'}))
+         saved=analysis_store.candidate(self.a,result['receipts'][0]['candidate_id'])['records'][0]
+         self.assertEqual(saved['research_price_plan'],plan)
+         self.assertEqual(query.evidence(self.r,r['record_id'],NOW)['research_price_plan'],plan)
+@@ -85,6 +88,46 @@
+         self.assertEqual(old,analysis_store.candidate(self.a,cid))
+         self.assertEqual(old['records'][0]['research_price_plan']['P'],125)
+         self.assertEqual(query.scope(self.r,'recommendations',NOW)['records'][0]['research_price_plan']['P'],126)
++
++    def test_delayed_first_binding_strict_future_boundary_and_retry(self):
++        raw=self.raw();first='2026-09-12T06:30:00+00:00'
++        with patch('terminal.analysis_store.utcnow',return_value=first):
++            result=service.cycle(self.a,self.r,raw,policy=self.p,as_of=NOW,isolated=True)
++        cid=result['receipts'][0]['candidate_id'];saved=analysis_store.candidate(self.a,cid)
++        plan=saved['records'][0]['research_price_plan'];future=plan['future_evaluation']
++        self.assertEqual(plan['basis_trading_day'],'2026-09-09')
++        self.assertEqual(plan['analysis_completed_at'],NOW)
++        self.assertEqual(future['not_before_at'],first)
++        self.assertEqual(future['start'],'first_20_sessions_after_basis_day_and_first_binding')
++        self.assertEqual(future['start_contract_version'],'after_first_binding_v1')
++        self.assertEqual((future['trading_day_comparison'],future['session_close_comparison']),('>','>'))
++        # Interpret the stored contract on synthetic session ends, not a new evaluation engine.
++        # Pre-binding Sep10/11 and equal-to-binding Sep12 cannot become prospective results.
++        sessions=[{'day':f'2026-09-{day:02d}','close':f'2026-09-{day:02d}T06:30:00+00:00'} for day in range(9,15)]
++        eligible=[s['day'] for s in sessions if s['day']>plan['basis_trading_day'] and datetime.fromisoformat(s['close'])>datetime.fromisoformat(future['not_before_at'])]
++        self.assertEqual(eligible,['2026-09-13','2026-09-14'])
++        self.assertEqual(future['sessions'],20);self.assertEqual(future['state'],'not_started')
++        self.assertEqual((plan['P'],plan['S'],plan['T']),(125,100,175))
++        with patch('terminal.analysis_store.utcnow',return_value='2026-09-15T10:00:00+00:00'):
++            replay=service.cycle(self.a,self.r,raw,policy=self.p,as_of=NOW,isolated=True)
++        self.assertTrue(replay['receipts'][0]['reused'])
++        self.assertEqual(saved,analysis_store.candidate(self.a,cid))
++        self.assertEqual(query.scope(self.r,'recommendations',NOW)['records'][0]['research_price_plan'],plan)
++
++    def test_previously_bound_legacy_plan_is_not_retrofitted(self):
++        raw=self.raw();result=service.cycle(self.a,self.r,raw,policy=self.p,as_of=NOW,isolated=True)
++        cid=result['receipts'][0]['candidate_id'];old_candidate=analysis_store.candidate(self.a,cid)
++        # Seed only the isolated analysis JSON with the exact historical future-contract shape.
++        with closing(sqlite3.connect(self.a)) as db,db:
++            aid=old_candidate['analysis_id'];stored=json.loads(db.execute('SELECT payload FROM analyses WHERE id=?',(aid,)).fetchone()[0])
++            plans=stored['research_price_plans'];key=next(iter(plans));legacy=plans[key]
++            legacy['future_evaluation']={'state':'not_started','sessions':20,'start':'first_completed_session_after_basis_trading_day','basis':'completed_close_not_intraday_touch_or_fill','target_comparison':'>=','stop_comparison':'<='}
++            legacy.pop('plan_id');legacy['plan_id']=identity(legacy)
++            db.execute('UPDATE analyses SET payload=? WHERE id=?',(json.dumps(stored),aid))
++        replay=service.cycle(self.a,self.r,raw,policy=self.p,as_of=NOW,isolated=True)
++        reread=analysis_store.candidate(self.a,replay['receipts'][0]['candidate_id'])['records'][0]['research_price_plan']
++        self.assertEqual(reread,legacy);self.assertNotIn('not_before_at',reread['future_evaluation'])
++        self.assertEqual(old_candidate,analysis_store.candidate(self.a,cid))
+ 
+     def test_bad_windows_no_correction_and_no_selection_change(self):
+         record,policy=self.projected()

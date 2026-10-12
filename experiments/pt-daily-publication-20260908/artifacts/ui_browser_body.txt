@@ -1,0 +1,119 @@
+let report;
+const captures=[];
+async function capture(name) { await settleRender(); await screenshot(name); captures.push(name); }
+async function route(tab) { await evaluate(`switchMonitorTab(${JSON.stringify(tab)}); ensureTabLoaded(${JSON.stringify(tab)})`); await settleRender(); }
+async function scopeTo(scope) {
+  await evaluate(`(()=>{if(window.selectInvestmentEvidenceScope)window.selectInvestmentEvidenceScope(${JSON.stringify(scope)});else [...document.querySelectorAll('.ie-controls button')].find(b=>b.textContent===${JSON.stringify({recommendations:'추천 근거',issues:'시장 이슈',gainers:'급등 관측'}[scope])})?.click();switchMonitorTab('evidence');return window.loadInvestmentEvidence();})()`);
+  await settleRender();
+}
+async function geometry(label,width) {
+  const state=await evaluate(`(()=>{const visible=e=>e.checkVisibility()&&e.getBoundingClientRect().width>0;return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,smallText:[...document.querySelectorAll('.tab-panel.active p,.tab-panel.active li,.tab-panel.active span,.tab-panel.active small')].filter(e=>visible(e)&&e.innerText.trim()&&parseFloat(getComputedStyle(e).fontSize)<13).map(e=>({text:e.innerText.slice(0,80),size:getComputedStyle(e).fontSize})).slice(0,30)}})()`);
+  diagnostics[label]=state;
+  if(!baseline){assert.ok(state.scrollWidth<=width,`${label}: overflow ${state.scrollWidth}>${width}`);assert.equal(state.smallText.length,0,`${label}: supporting text below 13px`);}
+}
+try {
+  const version=await send('Browser.getVersion',{},null);
+  const target=await send('Target.createTarget',{url:'about:blank'},null);
+  session=(await send('Target.attachToTarget',{targetId:target.targetId,flatten:true},null)).sessionId;
+  await send('Page.enable');await send('Runtime.enable');await send('Fetch.enable',{patterns:[{urlPattern:'*'}]});
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await send('Page.navigate',{url:'https://ui.test/paper-trader/monitor#evidence'});
+  await eventually('document.querySelectorAll(".ie-card").length >= 2');
+  await check('UI-01 four visible main destinations, three scopes',async()=>{
+    if(baseline)return;
+    const buttons=await evaluate(`[...document.querySelectorAll('[data-main-group]')].map(b=>({label:b.innerText,visible:b.checkVisibility(),left:b.getBoundingClientRect().left,right:b.getBoundingClientRect().right,width:b.getBoundingClientRect().width,height:b.getBoundingClientRect().height}))`);
+    assert.equal(buttons.length,4);assert.ok(buttons.every(b=>b.visible&&b.left>=0&&b.right<=390&&b.height>=44));
+    assert.equal(await evaluate(`document.querySelectorAll('[data-today-scope]').length`),3);
+  });
+  for(const [width,height,label] of [[390,844,'mobile'],[1440,900,'desktop'],[320,844,'narrow']]) {
+    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
+    for(const scope of ['recommendations','issues','gainers']) {
+      await scopeTo(scope);await evaluate('window.scrollTo(0,0)');
+      await check(`UI-03/04/05 ${label} ${scope}`,()=>geometry(`${label}-${scope}`,width));
+      await capture(`${label}-${scope}-top.png`);
+      await evaluate('document.querySelector(".ie-card").scrollIntoView()');await capture(`${label}-${scope}-card.png`);
+    }
+    for(const tab of ['overview','validation','org']) {
+      await route(tab);await evaluate('window.scrollTo(0,0)');
+      await check(`UI-03/04/05 ${label} ${tab}`,()=>geometry(`${label}-${tab}`,width));await capture(`${label}-${tab}.png`);
+    }
+  }
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await scopeTo('recommendations');
+  await check('UI-02/11 exact facts and original times after one disclosure',async()=>{
+    const r=fixture.snapshot.records.find(r=>r.scope==='recommendations');
+    const primary=await evaluate('document.querySelector(".ie-card").innerText');
+    assert.match(primary,/반대·약화 근거/);assert.match(primary,/재검토 조건/);
+    await evaluate('document.querySelector(".ie-evidence-audit > summary").click()');
+    assert.equal(await evaluate('document.querySelector(".ie-evidence-audit").open'),true);
+    const text=await evaluate('document.querySelector(".ie-evidence-audit").innerText');
+    for(const observation of r.technical_observations)assert.ok(text.includes(observation.period_and_basis));
+    assert.ok(text.includes(r.analysis_generated_at));
+    await evaluate('document.querySelector(".ie-provenance > summary").click()');
+    assert.equal(await evaluate('document.querySelector(".ie-source").checkVisibility()'),true);
+    for(const sid of r.source_ids)assert.ok((await evaluate('document.querySelector(".ie-provenance").innerText')).includes(fixture.snapshot.sources.find(s=>s.id===sid).title));
+    await capture('mobile-expanded.png');
+  });
+  await check('UI-06 native keyboard disclosure preserves focus and hides closed descendants',async()=>{
+    await scopeTo('recommendations');await send('Page.bringToFront');
+    await evaluate(`(()=>{const s=document.querySelector('.ie-provenance > summary');s.focus();window.__summary=s;})()`);
+    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',...(type==='keyDown'?{text:'\r'}:{}),windowsVirtualKeyCode:13});
+    await eventually('window.__summary.parentElement.open');
+    assert.equal(await evaluate('document.activeElement === window.__summary'),true);
+    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',...(type==='keyDown'?{text:'\r'}:{}),windowsVirtualKeyCode:13});
+    await eventually('!window.__summary.parentElement.open');
+    assert.equal(await evaluate('document.querySelector(".ie-source").checkVisibility()'),false);
+    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+    assert.equal(await evaluate('!!document.activeElement.closest(".ie-source")'),false);
+    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Tab',code:'Tab',modifiers:8,windowsVirtualKeyCode:9});
+    assert.equal(await evaluate('document.activeElement === window.__summary'),true);
+    const outline=await evaluate('getComputedStyle(document.activeElement).outlineWidth');assert.notEqual(outline,'0px');
+  });
+  await check('UI-07 measured text/background contrast',async()=>{
+    const ratios=await evaluate(`(()=>{const lum=c=>c.match(/[\\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);return ['.ie-title','.ie-kind','.ie-time','.ie-caution','.ie-interpretation p'].map(s=>{const e=document.querySelector(s);let p=e;while(p&&getComputedStyle(p).backgroundColor==='rgba(0, 0, 0, 0)')p=p.parentElement;const a=lum(getComputedStyle(e).color),b=lum(getComputedStyle(p).backgroundColor);return {selector:s,foreground:getComputedStyle(e).color,background:getComputedStyle(p).backgroundColor,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}})})()`);
+    diagnostics.contrast=ratios;assert.ok(ratios.every(x=>x.ratio>=4.5));
+  });
+  if(!baseline) {
+    await check('UI-11 related analysis return restores market and scope',async()=>{
+      await scopeTo('recommendations');
+      await evaluate(`(()=>{const s=document.querySelector('[aria-label="분석 시장"]');s.value='KR';s.dispatchEvent(new Event('change'));})()`);
+      const count=await evaluate('document.querySelectorAll(".ie-card").length');
+      await evaluate(`[...document.querySelectorAll('.ie-card button')].find(b=>b.textContent.startsWith('연관 이슈')).click()`);
+      await evaluate(`[...document.querySelectorAll('.ie-controls button')].find(b=>b.textContent==='이전 분석 목록으로 돌아가기').click()`);
+      assert.equal(await evaluate('document.querySelector("[aria-label=\"분석 시장\"]").value'),'KR');
+      assert.equal(await evaluate('document.querySelectorAll(".ie-card").length'),count);
+      await evaluate(`(()=>{const s=document.querySelector('[aria-label="분석 시장"]');s.value='all';s.dispatchEvent(new Event('change'));})()`);
+    });
+    await check('UI-13 every original destination remains reachable',async()=>{
+      const tabs=['overview','evidence','portfolio','funds','fund-inventory','validation','org','symbols','details'];
+      for(const tab of tabs){await evaluate(`window.monitorNavigation.go(${JSON.stringify(tab)})`);assert.equal(await evaluate(`document.querySelector('[data-tab-panel="${tab}"]').checkVisibility()`),true);}
+      const details=['fund-trades','validation-raw','strategy-raw','research-raw','org-raw','universe','disclosures','walkforward','backtests'];
+      for(const d of details){await evaluate(`window.monitorNavigation.go('details',${JSON.stringify(d)})`);assert.equal(await evaluate(`document.querySelector('[data-detail-tab-panel="${d}"]').checkVisibility()`),true);}
+    });
+    await check('UI-08 empty performance is one message with optional metrics',async()=>{
+      emptyOutcomes=true;await evaluate(`switchMonitorTab('validation');ensureTabLoaded('validation',true)`);
+      assert.equal(await evaluate('document.querySelector("#validation-observation-details").open'),false);
+      assert.match(await evaluate('document.querySelector("#validation-daily-summary").innerText'),/0%를 뜻하지/);await capture('empty-performance.png');emptyOutcomes=false;
+    });
+    await check('UI-08 normal confirmed zero is explicit',async()=>{
+      packet=structuredClone(fixture);packet.snapshot.records=packet.snapshot.records.filter(r=>r.scope!=='recommendations');
+      delete packet.scope_snapshots;delete packet.scope_publications;
+      packet.status.state='updated';packet.status.current_usable=true;packet.status.coverage.recommendations={state:'empty',current_usable:true,inputs:{}};
+      await scopeTo('recommendations');await evaluate('window.loadInvestmentEvidence(true)');
+      assert.match(await evaluate('document.querySelector("#investment-evidence-content").innerText'),/조건을 충족한 추천 없음/);assert.equal(await evaluate('document.querySelectorAll(".ie-card").length'),0);await capture('confirmed-zero.png');
+    });
+  }
+  await check('UI-09/10 failed latest preserves prior original analysis',async()=>{
+    packet=structuredClone(fixture);packet.status.state='failed';packet.status.current_usable=false;
+    await scopeTo('recommendations');await evaluate('window.loadInvestmentEvidence(true)');apiFailed=true;
+    await evaluate('window.loadInvestmentEvidence(true)');assert.match(await evaluate('document.querySelector("#investment-evidence-content").innerText'),/조회 실패/);
+    assert.equal(await evaluate('document.querySelectorAll(".ie-card").length'),2);await capture('failed-retained.png');apiFailed=false;
+  });
+  // 200% browser zoom equivalent: halve CSS viewport and double device scale.
+  await send('Emulation.setDeviceMetricsOverride',{width:360,height:450,deviceScaleFactor:2,mobile:false});
+  await scopeTo('gainers');await check('UI-05 200 percent CSS viewport',()=>geometry('zoom-200',360));await capture('zoom-200.png');
+  report={status:checks.some(c=>c.status==='fail')||errors.length?'failed':'passed',baseline,browser:version.product,checks,diagnostics,captures,
+    source_root:root,fixture_manifest:JSON.parse(await fs.readFile(path.join(fixtureRoot,'manifest.json'),'utf8')),
+    intercepted_requests:requests.length,requests,external_requests_sent:0,synthetic_only:true,monitor_exceptions:errors,
+    limitation:'Synthetic CDP responses only. Real operating login, Python 3.12 and actual browser toolbar zoom remain operator validation.'};
+} catch(e) {report={status:'not_verified',baseline,error:e.message,checks,diagnostics,captures,stderr:stderr.slice(0,2000)};}

@@ -1,0 +1,6 @@
+test_legacy_credential_reference_collect_publish_reread_without_secret_storage (tests_terminal.test_kis_compat.KISCompatibility.test_legacy_credential_reference_collect_publish_reread_without_secret_storage) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.244s
+
+OK

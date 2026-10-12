@@ -1,0 +1,19 @@
+{
+  "terminal/fund_loop.py": "7bc3be154db8b24f15b5ba80f52d6a812ac639bc22f1c5d2ac29fa97a13b567c",
+  "terminal/fund_model.py": "30c89f3bb11355f24232deb7a42ba91693f31e4c7ca57ce54c27c458fa67ef78",
+  "terminal/loop_trial.py": "f25168ff3b5097beaa76c9b309f37c3054a7b4653f7302923bb6e306ce6921ab",
+  "terminal/web.py": "15e343e4cee16d0762d56d3092abcaafb243c639fc7ec69676c6c413e19978e8",
+  "terminal/universe_screen.py": "3653965bcb9603ba190bccb3f9fb15ed64962690fdc38af897f48bfdd8c260c6",
+  "terminal/universe_cycle.py": "4b325b6ca33e72a2a3eb253ee966f13ee5bb8789004f03978ad36e58621f2bcc",
+  "terminal/cli.py": "6672258afe90634ef7de7f2397068237dee04a29055757f897c46d23d5e7f3e0",
+  "configs/fund-loop.json": "d5892cf09125c553c71f270f058b731bd7f1e6981ef660e443dc9e164335ff08",
+  "AGENTS.md": "10fcc27288a4c32245bff7a3fc2e052634e899fdaf7d6d738b5308cc49c46d88",
+  "README.md": "0874337987ba557bbd4e535aa956d17204967ce6c84d483ff714579fdb0b4076",
+  "docs/PRD.md": "f112dbf98d903cb2354b1405927c39844e7f57b19833a010d5aaef54103e8468",
+  "docs/seed-map.md": "738e1e0bb2eee091e8623c992aecc1e95e4c973acb1456187bf67909e7e25e34",
+  "docs/task-specs/2026-10-06-investment-loop.md": "ed936acd73e0e8396cbb0f667f4728ee68431617b74142a71b03f707bec65d93",
+  "tests_terminal/test_fund_loop.py": "608539755189771e0220bcc614a3344f7ab1472a2b3ba2198babcc1844b75ff4",
+  "tests_terminal/test_fund_model.py": "f36b8e348a3bf0e8145fcff4a24065fa24994c05dda73c33371b3587eec53285",
+  "tests_terminal/test_loop_trial.py": "22f8a67c98d3e18713f24e33932999241165afa9e884c2241928b685cb3ee928",
+  "tests_terminal/test_fund_priority.py": "2b85a6bfd5a46127b9fafe31171fb8ce1111f679c76ed69e6e94baf88a4644b7"
+}

@@ -1,0 +1,36 @@
+{
+  "actual_numeric_publication_verified": false,
+  "blockers": [],
+  "checkpoint_path": "artifacts/research-levels-20260916-01/final-candidate",
+  "current_step": "고정 후보 인계 완료 · operator 검증 대기",
+  "economic_success_verified": false,
+  "implementation": {
+    "completed": [
+      "동일응답 수정종가 계약",
+      "불변 버전 바인딩·원주가 hold·unknown 보존",
+      "공통 가격표현·근거 한계",
+      "정책2필드 제안·source-only 롤백"
+    ]
+  },
+  "last_code_change_at": "2026-09-16T03:01:34.025052+00:00",
+  "production_deployed": false,
+  "tests": {
+    "browser_executed": false,
+    "failed": 0,
+    "node_passed": 9,
+    "python_passed": 19,
+    "roundtrip": [
+      {
+        "exact_hash_match": true,
+        "patch": "patch.diff",
+        "verified_count": 154
+      },
+      {
+        "exact_hash_match": true,
+        "patch": "rollback.diff",
+        "verified_count": 149
+      }
+    ]
+  },
+  "updated_at": "2026-09-16T03:03:31.300398+00:00"
+}

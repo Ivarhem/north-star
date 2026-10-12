@@ -1,0 +1,32 @@
+{
+  "environment": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "measured_at": "2026-09-08T23:32:56.033480+00:00",
+  "fixture_generator_sha256": "014d6ca794f1904a290972147ae1d9771d833c85e3814ecd44c206ed4f0906d1",
+  "synthetic_only": true,
+  "interval": "actual context main with in-memory SQL and intercepted output, includes serialization",
+  "fixture": "80 explicit US symbols, 25 synthetic bars each plus SPY; empty disclosures",
+  "before": {
+    "seconds": 0.10873883403837681,
+    "select_queries": 240,
+    "items": 80,
+    "items_sha256": "c3a1b03340bf25e30d05f4ad475755b09c7854dca622aa69b137751422e483d5",
+    "serialized_bytes": 52378,
+    "model_calls": 0,
+    "external_calls": 0,
+    "source_sha256": "629162cd98e85d7f785a59465762b4c0e548ef3484fb7a8976299831d72e4e39"
+  },
+  "after": {
+    "seconds": 0.059985458152368665,
+    "select_queries": 161,
+    "items": 80,
+    "items_sha256": "c3a1b03340bf25e30d05f4ad475755b09c7854dca622aa69b137751422e483d5",
+    "serialized_bytes": 52622,
+    "model_calls": 0,
+    "external_calls": 0,
+    "source_sha256": "f2c070f6460c99f45b1c6a951924d191d6f5b00544d5f49817389ae204bc3de7"
+  },
+  "overall_pipeline_seconds": null,
+  "model_tokens": 0,
+  "production_storage_growth": null,
+  "unmeasured_reason": "No production pipeline/model/network/DB run; timing does not prove production timeout resolution"
+}

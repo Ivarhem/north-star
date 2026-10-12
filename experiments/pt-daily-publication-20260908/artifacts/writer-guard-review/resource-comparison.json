@@ -1,0 +1,17 @@
+{
+  "at": "2026-09-08T23:53:52.048827+00:00",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "synthetic_only": true,
+  "fixture_sha256": "84954d1e19dd5e217f8ddf4a072248faadd8278b416d6927f246d043ab035900",
+  "files": 200,
+  "interval": "200 identical JSON file writes; uninstrumented vs same writes with metadata receipt fsync",
+  "plain_seconds": 0.12873174995183945,
+  "receipted_seconds": 0.3443250840064138,
+  "twenty_snapshots_seconds": 0.16251095803454518,
+  "receipt_rows": 200,
+  "receipt_bytes": 110490,
+  "model_calls": 0,
+  "external_calls": 0,
+  "production_overhead": null,
+  "limitation": "Single synthetic local sample; no production filesystem or pipeline timing claim."
+}

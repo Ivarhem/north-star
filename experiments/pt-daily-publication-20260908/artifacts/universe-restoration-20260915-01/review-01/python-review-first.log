@@ -1,0 +1,57 @@
+test_alpha_actual_path_and_known_risk_not_requested_or_recommended (tests_terminal.test_universe_review.Review.test_alpha_actual_path_and_known_risk_not_requested_or_recommended) ... ok
+test_new_kr_us_names_and_existing_alias_bidirectional_revalidated (tests_terminal.test_universe_review.Review.test_new_kr_us_names_and_existing_alias_bidirectional_revalidated) ... FAIL
+test_official_oracle_full_identity_risk_and_alphanumeric_partition (tests_terminal.test_universe_review.Review.test_official_oracle_full_identity_risk_and_alphanumeric_partition) ... ok
+test_preflight_and_unknown_wire_failure_have_distinct_attempts (tests_terminal.test_universe_review.Review.test_preflight_and_unknown_wire_failure_have_distinct_attempts) ... ok
+test_sticky_business_failure_does_not_advance_unattempted_cursor (tests_terminal.test_universe_review.Review.test_sticky_business_failure_does_not_advance_unattempted_cursor) ... ok
+test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules (tests_terminal.test_universe_review.Review.test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules) ... ERROR
+test_additive_metadata_migration_and_explicit_read_policy_activation (tests_terminal.test_universe.UniverseCycle.test_additive_metadata_migration_and_explicit_read_policy_activation) ... ok
+test_bad_master_retains_verified_registry_and_no_implicit_twelve_fallback (tests_terminal.test_universe.UniverseCycle.test_bad_master_retains_verified_registry_and_no_implicit_twelve_fallback) ... /Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/terminal/universe_store.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef4a90>
+  old=db.execute('SELECT payload FROM universe_slots WHERE run_id=? AND key=?',(run_id,key)).fetchone()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/terminal/universe_store.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef53f0>
+  old=db.execute('SELECT payload FROM universe_slots WHERE run_id=? AND key=?',(run_id,key)).fetchone()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/terminal/universe_store.py:59: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef54e0>
+  old=db.execute('SELECT payload FROM universe_slots WHERE run_id=? AND key=?',(run_id,key)).fetchone()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_budget_rotation_reaches_beyond_initial_top_and_scope_is_partial_coverage (tests_terminal.test_universe.UniverseCycle.test_budget_rotation_reaches_beyond_initial_top_and_scope_is_partial_coverage) ... ok
+test_claim_crash_unknown_no_duplicate_and_saved_quote_resume (tests_terminal.test_universe.UniverseCycle.test_claim_crash_unknown_no_duplicate_and_saved_quote_resume) ... ok
+test_concurrent_lock_never_unlinked (tests_terminal.test_universe.UniverseCycle.test_concurrent_lock_never_unlinked) ... ok
+test_dynamic_quote_owner_and_envelope_tampering_fail_closed (tests_terminal.test_universe.UniverseCycle.test_dynamic_quote_owner_and_envelope_tampering_fail_closed) ... ok
+test_idempotent_run_no_requests_and_conflicting_input_rejected (tests_terminal.test_universe.UniverseCycle.test_idempotent_run_no_requests_and_conflicting_input_rejected) ... ok
+test_normal_zero_and_pre_pointer_failure_are_distinct (tests_terminal.test_universe.UniverseCycle.test_normal_zero_and_pre_pointer_failure_are_distinct) ... ok
+test_rate_stop_across_cycle_preserves_previous_generation (tests_terminal.test_universe.UniverseCycle.test_rate_stop_across_cycle_preserves_previous_generation) ... ok
+test_scout_actual_history_not_fake_252_or_disclosure_zero (tests_terminal.test_universe.UniverseCycle.test_scout_actual_history_not_fake_252_or_disclosure_zero) ... ok
+test_success_cache_keeps_times_next_session_requires_new_input (tests_terminal.test_universe.UniverseCycle.test_success_cache_keeps_times_next_session_requires_new_input) ... ok
+test_time_budget_and_auth_failure_no_extra_network (tests_terminal.test_universe.UniverseCycle.test_time_budget_and_auth_failure_no_extra_network) ... ok
+test_wide_actual_path_atomic_coverage_readonly_and_names (tests_terminal.test_universe.UniverseCycle.test_wide_actual_path_atomic_coverage_readonly_and_names) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+ok
+
+======================================================================
+ERROR: test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules (tests_terminal.test_universe_review.Review.test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_universe_review.py", line 125, in test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules
+    self.assertEqual(query.scope(self.r,'issues',NOW)['records'][0]['entities'],[])
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_new_kr_us_names_and_existing_alias_bidirectional_revalidated (tests_terminal.test_universe_review.Review.test_new_kr_us_names_and_existing_alias_bidirectional_revalidated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_universe_review.py", line 106, in test_new_kr_us_names_and_existing_alias_bidirectional_revalidated
+    group=query.scope(self.r,'issues',NOW);self.assertEqual(len(group['records']),1)
+                                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 19 tests in 58.882s
+
+FAILED (failures=1, errors=1)

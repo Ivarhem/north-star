@@ -1,0 +1,1881 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -8,12 +8,6 @@
+ - Follow explicit owner scope changes; record replaced scope/reason and affected IDs. New ideas go to the next candidate; defects within the authorized requirement stay tied to that ID. Inspect only affected modules/tests unless a concrete dependency requires more.
+ - Keep criteria and prior evidence. Requirement meaning changes need a dated PRD revision with affected IDs. No repeated approval for ordinary choices within the authorized scope; live trading/new account access requires its own concrete authority.
+ - Batch execution is not order execution. Price-change observations are not fills, cash/positions or portfolio profit. Separate implementation, local tests, deployment, dated operation observations and investment results.
+-
+-## Current CR-012 / 2026-09-15
+-- GOAL_BRIEF.md authorizes explicit quote-only KIS daily ingestion. See docs/kis-quotes.md. Native uses synthetic transport only; operator alone handles actual credentials/API/production. Keep CR011 and existing qualification/source/time/TTL/429/paper/order/auth contracts. No automatic provider rotation.
+-- Route: kis_transport owns exact quote GET/token POST capabilities; kis_prices owns provider/date/ownership normalization; price_observations separates calendar completion from provider timestamp. acquisition selects explicitly; qualification replays KIS normalization. Unknown corporate action comparability keeps research levels unavailable. No order/account endpoints.
+-- Current compat-01 adds kis_credentials for bounded private-file reads and quote-key filtering. legacy_readonly reuses the existing cache without writes/locks/token POST; managed is separate opt-in. Preserve exact request snapshot before collection and evaluate freshness separately. See docs/task-specs/2026-09-15-kis-compat.md.
+-- Run tests_terminal/test_kis_compat.py, test_kis_prices.py and test_kis_transport.py. Unchanged UI can reuse prior renderer evidence; when UI changes, fresh build_kis_fixture then test_kis_ui.mjs. Existing price/plan/provider-throttle regressions cover shared boundaries. No unrelated whole-project audit.
+ 
+ ## Safety
+ - Paper research only: no real orders, broker order calls, or exchange credentials.
+--- a/README.md
++++ b/README.md
+@@ -1,20 +1,3 @@
+-# CR012 compat-01 — 기존 캐시와 시세 참조 호환
+-
+-현재 범위는 [호환 계약](docs/kis-quotes.md)과 [compat-01 고정 인계](../artifacts/price-recovery-20260915-01/review/compat-01/OPERATOR.md)다. legacy_readonly는 기존 cache를 검증해 읽기만 하고 실패해도 tokenPOST를 하지 않는다. 자격파일에서는 시세 허용키만 취하며 환경/파일을 변경하지 않는다. 요청 snapshot은 수집·현재평가 시각과 구분한다. [명시 비밀 없는 옵션](configs/kis-runtime.example.json)과 [관측 US8 소속](docs/kis-rsym-observations.json)을 사용한다.
+-
+-격리 검사: `python -B -m unittest tests_terminal.test_kis_compat tests_terminal.test_kis_transport tests_terminal.test_kis_prices -v`. 모두 합성 cache/credentials와 injected transport를 사용한다. 관련26개 통과; UI/주문/회계/TTL 소스는 첫 후보와 동일해서 기존 renderer53 결과를 재사용한다. Native는 실제 cache/자격정보/시세/운영에 접근하지 않는다. operator 제공9GET·0tokenPOST는 기존 접속 성공이며 새 후보 배포·추천 게시·투자성과는 별도 미확인이다.
+-
+-## 이전 최초 CR012 인계 기록
+-아래 현재/미검증 표현은 첫 후보 작성 시점이다. cache 선택과 US8 근거에 관한 최신 계약은 위 compat-01을 따른다.
+-
+-# CR-012 KIS 시세전용 일봉 입력
+-
+-현재 승인 범위는 [KIS 가격 계약](docs/kis-quotes.md)과 [CR012 고정 인계](../artifacts/price-recovery-20260915-01/OPERATOR.md)다. 기존12종목을 명시 provider 설정으로 연결하며 Yahoo429/쿨다운을 우회하지 않는다. 원본 날짜와 검증된 세션마감·수집/분석 시각을 분리하고 실제 자격/원자게시/readonly 조회를 재사용한다. 기업행위 비교 근거가 미확인이면 연구 목표·손절은 숫자 없이 사유를 표시한다. 키·토큰·운영·실제 API는 operator만 접근한다.
+-
+-로컬 실행: `python -B -m unittest tests_terminal.test_kis_prices tests_terminal.test_kis_transport -v`. 새 workspace artifacts 폴더를 PT_KIS_QA로 지정한 뒤 `python -B -m tests_terminal.build_kis_fixture "$PT_KIS_QA"`, `PT_KIS_FIXTURE="$PT_KIS_QA" node --test tests_terminal/test_kis_ui.mjs`. 설치·시장/모델 호출은 없다. policy/manifest/env 명세와 해외 rsym 확인 항목은 계약 문서를 따른다. 실제 API·추천 게시·Chrome·이번 배포·투자성과는 별도 미검증이다.
+-
+-CR011은 사용자 제공 기록상 2026-09-15 09:16:41 KST 배포됐으며 당시 브라우저 시각수용은 미완료다. 아래 CR011 및 이전 문서는 작성 당시의 증거로 보존한다.
+-
+ # CR-011 추천 상시 노출·공통 가독성
+ 
+ 현재 작업은 [2026-09-14 추천 가시성 인계](../artifacts/recommendation-visibility-20260914-01/OPERATOR.md)다. 추천 주CTA와 결과/상태 영역을 항상 유지하고 최근 시도 완료/마지막 게시를 구분한다. 공통 카드·메타·가격/통화·상태 표현을 개선하며 가격 계산/바인딩/자격/429/주문/readonly 보호는 유지한다. 수집 종료를 시도 완료로 오인하지 않도록 동일 회차 실행 영수증의 완료시각을 작은 readonly projection으로 연결한다.
+--- a/configs/kis-acquisition.example.json
++++ /dev/null
+@@ -1,115 +0,0 @@
+-{
+-  "schema": "pt.acquisition.v1",
+-  "feeds": [],
+-  "price_limit": 12,
+-  "price_sources": [
+-    {
+-      "symbol": "NVDA",
+-      "provider_symbol": "NVDA",
+-      "market": "US",
+-      "exchange": "NASDAQ",
+-      "timezone": "America/New_York",
+-      "currency": "USD",
+-      "adapter": "kis_daily"
+-    },
+-    {
+-      "symbol": "AMD",
+-      "provider_symbol": "AMD",
+-      "market": "US",
+-      "exchange": "NASDAQ",
+-      "timezone": "America/New_York",
+-      "currency": "USD",
+-      "adapter": "kis_daily"
+-    },
+-    {
+-      "symbol": "AVGO",
+-      "provider_symbol": "AVGO",
+-      "market": "US",
+-      "exchange": "NASDAQ",
+-      "timezone": "America/New_York",
+-      "currency": "USD",
+-      "adapter": "kis_daily"
+-    },
+-    {
+-      "symbol": "MSFT",
+-      "provider_symbol": "MSFT",
+-      "market": "US",
+-      "exchange": "NASDAQ",
+-      "timezone": "America/New_York",
+-      "currency": "USD",
+-      "adapter": "kis_daily"
+-    },
+-    {
+-      "symbol": "AAPL",
+-      "provider_symbol": "AAPL",
+-      "market": "US",
+-      "exchange": "NASDAQ",
+-      "timezone": "America/New_York",
+-      "currency": "USD",
+-      "adapter": "kis_daily"
+-    },
+-    {
+-      "symbol": "GOOGL",
+-      "provider_symbol": "GOOGL",
+-      "market": "US",
+-      "exchange": "NASDAQ",
+-      "timezone": "America/New_York",
+-      "currency": "USD",
+-      "adapter": "kis_daily"
+-    },
+-    {
+-      "symbol": "META",
+-      "provider_symbol": "META",
+-      "market": "US",
+-      "exchange": "NASDAQ",
+-      "timezone": "America/New_York",
+-      "currency": "USD",
+-      "adapter": "kis_daily"
+-    },
+-    {
+-      "symbol": "TSLA",
+-      "provider_symbol": "TSLA",
+-      "market": "US",
+-      "exchange": "NASDAQ",
+-      "timezone": "America/New_York",
+-      "currency": "USD",
+-      "adapter": "kis_daily"
+-    },
+-    {
+-      "symbol": "005930.KS",
+-      "provider_symbol": "005930",
+-      "market": "KR",
+-      "exchange": "XKRX",
+-      "timezone": "Asia/Seoul",
+-      "currency": "KRW",
+-      "adapter": "kis_daily"
+-    },
+-    {
+-      "symbol": "000660.KS",
+-      "provider_symbol": "000660",
+-      "market": "KR",
+-      "exchange": "XKRX",
+-      "timezone": "Asia/Seoul",
+-      "currency": "KRW",
+-      "adapter": "kis_daily"
+-    },
+-    {
+-      "symbol": "035420.KS",
+-      "provider_symbol": "035420",
+-      "market": "KR",
+-      "exchange": "XKRX",
+-      "timezone": "Asia/Seoul",
+-      "currency": "KRW",
+-      "adapter": "kis_daily"
+-    },
+-    {
+-      "symbol": "005380.KS",
+-      "provider_symbol": "005380",
+-      "market": "KR",
+-      "exchange": "XKRX",
+-      "timezone": "Asia/Seoul",
+-      "currency": "KRW",
+-      "adapter": "kis_daily"
+-    }
+-  ]
+-}
+--- a/configs/kis-eod.example.json
++++ /dev/null
+@@ -1,201 +0,0 @@
+-{
+-  "version": "operator-kis-eod-compat-example-v1",
+-  "source_ref": "docs/kis-quotes.md",
+-  "article_max_age_seconds": 86400,
+-  "price_contracts": {
+-    "yahoo_chart": {
+-      "version": "operator-eod-close-v1",
+-      "source_ref": "docs/eod-research.md#eod-policy",
+-      "usage": "eod_research",
+-      "unit": "price_per_share",
+-      "price_basis": "yahoo_chart_close",
+-      "confirmation_grace_seconds": 3600,
+-      "max_age_seconds": 345600,
+-      "allowed_source_prefixes": [
+-        "https://query1.finance.yahoo.com/v8/finance/chart/"
+-      ],
+-      "instruments": {
+-        "005930.KS": {
+-          "market": "KR",
+-          "exchange": "XKRX",
+-          "timezone": "Asia/Seoul",
+-          "currency": "KRW"
+-        },
+-        "NVDA": {
+-          "market": "US",
+-          "exchange": "NASDAQ",
+-          "timezone": "America/New_York",
+-          "currency": "USD"
+-        }
+-      }
+-    },
+-    "kis_daily": {
+-      "version": "kis-daily-date-v1",
+-      "source_ref": "docs/kis-quotes.md",
+-      "usage": "eod_research",
+-      "unit": "price_per_share",
+-      "price_basis": "kis_original_close",
+-      "confirmation_grace_seconds": 3600,
+-      "max_age_seconds": 345600,
+-      "allowed_source_prefixes": [
+-        "https://openapi.koreainvestment.com:9443/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice?",
+-        "https://openapi.koreainvestment.com:9443/uapi/overseas-price/v1/quotations/dailyprice?"
+-      ],
+-      "instruments": {
+-        "NVDA": {
+-          "symbol": "NVDA",
+-          "provider_symbol": "NVDA",
+-          "market": "US",
+-          "exchange": "NASDAQ",
+-          "timezone": "America/New_York",
+-          "currency": "USD",
+-          "expected_rsym": "DNASNVDA",
+-          "identity_source_ref": "docs/kis-rsym-observations.json#NVDA"
+-        },
+-        "AMD": {
+-          "symbol": "AMD",
+-          "provider_symbol": "AMD",
+-          "market": "US",
+-          "exchange": "NASDAQ",
+-          "timezone": "America/New_York",
+-          "currency": "USD",
+-          "expected_rsym": "DNASAMD",
+-          "identity_source_ref": "docs/kis-rsym-observations.json#AMD"
+-        },
+-        "AVGO": {
+-          "symbol": "AVGO",
+-          "provider_symbol": "AVGO",
+-          "market": "US",
+-          "exchange": "NASDAQ",
+-          "timezone": "America/New_York",
+-          "currency": "USD",
+-          "expected_rsym": "DNASAVGO",
+-          "identity_source_ref": "docs/kis-rsym-observations.json#AVGO"
+-        },
+-        "MSFT": {
+-          "symbol": "MSFT",
+-          "provider_symbol": "MSFT",
+-          "market": "US",
+-          "exchange": "NASDAQ",
+-          "timezone": "America/New_York",
+-          "currency": "USD",
+-          "expected_rsym": "DNASMSFT",
+-          "identity_source_ref": "docs/kis-rsym-observations.json#MSFT"
+-        },
+-        "AAPL": {
+-          "symbol": "AAPL",
+-          "provider_symbol": "AAPL",
+-          "market": "US",
+-          "exchange": "NASDAQ",
+-          "timezone": "America/New_York",
+-          "currency": "USD",
+-          "expected_rsym": "DNASAAPL",
+-          "identity_source_ref": "docs/kis-rsym-observations.json#AAPL"
+-        },
+-        "GOOGL": {
+-          "symbol": "GOOGL",
+-          "provider_symbol": "GOOGL",
+-          "market": "US",
+-          "exchange": "NASDAQ",
+-          "timezone": "America/New_York",
+-          "currency": "USD",
+-          "expected_rsym": "DNASGOOGL",
+-          "identity_source_ref": "docs/kis-rsym-observations.json#GOOGL"
+-        },
+-        "META": {
+-          "symbol": "META",
+-          "provider_symbol": "META",
+-          "market": "US",
+-          "exchange": "NASDAQ",
+-          "timezone": "America/New_York",
+-          "currency": "USD",
+-          "expected_rsym": "DNASMETA",
+-          "identity_source_ref": "docs/kis-rsym-observations.json#META"
+-        },
+-        "TSLA": {
+-          "symbol": "TSLA",
+-          "provider_symbol": "TSLA",
+-          "market": "US",
+-          "exchange": "NASDAQ",
+-          "timezone": "America/New_York",
+-          "currency": "USD",
+-          "expected_rsym": "DNASTSLA",
+-          "identity_source_ref": "docs/kis-rsym-observations.json#TSLA"
+-        },
+-        "005930.KS": {
+-          "symbol": "005930.KS",
+-          "provider_symbol": "005930",
+-          "market": "KR",
+-          "exchange": "XKRX",
+-          "timezone": "Asia/Seoul",
+-          "currency": "KRW"
+-        },
+-        "000660.KS": {
+-          "symbol": "000660.KS",
+-          "provider_symbol": "000660",
+-          "market": "KR",
+-          "exchange": "XKRX",
+-          "timezone": "Asia/Seoul",
+-          "currency": "KRW"
+-        },
+-        "035420.KS": {
+-          "symbol": "035420.KS",
+-          "provider_symbol": "035420",
+-          "market": "KR",
+-          "exchange": "XKRX",
+-          "timezone": "Asia/Seoul",
+-          "currency": "KRW"
+-        },
+-        "005380.KS": {
+-          "symbol": "005380.KS",
+-          "provider_symbol": "005380",
+-          "market": "KR",
+-          "exchange": "XKRX",
+-          "timezone": "Asia/Seoul",
+-          "currency": "KRW"
+-        }
+-      }
+-    }
+-  },
+-  "calendars": {},
+-  "qualification": {
+-    "version": "research-risk-v1",
+-    "source_ref": "docs/terminal-policy.md#research-qualification",
+-    "minimum_observations": 6,
+-    "max_absolute_change_pct": 10,
+-    "max_step_volatility_pct": 15,
+-    "minimum_mean_volume": 10000
+-  },
+-  "calendar_rules": {
+-    "XKRX": {
+-      "provider": "exchange_calendars",
+-      "package_version": "4.13.2",
+-      "version": "community-sessions-rule-v1",
+-      "calendar_id": "XKRX",
+-      "resolved_id": "XKRX",
+-      "market": "KR",
+-      "timezone": "Asia/Seoul",
+-      "source_ref": "https://github.com/gerrymanoim/exchange_calendars",
+-      "lookback_days": 40,
+-      "lookahead_days": 7
+-    },
+-    "NASDAQ": {
+-      "provider": "exchange_calendars",
+-      "package_version": "4.13.2",
+-      "version": "community-sessions-rule-v1",
+-      "calendar_id": "NASDAQ",
+-      "resolved_id": "XNYS",
+-      "market": "US",
+-      "timezone": "America/New_York",
+-      "source_ref": "https://github.com/gerrymanoim/exchange_calendars",
+-      "lookback_days": 40,
+-      "lookahead_days": 7
+-    }
+-  },
+-  "paper_policy": {
+-    "version": "operator-paper-example-v1",
+-    "source_ref": "docs/eod-research.md#paper-policy",
+-    "entry_assumption": "last_confirmed_close_reference",
+-    "round_trip_cost_bps": 20
+-  }
+-}
+--- a/configs/kis-runtime.example.json
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{
+-  "KIS_ENABLE_READONLY": "true",
+-  "KIS_BASE_URL": "https://openapi.koreainvestment.com:9443",
+-  "KIS_TOKEN_CACHE_MODE": "legacy_readonly",
+-  "KIS_TOKEN_CACHE": "/tmp/paper_trader_kis_token.json",
+-  "KIS_CREDENTIAL_ENV_FILE": "/service/services/paper_trader/.secrets/kis.env",
+-  "KIS_MIN_REQUEST_INTERVAL_SECONDS": "1",
+-  "KIS_HTTP_GET_RETRIES": "0"
+-}
+--- a/docs/PRD.md
++++ b/docs/PRD.md
+@@ -289,38 +289,3 @@
+ [CR011 작업/수용](task-specs/2026-09-14-recommendation-visibility.md) · [고정 인계](../../artifacts/recommendation-visibility-20260914-01/OPERATOR.md).
+ 
+ CR011 최종 시각 추적 보완: 최초 UI 검사 후 producer.completed_at이 acquisition 종료임을 확인했다. query는 operations.last_attempt의 pipeline_run_id 일치·execution_started/cleanup_verified/lock_released·게시시도 이후/조회시각 이전 completed_at을 확인할 때만 완료시각을 projection한다. 그 외 미확인과 기존 게시 시도 기록을 구분한다. 최종 새 fixture Node51·시각 projection3/readonly HTTP1을 검증하고 기존 로그와 차이를 보존한다.
+-
+-
+-## CR-012 / 2026-09-15 — 기존 KIS 시세 전용 연결 (PT-002/003/008/009/010)
+-
+-사용자 “반영 및 복구 진행해 줘”와 GOAL_BRIEF의 좁은 입력 복구 승인이다. CR011 110파일 manifest 5038703afb0b05019c2de3f15c91c110fbee2a17adaa81058967df9dae788462는 제공된 기록상9/15 09:16:41KST 배포됐다. 시각수용은 미완료다. Yahoo9/11~14 첫요청429와11중지는 정상 보호이며 실제 가격·추천 복구는 미확인이다.
+-
+-교체: Yahoo만 선택 가능했던 수집 경계에 명시 kis_daily 어댑터를 추가한다. 기본 공급자/실패후 fallback은 바꾸지 않는다. 한국4/미국8의 기존 symbol·시장·거래소·시간대·통화와 KIS 원심볼을 대조한다. 국내 일봉/해외 dailyprice 성공원본·요청기간·조정기준·hash·수집시각을 저장하고 날짜 정밀도/세션마감/분석시각을 분리한다. 날짜를 공급자 timestamp로 꾸미지 않는다.
+-
+-| 요구 | 실제 모듈 | 이번 수용/제한 |
+-|---|---|---|
+-| PT-002 가격 입력 | kis_transport, kis_prices, acquisition | 정확2시세GET/tokenPOST, 명시env, bounded12종목/20완료세션, 원문 소속/정규화 대조. 실제API는 operator |
+-| PT-003 근거/가격 | producer, price_observations, qualification, price_reference, research_price_plan | 기존 선정/위험을 유지하고 날짜 정렬에 달력종료만 별도로 사용. 기업행위unknown은 목표·손절 미산정 |
+-| PT-008/009 보호/지속성 | provider_throttle, 기존 store/publication/query | HTTP429/업무rate의 회차간중지·비밀오류가림·마지막게시·정상0/실패·readonly/auth. schema/주문/회계/실행기 미변경 |
+-| PT-010 표시 | 기존 CR011 + components의 미산정 사유1개 | 시세출처/기준일/통화/연구수준 사유를 actual renderer에서 확인. UI구조/CSS불변 |
+-
+-수용은 합성 국내/미국20봉→기존 분석→저장/재조회→원자게시→readonly가격출처, 정상0/부분/실패/마지막유효, auth/HTTP429/EGW00201/12종목중지/회차대기, 위조/소속/중복/미래/휴장/stale/기준불일치/기업행위unknown와Yahoo회귀다. 검사파일 tests_terminal/test_kis_prices.py, test_kis_transport.py, test_kis_ui.mjs 및 관련 기존 회귀를 사용한다.
+-
+-[가격 계약/한계](kis-quotes.md) · [작업 명세](task-specs/2026-09-15-kis-price-recovery.md) · [인계/검증](../../artifacts/price-recovery-20260915-01/OPERATOR.md). 실제 rsym 대응과 기업행위 코드/완전성은 operator 증거가 필요하다. KIS 날짜 후속관측을 기존 automatic-eod timestamp 성과로 통과시키지 않는다. P2-B/P3·새 평가엔진/주문·운영예약·계좌·외부시장/모델 Native호출은 범위 밖이다. 합성 통과는 실제 공급자복구·추천·투자수익의 증거가 아니다.
+-
+-CR012 로컬 검증 기록: 관련 Python 고유46개(새 KIS16 + 기존 가격/연구계획/429/수집30), fresh actual renderer53개(CR01151 + KIS2) 통과. 최종 byte provenance16·transport8 재검사 통과를 중복 집계하지 않는다. 날짜/원본/body hash·원자게시·readonly/auth·회차간쿨다운·비밀가림과 정상0/실패를 확인했다. 실제 Chrome KIS11case는 syntax 확인만 했고 실행하지 않았다. 실제 KIS 접근/최신추천/배포/투자성과는 별도 미검증이다.
+-
+-## CR-012 compat-01 / 2026-09-15 — 운영 입력 호환 보완
+-
+-PT-002/003/008/009/010 범위의 배포 전 결함 수정이다. 최초121고정본과46Python/53renderer 증거를 보존한다. operator 제공09:23:43·09:33:39KST 국내1/미국8 시세GET 성공·tokenPOST0·기존cache 재사용·US8 rsym 확인은 실제 접속/소속 근거다. Native 합성 결과와 구분하며20세션 자격/추천 게시/이번 후보 배포 성공으로 확대하지 않는다. 앞선 null rsym/접속 미검증 기록은 당시 상태다.
+-
+-| 요구/경계 | 구현 | 수용 |
+-|---|---|---|
+-| PT-002·008·009 cache | kis_credentials.read_private, kis_transport.Client | 명시 legacy_readonly·owner600/regular/nosymlink/size/변경검사·finite expiry>현재+60초. 없음/만료/불명확에서도 tokenPOST0·cache/lock/환경 변경0 |
+-| PT-002·008 자격정보 | kis_credentials.settings/parse_credentials | KIS_CREDENTIAL_ENV_FILE의 시세키만 사용. 단순 KEY=VALUE/quoted만 허용·중복/확장/모순 고정오류. false/0가 true/1보다 우선. 계좌/주문키 폐기 |
+-| PT-002·003 출처 | acquisition, kis_prices.request/parse/verify_source | 실제 사용 request snapshot/request_at 고정. grace 경계 뒤에도 URL/기간 불변, 현재 freshness는 별도 보류. 옛 source에 시각 사후 삽입 금지 |
+-| PT-003·010 보존 | 기존 price_reference/UI/연구계획 | 날짜/달력 close/수집/분석 구분. 기업행위 unknown 미산정 유지. UI·20세션/2R/TTL/주문/회계/readonly/auth 불변 |
+-
+-관련26Python 검사 통과:10호환 + 기존KIS16. 초기 예제검사는 새로 확인된 US8 설정에 맞춰 missing-identity 거절 대조를 유지했고, 새 통합검사의 provider 조회 위치 오류는 실제 source/price_reference 경계로 교정했다. 두 초기 로그와 최종 통과를 보존한다. 기존 UI53개는 소스 hash 불변 근거로 재사용하며 Chrome을 새로 실행하지 않았다.
+-
+-legacy issued_at 형식/host metadata는 발명하지 않는다. cache 발급자가 watcher라는 운영 경계에서 읽기 snapshot만 보장하며 별도 lock의 발급 조율을 주장하지 않는다. [가격 계약](kis-quotes.md)과 [compat-01 인계](../../artifacts/price-recovery-20260915-01/review/compat-01/OPERATOR.md)를 따른다. Yahoo429·실추천 게시·기업행위 비교 가능성·KIS날짜 후속성과·실브라우저/배포·투자성과는 별도 미완료다.
+--- a/docs/kis-quotes.md
++++ /dev/null
+@@ -1,69 +0,0 @@
+-# KIS 시세 전용 일봉 · CR-012
+-
+-현재 가격 수집 실패의 확인된 원인은 Yahoo 첫 요청429다. KIS는 명시적으로 선택하는 독립 공급원이며 Yahoo 실패 후 자동 대체 경로가 아니다. 이 구현 자체는 실제 KIS 접근이나 추천 생성 성공의 증거가 아니다. 다만 operator가 제공한9/15 09:23:43·09:33:39KST 관측에서는 국내1/미국8 GET 성공, tokenPOST0과 기존cache 재사용을 확인했다. 새 후보의 운영 자격/추천 게시 성공은 아직 별도다. 원래 CR011 화면·시각/TTL·자격·주문/회계·인증 경계를 유지한다.
+-
+-## 제공된 공식 계약과 한계
+-
+-operator 제공 공식 예제 사본의 hash와 출처는 인계의 `provider-doc-evidence.json`에 보존한다. [국내 일봉 예제](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/domestic_stock/inquire_daily_itemchartprice/inquire_daily_itemchartprice.py), [해외 일봉 예제](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/overseas_stock/dailyprice/dailyprice.py)를 따른다. [공식 토큰 예제](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/auth/auth_token/chk_auth_token.py)는 expires_in을 초로 정의하며, [공식 저장소](https://github.com/koreainvestment/open-trading-api)는 EGW00201을 초당 거래건수 초과로 설명한다. Native는 공개 문서만 확인했고 실제 API·자격증명은 읽거나 호출하지 않았다.
+-
+-| 항목 | 요청/원본 | 분석·게시 계약 |
+-|---|---|---|
+-| 국내 | GET inquire-daily-itemchartprice, TR FHKST03010100, J/6자리/D, FID_INPUT_DATE_1/2 | stck_shrn_iscd가 요청 종목과 같아야 함. 원래 앱 symbol은 .KS 유지 |
+-| 미국 | GET dailyprice, TR HHDFS76240000, AUTH 빈값/EXCD NAS/SYMB/GUBN0/BYMD | rsym은 실시간조회 코드. 문자열 조립으로 추정하지 않음. policy의 종목별 expected_rsym과 identity_source_ref가 필요 |
+-| 원주가/수정 | 국내 FID_ORG_ADJ_PRC=1/0, 미국 MODP=0/1 | kis_original_close / kis_adjusted_close. 응답값을 다른 기준으로 변환하지 않음 |
+-| 가격/거래량 | 국내 stck_clpr/acml_vol, 미국 clos/tvol | 유한한 양수 종가·비음수 거래량. 문자열을 숫자로 파싱하되 가격을 새로 산출하지 않음 |
+-| 기준일 | stck_bsop_date / xymd | precision=date, provider_at=null, observation.at=null. 달력 close는 별도 session_close_at |
+-| 수집/원본 | 성공 시세 body·요청 기간/조정 옵션·수집시각 | 정확 UTF-8 body와 provider_body_sha256, 파싱 JSON의 provider_response_hash, 전체 raw_hash, source ID. headers/token/env/오류 body 제외 |
+-| 통화/시장 | 12종목의 명시 설정·응답 소속 대조 | KR/XKRX/Asia_Seoul/KRW, US/NASDAQ/America_New_York/USD. 응답에 통화 필드가 없다면 공급자 보고 통화라고 주장하지 않음 |
+-| 기업행위 | 국내 flng_cls_code/prtt_rate/mod_yn 그대로 보존 | 코드 뜻·완전한 기업행위 범위 미검증. 양쪽 공급자 모두 비교가능성 unknown, 연구 목표·손절 미산정 |
+-
+-시장별 실제 timezone 문자열은 `Asia/Seoul`, `America/New_York`다. 해외8종목 rsym 대응은 아래 operator 관측으로 확인했다. 국내 기업행위 필드의 의미·완전성은 여전히 확인이 필요하다. zdiv는 값의 소수점 수 메타데이터로 보존하며 clos에 10의 거듭제곱을 곱하거나 나누지 않는다. 정규화는 날짜 정렬을 명시적으로 수행한다. 원본의 단조 오름/내림은 허용하고 중복·혼합 순서는 거절한다. 응답 최대100행/2MB, 분석 관측은 정확히 최신 완료20세션이다. 해외 BYMD 이전 추가행은 원문에 남기고 관측에는 포함하지 않는다. 국내 요청기간 밖 행은 거절한다.
+-
+-## 정책·요청 범위
+-
+-`configs/kis-acquisition.example.json`은 기존 US8/KR4만 포함한다. 각 spec의 adapter=kis_daily가 있어야 선택한다. `configs/kis-eod.example.json`의 별도 kis_daily 계약은 version=kis-daily-date-v1, grace=3600, max_age=345600, usage=eod_research, unit=price_per_share다. 원래 Yahoo 계약/어댑터와 기본 terminal-policy는 바꾸지 않는다. 운영자는 기존 기사 feeds/news_entities/자격 설정을 보존하고 KIS 설정만 병합한다. 예제의 빈 feeds가 기존 피드를 지우라는 뜻은 아니다.
+-
+-compat-01 예제 미국 expected_rsym/identity_source_ref는 [제공된 실제 소속 관측](kis-rsym-observations.json)의 US8 값을 명시한다. NVDA DNASNVDA, AMD DNASAMD, AVGO DNASAVGO, MSFT DNASMSFT, AAPL DNASAAPL, GOOGL DNASGOOGL, META DNASMETA, TSLA DNASTSLA다. 문자열 조립으로 통과시키지 않으며 대응이 없거나 다르면 거절한다. 첫 후보의 null 예제는 당시 미확인 상태로 보존한다. Native 통합 검사는 이 같은 설정을 로드하되 시세 body는 합성으로만 만든다. 실제7추가 응답은100행/최신9월14일이었다. 최초 NVDA probe는 당시 요청의 오늘 이전 cut-off를 적용했으므로 그 응답9월11일을 공급자9월14일 누락 근거로 해석하지 않는다.
+-
+-회차 calendar_rules의 exchange_calendars 4.13.2 근거를 재사용한다. NASDAQ는 XNYS alias라는 기존 한계를 보존한다. 지원 범위/최신20세션·확인유예가 확보되지 않으면 해당 가격만 보류한다. 날짜를 공급자 시각으로 만들지 않는다. 세션마감은 관측 정렬·완료 여부의 경계이며 원본 시각이 아니다. source_validity와 독립 qualification은 그대로 적용되고 KIS는 원문 재파싱과 정규화 대조를 추가한다. 임의 수정한 관측에 다시 hash를 달아도 원문과 불일치하면 자격을 얻지 못한다.
+-
+-연구계획은 기존20일/2R·최초기록 이후 관찰 규칙 그대로다. KIS 기업행위 근거 미확인 때문에 이번 계약은 숫자 목표/손절을 만들지 않는다. UI에는 “기업행위·종가 비교 가능 여부 미확인”을 표시한다. 자격 통과/정상0/수집 실패/연구가격 미산정은 서로 다른 상태다. 새 평가·주문 정책은 없다. 기존 automatic-eod의 timestamp 관측 검증은 날짜만 있는 KIS 후속 관측을 수용하지 않으며, 이번 작업은 이를 완화하거나 새 성과를 만들지 않는다. 기존 판단/성과 보존과 실패/대기를 유지한다. KIS 모의성과 확장은 별도 계약 검토가 필요하다.
+-
+-## 시세 전용 transport와 주입
+-
+-허용 host는 `https://openapi.koreainvestment.com:9443` 하나다. GET은 두 정확한 시세 경로/쿼리 키/12종목, POST는 `/oauth2/tokenP`만 허용한다. redirect/proxy/대체host/주문·계좌 경로는 지원하지 않는다. `Client`는 import 시 env를 읽지 않고 명시 KIS 요청이 기존 영속 host cooldown을 통과한 뒤 만들어진다. 계좌번호 환경변수를 읽지 않는다.
+-
+-| env | 계약 |
+-|---|---|
+-| KIS_ENABLE_READONLY | true 또는1만 허용. false/0/missing은 거절. 파일/프로세스 어느 쪽 명시false든 우선 |
+-| KIS_BASE_URL | 위 production host와 정확히 같아야 함. legacy cache에 host가 있다고 주장하지 않음 |
+-| KIS_CREDENTIAL_ENV_FILE | owner/mode600/regular/nosymlink/최대65536바이트의 로컬 파일 참조. 전체 EnvFile 주입 금지 |
+-| KIS_APP_KEY / KIS_APP_SECRET | quote 경계에서만 사용. 코드/DB/로그나 다른 process 환경에 저장하지 않음 |
+-| KIS_ACCESS_TOKEN | managed에서만 명시 token 재사용. legacy_readonly는 이 값으로 cache 검사를 우회하지 않음 |
+-| KIS_TOKEN_CACHE_MODE | legacy_readonly 또는 managed를 반드시 명시. 이번 운영 예제는 legacy_readonly |
+-| KIS_TOKEN_CACHE | legacy는 기존 /tmp/paper_trader_kis_token.json 참조. 읽기만 하며 생성/복제/변환하지 않음 |
+-| KIS_MIN_REQUEST_INTERVAL_SECONDS | 명시 유한값0.1~60. 예시1초. 요청 간격이며 재시도 timer가 아님 |
+-| KIS_HTTP_GET_RETRIES | 0만 허용. 양수이면 설정 오류로 중지 |
+-
+-[비밀 없는 환경 참조 예제](../configs/kis-runtime.example.json)를 operator가 검토해 host 내부에서 설정한다. 예제는 런타임에서 자동 로드하거나 source하는 파일이 아니다. 키/토큰/계좌 값은 없다. Native는 예제에 적힌 실제 파일을 열지 않는다.
+-
+-credential 문법은 단순 KEY=VALUE, KEY='VALUE', KEY="VALUE", 빈줄/전체줄 # 주석만 지원한다. export/source/eval, 변수/명령 치환, escape, inline 주석, 중복키, 모순된 env/file 값은 고정 오류로 거절한다. 계좌·주문 등 다른 정상문법 키는 폐기하며 허용키 APP_KEY/APP_SECRET/ACCESS_TOKEN/ENABLE_READONLY만 보관한다. 파일의 BASE_URL/cache path 등을 과정 환경에 주입하지 않는다. false/0는 true/1보다 우선하고, 나머지 서로 다른 중복 설정은 거절한다. 원본 파일을 복사하거나 수정하는 스크립트는 제공하지 않는다.
+-
+-### 기존 cache 읽기 전용
+-legacy_readonly는 access_token / expires_at_epoch / issued_at 형식을 읽는다. 현재UID·정확mode600·regular·nosymlink·1~16384바이트를 검사하고 fd와 경로의 inode/size/mtime/ctime을 대조해 한 번의 안정된 snapshot만 사용한다. cache 갱신 중이거나 없거나 불명확하면 안전하게 실패한다. finite 숫자 expiry가 현재시각+60초보다 엄격히 커야 한다. issued_at 형식은 제공된 계약에서 정해지지 않아 존재만 확인하고 만료 판단에 쓰지 않는다.
+-
+-이 모드는 성공/실패 모두 tokenPOST0, cache/lock 생성0, cache 내용·mtime 변경0이다. 매 GET 전에 기존 cache를 다시 읽어 watcher의 새 토큰을 사용할 수 있지만 watcher와 발급을 조율하지 않는다. 파일읽기에 따른 OS atime 불변을 보장하는 계약은 아니다. 원래 cache에 base_url이 없으므로 cache 자체가 production 발급 토큰임을 증명할 수 없다. 전송 대상만 정확 prod host로 고정하며 인증 실패는 재발급/재요청 없이 종료한다. 환경 ACCESS_TOKEN이 있어도 cache 없음/만료를 우회하지 않는다.
+-
+-### 별도 managed 모드
+-managed는 첫 후보의 base_url + expires_at(시간대ISO) + access_token schema와 전용 영구 lock을 사용하는 명시 옵션이다. 이번 운영 예제에서는 선택하지 않는다. 동일 managed 참여자끼리만 발급1회/60초 여유 재사용을 조율하고 기존 watcher와의 조율을 주장하지 않는다. 기존 watcher cache에 managed를 연결하거나 형식을 자동 변환하지 않는다. token 응답 expires_in은 초이며60초 초과~86400초다. 인증/파싱/전송 실패 뒤 자동 재발급/GET재시도는 없다. 키/토큰이 성공 quote body에 반사되어도 저장 전 거절한다. 오류 body/header/credentials는 로그/DB로 보내지 않는다.
+-
+-### 요청 시각과 평가 시각
+-acquisition은 기간을 확정할 때 request_at과 정확한 URL/TR/기간/기준의 request snapshot을 만들고 그 객체를 parse에 넘긴다. request_at은 요청 준비 시각이며 transport 간격 대기 이후의 wire-send 시각을 주장하지 않는다. 수집완료가 close+grace 경계를 넘어도 source_ref/raw.request를 새 기간으로 바꾸지 않는다. parser는 원래 request_at 기준으로 전체 request를 대조하고 미래/변조 요청을 거절한다. collected_at과 현재 유효성 평가시각은 별도다. 경계 전에 요청한 전일봉은 그대로 보존되면서 경계 후 최신세션 부족으로 보류될 수 있다. 과거 source에 request_at이 없으면 원래 수집시각 기반 계약으로만 검증하고 필드를 사후 추가하거나 hash를 다시 쓰지 않는다.
+-
+-HTTP429와 EGW00201은 기존 provider_throttle의 분석측 metadata에 기록한다. 업무 제한은 원HTTP200과 rate_origin을 추가 보존하고 response_status429는 제한 분류로 사용한다. Retry-After 초/HTTP날짜, 없으면 기존 application_default3600초를 적용한다. 이는 공급자 확정 재개 시각이 아니다. 같은 회차 나머지 요청과 대기 중 다음 회차는0회, 만료 후 일반 실행만 접근한다. KIS와 Yahoo는 독립 host지만 자동 순환은 없다. 다른 뉴스 host의 정상 기사는 계속 분석·게시할 수 있다.
+-
+-## 격리 검사
+-
+-제품 루트에서 `python -B -m unittest tests_terminal.test_kis_compat tests_terminal.test_kis_prices tests_terminal.test_kis_transport -v`.
+-`python -B -m tests_terminal.build_kis_fixture "$PT_KIS_QA"`는 **workspace artifacts 하위 새 폴더**에 실제 합성 입력→게시→조회 fixture만 쓴다. 이어 `PT_KIS_FIXTURE="$PT_KIS_QA" node --test tests_terminal/test_kis_ui.mjs`.
+-실행 가능한 고정 source·patch/rollback·추가 회귀와 operator 연결 절차는 [이번 인계](../../artifacts/price-recovery-20260915-01/review/compat-01/OPERATOR.md)를 따른다.
+--- a/docs/kis-rsym-observations.json
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{
+-  "schema": "pt.kis_rsym_observations.v1",
+-  "operator_provided": true,
+-  "native_api_calls": 0,
+-  "scope": "request_market_response_identity_only_not_qualification_or_publication",
+-  "mappings": {
+-    "NVDA": {
+-      "rsym": "DNASNVDA",
+-      "provider_exchange": "NAS",
+-      "observed_at": "2026-09-15T00:23:43.872871+00:00"
+-    },
+-    "AMD": {
+-      "rsym": "DNASAMD",
+-      "provider_exchange": "NAS",
+-      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+-    },
+-    "AVGO": {
+-      "rsym": "DNASAVGO",
+-      "provider_exchange": "NAS",
+-      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+-    },
+-    "MSFT": {
+-      "rsym": "DNASMSFT",
+-      "provider_exchange": "NAS",
+-      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+-    },
+-    "AAPL": {
+-      "rsym": "DNASAAPL",
+-      "provider_exchange": "NAS",
+-      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+-    },
+-    "GOOGL": {
+-      "rsym": "DNASGOOGL",
+-      "provider_exchange": "NAS",
+-      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+-    },
+-    "META": {
+-      "rsym": "DNASMETA",
+-      "provider_exchange": "NAS",
+-      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+-    },
+-    "TSLA": {
+-      "rsym": "DNASTSLA",
+-      "provider_exchange": "NAS",
+-      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+-    }
+-  },
+-  "probe_sha256": "528e54661dc840e8bd7176b88772c0d0e0c4dec06b9c603b6f1f097fe9df6d44",
+-  "rsym_receipt_sha256": "0487d215cf4e27c9ea7425a69ef6884d51c09ae95e398feda8015f92e5215541",
+-  "currency_echo_present": false,
+-  "provider_gets": 9,
+-  "token_posts": 0
+-}
+--- a/docs/task-specs/2026-09-15-kis-compat.md
++++ /dev/null
+@@ -1,8 +0,0 @@
+-# CR012 compat-01
+-
+-PT-002/003/008/009/010; GOAL_BRIEF.md가 이번 범위다. 최초121 source 후보는 보존한다.
+-기존 access_token/expires_at_epoch/issued_at cache를 명시 legacy_readonly로 재사용하고, 시세 credential 파일에서 허용키만 해석한다. 파일/캐시 원본·process env를 수정하지 않는다. false는 true 기본값보다 우선한다. 실제 요청 snapshot과 기간 산정 시각은 수집/평가 시각과 별도로 보존한다.
+-
+-수용: mode600/소유자/regular/nosymlink/크기·변경·유한 만료와60초 여유 검사, legacy 실패에서도 tokenPOST0, 기존 managed 명시 모드 유지. credential 일반 KEY=VALUE/quoted만 허용, 중복/확장/실행/모순 거절·비밀가림·계좌키 폐기. 세션+grace 경계 전 요청을 경계 후 재생성하지 않음, 변조 요청 거절과 최신 자격 별도 보류. 기존 KIS 연결 영향 검사만 수행한다.
+-
+-operator 제공 국내1/미국8 GET 성공·tokenPOST0·rsym8 확인은 접속/shape 근거다. Native는 실제 cache/credential/API/서비스/계좌/Chrome에 접근하지 않는다. 추천 게시/20세션 자격 성공을 그 probe에서 추정하지 않는다. 관련 소스·합성 검사·patch/rollback을 compat-01에 고정한다.
+--- a/docs/task-specs/2026-09-15-kis-price-recovery.md
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# CR-012 · KIS 일봉 입력
+-
+-PRD PT-002/003/008/009/010. GOAL_BRIEF.md가 승인 범위다.
+-명시 KIS 공급자 선택, 국내/미국 일봉의 원본·날짜·소속 검증, 시세 GET 두 경로와 토큰 POST만 허용하는 transport를 구현한다. Yahoo 자동 대체나 제한 우회는 없다.
+-
+-수용: 합성 국내/미국 20개 이상 완료봉의 수집→독립 자격→게시→readonly 가격 출처; 실패/정상0/연구계획 미산정 구분; 인증·업무제한·HTTP429·회차 간 중지·비밀 비출력; 날짜/휴장/중복/미완성/가격기준 거절; Yahoo 및 CR011 UI 보호.
+-
+-기업행위 코드 해석·해외 응답 종목코드의 실제 소속 근거는 operator 확인 영역이다. 확인되지 않은 정보는 통과시키지 않는다. Native는 합성 transport만 실행하며 자격증명·운영·시장·Chrome 접근을 하지 않는다.
+-
+-체크포인트 A 계약/transport → B 분석 연결 → C 영향 검사/고정 인계. CR011 110파일 기준으로 patch/rollback을 검증한다. 배포·실제 API·추천 생성·성과는 별도 미검증 상태다.
+--- a/terminal/acquisition.py
++++ b/terminal/acquisition.py
+@@ -69,21 +69,10 @@
+     return sources
+ 
+ 
+-def collect(analysis_db,manifest,run_id,*,fetcher=fetch,clock=utcnow,policy=None,calendar_loader=None,kis_client=None):
++def collect(analysis_db,manifest,run_id,*,fetcher=fetch,clock=utcnow,policy=None,calendar_loader=None):
+     if manifest.get("schema")!="pt.acquisition.v1":raise ValueError("acquisition_contract")
+     started=clock();sources={};errors=[];success=0
+-    # Construct/read credentials only after the durable host cooldown check.
+-    client=kis_client
+-    def selected_fetch(url,headers):
+-        nonlocal client
+-        from .kis_prices import BASE
+-        if url.startswith(BASE+'/'):
+-            if client is None:
+-                from .kis_transport import Client
+-                client=Client()
+-            return client.fetch(url,headers)
+-        return fetcher(url,headers)
+-    requests=Requests(analysis_db,run_id,selected_fetch,clock)
++    requests=Requests(analysis_db,run_id,fetcher,clock)
+     from .service import load_policy
+     from .session_calendar import generate,evaluation_policy
+     selected=policy if policy is not None else load_policy()
+@@ -133,23 +122,16 @@
+         limit=manifest.get("price_limit",MAX_SYMBOLS)
+         if type(limit) is not int or not 1<=limit<=MAX_SYMBOLS or not isinstance(specs,list) or len(specs)>limit:
+             raise ValueError("quote_universe_limit")
+-        if any(s.get('adapter')=='kis_daily' for s in specs) and len(specs)>12:
+-            raise ValueError('kis_quote_universe_limit')
+         seen=set();price_success=0;price_errors=0
+         for spec in specs:
+             ref="configured_quote"
+             try:
+-                is_kis=spec.get('adapter')=='kis_daily'
+-                if is_kis:
+-                    from .kis_prices import request,parse as parse_kis
+-                    actual_request=request(spec,evaluated,clock())
+-                    ref=actual_request['url']
+-                else:ref=chart_url(spec)
++                ref=chart_url(spec)
+                 if ref in seen:continue
+                 seen.add(ref)
+                 response=requests.fetch(ref,{"Accept":"application/json"})
+                 if response["status"]!=200:raise ValueError("quote_response_failed")
+-                row=parse_kis(response['body'],spec,evaluated,clock(),actual_request=actual_request) if is_kis else parse_chart(response["body"],spec,evaluated,clock())
++                row=parse_chart(response["body"],spec,evaluated,clock())
+                 if calendar:row["calendar_evidence_hash"]=calendar["evidence_hash"]
+                 sources[row["source_id"]]=row;price_success+=1
+             except RateLimited as exc:
+@@ -157,11 +139,7 @@
+                 errors.append(dict(exc.evidence,source_ref=ref,scopes=['recommendations','gainers'],input_kind='price'))
+             except (OSError,ValueError,KeyError,TypeError,IndexError,OverflowError) as exc:
+                 price_errors+=1
+-                # Parser errors from arbitrary provider fields must not enter logs.
+-                code=str(exc) if isinstance(exc,ValueError) else 'quote_response_invalid'
+-                if spec.get('adapter')=='kis_daily' and (not code.startswith('kis_') or not code.replace('_','').isalnum()):
+-                    code='kis_quote_response_invalid'
+-                errors.append({"source_ref":ref,"reason":code,"scopes":["recommendations","gainers"]})
++                errors.append({"source_ref":ref,"reason":str(exc) if isinstance(exc,ValueError) else "quote_response_invalid","scopes":["recommendations","gainers"]})
+         price_state="complete" if price_success and not price_errors else "partial" if price_success else "failed" if price_errors else "unknown"
+         scopes.update(recommendations=price_state,gainers=price_state)
+     return {"schema":"pt.source_bundle.v1","run_id":run_id,"started_at":started,"completed_at":clock(),
+--- a/terminal/assets/components.js
++++ b/terminal/assets/components.js
+@@ -24,7 +24,7 @@
+ export const safeLink = url => {try {const u=new URL(url); return ['https:','http:'].includes(u.protocol)?`<a href="${escape(u.href)}" target="_blank" rel="noopener noreferrer">원문 열기</a>`:'원문 주소 미제공';}catch{return '원문 주소 미제공';}};
+ const priceValue = value => typeof value==='number'&&Number.isFinite(value)&&value>0 ? (value<0.000001?String(value):number(value)) : '미확인';
+ const priceAmount = (value,currency,unit='') => `<span class="price-value">${escape(priceValue(value))}</span> <span class="price-unit">${escape(currency||'통화 미확인')}${unit==='price_per_share'?' / 주':''}</span>`;
+-Object.assign(reasons,{strategy_price_levels_undefined:'산출 근거 미설정',research_price_basis_unverified:'연구 가격 기준 미확인',research_history_insufficient:'완료 종가 20거래일 미만',research_calendar_history_insufficient:'20거래일 달력 근거 부족',research_expected_session_missing:'기대 거래일 종가 누락',research_session_missing:'거래일 근거 누락',research_duplicate_or_reversed_days:'중복 또는 역순 거래일',research_session_incomplete_or_future:'미완성 또는 미래 거래일 포함',research_price_basis_conflict:'종가의 통화·가격 기준 불일치',research_corporate_action_unverified:'기업행위·종가 비교 가능 여부 미확인',research_corporate_action_incomparable:'기업행사로 종가 비교 보류',research_zero_risk_distance:'종가 저점과 분석가격이 같아 미산정',research_rounding_relation_invalid:'표시 정밀도에서 가격 관계가 성립하지 않아 미산정',research_collection_after_analysis:'분석 이후 수집한 가격',research_input_malformed:'연구 가격 입력 형식 미확인',research_precision_unknown:'가격 원본 정밀도 미확인',daily_close_source_required:'완료 일봉 원본 필요',research_history_limit:'연구 가격 입력 범위 초과',future_analysis:'분석 기준시각 모순'});
++Object.assign(reasons,{strategy_price_levels_undefined:'산출 근거 미설정',research_price_basis_unverified:'연구 가격 기준 미확인',research_history_insufficient:'완료 종가 20거래일 미만',research_calendar_history_insufficient:'20거래일 달력 근거 부족',research_expected_session_missing:'기대 거래일 종가 누락',research_session_missing:'거래일 근거 누락',research_duplicate_or_reversed_days:'중복 또는 역순 거래일',research_session_incomplete_or_future:'미완성 또는 미래 거래일 포함',research_price_basis_conflict:'종가의 통화·가격 기준 불일치',research_corporate_action_incomparable:'기업행사로 종가 비교 보류',research_zero_risk_distance:'종가 저점과 분석가격이 같아 미산정',research_rounding_relation_invalid:'표시 정밀도에서 가격 관계가 성립하지 않아 미산정',research_collection_after_analysis:'분석 이후 수집한 가격',research_input_malformed:'연구 가격 입력 형식 미확인',research_precision_unknown:'가격 원본 정밀도 미확인',daily_close_source_required:'완료 일봉 원본 필요',research_history_limit:'연구 가격 입력 범위 초과',future_analysis:'분석 기준시각 모순'});
+ function researchDetails(plan){
+   if(!plan)return '';
+   const future=plan.future_evaluation;
+--- a/terminal/kis_credentials.py
++++ /dev/null
+@@ -1,68 +0,0 @@
+-"""Bounded private-file reads. No shell syntax, environment mutation or token copy."""
+-import os
+-import re
+-import stat
+-
+-FILE_KEYS=frozenset(('KIS_APP_KEY','KIS_APP_SECRET','KIS_ACCESS_TOKEN','KIS_ENABLE_READONLY'))
+-
+-
+-def read_private(path, limit):
+-    """One stable regular-file snapshot; legacy writers do not share our locks."""
+-    try:
+-        fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+-        with os.fdopen(fd,'rb') as f:
+-            before=os.fstat(f.fileno())
+-            if (not stat.S_ISREG(before.st_mode) or stat.S_IMODE(before.st_mode)!=0o600
+-                    or before.st_uid!=os.getuid() or not 0<before.st_size<=limit):raise ValueError()
+-            data=f.read(limit+1)
+-            after=os.fstat(f.fileno());named=os.stat(path,follow_symlinks=False)
+-            def signature(s):return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_mode,s.st_uid)
+-            if signature(before)!=signature(after) or signature(after)!=signature(named) or len(data)!=before.st_size:
+-                raise ValueError()
+-        return data
+-    except Exception:raise ValueError('kis_private_file_unavailable_or_changed') from None
+-
+-
+-def parse_credentials(data):
+-    """Validate the whole simple grammar, retain only quote credentials and stop flag.
+-
+-    Syntactically valid unrelated keys are discarded, never propagated to os.environ.
+-    No export/source, escapes, expansion, command substitution or inline comments.
+-    """
+-    try:
+-        values={};seen=set()
+-        for line in data.decode('utf-8').splitlines():
+-            line=line.strip()
+-            if not line or line.startswith('#'):continue
+-            match=re.fullmatch(r'([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)',line)
+-            if not match:raise ValueError()
+-            key,value=match.groups()
+-            if key in seen:raise ValueError()
+-            seen.add(key)
+-            if any(c in value for c in ('$','`','\\','\x00')):raise ValueError()
+-            if value.startswith(('"',"'")):
+-                quote=value[0]
+-                if len(value)<2 or value[-1]!=quote or quote in value[1:-1]:raise ValueError()
+-                value=value[1:-1]
+-            elif not re.fullmatch(r'[A-Za-z0-9_./:@%+,=~-]*',value):raise ValueError()
+-            if key in FILE_KEYS:values[key]=value
+-        return values
+-    except Exception:raise ValueError('kis_credential_file_syntax_invalid') from None
+-
+-
+-def settings(env, names):
+-    values={k:env.get(k) for k in names}
+-    if values.get('KIS_CREDENTIAL_ENV_FILE'):
+-        file_values=parse_credentials(read_private(values['KIS_CREDENTIAL_ENV_FILE'],65536))
+-        for key,value in file_values.items():
+-            prior=values.get(key)
+-            if key=='KIS_ENABLE_READONLY':
+-                # An explicit stop at either input boundary always wins.
+-                if value in ('false','0') or prior in ('false','0'):
+-                    values[key]='false';continue
+-                equivalent=value in ('true','1') and prior in ('true','1')
+-            else:equivalent=False
+-            if prior is not None and prior!=value and not equivalent:
+-                raise ValueError('kis_credential_configuration_conflict')
+-            values[key]=value
+-    return values
+--- a/terminal/kis_prices.py
++++ /dev/null
+@@ -1,162 +0,0 @@
+-"""KIS daily quote contract. Date precision, explicit ownership, bounded one-page GET.
+-
+-No network, secrets, calendar inference, or Yahoo-shaped compatibility payloads.
+-"""
+-import json
+-import math
+-import hashlib
+-from datetime import date, timedelta
+-from urllib.parse import urlencode
+-from .domain import canonical, identity, instant
+-
+-BASE = 'https://openapi.koreainvestment.com:9443'
+-DOMESTIC = '/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice'
+-OVERSEAS = '/uapi/overseas-price/v1/quotations/dailyprice'
+-TR_IDS = {DOMESTIC: 'FHKST03010100', OVERSEAS: 'HHDFS76240000'}
+-VERSION = 'kis-daily-date-v1'
+-US = ('NVDA', 'AMD', 'AVGO', 'MSFT', 'AAPL', 'GOOGL', 'META', 'TSLA')
+-KR = ('005930.KS', '000660.KS', '035420.KS', '005380.KS')
+-FIELDS = ('symbol', 'provider_symbol', 'market', 'exchange', 'timezone', 'currency')
+-
+-
+-def instrument(symbol):
+-    if symbol in US:
+-        return dict(symbol=symbol, provider_symbol=symbol, market='US', exchange='NASDAQ', timezone='America/New_York', currency='USD')
+-    if symbol in KR:
+-        return dict(symbol=symbol, provider_symbol=symbol[:6], market='KR', exchange='XKRX', timezone='Asia/Seoul', currency='KRW')
+-    raise ValueError('kis_instrument_not_authorized')
+-
+-
+-def request(spec, policy, as_of):
+-    expected = instrument(spec.get('symbol'))
+-    if spec.get('adapter') != 'kis_daily' or any(spec.get(k) != expected[k] for k in FIELDS):
+-        raise ValueError('kis_configuration_ownership_conflict')
+-    contract = policy.get('price_contracts', {}).get('kis_daily', {})
+-    if not isinstance(contract,dict) or not isinstance(contract.get('instruments'),dict):
+-        raise ValueError('kis_price_contract_invalid')
+-    configured = contract.get('instruments', {}).get(spec['symbol'], {})
+-    if not isinstance(configured,dict):raise ValueError('kis_policy_ownership_conflict')
+-    if any(configured.get(k) != expected[k] for k in FIELDS if k != 'symbol'):
+-        raise ValueError('kis_policy_ownership_conflict')
+-    if (contract.get('version') != VERSION or contract.get('usage') != 'eod_research'
+-            or contract.get('price_basis') not in ('kis_original_close', 'kis_adjusted_close')
+-            or contract.get('confirmation_grace_seconds') != 3600 or contract.get('max_age_seconds') != 345600
+-            or contract.get('unit') != 'price_per_share' or not contract.get('source_ref')):
+-        raise ValueError('kis_price_contract_invalid')
+-    adjusted = contract['price_basis'] == 'kis_adjusted_close'
+-    cal = policy.get('calendars', {}).get(spec['exchange'], {})
+-    if (cal.get('market') != spec['market'] or cal.get('timezone') != spec['timezone']
+-            or not cal.get('version') or not cal.get('source_ref') or instant(cal.get('valid_until')) <= instant(as_of)):
+-        raise ValueError('kis_calendar_unavailable')
+-    sessions = cal.get('sessions', [])
+-    if len({s['trading_day'] for s in sessions}) != len(sessions) or any(a['trading_day'] >= b['trading_day'] for a,b in zip(sessions,sessions[1:])):
+-        raise ValueError('kis_calendar_conflict')
+-    done = [s for s in sessions if instant(s['close']) + timedelta(seconds=3600) <= instant(as_of)]
+-    if len(done) < 20:
+-        raise ValueError('kis_calendar_history_insufficient')
+-    # A single bounded page; no automatic pagination or provider fallback.
+-    window = done[-20:]
+-    start, end = window[0]['trading_day'], window[-1]['trading_day']
+-    if (date.fromisoformat(end)-date.fromisoformat(start)).days > 60:
+-        raise ValueError('kis_request_range_invalid')
+-    if spec['market'] == 'KR':
+-        path = DOMESTIC
+-        params = {'FID_COND_MRKT_DIV_CODE':'J', 'FID_INPUT_ISCD':spec['provider_symbol'],
+-                  'FID_INPUT_DATE_1':start.replace('-',''), 'FID_INPUT_DATE_2':end.replace('-',''),
+-                  'FID_PERIOD_DIV_CODE':'D', 'FID_ORG_ADJ_PRC':'0' if adjusted else '1'}
+-    else:
+-        if not all(isinstance(configured.get(k),str) and 0<len(configured[k])<=500 for k in ('expected_rsym','identity_source_ref')):
+-            raise ValueError('kis_response_identity_evidence_missing')
+-        path = OVERSEAS
+-        params = {'AUTH':'', 'EXCD':'NAS', 'SYMB':spec['provider_symbol'], 'GUBN':'0',
+-                  'BYMD':end.replace('-',''), 'MODP':'1' if adjusted else '0'}
+-    return {'url':BASE+path+'?'+urlencode(params), 'path':path, 'params':params,
+-            'tr_id':TR_IDS[path], 'start_day':start, 'end_day':end,
+-            'spec':{k:spec[k] for k in (*FIELDS, 'adapter')}, 'price_basis':contract['price_basis'],
+-            'request_at':as_of}
+-
+-
+-def parse(body, spec, policy, collected_at, *, actual_request=None):
+-    request_at=actual_request.get('request_at') if isinstance(actual_request,dict) else collected_at
+-    if instant(request_at)>instant(collected_at):raise ValueError('kis_request_time_conflict')
+-    req = request(spec, policy, request_at)
+-    if actual_request is not None and req!=actual_request:raise ValueError('kis_request_provenance_mismatch')
+-    if len(body) > 2_000_000: raise ValueError('kis_response_too_large')
+-    doc = json.loads(body); canonical(doc)
+-    if not isinstance(doc, dict) or doc.get('rt_cd') != '0': raise ValueError('kis_business_failure')
+-    meta, rows = doc.get('output1'), doc.get('output2')
+-    if not isinstance(meta, dict) or not isinstance(rows, list) or not 20 <= len(rows) <= 100:
+-        raise ValueError('kis_bar_shape_invalid')
+-    contract = policy['price_contracts']['kis_daily']; configured = contract['instruments'][spec['symbol']]
+-    if spec['market'] == 'KR':
+-        if meta.get('stck_shrn_iscd') != spec['provider_symbol']: raise ValueError('kis_response_ownership_conflict')
+-        daykey, pricekey, volkey = 'stck_bsop_date', 'stck_clpr', 'acml_vol'
+-    else:
+-        if meta.get('rsym') != configured['expected_rsym']: raise ValueError('kis_response_ownership_conflict')
+-        if not str(meta.get('zdiv','')).isdigit() or not 0 <= int(meta['zdiv']) <= 8: raise ValueError('kis_precision_unknown')
+-        daykey, pricekey, volkey = 'xymd', 'clos', 'tvol'
+-    # These fields are not guaranteed in the endpoint schema. When present they
+-    # must agree; currency otherwise derives from the explicit instrument contract.
+-    for key, expected in (('currency',spec['currency']),('exchange',spec['exchange']),('symbol',spec['provider_symbol'])):
+-        if key in meta and meta[key] != expected: raise ValueError('kis_response_ownership_conflict')
+-    cal = policy['calendars'][spec['exchange']]; sessions = {s['trading_day']:s for s in cal['sessions']}
+-    observations = []; days = []
+-    for row in rows:
+-        if not isinstance(row,dict):raise ValueError('kis_bar_shape_invalid')
+-        day = row.get(daykey)
+-        if not isinstance(day,str) or len(day)!=8 or not day.isdigit(): raise ValueError('kis_date_invalid')
+-        day = date(int(day[:4]),int(day[4:6]),int(day[6:])).isoformat()
+-        # Overseas can return earlier history than BYMD. It remains in raw only.
+-        if day > req['end_day']: raise ValueError('kis_future_or_unrequested_bar')
+-        days.append(day)
+-        if day < req['start_day']:
+-            if spec['market']=='KR':raise ValueError('kis_unrequested_bar')
+-            continue
+-        session = sessions.get(day)
+-        if not session or instant(session['close'])+timedelta(seconds=3600)>instant(collected_at):
+-            raise ValueError('kis_session_unverified_or_incomplete')
+-        if any(k in row and row[k]!=v for k,v in (('currency',spec['currency']),('unit','price_per_share'),('price_basis',contract['price_basis']))):
+-            raise ValueError('kis_response_basis_conflict')
+-        try: value, volume = float(row[pricekey]), float(row[volkey])
+-        except (ValueError,TypeError,KeyError): raise ValueError('kis_price_invalid') from None
+-        if not math.isfinite(value) or value<=0 or not math.isfinite(volume) or volume<0:
+-            raise ValueError('kis_price_invalid')
+-        observations.append({'at':None, 'trading_day':day, 'session_close_at':session['close'],
+-                             'close':value, 'volume':volume, 'currency':spec['currency'],
+-                             'unit':'price_per_share', 'price_basis':contract['price_basis']})
+-    # Official daily responses list newest first. Permit monotonic ascending too;
+-    # reject mixed order and duplicates before the explicit chronological conversion.
+-    if len(set(days))!=len(days) or not (days==sorted(days) or days==sorted(days,reverse=True)):
+-        raise ValueError('kis_duplicate_or_mixed_order')
+-    observations.sort(key=lambda r:r['trading_day'])
+-    expected = [s['trading_day'] for s in cal['sessions'] if req['start_day']<=s['trading_day']<=req['end_day']]
+-    if [r['trading_day'] for r in observations] != expected or len(observations)!=20:
+-        raise ValueError('kis_expected_session_missing')
+-    raw = {'adapter_version':VERSION, 'request':req, 'provider_response':doc,
+-           'provider_body_text':body.decode('utf-8'), 'provider_body_sha256':hashlib.sha256(body).hexdigest(),
+-           'provider_response_hash':identity(doc), 'observations':observations,
+-           'corporate_action_comparability':'unknown',
+-           'corporate_action_reason':'KIS fields retained; code semantics and complete action coverage not verified'}
+-    return dict(source_id=identity({'ref':req['url'],'raw':raw}), source_ref=req['url'],provider='kis_daily',
+-        kind='daily_bar', **{k:spec[k] for k in FIELDS}, raw=raw, precision='date',provider_at=None,
+-        trading_day=observations[-1]['trading_day'],session_close_at=observations[-1]['session_close_at'],
+-        collected_at=collected_at,first_collected_at=None,provider_reported_at=None,
+-        provider_delay_raw=None,provider_delay_unit=None,provider_delay_seconds=None,
+-        unit='price_per_share',price_basis=contract['price_basis'],calendar_version_used=cal['version'])
+-
+-
+-def verify_source(source, policy):
+-    """Reproduce normalization at the original collection boundary before eligibility."""
+-    try:
+-        raw=source['raw']
+-        actual=raw['request'] if 'request_at' in raw['request'] else None
+-        expected=parse(raw['provider_body_text'].encode('utf-8'), raw['request']['spec'], policy, source['collected_at'],actual_request=actual)
+-        if actual is None:
+-            # Verify old candidates under their original collection-bound contract;
+-            # never append a fictitious historical request time to their raw data.
+-            expected['raw']['request'].pop('request_at')
+-        # Ingestion replaces the producer's alias with its canonical raw-hash ID.
+-        expected['source_id']=identity({'ref':expected['source_ref'],'raw_hash':identity(raw)})
+-        return all(source.get(k)==v for k,v in expected.items())
+-    except (ValueError,KeyError,TypeError,AttributeError,OverflowError):
+-        return False
+--- a/terminal/kis_transport.py
++++ /dev/null
+@@ -1,207 +0,0 @@
+-"""Quote-only KIS transport, constructed only by explicit acquisition.
+-
+-Never returns authentication material or provider error bodies to storage/logging.
+-No order/account route, redirects, fallback host, auth refresh loop or GET retry.
+-"""
+-import fcntl
+-import json
+-import math
+-import os
+-import stat
+-import time
+-import urllib.error
+-import urllib.parse
+-import urllib.request
+-from datetime import timedelta
+-from pathlib import Path
+-from .domain import instant, utcnow
+-from .kis_prices import BASE, DOMESTIC, OVERSEAS, TR_IDS, US, KR
+-from .kis_credentials import settings,read_private
+-
+-TOKEN_PATH='/oauth2/tokenP'
+-ENV_NAMES=('KIS_ENABLE_READONLY','KIS_APP_KEY','KIS_APP_SECRET','KIS_ACCESS_TOKEN',
+-           'KIS_BASE_URL','KIS_TOKEN_CACHE','KIS_MIN_REQUEST_INTERVAL_SECONDS','KIS_HTTP_GET_RETRIES',
+-           'KIS_TOKEN_CACHE_MODE','KIS_CREDENTIAL_ENV_FILE')
+-RATE_CODES=frozenset(('EGW00201',))
+-
+-
+-class KISError(ValueError):
+-    """Only a fixed application code can escape this boundary."""
+-
+-
+-class NoRedirect(urllib.request.HTTPRedirectHandler):
+-    def redirect_request(self, req, fp, code, msg, headers, newurl):
+-        return None
+-
+-
+-def send(method,url,headers,body):
+-    """Real IO used by operator only. Injection is mandatory in isolated tests."""
+-    if method=='GET':validate_url(url)
+-    elif method!='POST' or url!=BASE+TOKEN_PATH:raise KISError('kis_route_not_allowed')
+-    try:
+-        req=urllib.request.Request(url,headers=headers,data=body,method=method)
+-        opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
+-        with opener.open(req,timeout=15) as response:
+-            data=response.read(2_000_001)
+-            if len(data)>2_000_000:raise KISError('kis_response_too_large')
+-            return {'status':response.status,'body':data}
+-    except urllib.error.HTTPError as exc:
+-        code=exc.code;retry=exc.headers.get('Retry-After') if exc.headers else None
+-        exc.close()  # Deliberately never read error body or retain response headers.
+-        return {'status':code,'retry_after':retry}
+-    except Exception:
+-        raise KISError('kis_transport_failed') from None
+-
+-
+-def validate_url(url):
+-    parsed=urllib.parse.urlsplit(url)
+-    if parsed.scheme!='https' or parsed.netloc!='openapi.koreainvestment.com:9443' or parsed.fragment or parsed.path not in TR_IDS:
+-        raise KISError('kis_route_not_allowed')
+-    q=urllib.parse.parse_qs(parsed.query,keep_blank_values=True)
+-    if any(len(v)!=1 for v in q.values()):raise KISError('kis_quote_parameters_invalid')
+-    q={k:v[0] for k,v in q.items()}
+-    if parsed.path==DOMESTIC:
+-        if (set(q)!={'FID_COND_MRKT_DIV_CODE','FID_INPUT_ISCD','FID_INPUT_DATE_1','FID_INPUT_DATE_2','FID_PERIOD_DIV_CODE','FID_ORG_ADJ_PRC'}
+-            or q['FID_COND_MRKT_DIV_CODE']!='J' or q['FID_PERIOD_DIV_CODE']!='D'
+-            or q['FID_ORG_ADJ_PRC'] not in ('0','1') or q['FID_INPUT_ISCD'] not in {s[:6] for s in KR}):
+-            raise KISError('kis_quote_parameters_invalid')
+-        dates=(q['FID_INPUT_DATE_1'],q['FID_INPUT_DATE_2'])
+-    else:
+-        if (set(q)!={'AUTH','EXCD','SYMB','GUBN','BYMD','MODP'} or q['AUTH']!='' or q['EXCD']!='NAS'
+-            or q['SYMB'] not in US or q['GUBN']!='0' or q['MODP'] not in ('0','1')):
+-            raise KISError('kis_quote_parameters_invalid')
+-        dates=(q['BYMD'],)
+-    if any(len(v)!=8 or not v.isdigit() for v in dates):raise KISError('kis_quote_parameters_invalid')
+-    return parsed.path
+-
+-
+-def secure_open(path, flags):
+-    fd=os.open(path,flags|os.O_NOFOLLOW,0o600)
+-    mode=os.fstat(fd)
+-    if not stat.S_ISREG(mode.st_mode) or stat.S_IMODE(mode.st_mode)!=0o600 or mode.st_uid!=os.getuid():
+-        os.close(fd);raise KISError('kis_cache_permissions_invalid')
+-    return fd
+-
+-
+-class Client:
+-    def __init__(self, *, env=None, sender=send, clock=utcnow, monotonic=time.monotonic, sleeper=time.sleep):
+-        try:values=settings(env if env is not None else os.environ,ENV_NAMES)
+-        except ValueError as exc:raise KISError(str(exc)) from None
+-        if values['KIS_ENABLE_READONLY'] not in ('1','true') or values['KIS_BASE_URL']!=BASE:
+-            raise KISError('kis_readonly_configuration_required')
+-        self.cache_mode=values['KIS_TOKEN_CACHE_MODE']
+-        if self.cache_mode not in ('legacy_readonly','managed'):raise KISError('kis_cache_mode_required')
+-        self.key=values['KIS_APP_KEY'];self.secret=values['KIS_APP_SECRET'];self.token=values['KIS_ACCESS_TOKEN']
+-        if self.cache_mode=='legacy_readonly':self.token=None
+-        if not self.key or not self.secret:raise KISError('kis_credentials_missing')
+-        try:
+-            self.interval=float(values['KIS_MIN_REQUEST_INTERVAL_SECONDS'])
+-            retries=int(values['KIS_HTTP_GET_RETRIES'])
+-            if not math.isfinite(self.interval) or not 0.1<=self.interval<=60 or retries!=0:raise ValueError()
+-        except (ValueError,TypeError):raise KISError('kis_request_policy_invalid') from None
+-        self.cache=Path(values['KIS_TOKEN_CACHE']) if values['KIS_TOKEN_CACHE'] else None
+-        self.sender=sender;self.clock=clock;self.monotonic=monotonic;self.sleeper=sleeper
+-        self.last_request=None;self.failed=None
+-
+-    def _send(self,method,path,headers,body=None):
+-        # Central capability gate even internal callers cannot send orders/accounts.
+-        if self.cache_mode=='legacy_readonly' and method!='GET':raise KISError('kis_legacy_cache_readonly')
+-        if not ((method=='POST' and path==TOKEN_PATH) or (method=='GET' and validate_url(BASE+path))):
+-            raise KISError('kis_route_not_allowed')
+-        if self.last_request is not None:
+-            delay=self.interval-(self.monotonic()-self.last_request)
+-            if delay>0:self.sleeper(delay)
+-        self.last_request=self.monotonic()
+-        try:return self.sender(method,BASE+path,headers,body)
+-        except Exception:raise KISError('kis_transport_failed') from None
+-
+-    def _legacy_token(self):
+-        if self.cache is None:raise KISError('kis_legacy_cache_required')
+-        try:data=read_private(self.cache,16384)
+-        except ValueError:raise KISError('kis_legacy_cache_unavailable') from None
+-        try:
+-            def pairs(rows):
+-                result={}
+-                for k,v in rows:
+-                    if k in result:raise ValueError()
+-                    result[k]=v
+-                return result
+-            cached=json.loads(data,object_pairs_hook=pairs)
+-            token=cached['access_token'];expiry=cached['expires_at_epoch']
+-            if (not isinstance(token,str) or not token or len(token)>12000
+-                    or any(ord(c)<33 or ord(c)==127 for c in token)
+-                    or type(expiry) not in (int,float) or not math.isfinite(expiry)
+-                    or 'issued_at' not in cached):raise ValueError()
+-        except Exception:raise KISError('kis_legacy_cache_invalid') from None
+-        if expiry<=instant(self.clock()).timestamp()+60:raise KISError('kis_legacy_cache_expired_or_near_expiry')
+-        # issued_at has no supplied time-format contract. It is not a validity
+-        # substitute. BASE is pinned by configuration, not invented cache metadata.
+-        return token,None
+-
+-    def _token(self):
+-        if self.cache_mode=='legacy_readonly':return self._legacy_token()
+-        if self.token:return self.token,None
+-        if self.cache is None:raise KISError('kis_token_cache_required')
+-        # One issuance owner; lock file is permanent. Never unlink an active lock.
+-        fd=secure_open(str(self.cache)+'.lock',os.O_RDWR|os.O_CREAT)
+-        try:
+-            try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-            except BlockingIOError:raise KISError('kis_token_acquisition_busy') from None
+-            cached=None
+-            try:
+-                cf=secure_open(self.cache,os.O_RDONLY)
+-                with os.fdopen(cf) as f:cached=json.loads(f.read(16385))
+-            except FileNotFoundError:pass
+-            except (ValueError,TypeError):raise KISError('kis_token_cache_invalid') from None
+-            if cached:
+-                if cached.get('base_url')!=BASE:raise KISError('kis_token_cache_identity_invalid')
+-                if instant(cached['expires_at'])>instant(self.clock())+timedelta(seconds=60):
+-                    self.token=cached['access_token'];return self.token,None
+-            response=self._send('POST',TOKEN_PATH,{'Content-Type':'application/json'},json.dumps({
+-                'grant_type':'client_credentials','appkey':self.key,'appsecret':self.secret}).encode())
+-            if response.get('status')==429:return None,{'status':429,'retry_after':response.get('retry_after')}
+-            if response.get('status')!=200:raise KISError('kis_token_acquisition_failed')
+-            try:
+-                data=json.loads(response['body'])
+-                if data.get('msg_cd') in RATE_CODES:
+-                    return None,{'status':429,'retry_after':None,'rate_origin':'kis_business_rate_limit','original_response_status':200}
+-                seconds=int(data['expires_in']);token=data['access_token']
+-                if not isinstance(token,str) or not token or not 60<seconds<=86400:raise ValueError()
+-                payload={'base_url':BASE,'expires_at':(instant(self.clock())+timedelta(seconds=seconds)).isoformat(),'access_token':token}
+-            except Exception:raise KISError('kis_token_response_invalid') from None
+-            # Locked in-place cache is only authentication state, never analysis DB.
+-            cf=secure_open(self.cache,os.O_WRONLY|os.O_CREAT)
+-            os.ftruncate(cf,0)
+-            with os.fdopen(cf,'w') as f:
+-                json.dump(payload,f);f.flush();os.fsync(f.fileno())
+-            self.token=token;return token,None
+-        finally:os.close(fd)
+-
+-    def fetch(self,url,headers=None):
+-        path=validate_url(url)
+-        if self.failed:raise KISError(self.failed)
+-        try:
+-            token,limited=self._token()
+-            if limited:return limited
+-            response=self._send('GET',url[len(BASE):],{'Accept':'application/json','authorization':'Bearer '+token,
+-                'appkey':self.key,'appsecret':self.secret,'tr_id':TR_IDS[path],'custtype':'P'})
+-            status=response.get('status')
+-            if status==429:return {'status':429,'retry_after':response.get('retry_after')}
+-            if status in (401,403):raise KISError('kis_authentication_failed')
+-            if status!=200:raise KISError('kis_quote_http_failed')
+-            try:
+-                body=response['body']
+-                if not isinstance(body,bytes) or len(body)>2_000_000:raise ValueError()
+-                data=json.loads(body)
+-            except Exception:raise KISError('kis_quote_document_invalid') from None
+-            if data.get('rt_cd')!='0':
+-                if data.get('msg_cd') in RATE_CODES:
+-                    return {'status':429,'retry_after':None,'rate_origin':'kis_business_rate_limit','original_response_status':200}
+-                raise KISError('kis_business_failure')
+-            if any(str(v).encode() in body for v in (self.key,self.secret,token) if v):
+-                raise KISError('kis_quote_contains_auth_material')
+-            return {'status':200,'body':body}
+-        except KISError as exc:
+-            self.failed=str(exc);raise
+-        except Exception:
+-            self.failed='kis_transport_failed';raise KISError(self.failed) from None
+--- a/terminal/price_observations.py
++++ /dev/null
+@@ -1,11 +0,0 @@
+-"""Observation ordering, without inventing provider timestamp precision."""
+-from .domain import instant
+-
+-
+-def observation_time(source, row):
+-    if source.get('provider') == 'kis_daily' and source.get('precision') == 'date':
+-        if row.get('at') is not None or source.get('provider_at') is not None:
+-            raise ValueError('date_precision_conflict')
+-        # A calendar completion boundary, explicitly NOT a provider timestamp.
+-        return instant(row['session_close_at'])
+-    return instant(row['at'])
+--- a/terminal/price_reference.py
++++ b/terminal/price_reference.py
+@@ -27,9 +27,8 @@
+     value = observations[-1].get("close") if isinstance(observations, list) and observations and isinstance(observations[-1], dict) else None
+     if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+         return dict(result, reason="analysis_price_missing")
+-    # KIS has no verified company-name mapping here; show the original symbol.
+-    # Yahoo names still come only from the preserved matching provider response.
+-    response = raw.get("provider_response") if source.get('provider')!='kis_daily' else None
++    # Provider name comes from the preserved response, not an arbitrary record label.
++    response = raw.get("provider_response")
+     chart = response.get("chart") if isinstance(response, dict) else None
+     rows = chart.get("result") if isinstance(chart, dict) else None
+     meta = rows[0].get("meta") if isinstance(rows, list) and len(rows) == 1 and isinstance(rows[0], dict) else None
+--- a/terminal/producer.py
++++ b/terminal/producer.py
+@@ -7,7 +7,6 @@
+ from .domain import SCHEMA, identity, instant
+ from .events import issue_records
+ from .news_entities import attach
+-from .price_observations import observation_time
+ 
+ 
+ def technical(values):
+@@ -40,9 +39,9 @@
+             if not isinstance(observations,list) or not all(isinstance(x,dict) for x in observations):observations=[]
+             invalid=None
+             try:
+-                if any(observation_time(source,x) > instant(completed) for x in observations):
++                if any(not x.get("at") or instant(x["at"]) > instant(completed) for x in observations):
+                     invalid="future_or_undated_technical_observation"
+-                elif any(observation_time(source,a) >= observation_time(source,b) for a,b in zip(observations,observations[1:])):
++                elif any(instant(a["at"]) >= instant(b["at"]) for a,b in zip(observations,observations[1:])):
+                     invalid="technical_observation_order"
+             except (TypeError,ValueError,KeyError):
+                 invalid="technical_observation_time_invalid"
+--- a/terminal/provider_throttle.py
++++ b/terminal/provider_throttle.py
+@@ -63,8 +63,6 @@
+         response=self.fetcher(url,headers)
+         if response['status']==429:
+             evidence=receipt(host,self.clock(),response.get('retry_after'),self.run_id)
+-            if response.get('rate_origin')=='kis_business_rate_limit':
+-                evidence.update(rate_origin='kis_business_rate_limit',original_response_status=200)
+             # Persist before returning failure/allowing any later request. Storage
+             # failure propagates; a run cannot silently forget a provider's stop.
+             analysis_store.save_provider_cooldown(self.path,evidence)
+--- a/terminal/qualification.py
++++ b/terminal/qualification.py
+@@ -7,7 +7,6 @@
+ from .policy import source_validity
+ from .producer import produce
+ from zoneinfo import ZoneInfo
+-from .price_observations import observation_time
+ 
+ VERSION = "research-qualification-v1"
+ 
+@@ -31,9 +30,6 @@
+         reasons=[];metrics=[]
+         if not prices:reasons.append("price_evidence_missing")
+         for source in prices:
+-            if source.get('provider')=='kis_daily':
+-                from .kis_prices import verify_source
+-                if not verify_source(source,time_policy or policy):reasons.append('kis_normalization_mismatch')
+             if source.get("integrity_error") or source.get("raw_hash")!=identity(source["raw"]):reasons.append("source_hash_mismatch")
+             if source.get("market")!=record.get("market") or source.get("symbol")!=record.get("symbol") or not source.get("symbol"):
+                 reasons.append("price_ownership_conflict")
+@@ -45,7 +41,7 @@
+             if not policy_ok or len(obs)<(max(6,int(rules["minimum_observations"])) if policy_ok else 6) or len(obs)>64:
+                 quality.append("price_history_insufficient")
+             try:
+-                times=[observation_time(source,o) for o in obs]
++                times=[instant(o["at"]) for o in obs]
+                 if source.get("precision")=="timestamp" and (not times or instant(source.get("provider_at"))!=times[-1]):
+                     quality.append("provider_observation_time_conflict")
+                 if any(t>instant(envelope["completed_at"]) for t in times) or any(a>=b for a,b in zip(times,times[1:])):
+--- a/terminal/research_price_plan.py
++++ b/terminal/research_price_plan.py
+@@ -5,7 +5,6 @@
+ from zoneinfo import ZoneInfo
+ from .domain import identity, instant
+ from .policy import source_validity
+-from .price_observations import observation_time
+ 
+ VERSION = 'research-close-low20-2r-v1'
+ RULE = {'version':VERSION,'lookback_sessions':20,'reward_risk_multiple':2,
+@@ -63,7 +62,7 @@
+         if len(rows)>64:return unavailable('research_history_limit')
+         days=[];values=[];times=[]
+         for row in rows:
+-            day=row['trading_day'];at=observation_time(s,row);session=by_day.get(day)
++            day=row['trading_day'];at=instant(row['at']);session=by_day.get(day)
+             if not session:return unavailable('research_session_missing')
+             if instant(session['close'])+timedelta(seconds=grace)>cutoff or at>cutoff:
+                 return unavailable('research_session_incomplete_or_future')
+@@ -79,10 +78,6 @@
+         if days[-20:]!=result['expected_trading_days'] or days[-1]!=s['trading_day']:
+             return unavailable('research_expected_session_missing')
+         # A known split inside the window makes close-basis comparability uncertain.
+-        if s.get('provider')=='kis_daily':
+-            # Retaining provider action fields does not prove complete coverage or
+-            # code semantics. No fabricated empty Yahoo splits or research levels.
+-            return unavailable('research_corporate_action_unverified')
+         data=raw.get('provider_response',{}).get('chart',{}).get('result',[{}])[0]
+         splits=data.get('events',{}).get('splits',{})
+         start=instant(by_day[days[-20:][0]].get('open') or rows[-20]['at']).timestamp()
+--- a/tests_terminal/browser.mjs
++++ b/tests_terminal/browser.mjs
+@@ -12,8 +12,6 @@
+ const news=process.env.PT_NEWS_FIXTURE?JSON.parse(await fs.readFile(path.join(process.env.PT_NEWS_FIXTURE,'news.json'),'utf8')):null;
+ const priceRecovery=process.argv.includes('--price-recovery');
+ const visibility=process.argv.includes('--visibility');
+-const kisOnly=process.argv.includes('--kis-only');
+-if(kisOnly&&(!fixture.synthetic||!fixture.current||!fixture.details))throw Error('Generate build_kis_fixture first');
+ const researchPlan=visibility||process.argv.includes('--research-plan');
+ if(visibility&&!fixture.visibility_scenarios)throw Error('Regenerate visibility fixture');
+ if(researchPlan&&!fixture.research_scenarios)throw Error('Generate research plan fixture first');
+@@ -28,7 +26,7 @@
+ const output=path.resolve(process.argv[2]);await fs.mkdir(output,{recursive:true});
+ const profile=await fs.mkdtemp(path.join(output,'profile-'));
+ const child=spawn(process.env.EVIDENCE_CHROME,['--headless=new','--remote-debugging-pipe','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-component-update','--disable-sync','--disable-extensions','--disable-breakpad','--disable-crash-reporter','--disable-features=MediaRouter,OptimizationHints','--host-resolver-rules=MAP * ~NOTFOUND','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe','pipe','pipe']});
+-let counter=0,buffer='',session,stderr='',packet=kisOnly?fixture.current:fixture.overview,apiFailure=false;
++let counter=0,buffer='',session,stderr='',packet=fixture.overview,apiFailure=false;
+ const pending=new Map(),checks=[],errors=[],requests=[],geometry=[];
+ function rejectAll(e){for(const p of pending.values()){clearTimeout(p.timer);p.reject(e);}pending.clear();}
+ child.on('error',rejectAll);child.stdio[3].on('error',rejectAll);child.stderr.on('data',b=>stderr+=b.toString());child.on('exit',(c,s)=>rejectAll(Error(`Browser exited ${c}/${s}: ${stderr.slice(-600)}`)));
+@@ -38,7 +36,7 @@
+   else if(u.pathname.endsWith('/paper-trader/')){type='text/html';body=await fs.readFile(path.join(root,'terminal/assets/index.html'));}
+   else if(u.pathname.includes('/assets/')){const name=path.basename(u.pathname);if(!['tokens.css','app.js','components.js','views.js','paper-simulation.js','paper-repeat.js'].includes(name))throw Error('Unknown asset');type=name.endsWith('.css')?'text/css':'text/javascript';body=await fs.readFile(path.join(root,'terminal/assets',name));}
+   else if(u.pathname.endsWith('/api/overview')){body=JSON.stringify(packet);if(apiFailure)code=503;}
+-  else if(u.pathname.includes('/api/evidence/')){const id=decodeURIComponent(u.pathname.split('/').pop());const r=(kisOnly?fixture.details.find(r=>r.record_id===id):null)||(packet===news?.overview?news.evidence[id]:packet===news?.ambiguous_overview?news.ambiguous_evidence[id]:null)||(id===autonomy?.detail.record_id?autonomy.detail:null)||(id===fixture.event_detail?.record_id?fixture.event_detail:null)||(packet===fixture.expired?fixture.expired_evidence:packet===fixture.overview?fixture.evidence:{})[id]||Object.values(packet.scopes).flatMap(g=>g.records).find(r=>r.record_id===id);body=JSON.stringify(r||{error:'not_found'});if(!r)code=404;}
++  else if(u.pathname.includes('/api/evidence/')){const id=decodeURIComponent(u.pathname.split('/').pop());const r=(packet===news?.overview?news.evidence[id]:packet===news?.ambiguous_overview?news.ambiguous_evidence[id]:null)||(id===autonomy?.detail.record_id?autonomy.detail:null)||(id===fixture.event_detail?.record_id?fixture.event_detail:null)||(packet===fixture.expired?fixture.expired_evidence:packet===fixture.overview?fixture.evidence:{})[id]||Object.values(packet.scopes).flatMap(g=>g.records).find(r=>r.record_id===id);body=JSON.stringify(r||{error:'not_found'});if(!r)code=404;}
+   else if(u.pathname.includes('/api/history/'))body=JSON.stringify(u.searchParams.has('cursor')?fixture.history_next:fixture.history_page);
+   else if(u.pathname.endsWith('/api/performance'))body=JSON.stringify(performancePacket);
+   else if(u.pathname.endsWith('/api/operations'))body=JSON.stringify(fixture.operations);
+@@ -58,7 +56,7 @@
+ try{
+  const target=await send('Target.createTarget',{url:'about:blank'},null);session=(await send('Target.attachToTarget',{targetId:target.targetId,flatten:true},null)).sessionId;
+  await send('Page.enable');await send('Runtime.enable');await send('Fetch.enable',{patterns:[{urlPattern:'*'}]});
+- if(!autonomyOnly&&!newsOnly&&!recommendationsOnly&&!kisOnly){
++ if(!autonomyOnly&&!newsOnly&&!recommendationsOnly){
+  for(const [width,height] of [[1280,800],[1440,900],[1920,1080],[390,844]]){
+   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});packet=fixture.overview;apiFailure=false;
+   for(const route of ['overview','evidence','performance','operations'])await check(`${width}-${route}`,async()=>{await navigate(route);await measure(`${width}-${route}`);await capture(`${width}-${route}`);});
+@@ -257,28 +255,6 @@
+    });
+   }
+  }
+- if(kisOnly){
+-  for(const width of [1440,390]){
+-   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390});
+-   for(const state of ['current','failed_last_good','zero'])await check(`${width}-kis-${state}`,async()=>{
+-    packet=fixture[state];await navigate();await measure(`${width}-kis-${state}`);
+-    assert.ok(await page(()=>!!document.querySelector('.recommendation-summary')));
+-    const text=await page(()=>document.querySelector('#screen').innerText);
+-    if(state==='zero'){assert.ok(text.includes('조건 충족 0건'));assert.ok(!text.includes('125 KRW'));}
+-    else {assert.ok(text.includes('005930.KS')&&text.includes('NVDA'));assert.ok(text.includes('기업행위·종가 비교 가능 여부 미확인'));}
+-    await capture(`${width}-kis-${state}`);
+-   });
+-   for(const r of fixture.details)await check(`${width}-kis-detail-${r.symbol}`,async()=>{
+-    packet=fixture.current;await navigate('evidence/'+r.record_id+'?from='+encodeURIComponent('evidence?scope=recommendations'));
+-    await page(()=>{for(const d of document.querySelectorAll('#screen details'))d.open=true;});
+-    const text=await page(()=>document.querySelector('#screen').innerText);
+-    for(const expected of ['2026-09-09 거래일','연구 목표가','연구 손절가','기업행위·종가 비교 가능 여부 미확인','공급자 원래 시각','미제공','가격 출처'])assert.ok(text.includes(expected),expected);
+-    await measure(`${width}-kis-detail-${r.symbol}`);await capture(`${width}-kis-detail-${r.symbol}`);
+-    await page(()=>document.querySelector('#screen a.back').click());await wait(()=>!!document.querySelector('#filters'));
+-    assert.equal(await page(()=>document.querySelector('[name=scope]').value),'recommendations');
+-   });
+-  }
+- }
+  await check('no-runtime-errors',()=>assert.deepEqual(errors,[]));
+ }catch(e){checks.push({name:'browser-environment',status:'blocked',error:e.message});}
+ finally{try{await send('Browser.close',{},null);}catch{}if(child.exitCode===null)child.kill();const report={status:checks.every(c=>c.status==='pass')?'passed':'not_passed',checks,geometry,errors,requests,stderr,synthetic_only:true,production_verified:false,zoom_note:'640 CSS px / deviceScaleFactor 2 approximates 1280px at 200%; operator must additionally inspect native browser zoom.'};await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));process.exitCode=report.status==='passed'?0:1;}
+--- a/tests_terminal/build_kis_fixture.py
++++ /dev/null
+@@ -1,27 +0,0 @@
+-"""Offline operator fixture: real KIS-shaped input -> analysis -> stored read model."""
+-import json
+-import sys
+-from pathlib import Path
+-from terminal import service,query
+-from tests_terminal.test_kis_prices import KISPrices,NOW,response
+-
+-
+-def main():
+-    out=Path(sys.argv[1]).resolve()
+-    workspace=Path(__file__).resolve().parents[2]
+-    if not out.is_relative_to(workspace/'artifacts'):raise ValueError('fixture_output_must_be_workspace_artifact')
+-    out.mkdir(parents=True,exist_ok=False)
+-    test=KISPrices();test.setUp()
+-    try:
+-        test.publish(test.collect());current=query.overview(test.r,NOW)
+-        details=[query.evidence(test.r,r['record_id'],NOW) for r in current['scopes']['recommendations']['records']]
+-        test.publish(test.collect(run='failed',sender=lambda *_:{'status':401}))
+-        failed=query.overview(test.r,NOW)
+-        test.publish(test.collect({s:response(s,True) for s in ('005930.KS','NVDA')},run='zero'))
+-        zero=query.overview(test.r,NOW)
+-        payload={'synthetic':True,'as_of':NOW,'current':current,'details':details,'failed_last_good':failed,'zero':zero}
+-        (out/'fixture.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
+-    finally:test.doCleanups()
+-
+-
+-if __name__=='__main__':main()
+--- a/tests_terminal/test_kis_compat.py
++++ /dev/null
+@@ -1,182 +0,0 @@
+-"""Only synthetic credential/cache files and injected quote IO; no real host files."""
+-import copy
+-import json
+-import os
+-import traceback
+-import unittest
+-from datetime import datetime,timedelta
+-from pathlib import Path
+-from unittest.mock import patch
+-from terminal import acquisition,service,query,session_calendar
+-from terminal.domain import instant
+-from terminal.ingestion import normalize
+-from terminal.producer import produce
+-from terminal.kis_credentials import parse_credentials,read_private
+-from terminal.kis_transport import Client,KISError,BASE,TOKEN_PATH
+-from terminal import kis_prices as kp
+-from terminal.policy import source_validity
+-from tests_terminal.test_kis_prices import fixture,calendar,env,response,NOW
+-from tests_terminal.support import temporary
+-
+-
+-class KISCompatibility(unittest.TestCase):
+-    def setUp(self):
+-        self.tmp=temporary();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
+-        self.cache=self.root/'synthetic-cache.json';self.credentials=self.root/'synthetic-credentials'
+-        self.write_cache()
+-        self.e=env();self.e.update(KIS_TOKEN_CACHE_MODE='legacy_readonly',KIS_TOKEN_CACHE=str(self.cache),KIS_ENABLE_READONLY='true')
+-        self.e.pop('KIS_ACCESS_TOKEN')
+-        self.p,self.m=fixture(('005930.KS',));packet=session_calendar.generate(self.p,'compat',NOW,calendar)
+-        self.policy=session_calendar.evaluation_policy(self.p,packet,'compat',NOW,True)
+-        self.req=kp.request(self.m['price_sources'][0],self.policy,NOW)
+-        self.calls=[]
+-
+-    def write_cache(self,**changes):
+-        data={'access_token':'synthetic-cached-token','expires_at_epoch':instant(NOW).timestamp()+3600,'issued_at':'original format not interpreted'}
+-        data.update(changes);self.cache.write_text(json.dumps(data));self.cache.chmod(0o600)
+-
+-    def sender(self,method,url,headers,body):
+-        self.calls.append((method,url,headers))
+-        return {'status':200,'body':json.dumps(response('005930.KS')).encode()}
+-
+-    def client(self,**options):return Client(env=self.e,sender=self.sender,clock=lambda:NOW,**options)
+-
+-    def test_legacy_reuses_reads_rotation_and_never_writes_or_posts(self):
+-        before=self.cache.read_bytes();mtime=self.cache.stat().st_mtime_ns;names=set(self.root.iterdir())
+-        c=self.client(sleeper=lambda _:None);c.fetch(self.req['url'])
+-        self.assertEqual(before,self.cache.read_bytes());self.assertEqual(mtime,self.cache.stat().st_mtime_ns)
+-        self.assertEqual(names,set(self.root.iterdir()))
+-        self.assertEqual(self.calls[-1][2]['authorization'],'Bearer synthetic-cached-token')
+-        self.write_cache(access_token='synthetic-rotated-token')
+-        c.fetch(self.req['url']);self.assertEqual(self.calls[-1][2]['authorization'],'Bearer synthetic-rotated-token')
+-        self.assertEqual([r[0] for r in self.calls],['GET','GET'])
+-        with self.assertRaisesRegex(KISError,'legacy_cache_readonly'):c._send('POST',TOKEN_PATH,{})
+-        self.assertFalse(Path(str(self.cache)+'.lock').exists())
+-
+-    def test_legacy_missing_expired_invalid_and_env_token_never_fall_back(self):
+-        self.e['KIS_ACCESS_TOKEN']='synthetic-bypass-token'
+-        for value in (None,True,'99999999999',float('nan'),float('inf'),instant(NOW).timestamp()+60,instant(NOW).timestamp()-1):
+-            self.write_cache(expires_at_epoch=value)
+-            with self.subTest(expiry_type=type(value).__name__),self.assertRaises(KISError):self.client().fetch(self.req['url'])
+-        self.cache.unlink()
+-        with self.assertRaisesRegex(KISError,'legacy_cache_unavailable'):self.client().fetch(self.req['url'])
+-        self.assertEqual(self.calls,[]);self.assertEqual(list(self.root.iterdir()),[])
+-
+-    def test_private_file_mode_owner_type_symlink_size_and_changed_snapshot(self):
+-        self.cache.chmod(0o644)
+-        with self.assertRaises(ValueError):read_private(self.cache,16384)
+-        self.cache.chmod(0o600)
+-        uid=os.getuid()
+-        with patch('os.getuid',return_value=uid+1),self.assertRaises(ValueError):read_private(self.cache,16384)
+-        link=self.root/'link';link.symlink_to(self.cache)
+-        with self.assertRaises(ValueError):read_private(link,16384)
+-        with self.assertRaises(ValueError):read_private(self.root,16384)
+-        fifo=self.root/'fifo';os.mkfifo(fifo,0o600)
+-        with self.assertRaises(ValueError):read_private(fifo,16384)
+-        self.cache.write_bytes(b'x'*16385)
+-        with self.assertRaises(ValueError):read_private(self.cache,16384)
+-        self.write_cache();original_stat=os.stat
+-        def changed(path,*args,**kwargs):
+-            if str(path)==str(self.cache):self.cache.write_bytes(b'changed')
+-            return original_stat(path,*args,**kwargs)
+-        with patch('os.stat',side_effect=changed),self.assertRaises(ValueError):read_private(self.cache,16384)
+-
+-    def credential_file(self,text):
+-        self.credentials.write_text(text);self.credentials.chmod(0o600)
+-        self.e['KIS_CREDENTIAL_ENV_FILE']=str(self.credentials)
+-
+-    def test_credential_allowlist_no_environment_write_account_or_order_propagation(self):
+-        self.e.pop('KIS_APP_KEY');self.e.pop('KIS_APP_SECRET')
+-        self.credential_file('KIS_APP_KEY="synthetic-key"\nKIS_APP_SECRET=\'synthetic-secret\'\nKIS_ENABLE_READONLY=true\nCANO=synthetic-account\nKIS_ORDER_ENABLED=true\n')
+-        parsed=parse_credentials(self.credentials.read_bytes())
+-        self.assertEqual(set(parsed),{'KIS_APP_KEY','KIS_APP_SECRET','KIS_ENABLE_READONLY'})
+-        before=dict(self.e);body=self.credentials.read_bytes();names=set(self.root.iterdir())
+-        with patch('os.putenv',side_effect=AssertionError('no environment mutation')):
+-            self.client().fetch(self.req['url'])
+-        self.assertEqual(before,self.e);self.assertEqual(body,self.credentials.read_bytes())
+-        self.assertEqual(names,set(self.root.iterdir()))
+-        self.assertNotIn('synthetic-account',json.dumps(self.calls))
+-        self.assertNotIn('KIS_ORDER_ENABLED',json.dumps(self.calls))
+-
+-    def test_false_at_either_boundary_wins_and_true_one_are_equivalent(self):
+-        for process,file in [('true','false'),('1','0'),('false','true'),('0','1')]:
+-            self.e['KIS_ENABLE_READONLY']=process;self.credential_file('KIS_ENABLE_READONLY='+file)
+-            with self.assertRaisesRegex(KISError,'readonly_configuration'):self.client()
+-        for process,file in [('true','1'),('1','true')]:
+-            self.e['KIS_ENABLE_READONLY']=process;self.credential_file('KIS_ENABLE_READONLY='+file)
+-            self.client().fetch(self.req['url'])
+-        self.e.pop('KIS_CREDENTIAL_ENV_FILE');self.e.pop('KIS_ENABLE_READONLY')
+-        with self.assertRaises(KISError):self.client()
+-
+-    def test_legacy_credential_reference_collect_publish_reread_without_secret_storage(self):
+-        self.e.pop('KIS_APP_KEY');self.e.pop('KIS_APP_SECRET')
+-        self.credential_file('KIS_APP_KEY=synthetic-key\nKIS_APP_SECRET=synthetic-secret\nCANO=synthetic-account\n')
+-        before={p:(p.read_bytes(),p.stat().st_mtime_ns) for p in (self.cache,self.credentials)}
+-        a,r=self.root/'a.db',self.root/'r.db';service.initialize(a,r,self.p)
+-        b=acquisition.collect(a,self.m,'legacy',policy=self.p,calendar_loader=calendar,
+-            clock=lambda:NOW,kis_client=self.client(),fetcher=lambda *_:self.fail('unexpected external call'))
+-        service.cycle(a,r,produce(b),policy=self.p,as_of=NOW,isolated=True)
+-        records=query.scope(r,'recommendations',NOW)['records']
+-        self.assertEqual(len(records),1)
+-        self.assertEqual(records[0]['sources'][0]['provider'],'kis_daily')
+-        self.assertEqual(records[0]['price_reference']['source_ref'],self.calls[0][1])
+-        for secret in ('synthetic-key','synthetic-secret','synthetic-cached-token','synthetic-account'):
+-            self.assertNotIn(secret,json.dumps(b));self.assertNotIn(secret,json.dumps(records))
+-            self.assertNotIn(secret.encode(),a.read_bytes());self.assertNotIn(secret.encode(),r.read_bytes())
+-        self.assertEqual(before,{p:(p.read_bytes(),p.stat().st_mtime_ns) for p in before})
+-        self.assertEqual([row[0] for row in self.calls],['GET'])
+-        self.assertFalse(Path(str(self.cache)+'.lock').exists())
+-
+-    def test_credential_syntax_duplicates_conflicts_and_secret_errors(self):
+-        invalid=['KIS_APP_KEY=x\nKIS_APP_KEY=x','export KIS_APP_KEY=secret-value','KIS_APP_KEY=$(secret-value)',
+-                 'KIS_APP_KEY=`secret-value`','KIS_APP_KEY="${secret-value}"','KIS_APP_KEY="secret-value" junk',
+-                 'source secret-value','KIS_APP_KEY=x;secret-value','KIS_APP_KEY="secret\\value"',
+-                 'CANO=x\nCANO=y','KIS_APP_KEY="unclosed']
+-        for text in invalid:
+-            self.credential_file(text)
+-            try:self.client()
+-            except KISError as exc:
+-                self.assertNotIn('secret-value',str(exc));self.assertNotIn('secret-value',traceback.format_exc())
+-            else:self.fail('malformed syntax must fail')
+-        self.credential_file('KIS_APP_KEY=different-key')
+-        with self.assertRaisesRegex(KISError,'configuration_conflict'):self.client()
+-        self.credentials.chmod(0o644)
+-        with self.assertRaisesRegex(KISError,'private_file'):self.client()
+-        self.assertEqual(self.calls,[])
+-
+-    def test_request_snapshot_survives_grace_boundary_and_latest_validity_remains_stale(self):
+-        before='2026-09-09T07:29:59+00:00';after='2026-09-09T07:30:01+00:00';clock=[before]
+-        document=response('005930.KS')
+-        for row in document['output2']:
+-            row['stck_bsop_date']=(datetime.strptime(row['stck_bsop_date'],'%Y%m%d')-timedelta(days=1)).strftime('%Y%m%d')
+-        def send(method,url,*_):
+-            self.calls.append(url);clock[0]=after
+-            return {'status':200,'body':json.dumps(document).encode()}
+-        a,r=self.root/'a.db',self.root/'r.db';service.initialize(a,r,self.p)
+-        c=Client(env=env(),sender=send,clock=lambda:clock[0])
+-        b=acquisition.collect(a,self.m,'boundary',policy=self.p,calendar_loader=calendar,clock=lambda:clock[0],kis_client=c)
+-        s=next(x for x in b['sources'] if x.get('provider')=='kis_daily')
+-        self.assertEqual(s['source_ref'],self.calls[0]);self.assertEqual(s['raw']['request']['url'],self.calls[0])
+-        self.assertEqual(s['raw']['request']['request_at'],before);self.assertEqual(s['collected_at'],after)
+-        self.assertEqual(s['trading_day'],'2026-09-08')
+-        policy=session_calendar.evaluation_policy(self.p,b['calendar_evidence'],'boundary',after,True)
+-        self.assertEqual(source_validity(s,policy,after)['reason'],'not_latest_completed_session')
+-        normalized=next(x for x in normalize(produce(b))['sources'] if x.get('provider')=='kis_daily')
+-        self.assertTrue(kp.verify_source(normalized,policy))
+-        service.cycle(a,r,produce(b),policy=self.p,as_of=after,isolated=True)
+-        self.assertEqual(query.scope(r,'recommendations',after)['records'],[])
+-        self.assertIn('not_latest_completed_session',query.scope(r,'recommendations',after)['last_attempt']['excluded_reasons'])
+-
+-    def test_tampered_requests_and_future_request_time_rejected(self):
+-        for field,value in [('url',self.req['url']+'&CANO=forbidden'),('end_day','2026-09-08'),('tr_id','order'),('request_at','2026-09-10T22:00:00Z')]:
+-            req=copy.deepcopy(self.req);req[field]=value
+-            with self.subTest(field=field),self.assertRaises(ValueError):
+-                kp.parse(json.dumps(response('005930.KS')).encode(),self.m['price_sources'][0],self.policy,NOW,actual_request=req)
+-
+-    def test_old_source_no_request_time_is_not_rewritten(self):
+-        source=kp.parse(json.dumps(response('005930.KS')).encode(),self.m['price_sources'][0],self.policy,NOW)
+-        source['raw']['request'].pop('request_at')
+-        from terminal.domain import identity
+-        source['raw_hash']=identity(source['raw']);source['source_id']=identity({'ref':source['source_ref'],'raw_hash':source['raw_hash']})
+-        before=copy.deepcopy(source)
+-        self.assertTrue(kp.verify_source(source,self.policy));self.assertEqual(source,before)
+--- a/tests_terminal/test_kis_prices.py
++++ /dev/null
+@@ -1,226 +0,0 @@
+-"""CR012: no network/credentials. Real collect/qualification/publication/query."""
+-import copy
+-import hashlib
+-import json
+-import sqlite3
+-import unittest
+-from contextlib import closing
+-from datetime import date,timedelta
+-from pathlib import Path
+-from terminal import acquisition,service,query,analysis_store,session_calendar
+-from terminal import kis_prices as kp
+-from terminal.domain import identity
+-from terminal.producer import produce
+-from terminal.ingestion import normalize
+-from terminal.policy import source_validity
+-from terminal.kis_transport import Client
+-from tests_terminal.support import temporary
+-from tests_terminal.test_autonomy import setup_policy,loader
+-
+-NOW='2026-09-09T22:00:00+00:00'
+-
+-
+-def calendar(name,start,end):
+-    d=loader(name,start,end)
+-    if name=='NASDAQ':
+-        d.update(resolved_id='XNYS',timezone='America/New_York')
+-        for s in d['sessions']:s.update(open=s['trading_day']+'T13:30:00+00:00',close=s['trading_day']+'T20:00:00+00:00')
+-    return d
+-
+-
+-def fixture(symbols=('005930.KS','NVDA')):
+-    p,m,_=setup_policy()
+-    rules=copy.deepcopy(p['calendar_rules']['XKRX'])
+-    rules.update(calendar_id='NASDAQ',resolved_id='XNYS',market='US',timezone='America/New_York')
+-    p['calendar_rules']['NASDAQ']=rules
+-    instruments={s:kp.instrument(s) for s in (*kp.KR,*kp.US)}
+-    for s in kp.US:instruments[s].update(expected_rsym='SYNTHETIC-NAS-'+s,identity_source_ref='synthetic:response-binding')
+-    p['price_contracts']['kis_daily']={'version':kp.VERSION,'source_ref':'docs/kis-quotes.md','usage':'eod_research',
+-        'unit':'price_per_share','price_basis':'kis_original_close','confirmation_grace_seconds':3600,
+-        'max_age_seconds':345600,'allowed_source_prefixes':[kp.BASE+kp.DOMESTIC+'?',kp.BASE+kp.OVERSEAS+'?'],'instruments':instruments}
+-    m['price_sources']=[dict(kp.instrument(s),adapter='kis_daily') for s in symbols]
+-    m['price_limit']=12
+-    m['supplied_sources'][0].update(published_at=NOW,collected_at=NOW)
+-    return p,m
+-
+-
+-def response(symbol,flat=False):
+-    domestic=symbol in kp.KR
+-    meta={'stck_shrn_iscd':symbol[:6]} if domestic else {'rsym':'SYNTHETIC-NAS-'+symbol,'zdiv':'4'}
+-    rows=[]
+-    for i in range(20):
+-        day=(date(2026,9,9)-timedelta(days=19-i)).strftime('%Y%m%d')
+-        close=str(100 if flat else 100+i if i<19 else 125)
+-        row={'stck_bsop_date':day,'stck_clpr':close,'acml_vol':'100000','flng_cls_code':'unknown','prtt_rate':'','mod_yn':''} if domestic else {'xymd':day,'clos':close,'tvol':'100000'}
+-        rows.append(row)
+-    return {'rt_cd':'0','output1':meta,'output2':list(reversed(rows))}
+-
+-
+-def env():
+-    return {'KIS_ENABLE_READONLY':'1','KIS_BASE_URL':kp.BASE,'KIS_APP_KEY':'synthetic-key',
+-        'KIS_APP_SECRET':'synthetic-secret','KIS_ACCESS_TOKEN':'synthetic-token',
+-        'KIS_MIN_REQUEST_INTERVAL_SECONDS':'1','KIS_HTTP_GET_RETRIES':'0','KIS_TOKEN_CACHE_MODE':'managed'}
+-
+-
+-class KISPrices(unittest.TestCase):
+-    def setUp(self):
+-        self.tmp=temporary();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
+-        self.p,self.m=fixture();self.a,self.r=self.root/'a.db',self.root/'r.db'
+-        service.initialize(self.a,self.r,self.p)
+-
+-    def collect(self,documents=None,now=NOW,run='kis',sender=None):
+-        def send(method,url,headers,body):
+-            symbol='005930.KS' if 'FID_INPUT_ISCD=005930' in url else next(s for s in kp.US if 'SYMB='+s+'&' in url)
+-            return {'status':200,'body':json.dumps((documents or {}).get(symbol,response(symbol))).encode()}
+-        client=Client(env=env(),sender=sender or send,clock=lambda:now,sleeper=lambda _:None)
+-        return acquisition.collect(self.a,self.m,run,policy=self.p,clock=lambda:now,
+-            calendar_loader=calendar,kis_client=client,fetcher=lambda *_:self.fail('unexpected external/feed call'))
+-
+-    def publish(self,bundle):
+-        return service.cycle(self.a,self.r,produce(bundle),policy=self.p,as_of=bundle['completed_at'],isolated=True)
+-
+-    def test_twenty_bars_both_markets_atomic_reread_readonly_references(self):
+-        def schema(path):
+-            with closing(sqlite3.connect(path)) as db:return db.execute('SELECT name,sql FROM sqlite_master ORDER BY name').fetchall()
+-        before=(schema(self.a),schema(self.r));b=self.collect();result=self.publish(b)
+-        records=query.scope(self.r,'recommendations',NOW)['records']
+-        self.assertEqual(len(records),2,result)
+-        self.assertEqual({r['market'] for r in records},{'US','KR'})
+-        for r in records:
+-            s=r['sources'][0];ref=r['price_reference']
+-            self.assertEqual(r['assessment']['state'],'eligible')
+-            self.assertEqual(ref['analysis_price'],125);self.assertEqual(ref['trading_day'],'2026-09-09')
+-            self.assertEqual(ref['precision'],'date');self.assertIsNone(ref['provider_at'])
+-            self.assertEqual(s['collected_at'],NOW);self.assertEqual(s['raw_hash'],identity(s['raw']))
+-            self.assertEqual(s['raw']['provider_response_hash'],identity(s['raw']['provider_response']))
+-            self.assertEqual(s['raw']['provider_body_sha256'],hashlib.sha256(s['raw']['provider_body_text'].encode()).hexdigest())
+-            self.assertNotIn('chart',s['raw']['provider_response'])
+-            self.assertEqual(ref['levels_reason'],'research_corporate_action_unverified')
+-            self.assertIsNone(ref['target_price']);self.assertIsNone(ref['stop_price'])
+-            self.assertEqual(query.evidence(self.r,r['record_id'],NOW)['price_reference'],ref)
+-        cid=result['receipts'][0]['candidate_id'];saved=analysis_store.candidate(self.a,cid)
+-        self.assertEqual(saved['records'][0]['price_reference'],records[0]['price_reference'])
+-        self.assertTrue(all(r['reused'] for r in self.publish(b)['receipts']))
+-        self.assertEqual(before,(schema(self.a),schema(self.r)))
+-        self.assertEqual(len(query.scope(self.r,'gainers',NOW)['records']),2)
+-        for path in (self.a,self.r):
+-            for secret in (b'synthetic-key',b'synthetic-secret',b'synthetic-token'):
+-                self.assertNotIn(secret,path.read_bytes())
+-
+-    def test_normal_zero_partial_failure_and_last_good(self):
+-        good=self.collect();self.publish(good);last=query.scope(self.r,'recommendations',NOW)['current']
+-        bad=self.collect(run='auth',sender=lambda *_:{'status':401,'body':b'synthetic-secret'})
+-        self.publish(bad)
+-        group=query.scope(self.r,'recommendations',NOW)
+-        self.assertEqual(group['current'],last);self.assertEqual(group['last_attempt']['outcome'],'failed')
+-        self.assertEqual(bad['collection_errors'][0]['reason'],'kis_authentication_failed')
+-        partial=self.collect({'NVDA':dict(response('NVDA'),output1={'rsym':'WRONG','zdiv':'4'})},run='partial')
+-        self.publish(partial)
+-        self.assertEqual(len(query.scope(self.r,'recommendations',NOW)['records']),1)
+-        zero=self.collect({s:response(s,True) for s in ('005930.KS','NVDA')},run='zero')
+-        self.publish(zero)
+-        group=query.scope(self.r,'recommendations',NOW)
+-        self.assertEqual(group['last_attempt']['outcome'],'zero',group)
+-        self.assertEqual(group['records'],[])
+-
+-    def test_bad_shape_ownership_days_and_prices(self):
+-        effective=session_calendar.evaluation_policy(self.p,self.collect()['calendar_evidence'],'kis',NOW,True)
+-        spec=self.m['price_sources'][0]
+-        mutations=[lambda d:d['output1'].update(stck_shrn_iscd='000660'),
+-            lambda d:d['output1'].update(currency='USD'),
+-            lambda d:d['output2'][0].update(stck_clpr='NaN'),
+-            lambda d:d['output2'][0].update(stck_clpr='0'),
+-            lambda d:d['output2'][0].update(stck_bsop_date='20260910'),
+-            lambda d:d['output2'][0].update(stck_bsop_date=d['output2'][1]['stck_bsop_date']),
+-            lambda d:d['output2'].pop(),lambda d:d['output2'].__setitem__(0,None),
+-            lambda d:d['output2'].reverse() or d['output2'].__setitem__(slice(0,2),list(reversed(d['output2'][:2])))]
+-        for change in mutations:
+-            d=response('005930.KS');change(d)
+-            with self.subTest(change=change),self.assertRaises(ValueError):kp.parse(json.dumps(d).encode(),spec,effective,NOW)
+-        bad=copy.deepcopy(effective);bad['calendars']['XKRX']['sessions']=[s for s in bad['calendars']['XKRX']['sessions'] if s['trading_day']!='2026-09-05']
+-        with self.assertRaises(ValueError):kp.parse(json.dumps(response('005930.KS')).encode(),spec,bad,NOW)
+-        for field,value in [('currency','USD'),('provider_symbol','000660'),('exchange','NASDAQ')]:
+-            with self.subTest(field=field),self.assertRaises(ValueError):kp.request(dict(spec,**{field:value}),effective,NOW)
+-
+-    def test_stale_grace_future_calendar_missing_and_adjusted_basis(self):
+-        b=self.collect();effective=session_calendar.evaluation_policy(self.p,b['calendar_evidence'],'kis',NOW,True)
+-        s=normalize(produce(b))['sources'][-1]
+-        self.assertNotEqual(source_validity(s,effective,'2026-09-11T22:00:00Z')['state'],'fresh')
+-        early=self.collect(now='2026-09-09T06:59:00Z')
+-        self.assertEqual(early['scopes']['recommendations'],'failed')
+-        self.assertEqual(len(early['sources']),1)
+-        no_calendar=copy.deepcopy(effective);no_calendar['calendars']={}
+-        with self.assertRaises(ValueError):kp.request(self.m['price_sources'][0],no_calendar,NOW)
+-        self.p['price_contracts']['kis_daily']['price_basis']='kis_adjusted_close'
+-        self.p['version']='synthetic-adjusted-v1'
+-        publication_policy=__import__('terminal.publication',fromlist=['set_policy'])
+-        publication_policy.set_policy(self.r,self.p['version'],identity(self.p))
+-        b=self.collect(run='adjusted');self.publish(b)
+-        rec=query.scope(self.r,'recommendations',NOW)['records'][0]
+-        self.assertEqual(rec['price_reference']['price_basis'],'kis_adjusted_close')
+-        self.assertIsNone(rec['price_reference']['target_price'])
+-
+-    def test_forged_normalization_not_a_pass_boolean(self):
+-        b=self.collect();price=next(s for s in b['sources'] if s.get('provider')=='kis_daily')
+-        price['raw']['observations'][-1]['close']=126
+-        price['source_id']=identity({'ref':price['source_ref'],'raw':price['raw']})
+-        self.publish(b)
+-        group=query.scope(self.r,'recommendations',NOW)
+-        self.assertEqual(len(group['records']),1)
+-        self.assertIn('kis_normalization_mismatch',group['last_attempt']['excluded_reasons'])
+-
+-    def test_shipped_examples_require_explicit_us_evidence_then_twelve_symbols_work(self):
+-        root=Path(__file__).resolve().parents[1]
+-        p=service.load_policy(root/'configs/kis-eod.example.json')
+-        m=json.loads((root/'configs/kis-acquisition.example.json').read_text())
+-        packet=session_calendar.generate(p,'examples',NOW,calendar)
+-        effective=session_calendar.evaluation_policy(p,packet,'examples',NOW,True)
+-        self.assertEqual(len(m['price_sources']),12)
+-        for spec in m['price_sources']:
+-            if spec['market']=='US':
+-                missing=copy.deepcopy(effective)
+-                missing['price_contracts']['kis_daily']['instruments'][spec['symbol']]['expected_rsym']=None
+-                with self.assertRaisesRegex(ValueError,'identity_evidence_missing'):kp.request(spec,missing,NOW)
+-                self.assertTrue(p['price_contracts']['kis_daily']['instruments'][spec['symbol']]['identity_source_ref'].startswith('docs/kis-rsym-observations.json'))
+-        p['version']='synthetic-shipped-examples-v1'
+-        self.p=p;self.m=m;self.m['synthetic']=True
+-        self.a=self.root/'example-a.db';self.r=self.root/'example-r.db';service.initialize(self.a,self.r,p)
+-        from urllib.parse import urlsplit,parse_qs
+-        def sender(method,url,*_):
+-            params=parse_qs(urlsplit(url).query)
+-            symbol=params['SYMB'][0] if 'SYMB' in params else params['FID_INPUT_ISCD'][0]+'.KS'
+-            document=response(symbol)
+-            if symbol in kp.US:document['output1']['rsym']=p['price_contracts']['kis_daily']['instruments'][symbol]['expected_rsym']
+-            return {'status':200,'body':json.dumps(document).encode()}
+-        b=self.collect(sender=sender);self.publish(b)
+-        self.assertEqual(len(query.scope(self.r,'recommendations',NOW)['records']),12)
+-        self.assertEqual({s['provider'] for s in b['sources']},{'kis_daily'})
+-
+-    def test_date_intraday_policy_raw_precision_and_basis_forgery_fail_closed(self):
+-        b=self.collect();e=normalize(produce(b));s=next(s for s in e['sources'] if s.get('provider')=='kis_daily')
+-        effective=session_calendar.evaluation_policy(self.p,b['calendar_evidence'],'kis',NOW,True)
+-        self.assertEqual(source_validity(dict(s,kind='intraday_price'),effective,NOW)['reason'],'eod_contract_not_intraday')
+-        for change in ({'precision':'timestamp','provider_at':s['session_close_at']},{'currency':'USD'},{'collected_at':'2026-09-09T06:30:00Z'},{'price_basis':'kis_adjusted_close'}):
+-            self.assertFalse(kp.verify_source(dict(s,**change),effective))
+-        bad=response('005930.KS');bad['output2'][0]['currency']='USD'
+-        with self.assertRaisesRegex(ValueError,'basis_conflict'):kp.parse(json.dumps(bad).encode(),self.m['price_sources'][0],effective,NOW)
+-
+-    def test_http_and_business_rate_stop_twelve_cross_cycle_independent_news(self):
+-        self.m['price_sources']=[dict(kp.instrument(s),adapter='kis_daily') for s in (*kp.KR,*kp.US)]
+-        self.m['feeds']=['https://independent.example/rss']
+-        self.m['supplied_sources']=[]
+-        feed=b'<rss><channel><item><title>Synthetic news</title><link>https://independent.example/1</link><pubDate>Wed, 09 Sep 2026 21:00:00 GMT</pubDate></item></channel></rss>'
+-        for index,reply in enumerate(({'status':429,'retry_after':'60'},{'status':200,'body':b'{"rt_cd":"1","msg_cd":"EGW00201","msg1":"synthetic-secret"}'})):
+-            # Isolate each independently initialized database; no cooldown reset.
+-            self.a=self.root/f'rate-{index}.db';self.r=self.root/f'read-{index}.db';service.initialize(self.a,self.r,self.p)
+-            calls=[]
+-            client=Client(env=env(),sender=lambda *args:calls.append(args[0]) or reply,sleeper=lambda _:None)
+-            def get(now,run):return acquisition.collect(self.a,self.m,run,policy=self.p,clock=lambda:now,calendar_loader=calendar,kis_client=client,fetcher=lambda *_:{'status':200,'body':feed})
+-            b=get(NOW,'rate');self.assertEqual(calls,['GET'])
+-            self.assertEqual([x['request_state'] for x in b['collection_errors']],['response_received']+['stopped_this_cycle']*11)
+-            self.publish(b);self.assertEqual(query.scope(self.r,'issues',NOW)['last_attempt']['outcome'],'published')
+-            self.assertEqual(query.scope(self.r,'recommendations',NOW)['last_attempt']['outcome'],'failed')
+-            b=get('2026-09-09T22:00:30Z','wait');self.assertEqual(calls,['GET'])
+-            self.assertTrue(all(x['request_state'] in ('persisted_cooldown','stopped_this_cycle') for x in b['collection_errors']))
+-            self.assertNotIn('synthetic-secret',json.dumps(b))
+-            get('2026-09-10T00:00:00Z','expired');self.assertEqual(calls,['GET','GET'])
+--- a/tests_terminal/test_kis_transport.py
++++ /dev/null
+@@ -1,128 +0,0 @@
+-import fcntl
+-import json
+-import os
+-import traceback
+-import urllib.error
+-import unittest
+-from unittest.mock import patch
+-from pathlib import Path
+-from terminal.kis_transport import Client,KISError,validate_url,NoRedirect,BASE,TOKEN_PATH,ENV_NAMES,send
+-from terminal.kis_prices import request
+-from terminal import session_calendar
+-from tests_terminal.test_kis_prices import fixture,calendar,NOW,env,response
+-from tests_terminal.support import temporary
+-
+-
+-class KISTransport(unittest.TestCase):
+-    def setUp(self):
+-        self.tmp=temporary();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
+-        p,m=fixture();packet=session_calendar.generate(p,'transport',NOW,calendar)
+-        policy=session_calendar.evaluation_policy(p,packet,'transport',NOW,True)
+-        self.url=request(m['price_sources'][0],policy,NOW)['url']
+-        self.reply={'status':200,'body':json.dumps(response('005930.KS')).encode()}
+-
+-    def test_exact_capabilities_no_account_environment_or_redirects(self):
+-        calls=[]
+-        class LimitedEnv:
+-            def get(inner,key):
+-                self.assertIn(key,ENV_NAMES);return env().get(key)
+-        c=Client(env=LimitedEnv(),sender=lambda *args:calls.append(args[0:2]) or self.reply)
+-        self.assertEqual(c.fetch(self.url)['status'],200)
+-        for url in (self.url.replace(':9443',':443'),self.url.replace('openapi.','evil.'),
+-                    BASE+'/uapi/domestic-stock/v1/trading/order-cash',self.url+'&CANO=forbidden',
+-                    self.url.replace('https://','http://'),self.url+'#fragment'):
+-            with self.assertRaisesRegex(KISError,'kis_'):c.fetch(url)
+-        with self.assertRaises(KISError):c._send('POST','/uapi/domestic-stock/v1/trading/order-cash',{})
+-        with self.assertRaises(KISError):c._send('GET',TOKEN_PATH,{})
+-        self.assertEqual(len(calls),1)
+-        self.assertIsNone(NoRedirect().redirect_request(None,None,302,'',{},'https://evil.example'))
+-
+-    def test_auth_http_business_failures_no_refresh_and_no_secret_text(self):
+-        replies=[{'status':401,'body':b'synthetic-secret'}, {'status':403}, {'status':500},
+-                 {'status':200,'body':b'{"rt_cd":"1","msg_cd":"OTHER","msg1":"synthetic-secret"}'},
+-                 {'status':200,'body':b'synthetic-secret'}]
+-        for reply in replies:
+-            calls=[];c=Client(env=env(),sender=lambda *args:calls.append(args[0]) or reply)
+-            try:c.fetch(self.url)
+-            except KISError:
+-                self.assertNotIn('synthetic-secret',traceback.format_exc())
+-            else:self.fail('must fail')
+-            with self.assertRaises(KISError):c.fetch(self.url)
+-            self.assertEqual(calls,['GET'])
+-        def broken(*_):raise RuntimeError('synthetic-secret headers token')
+-        try:Client(env=env(),sender=broken).fetch(self.url)
+-        except KISError:self.assertNotIn('synthetic-secret',traceback.format_exc())
+-
+-    def test_http_business_rate_and_retry_after_preserved_without_body(self):
+-        for reply in ({'status':429,'retry_after':'60','body':b'synthetic-secret'},
+-                      {'status':200,'body':b'{"rt_cd":"1","msg_cd":"EGW00201","msg1":"synthetic-secret"}'}):
+-            c=Client(env=env(),sender=lambda *_:reply)
+-            result=c.fetch(self.url)
+-            self.assertEqual(result['status'],429);self.assertNotIn('synthetic-secret',json.dumps(result))
+-        self.assertEqual(result['original_response_status'],200)
+-
+-    def test_token_cache_single_issuance_reuse_expiry_lock_and_spacing(self):
+-        e=env();e.pop('KIS_ACCESS_TOKEN');cache=self.root/'token.json';e['KIS_TOKEN_CACHE']=str(cache)
+-        calls=[];slept=[]
+-        def sender(method,url,headers,body):
+-            calls.append((method,url))
+-            if method=='POST':
+-                self.assertEqual(url,BASE+TOKEN_PATH)
+-                self.assertEqual(set(json.loads(body)),{'grant_type','appkey','appsecret'})
+-                return {'status':200,'body':b'{"access_token":"synthetic-new-token","expires_in":86400}'}
+-            return self.reply
+-        c=Client(env=e,sender=sender,clock=lambda:NOW,monotonic=lambda:1,sleeper=slept.append)
+-        c.fetch(self.url);c.fetch(self.url)
+-        self.assertEqual([m for m,u in calls],['POST','GET','GET']);self.assertEqual(slept,[1,1])
+-        self.assertEqual(cache.stat().st_mode&0o777,0o600)
+-        Client(env=e,sender=sender,clock=lambda:NOW).fetch(self.url)
+-        self.assertEqual([m for m,u in calls],['POST','GET','GET','GET'])
+-        fd=os.open(str(cache)+'.lock',os.O_RDWR)
+-        try:
+-            fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-            with self.assertRaisesRegex(KISError,'busy'):Client(env=e,sender=sender,clock=lambda:NOW).fetch(self.url)
+-        finally:os.close(fd)
+-        self.assertTrue(Path(str(cache)+'.lock').exists())
+-        Client(env=e,sender=sender,clock=lambda:'2026-09-11T22:00:00Z').fetch(self.url)
+-        self.assertEqual([m for m,u in calls].count('POST'),2)
+-
+-    def test_token_failure_rate_bad_permissions_and_symlink_never_request_again(self):
+-        e=env();e.pop('KIS_ACCESS_TOKEN');cache=self.root/'token.json';e['KIS_TOKEN_CACHE']=str(cache)
+-        calls=[]
+-        c=Client(env=e,sender=lambda *args:calls.append(args[0]) or {'status':401})
+-        for _ in range(2):
+-            with self.assertRaisesRegex(KISError,'token_acquisition_failed'):c.fetch(self.url)
+-        self.assertEqual(calls,['POST'])
+-        r=Client(env=e,sender=lambda *_:{'status':429,'retry_after':'120'}).fetch(self.url)
+-        self.assertEqual(r,{'status':429,'retry_after':'120'})
+-        cache.write_text('unsafe-cache');cache.chmod(0o644)
+-        with self.assertRaises(KISError):Client(env=e,sender=lambda *_:self.fail('must not send')).fetch(self.url)
+-        self.assertEqual(cache.read_text(),'unsafe-cache')
+-        cache.unlink();other=self.root/'other';other.write_text('preserved');cache.symlink_to(other)
+-        with self.assertRaises(KISError):Client(env=e,sender=lambda *_:self.fail('must not send')).fetch(self.url)
+-        self.assertEqual(other.read_text(),'preserved')
+-
+-    def test_explicit_configuration_never_defaults_enabled_or_retries(self):
+-        for key,value in [('KIS_ENABLE_READONLY',None),('KIS_HTTP_GET_RETRIES','1'),
+-                          ('KIS_MIN_REQUEST_INTERVAL_SECONDS','0'),('KIS_BASE_URL','https://other.example')]:
+-            e=env();e[key]=value
+-            with self.assertRaises(KISError):Client(env=e)
+-
+-    def test_success_quote_echoing_auth_material_is_never_returned(self):
+-        data=response('005930.KS');data['unexpected']='synthetic-secret'
+-        c=Client(env=env(),sender=lambda *_:{'status':200,'body':json.dumps(data).encode()})
+-        with self.assertRaisesRegex(KISError,'contains_auth_material'):c.fetch(self.url)
+-
+-    def test_low_level_transport_also_refuses_other_routes_and_never_reads_error_body(self):
+-        with patch('urllib.request.build_opener',side_effect=AssertionError('network must not start')):
+-            for method,url in [('POST',BASE+'/orders'),('GET',BASE+TOKEN_PATH),('DELETE',self.url),('POST','https://evil.example/oauth2/tokenP')]:
+-                with self.assertRaises(KISError):send(method,url,{},None)
+-        class ErrorBody:
+-            def read(inner,*_):self.fail('error body must not be read')
+-            def close(inner):pass
+-        error=urllib.error.HTTPError(self.url,429,'synthetic-secret',{'Retry-After':'90'},ErrorBody())
+-        class Opener:
+-            def open(inner,*args,**kwargs):raise error
+-        with patch('urllib.request.build_opener',return_value=Opener()):
+-            result=send('GET',self.url,{},None)
+-        self.assertEqual(result,{'status':429,'retry_after':'90'})
+--- a/tests_terminal/test_kis_ui.mjs
++++ /dev/null
+@@ -1,29 +0,0 @@
+-import {test} from 'node:test';
+-import assert from 'node:assert/strict';
+-import fs from 'node:fs';
+-import path from 'node:path';
+-import {overview,browse,detail} from '../terminal/assets/views.js';
+-const root=process.env.PT_KIS_FIXTURE;
+-if(!root)throw Error('Generate build_kis_fixture in a new isolated folder first');
+-const f=JSON.parse(fs.readFileSync(path.join(root,'fixture.json'),'utf8'));
+-const text=s=>s.replace(/<[^>]*>/g,'');
+-test('KIS actual stored references render date-only original and unknown corporate actions',()=>{
+-  assert.equal(f.synthetic,true);
+-  for(const r of f.details){
+-    const html=detail(r),visible=text(html);
+-    for(const expected of [r.symbol,'125 '+r.price_reference.currency,'2026-09-09 거래일','기업행위·종가 비교 가능 여부 미확인','연구 목표가','연구 손절가','가격 출처','공급자 원래 시각미제공','반대 근거',r.price_reference.raw_hash])assert.ok(visible.includes(expected),expected);
+-    assert.ok(html.includes('openapi.koreainvestment.com:9443'));
+-    assert.equal(r.price_reference.provider_at,null);
+-    assert.equal(r.price_reference.target_price,null);
+-    assert.equal(r.price_reference.stop_price,null);
+-  }
+-  for(const html of [overview(f.current),browse(f.current,{scope:'recommendations'})]){
+-    for(const expected of ['NVDA','005930.KS','분석가격','기업행위·종가 비교 가능 여부 미확인'])assert.ok(text(html).includes(expected),expected);
+-  }
+-});
+-test('KIS normal zero and failure with retained prices remain distinct',()=>{
+-  assert.match(overview(f.zero),/조건 충족 0건/);
+-  assert.doesNotMatch(text(overview(f.zero)),/125 KRW|125 USD/);
+-  assert.ok(text(overview(f.failed_last_good)).includes('125 KRW'));
+-  assert.equal(f.failed_last_good.scopes.recommendations.last_attempt.outcome,'failed');
+-});

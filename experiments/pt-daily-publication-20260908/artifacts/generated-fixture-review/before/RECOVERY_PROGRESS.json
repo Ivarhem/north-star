@@ -1,0 +1,65 @@
+{
+  "phase": "implementation_complete",
+  "updated_at": "2026-09-09T00:17:58.253533+00:00",
+  "review": "pt_recovery_article_publication_20260909_01",
+  "summary": "기본 기사24시간 정책·기록별 subset·미확인 가격 분리·저장/조회/UI 만료 연결 로컬 완료. 고유Python103·Node36·보호/HTTP/asset/patch 검증 통과. 운영 복구는 operator 자연 유효기사 게시 관측 전.",
+  "completed": [
+    "실제 기본 config -> 생산 파일 -> 재조회 -> core/CLI -> subset 조회 -> 실제 renderer 연결",
+    "각 기록의 모든 기사 판정; 미확인/만료/미래/가격전용/상충 제외, 부분 이력 보존",
+    "가격 독립 검증과 미확인 수치/가설 분리; 조회 중 가격·기사 만료 재검증",
+    "정상0·전부제외·정책미확인 분리, 원자성/멱등성/last-good/원래 identity 유지",
+    "추천/급등주 필수 보호 및 이전 writer 구현 불변",
+    "기준290/후보298 누적36개 patch 적용·역적용 hash 검증"
+  ],
+  "validation": {
+    "unique_python_passed": 103,
+    "article_final_passed": 8,
+    "node_passed": 36,
+    "http_asset_ui": "passed",
+    "patch_and_python312_grammar": "passed",
+    "known_111_failure": "직전 operator 기준/후보 동일1실패 증거 보존; 이번 broad 재실행 없음",
+    "browser": "현재31검사 harness 제공; worker 미실행/operator 대기"
+  },
+  "remaining_problems": [
+    "실제 운영 거래 calendar/기본 가격 age 계약 부재; 미확인 가격은 제한 유지",
+    "Ubuntu3.12 runtime/실제 브라우저 독립QA 및 배포 대기",
+    "자연 회차의 비어 있지 않은 현재 유효 기사 subset 미관측",
+    "운영 writer receipt 권한/성능·context 실제 시간초과 개선 및 지속 last-good 미관측"
+  ],
+  "operations": {
+    "independent_qa": "pending_operator",
+    "recovery_deployment": "not_performed",
+    "recovery_natural_run": "not_observed",
+    "economic_success": "not_claimed",
+    "release_ready": false
+  },
+  "previous_review": {
+    "review": "pt_recovery_writer_guard_fix_20260909_01",
+    "phase": "implementation_complete",
+    "cumulative_changed_files": 28,
+    "candidate_source_files": 294,
+    "delta_from_prior_qa": 13,
+    "release_ready": false,
+    "remaining": [
+      "독립QA/브라우저 재검증",
+      "복구배포·자연실행 관측"
+    ],
+    "artifact_refs": [
+      "artifacts/writer-guard-review/IMPLEMENTATION.md",
+      "artifacts/writer-guard-review/results.json",
+      "artifacts/writer-guard-review/OPERATOR.md",
+      "artifacts/writer-guard-review/delta-manifest.json"
+    ]
+  },
+  "previous_review_evidence": "artifacts/article-publication-review/RECOVERY_PROGRESS.json",
+  "next_modularization": "운영 회차 검증 후 API경계3b -> research loop -> 추천/저장 분리; 현재 미착수",
+  "artifact_refs": [
+    "RECOVERY_IMPLEMENTATION_REPORT.md",
+    "RECOVERY_CHANGED_FILES.json",
+    "artifacts/recovery.patch",
+    "artifacts/recovery/validation-results.json",
+    "artifacts/article-publication-review/IMPLEMENTATION.md",
+    "artifacts/article-publication-review/OPERATOR.md",
+    "artifacts/article-publication-review/delta-manifest.json"
+  ]
+}

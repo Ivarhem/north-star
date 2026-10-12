@@ -1,0 +1,52 @@
+test_corrupt_candidate_rejected_before_pointer (test_boundaries.Boundaries.test_corrupt_candidate_rejected_before_pointer) ... ok
+test_dependency_direction_and_query_select_boundary (test_boundaries.Boundaries.test_dependency_direction_and_query_select_boundary) ... ok
+test_new_session_rechecks_daily_data_and_no_fabricated_source_time (test_boundaries.Boundaries.test_new_session_rechecks_daily_data_and_no_fabricated_source_time) ... ok
+test_no_fresh_article_launders_stale_article_or_price (test_boundaries.Boundaries.test_no_fresh_article_launders_stale_article_or_price) ... ok
+test_normal_recommendation_zero_requires_gates_and_expires (test_boundaries.Boundaries.test_normal_recommendation_zero_requires_gates_and_expires) ... ok
+test_only_new_registry_and_entrypoint_in_release (test_boundaries.Boundaries.test_only_new_registry_and_entrypoint_in_release) ... ok
+test_policy_hash_change_requires_version_change_and_republish (test_boundaries.Boundaries.test_policy_hash_change_requires_version_change_and_republish) ... ok
+test_reuse_keeps_original_analysis_identity_and_times (test_boundaries.Boundaries.test_reuse_keeps_original_analysis_identity_and_times) ... ok
+test_background_delegation_retains_lock_until_child_completion (test_execution.ResearchExecutionTests.test_background_delegation_retains_lock_until_child_completion) ... ok
+test_existing_legacy_lock_is_preserved_and_no_child (test_execution.ResearchExecutionTests.test_existing_legacy_lock_is_preserved_and_no_child) ... ok
+test_inventory_timeout_reaps_its_metadata_probe (test_execution.ResearchExecutionTests.test_inventory_timeout_reaps_its_metadata_probe) ... ok
+test_live_inherited_descriptor_admits_only_the_owned_execution (test_execution.ResearchExecutionTests.test_live_inherited_descriptor_admits_only_the_owned_execution) ... ok
+test_lock_busy_and_policy_skip_do_not_overwrite_previous_attempt (test_execution.ResearchExecutionTests.test_lock_busy_and_policy_skip_do_not_overwrite_previous_attempt) ... ok
+test_old_report_is_not_new_success (test_execution.ResearchExecutionTests.test_old_report_is_not_new_success) ... ok
+test_paused_missing_malformed_unknown_policy_never_starts_child (test_execution.ResearchExecutionTests.test_paused_missing_malformed_unknown_policy_never_starts_child) ... ok
+test_process_inventory_failure_is_closed_before_child (test_execution.ResearchExecutionTests.test_process_inventory_failure_is_closed_before_child) ... ok
+test_relative_result_path_is_resolved_from_child_working_root (test_execution.ResearchExecutionTests.test_relative_result_path_is_resolved_from_child_working_root) ... ok
+test_sigint_cleans_separate_session_grandchild_then_reentry (test_execution.ResearchExecutionTests.test_sigint_cleans_separate_session_grandchild_then_reentry) ... ok
+test_sigterm_cleans_separate_session_grandchild_then_reentry (test_execution.ResearchExecutionTests.test_sigterm_cleans_separate_session_grandchild_then_reentry) ... ok
+test_total_timeout_cleans_separate_session_grandchild_then_reentry (test_execution.ResearchExecutionTests.test_total_timeout_cleans_separate_session_grandchild_then_reentry) ... ok
+test_zero_partial_failure_identity_and_last_completed_preservation (test_execution.ResearchExecutionTests.test_zero_partial_failure_identity_and_last_completed_preservation) ... ok
+test_article_raw_producer_with_default_policy_to_query (test_product.Product.test_article_raw_producer_with_default_policy_to_query) ... ok
+test_external_login_preserves_existing_me_contract_and_roles (test_product.Product.test_external_login_preserves_existing_me_contract_and_roles) ... ok
+test_http_auth_assets_root_path_and_pure_get (test_product.Product.test_http_auth_assets_root_path_and_pure_get) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+ok
+test_migration_preserves_all_types_unknown_tables_idempotence_source (test_product.Product.test_migration_preserves_all_types_unknown_tables_idempotence_source) ... ok
+test_paper_observe_rejects_unpublished_decision_even_if_claimed_eligible (test_product.Product.test_paper_observe_rejects_unpublished_decision_even_if_claimed_eligible) ... ok
+test_paper_performance_no_lookahead_and_unknown_cost (test_product.Product.test_paper_performance_no_lookahead_and_unknown_cost) ... ok
+test_paused_manual_cron_preview_and_private_entry (test_product.Product.test_paused_manual_cron_preview_and_private_entry) ... ok
+test_technical_signal_and_no_future_observations (test_product.Product.test_technical_signal_and_no_future_observations) ... ok
+test_delayed_old_run_does_not_replace_new (test_publication.Publication.test_delayed_old_run_does_not_replace_new) ... ok
+test_expiry_and_policy_invalidation_do_not_write (test_publication.Publication.test_expiry_and_policy_invalidation_do_not_write) ... ok
+test_failure_keeps_last_good_not_zero (test_publication.Publication.test_failure_keeps_last_good_not_zero) ... ok
+test_idempotence_recheck_no_rows_and_conflicting_run_id (test_publication.Publication.test_idempotence_recheck_no_rows_and_conflicting_run_id) ... ok
+test_invalid_articles_and_price_only_excluded (test_publication.Publication.test_invalid_articles_and_price_only_excluded) ... ok
+test_mixed_subset_all_excluded_and_normal_zero (test_publication.Publication.test_mixed_subset_all_excluded_and_normal_zero) ... ok
+test_no_implicit_database_creation (test_publication.Publication.test_no_implicit_database_creation) ... ok
+test_query_commit_before_outbox_ack_recovers_without_duplicate (test_publication.Publication.test_query_commit_before_outbox_ack_recovers_without_duplicate) ... ok
+test_query_while_analysis_write_locked_and_readonly_enforced (test_publication.Publication.test_query_while_analysis_write_locked_and_readonly_enforced) ... ok
+test_real_default_producer_reread_subset_and_no_price_laundering (test_publication.Publication.test_real_default_producer_reread_subset_and_no_price_laundering) ... ok
+test_recommendation_gates_and_gainer_price_required (test_publication.Publication.test_recommendation_gates_and_gainer_price_required) ... ok
+test_synthetic_cannot_publish_as_production (test_publication.Publication.test_synthetic_cannot_publish_as_production) ... ok
+test_transaction_failure_last_good_and_outbox_recovery (test_publication.Publication.test_transaction_failure_last_good_and_outbox_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 10.531s
+
+OK
+{"reason":"owned_execution_required","state":"not_executed"}

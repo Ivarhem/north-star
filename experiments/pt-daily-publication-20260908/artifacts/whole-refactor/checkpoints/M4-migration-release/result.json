@@ -1,0 +1,5 @@
+{
+  "slice": "M4-migration-release",
+  "at": "2026-09-09T05:00:35.332247+00:00",
+  "tests": "Python43/43, 실제 producer+query+migration fixture의 Node16/16. 소스41개 고정. 실제 브라우저/Linux inventory/운영 전환은 별도 미검증"
+}

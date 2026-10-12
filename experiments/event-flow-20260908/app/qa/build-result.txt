@@ -1,0 +1,9 @@
+최종 빌드 검증: node app/scripts/verify-import-build.mjs
+{
+  "output": "app/dist/index.html",
+  "bytes": 83660,
+  "build_sha256": "8147b7f4b053b7e1e289eae4cc5cefd7f1c4642c69030596bca3ad893ff3fc77",
+  "data_digest": "7055193504560118fe03e2c6921e0a1f4edc34095fce5e055531b3834d22ecb2",
+  "reproducible_build": true,
+  "verified_at": "2026-09-08T05:23:25.523Z"
+}

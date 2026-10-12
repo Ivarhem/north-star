@@ -1,0 +1,150 @@
+{
+  "recorded_at": "2026-09-09T07:35:02.965886+00:00",
+  "scope": "M5 news link bounded integration",
+  "status": "local_implementation_passed",
+  "baseline_count": 60,
+  "candidate_count": 66,
+  "changed_files": 26,
+  "python": {
+    "runtime": "3.14.7",
+    "affected_passed": 78,
+    "affected_log": "affected-python-03.log",
+    "final_targeted_passed": 36,
+    "final_targeted_log": "final-boundary.log",
+    "distinct_current_contracts": 79,
+    "segmented_with_overlap": true,
+    "news_cases": [
+      {
+        "name": "test_real_rss_to_bidirectional_query_with_original_name_evidence",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_multicompany_names_boundaries_and_ambiguous_market",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_mapping_and_match_limits_are_explicit",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_unrelated_article_does_not_accept_supplied_symbol_or_actor",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_actual_http_query_retains_name_evidence_and_reverse_link_without_get_writes",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_mapping_original_and_record_forgery_fail_closed_for_issues_only",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_old_news_is_not_current_link_evidence",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_rehashed_derivation_cannot_override_preserved_rss_xml",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_completed_close_is_prior_background_sorted_before_article_not_open_label",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_decision_uses_commit_observation_not_evaluation_and_rejects_intervening_bar",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_commit_ack_interruption_recovers_conservatively_without_rewriting_old_receipt",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_legacy_evaluation_timestamp_is_not_repackaged_as_actual_publication",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      },
+      {
+        "name": "test_same_price_split_metadata_correction_blocks_but_unrelated_raw_change_does_not",
+        "status": "passed",
+        "evidence": "final-boundary.log"
+      }
+    ]
+  },
+  "node": {
+    "runtime": "24.15.0",
+    "passed": 31,
+    "failed": 0,
+    "log": "node-final.log",
+    "fresh_fixtures": {
+      "base-ui-final/fixture.json": "cbf12b435930e437215bbb73e4fbc4507b3ed45e2b19a0341df5ea4b09144ff2",
+      "auto-ui-final/autonomy.json": "108926ed9b97cc75ea3c734b5d8ff1b87d129101d92527cc78cc824ba66ce09d",
+      "news-ui-final/news.json": "5161597c6ec58ac81b7764e6d98da9573aed9dc5dd25febdb9e1a29091bf3f08"
+    },
+    "actual_news_renderer_html_count": 3
+  },
+  "browser": {
+    "worker_executed": false,
+    "syntax": "passed",
+    "operator_affected_cases": 9,
+    "command_document": "OPERATOR.md",
+    "restriction": "Existing worker sandbox boundary; no install/retry/bypass",
+    "prior_operator_29_of_30": "Reported in supplied task spec, original evidence not modified"
+  },
+  "release": {
+    "forward_66_match": true,
+    "rollback_exact60_match": true,
+    "bundle_66_match": true,
+    "prior60_unchanged": true,
+    "current_workspace_matches_fixed_candidate": true,
+    "protected_files_unchanged": {
+      "configs/terminal-jobs.json": "4260dcdbe6117a5e2cb1e769e9e4cfbbd0f46d2dac0182bf2d55f287356d7d1b",
+      "configs/terminal-policy.json": "5b283d588d3513f92bac326f75b5b4d98e284e0caed2022cf341aff95b10daee",
+      "terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+      "terminal/auth.py": "93a425018b916c5ebcc80e151f14aab4f6e1577cc0afb2f35a2fcd572a7454df",
+      "terminal/assets/tokens.css": "429d3499998e7aab62c26418b23554942a0e9ed4cd3eedc149b30eeb5baded5c",
+      "terminal/archive.py": "60236d66f1299cb8338d20b59ed764d38f27585a8d94886480bbd904b773cc8b",
+      "terminal/migration.py": "921638f1d09c6b99ca56a933482729e2a420700e1e02f886203d7d1bf0accaf8",
+      "terminal/prices.py": "533c00f81f0dba0b09c10520e64743355000c866ab698e91f3d80a88175f5f2f",
+      "terminal/session_calendar.py": "dfc284844e1636eca16994b017ab1f3c11de073f065c4c8a3d649f09aaa79643",
+      "terminal/qualification.py": "fcc09b638f47e2c0c003c721801ba8a5e537278e2d44c2d8aa3f78ead9c2cf45",
+      "terminal/web.py": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058",
+      "start.sh": "b0c260c99eae18b3a27e8e52304555c8791ec54182b5caaa777217a96717e475"
+    }
+  },
+  "resource_results": "resource-results.json",
+  "before_reproduction": "before-proof.json",
+  "preserved_intermediate_failures": [
+    "affected-python-01.log",
+    "affected-python-02.log",
+    "node-01.log"
+  ],
+  "candidate_manifest_sha256": "c300570051eb7a93f31814aa48cf0006e6ed640137940c0a7eb7af5f106764e5",
+  "source_bundle_sha256": "83aee11c2f693122c26bfc88aabbfbf8fc5453f53a62a16fdae6d1320896715b",
+  "final_new_failures": 0,
+  "network_calls": 0,
+  "model_calls": 0,
+  "production_db_accessed": false,
+  "production_deployed": false,
+  "schedules_enabled": false,
+  "operational_limits": [
+    "Ubuntu Python3.12 affected QA",
+    "actual permitted Chrome9 checks",
+    "operator verified real RSS URLs and company aliases",
+    "real SDK/price input and database-copy connection",
+    "limited real cycle and subsequent paper observations",
+    "UI/auth/proxy transition",
+    "schedule resumption by operator after final validation",
+    "long-term resources, demand and economic outcomes unverified"
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "at": "2026-09-09T13:22:26.196559+00:00",
+  "status": "passed",
+  "review": "pt_investment_agent_p2a_retry_20260909_01",
+  "synthetic_only": true,
+  "before": {
+    "source_manifest_sha256": "d090e703120e2b916c2fc910b3aa57ceb1fd48fd23dd3a5f6d50b929048e8738",
+    "log": "before-tests.log",
+    "tests_run": 5,
+    "failed_assertions_including_subtests": 4,
+    "operator_reproduction": "operator-evidence/skipped-direct.json"
+  },
+  "after": {
+    "runtime": "Python 3.14.7",
+    "passed": 52,
+    "new_guard": 5,
+    "p2a": 23,
+    "p1": 24,
+    "log": "contracts.log",
+    "tests": [
+      {
+        "name": "test_committed_p1_failure_replay_remains_allowed",
+        "path": "tests_terminal.test_paper_command_guard.CommandGuard.test_committed_p1_failure_replay_remains_allowed"
+      },
+      {
+        "name": "test_executionless_failure_is_terminal_before_progress_and_after_recovery",
+        "path": "tests_terminal.test_paper_command_guard.CommandGuard.test_executionless_failure_is_terminal_before_progress_and_after_recovery"
+      },
+      {
+        "name": "test_normal_prepared_request_can_commit_and_replay_without_duplicate",
+        "path": "tests_terminal.test_paper_command_guard.CommandGuard.test_normal_prepared_request_can_commit_and_replay_without_duplicate"
+      },
+      {
+        "name": "test_skip_is_terminal_at_prepare_commit_before_runner_progress",
+        "path": "tests_terminal.test_paper_command_guard.CommandGuard.test_skip_is_terminal_at_prepare_commit_before_runner_progress"
+      },
+      {
+        "name": "test_skipped_exact_request_rejected_with_and_without_retry_input",
+        "path": "tests_terminal.test_paper_command_guard.CommandGuard.test_skipped_exact_request_rejected_with_and_without_retry_input"
+      },
+      {
+        "name": "test_A1_future_ids_not_needed_binding_fixed_and_immutable",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_A1_future_ids_not_needed_binding_fixed_and_immutable"
+      },
+      {
+        "name": "test_A1_recovery_keeps_first_bound_candidate_when_newer_input_exists",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_A1_recovery_keeps_first_bound_candidate_when_newer_input_exists"
+      },
+      {
+        "name": "test_A2_ownership_live_direct_command_and_budget",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_A2_ownership_live_direct_command_and_budget"
+      },
+      {
+        "name": "test_A2_plan_cannot_adopt_existing_evaluation_or_future_id_fields",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_A2_plan_cannot_adopt_existing_evaluation_or_future_id_fields"
+      },
+      {
+        "name": "test_B1_independent_repeated_accounting_and_same_cycle_replay",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B1_independent_repeated_accounting_and_same_cycle_replay"
+      },
+      {
+        "name": "test_B2_concurrent_execution_lock_and_stale_progress_cas",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B2_concurrent_execution_lock_and_stale_progress_cas"
+      },
+      {
+        "name": "test_B2_failed_publication_after_durable_event_does_not_advance_progress",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B2_failed_publication_after_durable_event_does_not_advance_progress"
+      },
+      {
+        "name": "test_B2_interruptions_recover_in_new_runner_without_duplicate_effects",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B2_interruptions_recover_in_new_runner_without_duplicate_effects"
+      },
+      {
+        "name": "test_B2_persisted_plan_and_event_hash_tampering_rejected",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B2_persisted_plan_and_event_hash_tampering_rejected"
+      },
+      {
+        "name": "test_B2_real_process_exit_releases_stable_lock_and_recovers",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B2_real_process_exit_releases_stable_lock_and_recovers"
+      },
+      {
+        "name": "test_B3_expired_order_and_stopped_risk_not_round_success",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B3_expired_order_and_stopped_risk_not_round_success"
+      },
+      {
+        "name": "test_B3_failure_hold_old_replay_uses_original_event_not_latest_doc",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B3_failure_hold_old_replay_uses_original_event_not_latest_doc"
+      },
+      {
+        "name": "test_B3_finite_new_input_retry_retains_failure",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B3_finite_new_input_retry_retains_failure"
+      },
+      {
+        "name": "test_B3_future_binding_and_modified_bound_input_rejected",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B3_future_binding_and_modified_bound_input_rejected"
+      },
+      {
+        "name": "test_B3_old_input_and_unfinished_bar_never_become_current_fill",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B3_old_input_and_unfinished_bar_never_become_current_fill"
+      },
+      {
+        "name": "test_B3_price_expiry_within_same_session_is_not_unknown_or_zero",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B3_price_expiry_within_same_session_is_not_unknown_or_zero"
+      },
+      {
+        "name": "test_B3_rate_limit_and_price_correction_preserve_last_normal_cycle",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B3_rate_limit_and_price_correction_preserve_last_normal_cycle"
+      },
+      {
+        "name": "test_B3_successful_attempt_does_not_execute_planned_retry",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_B3_successful_attempt_does_not_execute_planned_retry"
+      },
+      {
+        "name": "test_C1_actual_http_pure_query_during_analysis_write_and_cli",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_C1_actual_http_pure_query_during_analysis_write_and_cli"
+      },
+      {
+        "name": "test_C1_interventions_unknown_time_cost_and_idempotent_observation",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_C1_interventions_unknown_time_cost_and_idempotent_observation"
+      },
+      {
+        "name": "test_C1_observed_zero_values_are_distinct_from_missing_and_bounded",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_C1_observed_zero_values_are_distinct_from_missing_and_bounded"
+      },
+      {
+        "name": "test_C1_older_repeat_projection_cannot_replace_progress",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_C1_older_repeat_projection_cannot_replace_progress"
+      },
+      {
+        "name": "test_C2_dependencies_do_not_schedule_or_execute_from_query",
+        "path": "tests_terminal.test_paper_repeat.PaperRepeat.test_C2_dependencies_do_not_schedule_or_execute_from_query"
+      },
+      {
+        "name": "test_S1_actual_publication_risk_intent_partial_fill_and_cancel",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S1_actual_publication_risk_intent_partial_fill_and_cancel"
+      },
+      {
+        "name": "test_S2_live_missing_policy_and_declared_identity_rejected",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S2_live_missing_policy_and_declared_identity_rejected"
+      },
+      {
+        "name": "test_S2_normal_hold_missing_price_and_zero_cash_are_distinct",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S2_normal_hold_missing_price_and_zero_cash_are_distinct"
+      },
+      {
+        "name": "test_S2_price_rate_limit_does_not_create_fill_and_preserves_evaluation",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S2_price_rate_limit_does_not_create_fill_and_preserves_evaluation"
+      },
+      {
+        "name": "test_S3_basis_and_relevant_split_change_held_but_unrelated_metadata_accepted",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_basis_and_relevant_split_change_held_but_unrelated_metadata_accepted"
+      },
+      {
+        "name": "test_S3_future_collection_and_future_calendar_rejected",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_future_collection_and_future_calendar_rejected"
+      },
+      {
+        "name": "test_S3_prior_bar_no_future_fill_or_client_verified_override",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_prior_bar_no_future_fill_or_client_verified_override"
+      },
+      {
+        "name": "test_S3_source_forgery_rejected",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_source_forgery_rejected"
+      },
+      {
+        "name": "test_S3_used_price_correction_preserves_original_accounting_and_last_good",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_used_price_correction_preserves_original_accounting_and_last_good"
+      },
+      {
+        "name": "test_S4_full_exit_clears_basis",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_full_exit_clears_basis"
+      },
+      {
+        "name": "test_S4_gap_resizes_within_original_reservation",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_gap_resizes_within_original_reservation"
+      },
+      {
+        "name": "test_S4_loss_and_position_limits_expiry_and_reduction_while_stopped",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_loss_and_position_limits_expiry_and_reduction_while_stopped"
+      },
+      {
+        "name": "test_S4_reservations_stop_and_oversell",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_reservations_stop_and_oversell"
+      },
+      {
+        "name": "test_S4_zero_volume_and_expiry_release_reservation",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_zero_volume_and_expiry_release_reservation"
+      },
+      {
+        "name": "test_S5_all_commit_interruptions_retry_without_duplicates",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S5_all_commit_interruptions_retry_without_duplicates"
+      },
+      {
+        "name": "test_S5_concurrent_requests_reserve_once_and_do_not_overspend",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S5_concurrent_requests_reserve_once_and_do_not_overspend"
+      },
+      {
+        "name": "test_S5_declaration_and_command_order_cannot_be_rewritten",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S5_declaration_and_command_order_cannot_be_rewritten"
+      },
+      {
+        "name": "test_S6_dependency_direction_keeps_pure_logic_and_readers_separate",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_dependency_direction_keeps_pure_logic_and_readers_separate"
+      },
+      {
+        "name": "test_S6_deposit_not_profit_and_old_projection_cannot_replace_new",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_deposit_not_profit_and_old_projection_cannot_replace_new"
+      },
+      {
+        "name": "test_S6_explicit_cli_and_actual_readonly_http_projection",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_explicit_cli_and_actual_readonly_http_projection"
+      },
+      {
+        "name": "test_S6_independent_accounting_2000_998_1437_85",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_independent_accounting_2000_998_1437_85"
+      },
+      {
+        "name": "test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown"
+      },
+      {
+        "name": "test_S6_old_price_does_not_become_current_valuation_on_later_hold",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_old_price_does_not_become_current_valuation_on_later_hold"
+      },
+      {
+        "name": "test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched",
+        "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched"
+      }
+    ]
+  },
+  "previous_evidence": {
+    "initial_worker_validation": "before/validation-results.json",
+    "operator_receipts": [
+      {
+        "original_path": "/Users/ivarhem/backups/polestar-pt-daily-publication-20260908/p2a-implementation-20260909-01/operator-final/skipped-direct.json",
+        "copy": "artifacts/p2a-repeat/review/retry-01/operator-evidence/skipped-direct.json",
+        "sha256": "ee487274eafda1f849d2c45c7cfd6d15e9ec060d4fd0c7b90fd413983b75df83",
+        "performed_by": "operator",
+        "candidate": "original 92-file candidate; not this new review"
+      },
+      {
+        "original_path": "/Users/ivarhem/backups/polestar-pt-daily-publication-20260908/p2a-implementation-20260909-01/operator-final/accounting/operator-accounting.json",
+        "copy": "artifacts/p2a-repeat/review/retry-01/operator-evidence/operator-accounting.json",
+        "sha256": "1e3757f2323ab3512af8e445e920e132e873e68ab565c5345203a8af3178a29f",
+        "performed_by": "operator",
+        "candidate": "original 92-file candidate; not this new review"
+      },
+      {
+        "original_path": "/Users/ivarhem/backups/polestar-pt-daily-publication-20260908/p2a-implementation-20260909-01/operator-final/retry-probe.py.stdout",
+        "copy": "artifacts/p2a-repeat/review/retry-01/operator-evidence/retry-probe.py.stdout",
+        "sha256": "646301d5539bb9f84a9798e28162ab45114347f35d175344e97b4d5a053d4302",
+        "performed_by": "operator",
+        "candidate": "original 92-file candidate; not this new review"
+      },
+      {
+        "original_path": "/Users/ivarhem/backups/polestar-pt-daily-publication-20260908/p2a-implementation-20260909-01/browser-first-correct/browser-qa-report.json",
+        "copy": "artifacts/p2a-repeat/review/retry-01/operator-evidence/browser-qa-report.json",
+        "sha256": "684723a7f03307819446730a08d6ea4bd47a75fdb48e5114943564b6e608ee17",
+        "performed_by": "operator",
+        "candidate": "original 92-file candidate; not this new review"
+      }
+    ],
+    "operator_accounting_checks": 16,
+    "operator_browser_cases": 12,
+    "scope_note": "Prior candidate operator evidence preserved; new UI/HTML/renderer and accounting implementation hashes unchanged. No worker browser run or new independent accounting run."
+  },
+  "release": {
+    "at": "2026-09-09T13:22:26.196559+00:00",
+    "baseline_count": 92,
+    "candidate_count": 93,
+    "changed_count": 6,
+    "baseline_manifest_sha256": "d090e703120e2b916c2fc910b3aa57ceb1fd48fd23dd3a5f6d50b929048e8738",
+    "candidate_manifest_sha256": "4b383b838b960ca138abf92a8ba482bc75d862bf53287f7ea4fe7c37e810b28e",
+    "source_bundle_sha256": "9b76f1b27e99cb795eff21992429dcafd6784212482729fdde3e4ee9a4c27155",
+    "forward_exact": true,
+    "rollback_exact": true,
+    "bundle_exact": true,
+    "previous_candidate_unchanged": true,
+    "workspace_matches_candidate": true,
+    "unchanged_source_count": 87,
+    "ui_hashes_unchanged": {
+      "terminal/assets/app.js": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4",
+      "terminal/assets/components.js": "f8f908f6030ef02f92747c121f36bdcd55affac9d391e1c32582fe8e822273d5",
+      "terminal/assets/index.html": "6eac71ea184148e4f22ac2fc65fe8fc58bf48169aa87133aee3edb1d24e42d51",
+      "terminal/assets/package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+      "terminal/assets/paper-repeat.js": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41",
+      "terminal/assets/paper-simulation.js": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3",
+      "terminal/assets/tokens.css": "429d3499998e7aab62c26418b23554942a0e9ed4cd3eedc149b30eeb5baded5c",
+      "terminal/assets/views.js": "1fc49a6547a29f800c8ddbfe630e52b0bde246f04dd32a01fb16875a1c014ed5",
+      "tests_terminal/browser_paper_repeat.mjs": "e9001d9ff822b459cb55ae7bfab92db8453ae2267b778a2d1ee7a3dd8d54ad99",
+      "tests_terminal/build_paper_repeat_fixture.py": "2ea13c4bc28d8832a28585cbe319603c77b74bf17a1cbeed6519993dba4754f0",
+      "tests_terminal/test_paper_repeat_ui.mjs": "df322b39221f856b2fa97961eee48c086850e9dc54bdc1c0162d4e9c4070ed68",
+      "tests_terminal/test_paper_simulation_ui.mjs": "7f32415986c654ff8c9f62258a69ea5a8d0e90458e117e0bb13889b6311768f2"
+    },
+    "protected_source_hashes": {
+      ".gitignore": "b688c3cdbc17b94e87c3934c6c9a6d5e061ad7017b40665d4c493a7978ed3492",
+      "AGENTS.md": "a0ffb66ebca5a782b6e7bdd4aeeff56d111011e0fbcb647dd598907130dd418c",
+      "configs/daily-acquisition.example.json": "1ba38c5ea526da8fce32aa8f961cad0511284d96c909854ca700b3712be45bf2",
+      "configs/eod-research.example.json": "0f4d7b0b1fb9f4673c0f79dea98f9f4cfbeef720c419236c69f28f474615d404",
+      "configs/news-acquisition.example.json": "f80af412c59bfc629a922fc814daae9338853f718dbc441fcb4d98aecf9cbf38",
+      "configs/news-watch.example.json": "2de58a1df4c592da03f16a03420fb20de8b4f3ba59e82c70c7a723e7f61c063f",
+      "configs/terminal-jobs.json": "4260dcdbe6117a5e2cb1e769e9e4cfbbd0f46d2dac0182bf2d55f287356d7d1b",
+      "configs/terminal-policy.json": "5b283d588d3513f92bac326f75b5b4d98e284e0caed2022cf341aff95b10daee",
+      "docs/eod-research.md": "f13a13b0d24b1e8222e04d37718df42ca6a22866fabbb5c5d8179f41a44315f4",
+      "docs/m5-input-contracts.md": "c4b09508a2f7349f1059d90685556cb4c96d29035b7595ec32be142071008100",
+      "docs/news-links.md": "7137929a8498819d7cab829bd5daf6938712ca7fa73306c57c99cbae6c0e4d8b",
+      "docs/paper-simulation.md": "c161cad7fa00461484487e8004a5c6002f56039feaa96fb0904dee54b266fc06",
+      "docs/provider-throttle.md": "85834cc22f6bc25e1702a95e4d8a8b106960b2466e7cf207fe110c28f9a3e5fa",
+      "docs/terminal-policy.md": "97b9042e56c08a6d54181b7d6984fc9504b7ad16db3bcab2e80d027557c1ab6a",
+      "requirements-calendar.txt": "9245aee99995e49cb316a1ff5f33474a1e838b5a0721e144b0ae95c8fefa0cac",
+      "requirements.txt": "5a2f62d5705ebb00d2cd99ef2b25ff251e9bc16527d439ceef4f7eb51ec23ee2",
+      "start.sh": "b0c260c99eae18b3a27e8e52304555c8791ec54182b5caaa777217a96717e475",
+      "terminal/__init__.py": "710c614134c4163385a2d3049eda5d0a290fce02cf7a6b9812302928ce55510f",
+      "terminal/acquisition.py": "21b54e47c9e8166b000676db7a1db684fc888a45829137c99a04e73b4caed344",
+      "terminal/analysis.py": "d6ceb5b37033f6ce7c2b722f91b0994f09bdcc0b0b24775302c3e5f572b66ad7",
+      "terminal/analysis_store.py": "6f0e88ff4f1cc24efba1ab857441f230b2ac6347660aeee324a9e015887579fd",
+      "terminal/archive.py": "60236d66f1299cb8338d20b59ed764d38f27585a8d94886480bbd904b773cc8b",
+      "terminal/assets/app.js": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4",
+      "terminal/assets/components.js": "f8f908f6030ef02f92747c121f36bdcd55affac9d391e1c32582fe8e822273d5",
+      "terminal/assets/index.html": "6eac71ea184148e4f22ac2fc65fe8fc58bf48169aa87133aee3edb1d24e42d51",
+      "terminal/assets/package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+      "terminal/assets/paper-repeat.js": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41",
+      "terminal/assets/paper-simulation.js": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3",
+      "terminal/assets/tokens.css": "429d3499998e7aab62c26418b23554942a0e9ed4cd3eedc149b30eeb5baded5c",
+      "terminal/assets/views.js": "1fc49a6547a29f800c8ddbfe630e52b0bde246f04dd32a01fb16875a1c014ed5",
+      "terminal/auth.py": "93a425018b916c5ebcc80e151f14aab4f6e1577cc0afb2f35a2fcd572a7454df",
+      "terminal/auto_performance.py": "7af06024b85ca80e49a61e6b9d6881d5da010428501e6c70d0c5fad4ec38b76e",
+      "terminal/cli.py": "f23ceedbe432027d3ac3ccc9ae6a00a9d2c3798542bc14ee6243fa267396493b",
+      "terminal/domain.py": "b5fce34704afbbdd0fdc05ceb838c8394716819f2a965a729871a72a55789303",
+      "terminal/events.py": "a10266a3cf75f50098ee58a2f59a4bf5fec280edf7f78245631b10793c6127ca",
+      "terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+      "terminal/ingestion.py": "34ced396b9ef5bb97bd10e002ba17170bd5ed8d27fb9587c505eed0931138cf2",
+      "terminal/migration.py": "921638f1d09c6b99ca56a933482729e2a420700e1e02f886203d7d1bf0accaf8",
+      "terminal/news_entities.py": "732d6174a5e6321afe9ae0006c8bb4cba7b82a18d6d8d7e862c347683afa00c0",
+      "terminal/paper_execution.py": "e19d5e79f5c475c49852f83e1a2bfc65eb158005bb55500de24b56a5e207849e",
+      "terminal/paper_order_store.py": "611a4217ff546d08b46fa9abb85c15766931ade9f9b4f127ef2d5c8524f7e04e",
+      "terminal/paper_plan.py": "be46d424c0e4bf1f2ba1df77d2e706d4f68b2ec2d2963625ca2820c0e163df5a",
+      "terminal/paper_portfolio.py": "6406a6267534075b21117392e29cad9b8bb03fe90c6298d592429b23db12e459",
+      "terminal/paper_risk.py": "e84f1f40a64378f9c2f007daf67822e52427cdef738aee4490ad8d5b76944402",
+      "terminal/paper_simulation.py": "aad20d4c5f37c4703712891a5c5477636ad4515556ed7246bd92996aef4dc8f5",
+      "terminal/paper_store.py": "8b7d734a1a6746114290a0c799f3ef34b0096ffcb157247227efa5df4acc39fe",
+      "terminal/performance.py": "40603ba0293f1adebaba0612baf0228119962ae536bf60941e621757679cea9e",
+      "terminal/policy.py": "58a9268ddb30ec394aa2a2d272ac6f6779b9d765be743ed4fd237ecd83d2fc0c",
+      "terminal/prices.py": "533c00f81f0dba0b09c10520e64743355000c866ab698e91f3d80a88175f5f2f",
+      "terminal/producer.py": "1a1e4e400d4b9f621c1e7f2be6bd5bb36f4f4863c6f4006cf92174ffde6d3fb4",
+      "terminal/provider_throttle.py": "a9432ba189f1b32bebd440d9ee094b79a3e5cd50c09087d59da3dfc257581927",
+      "terminal/publication.py": "d09077e7b67e7092124e2c12eabd345054c444c4962d583bdc702ac0cd72ac60",
+      "terminal/qualification.py": "fcc09b638f47e2c0c003c721801ba8a5e537278e2d44c2d8aa3f78ead9c2cf45",
+      "terminal/query.py": "5b81bbba4961f40250a44bbe9fadb8fcad7245c27b96e73b505248c7bcddf280",
+      "terminal/service.py": "0b2b5761b7e1ad39e4455b183c979ba514be5dd241668e475da36420fc97f46f",
+      "terminal/session_calendar.py": "dfc284844e1636eca16994b017ab1f3c11de073f065c4c8a3d649f09aaa79643",
+      "terminal/web.py": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058",
+      "tests_terminal/__init__.py": "6288707985cbbb6a692f6f12f597ff4ce9b0e30e1809f5a032e578ae0ff6673e",
+      "tests_terminal/benchmark.py": "abf37a3e0c9b20d794cbdbd25ef5c31bd644a46393953f2acdf985efff26e399",
+      "tests_terminal/browser.mjs": "a2aa884bf5006dd2ffb878d150f5495d27f7385cae76861b7fed422735bf5b82",
+      "tests_terminal/browser_paper_repeat.mjs": "e9001d9ff822b459cb55ae7bfab92db8453ae2267b778a2d1ee7a3dd8d54ad99",
+      "tests_terminal/build_autonomy_fixture.py": "5415d5924e826695a8aab78ac3e0b8554be27239cfff81d782df5de869741d75",
+      "tests_terminal/build_fixture.py": "4070da5b04b835c55ecd3696379cb63ecbb60884ba2fe004a00a2db4522cc610",
+      "tests_terminal/build_news_fixture.py": "659356642c41a22bf0ce11b597ee28aec48069277c1fe3b6787ef729e9df2e96",
+      "tests_terminal/build_paper_repeat_fixture.py": "2ea13c4bc28d8832a28585cbe319603c77b74bf17a1cbeed6519993dba4754f0",
+      "tests_terminal/build_paper_simulation_fixture.py": "09c8a220fa3f6db6082a1ccec80febbdaef3044e5c9f0484680ae762d55bf3fd",
+      "tests_terminal/fixtures.py": "ac3ea4565f1dab1c8d0c7270726a570a72b0f7cbd3c7d98ee7e59177621dbf68",
+      "tests_terminal/paper_repeat_fixture.py": "c15755a9eacc946dfafa3d625b0b3fbf3e50a4eb9e93c4d263a4c1db42b61e5f",
+      "tests_terminal/paper_simulation_fixture.py": "ccef74521f76043b6b5009a3d939b7b5ee9efbaaa7891e5243a021b47d81b3e3",
+      "tests_terminal/support.py": "75be65a2c6a09404cbcdbc8ef25ec5fb47f39f5ad6369b057082fb01ba062092",
+      "tests_terminal/test_acquisition.py": "942a7c3b4d9d8386352cb562504f98ea651229149f9fe9fc27143f9310a93005",
+      "tests_terminal/test_archive.py": "4910dc72c61b2694b0a1b3767487c7b6dedf63273f4319cc43f6d3d644da45e2",
+      "tests_terminal/test_autonomy.py": "f11ba565335ff5e82c52c4271f0f4fe875a908e3ae8444bb014bfd5a8dd18b94",
+      "tests_terminal/test_boundaries.py": "7e586e6c0eec3f11f4501b7e9b6ca2f3164ffa890fe387336d99f6189945152d",
+      "tests_terminal/test_events.py": "3350581625114a54067adc159d51e3146ed3e171eee843414f9bb1bf96e78dca",
+      "tests_terminal/test_execution.py": "e7f67fff3d6d28d5045db826d6b8cb4723c107d57e5c110bf22b6b1af81ee288",
+      "tests_terminal/test_news_link.py": "6bffc343dea62c19f241dff271e0fcb0be680d6ff6601166fe168f818296957a",
+      "tests_terminal/test_paper_repeat.py": "d80bf97f132ffa4b79bc755b3dd759a2dd249991f9af1149f563701e57557ca2",
+      "tests_terminal/test_paper_repeat_ui.mjs": "df322b39221f856b2fa97961eee48c086850e9dc54bdc1c0162d4e9c4070ed68",
+      "tests_terminal/test_paper_rounding.py": "b571d8e577893df49a4ed26bfaa0aa6f2dda19cafaa0d333af1d57917917179f",
+      "tests_terminal/test_paper_simulation.py": "6c74535b834e66b128ce0c3e33783a553ae621c7f9da1f90a0be3abf07867fd8",
+      "tests_terminal/test_paper_simulation_ui.mjs": "7f32415986c654ff8c9f62258a69ea5a8d0e90458e117e0bb13889b6311768f2",
+      "tests_terminal/test_prices.py": "2ebb6c3f02d7383f8ccc87ea02dfe9a8f079794a4cb3a1a22fc6c4114e49f2a3",
+      "tests_terminal/test_product.py": "e712a80d2db0024bca501b4b1a3bc1f856264a544aa5c09066787d3a18b8d209",
+      "tests_terminal/test_provider_throttle.py": "0394424aa9eeb23f2def749a9b6b9cca2c731cb5fcd6874d25e3ef7ab8d6bfc6",
+      "tests_terminal/test_publication.py": "0b87096b8a146be06c720b9468b4130c7b23eaafd278ec8f89d2fe4a8f0cf9a3",
+      "tests_terminal/test_ui.mjs": "e2d087b0ba5d585552f92bdb65e5d5c91a35752d1f72dfb997e2fd8d554e94de"
+    }
+  },
+  "remaining_limits": [
+    "new fixed candidate independent QA/deployment not performed by worker",
+    "one currency/asset synthetic path; no operating repeat or financial outcome evidence",
+    "P2-B/P3 not started"
+  ],
+  "production_deployed": false,
+  "schedules_changed": false,
+  "external_market_model_calls": 0,
+  "economic_success_verified": false
+}

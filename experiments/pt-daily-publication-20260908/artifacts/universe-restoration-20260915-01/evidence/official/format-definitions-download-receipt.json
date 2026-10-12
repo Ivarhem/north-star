@@ -1,0 +1,32 @@
+[
+  {
+    "filename": "kospi-master-format.h",
+    "url": "https://raw.githubusercontent.com/koreainvestment/open-trading-api/main/stocks_info/%EC%A2%85%EB%AA%A9%EB%A7%88%EC%8A%A4%ED%84%B0%EC%A0%95%EB%B3%B4%28%EC%BD%94%EC%8A%A4%ED%94%BC%29.h",
+    "observed_at": "2026-09-15T08:15:42.947185+00:00",
+    "action": "downloaded",
+    "status": 200,
+    "bytes": 9616,
+    "http_date": "Tue, 15 Sep 2026 08:15:43 GMT",
+    "sha256": "383cb7a4bb6f7359bc742781afd18f87c95e9a939502d2e548593a1be0de24e4"
+  },
+  {
+    "filename": "kosdaq-master-format.h",
+    "url": "https://raw.githubusercontent.com/koreainvestment/open-trading-api/main/stocks_info/%EC%A2%85%EB%AA%A9%EB%A7%88%EC%8A%A4%ED%84%B0%EC%A0%95%EB%B3%B4%28%EC%BD%94%EC%8A%A4%EB%8B%A5%29.h",
+    "observed_at": "2026-09-15T08:15:43.213429+00:00",
+    "action": "downloaded",
+    "status": 200,
+    "bytes": 8825,
+    "http_date": "Tue, 15 Sep 2026 08:15:43 GMT",
+    "sha256": "d1660f8a3829cff4bcfc5c4e4f4bce588fa36f6f3dd388471c70d0776ea139d4"
+  },
+  {
+    "filename": "overseas-master-format.h",
+    "url": "https://raw.githubusercontent.com/koreainvestment/open-trading-api/main/stocks_info/%ED%95%B4%EC%99%B8%EC%A2%85%EB%AA%A9%EC%BD%94%EB%93%9C%EC%A0%95%EB%B3%B4%28%EB%AF%B8%EA%B5%AD%2C%EC%A4%91%EA%B5%AD%2C%EC%9D%BC%EB%B3%B8%2C%ED%99%8D%EC%BD%A9%2C%EB%B2%A0%ED%8A%B8%EB%82%A8%29.h",
+    "observed_at": "2026-09-15T08:15:43.532467+00:00",
+    "action": "downloaded",
+    "status": 200,
+    "bytes": 1953,
+    "http_date": "Tue, 15 Sep 2026 08:15:43 GMT",
+    "sha256": "f865e24e9943e893dbee21e71c0fd27576afec0af10528fa13208070d0c85a3f"
+  }
+]

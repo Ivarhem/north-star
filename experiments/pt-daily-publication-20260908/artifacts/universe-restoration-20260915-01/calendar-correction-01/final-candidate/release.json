@@ -1,0 +1,21 @@
+{
+  "actual_provider_recovery_verified": false,
+  "archive_sha256": "bb4b20ce06955118ef7b8bebd63b2ab8450c2fb7d07f73fddee874fbfa81bc29",
+  "changed_files": 8,
+  "frozen_at": "2026-09-15T09:29:00.725507+00:00",
+  "local_implementation_complete": true,
+  "manifest_sha256": "f7dd0121b0c03e84e7b6a98b6d3181cecc9da16722c8076ca848c0dc730d54c3",
+  "official_evidence_sha256": "83ac8dc76ccb419e47620dfcc1afc34d1e3becea67c11d47c218164fd71c1a29",
+  "operator_qa_complete": false,
+  "production_deployed": false,
+  "release_ready": false,
+  "source_count": 149,
+  "source_excludes": [
+    "state",
+    "credentials",
+    "cache",
+    "databases",
+    "article bodies",
+    "operating configuration"
+  ]
+}

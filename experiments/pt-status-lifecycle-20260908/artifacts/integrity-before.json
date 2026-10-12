@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "baseline": true,
+  "canonical_shadow_problem_count": 6,
+  "canonical_shadow_problems": [
+    "shadow_real_trading_false",
+    "shadow_not_active_eligible",
+    "shadow_no_external_publish",
+    "shadow_no_broker_sync",
+    "shadow_no_copy_trading",
+    "shadow_file_readable"
+  ],
+  "feature_states": null,
+  "other_checks_not_operational_evidence": true
+}

@@ -1,0 +1,1 @@
+PASS: 8 Python AST parses, 4 Node syntax checks, aftermarket bash -n

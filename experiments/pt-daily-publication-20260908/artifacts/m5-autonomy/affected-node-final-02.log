@@ -1,0 +1,34 @@
+✔ actual overview uses three scopes and explicit synthetic limitation (34.966375ms)
+✔ article default projection cannot present unknown price as fact (1.188542ms)
+✔ offline feed response reaches actual current article renderer (0.669ms)
+✔ positive technical source retains facts and contrary evidence (0.745416ms)
+✔ detail retains all source times hypotheses and contrary evidence (2.574083ms)
+✔ confirmed zero is not filter empty or unavailable (3.214333ms)
+✔ expired records visibly remain historical (3.379625ms)
+✔ failed attempt cannot erase original published identity (2.919625ms)
+✔ no publication cannot claim a preserved previous publication (2.74325ms)
+✔ related return preserves scope and search in URL (2.512625ms)
+✔ operations separate process and semantic state (0.576833ms)
+✔ paper return and absent value have distinct displays (0.99475ms)
+✔ archive history is paged and historical with common Korean formatting (11.02225ms)
+✔ actual detail query connects all three scopes without asserting causation (1.8815ms)
+✔ untrusted source text and URLs cannot inject scripts (1.106834ms)
+✔ times readable in Korean KST and missing means unknown (0.420667ms)
+✔ export actual view HTML for operator visual inspection (13.697125ms)
+✔ related links carry distinct category names (1.853417ms)
+✔ rule extracted events show real subject report times and honest limitations (2.164584ms)
+✔ unconnected event cannot pretend a proven chain (1.910083ms)
+✔ history zero remains zero and null unknown without raw buy sell prose (2.6475ms)
+✔ actual automatic EOD card separates research from real time (1.690458ms)
+✔ first automatic cycle shows waiting not a zero return (0.764333ms)
+✔ following cycle shows actual computed return and pinned assumptions (1.361417ms)
+✔ revised source blocks current return and labels preserved previous result (1.221ms)
+✔ export automatic actual renderer with source and fixed cost disclosures (9.637542ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 325.861375

@@ -1,0 +1,21 @@
+test_actual_producer_file_reread_pipeline_and_independent_publication (test_publication_recovery.RecoveryTests.test_actual_producer_file_reread_pipeline_and_independent_publication) ... ok
+test_approval_populations_deduplicate_and_preserve_unknown_zero (test_publication_recovery.RecoveryTests.test_approval_populations_deduplicate_and_preserve_unknown_zero) ... ok
+test_disabled_mixed_history_and_unsafe_or_active_absence (test_publication_recovery.RecoveryTests.test_disabled_mixed_history_and_unsafe_or_active_absence) ... ok
+test_market_context_caches_identical_benchmark_and_emits_budget_state (test_publication_recovery.RecoveryTests.test_market_context_caches_identical_benchmark_and_emits_budget_state) ... ERROR
+test_provider_precision_kept_and_missing_time_not_fabricated (test_publication_recovery.RecoveryTests.test_provider_precision_kept_and_missing_time_not_fabricated) ... ok
+test_real_narrative_writer_paths_are_declared_without_allowlist (test_publication_recovery.RecoveryTests.test_real_narrative_writer_paths_are_declared_without_allowlist) ... ok
+test_semantics_health_and_process_failure_counts (test_publication_recovery.RecoveryTests.test_semantics_health_and_process_failure_counts) ... ok
+
+======================================================================
+ERROR: test_market_context_caches_identical_benchmark_and_emits_budget_state (test_publication_recovery.RecoveryTests.test_market_context_caches_identical_benchmark_and_emits_budget_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_publication_recovery.py", line 120, in test_market_context_caches_identical_benchmark_and_emits_budget_state
+    conn.executemany('INSERT INTO price_bars VALUES(?,?,?,?,?,?,?,?,?)',[(sym,f'2026-08-{i:02d}','1d',i,i,i,i,100) for i in range(1,26)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table price_bars has 8 columns but 9 values were supplied
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.369s
+
+FAILED (errors=1)

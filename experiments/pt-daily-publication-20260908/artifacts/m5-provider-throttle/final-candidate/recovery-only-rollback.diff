@@ -1,0 +1,84 @@
+--- a/README.md
++++ b/README.md
+@@ -78,7 +78,7 @@
+ 
+ ## M5 뉴스 연결 보완 — 최신 인계
+ 
+-`../M5_NEWS_LINK_IMPLEMENTATION_REPORT.md`와 `../artifacts/m5-news-link/OPERATOR.md`는 F5 뉴스 연결 후보의 인계 기록이다. [뉴스 연결 계약](docs/news-links.md)은 이름 매핑·모호함·원문 재검증·사건 순서·실제 게시 시각·가격 메타데이터 정정을 설명한다. F4 고정60개와 이전 QA/배포 기록은 보존했다.
++`../M5_NEWS_LINK_IMPLEMENTATION_REPORT.md`와 `../artifacts/m5-news-link/OPERATOR.md`가 최신 후보의 인계 기록이다. [뉴스 연결 계약](docs/news-links.md)은 이름 매핑·모호함·원문 재검증·사건 순서·실제 게시 시각·가격 메타데이터 정정을 설명한다. F4 고정60개와 이전 QA/배포 기록은 보존했다.
+ 
+ `configs/news-watch.example.json`을 검토한 정책의 `news_entities`로 넣고 최상위 version을 갱신한다. `news-acquisition.example.json`의 broad RSS URL 세 개는 실제 허용 URL로 교체하는 자리표시자다. 관찰기업은 계좌에서 읽지 않는다. 이 설정을 worker가 활성화하거나 실제 피드를 호출하지 않았다.
+ 
+@@ -99,17 +99,3 @@
+ 390/1440의 기업 링크·목록 복귀/필터 유지·다대다/모호함·선행 가격·archive 페이지 이동/간격을 확인한다. 숨겨진 로그인 제목이 아니라 `#screen h1`과 실제 URL/API를 확인한다. 기존 browser 실패 보고서는 수정하지 않았다. worker는 Chrome을 실행하거나 설치·sandbox 우회하지 않는다.
+ 
+ 새 명시적 init은 모의 가격 원본의 정정 근거 테이블/인덱스를 추가한다. 전체 원장을 재이관하거나 지우지 않는다. 운영 반영/실제 UI/제한 cycle/예약 재개는 operator 검증 뒤의 별도 단계다.
+-
+-## M5 공급자 429 제한과 사용량 중단 복구
+-
+-[공급자 대기 계약](docs/provider-throttle.md)에 host별 중지·Retry-After·1시간 앱 기본 대기·뉴스/시세 구분·분석 DB 초기화와 rollback 제약을 명시했다. 최신 고정 후보는 `../artifacts/m5-provider-throttle/final-candidate/`, 실제 검사와 인계는 `../M5_PROVIDER_THROTTLE_IMPLEMENTATION_REPORT.md` 및 `../artifacts/m5-provider-throttle/OPERATOR.md`다. 새 의존성이나 실제 공급자 요청은 필요 없다.
+-
+-```sh
+-PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_provider_throttle tests_terminal.test_acquisition tests_terminal.test_autonomy tests_terminal.test_news_link tests_terminal.test_boundaries.Boundaries.test_dependency_direction_and_query_select_boundary -v
+-PYTHONDONTWRITEBYTECODE=1 python -B ../artifacts/m5-provider-throttle/build_throttle_fixture.py ../artifacts/m5-provider-throttle/operator-fresh-ui
+-PT_THROTTLE_FIXTURE=../artifacts/m5-provider-throttle/operator-fresh-ui node --test ../artifacts/m5-provider-throttle/test_throttle_ui.mjs
+-```
+-
+-fixture는 기존 폴더를 덮어쓰지 않는 새 경로로 생성한다. 모든 입력은 합성이며 운영 기사·계좌·DB를 읽지 않는다. 현재 수익률 수식을 반올림하지 않고 관측값에는 `delta=1e-12`, 미관측에는 `None`을 검사한다.
+-
+-2026-09-09 사용자 전달에 따르면 operator는 중단 당시 reviewed-05 68개 소스를 배포했고, 18:04 회차에서 뉴스 300개/기업 연결 8개 게시·Yahoo429 1회 뒤 11개 중지·잠금 해제·의미상 partial을 관측했다. 공개 UI와 매일 17:10 KST cycle 활성도 전달됐다. 이는 worker가 운영에 접근해 재검증한 결과가 아니다. 이번 복구는 검사와 문서만 마무리하며 운영 설정을 변경하지 않는다. 공급자 제한 해제·지속 운용·경제적 성과는 미확인이다. 이슈 전체 만료 배너와 기존 무인증 auth/me 500은 별도 후속 문제로 남긴다.
+--- a/docs/provider-throttle.md
++++ /dev/null
+@@ -1,35 +0,0 @@
+-# 공급자 요청 제한 계약
+-
+-`terminal/provider_throttle.py`의 `pt.provider-throttle.v1`은 수집 실행의 운영 정책이다. 투자 근거 유효기간·거래일·자격 정책을 바꾸지 않는다. HTTP429에 응답 본문을 읽거나 저장하지 않고, 상태 429와 관측 시각, 회차, host, Retry-After 해석 근거만 기록한다. 실제 Yahoo 제한이 일시적인지, 언제 정상 응답할지는 이 코드로 확인할 수 없다.
+-
+-## 요청과 대기
+-
+-- Retry-After의 음이 아닌 정수는 응답 관측 시각부터의 초다. 시간대가 있는 HTTP 날짜는 절대 대기 기준 시각이다. 이 시각 이후 성공 응답을 보장한다는 뜻은 아니다.
+-- 헤더 누락·잘못된 형식·과거 날짜·지원 범위를 넘는 값은 앱 기본 **3,600초** 대기를 적용한다. `provider_retry_at=null`, `retry_basis=application_default`로 공급자 시각 미확인을 보존한다. 임의 헤더 텍스트와 응답 본문은 저장하지 않는다. 정상 해석 가능한 Retry-After 값만 보존한다.
+-- host는 소문자와 끝의 점 제거로 정규화한다. 피드와 시세가 같은 host면 같은 중지 상태를 공유한다. 다른 독립 host는 계속 수집할 수 있다. URL·종목·헤더·IP·프록시를 바꿔 제한을 우회하지 않는다.
+-- 한 `collect`에서 429를 한 번 받거나 저장된 대기를 확인하면 그 host는 회차가 끝날 때까지 요청하지 않는다. 회차 중 대기가 만료되거나 Retry-After가 0이어도 나머지 요청을 재개하지 않는다.
+-- 다음 일반 실행은 저장된 `retry_at`보다 빠르면 요청하지 않는다. 만료 이후에는 원래 계획된 일반 수집을 한다. 별도 타이머·잠깐 대기·재시도 루프는 없다. 수동 실행도 같은 분석 DB의 동일 수집 경로를 사용한다.
+-
+-## 저장·실행 경계
+-
+-명시적 `init`의 `analysis_store.initialize`가 분석 DB에 `provider_cooldowns(host PRIMARY KEY, payload)`를 추가한다. 기존 DB를 비우지 않는다. 조회 DB와 GET에는 테이블 생성·대기 확인·요청을 추가하지 않는다. 기존 실행기의 중지·회차 잠금 아래 단일 cycle이 수집한다. `collect`를 우회한 별도 병렬 수집은 지원 계약이 아니다.
+-
+-429의 대기 근거를 분석 DB에 커밋한 뒤 나머지 요청을 처리한다. 저장 실패는 회차 오류로 전파되며 대기를 잊은 채 다음 요청을 하지 않는다. DB/테이블이 없는 경우 먼저 초기화가 필요하다. 알 수 없는 DB 상태를 대기 없음으로 간주하지 않는다. 해당 host의 다음 429는 최신 대기 근거를 갱신한다. 만료된 행은 남아도 활성 대기는 아니며, 과거 시도의 개별 오류 근거는 게시 시도에 남는다. 전체 공급자 사건 원장이나 무한 응답 목록을 만들지 않는다.
+-
+-기존 root에서의 스키마 적용은 operator가 `python -m terminal.cli --root <configured-root> init`으로 수행한다. 같은 분석 DB를 유지해야 회차 간 대기가 유지된다. 이 명령은 서비스/예약 활성화가 아니며 worker는 운영 DB에 실행하지 않는다. 새 의존 패키지는 없다.
+-
+-## 산출물과 화면
+-
+-`acquisition.collect → collection_errors → producer.produce → analysis input_reasons → publication attempt → query → scopePanel`로 제한 이유를 보존한다. `input_kind=news`는 이슈 입력, `price`는 추천·급등주 입력에 적용한다. `request_state`는 실제 429 응답, 이번 회차 중지, 저장된 대기를 구분한다. 중지된 요청의 429/관측 회차·시각은 원래 제한 근거이며 그 요청을 새로 실행했다는 뜻이 아니다.
+-
+-UI는 “뉴스/시세 공급자 호출 제한으로 대기 중”과 KST 대기 기준을 보여준다. 공급자 시각 미확인일 때는 “앱 기본 대기 기준”으로 구분한다. 대기 시각에 자동으로 재요청하거나 제한이 해제된다고 말하지 않는다. 정확한 ISO 시각·host·관측 근거는 API 시도 데이터에 보존되며 본문/토큰을 오류 메시지에 싣지 않는다.
+-
+-모든 가격이 제한되면 추천·급등주 최신 시도는 실패이고 이전 유효 게시의 원래 ID/시각은 유지한다. 일부 확인된 가격은 기존 부분 게시 계약을 따르며 누락을 밝힌다. 독립 RSS의 적격 기사는 계속 게시할 수 있다. 뉴스 제한만으로 정상 가격의 자격이나 모의성과를 실패 처리하지 않는다.
+-
+-모의성과는 현재 가격의 제한을 `input_limits`로 표시하고 `partial`로 남긴다. 저장된 판단과 관측 성과를 지우거나 수익률 0으로 바꾸지 않는다. 정상 판단 0건, 후속 관측 대기(`null`), 기존 성과 보존은 별도 상태다. 실제 수식의 부동소수점 출력은 변경하지 않으며 검사는 `delta=1e-12`로 수치 오차만 허용한다.
+-
+-## 검증·운영 인계
+-
+-paper-trader root에서 `python -B -m unittest tests_terminal.test_provider_throttle -v`를 실행한다. 네트워크는 금지된 mock 경로이며 합성 DB만 사용한다. 12종목 중 첫 429 뒤 11개 중지, 다른 cycle 대기 중 요청 0, 만료 후 일반 요청 1, 독립 RSS 게시, 기존 게시·판단·성과/정상0 구분을 검증한다. 관련 명령과 실제 결과는 campaign의 `artifacts/m5-provider-throttle/OPERATOR.md`와 `validation-results.json`을 참고한다.
+-
+-되돌릴 때는 DB나 대기 행을 삭제하지 않는다. 이전 F5 버전은 대기를 시행하지 않으므로 활성 대기 중 구형 수집을 실행하는 rollback은 안전하지 않다. operator가 수집 중지를 유지하고 검토해야 한다. 이번 worker는 운영 설정과 예약을 변경하지 않는다.
+--- a/tests_terminal/test_provider_throttle.py
++++ b/tests_terminal/test_provider_throttle.py
+@@ -135,13 +135,7 @@
+         after=query.scope(self.r,'recommendations',NEXT)
+         self.assertEqual(after['state'],'last_good');self.assertEqual(after['current'],before['current']);self.assertEqual(after['records'],before['records'])
+         self.assertEqual(self.counts(),counts);self.assertEqual(self.performance()['rows'],performance['rows'])
+-        observed=[r for r in performance['rows'] if r['state']=='observed']
+-        self.assertEqual(len(observed),1)
+-        self.assertIsNotNone(observed[0]['net_return_pct'])
+-        self.assertAlmostEqual(observed[0]['net_return_pct'],4.8,delta=1e-12)
+-        waiting=[r for r in performance['rows'] if r['state']=='waiting']
+-        self.assertEqual(len(waiting),1)
+-        self.assertIsNone(waiting[0]['net_return_pct'])
++        self.assertTrue(any(r['net_return_pct']==4.8 for r in performance['rows']))
+         self.assertEqual(self.performance()['state'],'partial');self.assertEqual(self.performance()['new_decisions'],0)
+         self.assertEqual(result['receipts'][1]['outcome'],'published')
+ 

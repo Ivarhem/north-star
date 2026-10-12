@@ -1,0 +1,188 @@
+{
+  "scope": "synthetic_fixture_to_published_query_independent_accounting_oracle",
+  "observation": "accounting_matches_for_compared_stages",
+  "expected_condition": "Published paper cash, position, cost, PnL, equity and return equal the independent fixed assumptions.",
+  "comparisons": [
+    {
+      "stage": "buy_fill",
+      "metrics": {
+        "cash": "998.000000",
+        "quantity": 10,
+        "cost_basis": "1002.000000",
+        "realized_pnl": "0.000000",
+        "unrealized_pnl": "-2.000000",
+        "equity": "1998.000000",
+        "total_pnl": "-2.000000",
+        "net_return_pct": "-0.100000"
+      }
+    },
+    {
+      "stage": "buy_fill_query",
+      "metrics": {
+        "cash": "998.000000",
+        "quantity": 10,
+        "cost_basis": "1002.000000",
+        "realized_pnl": "0.000000",
+        "unrealized_pnl": "-2.000000",
+        "equity": "1998.000000",
+        "total_pnl": "-2.000000",
+        "net_return_pct": "-0.100000"
+      }
+    },
+    {
+      "stage": "partial_disposal_fill",
+      "metrics": {
+        "cash": "1437.000000",
+        "quantity": 6,
+        "cost_basis": "601.200000",
+        "realized_pnl": "38.200000",
+        "unrealized_pnl": "58.800000",
+        "equity": "2097.000000",
+        "total_pnl": "97.000000",
+        "net_return_pct": "4.850000"
+      }
+    },
+    {
+      "stage": "partial_disposal_fill_query",
+      "metrics": {
+        "cash": "1437.000000",
+        "quantity": 6,
+        "cost_basis": "601.200000",
+        "realized_pnl": "38.200000",
+        "unrealized_pnl": "58.800000",
+        "equity": "2097.000000",
+        "total_pnl": "97.000000",
+        "net_return_pct": "4.850000"
+      }
+    },
+    {
+      "stage": "mark_10",
+      "metrics": {
+        "cash": "998.000000",
+        "quantity": 10,
+        "cost_basis": "1002.000000",
+        "realized_pnl": "0.000000",
+        "unrealized_pnl": "-2.000000",
+        "equity": "1998.000000",
+        "total_pnl": "-2.000000",
+        "net_return_pct": "-0.100000"
+      }
+    },
+    {
+      "stage": "mark_10_query",
+      "metrics": {
+        "cash": "998.000000",
+        "quantity": 10,
+        "cost_basis": "1002.000000",
+        "realized_pnl": "0.000000",
+        "unrealized_pnl": "-2.000000",
+        "equity": "1998.000000",
+        "total_pnl": "-2.000000",
+        "net_return_pct": "-0.100000"
+      }
+    },
+    {
+      "stage": "mark_11",
+      "metrics": {
+        "cash": "1437.000000",
+        "quantity": 6,
+        "cost_basis": "601.200000",
+        "realized_pnl": "38.200000",
+        "unrealized_pnl": "58.800000",
+        "equity": "2097.000000",
+        "total_pnl": "97.000000",
+        "net_return_pct": "4.850000"
+      }
+    },
+    {
+      "stage": "mark_11_query",
+      "metrics": {
+        "cash": "1437.000000",
+        "quantity": 6,
+        "cost_basis": "601.200000",
+        "realized_pnl": "38.200000",
+        "unrealized_pnl": "58.800000",
+        "equity": "2097.000000",
+        "total_pnl": "97.000000",
+        "net_return_pct": "4.850000"
+      }
+    },
+    {
+      "stage": "mark_12",
+      "metrics": {
+        "cash": "1437.000000",
+        "quantity": 6,
+        "cost_basis": "601.200000",
+        "realized_pnl": "38.200000",
+        "unrealized_pnl": "46.800000",
+        "equity": "2085.000000",
+        "total_pnl": "85.000000",
+        "net_return_pct": "4.250000"
+      }
+    },
+    {
+      "stage": "mark_12_query",
+      "metrics": {
+        "cash": "1437.000000",
+        "quantity": 6,
+        "cost_basis": "601.200000",
+        "realized_pnl": "38.200000",
+        "unrealized_pnl": "46.800000",
+        "equity": "2085.000000",
+        "total_pnl": "85.000000",
+        "net_return_pct": "4.250000"
+      }
+    },
+    {
+      "stage": "accounting_return",
+      "metrics": {
+        "cash": "1437.000000",
+        "quantity": 6,
+        "cost_basis": "601.200000",
+        "realized_pnl": "38.200000",
+        "unrealized_pnl": "46.800000",
+        "equity": "2085.000000",
+        "total_pnl": "85.000000",
+        "net_return_pct": "4.250000"
+      }
+    },
+    {
+      "stage": "terminal_sell",
+      "metrics": {
+        "cash": "2084.000000",
+        "quantity": 0,
+        "cost_basis": "0.000000",
+        "realized_pnl": "84.000000",
+        "unrealized_pnl": "0.000000",
+        "equity": "2084.000000",
+        "total_pnl": "84.000000",
+        "net_return_pct": "4.200000"
+      }
+    },
+    {
+      "stage": "terminal_sell_query",
+      "metrics": {
+        "cash": "2084.000000",
+        "quantity": 0,
+        "cost_basis": "0.000000",
+        "realized_pnl": "84.000000",
+        "unrealized_pnl": "0.000000",
+        "equity": "2084.000000",
+        "total_pnl": "84.000000",
+        "net_return_pct": "4.200000"
+      }
+    }
+  ],
+  "mismatches": [],
+  "terminal_close": {
+    "status": "compared",
+    "assumed_fill_price": "108",
+    "quantity": 6,
+    "fee": "1"
+  },
+  "limitations": [
+    "Synthetic results do not establish profitability.",
+    "Partial disposal here is not a partial-fill recovery test.",
+    "This probe does not validate risk coverage, UI or all recovery paths."
+  ]
+}

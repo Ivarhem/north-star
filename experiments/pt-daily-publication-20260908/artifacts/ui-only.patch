@@ -1,0 +1,1380 @@
+--- /dev/null
++++ b/scripts/browser_ui_priority.mjs
+@@ -0,0 +1,230 @@
++// Dependency-free Chrome CDP QA. All HTTP requests are fulfilled from synthetic local fixtures.
++import {spawn} from 'node:child_process';
++import {promises as fs} from 'node:fs';
++import path from 'node:path';
++import assert from 'node:assert/strict';
++import {fileURLToPath} from 'node:url';
++
++const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const root = path.resolve(process.argv[3] || project);
++const baseline = process.argv.includes('--baseline');
++const fixtureRoot = path.join(project, '../artifacts/ui-fixture');
++const output = path.resolve(process.argv[2] || path.join(project, '../artifacts/ui-browser'));
++await fs.mkdir(output, {recursive:true});
++const profile = await fs.mkdtemp(path.join(output, 'chrome-profile-'));
++const fixture = JSON.parse(await fs.readFile(path.join(fixtureRoot, 'view.json'), 'utf8'));
++const recommendationFixture = JSON.parse(await fs.readFile(path.join(fixtureRoot, 'recommendations.json'), 'utf8'));
++const outcomes = JSON.parse(await fs.readFile(path.join(fixtureRoot, 'outcomes.json'), 'utf8'));
++const worker = JSON.parse(await fs.readFile(path.join(fixtureRoot, 'worker.json'), 'utf8'));
++let packet = structuredClone(fixture), apiFailed = false, emptyOutcomes = false;
++const child = spawn(process.env.EVIDENCE_CHROME || '/Users/ivarhem/Library/Caches/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-mac-arm64/chrome-headless-shell', [
++  '--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check',
++  '--disable-background-networking', '--disable-component-update', '--disable-sync', '--disable-extensions',
++  '--disable-breakpad', '--disable-crash-reporter', '--disable-features=MediaRouter,OptimizationHints',
++  '--host-resolver-rules=MAP * ~NOTFOUND', '--user-data-dir='+profile, '--crash-dumps-dir='+profile, 'about:blank'
++], {stdio:['ignore','ignore','pipe','pipe','pipe']});
++let buffer='', counter=0, session, stderr='';
++const pending = new Map(), errors=[], requests=[], checks=[], diagnostics={};
++child.stderr.on('data', b => {stderr += b.toString().slice(0,2000);});
++function rejectPending(error) { for(const p of pending.values()){clearTimeout(p.timer);p.reject(error);} pending.clear(); }
++child.on('error', rejectPending);
++child.stdio[3].on('error', rejectPending);
++child.on('exit', (code, signal) => rejectPending(new Error(`Chrome exit ${code}/${signal}: ${stderr.slice(0,500)}`)));
++function send(method, params={}, sid=session) {
++  if (child.exitCode !== null || child.signalCode !== null || child.stdio[3].destroyed) return Promise.reject(new Error('Chrome pipe closed: '+stderr.slice(0,500)));
++  return new Promise((resolve,reject) => {
++    const id=++counter, timer=setTimeout(()=>{pending.delete(id);reject(new Error('CDP timeout '+method));},10000);
++    pending.set(id,{resolve,reject,timer}); child.stdio[3].write(JSON.stringify({id,method,params,...(sid?{sessionId:sid}:{})})+'\0');
++  });
++}
++async function fulfill(params) {
++  const url = new URL(params.request.url); requests.push(url.pathname);
++  let body, type='application/json', code=200;
++  if (url.pathname.endsWith('/monitor') || url.pathname.endsWith('/monitor-mobile-live')) { body=await fs.readFile(path.join(root,'static/monitor.html')); type='text/html'; }
++  else if (url.pathname.includes('/static/') && /\.(css|js)$/.test(url.pathname)) {
++    const name=path.basename(url.pathname); body=await fs.readFile(path.join(root,'static',name)); type=name.endsWith('.css')?'text/css':'text/javascript';
++  } else if (url.pathname.endsWith('/api/investment-evidence')) { body=JSON.stringify(packet); if(apiFailed)code=503; }
++  else if (/recommendations\/latest|recommendations_latest\.json/.test(url.pathname)) body=JSON.stringify(recommendationFixture);
++  else if (/evaluation-outcomes|recommendation_evaluation_outcomes/.test(url.pathname)) body=JSON.stringify(emptyOutcomes?{items:[],summary:{}}:outcomes);
++  else if (/worker-status|validation_worker_status/.test(url.pathname)) body=JSON.stringify(worker);
++  else body=JSON.stringify({items:[],status:'not_run',summary:{},fixture_notice:'synthetic absent upstream'});
++  if (params.request.method !== 'GET') { code=403; body='Synthetic harness rejects mutations'; errors.push('Mutation attempted: '+params.request.method+' '+url.pathname); }
++  await send('Fetch.fulfillRequest',{requestId:params.requestId,responseCode:code,responseHeaders:[{name:'Content-Type',value:type}],body:Buffer.from(body).toString('base64')});
++}
++child.stdio[4].on('data', b => {
++  buffer += b.toString(); let pos;
++  while((pos=buffer.indexOf('\0'))>=0) {
++    const raw=buffer.slice(0,pos); buffer=buffer.slice(pos+1); if(!raw)continue;
++    const msg=JSON.parse(raw);
++    if(msg.id) { const p=pending.get(msg.id);if(p){clearTimeout(p.timer);pending.delete(msg.id);msg.error?p.reject(new Error(JSON.stringify(msg.error))):p.resolve(msg.result);} }
++    else if(msg.method==='Fetch.requestPaused') fulfill(msg.params).catch(error=>errors.push(error.message));
++    else if(msg.method==='Runtime.exceptionThrown') errors.push(msg.params.exceptionDetails);
++  }
++});
++async function evaluate(expression) {
++  const value=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
++  if(value.exceptionDetails)throw new Error(JSON.stringify(value.exceptionDetails));return value.result.value;
++}
++// Serialize arguments as JSON; selectors never pass through nested string quoting.
++async function inPage(fn, ...args) {
++  return evaluate(`(${fn.toString()})(${args.map(a=>JSON.stringify(a)).join(',')})`);
++}
++async function check(name, action) { try {await action(); checks.push({name,status:'pass'});} catch(e){checks.push({name,status:'fail',error:e.message});} }
++async function settleRender() {await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');}
++async function eventually(expression) {
++  for(let i=0;i<40;i++) {await settleRender();if(await evaluate(expression))return;await new Promise(r=>setTimeout(r,50));}
++  assert.fail('Timed out waiting for browser condition: '+expression);
++}
++async function screenshot(name) { const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(path.join(output,name),Buffer.from(shot.data,'base64')); }
++let report;
++const captures=[];
++let scenarioNumber=0;
++async function resetScenario(name, nextPacket=fixture) {
++  packet=structuredClone(nextPacket);apiFailed=false;emptyOutcomes=false;
++  const query='?scenario='+encodeURIComponent(name)+'-'+(++scenarioNumber);
++  await inPage(()=>{window.__previousUIScenario=true;});
++  await send('Page.navigate',{url:'https://ui.test/paper-trader/monitor'+query+'#evidence'});
++  await eventually(`!window.__previousUIScenario && location.search === ${JSON.stringify(query)} && !!document.querySelector('.ie-status')`);
++  await settleRender();
++  const initial=await inPage(()=>({market:document.querySelector('[aria-label="분석 시장"]')?.value,
++    filter:document.querySelector('[aria-label="정확한 티커"]')?.value,
++    cards:document.querySelectorAll('.ie-card').length,
++    selected:[...document.querySelectorAll('[data-today-scope]')].find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.todayScope}));
++  diagnostics['scenario-'+name]=initial;
++  if(!baseline){assert.equal(initial.market,'all');assert.equal(initial.filter,'');assert.equal(initial.selected,'recommendations');}
++}
++async function capture(name) { await settleRender(); await screenshot(name); captures.push(name); }
++async function route(tab) { await evaluate(`switchMonitorTab(${JSON.stringify(tab)}); ensureTabLoaded(${JSON.stringify(tab)})`); await settleRender(); }
++async function scopeTo(scope) {
++  await evaluate(`(()=>{if(window.selectInvestmentEvidenceScope)window.selectInvestmentEvidenceScope(${JSON.stringify(scope)});else [...document.querySelectorAll('.ie-controls button')].find(b=>b.textContent===${JSON.stringify({recommendations:'추천 근거',issues:'시장 이슈',gainers:'급등 관측'}[scope])})?.click();switchMonitorTab('evidence');return window.loadInvestmentEvidence();})()`);
++  await settleRender();
++}
++async function geometry(label,width) {
++  const state=await evaluate(`(()=>{const visible=e=>e.checkVisibility()&&e.getBoundingClientRect().width>0;return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,smallText:[...document.querySelectorAll('.tab-panel.active p,.tab-panel.active li,.tab-panel.active span,.tab-panel.active small')].filter(e=>visible(e)&&e.innerText.trim()&&parseFloat(getComputedStyle(e).fontSize)<13).map(e=>({text:e.innerText.slice(0,80),tag:e.tagName,id:e.id,className:e.className,size:getComputedStyle(e).fontSize,lineHeight:getComputedStyle(e).lineHeight})).slice(0,30)}})()`);
++  diagnostics[label]=state;
++  if(!baseline){assert.ok(state.scrollWidth<=width,`${label}: overflow ${state.scrollWidth}>${width}`);assert.equal(state.smallText.length,0,`${label}: supporting text below 13px`);}
++}
++try {
++  const version=await send('Browser.getVersion',{},null);
++  const target=await send('Target.createTarget',{url:'about:blank'},null);
++  session=(await send('Target.attachToTarget',{targetId:target.targetId,flatten:true},null)).sessionId;
++  await send('Page.enable');await send('Runtime.enable');await send('Fetch.enable',{patterns:[{urlPattern:'*'}]});
++  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
++  await send('Page.navigate',{url:'https://ui.test/paper-trader/monitor#evidence'});
++  await eventually('document.querySelectorAll(".ie-card").length >= 2');
++  await check('UI-01 four visible main destinations, three scopes',async()=>{
++    if(baseline)return;
++    const buttons=await evaluate(`[...document.querySelectorAll('[data-main-group]')].map(b=>({label:b.innerText,visible:b.checkVisibility(),left:b.getBoundingClientRect().left,right:b.getBoundingClientRect().right,width:b.getBoundingClientRect().width,height:b.getBoundingClientRect().height,minHeight:getComputedStyle(b).minHeight,padding:getComputedStyle(b).padding,fontSize:getComputedStyle(b).fontSize,lineHeight:getComputedStyle(b).lineHeight}))`);
++    diagnostics.mainDestinations=buttons;
++    assert.equal(buttons.length,4);assert.ok(buttons.every(b=>b.visible&&b.left>=0&&b.right<=390&&b.height>=44));
++    assert.equal(await evaluate(`document.querySelectorAll('[data-today-scope]').length`),3);
++    assert.equal(await inPage(()=>[...document.querySelectorAll('[data-today-scope], [data-evidence-scope]')].filter(b=>b.checkVisibility()).length),3);
++    const status=await inPage(()=>{const s=document.querySelector('.ie-status');return {paragraphs:[...s.children].filter(n=>n.tagName==='P').length,text:s.innerText,height:s.getBoundingClientRect().height,firstCardTop:document.querySelector('.ie-card').getBoundingClientRect().top};});
++    diagnostics.compactStatus=status;assert.equal(status.paragraphs,1,'Normal state has one summary; original clocks remain in details/cards');
++  });
++  for(const [width,height,label] of [[390,844,'mobile'],[1440,900,'desktop'],[320,844,'narrow']]) {
++    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
++    for(const scope of ['recommendations','issues','gainers']) {
++      await scopeTo(scope);await evaluate('window.scrollTo(0,0)');
++      await check(`UI-03/04/05 ${label} ${scope}`,()=>geometry(`${label}-${scope}`,width));
++      await capture(`${label}-${scope}-top.png`);
++      await evaluate('document.querySelector(".ie-card").scrollIntoView()');await capture(`${label}-${scope}-card.png`);
++    }
++    for(const tab of ['overview','validation','org']) {
++      await route(tab);await evaluate('window.scrollTo(0,0)');
++      await check(`UI-03/04/05 ${label} ${tab}`,()=>geometry(`${label}-${tab}`,width));await capture(`${label}-${tab}.png`);
++    }
++  }
++  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
++  await scopeTo('recommendations');
++  await check('UI-02/11 exact facts and original times after one disclosure',async()=>{
++    const r=fixture.snapshot.records.find(r=>r.scope==='recommendations');
++    const primary=await evaluate('document.querySelector(".ie-card").innerText');
++    assert.match(primary,/반대·약화 근거/);assert.match(primary,/재검토 조건/);
++    await evaluate('document.querySelector(".ie-evidence-audit > summary").click()');
++    assert.equal(await evaluate('document.querySelector(".ie-evidence-audit").open'),true);
++    const text=await evaluate('document.querySelector(".ie-evidence-audit").innerText');
++    for(const observation of r.technical_observations)assert.ok(text.includes(observation.period_and_basis));
++    assert.ok(text.includes(r.analysis_generated_at));
++    await evaluate('document.querySelector(".ie-provenance > summary").click()');
++    assert.equal(await evaluate('document.querySelector(".ie-source").checkVisibility()'),true);
++    for(const sid of r.source_ids)assert.ok((await evaluate('document.querySelector(".ie-provenance").innerText')).includes(fixture.snapshot.sources.find(s=>s.id===sid).title));
++    await capture('mobile-expanded.png');
++  });
++  await check('UI-06 native keyboard disclosure preserves focus and hides closed descendants',async()=>{
++    await scopeTo('recommendations');await send('Page.bringToFront');
++    await evaluate(`(()=>{const s=document.querySelector('.ie-provenance > summary');s.focus();window.__summary=s;})()`);
++    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',...(type==='keyDown'?{text:'\r'}:{}),windowsVirtualKeyCode:13});
++    await eventually('window.__summary.parentElement.open');
++    assert.equal(await evaluate('document.activeElement === window.__summary'),true);
++    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',...(type==='keyDown'?{text:'\r'}:{}),windowsVirtualKeyCode:13});
++    await eventually('!window.__summary.parentElement.open');
++    assert.equal(await evaluate('document.querySelector(".ie-source").checkVisibility()'),false);
++    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
++    assert.equal(await evaluate('!!document.activeElement.closest(".ie-source")'),false);
++    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Tab',code:'Tab',modifiers:8,windowsVirtualKeyCode:9});
++    assert.equal(await evaluate('document.activeElement === window.__summary'),true);
++    const outline=await evaluate('getComputedStyle(document.activeElement).outlineWidth');assert.notEqual(outline,'0px');
++  });
++  await check('UI-07 measured text/background contrast',async()=>{
++    const ratios=await evaluate(`(()=>{const lum=c=>c.match(/[\\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);return ['.ie-title','.ie-kind','.ie-time','.ie-caution','.ie-interpretation p'].map(s=>{const e=document.querySelector(s);let p=e;while(p&&getComputedStyle(p).backgroundColor==='rgba(0, 0, 0, 0)')p=p.parentElement;const a=lum(getComputedStyle(e).color),b=lum(getComputedStyle(p).backgroundColor);return {selector:s,foreground:getComputedStyle(e).color,background:getComputedStyle(p).backgroundColor,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}})})()`);
++    diagnostics.contrast=ratios;assert.ok(ratios.every(x=>x.ratio>=4.5));
++  });
++  if(!baseline) {
++    await check('UI-11 related analysis return restores market and scope',async()=>{
++      await resetScenario('related-return');
++      await evaluate(`(()=>{const s=document.querySelector('[aria-label="분석 시장"]');s.value='KR';s.dispatchEvent(new Event('change'));})()`);
++      await inPage(()=>{const input=document.querySelector('[aria-label="정확한 티커"]');input.value='005930.KS';input.dispatchEvent(new Event('change'));});
++      const count=await evaluate('document.querySelectorAll(".ie-card").length');
++      await evaluate(`[...document.querySelectorAll('.ie-card button')].find(b=>b.textContent.startsWith('연관 이슈')).click()`);
++      await evaluate(`[...document.querySelectorAll('.ie-controls button')].find(b=>b.textContent==='이전 분석 목록으로 돌아가기').click()`);
++      assert.equal(await inPage(selector=>document.querySelector(selector).value, '[aria-label="분석 시장"]'),'KR');
++      assert.equal(await inPage(selector=>document.querySelector(selector).value, '[aria-label="정확한 티커"]'),'005930.KS');
++      assert.equal(await inPage(()=>document.querySelector('[data-today-scope="recommendations"]').getAttribute('aria-pressed')),'true');
++      assert.equal(await evaluate('document.querySelectorAll(".ie-card").length'),count);
++      await evaluate(`(()=>{const s=document.querySelector('[aria-label="분석 시장"]');s.value='all';s.dispatchEvent(new Event('change'));})()`);
++    });
++    await check('UI-13 every original destination remains reachable',async()=>{
++      const tabs=['overview','evidence','portfolio','funds','fund-inventory','validation','org','symbols','details'];
++      for(const tab of tabs){await evaluate(`window.monitorNavigation.go(${JSON.stringify(tab)})`);assert.equal(await evaluate(`document.querySelector('[data-tab-panel="${tab}"]').checkVisibility()`),true);}
++      const details=['fund-trades','validation-raw','strategy-raw','research-raw','org-raw','universe','disclosures','walkforward','backtests'];
++      for(const d of details){await evaluate(`window.monitorNavigation.go('details',${JSON.stringify(d)})`);assert.equal(await evaluate(`document.querySelector('[data-detail-tab-panel="${d}"]').checkVisibility()`),true);}
++    });
++    await check('UI-08 empty performance is one message with optional metrics',async()=>{
++      await resetScenario('empty-performance');
++      emptyOutcomes=true;await evaluate(`switchMonitorTab('validation');ensureTabLoaded('validation',true)`);
++      assert.equal(await evaluate('document.querySelector("#validation-observation-details").open'),false);
++      assert.match(await evaluate('document.querySelector("#validation-daily-summary").innerText'),/0%를 뜻하지/);await capture('empty-performance.png');emptyOutcomes=false;
++    });
++    await check('UI-08 normal confirmed zero is explicit',async()=>{
++      packet=structuredClone(fixture);packet.snapshot.records=packet.snapshot.records.filter(r=>r.scope!=='recommendations');
++      delete packet.scope_snapshots;delete packet.scope_publications;
++      packet.status.state='updated';packet.status.current_usable=true;packet.status.coverage.recommendations={state:'empty',current_usable:true,inputs:{}};
++      await resetScenario('confirmed-zero',packet);
++      assert.match(await evaluate('document.querySelector("#investment-evidence-content").innerText'),/조건을 충족한 추천 없음/);assert.equal(await evaluate('document.querySelectorAll(".ie-card").length'),0);await capture('confirmed-zero.png');
++    });
++  }
++  await check('UI-09/10 failed latest preserves prior original analysis',async()=>{
++    packet=structuredClone(fixture);packet.status.state='failed';packet.status.current_usable=false;
++    await resetScenario('failed-retained',packet);assert.equal(await evaluate('document.querySelectorAll(".ie-card").length'),2);apiFailed=true;
++    await evaluate('window.loadInvestmentEvidence(true)');assert.match(await evaluate('document.querySelector("#investment-evidence-content").innerText'),/조회 실패/);
++    assert.equal(await evaluate('document.querySelectorAll(".ie-card").length'),2);await capture('failed-retained.png');apiFailed=false;
++  });
++  // 200% browser zoom equivalent: halve CSS viewport and double device scale.
++  await resetScenario('zoom');
++  await send('Emulation.setDeviceMetricsOverride',{width:360,height:450,deviceScaleFactor:2,mobile:false});
++  await scopeTo('gainers');await check('UI-05 200 percent CSS viewport',()=>geometry('zoom-200',360));await capture('zoom-200.png');
++  report={status:checks.some(c=>c.status==='fail')||errors.length?'failed':'passed',baseline,browser:version.product,checks,diagnostics,captures,
++    source_root:root,fixture_manifest:JSON.parse(await fs.readFile(path.join(fixtureRoot,'manifest.json'),'utf8')),
++    intercepted_requests:requests.length,requests,external_requests_sent:0,synthetic_only:true,monitor_exceptions:errors,
++    limitation:'Synthetic CDP responses only. Real operating login, Python 3.12 and actual browser toolbar zoom remain operator validation.'};
++} catch(e) {report={status:'not_verified',baseline,error:e.message,checks,diagnostics,captures,stderr:stderr.slice(0,2000)};}
++finally {
++  for(const p of pending.values())clearTimeout(p.timer);
++  if (child.exitCode === null && child.signalCode === null && !child.stdio[3].destroyed) try{await send('Browser.close',{},null);}catch{}
++  child.kill('SIGTERM');
++  await new Promise(resolve=>{if(child.exitCode!==null||child.signalCode!==null)resolve();else{child.once('exit',resolve);setTimeout(()=>{child.kill('SIGKILL');resolve();},1500);}});
++  await fs.rm(profile,{recursive:true,force:true});
++}
++await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));
++console.log(JSON.stringify(report,null,2));if(report.status!=='passed')process.exitCode=1;
+--- a/scripts/check_monitor_ui_contract.py
++++ b/scripts/check_monitor_ui_contract.py
+@@ -35,6 +35,7 @@
+     def __init__(self):
+         super().__init__()
+         self.scripts = []
++        self.links = []
+         self.inert_depth = 0
+ 
+     def handle_starttag(self, tag, attrs):
+@@ -42,6 +43,8 @@
+             self.inert_depth += 1
+         if tag == 'script' and not self.inert_depth:
+             self.scripts.append(dict(attrs))
++        if tag == 'link' and not self.inert_depth:
++            self.links.append(dict(attrs))
+ 
+     def handle_endtag(self, tag):
+         if tag in {'template', 'noscript'}:
+@@ -59,6 +62,26 @@
+     token = monitor_cache_token(js_bytes)
+     require(attrs.get('src') == f'./static/monitor.js?v={token}', f'{label} monitor.js URL/cache token must match the current JavaScript bytes ({token})')
+     return token
++
++
++def check_readability_assets(html: str, label: str) -> None:
++    parser = ScriptLoads()
++    parser.feed(html)
++    for asset in ('style.css', 'investment-evidence.css', 'monitor-readability.css', 'monitor-navigation.js'):
++        is_script = asset.endswith('.js')
++        attr = 'src' if is_script else 'href'
++        tags = parser.scripts if is_script else parser.links
++        loads = [a for a in tags if re.search(r'(?:^|/)' + re.escape(asset) + r'(?:[?#]|$)', a.get(attr) or '')]
++        require(len(loads) == 1, f'{label} must load exactly one active {asset}')
++        attrs = loads[0]
++        require(attrs.get(attr) == './static/' + asset + '?v=' + monitor_cache_token((ROOT / 'static' / asset).read_bytes()), f'{label} must load current bytes of {asset}')
++        if is_script:
++            require(attrs.get('type', '').lower() in {'', 'text/javascript', 'application/javascript'}, f'{label} executable navigation required')
++            require(not {'async', 'defer', 'nomodule'}.intersection(attrs), f'{label} ordered navigation required')
++            order = [a.get('src', '').split('?')[0] for a in parser.scripts]
++            require(order.index('./static/monitor-navigation.js') > order.index('./static/investment-evidence.js') > order.index('./static/monitor.js'), f'{label} presentation dependencies must load in order')
++        else:
++            require(attrs.get('rel') == 'stylesheet', f'{label} {asset} must be a stylesheet')
+ 
+ 
+ def fail(message: str) -> None:
+@@ -401,7 +424,7 @@
+         script_match = re.search(r"monitor\.js\?v=([A-Za-z0-9_-]+)", html)
+         require(style_match is not None, f"{path.name} must load style.css with a cache token")
+         require(script_match is not None, f"{path.name} must load monitor.js with a cache token")
+-        require(style_match.group(1) == "20260810portfolioDecision1", f"{path.name} must load the portfolio decision style.css cache token")
++        check_readability_assets(html, path.name)
+         check_monitor_script_loading(html, MONITOR_JS.read_bytes(), path.name)
+         evidence_hash = hashlib.sha256((ROOT / 'static/investment-evidence.js').read_bytes()).hexdigest()[:16]
+         require('id="investment-evidence-content"' in html and f'investment-evidence.js?v=sha256-{evidence_hash}' in html, f"{path.name} must load the current shared evidence view")
+--- /dev/null
++++ b/scripts/ui_priority_fixture.py
+@@ -0,0 +1,64 @@
++"""Schema-valid synthetic UI inputs, processed by the real evidence producer. Offline only."""
++import argparse
++import copy
++import hashlib
++import json
++from pathlib import Path
++import sys
++import tempfile
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
++from test_investment_evidence import sample_inputs, AT
++from tools.agents.lib.investment_evidence import run, read_view
++
++parser = argparse.ArgumentParser(description=__doc__)
++parser.add_argument('--output', type=Path, default=ROOT.parent / 'artifacts/ui-fixture')
++args = parser.parse_args()
++args.output.mkdir(parents=True, exist_ok=True)
++inputs = sample_inputs()
++long_name = '합성 반도체 공급망 재편과 장기 투자 확대에 따른 수익성 검증이 필요한 기업'
++inputs['recommendations']['items'][0]['name'] = long_name
++other = copy.deepcopy(inputs['recommendations']['items'][0])
++other.update(symbol='SYNTH-LONG.CLASS-A', market='US', name=long_name + ' 미국',
++             recommendation_history_id=43, analysis_price=123456789.123456,
++             analysis_price_date='2026-09-08T11:00:00+00:00')
++other['technical_risk_context'].update(cmf20=-0.123456, mfi14=89.125)
++inputs['recommendations']['items'].append(other)
++for key in ('issues','news'):
++    row = inputs[key]['issues'][0]
++    row['label'] += ' · ' + long_name + '의 수요 둔화 가능성과 반대 관측'
++    row['sources'].append(dict(row['sources'][0], source_id='synthetic-news-2',
++        title='합성 장기 수요 자료 · 직접적인 상승 원인으로 확인되지 않은 다른 발표',
++        url='https://example.invalid/synthetic/' + 'long-source-reference-' * 12,
++        published_at='2026-09-08T09:31:02.123456+00:00'))
++    row['mentioned_symbols'] = ['005930.KS', other['symbol']]
++    if key == 'issues': row['affected_symbols'] = row['mentioned_symbols']
++inputs['gainers']['items'][1].update(symbol=other['symbol'], name=long_name + ' 미국', price=123456789.123456)
++with tempfile.TemporaryDirectory(dir=args.output) as folder:
++    db = Path(folder) / 'synthetic.sqlite3'
++    receipt = run(db, lambda: inputs, AT)
++    assert 'snapshot_id' in receipt, receipt
++    view = read_view(db, at=AT)
++    if view['snapshot'] is None:
++        view = read_view(db, at=AT, snapshot_id=receipt['snapshot_id'])
++assert receipt['metrics']['model_calls'] == 0
++counts = {scope:sum(r['scope'] == scope for r in view['snapshot']['records']) for scope in ('recommendations','issues','gainers')}
++assert all(count >= 2 for count in counts.values()), counts
++for record in view['snapshot']['records']:
++    assert record['opposing_evidence'] and record['reconsideration']
++outcomes = {'items': [dict(symbol=('005930.KS' if i % 2 == 0 else other['symbol']), name=long_name,
++    trade_date='2026-09-08', run_at='2026-09-08T01:00:00+00:00', status='complete', event='stop_hit' if i % 2 else 'target_hit',
++    entry_close=123456789.123456, event_price=123456700.123456,
++    forward_return_pct=-12.3456 if i % 2 else 15.6789, excess_return_pct=-15.2345,
++    hit=i % 2 == 0, market='KR' if i % 2 == 0 else 'US') for i in range(10)], 'summary': {}}
++payloads = {'view.json':view, 'recommendations.json':inputs['recommendations'], 'outcomes.json':outcomes,
++            'inputs.json':inputs, 'worker.json':{'status':'unknown','worker':{'last_run_at':AT,'cadence_recommendation':'3m'}}}
++hashes = {}
++for name, payload in payloads.items():
++    raw = json.dumps(payload, ensure_ascii=False, indent=2).encode()
++    (args.output / name).write_bytes(raw)
++    hashes[name] = hashlib.sha256(raw).hexdigest()
++(args.output / 'manifest.json').write_text(json.dumps({'synthetic_only':True,'as_of':AT,'counts':counts,
++    'files':hashes,'model_calls':0,'external_calls':0,'producer_receipt':receipt},ensure_ascii=False,indent=2))
++print(json.dumps({'synthetic_only':True,'counts':counts,'model_calls':0}))
+--- /dev/null
++++ b/scripts/update_monitor_assets.py
+@@ -0,0 +1,16 @@
++"""Bind both monitor documents to actual local JS/CSS bytes (no build dependencies)."""
++import hashlib
++from pathlib import Path
++import re
++
++ROOT = Path(__file__).resolve().parents[1] / 'static'
++for name in ('monitor.html', 'monitor-mobile-live.html'):
++    path = ROOT / name
++    content = path.read_text()
++    for asset in ('monitor.js', 'investment-evidence.js', 'monitor-navigation.js',
++                  'style.css', 'investment-evidence.css', 'monitor-readability.css'):
++        digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:16]
++        content, count = re.subn(re.escape(asset) + r'\?v=[A-Za-z0-9_-]+',
++                                 asset + '?v=sha256-' + digest, content)
++        assert count == 1, (name, asset, count)
++    path.write_text(content)
+--- a/static/investment-evidence.js
++++ b/static/investment-evidence.js
+@@ -6,6 +6,7 @@
+   const states = {updated: '오늘 유효 자료 갱신 완료', checked_no_change: '오늘 유효 자료 변경 없음 확인', partial: '부분·과거·시점 미확인 자료', failed: '최근 분석 실패', not_run: '아직 실행하지 않음'};
+   const times = {later_context: '추천 후 수집/발표: 사후 맥락', unknown_time: '시점 미확인: 사전 성과 사용 불가', post_move_observation: '상승 후 관측: 예측 성과 아님', available_before_recommendation_not_performance_proof: '추천 전 관측 가능: 성과 입증 아님'};
+   let data = null, scope = 'recommendations', filter = '', focus = '', loading = false;
++  let market = 'all', back = null;
+   const el = (tag, value, cls) => { const node = document.createElement(tag); if (value != null) node.textContent = String(value); if (cls) node.className = cls; return node; };
+   const append = (parent, tag, value, cls) => { const child = el(tag, value, cls); parent.append(child); return child; };
+   const button = (parent, label, action) => { const b = append(parent, 'button', label); b.type = 'button'; b.addEventListener('click', action); return b; };
+@@ -13,7 +14,7 @@
+   function lines(parent, heading, values) {
+     if (!values?.length) return;
+     append(parent, 'h4', heading);
+-    const list = append(parent, 'ul'); values.forEach(value => append(list, 'li', value));
++    const list = append(parent, 'ul', null, heading === '핵심 관측' ? 'ie-observations' : ''); values.forEach(value => append(list, 'li', value));
+   }
+   function fold(parent, title, cls = '') {
+     const details = append(parent, 'details', null, cls);
+@@ -58,7 +59,7 @@
+       if (finite(r.avg_1d_return_pct)) observations.push(`구성종목 평균 1일 등락 ${r.avg_1d_return_pct}%`);
+       if (finite(r.avg_volume_spike)) observations.push(`구성종목 평균 거래량 ${r.avg_volume_spike}배`);
+     } else {
+-      observations.push(finite(r.price) ? `가격 ${r.price.toLocaleString('ko-KR')}` : '가격 관측값 미제공');
++      observations.push(finite(r.price) ? `가격 ${r.price.toLocaleString('ko-KR', {maximumFractionDigits:20})} ${r.currency || '통화 미확인'}` : '가격 관측값 미제공');
+       if (finite(r.change_pct)) observations.push(`당일 등락 ${r.change_pct}%`);
+       const tech = (r.technical_observations || []).filter(t => finite(t.value));
+       const order = ['mfi14','cmf20','atr14_pct','volume_surge_vs_20d','return_5d_pct','return_20d_pct','near_20d_high_pct','adx14'];
+@@ -91,22 +92,31 @@
+   function render() {
+     const target = document.getElementById('investment-evidence-content');
+     if (!target || !data) return;
++    const active = document.activeElement;
++    const focusLabel = target.contains?.(active) && active?.tagName === 'BUTTON' ? active.textContent : null;
++    const inputFocus = target.contains?.(active) ? active?.getAttribute?.('aria-label') : null;
+     target.replaceChildren();
++    document.querySelectorAll('[data-today-scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.todayScope === scope)));
+     const status = data.status || {}, scoped = !data.selectedSnapshot && data.scope_snapshots?.[scope];
+     const packet = scoped && scoped.id !== data.snapshot?.id ? scoped : data.snapshot;
++    const publication = !data.selectedSnapshot && data.scope_publications?.[scope];
++    const limited = ['partial','failed'].includes(status.state) || status.current_usable !== true || publication?.retained_from_previous_attempt || publication?.current_usable === false || packet?.current_usable === false || Object.values(status.coverage || packet?.coverage || {}).some(v => !['available','empty'].includes(v.state) || v.current_usable === false || v.source_errors?.length);
+     const top = append(target, 'div', null, 'ie-status'); top.setAttribute('role', 'status');
+     append(top, 'strong', states[status.state] || '상태 미확인');
+     append(top, 'p', `현재 자료 ${status.current_usable === true ? '유효' : '유효성 확인 필요'} · ${packet?.complete ? '생성 당시 전체 완료본 보존' : '부분 분석/결과 없음'}`);
+-    append(top, 'p', `마지막 유효 성공 ${shortTime(status.last_successful_at)}`, 'ie-time');
++    if (limited) append(top, 'p', `마지막 유효 성공 ${shortTime(status.last_successful_at)}`, 'ie-time');
+     if (['partial','failed'].includes(status.state)) append(top, 'p', packet?.complete ? '최근 자료는 불완전합니다. 이전 전체 완료본을 보존해 표시하며 최신 부분 결과는 별도로 볼 수 있습니다.' : '현재 부분 분석 또는 결과 없음 상태입니다. 전체 완료 결과가 아닙니다.', 'ie-caution');
+     const coverageLabels = {available:'유효',empty:'유효한 빈 결과',partial:'자료 유효성 미충족',unavailable:'입력 미확보/불완전'};
+-    append(top, 'p', Object.entries(status.coverage || packet?.coverage || {}).map(([key,v]) => `${labels[key]}: ${coverageLabels[v.state] || '확인 필요'}`).join(' · '));
++    const coverageSummary = Object.entries(status.coverage || packet?.coverage || {}).map(([key,v]) => `${labels[key]}: ${coverageLabels[v.state] || '확인 필요'}`).join(' · ');
++    if (limited) append(top, 'p', coverageSummary);
+     if (!data.selectedSnapshot && data.scope_publications?.[scope]) {
+       const p = data.scope_publications[scope];
+-      append(top, 'p', `${labels[scope]} 게시 ${shortTime(p.published_at)} · 분석 ${shortTime(p.analysis_generated_at)} · 현재 ${p.current_usable ? '유효' : '유효성 확인 필요'}`, 'ie-time');
++      if (limited) append(top, 'p', `${labels[scope]} 분석 ${shortTime(p.analysis_generated_at)} · 현재 ${p.current_usable ? '유효' : '유효성 확인 필요'}`, 'ie-time');
+       if (p.retained_from_previous_attempt) append(top, 'p', '이 범주는 이전 유효 결과입니다. 다른 범주의 새 결과와 같은 실행으로 보지 않습니다.', 'ie-caution');
+     }
+     const banner = fold(top, '처리량·자료 상태·원본 시각', 'ie-status-audit');
++    append(banner, 'p', coverageSummary);
++    append(banner, 'p', `마지막 유효 성공 ${shortTime(status.last_successful_at)}`, 'ie-time');
+     if (!data.selectedSnapshot && data.scope_publications?.[scope]) {
+       const p = data.scope_publications[scope];
+       append(banner, 'p', `${labels[scope]} generation ${p.snapshot_id} · 실행 ${p.run_id || '미확인'} · 게시 ${p.published_at} · 분석 ${p.analysis_generated_at}`);
+@@ -126,9 +136,19 @@
+       if (value.source_errors?.length) append(banner, 'p', `상충 출처 해석 보류: ${value.source_errors.join(', ')}`, 'ie-warning');
+     }
+     const controls = append(target, 'div', null, 'ie-controls');
++    const canonicalScopes = document.querySelectorAll('[data-today-scope]');
+     for (const [key, label] of Object.entries(labels)) {
+       const b = button(controls, label, () => { scope = key; focus = ''; render(); }); b.setAttribute('aria-pressed', String(scope === key));
+-    }
++      // Retain old programmatic shortcuts; only one visible/keyboard scope control.
++      b.dataset.evidenceScope = key;
++      b.hidden = canonicalScopes.length === 3;
++    }
++    if (back) button(controls, '이전 분석 목록으로 돌아가기', () => { ({scope, filter, focus, market} = back); back = null; render(); });
++    const marketLabel = append(controls, 'label', '명시된 시장 ');
++    const marketSelect = append(marketLabel, 'select'); marketSelect.setAttribute('aria-label', '분석 시장');
++    for (const [value, label] of [['all','전체 시장'],['KR','한국'],['US','미국'],['unknown','시장 미확인']]) { const option = append(marketSelect, 'option', label); option.value = value; }
++    marketSelect.value = market;
++    marketSelect.addEventListener('change', () => { market = marketSelect.value; focus = ''; render(); });
+     const inputLabel = append(controls, 'label', '정확한 티커 ');
+     const input = append(inputLabel, 'input'); input.value = filter; input.placeholder = '예: 005930.KS'; input.setAttribute('aria-label', '정확한 티커');
+     input.addEventListener('change', () => { filter = input.value.trim().toUpperCase(); focus = ''; render(); });
+@@ -145,11 +165,11 @@
+     append(target, 'p', '현재 자료를 바탕으로 한 관측·해석입니다. 뒤늦게 알려진 사실과 급등 설명은 추천 당시 근거 또는 예측 성과로 사용하지 않습니다.', 'ie-warning');
+     const all = packet.records || [];
+     const relatedIssues = new Set(all.filter(r => r.symbol === filter).flatMap(r => (r.issue_links || []).map(l => l.issue_id)));
+-    const rows = all.filter(r => r.scope === scope && (!filter || r.symbol === filter || relatedIssues.has(r.id)) && (!focus || r.id === focus));
++    const rows = all.filter(r => r.scope === scope && (market === 'all' || (r.market || r.source_time?.market || 'unknown') === market) && (!filter || r.symbol === filter || relatedIssues.has(r.id)) && (!focus || r.id === focus));
+     if (!rows.length) {
+       const validity = data.scope_publications?.[scope]?.current_validity || coverage[scope];
+-      append(target, 'p', !filter && !focus && validity?.state === 'empty' && validity?.current_usable === true
+-        ? `${labels[scope]}: 정상 분석 완료 · 0건 (유효한 빈 결과)`
++      append(target, 'p', !filter && !focus && market === 'all' && validity?.state === 'empty' && validity?.current_usable === true
++        ? `${scope === 'recommendations' ? '조건을 충족한 추천 없음 · ' : ''}${labels[scope]}: 정상 분석 완료 · 0건 (유효한 빈 결과)`
+         : '이 범위/필터에 표시할 관측이 없습니다. 위 입력 확보 상태와 구분하여 확인하세요.');
+     }
+     for (const r of rows) {
+@@ -180,11 +200,11 @@
+       const links = append(shell, 'div', null, 'ie-controls');
+       for (const link of r.issue_links || []) {
+         const issue = all.find(x => x.id === link.issue_id);
+-        button(links, `연관 이슈: ${issue?.label || link.issue_id}`, () => { scope = 'issues'; focus = link.issue_id; filter = ''; render(); });
++        button(links, `연관 이슈: ${issue?.label || link.issue_id}`, () => { back = {scope, filter, focus, market}; scope = 'issues'; focus = link.issue_id; filter = ''; market = 'all'; render(); });
+         append(card, 'p', `기업 연결 근거: ${link.basis.map(b => `${b.symbol} / upstream ${b.basis}`).join(', ')} (연관, 인과 미확인)`);
+       }
+       if (r.scope === 'issues') {
+-        for (const linked of all.filter(x => x.issue_links?.some(l => l.issue_id === r.id))) button(links, `${labels[linked.scope]} ${linked.symbol}`, () => { scope = linked.scope; filter = linked.symbol; focus = ''; render(); });
++        for (const linked of all.filter(x => x.issue_links?.some(l => l.issue_id === r.id))) button(links, `${labels[linked.scope]} ${linked.symbol}`, () => { back = {scope, filter, focus, market}; scope = linked.scope; filter = linked.symbol; focus = ''; market = 'all'; render(); });
+         append(card, 'p', `원본 기업 관계: ${(r.relations || []).map(b => `${b.symbol} (${b.basis})`).join(', ') || '미제공'}`);
+       }
+       if (r.scope === 'recommendations') button(links, r.record_kind === 'research_watch' ? '현재 연구 관찰 카드로 이동' : '현재 추천 상세로 이동', async () => {
+@@ -216,9 +236,14 @@
+       for (const c of (data.corrections || []).filter(c => c.target_id === r.id || r.source_ids.includes(c.target_id))) append(card, 'p', `정정 기록 ${c.recorded_at} · ${c.author}: ${c.note}`, 'ie-warning');
+       const provenance = (data.provenance || []).filter(p => p.entity_id === r.id);
+       if (provenance.length) { const d = append(card, 'details'); append(d, 'summary', `생산자 실행 이력 (${provenance.length})`); lines(d, '동일 사건의 원본 ID·실행시각', provenance.map(p => `${p.upstream_id || 'ID 없음'} · ${p.producer_run_at || '시각 없음'}`)); }
+-      const raw = fold(card, '감사용 전체 필드 (원본 값·정밀도 유지)', 'ie-raw-audit');
++      const raw = fold(shell, '감사용 전체 필드 (원본 값·정밀도 유지)', 'ie-raw-audit');
+       append(raw, 'pre', JSON.stringify({record:r,sources:packet.sources.filter(s=>r.source_ids.includes(s.id)),corrections,provenance}, null, 2));
+     }
++    if (focusLabel) {
++      const restore = [...(target.querySelectorAll?.('button') || [])].find(b => !b.hidden && b.textContent === focusLabel);
++      (restore || target.querySelector?.('.ie-controls button:not([hidden]), .ie-controls input, .ie-controls select'))?.focus();
++    }
++    if (inputFocus) [...(target.querySelectorAll?.('input, select') || [])].find(n => n.getAttribute('aria-label') === inputFocus)?.focus();
+   }
+   async function load(force = false, snapshot = '') {
+     if (loading || (data && !force)) { if (data) render(); return; }
+@@ -230,9 +255,10 @@
+     } catch (error) {
+       const target = document.getElementById('investment-evidence-content');
+       if (data) render();
+-      if (target) { const warning = el('p', `근거 상태 조회 실패 (${error.message}). ${data ? '이전에 조회한 화면을 보존합니다.' : '결과를 확인하지 못했습니다.'}`, 'ie-warning'); warning.setAttribute('role', 'alert'); target.prepend(warning); }
++      if (target) { const warning = el('p', `근거 상태 조회 실패 (${error.message}). ${data ? '이전에 조회한 화면을 보존합니다.' : '결과를 확인하지 못했습니다.'}`, 'ie-warning'); warning.setAttribute('role', 'alert'); target.prepend(warning); button(warning, '다시 조회', () => load(true)); }
+     } finally { loading = false; }
+   }
++  window.selectInvestmentEvidenceScope = value => { if (!labels[value]) return; scope = value; filter = ''; focus = ''; back = null; render(); };
+   window.loadInvestmentEvidence = load;
+   window.openInvestmentEvidence = sym => { filter = String(sym || '').toUpperCase(); focus = ''; scope = 'recommendations'; if (typeof switchMonitorTab === 'function') switchMonitorTab('evidence'); load(); };
+   document.addEventListener('click', event => { const b = event.target.closest('[data-investment-symbol]'); if (b) window.openInvestmentEvidence(b.dataset.investmentSymbol); });
+--- a/static/monitor-mobile-live.html
++++ b/static/monitor-mobile-live.html
+@@ -3,28 +3,35 @@
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-  <title>Paper Trader Recommendation Console</title>
++  <title>Paper Trader · 분석과 검증</title>
+   <meta name="root-path" content="/paper-trader">
+-  <link rel="stylesheet" href="./static/investment-evidence.css?v=20260908review02">
+-  <link rel="stylesheet" href="./static/style.css?v=20260810portfolioDecision1">
++  <link rel="stylesheet" href="./static/investment-evidence.css?v=sha256-f22831fd0c047509">
++  <link rel="stylesheet" href="./static/style.css?v=sha256-4252d5993f114dd6">
++  <link rel="stylesheet" href="./static/monitor-readability.css?v=sha256-58e071e18ee93c7f">
+ </head>
+ <body>
+-<div class="app-shell monitor-compact ux-redesign ui-cleanup ui-system">
++<div class="app-shell monitor-compact ux-redesign ui-cleanup ui-system ui-readability">
+   <header class="topbar app-header">
+     <div>
+       <p class="eyebrow">Paper Research Console</p>
+       <h1>리서치 대시보드</h1>
+-      <p class="header-subtitle">판단 권한과 차단 사유를 먼저 보고, 위원회·Risk Gate·보조 근거는 펼쳐서 확인합니다.</p>
++      <p class="header-subtitle">추천과 시장 관측을 읽고, 근거와 한계를 확인하세요. 모의 연구용이며 실주문 권한은 없습니다.</p>
+     </div>
+     <div class="topbar-actions title-actions">
+       <a class="button admin-button" href="/paper-trader/users">사용자 관리</a>
+-      <button id="logout-btn" class="secondary logout-compact">Logout</button>
++      <button id="logout-btn" class="secondary logout-compact">로그아웃</button>
+     </div>
+   </header>
+ 
+-  <nav class="monitor-tabs" aria-label="monitor sections">
+-    <button class="monitor-tab active primary-tab" data-tab="overview">추천</button>
+-    <button class="monitor-tab" data-tab="evidence">투자 근거</button>
++  <nav class="main-navigation" aria-label="주 목적지">
++    <button type="button" data-main-group="today" aria-pressed="true">오늘 분석</button>
++    <button type="button" data-main-group="validation" aria-pressed="false">성과 검증</button>
++    <button type="button" data-main-group="paper" aria-pressed="false">모의 운용</button>
++    <button type="button" data-main-group="operations" aria-pressed="false">운영 상태</button>
++  </nav>
++  <nav class="monitor-tabs" aria-label="현재 목적지의 화면">
++    <button class="monitor-tab active primary-tab" data-tab="overview">추천 목록</button>
++    <button class="monitor-tab" data-tab="evidence">분석 근거</button>
+     <button class="monitor-tab" data-tab="portfolio">내 포트폴리오</button>
+     <button class="monitor-tab" data-tab="funds">Fund 엔진</button>
+     <button class="monitor-tab" data-tab="fund-inventory">Fund 자산</button>
+@@ -34,6 +41,13 @@
+     <button class="monitor-tab" data-tab="details">상세</button>
+   </nav>
+ 
++  <nav id="group-detail-links" aria-label="관련 상세 화면"></nav>
++  <nav id="today-scopes" class="today-scopes" aria-label="오늘 분석 영역">
++    <button type="button" data-today-scope="recommendations" aria-pressed="true">추천종목</button>
++    <button type="button" data-today-scope="issues" aria-pressed="false">이슈</button>
++    <button type="button" data-today-scope="gainers" aria-pressed="false">급등주</button>
++  </nav>
++  <p id="screen-load-state" class="screen-load-state" role="status" aria-live="polite"></p>
+   <main class="layout ux-layout">
+     <section class="panel metrics tab-panel ux-primary-panel" data-tab-panel="evidence">
+       <div class="section-header"><h2>투자 근거 · 출처와 변경 이력</h2></div>
+@@ -74,11 +88,13 @@
+     <section class="panel metrics tab-panel ux-primary-panel validation-main-panel" data-tab-panel="validation">
+       <div class="section-header"><div><p class="eyebrow">Outcome Observation</p><h2>추천 사후성과</h2></div><span class="tag">paper / historical</span></div>
+       <p id="validation-daily-summary" class="summary-sentence">일일 추천 성과를 불러오는 중입니다.</p>
++      <details id="validation-observation-details" open><summary>성과 지표·관측 결과 전체 보기</summary>
+       <div id="validation-daily-metrics" class="metric-grid"></div>
+       <section class="nested-panel outcome-grid-panel"><div class="section-header"><div><p class="eyebrow">20-Day Window</p><h2>20일 성과 그리드</h2></div><div class="outcome-window-controls"><button id="outcome-window-prev" class="button secondary" type="button">이전 20일</button><span id="outcome-window-label" class="tag">최근 20일</span><button id="outcome-window-next" class="button secondary" type="button">다음 20일</button></div></div><p id="outcome-grid-summary" class="summary-sentence">20일 단위 성과를 불러오는 중입니다.</p><div id="outcome-grid-metrics" class="metric-grid"></div><div id="outcome-grid-table"></div></section>
+       <section class="nested-panel aftermarket-review-panel"><div class="section-header"><div><p class="eyebrow">20:05 KST Review</p><h2>장마감 리뷰</h2></div><span class="tag">last ready</span></div><p id="aftermarket-review-summary" class="summary-sentence">20시 리뷰를 불러오는 중입니다.</p><div id="aftermarket-review-metrics" class="metric-grid"></div><div id="aftermarket-review-cards" class="audit-card-list compact-list"></div></section>
+       <section class="nested-panel validation-worker-panel"><div class="section-header"><div><p class="eyebrow">Validation Worker</p><h2>사후성과 워커 진행 상태</h2></div><span class="tag">3m batch</span></div><p id="validation-worker-summary" class="summary-sentence">사후성과 워커 상태를 불러오는 중입니다.</p><div id="validation-worker-metrics" class="metric-grid"></div></section>
+       <div id="validation-main-cards" class="audit-card-list"></div>
++      </details>
+     </section>
+ 
+     <section class="panel tab-panel ux-primary-panel org-command-panel" data-tab-panel="org">
+@@ -128,9 +144,10 @@
+     </section>
+   </main>
+ </div>
+-<script src="./static/monitor.js?v=sha256-b00f088427389a90"></script>
+-<script src="./static/investment-evidence.js?v=sha256-ae5913b8a485df8a"></script>
++<script src="./static/monitor.js?v=sha256-15ca7a51e16b39c3"></script>
++<script src="./static/investment-evidence.js?v=sha256-ab8a8c47130a590d"></script>
+ <script>(function(){const ROOT=document.querySelector('meta[name="root-path"]')?.content||'';const b=document.getElementById('logout-btn');if(b)b.addEventListener('click',async()=>{await fetch(`${ROOT}/api/auth/logout`,{method:'POST'}).catch(()=>{});location.href=`${ROOT}/login`;});})();</script>
+ <a class="floating-admin-button" href="/paper-trader/users">⚙ 사용자 관리</a>
++<script src="./static/monitor-navigation.js?v=sha256-1b8646f180461d6f"></script>
+ </body>
+ </html>
+--- /dev/null
++++ b/static/monitor-navigation.js
+@@ -0,0 +1,65 @@
++/* Presentation routing only. Existing panels/loaders remain the single owners. */
++(() => {
++  'use strict';
++  const groups = {
++    today: {label: '오늘 분석', target: 'overview', tabs: ['overview', 'evidence', 'symbols'], details: ['disclosures']},
++    validation: {label: '성과 검증', target: 'validation', tabs: ['validation'], details: ['validation-raw', 'strategy-raw', 'walkforward', 'backtests']},
++    paper: {label: '모의 운용', target: 'portfolio', tabs: ['portfolio', 'fund-inventory'], details: ['fund-trades']},
++    operations: {label: '운영 상태', target: 'org', tabs: ['org', 'funds', 'details'], details: ['research-raw', 'org-raw', 'universe']}
++  };
++  const names = {'disclosures':'공시 자료', 'validation-raw':'사후 근거 상세', 'strategy-raw':'전략 관측', walkforward:'워크포워드 검증', backtests:'백테스트', 'fund-trades':'Fund 거래 상세', 'research-raw':'연구 실행', 'org-raw':'조직 실행', universe:'분석 대상 종목'};
++  let current = 'today';
++  const remembered = {};
++  function selectDetail(detail) {
++    if (!names[detail]) return;
++    document.querySelectorAll('.inner-tab').forEach(b => {
++      const selected = b.dataset.detailTab === detail;
++      b.classList.toggle('active', selected); b.setAttribute('aria-pressed', String(selected));
++    });
++    document.querySelectorAll('.detail-tab-panel').forEach(p => p.classList.toggle('active', p.dataset.detailTabPanel === detail));
++    try { localStorage.setItem('paper_trader_detail_tab', detail); } catch (_) {}
++  }
++  function sync(tab, detail) {
++    if (tab === 'details') {
++      detail ||= document.querySelector('.inner-tab.active')?.dataset.detailTab;
++      current = Object.keys(groups).find(k => groups[k].details.includes(detail)) || 'operations';
++    } else current = Object.keys(groups).find(k => groups[k].tabs.includes(tab)) || 'today';
++    remembered[current] = {tab, detail};
++    document.querySelectorAll('[data-main-group]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mainGroup === current)));
++    document.querySelectorAll('.monitor-tab').forEach(b => {
++      b.hidden = !groups[current].tabs.includes(b.dataset.tab);
++      b.setAttribute('aria-pressed', String(b.dataset.tab === tab));
++    });
++    document.querySelectorAll('[data-group-detail]').forEach(b => {
++      b.hidden = !groups[current].details.includes(b.dataset.groupDetail);
++      b.setAttribute('aria-pressed', String(tab === 'details' && b.dataset.groupDetail === detail));
++    });
++    document.getElementById('today-scopes').hidden = current !== 'today';
++    if (document.activeElement?.hidden) document.querySelector(`[data-main-group="${current}"]`)?.focus();
++  }
++  function go(tab, detail) {
++    if (detail) selectDetail(detail);
++    switchMonitorTab(tab);
++    sync(tab, detail);
++  }
++  window.monitorNavigation = {sync, go, selectDetail, groups};
++  const sub = document.getElementById('group-detail-links');
++  for (const [key, label] of Object.entries(names)) {
++    const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
++    b.dataset.groupDetail = key; b.addEventListener('click', () => go('details', key)); sub.append(b);
++  }
++  document.querySelectorAll('[data-main-group]').forEach(b => b.addEventListener('click', () => {
++    const k = b.dataset.mainGroup, saved = remembered[k];
++    go(saved?.tab || groups[k].target, saved?.detail);
++  }));
++  document.querySelectorAll('[data-today-scope]').forEach(b => b.addEventListener('click', () => {
++    window.selectInvestmentEvidenceScope?.(b.dataset.todayScope);
++    go('evidence');
++  }));
++  document.addEventListener('click', e => {
++    const b = e.target.closest('.inner-tab');
++    if (b) { selectDetail(b.dataset.detailTab); sync('details', b.dataset.detailTab); }
++  });
++  try { selectDetail(localStorage.getItem('paper_trader_detail_tab')); } catch (_) {}
++  sync(document.querySelector('.monitor-tab.active')?.dataset.tab || 'overview');
++})();
+--- /dev/null
++++ b/static/monitor-readability.css
+@@ -0,0 +1,125 @@
++/* UI readability layer: shared typography, navigation and screen-specific layouts. */
++:root { --read-body: #e5e7eb; --read-muted: #cbd5e1; --read-surface: #111827; --read-line: #475569; --read-link: #93c5fd; --read-warning: #fde68a; }
++html { color-scheme: dark; }
++.ui-system.ui-readability #recommendations-cards :is(p, li, span, em, small, dt, dd, label, summary, button) { font-size: 15px !important; line-height: 1.6 !important; }
++.ui-system.ui-readability #recommendations-cards :is(small, dt, .hint, .badge, .tag, .rec-decision-meta span) { font-size: 13px !important; }
++.ui-system.ui-readability #recommendations-cards :is(.decision-price-summary, .rec-product-card, .decision-card) { overflow: visible !important; }
++/* Legacy recommendation rules use !important. These bounded overrides retain
++   their layout/protection hooks while removing tiny labels and clipped facts. */
++.ui-system.ui-readability #recommendations-cards :is(.authority-badge, .decision-price-summary dt, .decision-price-summary small, .decision-price-summary > p, .decision-summary b, .decision-meta b, .decision-fact-list b, .validation-summary-row > b, .rec-decision-score span, .rec-decision-score em) { font-size: 13px !important; line-height: 1.5 !important; }
++.ui-system.ui-readability #recommendations-cards :is(.decision-summary span, .decision-meta span) { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; font-size: 15px !important; line-height: 1.65 !important; }
++.ui-system.ui-readability #recommendations-cards .decision-price-summary dd { flex-wrap: wrap !important; }
++.ui-system.ui-readability :is(.org-axis-card > span, .org-priority-card span, .org-domain-card span, .fund-voice-breakdown b, .fund-voice-breakdown small) { font-size: 13px !important; line-height: 1.5 !important; }
++.ui-system.ui-readability :is(.outcome-symbol-name b, .outcome-symbol-name span, .outcome-symbol-name em, .outcome-labeled-cell > span, .outcome-day-stats span) { font-size: 13px !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
++.ui-system.ui-readability :is(.outcome-labeled-cell > b, .outcome-price-pair b) { font-size: 15px !important; white-space: normal !important; overflow-wrap: anywhere !important; }
++.ui-system.ui-readability #investment-evidence-content :is(.ie-time, .ie-meta, .ie-kind, .ie-caution) { font-size: 13px; line-height: 1.6; }
++.ui-system.ui-readability #investment-evidence-content .ie-title { font-size: 19px; line-height: 1.45; }
++.ui-system.ui-readability #investment-evidence-content .ie-card h4 { font-size: 15px; margin-top: 18px; }
++.ui-system.ui-readability #investment-evidence-content .ie-observations { padding: 0; }
++body { margin: 0; background: #0b1220; color: var(--read-body); font-size: 16px; line-height: 1.6; }
++.ui-system.ui-readability { max-width: 1240px; margin-inline: auto; padding: 24px; }
++.ui-system.ui-readability *, .ui-system.ui-readability *::before, .ui-system.ui-readability *::after { box-sizing: border-box; }
++.ui-system.ui-readability [hidden] { display: none !important; }
++.ui-system.ui-readability .topbar { align-items: flex-start; gap: 16px; }
++.ui-system.ui-readability h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.3; }
++.ui-system.ui-readability h2 { font-size: 22px; line-height: 1.4; }
++.ui-system.ui-readability h3, .ui-system.ui-readability .ie-title { font-size: 19px; line-height: 1.45; }
++.ui-system.ui-readability p, .ui-system.ui-readability li { line-height: 1.65; }
++.ui-system.ui-readability p { max-width: 76ch; }
++.ui-system.ui-readability .header-subtitle { font-size: 15px; color: var(--read-muted); }
++.ui-system.ui-readability .main-navigation { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 24px 0 12px; }
++.ui-system.ui-readability .monitor-tabs, .ui-system.ui-readability #group-detail-links, .ui-system.ui-readability .today-scopes, .ui-system.ui-readability #detail-tabs { display: flex; flex-wrap: wrap; overflow: visible; gap: 8px; white-space: normal; }
++.ui-system.ui-readability .monitor-tabs { margin: 12px 0 8px; border: 0; }
++.ui-system.ui-readability .monitor-tabs { overflow: visible !important; flex-wrap: wrap !important; white-space: normal !important; }
++.ui-system.ui-readability.monitor-compact > .monitor-tabs { position: static !important; height: auto !important; }
++.ui-system.ui-readability .monitor-tabs .monitor-tab { font-size: 14px !important; height: auto !important; min-height: 44px !important; min-width: 0 !important; white-space: normal !important; padding: 10px 14px !important; }
++.ui-system.ui-readability .monitor-tabs .monitor-tab[data-tab]::after { content: none !important; }
++.ui-system.ui-readability #group-detail-links:empty { display: none; }
++.ui-system.ui-readability .today-scopes { margin: 12px 0 20px; }
++.ui-system.ui-readability button, .ui-system.ui-readability .button, .ui-system.ui-readability select, .ui-system.ui-readability input, .ui-system.ui-readability summary { min-height: 44px; font: inherit; font-size: 14px; }
++.ui-system.ui-readability button, .ui-system.ui-readability .button, .ui-system.ui-readability summary { padding: 10px 14px; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
++.ui-system.ui-readability button, .ui-system.ui-readability .button { color: var(--read-body); background: #1e293b; border: 1px solid var(--read-line); border-radius: 9px; }
++.ui-system.ui-readability button[aria-pressed=true], .ui-system.ui-readability .monitor-tab.active, .ui-system.ui-readability .inner-tab.active { background: #1e3a5f; color: #eff6ff; border-color: #93c5fd; font-weight: 700; }
++.ui-system.ui-readability .main-navigation button { font-size: 16px; }
++/* Operator computed-size findings: legacy button min-height:34px and 11px
++   badges/12px eyebrows/12.5px mobile summaries were all !important. */
++.ui-system.ui-readability .main-navigation > button,
++.ui-system.ui-readability .today-scopes > button { min-height: 44px !important; height: auto !important; padding: 10px 14px !important; line-height: 1.5 !important; box-sizing: border-box !important; }
++.ui-system.ui-readability .tab-panel :is(.tag, .badge, .pill, .decision-badge, .eyebrow) { font-size: 13px !important; line-height: 1.5 !important; }
++.ui-system.ui-readability .tab-panel .summary-sentence { font-size: 15px !important; line-height: 1.6 !important; }
++.ui-system.ui-readability :focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
++.ui-system.ui-readability a { color: var(--read-link); overflow-wrap: anywhere; }
++.ui-system.ui-readability .panel, .ui-system.ui-readability .nested-panel, .ui-system.ui-readability article { min-width: 0; }
++.ui-system.ui-readability .layout { display: block; }
++.ui-system.ui-readability .panel { padding: 24px; margin-block: 16px; }
++.ui-system.ui-readability .tab-panel:not(.active), .ui-system.ui-readability .detail-tab-panel:not(.active) { display: none !important; }
++.ui-system.ui-readability .section-header { flex-wrap: wrap; gap: 12px; }
++.ui-system.ui-readability .summary-sentence, .ui-system.ui-readability .audit-sub, .ui-system.ui-readability .rec-decision-copy, .ui-system.ui-readability .ie-card p, .ui-system.ui-readability .ie-card li { font-size: 15px; }
++.ui-system.ui-readability .hint, .ui-system.ui-readability .tag, .ui-system.ui-readability .badge, .ui-system.ui-readability .eyebrow, .ui-system.ui-readability small, .ui-system.ui-readability .metric-label, .ui-system.ui-readability .audit-foot, .ui-system.ui-readability .ie-meta, .ui-system.ui-readability .ie-kind, .ui-system.ui-readability .ie-time, .ui-system.ui-readability .outcome-cell-label { font-size: 13px; line-height: 1.5; color: var(--read-muted); }
++.ui-system.ui-readability .metric-card { padding: 16px; min-width: 0; }
++.ui-system.ui-readability .metric-value { font-size: 24px; line-height: 1.4; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
++.ui-system.ui-readability .metric-grid { grid-template-columns: repeat(auto-fit,minmax(min(190px,100%),1fr)); gap: 12px; }
++.ui-system.ui-readability .ie-card, .ui-system.ui-readability .rec-product-card, .ui-system.ui-readability .recommendation-card { background: var(--read-surface); padding: 22px; margin-block: 18px; border: 1px solid var(--read-line); border-radius: 12px; }
++.ui-system.ui-readability .ie-card { max-width: 900px; }
++.ui-system.ui-readability .ie-card-head, .ui-system.ui-readability .rec-product-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
++.ui-system.ui-readability .ie-card-head .ie-title { margin: 0; flex: 1 1 240px; }
++.ui-system.ui-readability .ie-symbol, .ui-system.ui-readability code { overflow-wrap: anywhere; white-space: normal; }
++.ui-system.ui-readability .ie-status { background: #172033; color: var(--read-body); padding: 18px; border-left: 4px solid #93c5fd; }
++.ui-system.ui-readability .ie-status p { margin-block: 6px; font-size: 14px; }
++.ui-system.ui-readability .ie-status strong { font-size: 17px; }
++.ui-system.ui-readability .ie-caution, .ui-system.ui-readability .ie-warning { color: var(--read-warning); font-size: 14px; }
++.ui-system.ui-readability .ie-interpretation { margin-block: 20px; padding: 0 0 0 14px; border-left: 3px solid #93c5fd; background: transparent; }
++.ui-system.ui-readability .ie-interpretation h4, .ui-system.ui-readability .ie-card h4 { font-size: 15px; margin: 18px 0 8px; }
++.ui-system.ui-readability .ie-observations { display: grid; gap: 0; padding: 0; list-style: none; }
++.ui-system.ui-readability .ie-observations li { padding: 10px 0; border-bottom: 1px solid #334155; font-variant-numeric: tabular-nums; }
++.ui-system.ui-readability .ie-controls { gap: 10px; align-items: end; margin-block: 16px; }
++.ui-system.ui-readability .ie-controls label { display: grid; gap: 4px; font-size: 13px; }
++.ui-system.ui-readability .ie-controls input, .ui-system.ui-readability .ie-controls select { max-width: 100%; min-width: 0; width: 220px; }
++.ui-system.ui-readability details { margin-block: 12px; border: 1px solid #334155; border-radius: 8px; }
++.ui-system.ui-readability summary { color: #dbeafe; font-size: 14px; }
++.ui-system.ui-readability details[open] > :not(summary) { margin-inline: 14px; }
++.ui-system.ui-readability details details { margin-inline: 14px; }
++.ui-system.ui-readability .ie-source { padding-block: 14px; border-bottom: 1px solid #334155; }
++.ui-system.ui-readability pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; font-size: 13px; }
++.ui-system.ui-readability .table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid #475569; border-radius: 8px; }
++.ui-system.ui-readability .table-wrap { scrollbar-width: auto; }
++.ui-system.ui-readability .table-wrap::-webkit-scrollbar { display: block; width: 10px; height: 10px; }
++.ui-system.ui-readability table { border-collapse: collapse; font-size: 14px; line-height: 1.5; }
++.ui-system.ui-readability .data-table th, .ui-system.ui-readability .data-table td { padding: 12px; font-size: 14px; white-space: normal; min-width: 100px; max-width: 360px; overflow-wrap: anywhere; }
++.ui-system.ui-readability .data-table th { color: #f8fafc; background: #1e293b; text-align: left; }
++.ui-system.ui-readability .data-table td { color: var(--read-body); font-variant-numeric: tabular-nums; }
++.ui-system.ui-readability .table-scroll-hint { color: var(--read-muted); font-size: 13px; margin: 8px 0; }
++.ui-system.ui-readability .outcome-symbol-row { min-width: 0; gap: 12px; }
++.ui-system.ui-readability .outcome-symbol-row > * { min-width: 0; overflow-wrap: anywhere; white-space: normal; text-overflow: clip; font-size: 14px; }
++.ui-system.ui-readability .outcome-labeled-cell > span { color: #cbd5e1 !important; }
++.ui-system.ui-readability :is(.outcome-chip, .outcome-symbol-header, .outcome-price-pair em) { font-size: 13px; line-height: 1.5; }
++.ui-system.ui-readability .outcome-price-pair { display: flex; flex-wrap: wrap; white-space: normal; min-width: 0; max-width: 100%; }
++.ui-system.ui-readability .outcome-price-pair > * { min-width: 0; max-width: 100%; }
++.ui-system.ui-readability .outcome-price-pair small { flex-basis: 100%; }
++.ui-system.ui-readability .outcome-day-card { min-width: 0; padding: 16px; }
++.ui-system.ui-readability .outcome-cell-label { display: block; }
++.ui-system.ui-readability .rec-evidence-strip { display: flex; flex-wrap: wrap; gap: 12px; }
++.ui-system.ui-readability .rec-evidence-strip > * { min-width: 130px; flex: 1; }
++.ui-system.ui-readability .rec-evidence-strip small { font-size: 15px; color: var(--read-body); }
++.ui-system.ui-readability .empty-state, .ui-system.ui-readability .screen-load-state { padding: 18px; font-size: 15px; color: var(--read-body); background: #172033; border-left: 3px solid #93c5fd; }
++.ui-system.ui-readability .screen-load-state:empty { display: none; }
++.ui-system.ui-readability .screen-load-state button { margin-left: 12px; }
++@media(max-width: 700px) {
++  .ui-system.ui-readability .org-axis-grid { grid-template-columns: 1fr !important; }
++  .ui-system.ui-readability :is(.org-domain-grid, .fund-extra-grid) { grid-template-columns: 1fr !important; }
++  .ui-system.ui-readability { padding: 12px; }
++  .ui-system.ui-readability .main-navigation { grid-template-columns: repeat(2,minmax(0,1fr)); }
++  .ui-system.ui-readability .topbar { flex-direction: column; }
++  .ui-system.ui-readability .panel { padding: 16px; }
++  .ui-system.ui-readability .ie-card, .ui-system.ui-readability .rec-product-card, .ui-system.ui-readability .recommendation-card { padding: 16px; }
++  .ui-system.ui-readability .today-scopes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
++  .ui-system.ui-readability .today-scopes button { padding: 10px 6px; }
++  .ui-system.ui-readability .outcome-symbol-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
++  .ui-system.ui-readability .outcome-symbol-header { display: none; }
++  .ui-system.ui-readability .outcome-symbol-row > :first-child { grid-column: 1 / -1; }
++  .ui-system.ui-readability .split-workarea, .ui-system.ui-readability .symbol-workarea { display: block; }
++  .ui-system.ui-readability .side-panel { width: auto; max-width: 100%; }
++  .ui-system.ui-readability .strategy-controls, .ui-system.ui-readability .symbol-filter-grid { flex-wrap: wrap; }
++  .ui-system.ui-readability input, .ui-system.ui-readability select { max-width: 100%; }
++  .ui-system.ui-readability .rec-product-title, .ui-system.ui-readability .audit-card-top { flex-wrap: wrap; }
++}
+--- a/static/monitor.html
++++ b/static/monitor.html
+@@ -3,28 +3,35 @@
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-  <title>Paper Trader Recommendation Console</title>
++  <title>Paper Trader · 분석과 검증</title>
+   <meta name="root-path" content="/paper-trader">
+-  <link rel="stylesheet" href="./static/investment-evidence.css?v=20260908review02">
+-  <link rel="stylesheet" href="./static/style.css?v=20260810portfolioDecision1">
++  <link rel="stylesheet" href="./static/investment-evidence.css?v=sha256-f22831fd0c047509">
++  <link rel="stylesheet" href="./static/style.css?v=sha256-4252d5993f114dd6">
++  <link rel="stylesheet" href="./static/monitor-readability.css?v=sha256-58e071e18ee93c7f">
+ </head>
+ <body>
+-<div class="app-shell monitor-compact ux-redesign ui-cleanup ui-system">
++<div class="app-shell monitor-compact ux-redesign ui-cleanup ui-system ui-readability">
+   <header class="topbar app-header">
+     <div>
+       <p class="eyebrow">Paper Research Console</p>
+       <h1>리서치 대시보드</h1>
+-      <p class="header-subtitle">판단 권한과 차단 사유를 먼저 보고, 위원회·Risk Gate·보조 근거는 펼쳐서 확인합니다.</p>
++      <p class="header-subtitle">추천과 시장 관측을 읽고, 근거와 한계를 확인하세요. 모의 연구용이며 실주문 권한은 없습니다.</p>
+     </div>
+     <div class="topbar-actions title-actions">
+       <a class="button admin-button" href="/paper-trader/users">사용자 관리</a>
+-      <button id="logout-btn" class="secondary logout-compact">Logout</button>
++      <button id="logout-btn" class="secondary logout-compact">로그아웃</button>
+     </div>
+   </header>
+ 
+-  <nav class="monitor-tabs" aria-label="monitor sections">
+-    <button class="monitor-tab active primary-tab" data-tab="overview">추천</button>
+-    <button class="monitor-tab" data-tab="evidence">투자 근거</button>
++  <nav class="main-navigation" aria-label="주 목적지">
++    <button type="button" data-main-group="today" aria-pressed="true">오늘 분석</button>
++    <button type="button" data-main-group="validation" aria-pressed="false">성과 검증</button>
++    <button type="button" data-main-group="paper" aria-pressed="false">모의 운용</button>
++    <button type="button" data-main-group="operations" aria-pressed="false">운영 상태</button>
++  </nav>
++  <nav class="monitor-tabs" aria-label="현재 목적지의 화면">
++    <button class="monitor-tab active primary-tab" data-tab="overview">추천 목록</button>
++    <button class="monitor-tab" data-tab="evidence">분석 근거</button>
+     <button class="monitor-tab" data-tab="portfolio">내 포트폴리오</button>
+     <button class="monitor-tab" data-tab="funds">Fund 엔진</button>
+     <button class="monitor-tab" data-tab="fund-inventory">Fund 자산</button>
+@@ -34,6 +41,13 @@
+     <button class="monitor-tab" data-tab="details">상세</button>
+   </nav>
+ 
++  <nav id="group-detail-links" aria-label="관련 상세 화면"></nav>
++  <nav id="today-scopes" class="today-scopes" aria-label="오늘 분석 영역">
++    <button type="button" data-today-scope="recommendations" aria-pressed="true">추천종목</button>
++    <button type="button" data-today-scope="issues" aria-pressed="false">이슈</button>
++    <button type="button" data-today-scope="gainers" aria-pressed="false">급등주</button>
++  </nav>
++  <p id="screen-load-state" class="screen-load-state" role="status" aria-live="polite"></p>
+   <main class="layout ux-layout">
+     <section class="panel metrics tab-panel ux-primary-panel" data-tab-panel="evidence">
+       <div class="section-header"><h2>투자 근거 · 출처와 변경 이력</h2></div>
+@@ -74,11 +88,13 @@
+     <section class="panel metrics tab-panel ux-primary-panel validation-main-panel" data-tab-panel="validation">
+       <div class="section-header"><div><p class="eyebrow">Outcome Observation</p><h2>추천 사후성과</h2></div><span class="tag">paper / historical</span></div>
+       <p id="validation-daily-summary" class="summary-sentence">일일 추천 성과를 불러오는 중입니다.</p>
++      <details id="validation-observation-details" open><summary>성과 지표·관측 결과 전체 보기</summary>
+       <div id="validation-daily-metrics" class="metric-grid"></div>
+       <section class="nested-panel outcome-grid-panel"><div class="section-header"><div><p class="eyebrow">20-Day Window</p><h2>20일 성과 그리드</h2></div><div class="outcome-window-controls"><button id="outcome-window-prev" class="button secondary" type="button">이전 20일</button><span id="outcome-window-label" class="tag">최근 20일</span><button id="outcome-window-next" class="button secondary" type="button">다음 20일</button></div></div><p id="outcome-grid-summary" class="summary-sentence">20일 단위 성과를 불러오는 중입니다.</p><div id="outcome-grid-metrics" class="metric-grid"></div><div id="outcome-grid-table"></div></section>
+       <section class="nested-panel aftermarket-review-panel"><div class="section-header"><div><p class="eyebrow">20:05 KST Review</p><h2>장마감 리뷰</h2></div><span class="tag">last ready</span></div><p id="aftermarket-review-summary" class="summary-sentence">20시 리뷰를 불러오는 중입니다.</p><div id="aftermarket-review-metrics" class="metric-grid"></div><div id="aftermarket-review-cards" class="audit-card-list compact-list"></div></section>
+       <section class="nested-panel validation-worker-panel"><div class="section-header"><div><p class="eyebrow">Validation Worker</p><h2>사후성과 워커 진행 상태</h2></div><span class="tag">3m batch</span></div><p id="validation-worker-summary" class="summary-sentence">사후성과 워커 상태를 불러오는 중입니다.</p><div id="validation-worker-metrics" class="metric-grid"></div></section>
+       <div id="validation-main-cards" class="audit-card-list"></div>
++      </details>
+     </section>
+ 
+     <section class="panel tab-panel ux-primary-panel org-command-panel" data-tab-panel="org">
+@@ -128,9 +144,10 @@
+     </section>
+   </main>
+ </div>
+-<script src="./static/monitor.js?v=sha256-b00f088427389a90"></script>
+-<script src="./static/investment-evidence.js?v=sha256-ae5913b8a485df8a"></script>
++<script src="./static/monitor.js?v=sha256-15ca7a51e16b39c3"></script>
++<script src="./static/investment-evidence.js?v=sha256-ab8a8c47130a590d"></script>
+ <script>(function(){const ROOT=document.querySelector('meta[name="root-path"]')?.content||'';const b=document.getElementById('logout-btn');if(b)b.addEventListener('click',async()=>{await fetch(`${ROOT}/api/auth/logout`,{method:'POST'}).catch(()=>{});location.href=`${ROOT}/login`;});})();</script>
+ <a class="floating-admin-button" href="/paper-trader/users">⚙ 사용자 관리</a>
++<script src="./static/monitor-navigation.js?v=sha256-1b8646f180461d6f"></script>
+ </body>
+ </html>
+--- a/static/monitor.js
++++ b/static/monitor.js
+@@ -105,7 +105,8 @@
+   try {
+     return await api(apiPath);
+   } catch (_) {
+-    const data = await staticJson(staticPath, fallback);
++    const data = await staticJson(staticPath, null);
++    if (data == null) throw new Error('API와 정적 완료본 조회 실패: ' + apiPath);
+     if (data && typeof data === 'object' && !Array.isArray(data)) {
+       return {...data, _artifact_warning: data._artifact_warning || {type: 'static_fallback', path: staticPath}};
+     }
+@@ -218,7 +219,8 @@
+   document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.toggle('active', panel.dataset.tabPanel === next));
+   localStorage.setItem('paper_trader_monitor_tab', next);
+   if (location.hash !== `#${next}`) history.replaceState(null, '', `#${next}`);
+-  if (next === 'evidence') { window.loadInvestmentEvidence?.(); return; }
++  window.monitorNavigation?.sync(next);
++  if (next === 'evidence') { document.getElementById('screen-load-state')?.replaceChildren(); window.loadInvestmentEvidence?.(); return; }
+   ensureTabLoaded(next).catch(console.error);
+ }
+ 
+@@ -293,10 +295,10 @@
+   const target = document.getElementById(targetId);
+   if (!target) return;
+   if (!rows.length) {
+-    target.innerHTML = '<div class="empty-state">No data yet.</div>';
++    target.innerHTML = '<div class="empty-state">표시할 자료가 없습니다. 아직 수집되지 않았거나 조회되지 않은 상태일 수 있습니다.</div>';
+     return;
+   }
+-  target.innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(rowRenderer).join("")}</tbody></table></div>`;
++  target.innerHTML = `<p class="table-scroll-hint">표가 넓으면 이 표 안에서 좌우로 이동하세요. 각 값의 단위는 열 제목과 셀을 확인하세요.</p><div class="table-wrap" role="region" aria-label="${escapeHtml(headers.join(' · '))}" tabindex="0"><table class="data-table"><thead><tr>${headers.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(rowRenderer).join("")}</tbody></table></div>`;
+ }
+ 
+ 
+@@ -3758,8 +3760,9 @@
+ }
+ 
+ function outcomePriceLabel(value) {
++  if (value == null || value === '') return '미확인';
+   const num = Number(value);
+-  return Number.isFinite(num) ? num.toLocaleString() : '-';
++  return Number.isFinite(num) ? num.toLocaleString('ko-KR', {maximumFractionDigits:20}) : '미확인';
+ }
+ 
+ function outcomeExitPrice(row = {}) {
+@@ -3767,7 +3770,8 @@
+ }
+ 
+ function outcomePricePair(row = {}) {
+-  return `<span class="outcome-price-pair"><b>${outcomePriceLabel(row.entry_close)}</b><em>→</em><b>${outcomePriceLabel(outcomeExitPrice(row))}</b></span>`;
++  const unit = row.currency || (row.market === 'KR' ? '원' : row.market === 'US' ? 'USD' : '통화 미확인');
++  return `<span class="outcome-price-pair"><b>${outcomePriceLabel(row.entry_close)}</b><em>→</em><b>${outcomePriceLabel(outcomeExitPrice(row))}</b><small>${escapeHtml(unit)}</small></span>`;
+ }
+ 
+ function sortedOutcomeDates(rows = []) {
+@@ -3837,7 +3841,7 @@
+       const bDone = ['target_hit','stop_hit','timeout'].includes(b.event) ? 1 : 0;
+       return bDone - aDone || Math.abs(Number(b.forward_return_pct) || 0) - Math.abs(Number(a.forward_return_pct) || 0);
+     });
+-    const visible = sortedRows.slice(0, 8);
++    const visible = sortedRows;
+     const rowsHtml = visible.map((row) => {
+       const eventClass = outcomeEventClass(row);
+       const returnClass = outcomeValueClass(row.forward_return_pct);
+@@ -3847,7 +3851,7 @@
+       return `<div class="outcome-symbol-row"><div class="outcome-symbol-name"><span class="outcome-cell-label">종목</span>${symbolTitle}<em>${row.status || '-'}</em></div>${outcomeResultCell('결과', `<span class="outcome-chip ${eventClass}">${outcomeEventLabel(row)}</span>`)}${outcomeResultCell('매입→판정', outcomePricePair(row), 'outcome-price-cell')}${outcomeResultCell('실현수익률', pct(row.forward_return_pct), `outcome-result ${returnClass}`)}${outcomeResultCell('대비', pct(row.excess_return_pct), `outcome-result ${excessClass}`)}</div>`;
+ 
+     }).join('');
+-    const more = day.rows.length > visible.length ? `<div class="outcome-more-row">외 ${day.rows.length - visible.length}개 종목</div>` : '';
++    const more = ''; // Preserve every row in the selected window, including rows after eight.
+     return `<article class="outcome-day-card"><div class="outcome-day-head"><div><span class="outcome-cell-label">평가일</span><b>${day.date}</b></div><div class="outcome-day-stats"><span>표본 ${day.summary.total}</span><span>완료 ${day.summary.completed}</span><span>대기 ${day.summary.pending}</span><span>Hit ${day.summary.hitRate == null ? '-' : pct(day.summary.hitRate)}</span><span class="${outcomeValueClass(day.summary.avgReturn)}">실현 ${pct(day.summary.avgReturn)}</span><span class="${outcomeValueClass(day.summary.avgExcess)}">대비 ${pct(day.summary.avgExcess)}</span></div></div><div class="outcome-symbol-table"><div class="outcome-symbol-header"><span>종목명 / 티커</span><span>결과</span><span>매입 → 판정</span><span>실현</span><span>대비</span></div>${rowsHtml || '<div class="empty-state compact">표시할 종목이 없습니다.</div>'}${more}</div></article>`;
+   }).join('');
+   setHtml('outcome-grid-table', activeRows.length ? `<div class="outcome-day-list">${cards}</div>` : '<div class="empty-state">표시할 20일 성과 데이터가 없습니다.</div>');
+@@ -3876,23 +3880,15 @@
+   const age = worker.age_sec ?? workerStatus.age_sec;
+   const isFresh = Number.isFinite(Number(age)) ? Number(age) < 600 : false;
+   const statusLabel = worker.status === 'ok' && isFresh ? '정상 순환' : (worker.status || 'unknown');
+-  let inferredNextRunAt = workerStatus.next_run_at || null;
+-  if (!inferredNextRunAt && (worker.mtime || worker.last_run_at) && (worker.cadence_recommendation || capacity.cadence_recommendation)) {
+-    const baseMs = worker.mtime ? worker.mtime * 1000 : Date.parse(worker.last_run_at);
+-    const cad = String(worker.cadence_recommendation || capacity.cadence_recommendation || '');
+-    const amount = parseInt(cad, 10);
+-    const durMs = cad.endsWith('m') ? amount * 60000 : amount * 1000;
+-    if (Number.isFinite(baseMs) && Number.isFinite(durMs)) inferredNextRunAt = baseMs + durMs;
+-  }
+-  const inferredNextIn = workerStatus.next_run_in_sec ?? (inferredNextRunAt ? (inferredNextRunAt - Date.now()) / 1000 : null);
+-  const nextRun = inferredNextRunAt ? fmtDateTime(inferredNextRunAt) : '-';
+-  const nextIn = inferredNextIn == null ? '-' : fmtDurationSec(inferredNextIn);
+-  setHtml('validation-worker-summary', `검증 워커 ${statusLabel} · 최근 실행 ${fmtDateTime(worker.last_run_at || worker.mtime)} · 다음 예상 ${nextRun} (${nextIn}) · batch ${worker.processed_combinations ?? sim.processed_combinations ?? '-'}건 · backlog ${fmt(worker.pending_results_estimate ?? capacity.pending_results_estimate)}`);
++  // A cadence recommendation is not a scheduled-run receipt.
++  const nextRun = workerStatus.next_run_at ? fmtDateTime(workerStatus.next_run_at) : '예정 미확인';
++  const nextIn = workerStatus.next_run_in_sec == null ? '미확인' : fmtDurationSec(workerStatus.next_run_in_sec);
++  setHtml('validation-worker-summary', `검증 워커 ${statusLabel} · 최근 실행 ${fmtDateTime(worker.last_run_at || worker.mtime)} · 다음 예정 ${nextRun} (${nextIn}) · batch ${worker.processed_combinations ?? sim.processed_combinations ?? '-'}건 · backlog ${fmt(worker.pending_results_estimate ?? capacity.pending_results_estimate)}`);
+   setHtml('validation-worker-metrics', `
+-    <div class="metric-card verdict ${worker.status || ''}"><div class="metric-label">워커 상태</div><div class="metric-value">${statusLabel}</div><div class="metric-label">실패 ${worker.consecutive_failures ?? 0}</div></div>
++    <div class="metric-card verdict ${worker.status || ''}"><div class="metric-label">워커 상태</div><div class="metric-value">${statusLabel}</div><div class="metric-label">실패 ${worker.consecutive_failures ?? '미확인'}</div></div>
+     <div class="metric-card"><div class="metric-label">마지막 실행</div><div class="metric-value small-text">${fmtDateTime(worker.last_run_at || worker.mtime)}</div><div class="metric-label">${fmtDurationSec(age)} 전</div></div>
+     <div class="metric-card"><div class="metric-label">다음 예정</div><div class="metric-value small-text">${nextRun}</div><div class="metric-label">${nextIn} 후 · ${worker.cadence_recommendation || capacity.cadence_recommendation || '-'}</div></div>
+-    <div class="metric-card"><div class="metric-label">최근 Batch</div><div class="metric-value">${worker.processed_combinations ?? sim.processed_combinations ?? '-'}</div><div class="metric-label">inserted ${worker.saved?.inserted ?? sim.saved?.inserted ?? 0} · skipped ${worker.saved?.skipped ?? sim.saved?.skipped ?? 0}</div></div>
++    <div class="metric-card"><div class="metric-label">최근 Batch</div><div class="metric-value">${worker.processed_combinations ?? sim.processed_combinations ?? '-'}</div><div class="metric-label">inserted ${worker.saved?.inserted ?? sim.saved?.inserted ?? '미확인'} · skipped ${worker.saved?.skipped ?? sim.saved?.skipped ?? '미확인'}</div></div>
+     <div class="metric-card"><div class="metric-label">백로그</div><div class="metric-value small-text">${fmt(worker.pending_results_estimate ?? capacity.pending_results_estimate)}</div><div class="metric-label">coverage ${pct(worker.coverage_pct ?? capacity.coverage_pct)}</div></div>
+     <div class="metric-card"><div class="metric-label">추천 검증</div><div class="metric-value">${current.batch_size ?? sim.processed_combinations ?? '-'}</div><div class="metric-label">symbols ${(current.symbols || []).length || '-'} · logics ${(current.logics || []).length || '-'}</div></div>
+   `);
+@@ -3928,6 +3924,12 @@
+   if ((pipe.recommendations_summary?.trade_eligible_count ?? 0) === 0) blockers.push('trade eligible 0');
+   if ((funnelSummary.critic_high || 0) > 0) blockers.push(`critic high ${funnelSummary.critic_high}`);
+   setHtml('validation-daily-summary', `최신 일자 ${latestDate || '-'} · paper/historical 사후성과 ${dailyRows.length}개 · 완료 ${dailyCompleted.length}개 · 대기 ${dailyPending.length}개${blockers.length ? ` · 주요 blocker: ${blockers.slice(0,3).join(', ')}` : ''}`);
++  const observationDetails = document.getElementById('validation-observation-details');
++  if (observationDetails && observationDetails.dataset.hasRows !== String(rows.length > 0)) {
++    observationDetails.open = rows.length > 0;
++    observationDetails.dataset.hasRows = String(rows.length > 0);
++  }
++  if (!rows.length) setHtml('validation-daily-summary', '아직 비교할 사후성과 자료가 없습니다. 수익률 0%를 뜻하지 않습니다. 관측 완료 여부를 운영 상태에서 확인하거나 상태를 다시 조회하세요. 지표 정의와 진단은 아래에서 펼쳐볼 수 있습니다.');
+   setHtml('validation-daily-metrics', `
+     <div class="metric-card"><div class="metric-label">일일 Hit</div><div class="metric-value">${dailyHitRate == null ? '-' : pct(dailyHitRate)}</div><div class="metric-label">${dailyHits} hit / ${dailyMisses} miss</div></div>
+     <div class="metric-card"><div class="metric-label">일일 평균 실현수익</div><div class="metric-value">${pct(dailyAvgReturn)}</div><div class="metric-label">초과 ${pct(dailyAvgExcess)}</div></div>
+@@ -4111,33 +4113,33 @@
+   orchestrator: () => api('/api/research/org/orchestrator/latest'),
+   pipeline: () => api('/api/research/pipeline/latest?detail=full'),
+   orgEvaluation: () => api('/api/research/org/evaluation/latest'),
+-  orgGuardian: () => api('/api/research/org/improvement-guardian/latest').catch(() => ({status:'not_run'})),
+-  orgBrief: () => api('/api/research/org/brief/latest').catch(() => ({schema:'paper_trader.org_brief.v1', headline:{text:'조직 상태 API 대기'}, axes:[], bottlenecks:[], actions:[], watches:[], domains:[], invariants:{paper_only:true, broker_order_authority:false}})),
+-  integrity: () => api('/api/research/integrity/latest').catch(() => ({status:'not_run', summary:{}})),
+-  marketShock: () => api('/api/research/market-shock/latest').catch(() => ({status:'not_run', summary:{}})),
+-  themeSpillover: () => api('/api/research/theme-spillover/latest').catch(() => ({status:'not_run', summary:{}})),
++  orgGuardian: () => api('/api/research/org/improvement-guardian/latest').catch(() => ({_unavailable:true, status:'not_run'})),
++  orgBrief: () => api('/api/research/org/brief/latest').catch(() => ({_unavailable:true, schema:'paper_trader.org_brief.v1', headline:{text:'조직 상태 API 대기'}, axes:[], bottlenecks:[], actions:[], watches:[], domains:[], invariants:{paper_only:true, broker_order_authority:false}})),
++  integrity: () => api('/api/research/integrity/latest').catch(() => ({_unavailable:true, status:'not_run', summary:{}})),
++  marketShock: () => api('/api/research/market-shock/latest').catch(() => ({_unavailable:true, status:'not_run', summary:{}})),
++  themeSpillover: () => api('/api/research/theme-spillover/latest').catch(() => ({_unavailable:true, status:'not_run', summary:{}})),
+   scout: () => api('/api/research/scout/latest'),
+   curator: () => api('/api/research/curator/latest'),
+   universe: () => api('/api/research/universe?limit=1000'),
+   recommendations: () => apiWithStaticFallback('/api/recommendations/latest?limit=100','/static/recommendations_status_latest.json',{items: []}).then(normalizeRecommendationPayload),
+-  intradayMonitor: () => staticJson('/static/recommendation_intraday_monitor_latest.json', {summary: {}, trend: {items: []}}),
+-  recommendationAudit: () => api('/api/recommendations/audit/latest?limit=80&dedupe=true').catch(() => ({items: [], summary: {}})),
+-  afterMarketReview: () => staticJson('/static/recommendation_aftermarket_review_last_ready.json', null).then((ready) => ready || staticJson('/static/recommendation_aftermarket_review_latest.json', {summary: {}, organization_efficiency: {}})),
++  intradayMonitor: () => staticJson('/static/recommendation_intraday_monitor_latest.json', {_unavailable:true, summary: {}, trend: {items: []}}),
++  recommendationAudit: () => api('/api/recommendations/audit/latest?limit=80&dedupe=true').catch(() => ({_unavailable:true, items: [], summary: {}})),
++  afterMarketReview: () => staticJson('/static/recommendation_aftermarket_review_last_ready.json', null).then((ready) => ready || staticJson('/static/recommendation_aftermarket_review_latest.json', {_unavailable:true, summary: {}, organization_efficiency: {}})),
+   recommendationOutcomes: () => apiWithStaticFallback('/api/recommendations/evaluation-outcomes?limit=500&compact=true','/static/recommendation_evaluation_outcomes.json',{items: [], summary: {}}),
+   recommendationHistory: () => apiWithStaticFallback('/api/recommendations/history?runs=200','/static/recommendation_history.json',{items: []}),
+-  candidateFunnel: () => api('/api/research/recommendation-funnel/latest').catch(() => ({stages: [], summary: {}})),
+-  recommendationCalibration: () => api('/api/recommendations/calibration/latest').catch(() => ({summary: {}, findings: []})),
+-  validationSummary: () => api('/api/validation/summary').catch(() => ({})),
++  candidateFunnel: () => api('/api/research/recommendation-funnel/latest').catch(() => ({_unavailable:true, stages: [], summary: {}})),
++  recommendationCalibration: () => api('/api/recommendations/calibration/latest').catch(() => ({_unavailable:true, summary: {}, findings: []})),
++  validationSummary: () => api('/api/validation/summary').catch(() => ({_unavailable:true})),
+   validationWorkerStatus: () => api('/api/validation/worker-status').catch(() => apiWithStaticFallback('/api/validation/worker-status','/static/validation_worker_status_latest.json',{})),
+   strategies: () => api('/api/strategies'),
+-  strategyPool: () => staticJson('/static/fund_eligible_strategy_pool_latest.json', {summary: {}, family_summary: {}}),
+-  coverage: () => api('/api/validation/coverage').catch(() => ({under_tested: [], by_status: {}})),
++  strategyPool: () => staticJson('/static/fund_eligible_strategy_pool_latest.json', {_unavailable:true, summary: {}, family_summary: {}}),
++  coverage: () => api('/api/validation/coverage').catch(() => ({_unavailable:true, under_tested: [], by_status: {}})),
+   runs: () => api('/api/backtests/runs?limit=50'),
+   names: () => api('/api/symbols/names'),
+   disclosures: () => api('/api/disclosures?limit=50'),
+   disclosureFeatures: () => api('/api/disclosures/features?symbols=AAPL,MSFT,NVDA,SPY,QQQ,005930.KS,000660.KS,035420.KS'),
+-  symbolReviewHistory: () => api('/api/research/symbol-review/history?limit=20').catch(() => ({items: []})),
+-  portfolioDecision: () => api('/api/research/portfolio-decision/latest').catch(() => ({status:'unavailable', trust:{account:{reason:'계좌 판단 API 실패'}, recommendations:{}}, summary:{}, holdings:[], rebalance:{status:'unavailable', rows:[]}}))
++  symbolReviewHistory: () => api('/api/research/symbol-review/history?limit=20').catch(() => ({_unavailable:true, items: []})),
++  portfolioDecision: () => api('/api/research/portfolio-decision/latest').catch(() => ({_unavailable:true, status:'unavailable', trust:{account:{reason:'계좌 판단 API 실패'}, recommendations:{}}, summary:{}, holdings:[], rebalance:{status:'unavailable', rows:[]}}))
+ };
+ const monitorTabDataKeys = {
+   overview: ['names','recommendations','intradayMonitor'],
+@@ -4157,17 +4159,20 @@
+   const fetcher = monitorFetchers[key];
+   if (!fetcher) return monitorDataCache[key];
+   monitorInflight[key] = fetcher().then((value) => {
++    if (value?._unavailable) throw new Error("자료 조회 실패: " + key);
+     monitorDataCache[key] = value || monitorDefaultData[key];
+     return monitorDataCache[key];
+   }).finally(() => { delete monitorInflight[key]; });
+   return monitorInflight[key];
+ }
+ 
++const monitorLoadErrors = new Map();
+ async function loadMonitorData(keys) {
+   const uniqueKeys = [...new Set(keys)];
+   const results = await Promise.allSettled(uniqueKeys.map((key) => fetchMonitorDataKey(key)));
+   results.forEach((result, index) => {
+-    if (result.status === 'rejected') console.warn('monitor data load failed', uniqueKeys[index], result.reason);
++    if (result.status === 'rejected') { monitorLoadErrors.set(uniqueKeys[index], String(result.reason)); console.warn('monitor data load failed', uniqueKeys[index], result.reason); }
++    else monitorLoadErrors.delete(uniqueKeys[index]);
+   });
+ }
+ 
+@@ -4175,9 +4180,24 @@
+   const next = monitorTabDataKeys[tab] ? tab : 'overview';
+   const keys = monitorTabDataKeys[next] || monitorTabDataKeys.overview;
+   if (force) monitorLoadedTabs.delete(next);
+-  if (!monitorLoadedTabs.has(next)) await loadMonitorData(keys);
++  const state = document.getElementById('screen-load-state');
++  if (!monitorLoadedTabs.has(next)) {
++    if (state) state.textContent = '화면 자료를 확인하는 중입니다. 이전 결과가 있으면 유지합니다.';
++    await loadMonitorData(keys);
++  }
+   monitorLoadedTabs.add(next);
+   renderMonitor(monitorDataSnapshot());
++  if (state && activeMonitorTab() === next) {
++    const failures = keys.filter(key => monitorLoadErrors.has(key));
++    const retained = keys.filter(key => monitorDataCache[key]?._artifact_warning);
++    state.replaceChildren();
++    const label = document.createElement('span');
++    label.textContent = failures.length ? `일부 자료 조회 실패 (${failures.length}개). 확인된 자료와 이전 결과를 표시합니다. 비어 있는 값은 정상 0건이 아닙니다.` : '화면 조회 완료 · 자료의 원래 시점과 유효성은 각 결과에서 확인하세요.';
++    if (retained.length) label.textContent += ` API 대신 이전 정적 완료본 ${retained.length}종을 표시합니다. 원래 시점을 확인하세요.`;
++    state.append(label);
++    const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = '상태 다시 조회';
++    retry.addEventListener('click', () => ensureTabLoaded(next, true).catch(console.error)); state.append(retry);
++  }
+   window.paperTraderMonitorLoaded = true;
+ }
+ 
+--- a/tests/test_investment_evidence_ui.mjs
++++ b/tests/test_investment_evidence_ui.mjs
+@@ -11,9 +11,9 @@
+ const script=fs.readFileSync(path.join(root,'static/investment-evidence.js'),'utf8');
+ function all(node){return [node,...node.children.flatMap(all)];}
+ // Structural disclosure model, not layout/rendering or keyboard emulation.
+-function disclosed(node){return node._text+(node.tagName==='details'&&!node.open?node.children.filter(n=>n.tagName==='summary'):node.children).map(disclosed).join('\n');}
++function disclosed(node){return node.hidden?'':node._text+(node.tagName==='details'&&!node.open?node.children.filter(n=>n.tagName==='summary'):node.children).map(disclosed).join('\n');}
+ const cardOf=h=>h.nodes().find(n=>n.tagName==='article');
+-async function setup() {
++async function setup(initialFixture = fixture, failInitially = false, hasCanonicalScopes = false) {
+   class Node {
+     constructor(tag){this.tagName=tag;this.children=[];this.listeners={};this.attributes={};this.dataset={};this._text='';this.open=false;}
+     set textContent(v){this.children=[];this._text=String(v);}get textContent(){return this._text+this.children.map(c=>c.textContent).join('');}
+@@ -23,22 +23,95 @@
+     async click(){for(const f of this.listeners.click||[])await f({target:this});}
+     async change(){for(const f of this.listeners.change||[])await f({target:this});}
+   }
+-  const target=new Node('main');let payload=structuredClone(fixture),fail=false,tab='evidence';const requests=[];
++  const target=new Node('main');let payload=structuredClone(initialFixture),fail=failInitially,tab='evidence';const requests=[];
++  const scopeButtons=hasCanonicalScopes?['recommendations','issues','gainers'].map(key=>{const n=new Node('button');n.dataset.todayScope=key;return n;}):[];
+   const document={createElement:t=>new Node(t),getElementById:id=>id==='investment-evidence-content'?target:null,
+-    querySelector:selector=>selector.includes('root-path')?{content:'/paper-trader'}:null,querySelectorAll:()=>[],addEventListener:()=>{}};
++    querySelector:selector=>selector.includes('root-path')?{content:'/paper-trader'}:null,querySelectorAll:s=>s==='[data-today-scope]'?scopeButtons:[],addEventListener:()=>{}};
+   const window={};
+   const context={document,window,URL,console,location:{hash:''},switchMonitorTab:value=>{tab=value;},fetch:async(url,options)=>{
+     requests.push({url,options});return {ok:!fail,status:fail?503:200,json:async()=>structuredClone(payload)};
+   }};
+   vm.runInNewContext(script,context,{timeout:2000});await window.loadInvestmentEvidence();
+   const findButton=label=>all(target).find(n=>n.tagName==='button'&&n.textContent.startsWith(label));
+-  return {target,window,requests,context,findButton,nodes:()=>all(target),setPayload:p=>{payload=p;},fail:()=>{fail=true;},getTab:()=>tab};
++  return {target,window,requests,context,findButton,scopeButtons,nodes:()=>all(target),setPayload:p=>{payload=p;},fail:()=>{fail=true;},getTab:()=>tab};
+ }
++test('canonical scopes replace duplicate visible controls while legacy shortcuts still select',async()=>{
++  const h=await setup(fixture,false,true);
++  const aliases=h.nodes().filter(n=>n.dataset.evidenceScope);assert.equal(aliases.length,3);assert.ok(aliases.every(n=>n.hidden));
++  assert.equal(h.scopeButtons.filter(n=>n.attributes['aria-pressed']==='true')[0].dataset.todayScope,'recommendations');
++  await h.findButton('시장 이슈').click();
++  assert.equal(h.scopeButtons.filter(n=>n.attributes['aria-pressed']==='true')[0].dataset.todayScope,'issues');
++  assert.ok(h.nodes().filter(n=>n.dataset.evidenceScope).every(n=>n.hidden));
++  const standalone=await setup();assert.equal(standalone.nodes().filter(n=>n.dataset.evidenceScope&&!n.hidden).length,3);
++});
++test('normal global status is compact but one disclosure retains original clocks and per-result evidence',async()=>{
++  const h=await setup(),top=h.nodes().find(n=>n.className==='ie-status');
++  assert.equal(top.children.filter(n=>n.tagName==='p').length,1);
++  assert.doesNotMatch(disclosed(top),/마지막 유효 성공|추천 근거 게시/);
++  const d=top.children.find(n=>n.tagName==='details');d.open=true;
++  assert.ok(disclosed(top).includes(fixture.status.last_successful_at));assert.ok(disclosed(top).includes(fixture.snapshot.generated_at));
++  const r=fixture.snapshot.records.find(r=>r.scope==='recommendations'),card=cardOf(h);
++  assert.match(disclosed(card),/자료 기준.*분석 시각/s);assert.match(disclosed(card),/반대·약화 근거/);
++  assert.match(disclosed(card),/재검토 조건/);assert.ok(card.textContent.includes(r.analysis_generated_at));
++});
++test('dirty market explains generic zero and one retained card; independent scenarios preserve exact expectations',async()=>{
++  const rich=JSON.parse(fs.readFileSync(path.join(root,'../artifacts/ui-fixture/view.json'),'utf8'));
++  const zero=structuredClone(rich);zero.snapshot.records=zero.snapshot.records.filter(r=>r.scope!=='recommendations');delete zero.scope_snapshots;delete zero.scope_publications;
++  zero.status.state='updated';zero.status.current_usable=true;zero.status.coverage.recommendations={state:'empty',current_usable:true,inputs:{}};
++  const dirty=await setup(rich);const select=dirty.nodes().find(n=>n.attributes['aria-label']==='분석 시장');select.value='KR';await select.change();
++  dirty.setPayload(zero);await dirty.window.loadInvestmentEvidence(true);
++  assert.doesNotMatch(disclosed(dirty.target),/조건을 충족한 추천 없음/);
++  const failed=structuredClone(rich);failed.status.state='failed';failed.status.current_usable=false;
++  dirty.setPayload(failed);await dirty.window.loadInvestmentEvidence(true);assert.equal(dirty.nodes().filter(n=>n.tagName==='article').length,1);
++  const cleanZero=await setup(zero);assert.match(disclosed(cleanZero.target),/조건을 충족한 추천 없음/);assert.equal(cleanZero.nodes().filter(n=>n.tagName==='article').length,0);
++  const cleanFailed=await setup(failed);cleanFailed.fail();await cleanFailed.window.loadInvestmentEvidence(true);
++  assert.equal(cleanFailed.nodes().filter(n=>n.tagName==='article').length,2);assert.match(disclosed(cleanFailed.target),/조회 실패/);
++});
+ test('Korean technical facts, source times, counters, root-path and read-only fetch',async()=>{
+   const h=await setup();assert.match(h.target.textContent,/MFI: 84/);assert.match(h.target.textContent,/단일 DX/);
+   assert.match(h.target.textContent,/사후 맥락/);assert.match(h.target.textContent,/모델 0회/);
+   assert.equal(h.requests[0].url,'/paper-trader/api/investment-evidence');assert.equal(h.requests[0].options.credentials,'same-origin');
+   assert.equal(h.nodes().filter(n=>n.tagName==='article').length,1);
++});
++test('rich UI fixture retains all six records, units, sources, formulas and exact raw data',async()=>{
++  const rich=JSON.parse(fs.readFileSync(path.join(root,'../artifacts/ui-fixture/view.json'),'utf8'));
++  const h=await setup(rich);
++  for(const scope of ['recommendations','issues','gainers']) {
++    h.window.selectInvestmentEvidenceScope(scope);
++    const cards=h.nodes().filter(n=>n.tagName==='article');assert.equal(cards.length,2);
++    for(const card of cards) {
++      assert.match(disclosed(card),/반대·약화 근거/);assert.match(disclosed(card),/재검토 조건/);
++      const raw=card.children.find(n=>n.className==='ie-raw-audit');assert.ok(raw);raw.open=true;
++      const data=JSON.parse(raw.children.find(n=>n.tagName==='pre').textContent);
++      assert.deepEqual(data.record,rich.snapshot.records.find(r=>r.id===card.dataset.evidenceId));
++      const full=card.children.find(n=>n.className==='ie-evidence-audit');full.open=true;
++      for(const t of data.record.technical_observations || []) {assert.ok(disclosed(full).includes(t.period_and_basis));assert.ok(disclosed(full).includes(String(t.value)));}
++    }
++  }
++  assert.equal(h.requests.length,1,'scope presentation reuses the loaded result');
++});
++test('related analysis return preserves explicit market, ticker and scope',async()=>{
++  const rich=JSON.parse(fs.readFileSync(path.join(root,'../artifacts/ui-fixture/view.json'),'utf8'));
++  const h=await setup(rich);
++  let market=h.nodes().find(n=>n.attributes['aria-label']==='분석 시장');market.value='KR';await market.change();
++  const ticker=h.nodes().find(n=>n.attributes['aria-label']==='정확한 티커');ticker.value='005930.KS';await ticker.change();
++  const original=h.nodes().filter(n=>n.tagName==='article').map(n=>n.dataset.evidenceId);assert.equal(original.length,1);
++  await h.findButton('연관 이슈:').click();assert.match(disclosed(cardOf(h)),/시장 이슈/);
++  await h.findButton('이전 분석 목록으로 돌아가기').click();
++  assert.equal(h.nodes().find(n=>n.attributes['aria-label']==='분석 시장').value,'KR');
++  assert.equal(h.nodes().find(n=>n.attributes['aria-label']==='정확한 티커').value,'005930.KS');
++  assert.deepEqual(h.nodes().filter(n=>n.tagName==='article').map(n=>n.dataset.evidenceId),original);
++});
++test('explicit market filter does not infer market from a ticker',async()=>{
++  const p=structuredClone(fixture);for(const r of p.snapshot.records){delete r.market;if(r.source_time)r.source_time.market=null;}
++  const h=await setup(p);const select=h.nodes().find(n=>n.attributes['aria-label']==='분석 시장');select.value='KR';await select.change();
++  assert.equal(h.nodes().filter(n=>n.tagName==='article').length,0);assert.doesNotMatch(h.target.textContent,/조건을 충족한 추천 없음/);
++});
++test('first fetch failure exposes a retry control without fake success',async()=>{
++  const h=await setup(fixture,true);
++  assert.ok(h.findButton('다시 조회'));assert.match(h.target.textContent,/조회 실패/);
++  assert.equal(h.nodes().filter(n=>n.tagName==='article').length,0);
++  assert.doesNotMatch(h.target.textContent,/조건을 충족한 추천 없음/);
+ });
+ test('three scopes connect and exact symbol filtering excludes substring matches',async()=>{
+   const h=await setup();await h.findButton('연관 이슈:').click();assert.match(h.target.textContent,/중요도 91/);
+@@ -117,7 +190,8 @@
+     assert.ok(disclosed(audit).includes(String(t.value)));
+   }
+   assert.ok(disclosed(audit).includes(r.recommended_at));assert.ok(disclosed(audit).includes(r.analysis_generated_at));
+-  const raw=all(audit).find(n=>n.className==='ie-raw-audit');raw.open=true;
++  // Exact data is now reachable with one disclosure from the card.
++  const raw=card.children.find(n=>n.className==='ie-raw-audit');assert.ok(raw);raw.open=true;
+   const restored=JSON.parse(raw.children.find(n=>n.tagName==='pre').textContent);
+   assert.deepEqual(restored.record,r);
+   assert.deepEqual(restored.sources,fixture.snapshot.sources.filter(s=>r.source_ids.includes(s.id)));
+--- /dev/null
++++ b/tests/test_ui_asset_loading.py
+@@ -0,0 +1,37 @@
++"""New UI assets use real parsed tags and exact in-process HTTP bytes; no lifespan."""
++import contextlib
++from dataclasses import replace
++import io
++import re
++import unittest
++from unittest.mock import patch
++from scripts import check_monitor_ui_contract as check
++
++
++class UIAssetTests(unittest.TestCase):
++    def test_stale_inert_missing_and_duplicate_assets_rejected(self):
++        html = check.MONITOR_HTML.read_text()
++        check.check_readability_assets(html, 'current')
++        for asset in ('monitor-navigation.js', 'monitor-readability.css', 'investment-evidence.css', 'style.css'):
++            tag = re.search(r'<(?:script|link)\b[^>]*' + re.escape(asset) + r'\?v=[^>]+>(?:</script>)?', html)[0]
++            for changed in ('', '<!--' + tag + '-->', '<template>' + tag + '</template>', tag + tag,
++                            re.sub(r'sha256-[a-f0-9]+', 'sha256-0000000000000000', tag)):
++                with self.subTest(asset=asset, mutation=changed), contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
++                    check.check_readability_assets(html.replace(tag, changed), 'synthetic negative')
++
++    def test_new_assets_serve_exact_bytes_under_both_monitor_urls(self):
++        from fastapi.testclient import TestClient
++        from app import main
++        from urllib.parse import urljoin
++        with patch.object(main, 'settings', replace(main.settings, app_root_path='/paper-trader')), patch.object(main, 'load_auth_users', side_effect=AssertionError('private auth forbidden')):
++            client = TestClient(main.app, root_path='/paper-trader')
++            try:
++                for page in ('monitor', 'monitor-mobile-live'):
++                    for name in ('monitor-navigation.js','monitor-readability.css','investment-evidence.js','investment-evidence.css','style.css'):
++                        raw = (check.ROOT / 'static' / name).read_bytes()
++                        url = urljoin('/paper-trader/' + page, './static/' + name + '?v=' + check.monitor_cache_token(raw))
++                        response = client.get(url)
++                        self.assertEqual(response.status_code, 200)
++                        self.assertEqual(response.content, raw)
++            finally:
++                client.close()
+--- /dev/null
++++ b/tests/test_ui_priority.mjs
+@@ -0,0 +1,113 @@
++// Dependency-free routing/loading/state contracts. Does not claim browser layout.
++import fs from 'node:fs';
++import vm from 'node:vm';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++const read=name=>fs.readFileSync(new URL('../static/'+name,import.meta.url),'utf8');
++const source=read('monitor.js');
++const browserSource=fs.readFileSync(new URL('../scripts/browser_ui_priority.mjs',import.meta.url),'utf8');
++test('browser inPage evaluates selectors with quotes as arguments, not nested literals',async()=>{
++  const expressions=[];
++  const ctx={evaluate:async code=>{expressions.push(code);return vm.runInNewContext(code,{document:{querySelector:selector=>({value:selector})}});}};
++  const a=browserSource.indexOf('async function inPage('),b=browserSource.indexOf('async function check(',a);
++  vm.runInNewContext(browserSource.slice(a,b),ctx);
++  for(const selector of ['[aria-label="분석 시장"]','[aria-label="정확한 티커"]',`[data-name="a'quoted\\value"]`]) {
++    assert.equal(await ctx.inPage(s=>document.querySelector(s).value,selector),selector);
++  }
++  assert.equal(expressions.length,3);
++  const old='document.querySelector("[aria-label=\"분석 시장\"]").value';
++  assert.throws(()=>new vm.Script(old),SyntaxError,'reproduces operator Runtime.evaluate failure');
++});
++test('browser resetScenario navigates to a new document, awaits render and resets request fixtures',async()=>{
++  const calls=[],packet={status:{state:'updated'}};
++  const ctx={structuredClone,fixture:packet,apiFailed:true,emptyOutcomes:true,packet:null,scenarioNumber:0,diagnostics:{},baseline:false,assert,
++    inPage:async fn=>fn.toString().includes('__previousUIScenario')?calls.push('mark-old-document'):{market:'all',filter:'',cards:2,selected:'recommendations'},
++    send:async(method,p)=>{calls.push(method);assert.match(p.url,/scenario=isolated-1#evidence$/);},
++    eventually:async expr=>{calls.push('await-new-render');assert.match(expr,/!window.__previousUIScenario/);assert.match(expr,/\.ie-status/);},
++    settleRender:async()=>calls.push('settle')};
++  const a=browserSource.indexOf('async function resetScenario('),b=browserSource.indexOf('async function capture(',a);
++  vm.runInNewContext(browserSource.slice(a,b),ctx);await ctx.resetScenario('isolated');
++  assert.deepEqual(calls,['mark-old-document','Page.navigate','await-new-render','settle']);
++  assert.equal(ctx.apiFailed,false);assert.equal(ctx.emptyOutcomes,false);assert.deepEqual(ctx.packet,packet);
++});
++class Node {
++  constructor(dataset={}){this.dataset=dataset;this.attributes={};this.children=[];this.listeners={};this.hidden=false;this.active=false;this.textContent='';this.classList={toggle:(_,v)=>this.active=v};}
++  setAttribute(k,v){this.attributes[k]=v;}addEventListener(k,f){this.listeners[k]=f;}append(n){this.children.push(n);}replaceChildren(){this.children=[];this.textContent='';}focus(){this.focused=true;}
++  click(){return this.listeners.click?.({target:this});}
++}
++function navigation() {
++  const html=read('monitor.html');
++  const tabs=[...html.matchAll(/data-tab="([^"]+)"/g)].map(m=>new Node({tab:m[1]}));tabs[0].active=true;
++  const details=[...html.matchAll(/data-detail-tab="([^"]+)"/g)].map(m=>new Node({detailTab:m[1]}));details[0].active=true;
++  const panels=details.map(b=>new Node({detailTabPanel:b.dataset.detailTab}));
++  const main=['today','validation','paper','operations'].map(k=>new Node({mainGroup:k}));
++  const scopes=['recommendations','issues','gainers'].map(k=>new Node({todayScope:k}));
++  const links=new Node(),today=new Node(),storage=new Map();let selected='overview',scope;
++  const document={activeElement:null,createElement:()=>new Node(),getElementById:id=>id==='group-detail-links'?links:today,
++    addEventListener:()=>{},querySelector:q=>q==='.monitor-tab.active'?tabs.find(n=>n.active):q==='.inner-tab.active'?details.find(n=>n.active):null,
++    querySelectorAll:q=>({'.monitor-tab':tabs,'.inner-tab':details,'.detail-tab-panel':panels,'[data-main-group]':main,'[data-today-scope]':scopes,'[data-group-detail]':links.children}[q]||[])};
++  const window={selectInvestmentEvidenceScope:s=>scope=s};
++  const ctx={document,window,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},switchMonitorTab:tab=>{selected=tab;window.monitorNavigation.sync(tab);}};
++  vm.runInNewContext(read('monitor-navigation.js'),ctx);
++  return {tabs,details,panels,main,scopes,links,today,window,storage,selected:()=>selected,scope:()=>scope};
++}
++test('four groups expose every original tab and detail, with one canonical panel',()=>{
++  const h=navigation(),seen=new Set();
++  for(const main of h.main){main.click();h.tabs.filter(b=>!b.hidden).forEach(b=>seen.add(b.dataset.tab));h.links.children.filter(b=>!b.hidden).forEach(b=>seen.add(b.dataset.groupDetail));}
++  assert.equal(seen.size,18);
++  for(const detail of h.details){h.window.monitorNavigation.go('details',detail.dataset.detailTab);assert.equal(h.panels.filter(p=>p.active).length,1);assert.equal(h.panels.find(p=>p.active).dataset.detailTabPanel,detail.dataset.detailTab);}
++  assert.equal(h.storage.get('paper_trader_detail_tab'),'backtests');
++});
++test('three visible scopes route to evidence and group return keeps destination',()=>{
++  const h=navigation();
++  for(const b of h.scopes){b.click();assert.equal(h.selected(),'evidence');assert.equal(h.scope(),b.dataset.todayScope);}
++  h.main[1].click();assert.equal(h.today.hidden,true);h.main[0].click();assert.equal(h.selected(),'evidence');assert.equal(h.today.hidden,false);
++  assert.equal(h.scope(),'gainers');
++});
++test('worker cadence is not evidence for scheduled execution; absent counts remain unknown',()=>{
++  const output={};const ctx={setHtml:(k,v)=>output[k]=v,fmtDateTime:x=>String(x),fmtDurationSec:x=>String(x),fmt:x=>String(x),pct:x=>String(x)};
++  vm.runInNewContext(source.slice(source.indexOf('function renderValidationWorkerStatus'),source.indexOf('function renderValidationMain')),ctx);
++  ctx.renderValidationWorkerStatus({worker:{last_run_at:'2026-09-08',cadence_recommendation:'3m'}});
++  assert.match(output['validation-worker-summary'],/예정 미확인/);assert.match(output['validation-worker-metrics'],/실패 미확인/);
++  ctx.renderValidationWorkerStatus({next_run_at:'2026-09-09T00:00:00Z'});assert.match(output['validation-worker-summary'],/2026-09-09T00:00:00Z/);
++});
++test('empty performance folds missing KPIs; rich data opens them; operator choice retained on repeat',()=>{
++  const output={},details={dataset:{},open:true};
++  const ctx={document:{getElementById:()=>details},setHtml:(k,v)=>output[k]=v,renderOutcomeGrid:()=>{},renderAftermarketReviewPanel:()=>{},renderValidationWorkerStatus:()=>{},renderCards:()=>{},avgNum:()=>null,pct:String,auditFlagLabel:String};
++  vm.runInNewContext(source.slice(source.indexOf('function renderValidationMain'),source.indexOf('function evalPayloadForFreshness')),ctx);
++  const render=rows=>ctx.renderValidationMain({}, {},{items:rows},{},{},{},{},{},{});
++  render([]);assert.equal(details.open,false);assert.match(output['validation-daily-summary'],/0%를 뜻하지/);
++  render([{status:'complete',trade_date:'2026-09-08'}]);assert.equal(details.open,true);
++  details.open=false;render([{status:'complete',trade_date:'2026-09-08'}]);assert.equal(details.open,false);
++});
++test('failed endpoints settle, preserve valid cached input and expose retry; ordinary navigation reuses data',async()=>{
++  const state=new Node();let calls=0,fail=true;
++  const ctx={document:{getElementById:()=>state,createElement:()=>new Node()},console:{warn:()=>{},error:()=>{}},window:{},
++    monitorDataCache:{},monitorLoadedTabs:new Set(),monitorTabDataKeys:{overview:['good','bad']},activeMonitorTab:()=> 'overview',
++    fetchMonitorDataKey:async k=>{calls++;if(k==='bad'&&fail)throw Error('synthetic');return {items:[1]};},monitorDataSnapshot:()=>({previous:'retained'}),renderMonitor:p=>assert.equal(p.previous,'retained')};
++  vm.runInNewContext(source.slice(source.indexOf('const monitorLoadErrors ='),source.indexOf('async function load()')),ctx);
++  await ctx.ensureTabLoaded('overview');assert.equal(ctx.window.paperTraderMonitorLoaded,true);assert.match(state.children[0].textContent,/일부 자료 조회 실패/);
++  await ctx.ensureTabLoaded('overview');assert.equal(calls,2);
++  fail=false;await state.children[1].click();assert.equal(calls,4);assert.doesNotMatch(state.children[0].textContent,/조회 실패/);
++});
++test('both failed API and failed static snapshot reject, not silently become empty success',async()=>{
++  let fallback=null;
++  const ctx={api:async()=>{throw Error('synthetic');},staticJson:async()=>fallback};
++  vm.runInNewContext(source.slice(source.indexOf('async function apiWithStaticFallback'),source.indexOf('async function apiPost')),ctx);
++  await assert.rejects(ctx.apiWithStaticFallback('/api/test','/static/test',{}),/조회 실패/);
++  fallback={items:[{id:42}]};const prior=await ctx.apiWithStaticFallback('/api/test','/static/test',{});
++  assert.equal(prior.items[0].id,42);assert.equal(prior._artifact_warning.type,'static_fallback');
++});
++test('table headers and localized scroll have meaningful accessible names',()=>{
++  const target={};const ctx={document:{getElementById:()=>target},escapeHtml:s=>s.replaceAll('<','&lt;')};
++  vm.runInNewContext(source.slice(source.indexOf('function renderTable('),source.indexOf('function marketOf(')),ctx);
++  ctx.renderTable('x',['종목','수익률 (%)'],[{x:1}],()=>'<tr><td>합성</td><td>-123.456</td></tr>');
++  assert.match(target.innerHTML,/scope="col"/);assert.match(target.innerHTML,/role="region"/);assert.match(target.innerHTML,/수익률 \(%\)/);assert.match(target.innerHTML,/-123.456/);assert.match(target.innerHTML,/좌우로 이동/);
++});
++test('performance price preserves decimal precision, declared unit and unknown vs zero',()=>{
++  const ctx={escapeHtml:String};vm.runInNewContext(source.slice(source.indexOf('function outcomePriceLabel'),source.indexOf('function sortedOutcomeDates')),ctx);
++  assert.equal(ctx.outcomePriceLabel(null),'미확인');assert.equal(ctx.outcomePriceLabel(0),'0');
++  const html=ctx.outcomePricePair({entry_close:123456789.123456,event_price:123456700.123456,market:'US'});
++  assert.match(html,/123,456,789.123456/);assert.match(html,/USD/);
++  assert.match(ctx.outcomePricePair({entry_close:1,event_price:0}),/통화 미확인/);
++});

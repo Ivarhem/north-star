@@ -1,0 +1,54 @@
+test_committed_p1_failure_replay_remains_allowed (tests_terminal.test_paper_command_guard.CommandGuard.test_committed_p1_failure_replay_remains_allowed) ... ok
+test_executionless_failure_is_terminal_before_progress_and_after_recovery (tests_terminal.test_paper_command_guard.CommandGuard.test_executionless_failure_is_terminal_before_progress_and_after_recovery) ... FAIL
+test_normal_prepared_request_can_commit_and_replay_without_duplicate (tests_terminal.test_paper_command_guard.CommandGuard.test_normal_prepared_request_can_commit_and_replay_without_duplicate) ... ok
+test_skip_is_terminal_at_prepare_commit_before_runner_progress (tests_terminal.test_paper_command_guard.CommandGuard.test_skip_is_terminal_at_prepare_commit_before_runner_progress) ... FAIL
+test_skipped_exact_request_rejected_with_and_without_retry_input (tests_terminal.test_paper_command_guard.CommandGuard.test_skipped_exact_request_rejected_with_and_without_retry_input) ... 
+  test_skipped_exact_request_rejected_with_and_without_retry_input (tests_terminal.test_paper_command_guard.CommandGuard.test_skipped_exact_request_rejected_with_and_without_retry_input) (supplied=False) ... FAIL
+  test_skipped_exact_request_rejected_with_and_without_retry_input (tests_terminal.test_paper_command_guard.CommandGuard.test_skipped_exact_request_rejected_with_and_without_retry_input) (supplied=True) ... FAIL
+
+======================================================================
+FAIL: test_executionless_failure_is_terminal_before_progress_and_after_recovery (tests_terminal.test_paper_command_guard.CommandGuard.test_executionless_failure_is_terminal_before_progress_and_after_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_command_guard.py", line 78, in test_executionless_failure_is_terminal_before_progress_and_after_recovery
+    self.assertIsNotNone(event);self.assertEqual(event['state'],'failed');self.assertEqual(event['origin'],'runner')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_skip_is_terminal_at_prepare_commit_before_runner_progress (tests_terminal.test_paper_command_guard.CommandGuard.test_skip_is_terminal_at_prepare_commit_before_runner_progress)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_command_guard.py", line 60, in test_skip_is_terminal_at_prepare_commit_before_runner_progress
+    self.assertIsNotNone(event);self.assertEqual(event['state'],'skipped')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_skipped_exact_request_rejected_with_and_without_retry_input (tests_terminal.test_paper_command_guard.CommandGuard.test_skipped_exact_request_rejected_with_and_without_retry_input) (supplied=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_command_guard.py", line 48, in test_skipped_exact_request_rejected_with_and_without_retry_input
+    self.deny_unchanged(f,req)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_command_guard.py", line 27, in deny_unchanged
+    with self.assertRaisesRegex(ValueError,'managed_command_not_executable'):service.simulate_paper(f.a,f.r,req,isolated=True)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_skipped_exact_request_rejected_with_and_without_retry_input (tests_terminal.test_paper_command_guard.CommandGuard.test_skipped_exact_request_rejected_with_and_without_retry_input) (supplied=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_command_guard.py", line 48, in test_skipped_exact_request_rejected_with_and_without_retry_input
+    self.deny_unchanged(f,req)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_command_guard.py", line 27, in deny_unchanged
+    with self.assertRaisesRegex(ValueError,'managed_command_not_executable'):service.simulate_paper(f.a,f.r,req,isolated=True)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.181s
+
+FAILED (failures=4)

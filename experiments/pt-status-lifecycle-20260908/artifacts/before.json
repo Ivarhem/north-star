@@ -1,0 +1,85 @@
+{
+  "baseline_files_verified": 273,
+  "empty_org_brief": {
+    "schema": "paper_trader.org_brief.v1",
+    "run_at": null,
+    "mode": "paper_only",
+    "headline": {
+      "state": "safe_abstention",
+      "text": "실행은 정상, 현재 매수 권한 없음"
+    },
+    "axes": [
+      {
+        "id": "runtime",
+        "state": "healthy",
+        "tone": "good",
+        "headline": "필수 실행 정상",
+        "metrics": {
+          "agents": 0,
+          "failures": 0,
+          "required_degraded": 0,
+          "writer_unexpected": 0,
+          "integrity_problems": 0
+        }
+      },
+      {
+        "id": "decision_authority",
+        "state": "abstained",
+        "tone": "info",
+        "headline": "매수 권한 없음",
+        "metrics": {
+          "trade_eligible": 0,
+          "research_watch": 0,
+          "surface_reason": null
+        }
+      },
+      {
+        "id": "outcome_quality",
+        "state": "insufficient",
+        "tone": "neutral",
+        "headline": "완료 표본 부족",
+        "metrics": {
+          "complete_count": 0,
+          "avg_return_pct": null,
+          "avg_excess_pct": null,
+          "target_hit_rate_pct": null,
+          "causal_attribution": "not_identified"
+        }
+      },
+      {
+        "id": "work_queue",
+        "state": "clear",
+        "tone": "good",
+        "headline": "내부 검토 0 · 사용자 승인 0",
+        "metrics": {
+          "open": 0,
+          "manual_review": 0,
+          "approval": 0,
+          "patch_proposals": 0,
+          "observe": 0
+        }
+      }
+    ],
+    "bottlenecks": [],
+    "actions": [],
+    "watches": [],
+    "domains": [],
+    "freshness": {
+      "pipeline": null,
+      "evaluation": null,
+      "guardian": null,
+      "suborg": null,
+      "provenance": null
+    },
+    "invariants": {
+      "paper_only": true,
+      "broker_order_authority": false
+    }
+  },
+  "observed_contradictions": [
+    "empty inputs report healthy runtime, abstained authority and clear queue with open=0",
+    "shadow missing triggers unconditionally evaluated protection checks",
+    "cron independently overwrites pipeline status and joins previous result with later failure",
+    "org UI missing aggregation falls back to no pending"
+  ]
+}

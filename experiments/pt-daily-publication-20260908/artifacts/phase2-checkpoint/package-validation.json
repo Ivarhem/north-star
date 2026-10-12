@@ -1,0 +1,11 @@
+{
+  "application_files": 14,
+  "modified": 10,
+  "added": 4,
+  "unchanged_baseline_files": 269,
+  "patch_sha256": "69dbccff9debdd6a5bc0655fc5583a6400903f6ebbb838961464b2bfdd38a6bf",
+  "apply_hashes_match": true,
+  "reverse_restores_all_baseline_files": true,
+  "python312_grammar": true,
+  "python312_runtime": false
+}

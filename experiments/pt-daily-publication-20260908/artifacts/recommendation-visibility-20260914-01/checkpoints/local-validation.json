@@ -1,0 +1,17 @@
+{
+  "updated_at": "2026-09-14T01:18:45.361750+00:00",
+  "last_code_change_at": "2026-09-14T01:16:32.805318+00:00",
+  "current_step": "3: tests passed, freezing candidate",
+  "completed_steps": [
+    "1: recommendation area, attempt and publication times",
+    "2: recommendation-first layout and shared typography/price/state tokens"
+  ],
+  "blockers": [],
+  "test_results": {
+    "node_unique": 51,
+    "last_wording_recheck": 20,
+    "readonly_http": 1,
+    "contrast_pairs": 19,
+    "chrome_executed": false
+  }
+}

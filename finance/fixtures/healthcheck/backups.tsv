@@ -1,0 +1,3 @@
+path	age_hours	status
+/sample/backups/control-panel	6	ok
+/sample/backups/finance-export	83	needs_attention

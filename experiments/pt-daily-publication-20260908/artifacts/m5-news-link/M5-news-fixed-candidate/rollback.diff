@@ -1,0 +1,1205 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -6,13 +6,11 @@
+ - Inspect instructions/worktree; preserve unrelated work.
+ 
+ ## Routing
+-- Current product: `terminal/`; explicit inputs/policies: `configs/`; contracts: `docs/`.
+-- RSS/company names: `acquisition`, `news_entities`, `events`, `producer`; independent eligibility: `analysis`, `qualification`, `policy`.
+-- Publication/time/receipts: `publication`, `service`, `analysis_store`; automatic paper observations: `auto_performance`, `paper_store`. Readonly APIs: `query`, `archive`, `web`; UI: `terminal/assets`.
+-- Use the corresponding `tests_terminal/test_*.py`, fresh fixture generators and actual renderer tests. Run wider regression only for affected contracts. Deleted `app/`, `tools/agents/`, `static/` are not current entrypoints.
+-- One Native Goal writes product code. Operator validates a frozen candidate and owns operational access/activation. No model calls are required for name matching or research qualification.
++- Start in `app/`, pipeline/agent configs, `tools/agents/README.md`, or `static/`.
++- Read compact latest mirrors and `agent_runs` before full artifacts.
++- Give LLMs one task plus compact inputs; Codex owns code, full-artifact, and behavior work.
+ 
+ ## Gates
+-- Recommendations require the current independent source/provenance/time/quality/risk/counterevidence/producer-integrity checks plus publication, lifecycle and execution protections. See `docs/m5-input-contracts.md` and `docs/eod-research.md`. Legacy critic/regime/committee labels are not live organizations or LLM checks; do not claim they ran. No external pass boolean or fund signal bypasses the implemented checks.
++- Recommendations require critic, regime, risk, committee, and lifecycle gates; fund signals never bypass them.
+ - Improvement: trace → falsifiable lesson → shadow/observational trial → later metric → promote/reject. Reports and same-run checks are not progress. Behavior must improve safely; control-integrity may prove no-regression.
+-- Verify domain eligibility, implemented integrity checks and publication outcomes, not only exit codes.
++- Verify business gates and audit/committee outcomes, not only exit codes.
+--- a/README.md
++++ b/README.md
+@@ -74,28 +74,3 @@
+ 390/1440px의 EOD 원문/차이·고정 비용·대기/관측/정정 보류를 실제 페이지에서 검사한다. `--autonomy-only`를 생략하면 기존 화면 회귀도 함께 실행한다. worker는 실제 브라우저를 실행하지 않았다.
+ 
+ 설정 계약은 [eod-research.md](docs/eod-research.md), 선택 의존성은 `requirements-calendar.txt`다. `configs/eod-research.example.json`/`daily-acquisition.example.json`은 operator 검토용이다. 운영 예약은 cycle 하나만 검토하고 수동 observe 예약은 추가하지 않는다. paused 설정·인증·실행기·서비스·운영 DB는 이번 변경 대상이 아니다.
+-
+-
+-## M5 뉴스 연결 보완 — 최신 인계
+-
+-`../M5_NEWS_LINK_IMPLEMENTATION_REPORT.md`와 `../artifacts/m5-news-link/OPERATOR.md`가 최신 후보의 인계 기록이다. [뉴스 연결 계약](docs/news-links.md)은 이름 매핑·모호함·원문 재검증·사건 순서·실제 게시 시각·가격 메타데이터 정정을 설명한다. F4 고정60개와 이전 QA/배포 기록은 보존했다.
+-
+-`configs/news-watch.example.json`을 검토한 정책의 `news_entities`로 넣고 최상위 version을 갱신한다. `news-acquisition.example.json`의 broad RSS URL 세 개는 실제 허용 URL로 교체하는 자리표시자다. 관찰기업은 계좌에서 읽지 않는다. 이 설정을 worker가 활성화하거나 실제 피드를 호출하지 않았다.
+-
+-```sh
+-PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_news_link tests_terminal.test_autonomy tests_terminal.test_publication tests_terminal.test_prices tests_terminal.test_events tests_terminal.test_acquisition tests_terminal.test_boundaries tests_terminal.test_product -v
+-python -B -m tests_terminal.build_fixture ../artifacts/m5-news-link/operator-base-new
+-python -B -m tests_terminal.build_autonomy_fixture ../artifacts/m5-news-link/operator-auto-new
+-python -B -m tests_terminal.build_news_fixture ../artifacts/m5-news-link/operator-news-new
+-PT_TERMINAL_FIXTURE=../artifacts/m5-news-link/operator-base-new PT_AUTONOMY_FIXTURE=../artifacts/m5-news-link/operator-auto-new PT_NEWS_FIXTURE=../artifacts/m5-news-link/operator-news-new node --test tests_terminal/test_ui.mjs
+-```
+-
+-모든 fixture 폴더는 새 이름을 쓴다. Node31개는 실제 생산/저장/조회 fixture의 renderer를 사용한다. operator의 기존 허용 Chrome에서 관련9개 실제 화면 검사:
+-
+-```sh
+-EVIDENCE_CHROME=/path/to/already-permitted-browser PT_TERMINAL_FIXTURE=../artifacts/m5-news-link/operator-base-new PT_NEWS_FIXTURE=../artifacts/m5-news-link/operator-news-new node tests_terminal/browser.mjs ../artifacts/m5-news-link/operator-browser-new --news-only
+-```
+-
+-390/1440의 기업 링크·목록 복귀/필터 유지·다대다/모호함·선행 가격·archive 페이지 이동/간격을 확인한다. 숨겨진 로그인 제목이 아니라 `#screen h1`과 실제 URL/API를 확인한다. 기존 browser 실패 보고서는 수정하지 않았다. worker는 Chrome을 실행하거나 설치·sandbox 우회하지 않는다.
+-
+-새 명시적 init은 모의 가격 원본의 정정 근거 테이블/인덱스를 추가한다. 전체 원장을 재이관하거나 지우지 않는다. 운영 반영/실제 UI/제한 cycle/예약 재개는 operator 검증 뒤의 별도 단계다.
+--- a/configs/news-acquisition.example.json
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{
+-  "schema": "pt.acquisition.v1",
+-  "feeds": [
+-    "https://replace-with-verified-feed-1.invalid/broad-economy.xml",
+-    "https://replace-with-verified-feed-2.invalid/broad-markets.xml",
+-    "https://replace-with-verified-feed-3.invalid/broad-business.xml"
+-  ],
+-  "price_limit": 2,
+-  "price_sources": [
+-    {
+-      "adapter": "yahoo_chart",
+-      "symbol": "005930.KS",
+-      "market": "KR",
+-      "exchange": "XKRX",
+-      "provider_exchange": "KSC",
+-      "timezone": "Asia/Seoul",
+-      "currency": "KRW"
+-    },
+-    {
+-      "adapter": "yahoo_chart",
+-      "symbol": "NVDA",
+-      "market": "US",
+-      "exchange": "NASDAQ",
+-      "provider_exchange": "NMS",
+-      "timezone": "America/New_York",
+-      "currency": "USD"
+-    }
+-  ]
+-}
+--- a/configs/news-watch.example.json
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{
+-  "version": "operator-company-names-v1",
+-  "source_ref": "docs/news-links.md",
+-  "companies": [
+-    {
+-      "name": "삼성전자",
+-      "aliases": [
+-        "Samsung Electronics"
+-      ],
+-      "market": "KR",
+-      "symbol": "005930.KS"
+-    },
+-    {
+-      "name": "엔비디아",
+-      "aliases": [
+-        "NVIDIA"
+-      ],
+-      "market": "US",
+-      "symbol": "NVDA"
+-    }
+-  ]
+-}
+--- a/docs/eod-research.md
++++ b/docs/eod-research.md
+@@ -49,6 +49,3 @@
+ 첫 판단은 후속 완료 관측 대기, 정상 자격0은 모의 판단0, 입력/정책 실패는 partial/unavailable이다. 실패가 기존 결과를 지우거나 정상0으로 바꾸지 않는다. 회차 실패가 이미 커밋된 독립 기사/추천 게시를 취소하지 않는다. 입력 단계 자체가 중단되면 다음 cycle이 복구하며 새로운 성공 성과를 만들지 않는다.
+ 
+ 한 번에 pending 후보100개, 판단 재검토200개, 조회 투영 최근100개로 제한한다. 재검토는 오래 확인하지 않은 판단부터 순환한다. 봉 lookup은 asset/basis/ended_at 인덱스와 LIMIT2를 사용하며 전체 자료를 메모리 목록으로 가져오지 않는다. SQLite 이력은 누적 보존하므로 장기 디스크 증가 자체가 없어지는 것은 아니다. 화면은 재검토 대기를 표시하며 모든 판단을 그 회차에 재확인했다고 주장하지 않는다. 원래 archive 역사와 자동 판단은 별도 테이블/조회 영역이다.
+-
+-
+-후속 뉴스 연결 후보의 시각/정정 계약은 [news-links.md](news-links.md)를 따른다. 모의 판단은 이제 평가 시각이 아닌 커밋 후 관측 영수증 committed_at을 사용하며, 동일 가격의 후속 split metadata도 별도 이력으로 평가한다. 이전 평가시각만 있는 receipt를 소급 완료 시각으로 만들지 않는다.
+--- a/docs/news-links.md
++++ /dev/null
+@@ -1,47 +0,0 @@
+-# RSS 관찰기업·게시 시각·가격 정정 계약
+-
+-이 버전은 모델 없이 **원문 이름 일치**를 찾아 관찰종목의 다른 분석으로 연결한다. 기업 이름은 operator 설정이며 계좌/보유종목 조회를 사용하지 않는다. 같은 기업의 언급은 기사 주장·인과관계·투자 수익의 검증이 아니다.
+-
+-## 설정과 실제 경로
+-
+-`configs/news-watch.example.json`은 삼성전자/Samsung Electronics와 엔비디아/NVIDIA를 market+symbol에 명시적으로 매핑한다. 이 객체를 검토한 정책 파일의 `news_entities`에 넣는다. 가격 설정은 `eod-research.example.json`과 같다. 기존 정책에서 매핑을 추가·변경하면 최상위 version도 새로 부여하고 operator의 명시적 `set-policy`로 반영한다. 활성 기본 정책/작업 설정은 이번 후보가 바꾸지 않았다.
+-
+-`configs/news-acquisition.example.json`은 두 공개 가격 관찰 종목과 broad 경제/시장/기업 뉴스 RSS 세 개를 묶는 예제다. `.invalid` URL은 **교체가 필요한 자리표시자**이며 실제 수집원 검증 주장이 아니다. operator가 허용된 실제 HTTPS RSS/Atom URL 세 개로 교체한다. 특정 종목 검색 피드가 아니어도 원문에 등록한 이름이 있을 때만 연결된다. 주소나 대문자 ticker만으로 기업을 판정하지 않는다. 공개 시세와 기사 수집 외 모델 호출은 추가하지 않는다.
+-
+-실제 경로는 `acquisition.parse/collect → news_entities.attach → producer/events → ingestion.normalize → analysis의 정책/원문 재검증 → stage/재읽기 → publication → query.evidence → web → views`다. 추천·급등주의 기존 가격/품질/위험/원문/생산자 검사와 독립적이다. 새 설정의 기업 이름이 없거나 모호하다고 가격 추천에 pass/fail을 부여하지 않는다. 기사 없는 가격 추천도 원래 보호를 통과해야 한다.
+-
+-## 이름 판정
+-
+-- 최대20기업, 기업별 정식 이름+별칭8개, 기사당 최대100개 일치 구절. 기존20피드/20가격 상한은 유지한다. 100개 도달은 truncated로 표시하며 전체 기업을 모두 찾았다고 주장하지 않는다.
+-- Unicode 단어 경계, 대소문자 무시, 명시된 한국어 조사 경계를 쓴다. `삼성전자는`/`NVIDIA는`은 일치하지만 `초삼성전자서비스`/`XNVIDIAchip`은 일치하지 않는다. 단순한 영문 ticker를 회사 이름 별칭으로 넣으면 거절한다. 동명이인/같은 별칭이 여러 market+symbol을 가리키면 ambiguous 후보를 모두 보존하고 그 일치만으로 링크하지 않는다.
+-- 서로 다른 이름의 여러 기업이 확인되면 entities 배열로 모두 보존한다. article.symbol/market 하나로 억지 축약하지 않는다. 원문과 무관한 입력 symbol/actor, 조작된 record.entities는 연결 근거가 아니다.
+-- `entity_mentions`에 규칙 version, mapping_hash, 원본 raw_hash/source_ref, 필드(title/summary/text), 정리된 원문상 start/end, 실제 matched_text, 짧은 excerpt, matched/ambiguous 및 후보들을 저장한다. HTML tag 제거·entity decode·공백 정리 후 구절 위치이며 원래 RSS XML/본문은 raw에 그대로 남는다.
+-- XML이 있는 RSS는 title/summary가 보존된 XML과 일치하는지도 다시 검사한다. 수집 후 title/summary를 바꾸고 추출 hash만 다시 만들어도 통과하지 않는다. 분석은 **실제 선택 정책**으로 재추출하며 전달된 packet/record의 내용과 비교한다. 로컬 해시 검증은 공급자 서명이나 기사의 사실성 보증이 아니다.
+-
+-현재 게시 조회에서 추천/급등주와 기사 사이의 연결은 확인된 market+symbol 이름 매핑을 요구한다. 단순히 issue.source_ids에 가격 출처를 추가해 연결을 만들 수 없다. 각 범주의 원래 run/정책/시각/만료 상태를 유지하고, 과거 기사가 최신 기사처럼 연결되지 않도록 기존 current_validity를 표시한다. 새 기사에 오래된 기사를 실제 근거로 연결하면 그 기사들의 시점도 모두 통과해야 한다.
+-
+-## 사건 순서와 가격 시각
+-
+-기사 사건의 실제 발생 시각을 발행 시각으로 발명하지 않는다. events는 기사 reported_at과 가격의 session_close_at(장중은 공급자 관측 시각)으로 정렬한다. 기사 이전 완료 종가는 price_background, 즉 선행 배경이다. 기사 뒤 관측도 인과가 확정된 반응이라고 표시하지 않는다. daily bar에 세션 마감이 없으면 장 시작 label을 종가 시각으로 대체하지 않는다.
+-
+-provider_at/봉 label, session_close_at, collected_at은 별도 유지한다. 사건 흐름에는 종가에 대응하는 마감을 쓰고, 원래 봉 label은 출처 상세에 남긴다. 카드의 가격 원본 시각도 ‘일봉 마감’으로 구분한다. 상세의 ‘가격 자료 관측 확인’은 원문 가격 검증 의미이며 기사 영향 검증이 아니다.
+-
+-## 게시 확인 이후의 모의 판단
+-
+-analysis의 evaluated_at과 실제 게시 관측은 분리된다. 새 receipt의 stored_at은 게시 준비 시각, evaluated_at은 평가 기준, committed_at은 **조회 DB 원자적 커밋이 반환된 뒤 관측한 시각**이다. 포인터/데이터/초기 receipt는 기존 한 트랜잭션에서 공개하고, 이후 commit 확인만 별도 트랜잭션으로 한 번 저장한다. GET은 이 영수증을 읽을 뿐 쓰지 않는다.
+-
+-새 모의 판단의 decided_at은 committed_at을 사용한다. 평가 시작 후 게시 전 끝난 봉은 판단 후 성과가 될 수 없다. 종가 수집이 나중에 이루어져도 봉 마감 순서로 판정한다. 진입자료 collected_at<=decided_at, 당시 고정 비용/가격 기준과 유효기간 보호는 유지한다.
+-
+-커밋 후 확인 기록 전 중단되면 원래 데이터를 다시 게시하지 않고 재실행 때 더 늦은 확인 시각을 `recovery_observation`으로 남긴다. 원래 커밋 시각을 알았던 것처럼 역산하지 않는다. 보수적으로 늦어진 시각 때문에 판단이 만료되면 생성하지 않는다. 한 번 확인한 시각은 재시도에서 덮지 않는다. 이전 버전의 평가 시각만 있는 영수증은 실제 게시 시각으로 승격하거나 신규 판단 근거로 쓰지 않는다. 원래 값은 저장소에 남고 조회의 legacy_reference_at으로 구분한다. 합성 isolated 검사는 고정 clock을 쓰며 실제 운영 clock을 검증했다고 주장하지 않는다.
+-
+-## 동일 가격의 후속 정정
+-
+-최초 auto_paper_prices point와 최초 수집/원본 hash는 유지한다. 같은 point에 후속 raw_hash/split_events가 오면 auto_paper_price_revisions에 별도 불변 정정 근거를 추가한다. 단순 재수집 시각은 revision identity에 넣지 않는다.
+-
+-split 정보는 출처/원본 hash/수집 시각과 함께 auto_paper_adjustments에 누적한다. 판단의 진입 봉 종료 이후부터 첫 후속 완료 관측까지에 영향을 주는 분할/정정이 있으면 현재 성과를 보류하고 마지막 유효 성과는 보존한다. 형식 미확인 조정 정보도 보류한다. 무관한 응답 필드나 hash 변경만으로 모든 성과를 중단하지 않는다. 같은 가격이어도 분할 정보 추가를 무시하지 않으며, 값이 다른 봉/통화/가격 기준 변경은 기존 검사가 유지된다. 상충하는 조정 근거를 나중 응답에서 사라졌다는 이유로 자동 삭제하지 않는다.
+-
+-point별 이력은 누적 보존하고 조회 계산은 인덱스+제한 조회를 사용한다. 기존100 pending/200 순환 판단/100 화면 투영 상한을 유지한다. 새 두 테이블/인덱스는 명시적 init에서만 추가한다. 원래 모의 이력/계좌/원장을 이관·삭제·수정하는 기능이 아니다.
+-
+-## 검증 경계
+-
+-새 tests_terminal.test_news_link는 실제 모양 RSS→생산→저장→양방향 API, 다대다/모호함/부분문자열/위조/오래된 기사, 실제 clock 구간의 완료 봉, 커밋 확인 중단, 동일 가격의 유의미/무관 정정을 다룬다. build_news_fixture는 예제 설정의 두 시장·세 RSS를 mock으로 생성한다. 실제 피드/시세/SDK/Chrome·운영 UI/예약은 operator가 별도 검증한다.
+--- a/terminal/acquisition.py
++++ b/terminal/acquisition.py
+@@ -70,9 +70,6 @@
+     from .service import load_policy
+     from .session_calendar import generate,evaluation_policy
+     selected=policy if policy is not None else load_policy()
+-    from .news_entities import validate,attach
+-    news_rules=selected.get('news_entities')
+-    validate(news_rules)
+     calendar=generate(selected,run_id,started,calendar_loader) if selected.get("calendar_rules") else None
+     if calendar:analysis_store.save_calendar(analysis_db,calendar)
+     evaluated=evaluation_policy(selected,calendar,run_id,started,trusted=True)
+@@ -94,7 +91,7 @@
+             elif response["status"]==200:
+                 body=response["body"];collected_at=clock()
+             else:raise ValueError("feed_response_failed")
+-            rows=[attach(s,news_rules) for s in parse(body,url,collected_at)]
++            rows=parse(body,url,collected_at)
+             if response["status"]==200:
+                 analysis_store.cache_feed(analysis_db,url,response,collected_at)
+             for row in rows:sources[row["source_id"]]=row
+@@ -132,4 +129,4 @@
+         price_state="complete" if price_success and not price_errors else "partial" if price_success else "failed" if price_errors else "unknown"
+         scopes.update(recommendations=price_state,gainers=price_state)
+     return {"schema":"pt.source_bundle.v1","run_id":run_id,"started_at":started,"completed_at":clock(),
+-            "sources":list(sources.values()),"scopes":scopes,"collection_errors":errors,"calendar_evidence":calendar,"news_entities":news_rules,"synthetic":manifest.get("synthetic") is True}
++            "sources":list(sources.values()),"scopes":scopes,"collection_errors":errors,"calendar_evidence":calendar,"synthetic":manifest.get("synthetic") is True}
+--- a/terminal/analysis.py
++++ b/terminal/analysis.py
+@@ -4,7 +4,6 @@
+ from .policy import source_validity, validate
+ from .qualification import evaluate
+ from .session_calendar import evaluation_policy
+-from .news_entities import extract as extract_mentions,entities
+ 
+ 
+ def analyze(envelope, policy, as_of, *, calendar_verified=False):
+@@ -15,11 +14,6 @@
+         raise ValueError("analysis_in_future")
+     sources = {s["source_id"]: s for s in envelope["sources"]}
+     validity = {key: source_validity(s, time_policy, as_of) for key, s in sources.items()}
+-    mentions={s['source_id']:extract_mentions(s,policy.get('news_entities')) for s in sources.values() if s.get('kind')=='article'}
+-    for sid,expected in mentions.items():
+-        actual=sources[sid].get('entity_mentions')
+-        if expected.get('integrity_error') or sources[sid].get('entity_integrity_error') or (actual is not None and actual!=expected) or (policy.get('news_entities') and actual is None):
+-            validity[sid]=dict(validity[sid],state='invalid',reason='news_mentions_mismatch',valid_until=None)
+     content = analysis_content(envelope)
+     analysis_id = identity({"content": content, "policy": policy})
+     groups = {scope: {"records": [], "excluded": []} for scope in SCOPES}
+@@ -31,10 +25,6 @@
+         required = articles if scope == "issues" else prices + articles
+         assessment=assessments.get(raw["record_id"])
+         reasons = list(assessment["reasons"]) if assessment else []
+-        primary=mentions.get(articles[0]) if articles else None
+-        linked_entities=entities(primary) if scope=='issues' else []
+-        if scope=='issues' and (raw.get('entities',[])!=linked_entities or (raw.get('entity_mentions') is not None and raw['entity_mentions']!=primary)):
+-            reasons.append('news_record_mapping_mismatch')
+         if not required:
+             reasons.append("article_evidence_missing" if scope == "issues" else "price_evidence_missing")
+         reasons += [validity[s]["reason"] for s in required if validity[s]["state"] != "fresh"]
+@@ -45,8 +35,8 @@
+         def safe_claims(group):
+             return [c for c in raw.get(group, []) if all(validity[s]["state"] == "fresh" for s in c["source_ids"])]
+         item = {"schema": SCHEMA, "record_id": raw["record_id"], "scope": scope,
+-                "title": raw.get("title", "자료 제목 없음"), "symbol": raw.get("symbol") if scope!='issues' else None,
+-                "market": raw.get("market") if scope!='issues' else None,"entities":linked_entities,"entity_mentions":primary if scope=='issues' else None, "run_id": envelope["run_id"],
++                "title": raw.get("title", "자료 제목 없음"), "symbol": raw.get("symbol"),
++                "market": raw.get("market"), "run_id": envelope["run_id"],
+                 "stage_execution_id": raw.get("stage_execution_id"), "analysis_id": analysis_id,
+                 "analysis_started_at": envelope["started_at"], "analysis_completed_at": envelope["completed_at"],
+                 "facts": verified, "unverified": unverified,
+--- a/terminal/assets/components.js
++++ b/terminal/assets/components.js
+@@ -3,7 +3,7 @@
+ export const labels = {published:'현재 게시',partial:'일부 게시',zero:'정상 0건',unavailable:'자료 미확인',excluded:'정책에 따라 보류',failed:'실패',expired:'유효기간 경과',last_good:'이전 유효 게시 보존',unknown:'미확인',paused:'유지보수 중지',not_executed:'정책으로 미실행',running:'실행 중',completed:'실행 완료',interrupted:'중단',timeout:'시간 제한 초과',cleanup_incomplete:'종료 확인 필요',watch:'주의 관찰',skip:'실행 제외',current:'현재 유효',pass:'검사 통과',blocked:'자격 보류'};
+ export const reasons = {expired:'근거 유효기간 경과',future_source_time:'미래 발행 시각',timezone_missing:'시각의 시간대 미확인',timestamp_missing:'원본 시각 미확인',provider_contract_missing:'가격 유효기간 근거 없음',calendar_missing:'거래 세션 근거 없음',not_latest_completed_session:'최근 완료 세션 자료 아님',article_evidence_missing:'기사 근거 없음',price_evidence_missing:'가격 근거 없음',collection_time_order:'수집·원본 시각 순서 불일치',stage_identity_missing:'분석 실행 기록 미확인',recommendation_not_eligible:'추천 자격 미충족',policy_obsolete:'판정 기준 변경',expired_before_publication:'게시 전 유효기간 경과'};
+ Object.assign(reasons,{source_hash_mismatch:'원문 해시 불일치',price_ownership_conflict:'가격의 종목·시장·통화 불일치',price_source_not_authorized:'등록한 가격 출처와 불일치',price_expiry_policy_missing:'가격 유효기간 규칙 미설정',provider_delay_unverified:'공급자 지연 시간 미확인',calendar_conflict:'거래 세션 근거 충돌',calendar_out_of_coverage:'거래 세션 근거의 적용 기간 밖',qualification_policy_missing:'자격 평가 규칙 미설정',price_history_insufficient:'가격 관측 이력 부족',volume_unknown:'거래량 미확인',price_quality_invalid:'가격 값 검증 실패',price_risk_limit:'변동 위험 한도 초과',liquidity_below_policy:'거래량 기준 미충족',producer_identity_unverified:'분석 회차 연결 미확인',producer_content_mismatch:'원문에서 재계산한 분석과 불일치',counterevidence_missing:'반대 근거 미제공',bar_session_unverified:'과거 가격의 거래 세션 미확인',bar_day_sequence_invalid:'가격 거래일 순서 불일치',bar_timestamp_day_conflict:'가격 시각과 거래일 불일치',price_observations_invalid:'가격 관측 형식 오류',source_provenance_missing:'가격 출처 또는 수집 시각 미확인',quote_market_ownership_conflict:'공급자 응답의 시장·통화 불일치',quote_response_failed:'공급자 가격 응답 실패',quote_response_invalid:'공급자 가격 응답 형식 오류',collection_failed:'자료 수집 실패',technical_observation_order:'가격 관측 시각 순서 불일치'});
+-Object.assign(reasons,{news_mentions_mismatch:'원문 이름과 연결 근거 불일치',news_record_mapping_mismatch:'기사와 기업 연결의 재검증 불일치',news_original_fields_mismatch:'RSS 원문과 추출 필드 불일치',calendar_evidence_unverified:'회차 거래일 근거 검증 실패',calendar_binding_mismatch:'회차 달력 근거 연결 불일치','calendar_dependency_missing_exchange_calendars_4.13.2':'거래일 달력 의존성 미설치',calendar_identity_conflict:'거래일 달력 식별자 불일치',eod_confirmation_pending:'장 종료 후 확인 유예 중',eod_contract_not_intraday:'완료 일봉 계약은 장중 가격에 사용할 수 없어',price_basis_unknown:'가격 기준 미설정',session_close_conflict:'봉 종료와 거래소 세션 근거 불일치'});
++Object.assign(reasons,{calendar_evidence_unverified:'회차 거래일 근거 검증 실패',calendar_binding_mismatch:'회차 달력 근거 연결 불일치','calendar_dependency_missing_exchange_calendars_4.13.2':'거래일 달력 의존성 미설치',calendar_identity_conflict:'거래일 달력 식별자 불일치',eod_confirmation_pending:'장 종료 후 확인 유예 중',eod_contract_not_intraday:'완료 일봉 계약은 장중 가격에 사용할 수 없어',price_basis_unknown:'가격 기준 미설정',session_close_conflict:'봉 종료와 거래소 세션 근거 불일치'});
+ export const reason = code => reasons[code] || (String(code).startsWith('gate_') ? '필수 추천 보호 검사 미통과' : '필요한 근거를 확인하지 못했어.');
+ export const time = value => {if(!value)return '시각 미확인';const d=new Date(value);return Number.isNaN(d.valueOf())?'시각 미확인':new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)+' KST';};
+ export const number = value => typeof value==='number' && Number.isFinite(value) ? new Intl.NumberFormat('ko-KR',{maximumFractionDigits:6}).format(value) : value===null||value===undefined?'미확인':String(value);
+@@ -12,9 +12,7 @@
+ export const list = claims => claims?.length ? `<ul class="facts">${claims.map(c=>`<li>${escape(c.text)}${c.observed_at?'<span class="subtle"> · 관측 '+escape(time(c.observed_at))+'</span>':''}</li>`).join('')}</ul>` : '<p class="subtle">확인된 내용 없음</p>';
+ export const safeLink = url => {try {const u=new URL(url); return ['https:','http:'].includes(u.protocol)?`<a href="${escape(u.href)}" target="_blank" rel="noopener noreferrer">원문 열기</a>`:'원문 주소 미제공';}catch{return '원문 주소 미제공';}};
+ export function card(record, back='overview') {
+-  const primary=record.sources?.find(s=>s.kind==='article')||record.sources?.[0];
+-  const originalTime=primary?.kind==='daily_bar'?(primary.session_close_at||primary.raw?.observations?.at(-1)?.session_close_at):primary?.published_at||primary?.provider_at;
+-  return `<article class="card" data-record="${escape(record.record_id)}"><header><h3>${escape(record.title)}</h3>${badge(record.current_validity||'unknown')}</header><p class="subtle">${record.scope==='issues'&&record.entities?.length?'원문 이름 일치: '+record.entities.map(t=>escape(t.name+' ('+t.market+')')).join(' · '):escape(record.symbol||'시장 이슈')+' · '+escape(record.market||'시장 미확인')}</p>${record.sources?.some(s=>s.validity?.usage==='eod_research')?'<p class="notice">완료 일봉 연구 · 실시간 가격 아님</p>':''}${record.scope==='issues'?'<p class="badge">기사 기반 분석</p>':''}${record.price_state!=='verified'?'<p class="notice">가격 반응 확인 필요</p>':''}<div class="meta"><span>분석 ${escape(time(record.analysis_completed_at))}</span><span>${primary?.kind==='daily_bar'?'일봉 마감':'원문'} ${escape(time(originalTime))}</span></div>${list(record.facts?.slice(0,2))}<div class="counter"><h3>주요 반대 근거</h3>${list(record.counterevidence?.slice(0,2))}</div><a class="back" href="#evidence/${encodeURIComponent(record.record_id)}?from=${encodeURIComponent(back)}">근거와 사건 흐름 보기 →</a></article>`;
++  return `<article class="card" data-record="${escape(record.record_id)}"><header><h3>${escape(record.title)}</h3>${badge(record.current_validity||'unknown')}</header><p class="subtle">${escape(record.symbol||'시장 이슈')} · ${escape(record.market||'시장 미확인')}</p>${record.sources?.some(s=>s.validity?.usage==='eod_research')?'<p class="notice">완료 일봉 연구 · 실시간 가격 아님</p>':''}${record.scope==='issues'?'<p class="badge">기사 기반 분석</p>':''}${record.price_state!=='verified'?'<p class="notice">가격 반응 확인 필요</p>':''}<div class="meta"><span>분석 ${escape(time(record.analysis_completed_at))}</span><span>원문 ${escape(time(record.sources?.find(s=>s.kind==='article')?.published_at||record.sources?.[0]?.provider_at))}</span></div>${list(record.facts?.slice(0,2))}<div class="counter"><h3>주요 반대 근거</h3>${list(record.counterevidence?.slice(0,2))}</div><a class="back" href="#evidence/${encodeURIComponent(record.record_id)}?from=${encodeURIComponent(back)}">근거와 사건 흐름 보기 →</a></article>`;
+ }
+ export function scopePanel(group) {
+   const current=group.current, attempt=group.last_attempt;
+--- a/terminal/assets/views.js
++++ b/terminal/assets/views.js
+@@ -1,13 +1,12 @@
+ import {escape,scopeNames,badge,list,time,card,scopePanel,safeLink,labels,number,direction,reason} from './components.js';
+ export function overview(data) {return `<h1>시장 개요</h1><p class="subtle">추천 자격과 설명 가능한 근거를 구분해서 읽어.</p>${!Object.keys(data.scopes||{}).length?'<p class="notice">조회 자료를 확인할 수 없어. 정상 0건을 뜻하지 않아.</p>':`<div class="grid">${Object.values(data.scopes).map(scopePanel).join('')}</div>`}`;}
+ export function browse(data,{scope='all',search=''}={}) {const records=Object.values(data.scopes||{}).flatMap(g=>g.records).filter(r=>(scope==='all'||r.scope===scope)&&`${r.title} ${r.symbol||''}`.toLowerCase().includes(search.toLowerCase()));return `<h1>근거 탐색</h1><form class="toolbar" id="filters"><label>분류<select name="scope">${[['all','전체'],...Object.entries(scopeNames)].map(([v,l])=>`<option value="${v}" ${v===scope?'selected':''}>${l}</option>`).join('')}</select></label><label>종목·내용<input name="search" value="${escape(search)}" placeholder="종목명 또는 사건"></label><button>찾기</button></form><p class="subtle">${records.length}건 · 현재 유효성과 원래 분석 시각을 함께 확인해.</p><div class="grid">${records.map(r=>card(r,'evidence?scope='+scope+'&search='+encodeURIComponent(search))).join('')||'<p class="empty">이 필터에 해당하는 게시 자료가 없어.</p>'}</div>`;}
+-function companyMentions(r){const p=r.entity_mentions;if(!p||p.state==='not_configured')return '';return `<details class="panel"><summary>기사에 나온 관찰기업 ${r.entities?.length||0}곳${p.state==='ambiguous'?' · 이름 연결 미확정 포함':''}</summary><p>설정한 기업 이름과 원문 구절을 대조했어. 같은 기업 언급은 기사 영향이나 인과관계의 확인이 아니야.</p>${p.truncated?'<p>일치 구절은 최대100개까지 확인했어. 다른 기업 언급이 더 있을 수 있어.</p>':''}${p.matches.length?`<ul>${p.matches.map(m=>`<li>${escape(m.matched_text)} · ${m.state==='ambiguous'?'시장·종목 연결 미확정 · 후보: '+m.targets.map(t=>escape(t.name+' ('+t.market+' · '+t.symbol+')')).join(', '):m.targets.map(t=>escape(t.name+' ('+t.market+' · '+t.symbol+')')).join(', ')}<p>“${escape(m.excerpt)}”</p></li>`).join('')}</ul>`:'<p>원문에서 설정한 관찰기업 이름을 확인하지 못했어.</p>'}</details>`;}
+-export function detail(r,back='overview') {return `<a class="back" href="#${escape(back)}">← 목록으로 돌아가기</a><header class="section-heading"><h1>${escape(r.title)}</h1>${badge(r.current_validity)}</header>${r.current_validity!=='current'?'<p class="notice">과거 게시 자료야. 현재 추천·최신 근거로 사용할 수 없어.</p>':''}<p class="subtle">${escape(scopeNames[r.scope])} · ${r.qualification==='eligible'?'추천 보호 검사 충족':'설명용 분석 · 추천 자격과 별개'}</p><div class="meta"><span>분석 ${escape(time(r.analysis_completed_at))}</span><span>가격 자료 ${r.price_state==='verified'?'관측 확인':'확인 필요'}</span></div>${r.assessment?`<details class="panel"><summary>자료·위험 자격 평가 근거</summary><p>${escape(r.assessment.limitations.join(' '))}</p><ul>${Object.entries(r.assessment.checks).map(([k,c])=>`<li>${escape({policy:'평가 규칙',source_quality_and_risk:'출처·시점·품질·변동 위험',counterevidence:'반대 근거',producer_identity:'현재 생산 회차 연결',producer_content:'원문 재계산 일치'}[k]||'검사')} · ${badge(c.state)} ${c.reasons.map(x=>escape(reason(x))).join(' · ')}</li>`).join('')}</ul></details>`:''}${companyMentions(r)}<div class="evidence-grid"><section class="panel"><h2>확인된 사실</h2>${list(r.facts)}<div class="counter"><h2>반대 근거</h2>${list(r.counterevidence)}</div><h2>해석과 검증할 가설</h2>${list(r.hypotheses)}${r.related?.length?`<h2>연결된 분석</h2><p class="subtle">같은 원문 또는 같은 시장·종목의 관측이야. 인과관계를 뜻하지 않아.</p><ul>${r.related.map(x=>`<li><a class="back" href="#evidence/${encodeURIComponent(x.record_id)}?from=${encodeURIComponent(back)}">${escape(scopeNames[x.scope]||'분류 미확인')} · ${escape(x.title)}</a> ${badge(x.current_validity)}</li>`).join('')}</ul>`:''}<h2>사건 흐름</h2><p class="subtle">시간적 순서는 인과관계의 확정이 아니야.</p>${r.extraction_limitation?`<p class="subtle">${escape(r.extraction_limitation)}</p>`:''}${r.connection_state==='insufficient_relationship_evidence'?'<p class="notice">현재 원문만으로 다른 사건과의 연결을 확인하기 어려워.</p>':''}<ol class="flow">${r.events?.map(e=>`<li>${escape(e.text)} <span class="badge">${escape({reported_event:"원문에 보도된 사건",related_report:"관련 보도 · 인과 미확인",source_excerpt:"원문 발췌",price_observation:"별도 가격 관측",price_background:"기사 이전 배경 가격",hypothesis:"검증할 가설"}[e.relationship]||"관계 미확인")}</span><p class="subtle">${e.relationship.startsWith('price_')?'가격 관측 ':'기사 발행 '}${escape(time(e.reported_at))}${e.article_published_at?' · 기사 발행 '+escape(time(e.article_published_at)):''}</p>${e.actor?`<p>주체: ${escape(e.actor)}</p>`:''}</li>`).join('')||'<li>검증된 사건 연결 자료 없음</li>'}</ol>${r.unverified?.length?`<details><summary>미검증 참고 자료 ${r.unverified.length}건</summary><p class="notice">현재 확인된 사실이나 가격 영향으로 사용하지 않았어.</p>${list(r.unverified)}</details>`:''}</section><aside class="panel"><h2>원문과 시점</h2>${r.sources?.map(s=>`<section class="source">${s.validity?.usage==='eod_research'?'<p class="notice">완료 일봉 연구용 · 실시간 지연 미확인 가능</p>':''}${s.raw?.session_differences?.length?'<p class="notice">공급자 세션과 달력 마감이 달라. 거래소 세션 근거와 확인 유예를 적용했어.</p>':''}<p>${escape(s.title||s.source_ref)}</p>${safeLink(s.source_ref)}<dl><dt>자료 종류</dt><dd>${escape({article:'기사',daily_bar:'일봉',intraday_price:'장중 가격'}[s.kind]||'미확인')}</dd><dt>원본</dt><dd>${escape(s.trading_day||time(s.published_at||s.provider_at))}</dd><dt>수집</dt><dd>${escape(time(s.collected_at))}</dd></dl><details><summary>정확한 출처 기록</summary><dl><dt>원본 값</dt><dd>${escape(s.published_at||s.provider_at||s.trading_day||'미확인')}</dd><dt>시장·정밀도</dt><dd>${escape(s.market||'미확인')} · ${escape(s.precision||'미확인')}</dd>${s.validity?.usage==='eod_research'?`<dt>일봉 원래 시각</dt><dd>${escape(time(s.provider_at))}</dd><dt>달력 마감</dt><dd>${escape(time(s.session_close_at))}</dd><dt>공급자 보고</dt><dd>${escape(time(s.provider_reported_at))}</dd><dt>실시간 지연</dt><dd>${s.provider_delay_seconds==null?'미확인':escape(number(s.provider_delay_seconds))+'초 (제공값 환산)'}</dd><dt>확인 유예</dt><dd>${escape(number(s.validity.confirmation_grace_seconds/60))}분 · 연구 정책, 공급자 확정 보증 아님</dd>`:''}<dt>원문 해시</dt><dd class="mono">${escape(s.raw_hash)}</dd><dt>정정 관계</dt><dd>${escape(s.corrects_source_id||'없음/미제공')}</dd></dl></details></section>`).join('')}</aside></div>`;}
++export function detail(r,back='overview') {return `<a class="back" href="#${escape(back)}">← 목록으로 돌아가기</a><header class="section-heading"><h1>${escape(r.title)}</h1>${badge(r.current_validity)}</header>${r.current_validity!=='current'?'<p class="notice">과거 게시 자료야. 현재 추천·최신 근거로 사용할 수 없어.</p>':''}<p class="subtle">${escape(scopeNames[r.scope])} · ${r.qualification==='eligible'?'추천 보호 검사 충족':'설명용 분석 · 추천 자격과 별개'}</p><div class="meta"><span>분석 ${escape(time(r.analysis_completed_at))}</span><span>가격 반응 ${r.price_state==='verified'?'관측 확인':'확인 필요'}</span></div>${r.assessment?`<details class="panel"><summary>자료·위험 자격 평가 근거</summary><p>${escape(r.assessment.limitations.join(' '))}</p><ul>${Object.entries(r.assessment.checks).map(([k,c])=>`<li>${escape({policy:'평가 규칙',source_quality_and_risk:'출처·시점·품질·변동 위험',counterevidence:'반대 근거',producer_identity:'현재 생산 회차 연결',producer_content:'원문 재계산 일치'}[k]||'검사')} · ${badge(c.state)} ${c.reasons.map(x=>escape(reason(x))).join(' · ')}</li>`).join('')}</ul></details>`:''}<div class="evidence-grid"><section class="panel"><h2>확인된 사실</h2>${list(r.facts)}<div class="counter"><h2>반대 근거</h2>${list(r.counterevidence)}</div><h2>해석과 검증할 가설</h2>${list(r.hypotheses)}${r.related?.length?`<h2>연결된 분석</h2><p class="subtle">같은 원문 또는 같은 시장·종목의 관측이야. 인과관계를 뜻하지 않아.</p><ul>${r.related.map(x=>`<li><a class="back" href="#evidence/${encodeURIComponent(x.record_id)}?from=${encodeURIComponent(back)}">${escape(scopeNames[x.scope]||'분류 미확인')} · ${escape(x.title)}</a> ${badge(x.current_validity)}</li>`).join('')}</ul>`:''}<h2>사건 흐름</h2><p class="subtle">시간적 순서는 인과관계의 확정이 아니야.</p>${r.extraction_limitation?`<p class="subtle">${escape(r.extraction_limitation)}</p>`:''}${r.connection_state==='insufficient_relationship_evidence'?'<p class="notice">현재 원문만으로 다른 사건과의 연결을 확인하기 어려워.</p>':''}<ol class="flow">${r.events?.map(e=>`<li>${escape(e.text)} <span class="badge">${escape({reported_event:"원문에 보도된 사건",related_report:"관련 보도 · 인과 미확인",source_excerpt:"원문 발췌",price_observation:"별도 가격 관측",hypothesis:"검증할 가설"}[e.relationship]||"관계 미확인")}</span><p class="subtle">${e.relationship==='price_observation'?'가격 관측 ':'기사 발행 '}${escape(time(e.reported_at))}${e.article_published_at?' · 기사 발행 '+escape(time(e.article_published_at)):''}</p>${e.actor?`<p>주체: ${escape(e.actor)}</p>`:''}</li>`).join('')||'<li>검증된 사건 연결 자료 없음</li>'}</ol>${r.unverified?.length?`<details><summary>미검증 참고 자료 ${r.unverified.length}건</summary><p class="notice">현재 확인된 사실이나 가격 영향으로 사용하지 않았어.</p>${list(r.unverified)}</details>`:''}</section><aside class="panel"><h2>원문과 시점</h2>${r.sources?.map(s=>`<section class="source">${s.validity?.usage==='eod_research'?'<p class="notice">완료 일봉 연구용 · 실시간 지연 미확인 가능</p>':''}${s.raw?.session_differences?.length?'<p class="notice">공급자 세션과 달력 마감이 달라. 거래소 세션 근거와 확인 유예를 적용했어.</p>':''}<p>${escape(s.title||s.source_ref)}</p>${safeLink(s.source_ref)}<dl><dt>자료 종류</dt><dd>${escape({article:'기사',daily_bar:'일봉',intraday_price:'장중 가격'}[s.kind]||'미확인')}</dd><dt>원본</dt><dd>${escape(s.trading_day||time(s.published_at||s.provider_at))}</dd><dt>수집</dt><dd>${escape(time(s.collected_at))}</dd></dl><details><summary>정확한 출처 기록</summary><dl><dt>원본 값</dt><dd>${escape(s.published_at||s.provider_at||s.trading_day||'미확인')}</dd><dt>시장·정밀도</dt><dd>${escape(s.market||'미확인')} · ${escape(s.precision||'미확인')}</dd>${s.validity?.usage==='eod_research'?`<dt>일봉 원래 시각</dt><dd>${escape(time(s.provider_at))}</dd><dt>달력 마감</dt><dd>${escape(time(s.session_close_at))}</dd><dt>공급자 보고</dt><dd>${escape(time(s.provider_reported_at))}</dd><dt>실시간 지연</dt><dd>${s.provider_delay_seconds==null?'미확인':escape(number(s.provider_delay_seconds))+'초 (제공값 환산)'}</dd><dt>확인 유예</dt><dd>${escape(number(s.validity.confirmation_grace_seconds/60))}분 · 연구 정책, 공급자 확정 보증 아님</dd>`:''}<dt>원문 해시</dt><dd class="mono">${escape(s.raw_hash)}</dd><dt>정정 관계</dt><dd>${escape(s.corrects_source_id||'없음/미제공')}</dd></dl></details></section>`).join('')}</aside></div>`;}
+ const historyNames={paper_trades:'이전 모의거래',positions:'이전 모의 보유',portfolio_snapshots:'이전 자산 관측',recommendation_history:'이전 추천 판단'};
+ const columnNames={id:'원래 번호',symbol:'종목',side:'방향',quantity:'수량',price:'가격',fees:'비용',executed_at:'체결 기록 시각',average_cost:'평균 가격',updated_at:'원래 갱신',snapshot_at:'관측 시각',cash:'모의 현금',positions_value:'보유 가치',total_value:'총 가치',unrealized_pnl:'미실현 손익',realized_pnl:'실현 손익',run_at:'판단 시각',market:'시장',action:'판단',score:'당시 점수',strategy_id:'전략'};
+ const historyValue=(column,value)=>value===null||value===undefined?'미확인':['side','action'].includes(column)?direction(value):column.endsWith('_at')?time(value):number(value);
+ export function history(h) {
+-  return `<section class="panel"><h2>${escape(historyNames[h.table]||'이전 기록')}</h2><p class="notice">원래 이력을 보존했어. 현재 보유·최신 추천으로 다시 등록한 자료가 아니야.</p><p class="subtle">보관 기준 ${escape(time(h.snapshot_at))} · 최대 ${h.limit}행씩 조회 · 긴 텍스트는 512자까지 표시해.</p><div class="table-scroll" tabindex="0" role="region" aria-label="이전 모의운용 기록"><table><thead><tr>${h.columns.map(c=>`<th>${escape(columnNames[c]||'기록')}</th>`).join('')}</tr></thead><tbody>${h.rows.map(r=>`<tr>${h.columns.map(c=>`<td title="${escape(r[c]??'미확인')}">${escape(historyValue(c,r[c]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${!h.rows.length?'<p class="empty">이 보관본의 해당 이력은 0건이야.</p>':''}<div class="toolbar">${h.next_cursor?`<a class="back" href="#history/${encodeURIComponent(h.archive_id)}/${encodeURIComponent(h.table)}?cursor=${encodeURIComponent(h.next_cursor)}">다음 이력 →</a>`:''}<a class="back" href="#performance">성과·보관본 목록으로</a></div></section>`;
++  return `<section class="panel"><h2>${escape(historyNames[h.table]||'이전 기록')}</h2><p class="notice">원래 이력을 보존했어. 현재 보유·최신 추천으로 다시 등록한 자료가 아니야.</p><p class="subtle">보관 기준 ${escape(time(h.snapshot_at))} · 최대 ${h.limit}행씩 조회 · 긴 텍스트는 512자까지 표시해.</p><div class="table-scroll" tabindex="0" role="region" aria-label="이전 모의운용 기록"><table><thead><tr>${h.columns.map(c=>`<th>${escape(columnNames[c]||'기록')}</th>`).join('')}</tr></thead><tbody>${h.rows.map(r=>`<tr>${h.columns.map(c=>`<td title="${escape(r[c]??'미확인')}">${escape(historyValue(c,r[c]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${!h.rows.length?'<p class="empty">이 보관본의 해당 이력은 0건이야.</p>':''}${h.next_cursor?`<a class="back" href="#history/${encodeURIComponent(h.archive_id)}/${encodeURIComponent(h.table)}?cursor=${encodeURIComponent(h.next_cursor)}">다음 이력 →</a>`:''}<a class="back" href="#performance">성과·보관본 목록으로</a></section>`;
+ }
+ function archiveLinks(data) {return (data.archives||[]).map(a=>`<section class="panel"><h2>${a.kind==='evidence'?'근거 보관본':'모의운용 보관본'}</h2><p>보관 기준 ${escape(time(a.snapshot_at))} · 서로 다른 DB의 동시 스냅샷을 뜻하지 않아.</p>${a.tables.map(t=>`<a class="back" href="#history/${encodeURIComponent(a.id)}/${encodeURIComponent(t)}">${escape(historyNames[t])} 페이지 조회 →</a>`).join('')||'<p class="subtle">화면에 공개할 과거 이력 항목 없음. 원본 보관은 유지돼.</p>'}</section>`).join('');}
+ function paperAssumptions(p){return p.rows?.some(r=>r.paper_policy)?`<details><summary>판단 당시 고정한 진입·비용 가정</summary><ul>${p.rows.filter(r=>r.paper_policy).map(r=>`<li>${escape(r.symbol)} · 가정 진입 ${escape(number(r.entry_price))} ${escape(r.currency)} · 왕복 비용 ${escape(number(r.paper_policy.round_trip_cost_bps/100))}% · ${escape(time(r.entry_known_at))}에 수집 확인</li>`).join('')}</ul></details>`:'';}
+--- a/terminal/auto_performance.py
++++ b/terminal/auto_performance.py
+@@ -54,8 +54,8 @@
+ 
+ def make_decisions(candidate,receipt):
+     p=candidate.get('paper_policy')
+-    if receipt['outcome'] not in ('published','partial') or not paper_policy_valid(p) or not receipt.get('committed_at'):return []
+-    decided=instant(receipt['committed_at']);decisions=[]
++    if receipt['outcome'] not in ('published','partial') or not paper_policy_valid(p):return []
++    decided=instant(receipt['stored_at']);decisions=[]
+     for r in candidate['records']:
+         if r['qualification']!='eligible' or instant(r['valid_until'])<=decided:continue
+         for s in r['sources']:
+@@ -82,7 +82,7 @@
+     return decisions
+ 
+ 
+-def calculate(d,entries,future,basis_changed,metadata_changed=False):
++def calculate(d,entries,future,basis_changed):
+     row={'decision_id':d['decision_id'],'record_id':d['record_id'],'publication_id':d['publication_id'],'symbol':d['symbol'],
+          'decided_at':d['decided_at'],'entry_price':d['entry_price'],'entry_known_at':d['entry_known_at'],
+          'currency':d['currency'],'price_basis':d['basis']['price_basis'],'paper_policy':d['paper_policy'],
+@@ -90,7 +90,6 @@
+     if any(p['price']!=d['entry_price'] for p in entries):
+         return dict(row,state='blocked',reason='진입 기준 봉이 수정되어 가격 기준 재확인 필요')
+     if basis_changed:return dict(row,state='blocked',reason='공급자·통화·가격 기준 변경으로 보류')
+-    if metadata_changed:return dict(row,state='blocked',reason='가격 조정 정보가 추가·정정돼 기준 재확인 필요')
+     if not future:
+         return dict(row,state='blocked',reason='공급자·통화·가격 기준 변경으로 보류') if basis_changed else row
+     first=future[0]
+--- a/terminal/domain.py
++++ b/terminal/domain.py
+@@ -18,7 +18,7 @@
+ 
+ def analysis_content(envelope):
+     source_keys=("source_id","source_ref","raw_hash","kind","market","exchange","timezone","published_at","modified_at","provider_at","trading_day","precision","symbol","provider","currency","unit","provider_delay_seconds","integrity_error")
+-    return {"sources":[{k:s.get(k) for k in (*source_keys,"price_basis","session_close_at","entity_mentions","entity_integrity_error")} for s in envelope["sources"]],
++    return {"sources":[{k:s.get(k) for k in (*source_keys,"price_basis","session_close_at")} for s in envelope["sources"]],
+             "calendar_content_hash":(envelope.get("calendar_evidence") or {}).get("content_hash"),
+             "records":[{k:v for k,v in r.items() if k!="stage_execution_id"} for r in envelope["records"]],
+             "strategy_version":envelope.get("strategy_version")}
+--- a/terminal/events.py
++++ b/terminal/events.py
+@@ -2,7 +2,6 @@
+ import html
+ import re
+ from .domain import identity, instant
+-from .news_entities import entities
+ 
+ TOPICS = ("반도체", "공급", "생산", "인수", "실적", "수출", "금리", "배당", "소송", "투자", "계약")
+ VERBS = ("발표", "확대", "감소", "증가", "중단", "승인", "체결", "인수", "출시", "announced", "reported", "launched")
+@@ -19,8 +18,10 @@
+     if not chosen:return None
+     # No invented event datetime: this is the source's report time only.
+     actor=None
+-    match=re.match(r"([\w가-힣·&-]{2,40})(?:은|는|이|가)\s",chosen)
+-    if match:actor=match[1]
++    if source.get("actor") and source["actor"] in chosen:actor=source["actor"]
++    else:
++        match=re.match(r"([\w가-힣·&-]{2,40})(?:은|는|이|가)\s",chosen)
++        if match:actor=match[1]
+     excerpt=chosen[:240]+("…" if len(chosen)>240 else "")
+     topics=[topic for topic in TOPICS if topic in chosen]
+     return {"text":excerpt,"actor":actor,"topics":topics,"event_at":None,"reported_at":source.get("published_at"),
+@@ -43,8 +44,7 @@
+         sid=source["source_id"];keys=[]
+         if event["actor"]:keys.append(("actor",event["actor"]))
+         keys.extend(("topic",topic) for topic in event["topics"])
+-        names=entities(source.get('entity_mentions'))
+-        keys.extend(('symbol',t['market'],t['symbol']) for t in names)
++        if source.get("market") and source.get("symbol"):keys.append(("symbol",source["market"],source["symbol"]))
+         related={}
+         for key in keys:
+             for other,prior in previous.get(key,[]):
+@@ -59,7 +59,7 @@
+         limitation="제목·본문의 문장과 키워드를 규칙으로 추출했어. 사건의 실제 발생 시각·인과관계는 별도 확인이 필요해."
+         records.append({"record_id":"issue-"+identity({"ref":source["source_ref"],"raw":source["raw"]}),
+             "stage_execution_id":run_id+":issues","scope":"issues","title":source.get("title") or event["text"],
+-            "symbol":None,"market":None,"entities":names,"entity_mentions":source.get('entity_mentions'),"source_ids":linked,
++            "symbol":source.get("symbol"),"market":source.get("market"),"source_ids":linked,
+             "facts":[{"text":"원문 발췌: "+event["excerpt"],"source_ids":[sid]}],
+             "hypotheses":[],"counterevidence":[{"text":"기사의 주장만으로 실제 가격 반응이나 실적 변화를 확정할 수 없어.","source_ids":[sid]}],
+             "events":events,"extraction_limitation":limitation,
+--- a/terminal/news_entities.py
++++ /dev/null
+@@ -1,85 +0,0 @@
+-"""Bounded, explicit company-name matching. No ticker/URL/ownership inference."""
+-import html
+-import re
+-import xml.etree.ElementTree as ET
+-from .domain import identity
+-
+-VERSION='company-name-match-v1'
+-
+-
+-def validate(rules):
+-    if not rules:return []
+-    if not isinstance(rules,dict) or not rules.get('version') or not rules.get('source_ref'):
+-        raise ValueError('news_mapping_invalid')
+-    rows=rules.get('companies')
+-    if not isinstance(rows,list) or len(rows)>20:raise ValueError('news_company_limit')
+-    keys=set()
+-    for row in rows:
+-        if not isinstance(row,dict) or any(not isinstance(row.get(k),str) or not 1<=len(row[k])<=80 for k in ('name','market','symbol')):
+-            raise ValueError('news_company_identity_invalid')
+-        key=(row['market'],row['symbol'])
+-        if key in keys:raise ValueError('news_company_duplicate')
+-        keys.add(key)
+-        aliases=[row['name'],*row.get('aliases',[])]
+-        if len(aliases)>9 or any(not isinstance(a,str) or not 2<=len(a)<=80 for a in aliases):raise ValueError('news_alias_invalid')
+-        # A configured bare ticker is still not a company-name assertion.
+-        if re.fullmatch(r'[A-Z0-9.^-]{1,12}',row['symbol']) and any(a.casefold()==row['symbol'].casefold() for a in aliases):raise ValueError('news_ticker_alias_not_company_name')
+-    return rows
+-
+-
+-def fields(raw):
+-    if not isinstance(raw,dict):return {}
+-    return {key:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]*>',' ',raw.get(key,'')))).strip()
+-            for key in ('title','summary','text') if isinstance(raw.get(key),str)}
+-
+-
+-def original_consistent(raw):
+-    if not isinstance(raw,dict) or 'xml' not in raw:return True
+-    try:
+-        xml=raw['xml']
+-        if not isinstance(xml,str) or len(xml)>2_000_000 or '<!DOCTYPE' in xml.upper() or '<!ENTITY' in xml.upper():return False
+-        node=ET.fromstring(xml);ns='{http://www.w3.org/2005/Atom}' if node.tag.startswith('{') else ''
+-        def text(k):
+-            child=node.find(ns+k)
+-            return ''.join(child.itertext()).strip() if child is not None else ''
+-        return raw.get('title')==text('title') and raw.get('summary')==(text('summary') or text('content') if ns else text('description'))
+-    except (ValueError,TypeError,ET.ParseError):return False
+-
+-
+-def extract(source,rules=None):
+-    companies=validate(rules);by_alias={}
+-    for row in companies:
+-        for alias in dict.fromkeys([row['name'],*row.get('aliases',[])]):
+-            by_alias.setdefault(alias.casefold(),[]).append(row)
+-    matches=[];consistent=original_consistent(source['raw'])
+-    for field,text in (fields(source['raw']) if consistent else {}).items():
+-        for alias,owners in by_alias.items():
+-            # Unicode word boundary plus a finite Korean particle list. No partial-name match.
+-            pattern=r'(?<!\w)'+re.escape(alias)+r'(?=$|[^\w]|(?:은|는|이|가|을|를|의|와|과|에서|에게|으로|도|만)(?=$|[^\w]))'
+-            for found in re.finditer(pattern,text,re.IGNORECASE):
+-                targets={ (r['market'],r['symbol']):{k:r[k] for k in ('name','market','symbol')} for r in owners }
+-                matches.append({'field':field,'start':found.start(),'end':found.end(),'matched_text':found.group(),
+-                                'excerpt':text[max(0,found.start()-40):found.end()+80],
+-                                'state':'matched' if len(targets)==1 else 'ambiguous','targets':list(targets.values())})
+-                if len(matches)>=100:break
+-            if len(matches)>=100:break
+-        if len(matches)>=100:break
+-    return {'version':VERSION,'mapping_hash':identity(rules or {}),'raw_hash':identity(source['raw']),
+-            'source_ref':source['source_ref'],'state':'not_configured' if not companies else 'ambiguous' if any(m['state']=='ambiguous' for m in matches) else 'matched' if matches else 'unmatched',
+-            'matches':matches,'limit':100,'truncated':len(matches)>=100,'integrity_error':None if consistent else 'news_original_fields_mismatch'}
+-
+-
+-def entities(packet):
+-    targets={}
+-    for m in (packet or {}).get('matches',[]):
+-        if m['state']=='matched':
+-            for t in m['targets']:targets[(t['market'],t['symbol'])]=t
+-    return [targets[k] for k in sorted(targets)]
+-
+-
+-def attach(source,rules=None):
+-    packet=extract(source,rules)
+-    result=dict(source,entity_mentions=packet,symbol=None,market=None)
+-    if source.get('entity_mentions') is not None and source['entity_mentions']!=packet:
+-        result['entity_integrity_error']='news_mentions_mismatch'
+-    return result
+--- a/terminal/paper_store.py
++++ b/terminal/paper_store.py
+@@ -2,7 +2,7 @@
+ import json
+ import sqlite3
+ from contextlib import contextmanager
+-from .domain import canonical,identity,utcnow,instant
++from .domain import canonical,identity,utcnow
+ 
+ 
+ @contextmanager
+@@ -20,10 +20,6 @@
+         CREATE INDEX IF NOT EXISTS auto_paper_review_order ON auto_paper_decisions(review_order,decided_at,id);
+         CREATE TABLE IF NOT EXISTS auto_paper_prices(id TEXT PRIMARY KEY,asset TEXT NOT NULL,basis TEXT NOT NULL,ended_at TEXT NOT NULL,payload TEXT NOT NULL);
+         CREATE INDEX IF NOT EXISTS auto_paper_price_lookup ON auto_paper_prices(asset,basis,ended_at,id);
+-        CREATE TABLE IF NOT EXISTS auto_paper_price_revisions(id TEXT PRIMARY KEY,point_id TEXT NOT NULL,payload TEXT NOT NULL);
+-        CREATE INDEX IF NOT EXISTS auto_paper_revision_point ON auto_paper_price_revisions(point_id,id);
+-        CREATE TABLE IF NOT EXISTS auto_paper_adjustments(id TEXT PRIMARY KEY,asset TEXT NOT NULL,effective_at REAL,payload TEXT NOT NULL);
+-        CREATE INDEX IF NOT EXISTS auto_paper_adjustment_lookup ON auto_paper_adjustments(asset,effective_at);
+         CREATE TABLE IF NOT EXISTS auto_paper_results(id TEXT PRIMARY KEY,decision_id TEXT NOT NULL,payload TEXT NOT NULL);
+         CREATE TABLE IF NOT EXISTS auto_paper_current(decision_id TEXT PRIMARY KEY,payload TEXT NOT NULL);
+         CREATE TABLE IF NOT EXISTS auto_paper_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+@@ -49,21 +45,6 @@
+         for p in points:
+             # Recapture never changes original source/collection metadata of the stored point.
+             db.execute('INSERT OR IGNORE INTO auto_paper_prices VALUES(?,?,?,?,?)',(p['id'],p['asset'],p['basis_hash'],p['ended_at'],canonical(p)))
+-            revision={'point_id':p['id'],'raw_hash':p['raw_hash'],'source_ref':p['source_ref'],'source_id':p['source_id'],
+-                      'collected_at':p['collected_at'],'split_events':p.get('split_events',{})}
+-            rid=identity({k:v for k,v in revision.items() if k!='collected_at'})
+-            db.execute('INSERT OR IGNORE INTO auto_paper_price_revisions VALUES(?,?,?)',(rid,p['id'],canonical(revision)))
+-            events=p.get('split_events',{})
+-            try:
+-                if not isinstance(events,dict) or len(events)>128:raise ValueError('split_shape')
+-                markers=[(float(value.get('date',key)),value) for key,value in events.items()]
+-                import math
+-                if any(not math.isfinite(at) for at,_ in markers):raise ValueError('split_time')
+-            except (ValueError,TypeError,AttributeError):markers=[(None,{'reason':'adjustment_metadata_unknown'})]
+-            for at,value in markers:
+-                marker={'asset':p['asset'],'effective_at':at,'event':value,'raw_hash':p['raw_hash'],'collected_at':p['collected_at'],'source_ref':p['source_ref']}
+-                key=identity({'asset':p['asset'],'effective_at':at,'event':value})
+-                db.execute('INSERT OR IGNORE INTO auto_paper_adjustments VALUES(?,?,?,?)',(key,p['asset'],at,canonical(marker)))
+ 
+ 
+ def evaluation_page(path,limit=200):
+@@ -77,10 +58,7 @@
+         entry=[json.loads(r[0]) for r in db.execute('SELECT payload FROM auto_paper_prices WHERE asset=? AND basis=? AND ended_at=? ORDER BY id LIMIT 2',(*params,d['entry_ended_at']))]
+         future=[json.loads(r[0]) for r in db.execute('SELECT payload FROM auto_paper_prices WHERE asset=? AND basis=? AND ended_at>? ORDER BY ended_at,id LIMIT 2',(*params,d['decided_at']))]
+         other=db.execute('SELECT 1 FROM auto_paper_prices WHERE asset=? AND basis<>? AND ended_at>? LIMIT 1',(*params,d['decided_at'])).fetchone()
+-        end=future[0]['ended_at'] if future else d['decided_at']
+-        adjustment=db.execute('SELECT 1 FROM auto_paper_adjustments WHERE asset=? AND (effective_at IS NULL OR (effective_at>? AND effective_at<=?)) LIMIT 1',
+-                             (d['asset'],instant(d['entry_ended_at']).timestamp(),instant(end).timestamp())).fetchone()
+-        return entry,future,bool(other),bool(adjustment)
++        return entry,future,bool(other)
+ 
+ 
+ def save_results(path,rows):
+--- a/terminal/producer.py
++++ b/terminal/producer.py
+@@ -6,7 +6,6 @@
+ import math
+ from .domain import SCHEMA, identity, instant
+ from .events import issue_records
+-from .news_entities import attach
+ 
+ 
+ def technical(values):
+@@ -28,7 +27,7 @@
+         raise ValueError("source_bundle_version")
+     run_id = bundle["run_id"]
+     completed = bundle["completed_at"]
+-    sources = [attach(s,bundle.get('news_entities')) if s.get('kind')=='article' else s for s in bundle['sources']]
++    sources = bundle["sources"]
+     records = issue_records(sources,run_id)
+     for source in sources:
+         sid = source["source_id"]
+@@ -69,30 +68,24 @@
+     # Their claims depend on the price source, so policy moves unverified numbers out of facts.
+     by_id={s["source_id"]:s for s in sources}
+     for issue in [r for r in records if r["scope"]=="issues"]:
+-        for entity in issue.get('entities',[]):
+-            price_record=next((r for r in records if r['scope']=='recommendations' and r.get('symbol')==entity['symbol'] and r.get('market')==entity['market'] and r.get('technical',{}).get('state')=='observed'),None)
+-            if not price_record:continue
+-            price=by_id[price_record['source_ids'][0]];observed=price['raw']['observations'][-1]
+-            at=(observed.get('session_close_at') or price.get('session_close_at')) if price['kind']=='daily_bar' else observed['at']
+-            pid=price['source_id'];issue['source_ids'].append(pid)
+-            article_at=by_id[issue['source_ids'][0]].get('published_at')
+-            try:background=instant(at)<instant(article_at)
+-            except ValueError:background=False
+-            claim={'text':f"별도 가격 관측 ({entity['name']}): 직전 관측 대비 {price_record['technical']['change_pct']:.2f}%. 기사 영향으로 확인된 변화는 아니야.",'source_ids':[pid],'observed_at':at}
+-            issue['facts'].append(claim)
+-            if at:
+-                issue['events'].append(dict(claim,relationship='price_background' if background else 'price_observation',article_published_at=article_at,reported_at=at,event_at=None,
+-                    provider_at=observed['at'],collected_at=price.get('collected_at'),session_close_at=at if price['kind']=='daily_bar' else None,
+-                    relation_note='기사 이전의 배경 가격이야. 기사에 대한 반응이 아니야.' if background else '기사 발행과 가격 관측의 시점을 나란히 보여줘. 동시 발생이나 인과관계를 확정하지 않아.'))
+-        def event_time(e):
+-            try:return instant(e.get('reported_at')).timestamp()
+-            except ValueError:return float('inf')
+-        issue['events'].sort(key=event_time)
++        if not issue.get("symbol") or not issue.get("market"):continue
++        price_record=next((r for r in records if r["scope"]=="recommendations" and r.get("symbol")==issue["symbol"]
++                          and r.get("market")==issue["market"] and r.get("technical",{}).get("state")=="observed"),None)
++        if not price_record:continue
++        price=by_id[price_record["source_ids"][0]]
++        observed=price["raw"]["observations"][-1]
++        pid=price["source_id"];issue["source_ids"].append(pid)
++        claim={"text":f"별도 가격 관측: 직전 관측 대비 {price_record['technical']['change_pct']:.2f}%. 기사 영향으로 확인된 변화는 아니야.",
++               "source_ids":[pid],"observed_at":observed.get("session_close_at") or observed["at"]}
++        issue["facts"].append(claim)
++        issue["events"].append(dict(claim,relationship="price_observation",
++            article_published_at=by_id[issue["source_ids"][0]].get("published_at"),
++            reported_at=claim["observed_at"],event_at=None,
++            relation_note="기사 발행과 가격 관측의 시점을 나란히 보여줘. 동시 발생이나 인과관계를 확정하지 않아."))
+     # A collector must explicitly attest a complete empty scope; absence is unknown.
+     return {"schema": SCHEMA, "run_id": run_id, "started_at": bundle["started_at"], "completed_at": completed,
+             "strategy_version": "transparent-trend-2", "sources": sources, "records": records,
+             "scopes": bundle.get("scopes", {}),
+             "calendar_evidence":bundle.get("calendar_evidence"),
+-            "news_entities":bundle.get('news_entities'),
+             "collection_errors":bundle.get("collection_errors",[]),
+             "synthetic": bundle.get("synthetic") is True}
+--- a/terminal/publication.py
++++ b/terminal/publication.py
+@@ -39,9 +39,8 @@
+         db.execute("UPDATE metadata SET value=? WHERE key='policy_hash'", (policy_hash or "unverified",))
+ 
+ 
+-def publish(path, candidate, *, as_of=None, before_pointer=None, allow_synthetic=False, clock=None):
+-    clock=clock or ((lambda:as_of) if allow_synthetic and candidate.get("synthetic") and as_of else utcnow)
+-    now = as_of or clock()
++def publish(path, candidate, *, as_of=None, before_pointer=None, allow_synthetic=False):
++    now = as_of or utcnow()
+     if candidate_identity(candidate)!=candidate.get("candidate_id"):
+         raise ValueError("candidate_content_hash_mismatch")
+     if candidate.get("synthetic") and not allow_synthetic:
+@@ -51,56 +50,37 @@
+         db.execute("BEGIN IMMEDIATE")
+         existing = db.execute("SELECT payload FROM receipts WHERE candidate_id=?", (cid,)).fetchone()
+         if existing:
+-            receipt=dict(json.loads(existing[0]),reused=True)
++            return dict(json.loads(existing[0]), reused=True)
++        active = dict(db.execute("SELECT key,value FROM metadata"))
++        previous = db.execute("SELECT started_at,sequence FROM attempts WHERE scope=?", (scope,)).fetchone()
++        started=candidate.get("run_started_at",candidate["analysis_started_at"])
++        order = (instant(started), candidate["sequence"])
++        if previous and order < (instant(previous[0]), previous[1]):
++            outcome = "superseded"
++        elif candidate["policy_version"] != active["policy_version"] or candidate["policy_hash"] != active["policy_hash"]:
++            outcome = "policy_obsolete"
++        elif candidate.get("valid_until") and instant(candidate["valid_until"]) <= instant(now):
++            outcome = "expired_before_publication"
+         else:
+-            prepared=clock()
+-            if instant(prepared)<instant(now):raise ValueError("publication_clock_before_evaluation")
+-            active = dict(db.execute("SELECT key,value FROM metadata"))
+-            previous = db.execute("SELECT started_at,sequence FROM attempts WHERE scope=?", (scope,)).fetchone()
+-            started=candidate.get("run_started_at",candidate["analysis_started_at"])
+-            order = (instant(started), candidate["sequence"])
+-            if previous and order < (instant(previous[0]), previous[1]):
+-                outcome = "superseded"
+-            elif candidate["policy_version"] != active["policy_version"] or candidate["policy_hash"] != active["policy_hash"]:
+-                outcome = "policy_obsolete"
+-            elif candidate.get("valid_until") and instant(candidate["valid_until"]) <= instant(prepared):
+-                outcome = "expired_before_publication"
+-            else:
+-                outcome = candidate["state"]
+-            payload = dict(candidate, published_at=prepared if outcome in ("published","partial","zero") else None, attempted_at=prepared,outcome=outcome,
+-                           eligible_count=len(candidate["records"]), excluded_count=len(candidate["excluded"]))
+-            # Excluded payloads stay in analysis storage, never enter current records.
+-            summary = {k: v for k, v in payload.items() if k not in ("records", "excluded")}
+-            summary["excluded_reasons"] = sorted({reason for r in candidate["excluded"] for reason in r["reasons"]})
+-            if outcome != "superseded":
+-                db.execute("INSERT OR REPLACE INTO attempts VALUES(?,?,?,?,?)",
+-                           (scope, cid, started, candidate["sequence"], canonical(summary)))
+-            if outcome in ("published", "partial", "zero"):
+-                db.execute("INSERT INTO generations VALUES(?,?,?)", (cid, scope, canonical(summary)))
+-                db.executemany("INSERT INTO records VALUES(?,?,?)",
+-                               [(cid, r["record_id"], canonical(r)) for r in candidate["records"]])
+-                if before_pointer:
+-                    before_pointer()  # deterministic offline failure injection; rolls back all query writes
+-                db.execute("INSERT OR REPLACE INTO pointers VALUES(?,?)", (scope, cid))
+-            receipt = {"candidate_id": cid, "scope": scope, "outcome": outcome, "stored_at": prepared, "evaluated_at": now, "commit_clock_version": 1, "reused": False}
+-            db.execute("INSERT INTO receipts VALUES(?,?)", (cid, canonical(receipt)))
+-    return confirm_commit(path,receipt,clock,recovery=bool(existing))
+-
+-
+-def confirm_commit(path,receipt,clock,recovery=False):
+-    # A separate immutable observation AFTER the atomic publication transaction.
+-    # If a crash interrupted this acknowledgement, a later observation is conservative.
+-    if receipt.get("commit_clock_version")!=1 or receipt.get("committed_at") or receipt["outcome"] not in ("published","partial","zero"):
+-        return receipt
+-    observed=clock()
+-    if instant(observed)<instant(receipt["stored_at"]):raise ValueError("publication_clock_reversed")
+-    with closing(sqlite3.connect(path)) as db,db:
+-        db.execute("BEGIN IMMEDIATE")
+-        original=json.loads(db.execute("SELECT payload FROM receipts WHERE candidate_id=?",(receipt["candidate_id"],)).fetchone()[0])
+-        if not original.get("committed_at"):
+-            original.update(committed_at=observed,commit_observation="recovery_observation" if recovery else "post_commit")
+-            db.execute("UPDATE receipts SET payload=? WHERE candidate_id=?",(canonical(original),receipt["candidate_id"]))
+-    return dict(original,reused=receipt["reused"])
++            outcome = candidate["state"]
++        payload = dict(candidate, published_at=now if outcome in ("published","partial","zero") else None, attempted_at=now,outcome=outcome,
++                       eligible_count=len(candidate["records"]), excluded_count=len(candidate["excluded"]))
++        # Excluded payloads stay in analysis storage, never enter current records.
++        summary = {k: v for k, v in payload.items() if k not in ("records", "excluded")}
++        summary["excluded_reasons"] = sorted({reason for r in candidate["excluded"] for reason in r["reasons"]})
++        if outcome != "superseded":
++            db.execute("INSERT OR REPLACE INTO attempts VALUES(?,?,?,?,?)",
++                       (scope, cid, started, candidate["sequence"], canonical(summary)))
++        if outcome in ("published", "partial", "zero"):
++            db.execute("INSERT INTO generations VALUES(?,?,?)", (cid, scope, canonical(summary)))
++            db.executemany("INSERT INTO records VALUES(?,?,?)",
++                           [(cid, r["record_id"], canonical(r)) for r in candidate["records"]])
++            if before_pointer:
++                before_pointer()  # deterministic offline failure injection; rolls back all query writes
++            db.execute("INSERT OR REPLACE INTO pointers VALUES(?,?)", (scope, cid))
++        receipt = {"candidate_id": cid, "scope": scope, "outcome": outcome, "stored_at": now, "reused": False}
++        db.execute("INSERT INTO receipts VALUES(?,?)", (cid, canonical(receipt)))
++    return receipt
+ 
+ 
+ def publish_document(path, table, key, document):
+--- a/terminal/query.py
++++ b/terminal/query.py
+@@ -27,12 +27,6 @@
+         return {"scope": scope, "state": "unavailable", "current": None, "last_attempt": attempt,
+                 "records": [], "expired_count": 0, "as_of": now}
+     current = json.loads(row[1])
+-    confirmation=db.execute('SELECT payload FROM receipts WHERE candidate_id=?',(row[0],)).fetchone()
+-    receipt=json.loads(confirmation[0]) if confirmation else {}
+-    current=dict(current,publication_prepared_at=current.get('published_at'),
+-                 published_at=receipt.get('committed_at'),
+-                 legacy_reference_at=current.get('published_at') if not receipt.get('commit_clock_version') else None,
+-                 publication_time_basis=receipt.get('commit_observation','legacy_time_unverified'))
+     items = [json.loads(r[0]) for r in db.execute("SELECT payload FROM records WHERE generation_id=? ORDER BY id", (row[0],))]
+     expired = current["policy_version"] != active["policy_version"] or current["policy_hash"] != active["policy_hash"]
+     rows = []
+@@ -65,9 +59,6 @@
+ 
+ 
+ def evidence(path, record_id, as_of=None):
+-    def ownership(record):
+-        if record['scope']=='issues':return {(t['market'],t['symbol']) for t in record.get('entities',[])}
+-        return {(record['market'],record['symbol'])} if record.get('market') and record.get('symbol') else set()
+     groups=overview(path, as_of)["scopes"]
+     for group in groups.values():
+         for record in group["records"]:
+@@ -77,10 +68,9 @@
+                 for other_group in groups.values():
+                     for other in other_group["records"]:
+                         shared_source=bool(source_ids & {s["source_id"] for s in other["sources"]})
+-                        shared_symbol=bool(ownership(record)&ownership(other))
+-                        cross_company=(record['scope']=='issues')!=(other['scope']=='issues')
+-                        if other["record_id"]!=record_id and (shared_symbol if cross_company else shared_source or shared_symbol):
+-                            related.append({"record_id":other["record_id"],"title":other["title"],"scope":other["scope"],"current_validity":other["current_validity"],"basis":"company_name_match" if cross_company else "shared_source" if shared_source else "same_market_symbol"})
++                        shared_symbol=bool(record.get("symbol") and record.get("market") and record["symbol"]==other.get("symbol") and record["market"]==other.get("market"))
++                        if other["record_id"]!=record_id and (shared_source or shared_symbol):
++                            related.append({"record_id":other["record_id"],"title":other["title"],"scope":other["scope"],"current_validity":other["current_validity"],"basis":"shared_source" if shared_source else "same_market_symbol"})
+                 return dict(record, publication_state=group["state"], publication=group["current"],related=related)
+     raise KeyError(record_id)
+ 
+--- a/terminal/service.py
++++ b/terminal/service.py
+@@ -22,13 +22,13 @@
+     publication.initialize(read_db, selected["version"],identity(selected))
+ 
+ 
+-def cycle(analysis_db, read_db, raw, *, policy=None, as_of=None, isolated=False, fault=None, checkpoint=None, publication_clock=None):
++def cycle(analysis_db, read_db, raw, *, policy=None, as_of=None, isolated=False, fault=None, checkpoint=None):
+     if Path(analysis_db).resolve() == Path(read_db).resolve():
+         raise ValueError("analysis_and_query_database_must_differ")
+     now = as_of or utcnow()
+     selected=policy or load_policy()
+     # Finish durable prior publication intents before the new run changes pointers.
+-    recover(analysis_db,read_db,isolated=isolated,as_of=now,publication_clock=publication_clock)
++    recover(analysis_db,read_db,isolated=isolated,as_of=now)
+     envelope = normalize(raw)
+     verified=analysis_store.verified_calendar(analysis_db,envelope.get('calendar_evidence'),selected,envelope['run_id'],now) if selected.get('calendar_rules') else False
+     candidates = analyze(envelope, selected, now,calendar_verified=verified)
+@@ -37,7 +37,7 @@
+     for cid in ids:
+         # Always reread persisted producer output; no injecting current identities.
+         saved = analysis_store.candidate(analysis_db, cid)
+-        receipt = publication.publish(read_db, saved, as_of=now, before_pointer=fault, allow_synthetic=isolated,clock=publication_clock)
++        receipt = publication.publish(read_db, saved, as_of=now, before_pointer=fault, allow_synthetic=isolated)
+         if saved['scope']=='recommendations' and checkpoint:checkpoint('after_recommendation_commit')
+         analysis_store.acknowledge(analysis_db, cid, receipt)
+         receipts.append(receipt)
+@@ -53,10 +53,10 @@
+     return {"run_id": envelope["run_id"], "state":state,"receipts":receipts,"paper_performance":paper}
+ 
+ 
+-def recover(analysis_db, read_db, *, isolated=False, as_of=None, publication_clock=None):
++def recover(analysis_db, read_db, *, isolated=False, as_of=None):
+     receipts = []
+     for cid in analysis_store.pending(analysis_db):
+-        receipt = publication.publish(read_db, analysis_store.candidate(analysis_db, cid), allow_synthetic=isolated, as_of=as_of,clock=publication_clock)
++        receipt = publication.publish(read_db, analysis_store.candidate(analysis_db, cid), allow_synthetic=isolated, as_of=as_of)
+         analysis_store.acknowledge(analysis_db, cid, receipt)
+         receipts.append(receipt)
+     return receipts
+--- a/tests_terminal/browser.mjs
++++ b/tests_terminal/browser.mjs
+@@ -9,9 +9,6 @@
+ if(!process.env.PT_TERMINAL_FIXTURE)throw Error('Set PT_TERMINAL_FIXTURE to newly generated fixture');
+ const fixture=JSON.parse(await fs.readFile(path.join(process.env.PT_TERMINAL_FIXTURE,'fixture.json'),'utf8'));
+ const autonomy=process.env.PT_AUTONOMY_FIXTURE?JSON.parse(await fs.readFile(path.join(process.env.PT_AUTONOMY_FIXTURE,'autonomy.json'),'utf8')):null;
+-const news=process.env.PT_NEWS_FIXTURE?JSON.parse(await fs.readFile(path.join(process.env.PT_NEWS_FIXTURE,'news.json'),'utf8')):null;
+-const newsOnly=process.argv.includes('--news-only');
+-if(newsOnly&&!news)throw Error('PT_NEWS_FIXTURE required for news-only checks');
+ const autonomyOnly=process.argv.includes('--autonomy-only');
+ if(autonomyOnly&&!autonomy)throw Error('PT_AUTONOMY_FIXTURE required for autonomy-only checks');
+ let performancePacket=fixture.performance;
+@@ -28,7 +25,7 @@
+   else if(u.pathname.endsWith('/paper-trader/')){type='text/html';body=await fs.readFile(path.join(root,'terminal/assets/index.html'));}
+   else if(u.pathname.includes('/assets/')){const name=path.basename(u.pathname);if(!['tokens.css','app.js','components.js','views.js'].includes(name))throw Error('Unknown asset');type=name.endsWith('.css')?'text/css':'text/javascript';body=await fs.readFile(path.join(root,'terminal/assets',name));}
+   else if(u.pathname.endsWith('/api/overview')){body=JSON.stringify(packet);if(apiFailure)code=503;}
+-  else if(u.pathname.includes('/api/evidence/')){const id=decodeURIComponent(u.pathname.split('/').pop());const r=(packet===news?.overview?news.evidence[id]:packet===news?.ambiguous_overview?news.ambiguous_evidence[id]:null)||(id===autonomy?.detail.record_id?autonomy.detail:null)||(id===fixture.event_detail?.record_id?fixture.event_detail:null)||(packet===fixture.expired?fixture.expired_evidence:packet===fixture.overview?fixture.evidence:{})[id]||Object.values(packet.scopes).flatMap(g=>g.records).find(r=>r.record_id===id);body=JSON.stringify(r||{error:'not_found'});if(!r)code=404;}
++  else if(u.pathname.includes('/api/evidence/')){const id=decodeURIComponent(u.pathname.split('/').pop());const r=(id===autonomy?.detail.record_id?autonomy.detail:null)||(id===fixture.event_detail?.record_id?fixture.event_detail:null)||(packet===fixture.expired?fixture.expired_evidence:packet===fixture.overview?fixture.evidence:{})[id]||Object.values(packet.scopes).flatMap(g=>g.records).find(r=>r.record_id===id);body=JSON.stringify(r||{error:'not_found'});if(!r)code=404;}
+   else if(u.pathname.includes('/api/history/'))body=JSON.stringify(u.searchParams.has('cursor')?fixture.history_next:fixture.history_page);
+   else if(u.pathname.endsWith('/api/performance'))body=JSON.stringify(performancePacket);
+   else if(u.pathname.endsWith('/api/operations'))body=JSON.stringify(fixture.operations);
+@@ -40,14 +37,12 @@
+ async function check(name,fn){try{await fn();checks.push({name,status:'pass'});}catch(e){checks.push({name,status:'fail',error:e.message});}}
+ let sequence=0;
+ async function navigate(hash='overview'){await send('Page.navigate',{url:'https://terminal.test/paper-trader/?scenario='+(++sequence)+'#'+hash});await wait(()=>document.querySelector('#screen')?.getAttribute('aria-busy')==='false');await page(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));}
+-async function measure(name){const g=await page(()=>{const visible=e=>e.checkVisibility()&&e.getBoundingClientRect().width>0;return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,small:[...document.querySelectorAll('p,li,span,small,dd,dt,button,a')].filter(e=>visible(e)&&e.innerText.trim()&&parseFloat(getComputedStyle(e).fontSize)<13).map(e=>e.innerText.slice(0,70)),targets:[...document.querySelectorAll('nav a,button,input,select')].filter(visible).map(e=>({text:e.innerText,height:e.getBoundingClientRect().height})),heading:document.querySelector('#screen h1')?.innerText};});geometry.push({name,...g});assert.ok(g.scrollWidth<=g.width+1,JSON.stringify(g));assert.equal(g.small.length,0,JSON.stringify(g.small));assert.ok(g.targets.every(t=>t.height>=44),JSON.stringify(g.targets));}
++async function measure(name){const g=await page(()=>{const visible=e=>e.checkVisibility()&&e.getBoundingClientRect().width>0;return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,small:[...document.querySelectorAll('p,li,span,small,dd,dt,button,a')].filter(e=>visible(e)&&e.innerText.trim()&&parseFloat(getComputedStyle(e).fontSize)<13).map(e=>e.innerText.slice(0,70)),targets:[...document.querySelectorAll('nav a,button,input,select')].filter(visible).map(e=>({text:e.innerText,height:e.getBoundingClientRect().height})),heading:document.querySelector('h1')?.innerText};});geometry.push({name,...g});assert.ok(g.scrollWidth<=g.width+1,JSON.stringify(g));assert.equal(g.small.length,0,JSON.stringify(g.small));assert.ok(g.targets.every(t=>t.height>=44),JSON.stringify(g.targets));}
+ async function capture(name){const p=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(path.join(output,name+'.png'),Buffer.from(p.data,'base64'));}
+-async function archiveFlow(){await navigate('performance');await page(()=>document.querySelector('a[href^="#history/"]').click());await wait(()=>document.body.innerText.includes('다음 이력'));assert.ok(await page(()=>document.body.innerText.includes('1,234,567')&&document.body.innerText.includes('매수')));await measure('archive-first-page');const gap=await page(()=>{const a=[...document.querySelectorAll('#screen .toolbar a')].map(e=>e.getBoundingClientRect());return a.length===2?(a[1].top>=a[0].bottom?a[1].top-a[0].bottom:a[1].left-a[0].right):-1;});assert.ok(gap>=8,'archive link gap '+gap);await capture('archive-first-page-'+await page(()=>innerWidth));await page(()=>[...document.querySelectorAll('a')].find(a=>a.innerText.includes('다음 이력')).click());await wait(()=>document.body.innerText.includes('합성기업C'));assert.ok(await page(()=>!document.body.innerText.includes('합성기업A')));await page(()=>[...document.querySelectorAll('a')].find(a=>a.innerText.includes('성과·보관본')).click());await wait(()=>document.querySelector('#screen h1')?.innerText==='모의운용 성과');assert.equal(await page(()=>location.hash),'#performance');assert.ok(requests.filter(r=>r.path.includes('/api/')).at(-1).path.endsWith('/api/performance'));}
+-
+ try{
+  const target=await send('Target.createTarget',{url:'about:blank'},null);session=(await send('Target.attachToTarget',{targetId:target.targetId,flatten:true},null)).sessionId;
+  await send('Page.enable');await send('Runtime.enable');await send('Fetch.enable',{patterns:[{urlPattern:'*'}]});
+- if(!autonomyOnly&&!newsOnly){
++ if(!autonomyOnly){
+  for(const [width,height] of [[1280,800],[1440,900],[1920,1080],[390,844]]){
+   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});packet=fixture.overview;apiFailure=false;
+   for(const route of ['overview','evidence','performance','operations'])await check(`${width}-${route}`,async()=>{await navigate(route);await measure(`${width}-${route}`);await capture(`${width}-${route}`);});
+@@ -61,7 +56,7 @@
+  await check('confirmed-zero',async()=>{packet=structuredClone(fixture.overview);packet.scopes.issues.state='zero';packet.scopes.issues.records=[];await navigate();assert.ok(await page(()=>document.body.innerText.includes('분석을 마쳤고 해당하는 항목은 0건')));});
+  await check('failure-not-zero',async()=>{apiFailure=true;await navigate();assert.ok(await page(()=>document.body.innerText.includes('조회 요청이 실패')));});
+  apiFailure=false;packet=fixture.overview;
+- await check('archive-page-next-and-return',archiveFlow);
++ await check('archive-page-next-and-return',async()=>{await navigate('performance');await page(()=>document.querySelector('a[href^="#history/"]').click());await wait(()=>document.body.innerText.includes('다음 이력'));assert.ok(await page(()=>document.body.innerText.includes('1,234,567')&&document.body.innerText.includes('매수')));await measure('archive-first-page');await capture('archive-first-page');await page(()=>[...document.querySelectorAll('a')].find(a=>a.innerText.includes('다음 이력')).click());await wait(()=>document.body.innerText.includes('합성기업C'));assert.ok(await page(()=>!document.body.innerText.includes('합성기업A')));await page(()=>[...document.querySelectorAll('a')].find(a=>a.innerText.includes('성과·보관본')).click());await wait(()=>document.querySelector('h1')?.innerText==='모의운용 성과');});
+  await check('actual-event-explanation-and-category-links',async()=>{await navigate('evidence/'+fixture.event_detail.record_id);await measure('event-explanation');await capture('event-explanation');assert.ok(await page(()=>['규칙으로 추출','관련 보도 · 인과 미확인','추천종목 ·','급등주 ·','별도 가격 관측'].every(t=>document.body.innerText.includes(t))));});
+  }
+  if(autonomy){
+@@ -72,16 +67,6 @@
+    for(const [state,expected] of [['waiting','후속 완료 관측 대기'],['observed','4.80%'],['blocked','이전 결과 4.80% 보존']])await check(`${width}-automatic-${state}`,async()=>{performancePacket=autonomy[state];await navigate('performance');assert.ok(await page(text=>document.body.innerText.includes(text),expected));await page(()=>{for(const d of document.querySelectorAll('details'))d.open=true;});await measure(`${width}-automatic-${state}`);await capture(`${width}-automatic-${state}`);if(state==='observed')assert.ok(await page(()=>document.body.innerText.includes('왕복 비용 0.2%')&&document.body.innerText.includes('실제 체결')));});
+   }
+  }
+- if(news){
+-  for(const width of [390,1440]){
+-   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390});
+-   packet=news.overview;apiFailure=false;
+-   await check(`${width}-rss-company-links-and-return`,async()=>{await navigate('evidence/'+news.issue.record_id+'?from='+encodeURIComponent('evidence?scope=issues&search=삼성'));await page(()=>{for(const d of document.querySelectorAll('#screen details'))d.open=true;});await measure(`${width}-rss-company`);await capture(`${width}-rss-company`);assert.ok(await page(()=>document.querySelector('#screen').innerText.includes('기사에 나온 관찰기업 1곳')));const rec=news.issue.related.find(r=>r.scope==='recommendations');await page(id=>[...document.querySelectorAll('#screen a')].find(a=>a.hash.startsWith('#evidence/'+id)).click(),rec.record_id);await wait(()=>!!document.querySelector('#screen .evidence-grid'));await wait(()=>document.querySelector('#screen').innerText.includes('추천 보호 검사 충족'));await page(id=>[...document.querySelectorAll('#screen a')].find(a=>a.hash.startsWith('#evidence/'+id)).click(),news.issue.record_id);await wait(()=>document.querySelector('#screen').innerText.includes('기사에 나온 관찰기업'));await page(()=>document.querySelector('#screen a.back').click());await wait(()=>!!document.querySelector('#filters'));assert.deepEqual(await page(()=>({scope:document.querySelector('[name=scope]').value,search:document.querySelector('[name=search]').value})),{scope:'issues',search:'삼성'});});
+-   await check(`${width}-rss-multiple-and-background`,async()=>{await navigate('evidence/'+news.multi.record_id);assert.ok(await page(()=>document.querySelector('#screen').innerText.includes('관찰기업 2곳')));const first=await page(()=>document.querySelector('#screen .flow li').innerText);assert.ok(first.includes('기사 이전 배경 가격'));await measure(`${width}-rss-multiple`);await capture(`${width}-rss-multiple`);});
+-   await check(`${width}-rss-ambiguous`,async()=>{packet=news.ambiguous_overview;await navigate('evidence/'+news.ambiguous.record_id);await page(()=>{for(const d of document.querySelectorAll('#screen details'))d.open=true;});assert.ok(await page(()=>document.querySelector('#screen').innerText.includes('시장·종목 연결 미확정')));await measure(`${width}-rss-ambiguous`);await capture(`${width}-rss-ambiguous`);});
+-   await check(`${width}-archive-active-return`,async()=>{packet=fixture.overview;performancePacket=fixture.performance;await archiveFlow();const g=await page(()=>{const a=[...document.querySelectorAll('#screen a')];return a.length;});assert.ok(g>0);});
+-  }
+- }
+  await check('no-runtime-errors',()=>assert.deepEqual(errors,[]));
+ }catch(e){checks.push({name:'browser-environment',status:'blocked',error:e.message});}
+ finally{try{await send('Browser.close',{},null);}catch{}if(child.exitCode===null)child.kill();const report={status:checks.every(c=>c.status==='pass')?'passed':'not_passed',checks,geometry,errors,requests,stderr,synthetic_only:true,production_verified:false,zoom_note:'640 CSS px / deviceScaleFactor 2 approximates 1280px at 200%; operator must additionally inspect native browser zoom.'};await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));process.exitCode=report.status==='passed'?0:1;}
+--- a/tests_terminal/build_fixture.py
++++ b/tests_terminal/build_fixture.py
+@@ -21,15 +21,12 @@
+     bundle["sources"][0]["symbol"]=bundle["sources"][1]["symbol"]
+     bundle["sources"][1]["raw"]=price_raw()
+     bundle["scopes"]={s:"complete" for s in ("recommendations","issues","gainers")}
+-    from tests_terminal.test_events import event_mapping
+-    bundle["news_entities"]=event_mapping(bundle["sources"][1]["symbol"])
+-    bundle["sources"][0]["raw"]={"title":"합성기업A 공급 확대 발표","summary":"합성기업A는 공급 확대를 발표했다."}
+-    raw=produce(bundle);p=dict(verified_policy(service.load_policy()),news_entities=bundle["news_entities"])
++    raw=produce(bundle);p=verified_policy(service.load_policy())
+     service.initialize(a,r,p);service.cycle(a,r,raw,policy=p,as_of=NOW,isolated=True)
+     data=query.overview(r,NOW)
+     # Keep a production-default case: article publication with price protection unchanged.
+     default=folder/"default-read.sqlite3";da=folder/"default-analysis.sqlite3"
+-    service.initialize(da,default);service.cycle(da,default,produce(dict(bundle,news_entities=None)),as_of=NOW,isolated=True)
++    service.initialize(da,default);service.cycle(da,default,produce(bundle),as_of=NOW,isolated=True)
+     decision={"decision_id":"synthetic-decision","record_id":data["scopes"]["recommendations"]["records"][0]["record_id"],"publication_id":data["scopes"]["recommendations"]["current"]["candidate_id"],"qualification":"eligible","symbol":"합성기업A","market":"KR","decided_at":NOW,"entry_known_at":NOW,"entry_price":100,"round_trip_cost_bps":20}
+     decision["symbol"]=data["scopes"]["recommendations"]["records"][0]["symbol"]
+     perf=service.observe(a,r,{"schema":"pt.paper_observation.v1","synthetic":True,"decisions":[decision],"observations":[{"symbol":decision["symbol"],"market":"KR","price":110,"observed_at":"2026-09-10T00:00:00Z","verified":True,"source_ref":"synthetic:next-observation"}]},isolated=True)
+@@ -58,8 +55,7 @@
+     packet["collected"]=query.overview(fr,NOW)
+     from tests_terminal.test_events import event_bundle
+     ea,er=folder/"events-analysis.sqlite3",folder/"events-read.sqlite3"
+-    ep=dict(p,news_entities=event_mapping())
+-    service.initialize(ea,er,ep);service.cycle(ea,er,produce(event_bundle()),policy=ep,as_of=NOW,isolated=True)
++    service.initialize(ea,er,p);service.cycle(ea,er,produce(event_bundle()),policy=p,as_of=NOW,isolated=True)
+     event_row=query.scope(er,"issues",NOW)["records"][1]
+     packet["event_detail"]=query.evidence(er,event_row["record_id"],NOW)
+     (folder/"fixture.json").write_text(json.dumps(packet,ensure_ascii=False,indent=2)+"\n")
+--- a/tests_terminal/build_news_fixture.py
++++ /dev/null
+@@ -1,55 +0,0 @@
+-"""Fresh configured two-market/three-RSS fixture; all provider/calendar data synthetic."""
+-import argparse,copy,json
+-from pathlib import Path
+-from terminal import acquisition,service,query
+-from terminal.producer import produce
+-from tests_terminal.test_news_link import rss,EARLY
+-from tests_terminal.test_autonomy import loader,setup_policy
+-
+-
+-def build(folder):
+-    folder=Path(folder);folder.mkdir(parents=True,exist_ok=False)
+-    root=Path(__file__).resolve().parents[1]
+-    p=service.load_policy(root/'configs/eod-research.example.json')
+-    p['version']='synthetic-news-ui-v1';p['news_entities']=json.loads((root/'configs/news-watch.example.json').read_text())
+-    m=json.loads((root/'configs/news-acquisition.example.json').read_text());m['synthetic']=True
+-    source=setup_policy()[2];responses={}
+-    for spec in m['price_sources']:
+-        data=copy.deepcopy(source);r=data['chart']['result'][0]
+-        r['meta'].update(symbol=spec['symbol'],exchangeName=spec['provider_exchange'],exchangeTimezoneName=spec['timezone'],currency=spec['currency'])
+-        if spec['market']=='US':
+-            r['timestamp']=[t+13*3600+1800 for t in r['timestamp']];r['meta'].pop('tradingPeriods')
+-        responses[spec['symbol']]=data
+-    def schedule(name,start,end):
+-        d=loader(name,start,end)
+-        if name=='NASDAQ':
+-            d.update(resolved_id='XNYS',timezone='America/New_York')
+-            for s in d['sessions']:s.update(open=s['trading_day']+'T13:30:00+00:00',close=s['trading_day']+'T20:00:00+00:00')
+-        return d
+-    bodies=[rss('삼성전자는 공급 계약을 발표했다.'),rss('NVIDIA는 생산 확대를 발표했다.','Wed, 09 Sep 2026 03:15:00 GMT'),rss('삼성전자와 엔비디아는 반도체 계획을 발표했다.','Wed, 09 Sep 2026 03:30:00 GMT')]
+-    bodies=[b.replace(b'/story',('/story-'+str(i)).encode()) for i,b in enumerate(bodies)]
+-    def run(label,policy,manifest):
+-        a,r=folder/(label+'-analysis.db'),folder/(label+'-read.db');service.initialize(a,r,policy)
+-        def fetch(url,*_):
+-            body=json.dumps(responses[next(s for s in responses if '/'+s+'?' in url)]).encode() if '/chart/' in url else bodies[m['feeds'].index(url)]
+-            return {'status':200,'body':body}
+-        bundle=acquisition.collect(a,manifest,label,policy=policy,clock=lambda:EARLY,calendar_loader=schedule,fetcher=fetch)
+-        service.cycle(a,r,produce(bundle),policy=policy,as_of=EARLY,isolated=True)
+-        overview=query.overview(r,EARLY)
+-        return overview,{row['record_id']:query.evidence(r,row['record_id'],EARLY) for g in overview['scopes'].values() for row in g['records']}
+-    overview,evidence=run('news',p,m)
+-    issue=next(r for r in evidence.values() if r['scope']=='issues' and r['title'].startswith('삼성전자는'))
+-    multi=next(r for r in evidence.values() if r['scope']=='issues' and len(r['entities'])==2)
+-    assert {'recommendations','gainers'}<={r['scope'] for r in issue['related']}
+-    assert {r['market'] for r in overview['scopes']['recommendations']['records']}=={'KR','US'}
+-    ambiguous_policy=copy.deepcopy(p);ambiguous_policy['news_entities']['companies'].append({'name':'NVIDIA','aliases':[],'market':'EU','symbol':'NVDA.EU'})
+-    am=copy.deepcopy(m);am['feeds']=[m['feeds'][1]]
+-    ambiguous_overview,ambiguous_evidence=run('ambiguous',ambiguous_policy,am)
+-    ambiguous=next(r for r in ambiguous_evidence.values() if r['scope']=='issues')
+-    packet={'synthetic_only':True,'overview':overview,'evidence':evidence,'issue':issue,'multi':multi,
+-            'ambiguous':ambiguous,'ambiguous_overview':ambiguous_overview,'ambiguous_evidence':ambiguous_evidence}
+-    (folder/'news.json').write_text(json.dumps(packet,ensure_ascii=False,indent=2)+'\n')
+-    return packet
+-
+-if __name__=='__main__':
+-    p=argparse.ArgumentParser();p.add_argument('folder');build(p.parse_args().folder)
+--- a/tests_terminal/test_autonomy.py
++++ b/tests_terminal/test_autonomy.py
+@@ -316,7 +316,7 @@
+         self.cycle(NEXT,'basis-change',response_at(self.response,10))
+         row=next(r for r in self.performance()['rows'] if r['decision_id']==d['decision_id'])
+         self.assertIsNone(row['net_return_pct']);self.assertIn('기준 변경',row['reason']);self.assertAlmostEqual(row['last_valid_result']['net_return_pct'],4.8)
+-        _,points,_,_=paper_store.point_choices(self.a,d)
++        _,points,_=paper_store.point_choices(self.a,d)
+         changed=dict(points[0],price=999)
+         held=calculate(d,[],[points[0],changed],False)
+         self.assertIsNone(held['net_return_pct']);self.assertIn('서로 다른 가격',held['reason'])
+--- a/tests_terminal/test_events.py
++++ b/tests_terminal/test_events.py
+@@ -8,10 +8,6 @@
+ from tests_terminal.support import temporary
+ 
+ 
+-def event_mapping(symbol="합성기업A"):
+-    return {"version":"synthetic-event-names-v1","source_ref":"synthetic:operator-name-list","companies":[{"name":"합성기업A","aliases":[],"market":"KR","symbol":symbol}]}
+-
+-
+ def event_bundle():
+     raw=envelope('events-run')
+     article=raw['sources'][0]
+@@ -20,8 +16,7 @@
+     second.update(source_id='second',source_ref='https://example.invalid/news/2',published_at='2026-09-09T03:30:00Z',collected_at='2026-09-09T03:40:00Z',raw={'title':'새 공급 계약','summary':'합성기업A는 반도체 공급 계약을 체결했다. 실제 매출 발생 여부는 미확인이다.'})
+     raw['sources'].append(second)
+     raw['scopes']={s:'complete' for s in ('recommendations','issues','gainers')}
+-    for obs in raw['sources'][1]['raw']['observations']:obs['session_close_at']=obs['trading_day']+'T06:30:00+00:00'
+-    return dict(raw,schema='pt.source_bundle.v1',news_entities=event_mapping())
++    return dict(raw,schema='pt.source_bundle.v1')
+ 
+ 
+ class Events(unittest.TestCase):
+@@ -36,8 +31,7 @@
+ 
+     def test_distinct_related_reports_chronology_and_no_duplicate_or_unrelated_edges(self):
+         raw=event_bundle();rows=[r for r in produce(raw)['records'] if r['scope']=='issues']
+-        self.assertEqual(rows[1]['events'][0]['relationship'],'price_background')
+-        related=[e for e in rows[1]['events'] if not e['relationship'].startswith('price_')]
++        related=rows[1]['events']
+         self.assertEqual([e['relationship'] for e in related[:2]],['related_report','reported_event'])
+         self.assertEqual(related[0]['reported_at'],'2026-09-09T03:00:00+00:00')
+         self.assertEqual(related[1]['reported_at'],'2026-09-09T03:30:00Z')
+@@ -54,30 +48,28 @@
+ 
+     def test_producer_store_query_price_claims_and_stale_linked_article(self):
+         with temporary() as folder:
+-            a,r=Path(folder)/'a.db',Path(folder)/'r.db';p=dict(service.load_policy(),news_entities=event_mapping());service.initialize(a,r,p)
++            a,r=Path(folder)/'a.db',Path(folder)/'r.db';service.initialize(a,r)
+             raw=event_bundle();produced=produce(raw)
+-            service.cycle(a,r,produced,policy=p,as_of=NOW,isolated=True)
++            service.cycle(a,r,produced,as_of=NOW,isolated=True)
+             current=query.scope(r,'issues',NOW)['records'][1]
+             self.assertEqual(current['price_state'],'confirmation_needed')
+             self.assertFalse(any('가격 관측' in c['text'] for c in current['facts']))
+             self.assertTrue(any('가격 관측' in c['text'] for c in current['unverified']))
+             self.assertFalse(any(e['relationship']=='price_observation' for e in current['events']))
+             raw['sources'][0]['published_at']='2026-09-01T03:00:00Z';raw['run_id']='stale-link'
+-            service.cycle(a,r,produce(raw),policy=p,as_of=NOW,isolated=True)
++            service.cycle(a,r,produce(raw),as_of=NOW,isolated=True)
+             self.assertEqual(query.scope(r,'issues',NOW)['last_attempt']['outcome'],'excluded')
+             self.assertEqual(query.scope(r,'issues',NOW)['state'],'last_good')
+ 
+     def test_verified_price_keeps_separate_observation_and_original_times(self):
+         with temporary() as folder:
+-            a,r=Path(folder)/'a.db',Path(folder)/'r.db';p=dict(verified_policy(service.load_policy()),news_entities=event_mapping());service.initialize(a,r,p)
++            a,r=Path(folder)/'a.db',Path(folder)/'r.db';p=verified_policy(service.load_policy());service.initialize(a,r,p)
+             service.cycle(a,r,produce(event_bundle()),policy=p,as_of=NOW,isolated=True)
+             current=query.scope(r,'issues',NOW)['records'][1]
+-            price=next(e for e in current['events'] if e['relationship']=='price_background')
++            price=next(e for e in current['events'] if e['relationship']=='price_observation')
+             self.assertEqual(price['article_published_at'],'2026-09-09T03:30:00Z')
+-            self.assertEqual(price['reported_at'],'2026-09-08T06:30:00+00:00')
+-            self.assertEqual(price['provider_at'],'2026-09-08T00:00:00Z')
+-            self.assertEqual([e['reported_at'] for e in current['events']],sorted(e['reported_at'] for e in current['events']))
+-            self.assertIn('기사에 대한 반응이 아니야',price['relation_note'])
++            self.assertEqual(price['reported_at'],'2026-09-08T00:00:00Z')
++            self.assertIn('확정하지 않아',price['relation_note'])
+             self.assertTrue(any('가격 관측' in c['text'] for c in current['facts']))
+             self.assertIn('규칙',current['extraction_limitation'])
+             detail=query.evidence(r,current['record_id'],NOW)
+--- a/tests_terminal/test_news_link.py
++++ /dev/null
+@@ -1,203 +0,0 @@
+-"""RSS -> actual producer/store/query, plus publication-clock and correction cases."""
+-import copy,json,sqlite3,unittest
+-from contextlib import closing
+-from datetime import datetime,timezone
+-from pathlib import Path
+-from unittest.mock import patch
+-from terminal import acquisition,analysis_store,publication,query,service,paper_store
+-from terminal.news_entities import extract,entities,validate
+-from terminal.producer import produce
+-from terminal.domain import identity,instant
+-from tests_terminal.test_autonomy import setup_policy,loader,response_at,NOW,NEXT
+-from tests_terminal.support import temporary
+-
+-EARLY='2026-09-09T04:00:00+00:00'
+-MAPPING={'version':'synthetic-names-v1','source_ref':'synthetic:configured-company-names','companies':[
+-    {'name':'삼성전자','aliases':['Samsung Electronics'],'market':'KR','symbol':'005930.KS'},
+-    {'name':'엔비디아','aliases':['NVIDIA'],'market':'US','symbol':'NVDA'}]}
+-
+-
+-def rss(title='삼성전자는 공급 계약을 발표했다.',date='Wed, 09 Sep 2026 03:00:00 GMT'):
+-    return f'<rss><channel><item><title>{title}</title><description><![CDATA[<p>{title} 이후 실적은 확인이 필요하다.</p>]]></description><link>https://news.example.invalid/story</link><pubDate>{date}</pubDate></item></channel></rss>'.encode()
+-
+-
+-def news_setup():
+-    p,m,data=setup_policy();p['news_entities']=copy.deepcopy(MAPPING)
+-    spec=m['price_sources'][0];spec['symbol']='005930.KS'
+-    rule=p['price_contracts']['yahoo_chart'];rule['instruments']={'005930.KS':rule['instruments']['SYNTH']}
+-    rule['allowed_source_prefixes']=['https://query1.finance.yahoo.com/v8/finance/chart/005930.KS?']
+-    data['chart']['result'][0]['meta']['symbol']='005930.KS'
+-    m.pop('supplied_sources');m['feeds']=['https://news.example.invalid/broad1','https://news.example.invalid/broad2','https://news.example.invalid/broad3']
+-    return p,m,data
+-
+-
+-class NewsLink(unittest.TestCase):
+-    def setUp(self):
+-        self.tmp=temporary();self.addCleanup(self.tmp.cleanup);root=Path(self.tmp.name)
+-        self.a,self.r=root/'a.db',root/'r.db';self.p,self.m,self.data=news_setup();service.initialize(self.a,self.r,self.p)
+-
+-    def collected(self,body=None,now=EARLY,run='news',data=None,calendar_loader=loader):
+-        def fetch(url,*_):
+-            content=json.dumps(data or self.data).encode() if '/chart/' in url else body or rss() if url.endswith('broad1') else b'<rss><channel/></rss>'
+-            return {'status':200,'body':content}
+-        return acquisition.collect(self.a,self.m,run,policy=self.p,clock=lambda:now,calendar_loader=calendar_loader,fetcher=fetch)
+-
+-    def cycle(self,**kw):
+-        now=kw.get('now',EARLY);raw=produce(self.collected(**kw))
+-        return service.cycle(self.a,self.r,raw,policy=self.p,as_of=now,isolated=True)
+-
+-    def test_real_rss_to_bidirectional_query_with_original_name_evidence(self):
+-        bundle=self.collected();original=next(s for s in bundle['sources'] if s['kind']=='article')
+-        self.assertIsNone(original['symbol']);self.assertIsNone(original['market'])
+-        self.assertEqual(entities(original['entity_mentions'])[0]['symbol'],'005930.KS')
+-        self.assertEqual(original['entity_mentions']['raw_hash'],identity(original['raw']))
+-        self.cycle();groups=query.overview(self.r,EARLY)['scopes']
+-        issue=groups['issues']['records'][0];rec=groups['recommendations']['records'][0];gainer=groups['gainers']['records'][0]
+-        detail=query.evidence(self.r,issue['record_id'],EARLY)
+-        self.assertEqual({r['scope'] for r in detail['related']},{'recommendations','gainers'})
+-        self.assertEqual(detail['entity_mentions'],original['entity_mentions'])
+-        for target in (rec,gainer):self.assertIn(issue['record_id'],[r['record_id'] for r in query.evidence(self.r,target['record_id'],EARLY)['related']])
+-        source=next(s for s in detail['sources'] if s['kind']=='article')
+-        self.assertEqual(source['raw'],original['raw']);self.assertEqual(source['published_at'],'2026-09-09T03:00:00+00:00')
+-
+-    def test_multicompany_names_boundaries_and_ambiguous_market(self):
+-        def extracted(title,rules=MAPPING):return extract(acquisition.parse(rss(title),'https://feed.invalid/rss',EARLY)[0],rules)
+-        self.assertEqual({e['symbol'] for e in entities(extracted('엔비디아 NVIDIA와 삼성전자는 생산을 발표했다.'))},{'NVDA','005930.KS'})
+-        for text in ['초삼성전자서비스 발표','XNVIDIAchip 발표','NVDA 상승','시장 금리 발표']:
+-            self.assertEqual(entities(extracted(text)),[],text)
+-        rules=copy.deepcopy(MAPPING);rules['companies'].append({'name':'NVIDIA','aliases':[],'market':'OTHER','symbol':'NVDA.OTHER'})
+-        packet=extracted('NVIDIA reported earnings.',rules)
+-        self.assertEqual(packet['state'],'ambiguous');self.assertEqual(entities(packet),[])
+-        self.assertEqual(len(packet['matches'][0]['targets']),2)
+-        with self.assertRaisesRegex(ValueError,'ticker_alias'):validate(dict(MAPPING,companies=[dict(MAPPING['companies'][1],aliases=['NVDA'])]))
+-
+-    def test_mapping_and_match_limits_are_explicit(self):
+-        with self.assertRaisesRegex(ValueError,'company_limit'):validate(dict(MAPPING,companies=MAPPING['companies']*11))
+-        source=acquisition.parse(rss('삼성전자 '*150),'https://feed.invalid/rss',EARLY)[0]
+-        packet=extract(source,MAPPING);self.assertEqual(len(packet['matches']),100);self.assertTrue(packet['truncated'])
+-
+-    def test_unrelated_article_does_not_accept_supplied_symbol_or_actor(self):
+-        raw=produce(self.collected(body=rss('일반 경제 전망 발표')))
+-        article=next(s for s in raw['sources'] if s['kind']=='article');article.update(symbol='005930.KS',market='KR',actor='삼성전자')
+-        raw['records'][0].update(symbol='005930.KS',market='KR')
+-        raw['records'][0]['source_ids'].append(next(s['source_id'] for s in raw['sources'] if s['kind']=='daily_bar'))
+-        service.cycle(self.a,self.r,raw,policy=self.p,as_of=EARLY,isolated=True)
+-        issue=query.scope(self.r,'issues',EARLY)['records'][0]
+-        self.assertEqual(issue['entities'],[]);self.assertIsNone(issue['symbol'])
+-        self.assertEqual(query.evidence(self.r,issue['record_id'],EARLY)['related'],[])
+-
+-    def test_actual_http_query_retains_name_evidence_and_reverse_link_without_get_writes(self):
+-        from fastapi.testclient import TestClient
+-        from terminal.auth import Auth
+-        from terminal.web import create_app
+-        self.cycle();issue=query.scope(self.r,'issues',EARLY)['records'][0]
+-        auth=Auth('synthetic-news-test-secret-long-enough',users={'reader':{'active':True,'roles':['viewer']}})
+-        before=self.r.read_bytes()
+-        with TestClient(create_app(self.r,auth=auth,secure_cookie=False)) as client:
+-            client.cookies.set('pt_session',auth.token({'username':'reader','roles':['viewer'],'source':'local'}))
+-            with patch('urllib.request.urlopen',side_effect=AssertionError('GET network')),patch('subprocess.Popen',side_effect=AssertionError('GET child')):
+-                response=client.get('/api/evidence/'+issue['record_id']);self.assertEqual(response.status_code,200)
+-                packet=response.json();self.assertEqual(packet['entity_mentions'],issue['entity_mentions'])
+-                rec=next(x for x in packet['related'] if x['scope']=='recommendations')
+-                reverse=client.get('/api/evidence/'+rec['record_id']).json()
+-                self.assertIn(issue['record_id'],[x['record_id'] for x in reverse['related']])
+-        self.assertEqual(before,self.r.read_bytes())
+-
+-    def test_mapping_original_and_record_forgery_fail_closed_for_issues_only(self):
+-        for kind in ('packet','mapping','record','raw'):
+-            raw=produce(self.collected(run=kind))
+-            article=next(s for s in raw['sources'] if s['kind']=='article')
+-            if kind=='packet':article['entity_mentions']['matches'][0]['targets'][0]['symbol']='FORGED'
+-            if kind=='mapping':article['entity_mentions']['mapping_hash']='forged'
+-            if kind=='record':raw['records'][0]['entities']=[MAPPING['companies'][1]]
+-            if kind=='raw':article['raw']['title']='무관 기사'
+-            result=service.cycle(self.a,self.r,raw,policy=self.p,as_of=EARLY,isolated=True)
+-            self.assertEqual(result['receipts'][1]['outcome'],'excluded',kind)
+-            self.assertEqual(result['receipts'][0]['outcome'],'published',kind)
+-
+-    def test_old_news_is_not_current_link_evidence(self):
+-        self.cycle(body=rss(date='Mon, 07 Sep 2026 03:00:00 GMT'))
+-        self.assertEqual(query.scope(self.r,'issues',EARLY)['state'],'unavailable')
+-        rec=query.scope(self.r,'recommendations',EARLY)['records'][0]
+-        self.assertFalse(any(x['scope']=='issues' for x in query.evidence(self.r,rec['record_id'],EARLY)['related']))
+-
+-    def test_rehashed_derivation_cannot_override_preserved_rss_xml(self):
+-        bundle=self.collected(body=rss('일반 경제 기사'))
+-        source=next(s for s in bundle['sources'] if s['kind']=='article')
+-        source['raw'].update(title='삼성전자 공급 발표',summary='삼성전자 공급 발표')
+-        source.pop('entity_mentions');raw=produce(bundle)
+-        result=service.cycle(self.a,self.r,raw,policy=self.p,as_of=EARLY,isolated=True)
+-        self.assertEqual(result['receipts'][1]['outcome'],'excluded')
+-        self.assertEqual(result['receipts'][0]['outcome'],'published')
+-
+-    def test_completed_close_is_prior_background_sorted_before_article_not_open_label(self):
+-        self.cycle();issue=query.scope(self.r,'issues',EARLY)['records'][0]
+-        events=issue['events'];self.assertEqual(events[0]['relationship'],'price_background')
+-        self.assertEqual(events[0]['reported_at'],'2026-09-08T06:30:00+00:00')
+-        self.assertEqual(events[0]['provider_at'],'2026-09-08T00:00:00+00:00')
+-        self.assertEqual(events[0]['collected_at'],EARLY)
+-        self.assertEqual([instant(e['reported_at']) for e in events],sorted(instant(e['reported_at']) for e in events))
+-
+-    def test_decision_uses_commit_observation_not_evaluation_and_rejects_intervening_bar(self):
+-        def delayed_calendar(*args):
+-            packet=loader(*args)
+-            for s in packet['sessions']:
+-                if s['trading_day']=='2026-09-09':s['close']='2026-09-09T08:30:00+00:00'
+-            return packet
+-        raw=produce(self.collected(now=NOW,calendar_loader=delayed_calendar))
+-        committed='2026-09-09T09:00:00+00:00'
+-        result=service.cycle(self.a,self.r,raw,policy=self.p,as_of=NOW,isolated=True,publication_clock=lambda:committed)
+-        receipt=result['receipts'][0];self.assertEqual(receipt['evaluated_at'],NOW);self.assertEqual(receipt['committed_at'],committed)
+-        with closing(sqlite3.connect(self.a)) as db:d=json.loads(db.execute('SELECT payload FROM auto_paper_decisions').fetchone()[0])
+-        self.assertEqual(d['decided_at'],committed)
+-        self.assertEqual(query.scope(self.r,'recommendations',committed)['current']['published_at'],committed)
+-        # Actual adapter produces the bar which ended between evaluation and publication.
+-        # A later collection cannot make that bar a post-decision outcome.
+-        collected='2026-09-09T09:40:00+00:00'
+-        following=self.collected(now=collected,run='between-bar',calendar_loader=delayed_calendar)
+-        price=next(s for s in following['sources'] if s['kind']=='daily_bar')
+-        self.assertEqual(price['session_close_at'],'2026-09-09T08:30:00+00:00')
+-        self.assertEqual(price['collected_at'],collected)
+-        service.cycle(self.a,self.r,produce(following),policy=self.p,as_of=collected,isolated=True)
+-        self.assertEqual(paper_store.point_choices(self.a,d)[1],[])
+-        row=next(r for r in query.documents(self.r,'performance')[0]['rows'] if r['decision_id']==d['decision_id'])
+-        self.assertEqual(row['state'],'waiting');self.assertIsNone(row['net_return_pct'])
+-
+-    def test_commit_ack_interruption_recovers_conservatively_without_rewriting_old_receipt(self):
+-        with patch('terminal.publication.confirm_commit',side_effect=RuntimeError('post-commit-crash')):
+-            with self.assertRaisesRegex(RuntimeError,'post-commit-crash'):self.cycle(now=NOW)
+-        first=query.scope(self.r,'recommendations',NOW)['current']['candidate_id']
+-        self.assertNotIn('committed_at',query.receipt(self.r,first))
+-        service.recover(self.a,self.r,isolated=True,as_of=NOW,publication_clock=lambda:'2026-09-09T09:00:00Z')
+-        fixed=query.receipt(self.r,first);self.assertEqual(fixed['commit_observation'],'recovery_observation')
+-        service.recover(self.a,self.r,isolated=True,as_of=NOW)
+-        self.assertEqual(query.receipt(self.r,first),fixed)
+-
+-    def test_legacy_evaluation_timestamp_is_not_repackaged_as_actual_publication(self):
+-        from terminal.auto_performance import make_decisions
+-        result=self.cycle(now=NOW);cid=result['receipts'][0]['candidate_id']
+-        candidate=analysis_store.candidate(self.a,cid)
+-        old={'candidate_id':cid,'scope':'recommendations','outcome':'published','stored_at':NOW,'reused':False}
+-        with closing(sqlite3.connect(self.r)) as db,db:db.execute('UPDATE receipts SET payload=? WHERE candidate_id=?',(json.dumps(old),cid))
+-        self.assertEqual(make_decisions(candidate,old),[])
+-        publication.publish(self.r,candidate,as_of=NEXT,allow_synthetic=True)
+-        self.assertEqual(query.receipt(self.r,cid),old)
+-        current=query.scope(self.r,'recommendations',NOW)['current']
+-        self.assertIsNone(current['published_at']);self.assertEqual(current['legacy_reference_at'],NOW)
+-
+-    def test_same_price_split_metadata_correction_blocks_but_unrelated_raw_change_does_not(self):
+-        self.cycle(now=NOW);self.cycle(now=NEXT,run='next',data=response_at(self.data,10))
+-        def row():return next(x for x in query.documents(self.r,'performance')[0]['rows'] if x.get('net_return_pct') is not None or x.get('last_valid_result'))
+-        self.assertAlmostEqual(row()['net_return_pct'],4.8)
+-        changed=response_at(self.data,10);changed['chart']['result'][0]['meta']['unrelated_note']='updated'
+-        self.cycle(now=NEXT,run='harmless',data=changed);self.assertAlmostEqual(row()['net_return_pct'],4.8)
+-        stamp=int(datetime(2026,9,10,0,tzinfo=timezone.utc).timestamp())
+-        changed['chart']['result'][0]['events']={'splits':{str(stamp):{'date':stamp,'numerator':2,'denominator':1}}}
+-        self.cycle(now=NEXT,run='split',data=changed)
+-        current=row();self.assertEqual(current['state'],'blocked');self.assertIsNone(current['net_return_pct'])
+-        self.assertAlmostEqual(current['last_valid_result']['net_return_pct'],4.8)
+-        with closing(sqlite3.connect(self.a)) as db:
+-            self.assertGreater(db.execute('SELECT count(*) FROM auto_paper_price_revisions').fetchone()[0],db.execute('SELECT count(*) FROM auto_paper_prices').fetchone()[0])
+-            old=json.loads(db.execute('SELECT payload FROM auto_paper_prices WHERE ended_at=?',('2026-09-10T06:30:00+00:00',)).fetchone()[0]);self.assertEqual(old['split_events'],{})
+-
+-if __name__=='__main__':unittest.main()
+--- a/tests_terminal/test_ui.mjs
++++ b/tests_terminal/test_ui.mjs
+@@ -40,12 +40,3 @@
+  test('revised source blocks current return and labels preserved previous result',()=>{const html=views.performance(auto.blocked);assert.match(html,/이전 결과 4\.80% 보존/);assert.match(html,/현재 기준 재확인 필요/);assert.match(html,/가격 기준 재확인 필요 · 이전 모의 결과 보존/);assert.equal(auto.blocked.items[0].state,'partial');assert.ok(auto.blocked.items[0].rows.some(r=>r.state==='blocked'&&r.net_return_pct===null&&r.last_valid_result));});
+  test('export automatic actual renderer with source and fixed cost disclosures',()=>{const out=path.join(folder,'rendered');fs.mkdirSync(out,{recursive:true});for(const [name,html] of Object.entries({detail:views.detail(auto.detail),waiting:views.performance(auto.waiting),observed:views.performance(auto.observed),blocked:views.performance(auto.blocked)}))fs.writeFileSync(path.join(out,name+'.html'),'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+fs.readFileSync(new URL('../terminal/assets/tokens.css',import.meta.url),'utf8')+'</style><main>'+html+'</main></html>');});
+ }
+-
+-if(process.env.PT_NEWS_FIXTURE){
+- const folder=process.env.PT_NEWS_FIXTURE,news=JSON.parse(fs.readFileSync(path.join(folder,'news.json'),'utf8'));
+- test('actual RSS company evidence reaches rendered detail and both category links',()=>{const html=views.detail(news.issue);for(const text of ['기사에 나온 관찰기업 1곳','삼성전자','005930.KS','원문 구절','추천종목 ·','급등주 ·'])assert.ok(html.includes(text),text);for(const link of news.issue.related){const reverse=news.evidence[link.record_id];assert.ok(reverse.related.some(x=>x.record_id===news.issue.record_id));assert.ok(views.detail(reverse).includes(encodeURIComponent(news.issue.record_id)));}});
+- test('multiple companies and market ambiguity do not collapse into one ticker',()=>{assert.equal(news.multi.entities.length,2);assert.match(views.detail(news.multi),/관찰기업 2곳/);assert.equal(news.ambiguous.entities.length,0);const html=views.detail(news.ambiguous);assert.match(html,/이름 연결 미확정/);assert.match(html,/시장·종목 연결 미확정/);assert.equal(news.ambiguous.related.length,0);});
+- test('prior daily close is rendered before reports with background label',()=>{const html=views.detail(news.issue);assert.equal(news.issue.events[0].relationship,'price_background');assert.equal(news.issue.events[0].reported_at,'2026-09-08T06:30:00+00:00');const flow=html.slice(html.indexOf('<ol class="flow">'),html.indexOf('</ol>'));assert.ok(flow.indexOf('기사 이전 배경 가격')<flow.indexOf('원문에 보도된 사건'));assert.match(flow,/15:30 KST/);assert.doesNotMatch(html,/가격 반응 관측 확인/);assert.doesNotMatch(flow,/09:00 KST/);});
+- test('archive navigation uses shared spacing component',()=>{const html=views.history(fixture.history_page);assert.match(html,/<div class="toolbar"><a class="back" href="#history\//);assert.match(html,/다음 이력 →<\/a><a class="back" href="#performance">성과·보관본 목록으로<\/a><\/div>/);});
+- test('export actual RSS detail renderings for operator browser review',()=>{const out=path.join(folder,'rendered');fs.mkdirSync(out,{recursive:true});for(const [name,r] of Object.entries({company:news.issue,multiple:news.multi,ambiguous:news.ambiguous}))fs.writeFileSync(path.join(out,name+'.html'),'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+fs.readFileSync(new URL('../terminal/assets/tokens.css',import.meta.url),'utf8')+'</style><main>'+views.detail(r)+'</main></html>');});
+-}

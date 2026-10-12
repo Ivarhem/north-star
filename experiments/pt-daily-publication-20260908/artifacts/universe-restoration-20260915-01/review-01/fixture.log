@@ -1,0 +1,26 @@
+{
+  "output": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/universe-restoration-20260915-01/review-01/ui-fresh",
+  "synthetic": true,
+  "metrics": {
+    "current": {
+      "quote_gets": 17,
+      "analysis_bytes": 5869568,
+      "read_bytes": 1392640,
+      "recommendation_records": 17
+    },
+    "zero": {
+      "quote_gets": 17,
+      "analysis_bytes": 5820416,
+      "read_bytes": 577536,
+      "recommendation_records": 0
+    },
+    "partial": {
+      "quote_gets": 4,
+      "analysis_bytes": 2011136,
+      "read_bytes": 765952,
+      "recommendation_records": 4
+    },
+    "elapsed_seconds": 10.3889212498907,
+    "external_calls": 0
+  }
+}

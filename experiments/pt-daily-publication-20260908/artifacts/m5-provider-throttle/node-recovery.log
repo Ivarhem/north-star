@@ -1,0 +1,15 @@
+✔ unknown provider wait uses explicit application wait and Korean price label (49.465292ms)
+✔ delta Retry-After keeps provider instruction distinct from application default (0.700833ms)
+✔ HTTP-date feed limit is news only while price analysis remains published (11.783792ms)
+✔ price failure allows independently published RSS and is not normal zero (1.380209ms)
+✔ limited current inputs keep prior return and original recommendation publication (5.328666ms)
+✔ first failed price acquisition does not fabricate a zero return (1.788167ms)
+✔ export actual renderer with unchanged tokens for optional operator visual inspection (15.743625ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 296.047583

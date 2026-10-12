@@ -1,0 +1,14 @@
+{
+  "phase": "implementation_complete",
+  "summary": "P2-A 종료 관리 명령의 직접 P1 재실행 차단과 원자적 skip/실행 없는 실패 저장 완료. 관련52개 검사 통과, 기존 정상/실패 event 재생·복구·UI·회계 보호 보존. 기준92→새93개 patch/rollback/hash 검증. 새 후보 운영·예약·계좌·실주문·외부호출·P2-B/P3 미수행; 합성 손익은 실제 수익 아님.",
+  "artifact_refs": [
+    "P2A_IMPLEMENTATION_REPORT.md",
+    "P2A_IMPLEMENTATION_PROGRESS.json",
+    "P2A_CHANGED_FILES.json",
+    "paper-trader/docs/PRD.md",
+    "artifacts/p2a-repeat/review/retry-01/validation-results.json",
+    "artifacts/p2a-repeat/review/retry-01/OPERATOR.md",
+    "artifacts/p2a-repeat/review/retry-01/final-candidate/source-manifest.json",
+    "artifacts/p2a-repeat/review/retry-01/final-candidate/source.tar.gz"
+  ]
+}

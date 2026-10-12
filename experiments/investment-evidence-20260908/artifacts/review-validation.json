@@ -1,0 +1,19 @@
+{
+  "review_id": "investment_evidence_review_20260908_02",
+  "preserved_review": "investment_evidence_review_20260908_01",
+  "python_pass": 35,
+  "python_http_skipped": 1,
+  "dom_pass": 15,
+  "existing_regression_pass": 21,
+  "total_pass": 71,
+  "ui_contract": "passed",
+  "smoke": "9_calls_1_snapshot_0_model_calls",
+  "browser": "not_verified_SIGTRAP_worker_sandbox",
+  "browser_checks_completed": 0,
+  "existing_routes": "not_run_fastapi_import_unavailable",
+  "review02_application_files_changed": 6,
+  "backend_route_runner_preserved": true,
+  "live_deployment": "not_performed",
+  "first_daily_run": "not_observed",
+  "sustained_operation_demand_revenue": "not_observed"
+}

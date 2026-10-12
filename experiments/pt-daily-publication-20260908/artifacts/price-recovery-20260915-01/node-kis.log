@@ -1,0 +1,10 @@
+✔ KIS actual stored references render date-only original and unknown corporate actions (71.250875ms)
+✔ KIS normal zero and failure with retained prices remain distinct (15.202791ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255.038958

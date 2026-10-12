@@ -1,0 +1,48 @@
+✔ actual acquired published price is visible in overview list and detail with unavailable levels (83.053041ms)
+✔ expiry and failed-latest preserve original prices; confirmed zero does not show old prices (53.334667ms)
+✔ legacy missing projection never guesses a price from an unrelated source or title (3.573417ms)
+✔ date-only retains date and tiny positive prices do not display as zero (1.215208ms)
+✔ source name escapes markup and readonly renderer never requests a quote (3.025917ms)
+✔ UI04 actual app routes, form, bounded more, return and auth/read failures (270.976834ms)
+✔ UI01 rate limit is waiting not a completed zero; no fabricated recovery time (76.2245ms)
+✔ UI01 zero unknown blocked current and expired are distinct (32.956542ms)
+✔ UI01 current count uses record validity not old eligible_count (63.602833ms)
+✔ UI02 full width recommendation then two status tiles and separate populated content (6.427834ms)
+✔ UI02 compact excerpt omits full warnings and counterevidence only on overview (15.053625ms)
+✔ UI02 recommendation summary has one reason and article-first CTA with detail disclosure (10.156375ms)
+✔ UI02 each populated scope has its own full-width bounded content; empty scope none (41.904166ms)
+✔ UI02 clamps are overview-only and full source text is preserved for detail (4.315417ms)
+✔ UI03 group expiry cannot erase 183 individually current articles (5.8055ms)
+✔ UI03 all expired and unknown are not promoted; genuine mentions only (1.86775ms)
+✔ UI02 twenty at a time keeps every record reachable and preserves filter return (881.728792ms)
+✔ UI02 filter zero is not analysis zero and list preserves all evidence (3.157542ms)
+✔ UI04 actual rendered HTML snapshots for every state and filtered list (44.910916ms)
+✔ actual overview uses three scopes and explicit synthetic limitation (74.902875ms)
+✔ article default projection cannot present unknown price as fact (1.812667ms)
+✔ offline feed response reaches actual current article renderer (3.598291ms)
+✔ positive technical source retains facts and contrary evidence (0.981125ms)
+✔ detail retains all source times hypotheses and contrary evidence (3.053042ms)
+✔ confirmed zero is not filter empty or unavailable (7.85375ms)
+✔ expired records visibly remain historical (7.464875ms)
+✔ failed attempt cannot erase original published identity (6.065458ms)
+✔ no publication cannot claim a preserved previous publication (10.721583ms)
+✔ related return preserves scope and search in URL (4.270166ms)
+✔ operations separate process and semantic state (0.725917ms)
+✔ paper return and absent value have distinct displays (3.907458ms)
+✔ archive history is paged and historical with common Korean formatting (4.471833ms)
+✔ actual detail query connects all three scopes without asserting causation (2.432958ms)
+✔ untrusted source text and URLs cannot inject scripts (4.906583ms)
+✔ times readable in Korean KST and missing means unknown (1.00325ms)
+✔ export actual view HTML for operator visual inspection (28.245458ms)
+✔ related links carry distinct category names (3.758042ms)
+✔ rule extracted events show real subject report times and honest limitations (3.060417ms)
+✔ unconnected event cannot pretend a proven chain (1.670917ms)
+✔ history zero remains zero and null unknown without raw buy sell prose (2.093958ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1984.413083

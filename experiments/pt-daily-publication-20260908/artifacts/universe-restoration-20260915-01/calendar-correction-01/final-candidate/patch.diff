@@ -1,0 +1,380 @@
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,7 @@
++# CR013 calendar correction — 명시된 휴장 세션 보완
++
++현재 좁은 후속은 [닫힌 세션 계약과 실행 명령](docs/calendar-corrections.md)이다. XKRX 두 휴장일의 검토 근거를 정책 예외와 생성 증거로 보존한다. `python -B -m unittest tests_terminal.test_calendar_corrections -v`는 합성100봉으로 엄격한 누락 검사를 검증한다. 실제 시세/운영/Chrome은 호출하지 않는다. 새 정책 버전·조회DB set-policy는 operator 인계 절차이며 제품 기본 정책을 자동 변경하지 않는다.
++
+ # CR013 review-01 — 식별·위험·미시도 순환·회사명 연결 보완
+ 
+ 현재 인계는 [review-01 OPERATOR](../artifacts/universe-restoration-20260915-01/review-01/final-candidate/OPERATOR.md)와 [발굴 계약](docs/universe-restoration.md#review-01)이다. 공식 영숫자 국내 코드를 지원하고 관리/정리매매 경고를 제외사유로 보존한다. KIS 지속 실패 뒤 실제 미시도는 순환 순서를 소비하지 않는다. 이번 대상의 공식 국문/영문명과 원래 별칭을 같은 registry/run 계약으로 독립 재검증하여 추천↔이슈에 연결한다.
+--- /dev/null
++++ b/configs/xkrx-closed-sessions.example.json
+@@ -0,0 +1,18 @@
++{
++  "closed_session_exceptions": [
++    {
++      "date": "2026-06-03",
++      "state": "closed",
++      "source_ref": "https://www.samsungpop.com/ux/kor/customer/notice/notice/noticeViewContent.do?MenuSeqNo=23996",
++      "reason": "전국동시지방선거일 주식시장 휴장; 삼성증권 2026-05-28 공지, 유가증권·코스닥시장 업무규정 제5조 근거",
++      "reviewed_at": "2026-09-15T09:22:01.221986+00:00"
++    },
++    {
++      "date": "2026-07-17",
++      "state": "closed",
++      "source_ref": "https://www.samsungpop.com/ux/kor/customer/notice/notice/noticeViewContent.do?MenuSeqNo=24145",
++      "reason": "제헌절 주식시장 휴장; 삼성증권 2026-07-14 공지, 유가증권·코스닥시장 업무규정 제5조 근거",
++      "reviewed_at": "2026-09-15T09:22:01.221986+00:00"
++    }
++  ]
++}
+--- a/docs/PRD.md
++++ b/docs/PRD.md
+@@ -1,6 +1,8 @@
+ # paper-trader 투자 에이전트 PRD
+ 
+ 버전: 0.1 / 기준일: 2026-09-09 / 제품 책임자: 사용자 / 실행 책임자: 동일 Native Goal
++
++CR013 calendar correction / 2026-09-15 / PT-002·003·008·010: 100일봉 수집에서 드러난 XKRX 06-03·07-17 휴장 누락을 [닫힌 세션 예외](calendar-corrections.md)로 보완한다. 수용 기준은 검토한 날짜만 요청기간 선정 전에 제거, 패키지 원본/보정 근거/hash 분리, 저장·캐시의 정확한 정책 identity, 다른 누락 거절, 빈 선언의 기존 동작 및 과거 기록 불변이다. 기존 review-01 146파일과 operator Python39/Node7/config37 증거는 보존한다. 새 합성 검사는 실제 provider 성공·전체 발굴 복구·배포·투자 수익 입증이 아니다. 운영 선택 정책을 제품 기본 정책으로 바꾸지 않는다.
+ 
+ 이 문서는 제품 요구사항 정본이다. [승인 입력 기준선](../../PRD_BASELINE_20260909.md)과 [현재 Goal](../../GOAL_BRIEF.md)을 반영한다. 입력 사본과 과거 WHOLE/M5 명세는 증거로 보존하며 현행 실행 목록으로 병행 관리하지 않는다. P0/P1 완료 증거를 보존하고 사용자 후속 승인으로 아래 P2-A 합성 반복 실행 구현·격리 검증을 완료했다. P2-B/P3·운영 활성화는 현재 범위가 아니다. 기존 구현·운영·성과의 상태는 각 증거와 관측 시각을 따른다.
+ 
+--- /dev/null
++++ b/docs/calendar-corrections.md
+@@ -0,0 +1,31 @@
++# CR013 닫힌 세션 보완 — 2026-09-15
++
++PT-002/003/008/010의 현재100봉 경로에 한정한다. `exchange_calendars 4.13.2`의 XKRX에 2026-06-03·07-17이 열려 있다는 operator 관측과 공식 휴장 근거를 연결한다. 패키지 업그레이드, 누락 봉 무시 또는 가격 보정은 하지 않는다. 기존146파일 QA는 과거 근거이며 이번 검증은 달력/저장 증거/캐시에 한정한다.
++
++## 근거와 선택
++
++[선거일 공지](https://www.samsungpop.com/ux/kor/customer/notice/notice/noticeViewContent.do?MenuSeqNo=23996)는 2026-05-28 발표, 06-03 주식시장 휴장이다. [제헌절 공지](https://www.samsungpop.com/ux/kor/customer/notice/notice/noticeViewContent.do?MenuSeqNo=24145)는 2026-07-14 발표, 07-17 휴장이다. 삼성증권 시장운영 공지가 인용한 근거는 유가증권·코스닥시장 업무규정 제5조다. [KRX 05-20 공지](https://kind.krx.co.kr/common/disclsviewer.do?acptNo=20260520000110&docno=&method=searchInitInfo)는 **KONEX 범위**의 보조 근거이며 이것만으로 KOSPI/KOSDAQ 전체를 주장하지 않는다. 공급자의 가격 정확성 보증으로 해석하지 않는다.
++
++`configs/xkrx-closed-sessions.example.json`은 **선택 조각**이다. 자동 로드나 기본 정책 변경이 아니다. Operator가 새 최상위 policy.version과 새 calendar_rules.XKRX.version을 선택하고 조각의 `closed_session_exceptions`를 **XKRX에만** 병합한다. 기존 시장별200/200 요청, 1초 간격, retry0, 뉴스/시세/자격/모의 정책과 나머지 달력은 유지한다. 운영 정책 원본을 제품 기본값으로 복사하지 않는다.
++
++## 닫힌 계약
++
++각 거래소 rule의 optional `closed_session_exceptions`는 최대32개다. 항목은 정확히 `date`(ISO YYYY-MM-DD), `state`(closed만), `source_ref`(검토한 비어있지 않은 근거), `reason`(비어있지 않은 이유), `reviewed_at`(시간대가 있고 생성시각 이하인 검토시각)다. 같은 날짜 중복·다른 필드·잘못된 자료형/날짜/개방 선언을 거절한다. reference/reason 각각2000자 이하. 근거의 진실성은 operator 검토 책임이며 문자열이 있다고 외부 검증 완료로 간주하지 않는다.
++
++생성은 패키지 범위/시각/시장 검사를 통과한 원래 세션에 명시된 날짜만 제외한 후 KIS 요청기간을 선택한다. 생성 증거의 `closed_session_corrections`는 원래 package_sessions/hash, 적용 removed_sessions, 전체 선언과 rule_version에 묶인 correction identity를 보존한다. sessions/hash는 실제 사용한 보정 결과다. 이미 패키지에서 휴장이거나 회차 범위 밖인 날짜는 제거0건이어도 선언을 보존한다. 선언 없는/빈 목록은 기존 세션과 증거 형태를 보존한다. 범위가 이동해도 규칙 hash는 변하지 않는다.
++
++전체 선언은 rules_hash 및 기존 policy_hash에 포함된다. evidence_hash/content_hash 검증 외에도 선언과 정책의 정확한 일치, 원래 세션에서의 재적용 결과를 검증한다. 생성 후 분석DB에 저장된 영수증과 동일한 내용만 현재 증거로 인정한다. 캐시 및 stored universe context도 저장된 영수증 hash·규칙·보정 검증 후 이전/현재 세션 일치를 확인한다. 자기 재해시만으로 새 원본을 등록할 수 없다. 이전 정책의 캐시를 새 규칙에 맞춰 사후 수정하거나 이전 요청 시각·시세·게시 영수증을 다시 쓰지 않는다.
++
++변경된 정책 hash를 같은 policy.version으로 `set-policy`하면 기존 명령이 거절한다. Operator는 새 버전 정책을 분석 CLI와 조회DB active policy에 함께 반영해야 한다. 과거 조회 이력을 삭제하지 않으며 새 정책 때문에 이전 게시가 부적격이면 재계산한 성공으로 포장하지 않는다. 새로운 테이블/DDL은 없다.
++
++## 격리 검사와 한계
++
++제품 root에서 기존 Python으로:
++
++```sh
++PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_calendar_corrections -v
++```
++
++합성 패키지는 관측된 두 잘못된 열린 날짜를 포함하고 가격 입력은 이를 제외한다. 나머지 날짜 생성 규칙은 검사 fixture일 뿐 실제 휴일 정본이 아니다. 같은 엄격한100봉 parser가 수정 전 누락 오류/수정 후 통과, 다른 중간 누락·19봉·미래봉·휴장일봉·변조요청 거절을 검증한다. 빈 예외/범위 밖/이미 휴장, 잘못된 선언·증거 제거/치환/재해시, 불변 저장과 정책 변경도 검사한다. 실제100봉 provider 응답·Ubuntu 패키지·배포 후 추천 성공은 operator 별도 검증이다. 보존된 실패 로그에는 원래 실패 응답 날짜가 없어 모든 KR 실패를 이 두 날짜 탓이라고 확정하지 않는다.
++
++최종 고정 후보와 좁은 추가 회귀 명령은 `../../artifacts/universe-restoration-20260915-01/calendar-correction-01/final-candidate/OPERATOR.md`에 있다. UI·실계좌·주문·서비스·예약·실제 시세 호출은 이번 Native 범위가 아니다.
+--- a/terminal/session_calendar.py
++++ b/terminal/session_calendar.py
+@@ -1,10 +1,46 @@
+ """Per-cycle community calendar evidence. Policy rules remain stable; GET never calls this."""
+-from datetime import datetime,timedelta
++from datetime import date,datetime,timedelta
+ from zoneinfo import ZoneInfo
+ from .domain import identity, instant
+ 
+ SOURCE = "https://github.com/gerrymanoim/exchange_calendars"
+ VERSION = "4.13.2"
++
++
++def closed_exceptions(rule, generated_at):
++    """Reviewed policy declarations, never inferred from missing price rows."""
++    entries = rule.get("closed_session_exceptions", [])
++    if not isinstance(entries, list) or len(entries) > 32:
++        raise ValueError("calendar_closed_exceptions_invalid")
++    seen = set()
++    fields = {"date", "state", "source_ref", "reason", "reviewed_at"}
++    for entry in entries:
++        if not isinstance(entry, dict) or set(entry) != fields:
++            raise ValueError("calendar_closed_exception_invalid")
++        day = entry["date"]
++        if not isinstance(day, str) or date.fromisoformat(day).isoformat() != day or day in seen:
++            raise ValueError("calendar_closed_exception_date_invalid")
++        if entry["state"] != "closed":
++            raise ValueError("calendar_closed_exception_state_invalid")
++        if any(not isinstance(entry[k], str) or not entry[k].strip() or len(entry[k]) > 2000
++               for k in ("source_ref", "reason")):
++            raise ValueError("calendar_closed_exception_reference_invalid")
++        if instant(entry["reviewed_at"]) > instant(generated_at):
++            raise ValueError("calendar_closed_exception_review_future")
++        seen.add(day)
++    return entries
++
++
++def correction_evidence(rule, entries, package_sessions):
++    days = {e["date"] for e in entries}
++    return {
++        "schema": "pt.closed_session_corrections.v1",
++        "identity": identity({"rule_version": rule["version"], "exceptions": entries}),
++        "exceptions": entries,
++        "package_sessions": package_sessions,
++        "package_sessions_hash": identity(package_sessions),
++        "removed_sessions": [s for s in package_sessions if s["trading_day"] in days],
++    }
+ 
+ 
+ def installed_schedule(calendar_id, start, end):
+@@ -31,6 +67,7 @@
+                 or rule.get("source_ref")!=SOURCE or not all(rule.get(k) for k in ("calendar_id","resolved_id","market","timezone","version"))):
+                 raise ValueError("calendar_rule_invalid")
+             back,forward=rule.get("lookback_days"),rule.get("lookahead_days")
++            exceptions=closed_exceptions(rule, now)
+             if type(back) is not int or type(forward) is not int or not 7<=back<=(180 if policy.get('universe') else 90) or not 1<=forward<=14:
+                 raise ValueError("calendar_range_invalid")
+             day=instant(now).date();start=(day-timedelta(days=back)).isoformat();end=(day+timedelta(days=forward)).isoformat()
+@@ -44,10 +81,17 @@
+                 if not start<=s["trading_day"]<=end or instant(s["open"])>=instant(s["close"]):raise ValueError("calendar_schedule_invalid")
+                 if instant(s['close']).astimezone(ZoneInfo(rule['timezone'])).date().isoformat()!=s['trading_day']:raise ValueError('calendar_timezone_conflict')
+             if any(instant(a["close"])>=instant(b["open"]) for a,b in zip(sessions,sessions[1:])):raise ValueError("calendar_schedule_invalid")
++            corrections=correction_evidence(rule,exceptions,sessions) if exceptions else None
++            if corrections:
++                closed={e["date"] for e in exceptions}
++                sessions=[s for s in sessions if s["trading_day"] not in closed]
++                if not sessions:raise ValueError("calendar_schedule_empty_after_correction")
+             packet["calendars"][exchange]={"version":rule["version"],"source_ref":SOURCE,"package_version":VERSION,
+                 "requested_id":rule["calendar_id"],"resolved_id":data["resolved_id"],"market":rule["market"],"timezone":data["timezone"],
+                 "range_start":start,"range_end":end,"valid_until":(datetime.fromisoformat(end).replace(tzinfo=ZoneInfo(rule['timezone']))+timedelta(days=1)).isoformat(),"sessions":sessions,
+                 "sessions_hash":identity(sessions),"limitation":"Community schedule, not a live exchange guarantee; aliases retain resolved identity."}
++            if corrections:
++                packet["calendars"][exchange]["closed_session_corrections"]=corrections
+         except (ImportError,ValueError,KeyError,TypeError,AttributeError) as exc:
+             packet["errors"][exchange]=str(exc) if isinstance(exc,ValueError) else "calendar_generation_failed"
+     packet["content_hash"]=identity({k:packet[k] for k in ("rules_hash","calendars","errors")})
+@@ -63,10 +107,21 @@
+         if packet["content_hash"]!=identity({k:packet[k] for k in ("rules_hash","calendars","errors")}):return False
+         for exchange,cal in packet["calendars"].items():
+             rule=policy["calendar_rules"][exchange]
++            exceptions=closed_exceptions(rule,packet["generated_at"])
++            correction=cal.get("closed_session_corrections")
++            if exceptions:
++                if not isinstance(correction,dict):return False
++                original=correction["package_sessions"]
++                if not isinstance(original,list) or not 1<=len(original)<=200:return False
++                if correction!=correction_evidence(rule,exceptions,original):return False
++                closed={e["date"] for e in exceptions}
++                if cal["sessions"]!=[s for s in original if s["trading_day"] not in closed]:return False
++                if not cal["sessions"]:return False
++            elif "closed_session_corrections" in cal:return False
+             if cal["sessions_hash"]!=identity(cal["sessions"]):return False
+-            if any(cal[k]!=rule[k] for k in ("market","timezone","resolved_id","source_ref","package_version")):return False
++            if any(cal[k]!=rule[k] for k in ("version","market","timezone","resolved_id","source_ref","package_version")):return False
+         return True
+-    except (ValueError,TypeError,KeyError):return False
++    except (ValueError,TypeError,KeyError,AttributeError):return False
+ 
+ 
+ def evaluation_policy(policy,packet,run_id,as_of,trusted=False):
+--- a/terminal/universe_cycle.py
++++ b/terminal/universe_cycle.py
+@@ -5,7 +5,7 @@
+ from .domain import identity,instant
+ from .provider_throttle import Requests,RateLimited
+ from .universe_screen import selection,metrics,apply_context
+-from . import kis_prices
++from . import kis_prices,session_calendar
+ from .policy import source_validity
+ 
+ def rules(policy):
+@@ -42,6 +42,7 @@
+         found=db.execute('SELECT payload FROM calendar_evidence WHERE id=?',(source.get('calendar_evidence_hash'),)).fetchone()
+     if not found:return None
+     packet=json.loads(found[0]);oldcal=packet['calendars'].get(source['exchange'],{})
++    if packet.get('evidence_hash')!=source.get('calendar_evidence_hash') or not session_calendar.valid(packet,policy,packet.get('run_id'),packet.get('generated_at')):return None
+     current=policy.get('calendars',{}).get(source['exchange'],{})
+     olddays={s['trading_day']:s for s in oldcal.get('sessions',[])};days={s['trading_day']:s for s in current.get('sessions',[])}
+     obs=source['raw'].get('history_observations',source['raw'].get('observations',[]))
+--- a/terminal/universe_store.py
++++ b/terminal/universe_store.py
+@@ -3,6 +3,7 @@
+ from contextlib import closing,contextmanager
+ from pathlib import Path
+ from .domain import canonical,identity
++from . import session_calendar
+ def initialize(path):
+     with closing(sqlite3.connect(path)) as db,db:
+         db.executescript("""
+@@ -106,7 +107,9 @@
+         with closing(sqlite3.connect(path)) as db:
+             packet=db.execute('SELECT payload FROM calendar_evidence WHERE id=?',(calhash,)).fetchone()
+         if packet:
+-            oldcal=json.loads(packet[0])['calendars'].get(source['exchange'],{})
++            stored=json.loads(packet[0])
++            if stored.get('evidence_hash')!=calhash or not session_calendar.valid(stored,policy,stored.get('run_id'),stored.get('generated_at')):continue
++            oldcal=stored['calendars'].get(source['exchange'],{})
+             current=time_policy.get('calendars',{}).get(source['exchange'],{})
+             oldsessions={s['trading_day']:s for s in oldcal.get('sessions',[])}
+             current_sessions={s['trading_day']:s for s in current.get('sessions',[])}
+--- /dev/null
++++ b/tests_terminal/test_calendar_corrections.py
+@@ -0,0 +1,161 @@
++"""Closed-session policy regression. Synthetic prices/schedule; no provider calls.
++
++The fake package intentionally includes the two dates observed by operator in
++4.13.2. Remaining weekdays are fixture construction, NOT exchange calendar proof.
++"""
++import copy
++import json
++import unittest
++from datetime import date, timedelta
++from pathlib import Path
++from terminal import session_calendar as sc, kis_prices as kp, analysis_store, publication
++from terminal.domain import identity
++from tests_terminal.test_kis_prices import fixture
++from tests_terminal.support import temporary
++
++NOW = '2026-09-15T10:00:00+00:00'
++CLOSED = {'2026-06-03', '2026-07-17'}
++
++
++def loader(name, start, end):
++    sessions = []
++    day = date.fromisoformat(start)
++    while day <= date.fromisoformat(end):
++        text = day.isoformat()
++        if day.weekday() < 5 and text not in {'2026-05-01','2026-05-05','2026-05-25','2026-08-17'}:
++            sessions.append(dict(trading_day=text, open=text+'T00:00:00+00:00', close=text+'T06:30:00+00:00'))
++        day += timedelta(days=1)
++    return dict(package_version=sc.VERSION, resolved_id='XKRX', timezone='Asia/Seoul', sessions=sessions)
++
++
++def setup(corrected=True):
++    policy, _ = fixture()
++    policy['version'] = 'synthetic-closed-v2' if corrected else 'synthetic-original-v1'
++    policy['universe'] = {'version':'synthetic'}
++    rule = policy['calendar_rules']['XKRX']
++    rule.update(version=policy['version'], lookback_days=180)
++    policy['calendar_rules'] = {'XKRX':rule}
++    if corrected:
++        rule.update(json.loads((Path(__file__).parents[1]/'configs/xkrx-closed-sessions.example.json').read_text()))
++    spec = dict(kp.instrument('005930.KS'), adapter='kis_daily', registry_id='synthetic-registry')
++    policy['_registry_bindings'] = {'synthetic-registry:KR:005930.KS':spec}
++    packet = sc.generate(policy, 'test-run', NOW, loader)
++    effective = sc.evaluation_policy(policy, packet, 'test-run', NOW, True)
++    return policy, packet, effective, spec
++
++
++def body(days):
++    return json.dumps(dict(rt_cd='0',output1={'stck_shrn_iscd':'005930'},output2=[
++        dict(stck_bsop_date=d.replace('-',''),stck_clpr=str(1000+i),acml_vol='100000')
++        for i,d in enumerate(days)])).encode()
++
++
++def rehash(packet):
++    packet['content_hash']=identity({k:packet[k] for k in ('rules_hash','calendars','errors')})
++    packet['evidence_hash']=identity({k:v for k,v in packet.items() if k!='evidence_hash'})
++
++
++class CalendarCorrections(unittest.TestCase):
++    def test_hundred_bar_missing_closure_reproduced_and_same_strict_parser_passes(self):
++        _, original, old, spec = setup(False)
++        policy, packet, effective, _ = setup()
++        req = kp.request(spec,effective,NOW)
++        days = [s['trading_day'] for s in effective['calendars']['XKRX']['sessions'] if req['start_day']<=s['trading_day']<=req['end_day']]
++        self.assertEqual(len(days),100)
++        oldreq=kp.request(spec,old,NOW)
++        # Provider honors the old request range, omitting only the closed days.
++        olddays=[d for d in days if d>=oldreq['start_day']]
++        with self.assertRaisesRegex(ValueError,'kis_expected_session_missing'):
++            kp.parse(body(olddays),spec,old,NOW,actual_request=oldreq)
++        parsed=kp.parse(body(days),spec,effective,NOW,actual_request=req)
++        self.assertEqual(len(parsed['raw']['history_observations']),100)
++        self.assertEqual(parsed['raw']['request'],req)
++        self.assertEqual(parsed['provider_at'],None)
++        correction=packet['calendars']['XKRX']['closed_session_corrections']
++        self.assertEqual({s['trading_day'] for s in correction['removed_sessions']},CLOSED)
++        self.assertEqual(correction['package_sessions'],original['calendars']['XKRX']['sessions'])
++        self.assertTrue(sc.valid(packet,policy,'test-run',NOW))
++        # Interior gaps remain forbidden, including other real missing inputs.
++        with self.assertRaisesRegex(ValueError,'kis_expected_session_missing'):
++            kp.parse(body(days[:50]+days[51:]),spec,effective,NOW)
++        with self.assertRaisesRegex(ValueError,'kis_bar_shape_invalid'):
++            kp.parse(body(days[-19:]),spec,effective,NOW)
++
++    def test_closed_price_not_reintroduced_and_future_identity_checks_remain(self):
++        _,_,p,spec=setup();req=kp.request(spec,p,NOW)
++        days=[s['trading_day'] for s in p['calendars']['XKRX']['sessions'] if req['start_day']<=s['trading_day']<=req['end_day']]
++        forged=sorted(days[1:]+['2026-07-17'])
++        with self.assertRaisesRegex(ValueError,'kis_session_unverified_or_incomplete'):
++            kp.parse(body(forged),spec,p,NOW)
++        with self.assertRaisesRegex(ValueError,'kis_future_or_unrequested_bar'):
++            kp.parse(body(days[1:]+['2026-09-16']),spec,p,NOW)
++        altered=dict(req, start_day='2026-01-01')
++        with self.assertRaisesRegex(ValueError,'kis_request_provenance_mismatch'):
++            kp.parse(body(days),spec,p,NOW,actual_request=altered)
++
++    def test_malformed_closed_declarations_fail_price_calendar_only(self):
++        p,_,_,_=setup();entry=p['calendar_rules']['XKRX']['closed_session_exceptions'][0]
++        malformed=[None,{},[entry]*33,[entry,entry], [dict(entry,date='2026-02-30')],
++            [dict(entry,date='20260603')],[dict(entry,state='open')],[dict(entry,reason=' ')],
++            [dict(entry,source_ref='')],[dict(entry,reviewed_at='unknown')],
++            [dict(entry,reviewed_at='2026-09-16T10:00:00Z')],[dict(entry,unsupported=True)]]
++        for value in malformed:
++            with self.subTest(value=value):
++                test=copy.deepcopy(p);test['calendar_rules']['XKRX']['closed_session_exceptions']=value
++                result=sc.generate(test,'bad',NOW,loader)
++                self.assertNotIn('XKRX',result['calendars'])
++                self.assertIn('XKRX',result['errors'])
++
++    def test_omitted_replaced_or_rehashed_correction_evidence_is_rejected(self):
++        p,packet,_,_=setup()
++        for kind in ('omit','reference','removed','sessions','identity'):
++            altered=copy.deepcopy(packet);cal=altered['calendars']['XKRX'];c=cal['closed_session_corrections']
++            if kind=='omit':del cal['closed_session_corrections']
++            if kind=='reference':c['exceptions'][0]['source_ref']='synthetic:forged'
++            if kind=='removed':c['removed_sessions']=[]
++            if kind=='sessions':cal['sessions']=c['package_sessions'];cal['sessions_hash']=identity(cal['sessions'])
++            if kind=='identity':c['identity']='forged'
++            rehash(altered)
++            self.assertFalse(sc.valid(altered,p,'test-run',NOW),kind)
++
++    def test_registered_context_immutable_and_rehashed_package_forgery_rejected(self):
++        p,packet,_,_=setup()
++        with temporary() as root:
++            db=Path(root)/'analysis.db';analysis_store.initialize(db);analysis_store.save_calendar(db,packet)
++            before=db.read_bytes()
++            self.assertTrue(analysis_store.verified_calendar(db,packet,p,'test-run',NOW))
++            altered=copy.deepcopy(packet);cal=altered['calendars']['XKRX'];raw=cal['closed_session_corrections']['package_sessions']
++            raw[0]['open']=raw[0]['trading_day']+'T01:00:00+00:00'
++            entries=p['calendar_rules']['XKRX']['closed_session_exceptions']
++            cal['closed_session_corrections']=sc.correction_evidence(p['calendar_rules']['XKRX'],entries,raw)
++            cal['sessions']=[s for s in raw if s['trading_day'] not in CLOSED];cal['sessions_hash']=identity(cal['sessions']);rehash(altered)
++            self.assertFalse(analysis_store.verified_calendar(db,altered,p,'test-run',NOW))
++            self.assertEqual(db.read_bytes(),before)
++
++    def test_absent_empty_outside_range_and_already_closed_are_noop(self):
++        p,packet,_,_=setup(False)
++        empty=copy.deepcopy(p);empty['calendar_rules']['XKRX']['closed_session_exceptions']=[]
++        self.assertEqual(sc.generate(empty,'test-run',NOW,loader)['calendars'],packet['calendars'])
++        self.assertTrue(sc.valid(packet,p,'test-run',NOW))
++        corrected,first,_,_=setup()
++        later=sc.generate(corrected,'later','2027-01-15T10:00:00Z',loader)
++        self.assertEqual(first['rules_hash'],later['rules_hash'])
++        self.assertEqual(later['calendars']['XKRX']['closed_session_corrections']['removed_sessions'],[])
++        def closed_loader(*args):
++            d=loader(*args);d['sessions']=[s for s in d['sessions'] if s['trading_day'] not in CLOSED];return d
++        already=sc.generate(corrected,'test-run',NOW,closed_loader)
++        self.assertEqual(first['calendars']['XKRX']['sessions'],already['calendars']['XKRX']['sessions'])
++        self.assertTrue(sc.valid(already,corrected,'test-run',NOW))
++
++    def test_policy_change_rejects_old_evidence_and_requires_new_version(self):
++        old,packet,_,_=setup(False);new,corrected,_,_=setup()
++        self.assertFalse(sc.valid(packet,new,'test-run',NOW))
++        self.assertFalse(sc.valid(corrected,old,'test-run',NOW))
++        with temporary() as root:
++            db=Path(root)/'read.db';publication.initialize(db,old['version'],identity(old))
++            with self.assertRaisesRegex(ValueError,'changed_policy_requires_new_version'):
++                publication.set_policy(db,old['version'],identity(new))
++            publication.set_policy(db,new['version'],identity(new))
++
++
++if __name__=='__main__':unittest.main()

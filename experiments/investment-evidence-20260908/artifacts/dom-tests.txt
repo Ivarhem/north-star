@@ -1,0 +1,23 @@
+✔ Korean technical facts, source times, counters, root-path and read-only fetch (73.556334ms)
+✔ three scopes connect and exact symbol filtering excludes substring matches (14.3645ms)
+✔ untrusted title URL correction note render as text, never HTML (10.593042ms)
+✔ failed HTTP keeps displayed results and explicit stale warning (8.430916ms)
+✔ failed stage, partial scope and not-run have distinct messages (13.505875ms)
+✔ history control requests immutable snapshot using encoded query (7.30425ms)
+✔ research-only and original vs retrospective rationale are explicitly separated (10.86275ms)
+✔ stale observations and metadata conflicts remain explicit and safe (8.768084ms)
+✔ collapsed card uses actual compact observations, Korean labels and retained contrary evidence (6.245584ms)
+✔ native labelled details retain all evidence, exact timestamps, precision and raw fields (9.674791ms)
+✔ known instants use Asia/Seoul, retain subsecond originals, and distinguish date-only and naive time (9.597375ms)
+✔ missing observations and publication limits remain visible without invented values (8.054584ms)
+✔ collapsed research badge and exclusion remain visible with every original reason in details (10.61925ms)
+✔ stale no-op last-good and three scope usability stay above disclosures (8.364125ms)
+✔ explicit dark title and ticker colors exceed 4.5 contrast by declared CSS, not visual QA (6.659916ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 435.502875

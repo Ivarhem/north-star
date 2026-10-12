@@ -1,0 +1,32 @@
+test_all_excluded_is_not_confirmed_zero_and_zero_replaces_previous (test_article_publication.ArticlePublicationTests.test_all_excluded_is_not_confirmed_zero_and_zero_replaces_previous) ... ok
+test_article_price_facts_are_separate_and_valid_price_can_show (test_article_publication.ArticlePublicationTests.test_article_price_facts_are_separate_and_valid_price_can_show) ... ok
+test_default_config_actual_producer_mirrors_core_cli_and_query (test_article_publication.ArticlePublicationTests.test_default_config_actual_producer_mirrors_core_cli_and_query) ... ok
+test_exact_24h_and_missing_other_producer (test_article_publication.ArticlePublicationTests.test_exact_24h_and_missing_other_producer) ... ok
+test_expiry_rechecks_without_mutation_and_failed_attempt_retains_last_good (test_article_publication.ArticlePublicationTests.test_expiry_rechecks_without_mutation_and_failed_attempt_retains_last_good) ... ok
+test_mixed_subset_all_used_articles_must_pass_and_partial_history_retains_exclusions (test_article_publication.ArticlePublicationTests.test_mixed_subset_all_used_articles_must_pass_and_partial_history_retains_exclusions) ... /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107fe26b0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107fe27a0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_unknown_or_malformed_policy_and_source_conflicts_do_not_admit (test_article_publication.ArticlePublicationTests.test_unknown_or_malformed_policy_and_source_conflicts_do_not_admit) ... ok
+test_distinct_real_issues_remain_distinct (test_investment_evidence_review.ReviewTests.test_distinct_real_issues_remain_distinct) ... ok
+test_fresh_containers_do_not_hide_stale_individual_observations (test_investment_evidence_review.ReviewTests.test_fresh_containers_do_not_hide_stale_individual_observations) ... ok
+test_future_unknown_containers_never_success (test_investment_evidence_review.ReviewTests.test_future_unknown_containers_never_success) ... ok
+test_gain_criterion_survives_producer_best_rank_dedup (test_investment_evidence_review.ReviewTests.test_gain_criterion_survives_producer_best_rank_dedup) ... ok
+test_malformed_source_conflict_does_not_invalidate_unlinked_observations (test_investment_evidence_review.ReviewTests.test_malformed_source_conflict_does_not_invalidate_unlinked_observations) ... ok
+test_minute_ids_and_run_metadata_keep_semantic_issue (test_investment_evidence_review.ReviewTests.test_minute_ids_and_run_metadata_keep_semantic_issue) ... ok
+test_new_container_with_stale_technical_time_is_partial (test_investment_evidence_review.ReviewTests.test_new_container_with_stale_technical_time_is_partial) ... ok
+test_original_reason_and_information_set_are_frozen (test_investment_evidence_review.ReviewTests.test_original_reason_and_information_set_are_frozen) ... ok
+test_publication_enrichment_does_not_reduce_valid_coverage (test_investment_evidence_review.ReviewTests.test_publication_enrichment_does_not_reduce_valid_coverage) ... ok
+test_research_only_preserves_authority_and_exclusion (test_investment_evidence_review.ReviewTests.test_research_only_preserves_authority_and_exclusion) ... ok
+test_source_correction_is_retrospective_even_same_source_id (test_investment_evidence_review.ReviewTests.test_source_correction_is_retrospective_even_same_source_id) ... ok
+test_source_metadata_conflicts_are_local_and_keep_variants (test_investment_evidence_review.ReviewTests.test_source_metadata_conflicts_are_local_and_keep_variants) ... ok
+test_stale_no_change_cannot_refresh_genuine_success (test_investment_evidence_review.ReviewTests.test_stale_no_change_cannot_refresh_genuine_success) ... ok
+test_yesterday_last_complete_is_retained_but_not_current (test_investment_evidence_review.ReviewTests.test_yesterday_last_complete_is_retained_but_not_current) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.448s
+
+OK

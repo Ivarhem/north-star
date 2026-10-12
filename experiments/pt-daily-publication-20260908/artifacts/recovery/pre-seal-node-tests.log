@@ -1,0 +1,75 @@
+✔ canonical scopes replace duplicate visible controls while legacy shortcuts still select (147.206541ms)
+✔ normal global status is compact but one disclosure retains original clocks and per-result evidence (18.863291ms)
+✔ dirty market explains generic zero and one retained card; independent scenarios preserve exact expectations (79.4025ms)
+✔ Korean technical facts, source times, counters, root-path and read-only fetch (18.636458ms)
+✔ rich UI fixture retains all six records, units, sources, formulas and exact raw data (37.506209ms)
+✔ related analysis return preserves explicit market, ticker and scope (30.577542ms)
+✔ explicit market filter does not infer market from a ticker (22.553625ms)
+✔ first fetch failure exposes a retry control without fake success (5.14175ms)
+✔ three scopes connect and exact symbol filtering excludes substring matches (17.248333ms)
+✔ untrusted title URL correction note render as text, never HTML (17.8425ms)
+✔ failed HTTP keeps displayed results and explicit stale warning (12.291291ms)
+✔ failed stage, partial scope and not-run have distinct messages (26.959083ms)
+✔ history control requests immutable snapshot using encoded query (13.928959ms)
+✔ research-only and original vs retrospective rationale are explicitly separated (18.33625ms)
+✔ stale observations and metadata conflicts remain explicit and safe (16.979625ms)
+✔ collapsed card uses actual compact observations, Korean labels and retained contrary evidence (16.277292ms)
+✔ native labelled details retain all evidence, exact timestamps, precision and raw fields (11.407833ms)
+✔ known instants use Asia/Seoul, retain subsecond originals, and distinguish date-only and naive time (17.288583ms)
+✔ missing observations and publication limits remain visible without invented values (16.051084ms)
+✔ collapsed research badge and exclusion remain visible with every original reason in details (17.020709ms)
+✔ stale no-op last-good and three scope usability stay above disclosures (20.282458ms)
+✔ new valid zero scope hides previous recommendation cards and preserves its identity (15.545041ms)
+✔ retained category exposes original identity and limitation independently (17.959667ms)
+✔ explicit dark title and ticker colors exceed 4.5 contrast by declared CSS, not visual QA (11.488583ms)
+✔ actual domain/approval renderer preserves distinct populations and health (12.137125ms)
+✔ semantic failure with process exit zero is not flattened into quality degradation (11.368417ms)
+✔ skip is policy evaluation rather than last actual execution and labels remain Korean (6.17ms)
+✔ empty/failed aggregation cannot render confirmed zero (14.374167ms)
+✔ only successful zero aggregation renders no pending (3.391875ms)
+✔ later failed attempt remains visible alongside zero prior recommendation count and historical success (2.830166ms)
+✔ unknown count and hostile empty-state reason are rendered safely (3.243916ms)
+✖ all existing tabs and both monitor URLs retain same HTML (27.968625ms)
+✔ operating card cannot replace a later failure with quality-gated success (3.796291ms)
+✔ feature lifecycle displayed from API policy, independent of file absence (4.290292ms)
+✔ browser inPage evaluates selectors with quotes as arguments, not nested literals (19.052708ms)
+✔ browser resetScenario navigates to a new document, awaits render and resets request fixtures (7.806375ms)
+✔ four groups expose every original tab and detail, with one canonical panel (12.163667ms)
+✔ three visible scopes route to evidence and group return keeps destination (5.806334ms)
+✔ worker cadence is not evidence for scheduled execution; absent counts remain unknown (4.077209ms)
+✔ empty performance folds missing KPIs; rich data opens them; operator choice retained on repeat (4.657209ms)
+✔ failed endpoints settle, preserve valid cached input and expose retry; ordinary navigation reuses data (6.608458ms)
+✔ both failed API and failed static snapshot reject, not silently become empty success (6.114166ms)
+✔ table headers and localized scroll have meaningful accessible names (2.459625ms)
+✔ performance price preserves decimal precision, declared unit and unknown vs zero (61.665791ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 43
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 945.355458
+
+✖ failing tests:
+
+test at paper-trader/tests/test_status_lifecycle_ui.mjs:36:1
+✖ all existing tabs and both monitor URLs retain same HTML (27.968625ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(a.includes(`src="./static/monitor.js?v=${token}"`))
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_status_lifecycle_ui.mjs:41:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

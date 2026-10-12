@@ -1,0 +1,1210 @@
+{
+  "raw": {
+    "schema": "pt.terminal.v1",
+    "run_id": "same-input",
+    "started_at": "2026-09-09T08:10:00+00:00",
+    "completed_at": "2026-09-09T08:10:00+00:00",
+    "strategy_version": "transparent-trend-2",
+    "sources": [
+      {
+        "source_id": "news",
+        "kind": "article",
+        "source_ref": "https://example.invalid/news/1",
+        "raw": "합성 기업의 공급 확대 발표",
+        "title": "합성 공급 확대 발표",
+        "published_at": "2026-09-09T03:00:00+00:00",
+        "collected_at": "2026-09-09T03:10:00+00:00",
+        "precision": "timestamp",
+        "market": null,
+        "entity_mentions": {
+          "version": "company-name-match-v1",
+          "mapping_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "raw_hash": "eade9f42304e04cd5e511f290eec3e92c175300341900076aa147cde999e3e37",
+          "source_ref": "https://example.invalid/news/1",
+          "state": "not_configured",
+          "matches": [],
+          "limit": 100,
+          "truncated": false,
+          "integrity_error": null
+        },
+        "symbol": null
+      },
+      {
+        "source_id": "698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "provider": "yahoo_chart",
+        "kind": "daily_bar",
+        "symbol": "SYNTH",
+        "market": "KR",
+        "exchange": "XKRX",
+        "timezone": "Asia/Seoul",
+        "currency": "KRW",
+        "unit": "price_per_share",
+        "provider_exchange": "SYNTH_EXCHANGE",
+        "raw": {
+          "provider_response": {
+            "chart": {
+              "error": null,
+              "result": [
+                {
+                  "meta": {
+                    "symbol": "SYNTH",
+                    "exchangeName": "SYNTH_EXCHANGE",
+                    "exchangeTimezoneName": "Asia/Seoul",
+                    "currency": "KRW",
+                    "dataGranularity": "1d",
+                    "tradingPeriods": {}
+                  },
+                  "timestamp": [
+                    1787270400,
+                    1787356800,
+                    1787443200,
+                    1787529600,
+                    1787616000,
+                    1787702400,
+                    1787788800,
+                    1787875200,
+                    1787961600,
+                    1788048000,
+                    1788134400,
+                    1788220800,
+                    1788307200,
+                    1788393600,
+                    1788480000,
+                    1788566400,
+                    1788652800,
+                    1788739200,
+                    1788825600,
+                    1788912000
+                  ],
+                  "indicators": {
+                    "quote": [
+                      {
+                        "close": [
+                          100,
+                          101,
+                          102,
+                          103,
+                          104,
+                          105,
+                          106,
+                          107,
+                          108,
+                          109,
+                          110,
+                          111,
+                          112,
+                          113,
+                          114,
+                          115,
+                          116,
+                          117,
+                          118,
+                          125
+                        ],
+                        "volume": [
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "observations": [
+            {
+              "at": "2026-08-21T00:00:00+00:00",
+              "trading_day": "2026-08-21",
+              "session_close_at": "2026-08-21T06:30:00+00:00",
+              "close": 100,
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-22T00:00:00+00:00",
+              "trading_day": "2026-08-22",
+              "session_close_at": "2026-08-22T06:30:00+00:00",
+              "close": 101,
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-23T00:00:00+00:00",
+              "trading_day": "2026-08-23",
+              "session_close_at": "2026-08-23T06:30:00+00:00",
+              "close": 102,
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-24T00:00:00+00:00",
+              "trading_day": "2026-08-24",
+              "session_close_at": "2026-08-24T06:30:00+00:00",
+              "close": 103,
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-25T00:00:00+00:00",
+              "trading_day": "2026-08-25",
+              "session_close_at": "2026-08-25T06:30:00+00:00",
+              "close": 104,
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-26T00:00:00+00:00",
+              "trading_day": "2026-08-26",
+              "session_close_at": "2026-08-26T06:30:00+00:00",
+              "close": 105,
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-27T00:00:00+00:00",
+              "trading_day": "2026-08-27",
+              "session_close_at": "2026-08-27T06:30:00+00:00",
+              "close": 106,
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-28T00:00:00+00:00",
+              "trading_day": "2026-08-28",
+              "session_close_at": "2026-08-28T06:30:00+00:00",
+              "close": 107,
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-29T00:00:00+00:00",
+              "trading_day": "2026-08-29",
+              "session_close_at": "2026-08-29T06:30:00+00:00",
+              "close": 108,
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-30T00:00:00+00:00",
+              "trading_day": "2026-08-30",
+              "session_close_at": "2026-08-30T06:30:00+00:00",
+              "close": 109,
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-31T00:00:00+00:00",
+              "trading_day": "2026-08-31",
+              "session_close_at": "2026-08-31T06:30:00+00:00",
+              "close": 110,
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-01T00:00:00+00:00",
+              "trading_day": "2026-09-01",
+              "session_close_at": "2026-09-01T06:30:00+00:00",
+              "close": 111,
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-02T00:00:00+00:00",
+              "trading_day": "2026-09-02",
+              "session_close_at": "2026-09-02T06:30:00+00:00",
+              "close": 112,
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-03T00:00:00+00:00",
+              "trading_day": "2026-09-03",
+              "session_close_at": "2026-09-03T06:30:00+00:00",
+              "close": 113,
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-04T00:00:00+00:00",
+              "trading_day": "2026-09-04",
+              "session_close_at": "2026-09-04T06:30:00+00:00",
+              "close": 114,
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-05T00:00:00+00:00",
+              "trading_day": "2026-09-05",
+              "session_close_at": "2026-09-05T06:30:00+00:00",
+              "close": 115,
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-06T00:00:00+00:00",
+              "trading_day": "2026-09-06",
+              "session_close_at": "2026-09-06T06:30:00+00:00",
+              "close": 116,
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-07T00:00:00+00:00",
+              "trading_day": "2026-09-07",
+              "session_close_at": "2026-09-07T06:30:00+00:00",
+              "close": 117,
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-08T00:00:00+00:00",
+              "trading_day": "2026-09-08",
+              "session_close_at": "2026-09-08T06:30:00+00:00",
+              "close": 118,
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-09T00:00:00+00:00",
+              "trading_day": "2026-09-09",
+              "session_close_at": "2026-09-09T06:30:00+00:00",
+              "close": 125,
+              "volume": 100000
+            }
+          ],
+          "excluded_bars": [],
+          "session_differences": []
+        },
+        "precision": "timestamp",
+        "price_basis": "yahoo_chart_close",
+        "session_close_at": "2026-09-09T06:30:00+00:00",
+        "provider_at": "2026-09-09T00:00:00+00:00",
+        "trading_day": "2026-09-09",
+        "provider_reported_at": null,
+        "provider_delay_raw": null,
+        "provider_delay_unit": "seconds",
+        "provider_delay_seconds": null,
+        "collected_at": "2026-09-09T08:10:00+00:00",
+        "first_collected_at": null,
+        "calendar_version_used": "synthetic-rule-v1",
+        "calendar_evidence_hash": "81c547aa6024322a48f99ee1b291cef6f42e03d55849a3f38d71533484036dfa"
+      }
+    ],
+    "records": [
+      {
+        "record_id": "issue-fbd16ad164c5c22d46af328be4d63c99d877a0f45058098f88cb56cc699cad5c",
+        "stage_execution_id": "same-input:issues",
+        "scope": "issues",
+        "title": "합성 공급 확대 발표",
+        "symbol": null,
+        "market": null,
+        "entities": [],
+        "entity_mentions": {
+          "version": "company-name-match-v1",
+          "mapping_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "raw_hash": "eade9f42304e04cd5e511f290eec3e92c175300341900076aa147cde999e3e37",
+          "source_ref": "https://example.invalid/news/1",
+          "state": "not_configured",
+          "matches": [],
+          "limit": 100,
+          "truncated": false,
+          "integrity_error": null
+        },
+        "source_ids": [
+          "news"
+        ],
+        "facts": [
+          {
+            "text": "원문 발췌: 합성 기업의 공급 확대 발표",
+            "source_ids": [
+              "news"
+            ]
+          }
+        ],
+        "hypotheses": [],
+        "counterevidence": [
+          {
+            "text": "기사의 주장만으로 실제 가격 반응이나 실적 변화를 확정할 수 없어.",
+            "source_ids": [
+              "news"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "text": "합성 기업의 공급 확대 발표",
+            "actor": null,
+            "topics": [
+              "공급"
+            ],
+            "event_at": null,
+            "reported_at": "2026-09-09T03:00:00+00:00",
+            "excerpt": "합성 기업의 공급 확대 발표",
+            "relationship": "reported_event",
+            "source_ids": [
+              "news"
+            ],
+            "event_key": "1bdd8321be6902012e0c6dcf1007ac04b4ae625bcf17eb5eaa6707508f1435f3"
+          }
+        ],
+        "extraction_limitation": "제목·본문의 문장과 키워드를 규칙으로 추출했어. 사건의 실제 발생 시각·인과관계는 별도 확인이 필요해.",
+        "connection_state": "insufficient_relationship_evidence"
+      },
+      {
+        "title": "SYNTH · 기술 근거",
+        "symbol": "SYNTH",
+        "market": "KR",
+        "source_ids": [
+          "698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80"
+        ],
+        "facts": [
+          {
+            "text": "직전 관측 대비 5.93%, 최근 5회 평균 118.20.",
+            "source_ids": [
+              "698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80"
+            ]
+          }
+        ],
+        "counterevidence": [
+          {
+            "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어.",
+            "source_ids": [
+              "698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80"
+            ]
+          }
+        ],
+        "hypotheses": [
+          {
+            "text": "추세 지속 여부는 다음 관측에서 다시 확인해야 해.",
+            "source_ids": [
+              "698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80"
+            ]
+          }
+        ],
+        "events": [],
+        "record_id": "recommendation-698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80",
+        "scope": "recommendations",
+        "stage_execution_id": "same-input:technical",
+        "decision": "recommend",
+        "trade_eligible": true,
+        "technical": {
+          "state": "observed",
+          "last": 125,
+          "change_pct": 5.932203389830515,
+          "mean5": 118.2,
+          "above_mean": true,
+          "trend_pct": 5.752961082910324,
+          "score": 3
+        }
+      },
+      {
+        "title": "SYNTH · 기술 근거",
+        "symbol": "SYNTH",
+        "market": "KR",
+        "source_ids": [
+          "698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80"
+        ],
+        "facts": [
+          {
+            "text": "직전 관측 대비 5.93%, 최근 5회 평균 118.20.",
+            "source_ids": [
+              "698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80"
+            ]
+          }
+        ],
+        "counterevidence": [
+          {
+            "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어.",
+            "source_ids": [
+              "698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80"
+            ]
+          }
+        ],
+        "hypotheses": [
+          {
+            "text": "추세 지속 여부는 다음 관측에서 다시 확인해야 해.",
+            "source_ids": [
+              "698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80"
+            ]
+          }
+        ],
+        "events": [],
+        "record_id": "gainer-698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80",
+        "scope": "gainers",
+        "stage_execution_id": "same-input:gainers"
+      }
+    ],
+    "scopes": {
+      "issues": "complete",
+      "recommendations": "complete",
+      "gainers": "complete"
+    },
+    "calendar_evidence": {
+      "schema": "pt.calendar_evidence.v1",
+      "run_id": "same-input",
+      "generated_at": "2026-09-09T08:10:00+00:00",
+      "rules_hash": "9f3f29f58b79cb4be3c64ef928789d2cecc87eca8eac8246a7b735d529545f25",
+      "calendars": {
+        "XKRX": {
+          "version": "synthetic-rule-v1",
+          "source_ref": "https://github.com/gerrymanoim/exchange_calendars",
+          "package_version": "4.13.2",
+          "requested_id": "XKRX",
+          "resolved_id": "XKRX",
+          "market": "KR",
+          "timezone": "Asia/Seoul",
+          "range_start": "2026-07-31",
+          "range_end": "2026-09-12",
+          "valid_until": "2026-09-13T00:00:00+09:00",
+          "sessions": [
+            {
+              "trading_day": "2026-07-31",
+              "open": "2026-07-31T00:00:00+00:00",
+              "close": "2026-07-31T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-01",
+              "open": "2026-08-01T00:00:00+00:00",
+              "close": "2026-08-01T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-02",
+              "open": "2026-08-02T00:00:00+00:00",
+              "close": "2026-08-02T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-03",
+              "open": "2026-08-03T00:00:00+00:00",
+              "close": "2026-08-03T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-04",
+              "open": "2026-08-04T00:00:00+00:00",
+              "close": "2026-08-04T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-05",
+              "open": "2026-08-05T00:00:00+00:00",
+              "close": "2026-08-05T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-06",
+              "open": "2026-08-06T00:00:00+00:00",
+              "close": "2026-08-06T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-07",
+              "open": "2026-08-07T00:00:00+00:00",
+              "close": "2026-08-07T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-08",
+              "open": "2026-08-08T00:00:00+00:00",
+              "close": "2026-08-08T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-09",
+              "open": "2026-08-09T00:00:00+00:00",
+              "close": "2026-08-09T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-10",
+              "open": "2026-08-10T00:00:00+00:00",
+              "close": "2026-08-10T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-11",
+              "open": "2026-08-11T00:00:00+00:00",
+              "close": "2026-08-11T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-12",
+              "open": "2026-08-12T00:00:00+00:00",
+              "close": "2026-08-12T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-13",
+              "open": "2026-08-13T00:00:00+00:00",
+              "close": "2026-08-13T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-14",
+              "open": "2026-08-14T00:00:00+00:00",
+              "close": "2026-08-14T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-15",
+              "open": "2026-08-15T00:00:00+00:00",
+              "close": "2026-08-15T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-16",
+              "open": "2026-08-16T00:00:00+00:00",
+              "close": "2026-08-16T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-17",
+              "open": "2026-08-17T00:00:00+00:00",
+              "close": "2026-08-17T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-18",
+              "open": "2026-08-18T00:00:00+00:00",
+              "close": "2026-08-18T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-19",
+              "open": "2026-08-19T00:00:00+00:00",
+              "close": "2026-08-19T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-20",
+              "open": "2026-08-20T00:00:00+00:00",
+              "close": "2026-08-20T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-21",
+              "open": "2026-08-21T00:00:00+00:00",
+              "close": "2026-08-21T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-22",
+              "open": "2026-08-22T00:00:00+00:00",
+              "close": "2026-08-22T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-23",
+              "open": "2026-08-23T00:00:00+00:00",
+              "close": "2026-08-23T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-24",
+              "open": "2026-08-24T00:00:00+00:00",
+              "close": "2026-08-24T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-25",
+              "open": "2026-08-25T00:00:00+00:00",
+              "close": "2026-08-25T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-26",
+              "open": "2026-08-26T00:00:00+00:00",
+              "close": "2026-08-26T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-27",
+              "open": "2026-08-27T00:00:00+00:00",
+              "close": "2026-08-27T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-28",
+              "open": "2026-08-28T00:00:00+00:00",
+              "close": "2026-08-28T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-29",
+              "open": "2026-08-29T00:00:00+00:00",
+              "close": "2026-08-29T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-30",
+              "open": "2026-08-30T00:00:00+00:00",
+              "close": "2026-08-30T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-08-31",
+              "open": "2026-08-31T00:00:00+00:00",
+              "close": "2026-08-31T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-01",
+              "open": "2026-09-01T00:00:00+00:00",
+              "close": "2026-09-01T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-02",
+              "open": "2026-09-02T00:00:00+00:00",
+              "close": "2026-09-02T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-03",
+              "open": "2026-09-03T00:00:00+00:00",
+              "close": "2026-09-03T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-04",
+              "open": "2026-09-04T00:00:00+00:00",
+              "close": "2026-09-04T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-05",
+              "open": "2026-09-05T00:00:00+00:00",
+              "close": "2026-09-05T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-06",
+              "open": "2026-09-06T00:00:00+00:00",
+              "close": "2026-09-06T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-07",
+              "open": "2026-09-07T00:00:00+00:00",
+              "close": "2026-09-07T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-08",
+              "open": "2026-09-08T00:00:00+00:00",
+              "close": "2026-09-08T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-09",
+              "open": "2026-09-09T00:00:00+00:00",
+              "close": "2026-09-09T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-10",
+              "open": "2026-09-10T00:00:00+00:00",
+              "close": "2026-09-10T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-11",
+              "open": "2026-09-11T00:00:00+00:00",
+              "close": "2026-09-11T06:30:00+00:00"
+            },
+            {
+              "trading_day": "2026-09-12",
+              "open": "2026-09-12T00:00:00+00:00",
+              "close": "2026-09-12T06:30:00+00:00"
+            }
+          ],
+          "sessions_hash": "2883dd430f18927d94307d8a64b249a511f31594bf677532175e08371436179f",
+          "limitation": "Community schedule, not a live exchange guarantee; aliases retain resolved identity."
+        }
+      },
+      "errors": {},
+      "content_hash": "f39e368c7381e91934633b72a200d07a4d8d295b3d75e1356cfcdc22ae7b45db",
+      "evidence_hash": "81c547aa6024322a48f99ee1b291cef6f42e03d55849a3f38d71533484036dfa"
+    },
+    "news_entities": null,
+    "collection_errors": [],
+    "synthetic": true
+  },
+  "record": {
+    "analysis_completed_at": "2026-09-09T08:10:00+00:00",
+    "analysis_id": "3ee2d5c11f218142670318c7a7ef27ade7154ac94b5b7e492994dd238ca2e5c1",
+    "analysis_run_id": "same-input",
+    "analysis_started_at": "2026-09-09T08:10:00+00:00",
+    "assessment": {
+      "as_of": "2026-09-09T08:10:00+00:00",
+      "calendar_evidence_hash": "81c547aa6024322a48f99ee1b291cef6f42e03d55849a3f38d71533484036dfa",
+      "checks": {
+        "counterevidence": {
+          "observed": {},
+          "reasons": [],
+          "state": "pass"
+        },
+        "policy": {
+          "observed": {},
+          "reasons": [],
+          "state": "pass"
+        },
+        "producer_content": {
+          "observed": {},
+          "reasons": [],
+          "state": "pass"
+        },
+        "producer_identity": {
+          "observed": {},
+          "reasons": [],
+          "state": "pass"
+        },
+        "source_quality_and_risk": {
+          "observed": {
+            "metrics": [
+              {
+                "change_pct": 5.932203389830515,
+                "gainer": true,
+                "maximum_step_pct": 5.932203389830515,
+                "mean5": 118.2,
+                "mean_volume": 100000.0,
+                "recommend": true,
+                "source_id": "a3f5d21d09b01ed824b65a414340ee38708d789b63c1d0f3d51b07be28f855ff"
+              }
+            ]
+          },
+          "reasons": [],
+          "state": "pass"
+        }
+      },
+      "input_hash": "98ad1c163f107ccc2f27a71a4bb81b407816f10638423889b816c875d7e8b141",
+      "limitations": [
+        "공개 자료의 원본 무결성과 규칙을 검사했어. 공급자 정확성·수익을 보증하지 않아.",
+        "가격 추세와 거래량은 기업 가치의 증명이 아니야. 주문 권한을 부여하지 않아."
+      ],
+      "policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453",
+      "policy_version": "synthetic-eod-v1",
+      "reasons": [],
+      "run_id": "same-input",
+      "stage_execution_id": "same-input:qualification",
+      "state": "eligible",
+      "version": "research-qualification-v1"
+    },
+    "connection_state": null,
+    "counterevidence": [
+      {
+        "source_ids": [
+          "a3f5d21d09b01ed824b65a414340ee38708d789b63c1d0f3d51b07be28f855ff"
+        ],
+        "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어."
+      }
+    ],
+    "decision": "recommend",
+    "entities": [],
+    "entity_mentions": null,
+    "events": [],
+    "extraction_limitation": null,
+    "facts": [
+      {
+        "source_ids": [
+          "a3f5d21d09b01ed824b65a414340ee38708d789b63c1d0f3d51b07be28f855ff"
+        ],
+        "text": "직전 관측 대비 5.93%, 최근 5회 평균 118.20."
+      }
+    ],
+    "hypotheses": [
+      {
+        "source_ids": [
+          "a3f5d21d09b01ed824b65a414340ee38708d789b63c1d0f3d51b07be28f855ff"
+        ],
+        "text": "추세 지속 여부는 다음 관측에서 다시 확인해야 해."
+      }
+    ],
+    "market": "KR",
+    "policy_version": "synthetic-eod-v1",
+    "price_reference": {
+      "analysis_completed_at": "2026-09-09T08:10:00+00:00",
+      "analysis_price": 125,
+      "collected_at": "2026-09-09T08:10:00+00:00",
+      "currency": "KRW",
+      "levels_calculated_at": "2026-09-10T10:11:38.197483+00:00",
+      "levels_policy_version": "research-close-low20-2r-v1",
+      "levels_reason": "close_low20_2r",
+      "levels_state": "calculated",
+      "market": "KR",
+      "name": null,
+      "precision": "timestamp",
+      "price_basis": "yahoo_chart_close",
+      "provider_at": "2026-09-09T00:00:00+00:00",
+      "raw_hash": "2da1594ddad1c9a78b47805561b2885e40c13a42e473986783c12c7547aaa031",
+      "reason": "analysis_input_close",
+      "research_plan_id": "998482b564d5e757df14c41638de40125aebec00f83d18f2c163b0fc20dbdfba",
+      "session_close_at": "2026-09-09T06:30:00+00:00",
+      "source_id": "a3f5d21d09b01ed824b65a414340ee38708d789b63c1d0f3d51b07be28f855ff",
+      "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+      "state": "observed",
+      "stop_price": 100.0,
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "target_price": 175.0,
+      "trading_day": "2026-09-09",
+      "unit": "price_per_share",
+      "version": "analysis-price-reference-v1"
+    },
+    "price_state": "verified",
+    "publication_run_id": "same-input",
+    "qualification": "eligible",
+    "reasons": [],
+    "record_id": "recommendation-698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80",
+    "research_price_plan": {
+      "P": 125.0,
+      "R": 25.0,
+      "S": 100.0,
+      "T": 175.0,
+      "analysis_completed_at": "2026-09-09T08:10:00+00:00",
+      "analysis_id": "3ee2d5c11f218142670318c7a7ef27ade7154ac94b5b7e492994dd238ca2e5c1",
+      "basis_at": "2026-09-09T08:10:00+00:00",
+      "basis_trading_day": "2026-09-09",
+      "calculation": "S=min(last20 completed closes); R=P-S; T=P+2R",
+      "calendar_evidence_hash": "81c547aa6024322a48f99ee1b291cef6f42e03d55849a3f38d71533484036dfa",
+      "calendar_source_ref": "https://github.com/gerrymanoim/exchange_calendars",
+      "calendar_version": "synthetic-rule-v1",
+      "collected_at": "2026-09-09T08:10:00+00:00",
+      "currency": "KRW",
+      "display": {
+        "P": "125.000000",
+        "S": "100.000000",
+        "T": "175.000000"
+      },
+      "exact": {
+        "P": "125",
+        "R": "25",
+        "S": "100",
+        "T": "175"
+      },
+      "exchange": "XKRX",
+      "expected_trading_days": [
+        "2026-08-21",
+        "2026-08-22",
+        "2026-08-23",
+        "2026-08-24",
+        "2026-08-25",
+        "2026-08-26",
+        "2026-08-27",
+        "2026-08-28",
+        "2026-08-29",
+        "2026-08-30",
+        "2026-08-31",
+        "2026-09-01",
+        "2026-09-02",
+        "2026-09-03",
+        "2026-09-04",
+        "2026-09-05",
+        "2026-09-06",
+        "2026-09-07",
+        "2026-09-08",
+        "2026-09-09"
+      ],
+      "future_evaluation": {
+        "basis": "completed_close_not_intraday_touch_or_fill",
+        "sessions": 20,
+        "start": "first_completed_session_after_basis_trading_day",
+        "state": "not_started",
+        "stop_comparison": "<=",
+        "target_comparison": ">="
+      },
+      "generated_at": "2026-09-10T10:11:38.197483+00:00",
+      "input_count": 20,
+      "input_snapshot_hash": "d5c22b22fb772236330aaef52b7822d39bf7d8744b68eddd15d1811aad7f283f",
+      "input_trading_day_end": "2026-09-09",
+      "input_trading_day_start": "2026-08-21",
+      "input_window_hash": "3ae53abfcf6b4463c3d6248d73a0cd64edfe9eb44d256ed2e51336c7575f3a7d",
+      "limitation": "Initial research policy, not validated optimality, valuation, prediction or order price.",
+      "market": "KR",
+      "plan_id": "998482b564d5e757df14c41638de40125aebec00f83d18f2c163b0fc20dbdfba",
+      "policy": {
+        "lookback_sessions": 20,
+        "observation_basis": "completed_close",
+        "observation_sessions": 20,
+        "purpose": "research_not_execution",
+        "reward_risk_multiple": 2,
+        "rounding": "six_decimals_half_up",
+        "stop_comparison": "<=",
+        "target_comparison": ">=",
+        "version": "research-close-low20-2r-v1"
+      },
+      "policy_hash": "8e5119f42a0a99a45e2a24f8c2e4d466ef688f94d8646ac2ae86fe355afdfb4c",
+      "precision": "timestamp",
+      "price_basis": "yahoo_chart_close",
+      "price_contract_hash": "af870c3be7afc968530025081428d1326e075e7fe86346f24b81b8ad73f02b53",
+      "price_contract_version": "synthetic-price-v1",
+      "provider": "yahoo_chart",
+      "provider_at": "2026-09-09T00:00:00+00:00",
+      "raw_hash": "2da1594ddad1c9a78b47805561b2885e40c13a42e473986783c12c7547aaa031",
+      "reason": "close_low20_2r",
+      "record_id": "recommendation-698c3d50bb1a4fa80aca87711a4e53ca50af5254c361ae3930f4d6282059cd80",
+      "session_window_hash": "43f3d41f356d38fefb1cd53d2b06262b6f74f98848c298fb740d9fca80b99bff",
+      "source_id": "a3f5d21d09b01ed824b65a414340ee38708d789b63c1d0f3d51b07be28f855ff",
+      "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+      "state": "calculated",
+      "symbol": "SYNTH",
+      "timezone": "Asia/Seoul",
+      "unit": "price_per_share",
+      "version": "research-close-low20-2r-v1"
+    },
+    "run_id": "same-input",
+    "schema": "pt.terminal.v1",
+    "scope": "recommendations",
+    "sources": [
+      {
+        "calendar_evidence_hash": "81c547aa6024322a48f99ee1b291cef6f42e03d55849a3f38d71533484036dfa",
+        "calendar_version_used": "synthetic-rule-v1",
+        "collected_at": "2026-09-09T08:10:00+00:00",
+        "currency": "KRW",
+        "exchange": "XKRX",
+        "first_collected_at": null,
+        "kind": "daily_bar",
+        "market": "KR",
+        "modified_at": null,
+        "precision": "timestamp",
+        "price_basis": "yahoo_chart_close",
+        "provider": "yahoo_chart",
+        "provider_at": "2026-09-09T00:00:00+00:00",
+        "provider_delay_raw": null,
+        "provider_delay_seconds": null,
+        "provider_delay_unit": "seconds",
+        "provider_exchange": "SYNTH_EXCHANGE",
+        "provider_reported_at": null,
+        "published_at": null,
+        "raw": {
+          "excluded_bars": [],
+          "observations": [
+            {
+              "at": "2026-08-21T00:00:00+00:00",
+              "close": 100,
+              "session_close_at": "2026-08-21T06:30:00+00:00",
+              "trading_day": "2026-08-21",
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-22T00:00:00+00:00",
+              "close": 101,
+              "session_close_at": "2026-08-22T06:30:00+00:00",
+              "trading_day": "2026-08-22",
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-23T00:00:00+00:00",
+              "close": 102,
+              "session_close_at": "2026-08-23T06:30:00+00:00",
+              "trading_day": "2026-08-23",
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-24T00:00:00+00:00",
+              "close": 103,
+              "session_close_at": "2026-08-24T06:30:00+00:00",
+              "trading_day": "2026-08-24",
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-25T00:00:00+00:00",
+              "close": 104,
+              "session_close_at": "2026-08-25T06:30:00+00:00",
+              "trading_day": "2026-08-25",
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-26T00:00:00+00:00",
+              "close": 105,
+              "session_close_at": "2026-08-26T06:30:00+00:00",
+              "trading_day": "2026-08-26",
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-27T00:00:00+00:00",
+              "close": 106,
+              "session_close_at": "2026-08-27T06:30:00+00:00",
+              "trading_day": "2026-08-27",
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-28T00:00:00+00:00",
+              "close": 107,
+              "session_close_at": "2026-08-28T06:30:00+00:00",
+              "trading_day": "2026-08-28",
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-29T00:00:00+00:00",
+              "close": 108,
+              "session_close_at": "2026-08-29T06:30:00+00:00",
+              "trading_day": "2026-08-29",
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-30T00:00:00+00:00",
+              "close": 109,
+              "session_close_at": "2026-08-30T06:30:00+00:00",
+              "trading_day": "2026-08-30",
+              "volume": 100000
+            },
+            {
+              "at": "2026-08-31T00:00:00+00:00",
+              "close": 110,
+              "session_close_at": "2026-08-31T06:30:00+00:00",
+              "trading_day": "2026-08-31",
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-01T00:00:00+00:00",
+              "close": 111,
+              "session_close_at": "2026-09-01T06:30:00+00:00",
+              "trading_day": "2026-09-01",
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-02T00:00:00+00:00",
+              "close": 112,
+              "session_close_at": "2026-09-02T06:30:00+00:00",
+              "trading_day": "2026-09-02",
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-03T00:00:00+00:00",
+              "close": 113,
+              "session_close_at": "2026-09-03T06:30:00+00:00",
+              "trading_day": "2026-09-03",
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-04T00:00:00+00:00",
+              "close": 114,
+              "session_close_at": "2026-09-04T06:30:00+00:00",
+              "trading_day": "2026-09-04",
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-05T00:00:00+00:00",
+              "close": 115,
+              "session_close_at": "2026-09-05T06:30:00+00:00",
+              "trading_day": "2026-09-05",
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-06T00:00:00+00:00",
+              "close": 116,
+              "session_close_at": "2026-09-06T06:30:00+00:00",
+              "trading_day": "2026-09-06",
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-07T00:00:00+00:00",
+              "close": 117,
+              "session_close_at": "2026-09-07T06:30:00+00:00",
+              "trading_day": "2026-09-07",
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-08T00:00:00+00:00",
+              "close": 118,
+              "session_close_at": "2026-09-08T06:30:00+00:00",
+              "trading_day": "2026-09-08",
+              "volume": 100000
+            },
+            {
+              "at": "2026-09-09T00:00:00+00:00",
+              "close": 125,
+              "session_close_at": "2026-09-09T06:30:00+00:00",
+              "trading_day": "2026-09-09",
+              "volume": 100000
+            }
+          ],
+          "provider_response": {
+            "chart": {
+              "error": null,
+              "result": [
+                {
+                  "indicators": {
+                    "quote": [
+                      {
+                        "close": [
+                          100,
+                          101,
+                          102,
+                          103,
+                          104,
+                          105,
+                          106,
+                          107,
+                          108,
+                          109,
+                          110,
+                          111,
+                          112,
+                          113,
+                          114,
+                          115,
+                          116,
+                          117,
+                          118,
+                          125
+                        ],
+                        "volume": [
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000,
+                          100000
+                        ]
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "currency": "KRW",
+                    "dataGranularity": "1d",
+                    "exchangeName": "SYNTH_EXCHANGE",
+                    "exchangeTimezoneName": "Asia/Seoul",
+                    "symbol": "SYNTH",
+                    "tradingPeriods": {}
+                  },
+                  "timestamp": [
+                    1787270400,
+                    1787356800,
+                    1787443200,
+                    1787529600,
+                    1787616000,
+                    1787702400,
+                    1787788800,
+                    1787875200,
+                    1787961600,
+                    1788048000,
+                    1788134400,
+                    1788220800,
+                    1788307200,
+                    1788393600,
+                    1788480000,
+                    1788566400,
+                    1788652800,
+                    1788739200,
+                    1788825600,
+                    1788912000
+                  ]
+                }
+              ]
+            }
+          },
+          "session_differences": []
+        },
+        "raw_hash": "2da1594ddad1c9a78b47805561b2885e40c13a42e473986783c12c7547aaa031",
+        "session_close_at": "2026-09-09T06:30:00+00:00",
+        "source_id": "a3f5d21d09b01ed824b65a414340ee38708d789b63c1d0f3d51b07be28f855ff",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "symbol": "SYNTH",
+        "timezone": "Asia/Seoul",
+        "trading_day": "2026-09-09",
+        "unit": "price_per_share",
+        "validity": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "calendar_evidence_hash": "81c547aa6024322a48f99ee1b291cef6f42e03d55849a3f38d71533484036dfa",
+          "confirmation_basis": "operator_policy_not_provider_finality",
+          "confirmation_grace_seconds": 3600,
+          "policy_version": "synthetic-eod-v1",
+          "realtime_delay_state": "unknown",
+          "reason": "within_contract",
+          "session_close_at": "2026-09-09T06:30:00+00:00",
+          "state": "fresh",
+          "usage": "eod_research",
+          "valid_until": "2026-09-10T07:30:00+00:00"
+        }
+      }
+    ],
+    "stage_execution_id": "same-input:technical",
+    "symbol": "SYNTH",
+    "title": "SYNTH · 기술 근거",
+    "unverified": [],
+    "valid_until": "2026-09-10T07:30:00+00:00",
+    "current_validity": "current"
+  },
+  "outcomes": [
+    "published",
+    "published",
+    "published"
+  ]
+}

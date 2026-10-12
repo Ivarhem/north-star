@@ -1,0 +1,25 @@
+{
+  "actual_provider_recovery_verified": false,
+  "blockers": [],
+  "checkpoint_path": "artifacts/universe-restoration-20260915-01/calendar-correction-01/final-candidate",
+  "completed_steps": [
+    "배포146 모든hash 대조",
+    "명시 휴장 예외와 원본/보정 증거 구현",
+    "저장 context·캐시 정확 규칙 검증",
+    "집중15검사 통과",
+    "code-only 정/역patch 및 archive hash 대조"
+  ],
+  "current_step": "고정 인계 완료 · operator 독립 검증 대기",
+  "last_code_change_at": "2026-09-15T09:25:27.733232+00:00",
+  "operational_limits": [
+    "Ubuntu 독립 QA/선택 정책 활성화/실제 회차/추천 회복 미검증",
+    "Chrome 사용자 유예 유지",
+    "투자성과 미검증"
+  ],
+  "production_deployed": false,
+  "test_results": {
+    "failed": 0,
+    "passed": 15
+  },
+  "updated_at": "2026-09-15T09:29:00.727984+00:00"
+}

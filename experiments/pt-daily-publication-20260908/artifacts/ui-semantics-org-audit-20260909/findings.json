@@ -1,0 +1,171 @@
+{
+  "review_id": "pt_ui_semantics_org_audit_20260909_01",
+  "mode": "read_only_product_audit",
+  "product_fixes_implemented": false,
+  "production_inspected_directly": false,
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "P1",
+      "classification": "confirmed_integration_defect",
+      "observed_vs_inferred": "Runtime receipt explicitly reports recommendation_run_identity_unverified. Missing durable cycle identity and stage/cycle identity mismatch reproduced with existing pure functions; exact production recommendation payload was not supplied.",
+      "ui_text": {
+        "original": "부분·과거·시점 미확인 자료 / 필수 보호 blocked",
+        "suggested": "추천 게시 보류: 원본 추천의 파이프라인 실행 식별자 연결 미확인"
+      },
+      "producer": "recommendation_agent.main -> recommendations_latest.json; research_pipeline_agent.run_agent -> indexed artifact lineage",
+      "trace": [
+        "tools/agents/recommendation_agent.py:4060",
+        "tools/agents/research_pipeline_agent.py:477",
+        "tools/agents/lib/stage_manifest.py:391",
+        "tools/agents/research_pipeline_agent.py:863",
+        "tools/agents/lib/core_publication.py:29",
+        "tools/agents/lib/investment_evidence.py:613",
+        "app/evidence_routes.py:14",
+        "static/investment-evidence.js:105"
+      ],
+      "cause": "Producer emits run_at but no pipeline_run_id. run_agent attaches lineage only to loaded/indexed payload and supplies stage started as pipeline_run_id. Core rereads original input and requires cycle_started_at identity.",
+      "effect": "Correct fail-closed guard prevents recommendation scope promotion even after unrelated safety failures are fixed. Does not grant unsafe recommendation authority.",
+      "test_evidence": [
+        "python-results.json#/results/F01",
+        "runtime-selected.json#/core_publication/receipt/publication_guard"
+      ],
+      "suggested_fix": "Pass distinct cycle and stage identities through actual producers and final writers, persist with original generation; verify reread identity. Do not invent identity for old snapshots or weaken the guard."
+    },
+    {
+      "id": "F02",
+      "severity": "P1",
+      "classification": "confirmed_lifecycle_boundary_gap",
+      "observed_vs_inferred": "Six named missing tmp checks are observed after deployment. Existing-function reproduction matches missing tmp plus safe historical static mirror. That exact historical payload content is inferred from successful checks; source content is redacted.",
+      "ui_text": {
+        "original": "Integrity 6/5 / 필수 실행 점검 필요",
+        "suggested": "기본 실행 제외 기능의 임시본 없음 · 보존본 보호 확인 결과를 별도 표시"
+      },
+      "producer": "feature_state -> paper_trader_integrity_agent.main -> paper_trader_integrity_latest -> pipeline result/core guard -> org/evidence UI",
+      "trace": [
+        "configs/research_pipeline.yaml:239",
+        "tools/agents/lib/stage_manifest.py:20",
+        "tools/agents/lib/feature_state.py:22",
+        "tools/agents/paper_trader_integrity_agent.py:152",
+        "tools/agents/lib/pipeline_state.py:80",
+        "app/main.py:2513",
+        "static/monitor.js:4259"
+      ],
+      "cause": "Applicability switches off only when ALL declared artifacts are missing. A surviving static history enables checks for BOTH paths, producing one readable plus five protection failures on absent tmp. Current code uses the shared feature_state path; no second unconditional legacy shadow check was found.",
+      "effect": "Inactive, unexecuted shadow with current_included=false can block global integrity due to a missing counterpart. This is a mixed-presence contract gap, not stale deployment evidence. Unsafe or malformed surviving history must still fail protection checks.",
+      "test_evidence": [
+        "python-results.json#/results/F02",
+        "runtime-selected.json#/integrity"
+      ],
+      "suggested_fix": "Define disabled-feature checks per present historical artifact; distinguish expected absent inactive output from unsafe existing output. Keep execution/active requirements and all surviving-artifact protection checks. Add mixed-presence acceptance coverage; do not delete history or broaden writer allowlists."
+    },
+    {
+      "id": "F03",
+      "severity": "P2",
+      "classification": "confirmed_aggregation_display_mismatch",
+      "observed_vs_inferred": "Runtime guardian has new approval_required_count=0, persistent awaiting_user_approval_count=2, action queue entries approval_required=2, ledger approval=2. Actual build_org_brief pure call and actual renderer reproduce approval 0 versus detail 2 using synthetic unredacted IDs. Live API/browser was not called.",
+      "ui_text": {
+        "original": "승인 0 / 사용자 승인 2 (전체 대기 수는 합성 재현값과 운영 표본을 구분)",
+        "suggested": "원장 승인 대기 2 · 이번 검사 신규 승인 요구 0"
+      },
+      "producer": "org_improvement_guardian_agent.main summary -> build_org_brief work_queue metrics -> renderOrgBrief; renderMonitor detail reads awaiting_user_approval_count",
+      "trace": [
+        "tools/agents/org_improvement_guardian_agent.py:887",
+        "tools/agents/org_improvement_guardian_agent.py:893",
+        "app/main.py:2434",
+        "app/main.py:2446",
+        "static/monitor.js:4101",
+        "static/monitor.js:4402"
+      ],
+      "cause": "Brief counts only guardian.approval_required list; detail prefers persistent ledger summary. Both counts are valid for different populations, but brief labels no population.",
+      "effect": "Same screen family can imply no owner approvals pending while persistent ledger awaits two. No approval state change or automated approval was observed.",
+      "test_evidence": [
+        "python-results.json#/results/F03",
+        "node-results.json#/rendered/org-axis-status",
+        "runtime-selected.json#/guardian_summary",
+        "runtime-selected.json#/ledger_summary"
+      ],
+      "suggested_fix": "Expose persistent pending and newly classified approval counts explicitly; deduplicate by durable item ID, preserve unknown when unavailable. Existing confirmed-zero/unknown queue semantics must remain."
+    },
+    {
+      "id": "F04",
+      "severity": "P2",
+      "classification": "confirmed_status_aggregation_loss",
+      "observed_vs_inferred": "Runtime governance status=ok with health_score=58 and integrity problem_count=6 is observed. Evaluator summary explicitly says watch. AST-selected production evaluator and governance assignment reproduce ok; org brief/renderer preserve raw ok.",
+      "ui_text": {
+        "original": "governance · ok",
+        "suggested": "감독·무결성: 점검 필요 · 건강점수 58 / 무결성 문제 6"
+      },
+      "producer": "org_evaluator.evaluation_verdict + integrity -> suborg_summary governance_summary -> research_org_suborg_summary_latest -> build_org_brief domains -> renderOrgBrief",
+      "trace": [
+        "tools/agents/org_evaluator_agent.py:29",
+        "tools/agents/suborg_summary_agent.py:374",
+        "tools/agents/suborg_summary_agent.py:377",
+        "app/main.py:2422",
+        "static/monitor.js:4108"
+      ],
+      "cause": "governance status checks only verdict==needs_intervention; watch, needs_attention, absent evaluation and failed integrity otherwise map to ok.",
+      "effect": "Domain card contradicts the top-level runtime attention axis. Existing main runtime axis correctly remains attention; no whole-system success should be inferred from suborg ok.",
+      "test_evidence": [
+        "python-results.json#/results/F04",
+        "node-results.json#/rendered/org-domain-summary",
+        "runtime-selected.json#/governance"
+      ],
+      "suggested_fix": "Separate summary generation success from governance health, preserve watch/needs_attention/unknown, and propagate explicit integrity failure without converting unavailable input to healthy."
+    },
+    {
+      "id": "F05",
+      "severity": "P2",
+      "classification": "confirmed_semantic_status_collapse",
+      "observed_vs_inferred": "Integrity artifact contract failed but its agent run is degraded with returncode 0. Actual run_agent status statements reproduce watch/partial/failed all as degraded. Returncode is correctly not treated as enough for ok.",
+      "ui_text": {
+        "original": "품질 저하",
+        "suggested": "검사 실패 · 프로세스 종료 0 (검사 결과 failed)"
+      },
+      "producer": "paper_trader_integrity contract failed -> research_pipeline.run_agent -> save_agent_run_artifact -> pipeline steps -> agentStrategyDescriptions -> agentStatusBadge",
+      "trace": [
+        "tools/agents/paper_trader_integrity_agent.py:260",
+        "tools/agents/research_pipeline_agent.py:487",
+        "tools/agents/research_pipeline_agent.py:513",
+        "app/database.py:1434",
+        "static/monitor.js:2715",
+        "static/monitor.js:2867"
+      ],
+      "cause": "Any non-ok contract with process rc=0 becomes degraded, collapsing expected watch and actual semantic failure. Generic UI label means quality degradation even when a safety inspection failed.",
+      "effect": "Agent health sample and badges cannot distinguish domain inspection failure from conservative watch without inspecting contract_statuses/artifact. Downstream integrity gate still blocks, so this is not a demonstrated eligibility bypass.",
+      "test_evidence": [
+        "python-results.json#/results/F05",
+        "node-results.json#/labels/degraded",
+        "runtime-selected.json#/selected_steps"
+      ],
+      "suggested_fix": "Preserve process, semantic contract and eligibility axes separately with compatible fields; render failed/blocked/watch accurately, without blanket reclassifying all degraded runs as failures."
+    },
+    {
+      "id": "F06",
+      "severity": "P3",
+      "classification": "confirmed_label_and_lifecycle_context_gap",
+      "observed_vs_inferred": "Actual UI helpers render failed_optional as neutral Failed Optional, skipped as Skipped, partial as Partial, unknown as 확인 중. Runtime includes timeout failed_optional, inactive and scheduled skipped stages. No live browser assertion is claimed.",
+      "ui_text": {
+        "original": "Failed Optional / Skipped / Partial / 확인 중 / latest",
+        "suggested": "선택 단계 실행 실패 / 이번 회차 실행 제외(정책·이유) / 부분 완료 / 미확인 / 마지막 상태 기록"
+      },
+      "producer": "research_pipeline stage status/policy/ended_at -> agentStrategyDescriptions -> agentStatusBadge -> supervisorStatusLabel/Class",
+      "trace": [
+        "tools/agents/research_pipeline_agent.py:252",
+        "static/monitor.js:2715",
+        "static/monitor.js:2753",
+        "static/monitor.js:2762",
+        "static/monitor.js:2867",
+        "static/monitor.js:2921"
+      ],
+      "cause": "Shared label/color maps omit failed_optional/partial/skipped; skip policy and skip_reason are not retained by agentStrategyDescriptions, and skip ended_at appears as latest alongside executed stages.",
+      "effect": "Korean readers cannot reliably distinguish failed research, intentional default_off, low-frequency skip, unknown, and actual execution from badges alone. No evidence of a live autonomous LLM process follows from these cards.",
+      "test_evidence": [
+        "node-results.json#/labels",
+        "node-results.json#/skip_metadata",
+        "runtime-selected.json#/selected_steps"
+      ],
+      "suggested_fix": "Complete contextual Korean labels and status severity map; preserve policy/reason/last actual run separately from last policy check, retain raw enum in disclosure. Rename Agents to 이번 파이프라인 단계 수 and Active to 자격 충족 전략 수."
+    }
+  ]
+}

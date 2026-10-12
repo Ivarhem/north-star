@@ -1,0 +1,42 @@
+✔ actual domain/approval renderer preserves distinct populations and health (8.463167ms)
+✔ semantic failure with process exit zero is not flattened into quality degradation (6.17875ms)
+✔ skip is policy evaluation rather than last actual execution and labels remain Korean (3.53025ms)
+✔ actual failed-integrity composition cannot claim all protections passed in the headline (54.235334ms)
+✔ empty/failed aggregation cannot render confirmed zero (9.948ms)
+✔ only successful zero aggregation renders no pending (1.861875ms)
+✔ later failed attempt remains visible alongside zero prior recommendation count and historical success (48.312166ms)
+✔ unknown count and hostile empty-state reason are rendered safely (2.332416ms)
+✖ all existing tabs and both monitor URLs retain same HTML (22.6315ms)
+✔ operating card cannot replace a later failure with quality-gated success (1.971458ms)
+✔ feature lifecycle displayed from API policy, independent of file absence (2.215416ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 291.190416
+
+✖ failing tests:
+
+test at paper-trader/tests/test_status_lifecycle_ui.mjs:39:1
+✖ all existing tabs and both monitor URLs retain same HTML (22.6315ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(a.includes(`src="./static/monitor.js?v=${token}"`))
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_status_lifecycle_ui.mjs:44:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

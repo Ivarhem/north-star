@@ -1,0 +1,130 @@
+{
+  "schema": "pt.cr013.review01.validation.v1",
+  "updated_at": "2026-09-15T08:57:05.252826+00:00",
+  "status": "passed_local",
+  "environment": {
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "node": "v24.15.0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "ubuntu312_verified": false
+  },
+  "python": {
+    "new_review_passed": 6,
+    "related_passed": 33,
+    "final_total_passed": 39,
+    "final_failed": 0,
+    "logs": [
+      "validation/python-review-corrected.log",
+      "validation/python-related.log"
+    ]
+  },
+  "node": {
+    "passed": 7,
+    "failed": 0,
+    "new_actual_producer_query_fixture_tests": 2,
+    "preserved_fixture_renderer_regression_tests": 5,
+    "new_fixture": "../ui-fresh/fixture.json",
+    "log": "validation/node-final.log"
+  },
+  "acceptance": {
+    "UR01": "pass: full official2604 stock identities/56alphanumeric;25otherwise eligible restored; syntheticalpha request/store/query and malformed/market forgery",
+    "UR02": "pass: entire oracle flag distributions, management/liquidation Y/N/unknown persisted and excluded;008290 price cannot qualify;KR2341/US6229 support",
+    "UR03": "pass:1GET business failure/16deferred, no unattempted sequence;next cycle opportunity;preflight0GET,transmittedunknown1",
+    "UR04": "pass:new KR and US official languages plus originalmanualalias bidirectional links;stored-rule rebuild and independent recheck reject forgedmapping;ambiguous/ticker/finite limits"
+  },
+  "official_evidence_sha256": {
+    "operator-identity-probe.json": "7c2a1c037c7ab7d2e14b3b9254adc3db50509bee22aa87b16ce9b4aa55e5f734",
+    "official-master-oracle-report.json": "6ce691b09efffe8a5f8589f9e466f3dbbd5472ef1c6ea864282c687b33c17c3e",
+    "official-master-oracle-identities.json": "119b6c4170f0dd48b1f55d0fb0ad2b3c5234cf02e12cf5eb24049f9f7cd37fce"
+  },
+  "operator_observation": "Four read-only quote GET identities only; not native requests, all-symbol API, qualification/publication or deployed review acceptance.",
+  "initial_failures": [
+    {
+      "log": "validation/python-review-first.log",
+      "passed": 17,
+      "failed": 2,
+      "reason": "Synthetic news fixture changed policy without explicit readDB activation; imported existing testcase class also discovered13 relevant prior cases."
+    },
+    {
+      "log": "validation/python-review-final.log",
+      "passed": 3,
+      "errors": 3,
+      "reason": "Protected same-version/different-hash rejection; fixture now declares newpolicyversion and set-policy."
+    },
+    {
+      "log": "validation/node-review.log",
+      "passed": 1,
+      "failed": 1,
+      "reason": "Expected heading differed from actual existing connected-analysis heading; exact heading and record-link checks retained."
+    }
+  ],
+  "reused_evidence": {
+    "first_candidate": "../.. / first140 frozen source and original47Python/26Node logs preserved; not relabeled as new results",
+    "protected_hashes": "protected-contracts.json",
+    "old_renderer_fixture": "../../ui-fresh/fixture.json"
+  },
+  "browser": {
+    "syntax_passed": true,
+    "executed_by_native": false,
+    "harness_unchanged_from_first140": true,
+    "operator_command": "PT_TERMINAL_FIXTURE=<new-review-fixture> EVIDENCE_CHROME=<permitted-existing> node tests_terminal/browser.mjs <new-output> --universe-only",
+    "native_zoom_acceptance": "operator pending"
+  },
+  "related_command": "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_universe.OfficialMaster tests_terminal.test_universe.UniverseCycle.test_success_cache_keeps_times_next_session_requires_new_input tests_terminal.test_universe.UniverseCycle.test_claim_crash_unknown_no_duplicate_and_saved_quote_resume tests_terminal.test_universe.UniverseCycle.test_wide_actual_path_atomic_coverage_readonly_and_names tests_terminal.test_boundaries tests_terminal.test_kis_prices tests_terminal.test_news_link.NewsLink.test_real_rss_to_bidirectional_query_with_original_name_evidence tests_terminal.test_news_link.NewsLink.test_multicompany_names_boundaries_and_ambiguous_market tests_terminal.test_news_link.NewsLink.test_mapping_and_match_limits_are_explicit tests_terminal.test_news_link.NewsLink.test_unrelated_article_does_not_accept_supplied_symbol_or_actor tests_terminal.test_news_link.NewsLink.test_actual_http_query_retains_name_evidence_and_reverse_link_without_get_writes tests_terminal.test_news_link.NewsLink.test_mapping_original_and_record_forgery_fail_closed_for_issues_only tests_terminal.test_news_link.NewsLink.test_old_news_is_not_current_link_evidence tests_terminal.test_news_link.NewsLink.test_rehashed_derivation_cannot_override_preserved_rss_xml tests_terminal.test_news_link.NewsLink.test_completed_close_is_prior_background_sorted_before_article_not_open_label -v",
+  "resources": {
+    "fixture_base_metrics": {
+      "current": {
+        "quote_gets": 17,
+        "analysis_bytes": 5869568,
+        "read_bytes": 1392640,
+        "recommendation_records": 17
+      },
+      "zero": {
+        "quote_gets": 17,
+        "analysis_bytes": 5820416,
+        "read_bytes": 577536,
+        "recommendation_records": 0
+      },
+      "partial": {
+        "quote_gets": 4,
+        "analysis_bytes": 2011136,
+        "read_bytes": 765952,
+        "recommendation_records": 4
+      },
+      "elapsed_seconds": 10.3889212498907,
+      "external_calls": 0
+    },
+    "real_400_request_elapsed_seconds": null,
+    "peak_resident_memory_bytes": null,
+    "reason": "Injected small fixture only; actual universe latency/cache growth and memory require operator limited cycle."
+  },
+  "source_count": 146,
+  "manifest_sha256": "f8d5c26d13853f64f94a9f23d8fb5da2a507197dac15b8a92fa3776b8438c901",
+  "patch_roundtrip_checks": [
+    "previous-patch.diff",
+    "previous-rollback.diff",
+    "deployed-patch.diff",
+    "deployed-rollback.diff"
+  ],
+  "log_sha256": {
+    "python-review-first.log": "931ce077302783e80d139c0aef401321876a97f75c6bf76a3b7f4c04a3b8be4c",
+    "python-review-final.log": "3066752f8b8244fe4177ca768ac5df767b3a34d26499fceeb761f351f0cedfce",
+    "python-review-corrected.log": "e7481d178998aea32bbae0fca562db065011324a0a02f0c0ddc9026193cd2814",
+    "python-related.log": "7541eb1a30f67dc1b9f0bb1e7532366034b12d713f130f49def35de3ff977d63",
+    "node-review.log": "250d818e7ee0f290dc78aa4c55060636ae667ab96f43153cd71a5d32ba2029c8",
+    "node-final.log": "da8f95fb2b63980be9c7cb75b387ce8d165f6c7e52a703d3c953a63fa54c01dc",
+    "fixture.log": "01a31843b2a75e431e20ccda3b32ad7adeabfe33c3512ecfc6c67733ad4bae45"
+  },
+  "external_calls_by_native": 0,
+  "actual_credentials_read": false,
+  "new_ddl_review_only": 0,
+  "operator_pending": [
+    "XASE calendar evidence",
+    "Ubuntu independent QA",
+    "ActualChrome/native200percent visual acceptance",
+    "Guarded deployment/activepolicy/limited expanded cycle"
+  ],
+  "production_deployed": false,
+  "release_ready": false,
+  "economic_success_verified": false
+}

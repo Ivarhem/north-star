@@ -1,0 +1,21 @@
+test_actual_cli_automatically_produces_paper_without_observe_command (tests_terminal.test_autonomy.Autonomy.test_actual_cli_automatically_produces_paper_without_observe_command) ... ok
+test_all_three_commit_interruptions_recover_in_next_cycle (tests_terminal.test_autonomy.Autonomy.test_all_three_commit_interruptions_recover_in_next_cycle) ... ok
+test_automatic_first_wait_next_completion_and_reexecution (tests_terminal.test_autonomy.Autonomy.test_automatic_first_wait_next_completion_and_reexecution) ... ok
+test_bounded_review_and_query_projection (tests_terminal.test_autonomy.Autonomy.test_bounded_review_and_query_projection) ... ok
+test_calendar_missing_tampered_future_and_identity_only_block_prices (tests_terminal.test_autonomy.Autonomy.test_calendar_missing_tampered_future_and_identity_only_block_prices) ... ok
+test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity (tests_terminal.test_autonomy.Autonomy.test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity) ... ok
+test_calendar_self_rehashed_forgery_is_not_a_registered_receipt (tests_terminal.test_autonomy.Autonomy.test_calendar_self_rehashed_forgery_is_not_a_registered_receipt) ... ok
+test_cost_fixed_and_revision_holds_with_last_valid_result (tests_terminal.test_autonomy.Autonomy.test_cost_fixed_and_revision_holds_with_last_valid_result) ... ok
+test_first_observation_uses_bar_end_not_ingestion_order_and_keeps_history (tests_terminal.test_autonomy.Autonomy.test_first_observation_uses_bar_end_not_ingestion_order_and_keeps_history) ... ok
+test_future_unfinished_or_already_known_bars_never_mature_and_entry_collection_checked (tests_terminal.test_autonomy.Autonomy.test_future_unfinished_or_already_known_bars_never_mature_and_entry_collection_checked) ... ok
+test_missing_cost_zero_and_failed_latest_preserve_previous_result (tests_terminal.test_autonomy.Autonomy.test_missing_cost_zero_and_failed_latest_preserve_previous_result) ... ok
+test_missing_delay_eod_positive_intraday_rejected_and_original_times (tests_terminal.test_autonomy.Autonomy.test_missing_delay_eod_positive_intraday_rejected_and_original_times) ... ok
+test_no_manual_verified_flag_in_production (tests_terminal.test_autonomy.Autonomy.test_no_manual_verified_flag_in_production) ... ok
+test_normal_zero_is_not_missing_data_or_waiting (tests_terminal.test_autonomy.Autonomy.test_normal_zero_is_not_missing_data_or_waiting) ... ok
+test_provider_1500_never_overrides_1530_or_grace (tests_terminal.test_autonomy.Autonomy.test_provider_1500_never_overrides_1530_or_grace) ... ok
+test_stale_out_of_range_collection_contradiction_and_hash_forgery (tests_terminal.test_autonomy.Autonomy.test_stale_out_of_range_collection_contradiction_and_hash_forgery) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 4.455s
+
+OK

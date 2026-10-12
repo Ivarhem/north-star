@@ -1,0 +1,21 @@
+test_bad_shape_ownership_days_and_prices (tests_terminal.test_kis_prices.KISPrices.test_bad_shape_ownership_days_and_prices) ... ok
+test_date_intraday_policy_raw_precision_and_basis_forgery_fail_closed (tests_terminal.test_kis_prices.KISPrices.test_date_intraday_policy_raw_precision_and_basis_forgery_fail_closed) ... ok
+test_forged_normalization_not_a_pass_boolean (tests_terminal.test_kis_prices.KISPrices.test_forged_normalization_not_a_pass_boolean) ... ok
+test_http_and_business_rate_stop_twelve_cross_cycle_independent_news (tests_terminal.test_kis_prices.KISPrices.test_http_and_business_rate_stop_twelve_cross_cycle_independent_news) ... ok
+test_normal_zero_partial_failure_and_last_good (tests_terminal.test_kis_prices.KISPrices.test_normal_zero_partial_failure_and_last_good) ... ok
+test_shipped_examples_require_explicit_us_evidence_then_twelve_symbols_work (tests_terminal.test_kis_prices.KISPrices.test_shipped_examples_require_explicit_us_evidence_then_twelve_symbols_work) ... ok
+test_stale_grace_future_calendar_missing_and_adjusted_basis (tests_terminal.test_kis_prices.KISPrices.test_stale_grace_future_calendar_missing_and_adjusted_basis) ... ok
+test_twenty_bars_both_markets_atomic_reread_readonly_references (tests_terminal.test_kis_prices.KISPrices.test_twenty_bars_both_markets_atomic_reread_readonly_references) ... ok
+test_auth_http_business_failures_no_refresh_and_no_secret_text (tests_terminal.test_kis_transport.KISTransport.test_auth_http_business_failures_no_refresh_and_no_secret_text) ... ok
+test_exact_capabilities_no_account_environment_or_redirects (tests_terminal.test_kis_transport.KISTransport.test_exact_capabilities_no_account_environment_or_redirects) ... ok
+test_explicit_configuration_never_defaults_enabled_or_retries (tests_terminal.test_kis_transport.KISTransport.test_explicit_configuration_never_defaults_enabled_or_retries) ... ok
+test_http_business_rate_and_retry_after_preserved_without_body (tests_terminal.test_kis_transport.KISTransport.test_http_business_rate_and_retry_after_preserved_without_body) ... ok
+test_low_level_transport_also_refuses_other_routes_and_never_reads_error_body (tests_terminal.test_kis_transport.KISTransport.test_low_level_transport_also_refuses_other_routes_and_never_reads_error_body) ... ok
+test_success_quote_echoing_auth_material_is_never_returned (tests_terminal.test_kis_transport.KISTransport.test_success_quote_echoing_auth_material_is_never_returned) ... ok
+test_token_cache_single_issuance_reuse_expiry_lock_and_spacing (tests_terminal.test_kis_transport.KISTransport.test_token_cache_single_issuance_reuse_expiry_lock_and_spacing) ... ok
+test_token_failure_rate_bad_permissions_and_symlink_never_request_again (tests_terminal.test_kis_transport.KISTransport.test_token_failure_rate_bad_permissions_and_symlink_never_request_again) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 4.345s
+
+OK

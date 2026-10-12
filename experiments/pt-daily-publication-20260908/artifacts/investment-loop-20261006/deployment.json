@@ -1,0 +1,32 @@
+{
+  "at": "2026-10-06T14:26:34.156411+00:00",
+  "old_release": "/service/services/paper_trader_releases/terminal-20260918-modular-seeds-01",
+  "new_release": "/service/services/paper_trader_releases/terminal-20261006-investment-loop-01",
+  "host": "ivarhem-XPS-8900",
+  "account": "clawd",
+  "next_cycle": "Wed 2026-10-07 17:10:00 KST",
+  "completed_at": "2026-10-06T14:27:27.226769+00:00",
+  "manifest": {
+    "terminal/fund_loop.py": "62ccac937df7c588217faa11a5a85fe065f338b9887923fe1e2d18f8e0ae64c2",
+    "terminal/fund_model.py": "b78249affec1eaebcf277ec7be935b0516e8fcaa0982bcf30b1b30ec63561e15",
+    "terminal/loop_trial.py": "f25168ff3b5097beaa76c9b309f37c3054a7b4653f7302923bb6e306ce6921ab",
+    "terminal/web.py": "f8f9618002525264c1046ac581c2df51d81d5bc4f137161a7810fb46a7ada287",
+    "terminal/universe_screen.py": "3653965bcb9603ba190bccb3f9fb15ed64962690fdc38af897f48bfdd8c260c6",
+    "terminal/universe_cycle.py": "4b325b6ca33e72a2a3eb253ee966f13ee5bb8789004f03978ad36e58621f2bcc",
+    "terminal/cli.py": "6672258afe90634ef7de7f2397068237dee04a29055757f897c46d23d5e7f3e0",
+    "configs/fund-loop.json": "d5892cf09125c553c71f270f058b731bd7f1e6981ef660e443dc9e164335ff08",
+    "AGENTS.md": "d160dc85e04ece426023ef09f751f5d060d77b481b6cfbf2f0851bcdaec0e31b",
+    "README.md": "bf98aaf742a04b85751eca0d08ec1d2af03b7109b275831dda9815e7e045aa8f",
+    "docs/PRD.md": "ce0df5ce6d84c8bbe6ff1796832c345469687794f705907a572745a96d012bc7",
+    "docs/seed-map.md": "15e6c78bc20648ca6b082b5111acca71b83fb0ad97fca6700735a6e8fed79cf9",
+    "docs/task-specs/2026-10-06-investment-loop.md": "ab501272c25e7f33efeed90d87c149b0f731fabbdabf6c82029426cc04abd775",
+    "tests_terminal/test_fund_loop.py": "2cb10e7950496f60f5fb36181fa808ffb2e2a9476f69469bf2abdb1928955e48",
+    "tests_terminal/test_fund_model.py": "c8af0da27741fc063724c4a32b193209307a991ac9581c71447cd8671922870a",
+    "tests_terminal/test_loop_trial.py": "22f8a67c98d3e18713f24e33932999241165afa9e884c2241928b685cb3ee928",
+    "tests_terminal/test_fund_priority.py": "2b85a6bfd5a46127b9fafe31171fb8ce1111f679c76ed69e6e94baf88a4644b7"
+  },
+  "web": "active",
+  "league": "0",
+  "hook": "paper-trader-paper-league.service",
+  "backup": "/home/clawd/paper-trader-cr018-backup-20261006"
+}

@@ -1,0 +1,19 @@
+{
+  "review_id": "event_flow_review_20260908_01",
+  "verified_at": "2026-09-08T05:23:25.007Z",
+  "status": "passed",
+  "original_seed_and_earlier_packet_unchanged": true,
+  "all_prior_receipts_unchanged": true,
+  "browser_failure_report_unchanged": true,
+  "protected_file_count": 8,
+  "prior_snapshots_preserved_in_full": 2,
+  "import_status": "updated",
+  "replay_status": "unchanged",
+  "correction_accepted_at": "2026-09-08T05:22:49.203Z",
+  "event_date": "2025-09-23",
+  "accepted_digest": "7055193504560118fe03e2c6921e0a1f4edc34095fce5e055531b3834d22ecb2",
+  "import_elapsed_ms": 79.131,
+  "replay_elapsed_ms": 56.45,
+  "import_receipt": "app/data/receipts/272d70d3-ef15-4dbf-852e-212a07646a39.json",
+  "replay_receipt": "app/data/receipts/c2e2e839-619a-4d75-81e2-ec41207b6b21.json"
+}

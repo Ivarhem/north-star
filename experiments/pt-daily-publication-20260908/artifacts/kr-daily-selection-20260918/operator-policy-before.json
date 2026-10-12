@@ -1,0 +1,440 @@
+{
+  "version": "operator-terminal-universe-20260916-adjusted-research-v1",
+  "source_ref": "docs/universe-restoration.md",
+  "article_max_age_seconds": 86400,
+  "price_contracts": {
+    "yahoo_chart": {
+      "version": "operator-yahoo-eod-20260909-v1",
+      "source_ref": "operator-research-policy-20260909.md#eod-policy",
+      "usage": "eod_research",
+      "unit": "price_per_share",
+      "price_basis": "yahoo_chart_close",
+      "confirmation_grace_seconds": 3600,
+      "max_age_seconds": 345600,
+      "allowed_source_prefixes": [
+        "https://query1.finance.yahoo.com/v8/finance/chart/"
+      ],
+      "instruments": {
+        "NVDA": {
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD"
+        },
+        "AMD": {
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD"
+        },
+        "AVGO": {
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD"
+        },
+        "MSFT": {
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD"
+        },
+        "AAPL": {
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD"
+        },
+        "GOOGL": {
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD"
+        },
+        "META": {
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD"
+        },
+        "TSLA": {
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD"
+        },
+        "005930.KS": {
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        },
+        "000660.KS": {
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        },
+        "035420.KS": {
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        },
+        "005380.KS": {
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        }
+      }
+    },
+    "kis_daily": {
+      "version": "kis-daily-date-v1",
+      "source_ref": "docs/kis-quotes.md",
+      "usage": "eod_research",
+      "unit": "price_per_share",
+      "price_basis": "kis_adjusted_close",
+      "confirmation_grace_seconds": 3600,
+      "max_age_seconds": 345600,
+      "allowed_source_prefixes": [
+        "https://openapi.koreainvestment.com:9443/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice?",
+        "https://openapi.koreainvestment.com:9443/uapi/overseas-price/v1/quotations/dailyprice?"
+      ],
+      "instruments": {
+        "NVDA": {
+          "symbol": "NVDA",
+          "provider_symbol": "NVDA",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASNVDA",
+          "identity_source_ref": "operator-receipt:sha256:528e54661dc840e8bd7176b88772c0d0e0c4dec06b9c603b6f1f097fe9df6d44#market=US;symbol=NVDA"
+        },
+        "AMD": {
+          "symbol": "AMD",
+          "provider_symbol": "AMD",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASAMD",
+          "identity_source_ref": "operator-receipt:sha256:0487d215cf4e27c9ea7425a69ef6884d51c09ae95e398feda8015f92e5215541#symbol=AMD"
+        },
+        "AVGO": {
+          "symbol": "AVGO",
+          "provider_symbol": "AVGO",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASAVGO",
+          "identity_source_ref": "operator-receipt:sha256:0487d215cf4e27c9ea7425a69ef6884d51c09ae95e398feda8015f92e5215541#symbol=AVGO"
+        },
+        "MSFT": {
+          "symbol": "MSFT",
+          "provider_symbol": "MSFT",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASMSFT",
+          "identity_source_ref": "operator-receipt:sha256:0487d215cf4e27c9ea7425a69ef6884d51c09ae95e398feda8015f92e5215541#symbol=MSFT"
+        },
+        "AAPL": {
+          "symbol": "AAPL",
+          "provider_symbol": "AAPL",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASAAPL",
+          "identity_source_ref": "operator-receipt:sha256:0487d215cf4e27c9ea7425a69ef6884d51c09ae95e398feda8015f92e5215541#symbol=AAPL"
+        },
+        "GOOGL": {
+          "symbol": "GOOGL",
+          "provider_symbol": "GOOGL",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASGOOGL",
+          "identity_source_ref": "operator-receipt:sha256:0487d215cf4e27c9ea7425a69ef6884d51c09ae95e398feda8015f92e5215541#symbol=GOOGL"
+        },
+        "META": {
+          "symbol": "META",
+          "provider_symbol": "META",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASMETA",
+          "identity_source_ref": "operator-receipt:sha256:0487d215cf4e27c9ea7425a69ef6884d51c09ae95e398feda8015f92e5215541#symbol=META"
+        },
+        "TSLA": {
+          "symbol": "TSLA",
+          "provider_symbol": "TSLA",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASTSLA",
+          "identity_source_ref": "operator-receipt:sha256:0487d215cf4e27c9ea7425a69ef6884d51c09ae95e398feda8015f92e5215541#symbol=TSLA"
+        },
+        "005930.KS": {
+          "symbol": "005930.KS",
+          "provider_symbol": "005930",
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        },
+        "000660.KS": {
+          "symbol": "000660.KS",
+          "provider_symbol": "000660",
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        },
+        "035420.KS": {
+          "symbol": "035420.KS",
+          "provider_symbol": "035420",
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        },
+        "005380.KS": {
+          "symbol": "005380.KS",
+          "provider_symbol": "005380",
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        }
+      }
+    }
+  },
+  "calendars": {},
+  "qualification": {
+    "version": "research-risk-v1",
+    "source_ref": "docs/terminal-policy.md#research-qualification",
+    "minimum_observations": 6,
+    "max_absolute_change_pct": 10,
+    "max_step_volatility_pct": 15,
+    "minimum_mean_volume": 10000
+  },
+  "calendar_rules": {
+    "XKRX": {
+      "provider": "exchange_calendars",
+      "package_version": "4.13.2",
+      "version": "community-sessions-rule-xkrx-reviewed-20260915-v2",
+      "calendar_id": "XKRX",
+      "resolved_id": "XKRX",
+      "market": "KR",
+      "timezone": "Asia/Seoul",
+      "source_ref": "https://github.com/gerrymanoim/exchange_calendars",
+      "lookback_days": 180,
+      "lookahead_days": 7,
+      "closed_session_exceptions": [
+        {
+          "date": "2026-06-03",
+          "state": "closed",
+          "source_ref": "https://www.samsungpop.com/ux/kor/customer/notice/notice/noticeViewContent.do?MenuSeqNo=23996",
+          "reason": "전국동시지방선거일 주식시장 휴장; 삼성증권 2026-05-28 공지, 유가증권·코스닥시장 업무규정 제5조 근거",
+          "reviewed_at": "2026-09-15T09:22:01.221986+00:00"
+        },
+        {
+          "date": "2026-07-17",
+          "state": "closed",
+          "source_ref": "https://www.samsungpop.com/ux/kor/customer/notice/notice/noticeViewContent.do?MenuSeqNo=24145",
+          "reason": "제헌절 주식시장 휴장; 삼성증권 2026-07-14 공지, 유가증권·코스닥시장 업무규정 제5조 근거",
+          "reviewed_at": "2026-09-15T09:22:01.221986+00:00"
+        }
+      ]
+    },
+    "NASDAQ": {
+      "provider": "exchange_calendars",
+      "package_version": "4.13.2",
+      "version": "community-sessions-rule-v1",
+      "calendar_id": "NASDAQ",
+      "resolved_id": "XNYS",
+      "market": "US",
+      "timezone": "America/New_York",
+      "source_ref": "https://github.com/gerrymanoim/exchange_calendars",
+      "lookback_days": 180,
+      "lookahead_days": 7
+    },
+    "XASE": {
+      "provider": "exchange_calendars",
+      "package_version": "4.13.2",
+      "version": "community-sessions-rule-v1",
+      "calendar_id": "XASE",
+      "resolved_id": "XNYS",
+      "market": "US",
+      "timezone": "America/New_York",
+      "source_ref": "https://github.com/gerrymanoim/exchange_calendars",
+      "lookback_days": 180,
+      "lookahead_days": 7
+    },
+    "XNYS": {
+      "provider": "exchange_calendars",
+      "package_version": "4.13.2",
+      "version": "community-sessions-rule-v1",
+      "calendar_id": "XNYS",
+      "resolved_id": "XNYS",
+      "market": "US",
+      "timezone": "America/New_York",
+      "source_ref": "https://github.com/gerrymanoim/exchange_calendars",
+      "lookback_days": 180,
+      "lookahead_days": 7
+    }
+  },
+  "paper_policy": {
+    "version": "operator-paper-assumptions-20260909-v1",
+    "source_ref": "operator-research-policy-20260909.md#paper-policy",
+    "entry_assumption": "last_confirmed_close_reference",
+    "round_trip_cost_bps": 20
+  },
+  "news_entities": {
+    "version": "operator-company-name-map-20260909-v1",
+    "source_ref": "operator-research-policy-20260909.md#company-mapping",
+    "companies": [
+      {
+        "symbol": "NVDA",
+        "market": "US",
+        "name": "엔비디아",
+        "aliases": [
+          "NVIDIA"
+        ]
+      },
+      {
+        "symbol": "AMD",
+        "market": "US",
+        "name": "Advanced Micro Devices",
+        "aliases": [
+          "어드밴스드 마이크로 디바이시스"
+        ]
+      },
+      {
+        "symbol": "AVGO",
+        "market": "US",
+        "name": "브로드컴",
+        "aliases": [
+          "Broadcom"
+        ]
+      },
+      {
+        "symbol": "MSFT",
+        "market": "US",
+        "name": "마이크로소프트",
+        "aliases": [
+          "Microsoft"
+        ]
+      },
+      {
+        "symbol": "AAPL",
+        "market": "US",
+        "name": "애플",
+        "aliases": [
+          "Apple Inc"
+        ]
+      },
+      {
+        "symbol": "GOOGL",
+        "market": "US",
+        "name": "구글",
+        "aliases": [
+          "Google",
+          "Alphabet Inc"
+        ]
+      },
+      {
+        "symbol": "META",
+        "market": "US",
+        "name": "메타플랫폼스",
+        "aliases": [
+          "Meta Platforms"
+        ]
+      },
+      {
+        "symbol": "TSLA",
+        "market": "US",
+        "name": "테슬라",
+        "aliases": [
+          "Tesla"
+        ]
+      },
+      {
+        "symbol": "005930.KS",
+        "market": "KR",
+        "name": "삼성전자",
+        "aliases": [
+          "Samsung Electronics"
+        ]
+      },
+      {
+        "symbol": "000660.KS",
+        "market": "KR",
+        "name": "SK하이닉스",
+        "aliases": [
+          "SK hynix",
+          "SK 하이닉스"
+        ]
+      },
+      {
+        "symbol": "035420.KS",
+        "market": "KR",
+        "name": "네이버",
+        "aliases": [
+          "NAVER"
+        ]
+      },
+      {
+        "symbol": "005380.KS",
+        "market": "KR",
+        "name": "현대자동차",
+        "aliases": [
+          "Hyundai Motor",
+          "현대차"
+        ]
+      }
+    ]
+  },
+  "universe": {
+    "version": "universe-screen-v1",
+    "source_ref": "docs/universe-restoration.md",
+    "registry_max_age_seconds": 604800,
+    "daily_rsym_rules": {
+      "NAS": {
+        "mode": "prefix_master",
+        "prefix": "D",
+        "source_ref": "operator-evidence:pt.universe_identity_probe.v1/7c2a1c037c7ab7d2e14b3b9254adc3db50509bee22aa87b16ce9b4aa55e5f734"
+      },
+      "NYS": {
+        "mode": "prefix_master",
+        "prefix": "D",
+        "source_ref": "operator-evidence:pt.universe_identity_probe.v1/7c2a1c037c7ab7d2e14b3b9254adc3db50509bee22aa87b16ce9b4aa55e5f734"
+      },
+      "AMS": {
+        "mode": "prefix_master",
+        "prefix": "D",
+        "source_ref": "operator-evidence:pt.universe_identity_probe.v1/7c2a1c037c7ab7d2e14b3b9254adc3db50509bee22aa87b16ce9b4aa55e5f734"
+      }
+    },
+    "markets": {
+      "KR": {
+        "requests": 200,
+        "seconds": 600,
+        "rotation_fraction": 0.5
+      },
+      "US": {
+        "requests": 200,
+        "seconds": 600,
+        "rotation_fraction": 0.5
+      }
+    }
+  }
+}

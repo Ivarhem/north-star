@@ -1,0 +1,2502 @@
+--- /dev/null
++++ b/scripts/browser_ui_priority.mjs
+@@ -0,0 +1,230 @@
++// Dependency-free Chrome CDP QA. All HTTP requests are fulfilled from synthetic local fixtures.
++import {spawn} from 'node:child_process';
++import {promises as fs} from 'node:fs';
++import path from 'node:path';
++import assert from 'node:assert/strict';
++import {fileURLToPath} from 'node:url';
++
++const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const root = path.resolve(process.argv[3] || project);
++const baseline = process.argv.includes('--baseline');
++const fixtureRoot = path.join(project, '../artifacts/ui-fixture');
++const output = path.resolve(process.argv[2] || path.join(project, '../artifacts/ui-browser'));
++await fs.mkdir(output, {recursive:true});
++const profile = await fs.mkdtemp(path.join(output, 'chrome-profile-'));
++const fixture = JSON.parse(await fs.readFile(path.join(fixtureRoot, 'view.json'), 'utf8'));
++const recommendationFixture = JSON.parse(await fs.readFile(path.join(fixtureRoot, 'recommendations.json'), 'utf8'));
++const outcomes = JSON.parse(await fs.readFile(path.join(fixtureRoot, 'outcomes.json'), 'utf8'));
++const worker = JSON.parse(await fs.readFile(path.join(fixtureRoot, 'worker.json'), 'utf8'));
++let packet = structuredClone(fixture), apiFailed = false, emptyOutcomes = false;
++const child = spawn(process.env.EVIDENCE_CHROME || '/Users/ivarhem/Library/Caches/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-mac-arm64/chrome-headless-shell', [
++  '--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check',
++  '--disable-background-networking', '--disable-component-update', '--disable-sync', '--disable-extensions',
++  '--disable-breakpad', '--disable-crash-reporter', '--disable-features=MediaRouter,OptimizationHints',
++  '--host-resolver-rules=MAP * ~NOTFOUND', '--user-data-dir='+profile, '--crash-dumps-dir='+profile, 'about:blank'
++], {stdio:['ignore','ignore','pipe','pipe','pipe']});
++let buffer='', counter=0, session, stderr='';
++const pending = new Map(), errors=[], requests=[], checks=[], diagnostics={};
++child.stderr.on('data', b => {stderr += b.toString().slice(0,2000);});
++function rejectPending(error) { for(const p of pending.values()){clearTimeout(p.timer);p.reject(error);} pending.clear(); }
++child.on('error', rejectPending);
++child.stdio[3].on('error', rejectPending);
++child.on('exit', (code, signal) => rejectPending(new Error(`Chrome exit ${code}/${signal}: ${stderr.slice(0,500)}`)));
++function send(method, params={}, sid=session) {
++  if (child.exitCode !== null || child.signalCode !== null || child.stdio[3].destroyed) return Promise.reject(new Error('Chrome pipe closed: '+stderr.slice(0,500)));
++  return new Promise((resolve,reject) => {
++    const id=++counter, timer=setTimeout(()=>{pending.delete(id);reject(new Error('CDP timeout '+method));},10000);
++    pending.set(id,{resolve,reject,timer}); child.stdio[3].write(JSON.stringify({id,method,params,...(sid?{sessionId:sid}:{})})+'\0');
++  });
++}
++async function fulfill(params) {
++  const url = new URL(params.request.url); requests.push(url.pathname);
++  let body, type='application/json', code=200;
++  if (url.pathname.endsWith('/monitor') || url.pathname.endsWith('/monitor-mobile-live')) { body=await fs.readFile(path.join(root,'static/monitor.html')); type='text/html'; }
++  else if (url.pathname.includes('/static/') && /\.(css|js)$/.test(url.pathname)) {
++    const name=path.basename(url.pathname); body=await fs.readFile(path.join(root,'static',name)); type=name.endsWith('.css')?'text/css':'text/javascript';
++  } else if (url.pathname.endsWith('/api/investment-evidence')) { body=JSON.stringify(packet); if(apiFailed)code=503; }
++  else if (/recommendations\/latest|recommendations_latest\.json/.test(url.pathname)) body=JSON.stringify(recommendationFixture);
++  else if (/evaluation-outcomes|recommendation_evaluation_outcomes/.test(url.pathname)) body=JSON.stringify(emptyOutcomes?{items:[],summary:{}}:outcomes);
++  else if (/worker-status|validation_worker_status/.test(url.pathname)) body=JSON.stringify(worker);
++  else body=JSON.stringify({items:[],status:'not_run',summary:{},fixture_notice:'synthetic absent upstream'});
++  if (params.request.method !== 'GET') { code=403; body='Synthetic harness rejects mutations'; errors.push('Mutation attempted: '+params.request.method+' '+url.pathname); }
++  await send('Fetch.fulfillRequest',{requestId:params.requestId,responseCode:code,responseHeaders:[{name:'Content-Type',value:type}],body:Buffer.from(body).toString('base64')});
++}
++child.stdio[4].on('data', b => {
++  buffer += b.toString(); let pos;
++  while((pos=buffer.indexOf('\0'))>=0) {
++    const raw=buffer.slice(0,pos); buffer=buffer.slice(pos+1); if(!raw)continue;
++    const msg=JSON.parse(raw);
++    if(msg.id) { const p=pending.get(msg.id);if(p){clearTimeout(p.timer);pending.delete(msg.id);msg.error?p.reject(new Error(JSON.stringify(msg.error))):p.resolve(msg.result);} }
++    else if(msg.method==='Fetch.requestPaused') fulfill(msg.params).catch(error=>errors.push(error.message));
++    else if(msg.method==='Runtime.exceptionThrown') errors.push(msg.params.exceptionDetails);
++  }
++});
++async function evaluate(expression) {
++  const value=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
++  if(value.exceptionDetails)throw new Error(JSON.stringify(value.exceptionDetails));return value.result.value;
++}
++// Serialize arguments as JSON; selectors never pass through nested string quoting.
++async function inPage(fn, ...args) {
++  return evaluate(`(${fn.toString()})(${args.map(a=>JSON.stringify(a)).join(',')})`);
++}
++async function check(name, action) { try {await action(); checks.push({name,status:'pass'});} catch(e){checks.push({name,status:'fail',error:e.message});} }
++async function settleRender() {await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');}
++async function eventually(expression) {
++  for(let i=0;i<40;i++) {await settleRender();if(await evaluate(expression))return;await new Promise(r=>setTimeout(r,50));}
++  assert.fail('Timed out waiting for browser condition: '+expression);
++}
++async function screenshot(name) { const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(path.join(output,name),Buffer.from(shot.data,'base64')); }
++let report;
++const captures=[];
++let scenarioNumber=0;
++async function resetScenario(name, nextPacket=fixture) {
++  packet=structuredClone(nextPacket);apiFailed=false;emptyOutcomes=false;
++  const query='?scenario='+encodeURIComponent(name)+'-'+(++scenarioNumber);
++  await inPage(()=>{window.__previousUIScenario=true;});
++  await send('Page.navigate',{url:'https://ui.test/paper-trader/monitor'+query+'#evidence'});
++  await eventually(`!window.__previousUIScenario && location.search === ${JSON.stringify(query)} && !!document.querySelector('.ie-status')`);
++  await settleRender();
++  const initial=await inPage(()=>({market:document.querySelector('[aria-label="분석 시장"]')?.value,
++    filter:document.querySelector('[aria-label="정확한 티커"]')?.value,
++    cards:document.querySelectorAll('.ie-card').length,
++    selected:[...document.querySelectorAll('[data-today-scope]')].find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.todayScope}));
++  diagnostics['scenario-'+name]=initial;
++  if(!baseline){assert.equal(initial.market,'all');assert.equal(initial.filter,'');assert.equal(initial.selected,'recommendations');}
++}
++async function capture(name) { await settleRender(); await screenshot(name); captures.push(name); }
++async function route(tab) { await evaluate(`switchMonitorTab(${JSON.stringify(tab)}); ensureTabLoaded(${JSON.stringify(tab)})`); await settleRender(); }
++async function scopeTo(scope) {
++  await evaluate(`(()=>{if(window.selectInvestmentEvidenceScope)window.selectInvestmentEvidenceScope(${JSON.stringify(scope)});else [...document.querySelectorAll('.ie-controls button')].find(b=>b.textContent===${JSON.stringify({recommendations:'추천 근거',issues:'시장 이슈',gainers:'급등 관측'}[scope])})?.click();switchMonitorTab('evidence');return window.loadInvestmentEvidence();})()`);
++  await settleRender();
++}
++async function geometry(label,width) {
++  const state=await evaluate(`(()=>{const visible=e=>e.checkVisibility()&&e.getBoundingClientRect().width>0;return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,smallText:[...document.querySelectorAll('.tab-panel.active p,.tab-panel.active li,.tab-panel.active span,.tab-panel.active small')].filter(e=>visible(e)&&e.innerText.trim()&&parseFloat(getComputedStyle(e).fontSize)<13).map(e=>({text:e.innerText.slice(0,80),tag:e.tagName,id:e.id,className:e.className,size:getComputedStyle(e).fontSize,lineHeight:getComputedStyle(e).lineHeight})).slice(0,30)}})()`);
++  diagnostics[label]=state;
++  if(!baseline){assert.ok(state.scrollWidth<=width,`${label}: overflow ${state.scrollWidth}>${width}`);assert.equal(state.smallText.length,0,`${label}: supporting text below 13px`);}
++}
++try {
++  const version=await send('Browser.getVersion',{},null);
++  const target=await send('Target.createTarget',{url:'about:blank'},null);
++  session=(await send('Target.attachToTarget',{targetId:target.targetId,flatten:true},null)).sessionId;
++  await send('Page.enable');await send('Runtime.enable');await send('Fetch.enable',{patterns:[{urlPattern:'*'}]});
++  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
++  await send('Page.navigate',{url:'https://ui.test/paper-trader/monitor#evidence'});
++  await eventually('document.querySelectorAll(".ie-card").length >= 2');
++  await check('UI-01 four visible main destinations, three scopes',async()=>{
++    if(baseline)return;
++    const buttons=await evaluate(`[...document.querySelectorAll('[data-main-group]')].map(b=>({label:b.innerText,visible:b.checkVisibility(),left:b.getBoundingClientRect().left,right:b.getBoundingClientRect().right,width:b.getBoundingClientRect().width,height:b.getBoundingClientRect().height,minHeight:getComputedStyle(b).minHeight,padding:getComputedStyle(b).padding,fontSize:getComputedStyle(b).fontSize,lineHeight:getComputedStyle(b).lineHeight}))`);
++    diagnostics.mainDestinations=buttons;
++    assert.equal(buttons.length,4);assert.ok(buttons.every(b=>b.visible&&b.left>=0&&b.right<=390&&b.height>=44));
++    assert.equal(await evaluate(`document.querySelectorAll('[data-today-scope]').length`),3);
++    assert.equal(await inPage(()=>[...document.querySelectorAll('[data-today-scope], [data-evidence-scope]')].filter(b=>b.checkVisibility()).length),3);
++    const status=await inPage(()=>{const s=document.querySelector('.ie-status');return {paragraphs:[...s.children].filter(n=>n.tagName==='P').length,text:s.innerText,height:s.getBoundingClientRect().height,firstCardTop:document.querySelector('.ie-card').getBoundingClientRect().top};});
++    diagnostics.compactStatus=status;assert.equal(status.paragraphs,1,'Normal state has one summary; original clocks remain in details/cards');
++  });
++  for(const [width,height,label] of [[390,844,'mobile'],[1440,900,'desktop'],[320,844,'narrow']]) {
++    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
++    for(const scope of ['recommendations','issues','gainers']) {
++      await scopeTo(scope);await evaluate('window.scrollTo(0,0)');
++      await check(`UI-03/04/05 ${label} ${scope}`,()=>geometry(`${label}-${scope}`,width));
++      await capture(`${label}-${scope}-top.png`);
++      await evaluate('document.querySelector(".ie-card").scrollIntoView()');await capture(`${label}-${scope}-card.png`);
++    }
++    for(const tab of ['overview','validation','org']) {
++      await route(tab);await evaluate('window.scrollTo(0,0)');
++      await check(`UI-03/04/05 ${label} ${tab}`,()=>geometry(`${label}-${tab}`,width));await capture(`${label}-${tab}.png`);
++    }
++  }
++  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
++  await scopeTo('recommendations');
++  await check('UI-02/11 exact facts and original times after one disclosure',async()=>{
++    const r=fixture.snapshot.records.find(r=>r.scope==='recommendations');
++    const primary=await evaluate('document.querySelector(".ie-card").innerText');
++    assert.match(primary,/반대·약화 근거/);assert.match(primary,/재검토 조건/);
++    await evaluate('document.querySelector(".ie-evidence-audit > summary").click()');
++    assert.equal(await evaluate('document.querySelector(".ie-evidence-audit").open'),true);
++    const text=await evaluate('document.querySelector(".ie-evidence-audit").innerText');
++    for(const observation of r.technical_observations)assert.ok(text.includes(observation.period_and_basis));
++    assert.ok(text.includes(r.analysis_generated_at));
++    await evaluate('document.querySelector(".ie-provenance > summary").click()');
++    assert.equal(await evaluate('document.querySelector(".ie-source").checkVisibility()'),true);
++    for(const sid of r.source_ids)assert.ok((await evaluate('document.querySelector(".ie-provenance").innerText')).includes(fixture.snapshot.sources.find(s=>s.id===sid).title));
++    await capture('mobile-expanded.png');
++  });
++  await check('UI-06 native keyboard disclosure preserves focus and hides closed descendants',async()=>{
++    await scopeTo('recommendations');await send('Page.bringToFront');
++    await evaluate(`(()=>{const s=document.querySelector('.ie-provenance > summary');s.focus();window.__summary=s;})()`);
++    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',...(type==='keyDown'?{text:'\r'}:{}),windowsVirtualKeyCode:13});
++    await eventually('window.__summary.parentElement.open');
++    assert.equal(await evaluate('document.activeElement === window.__summary'),true);
++    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',...(type==='keyDown'?{text:'\r'}:{}),windowsVirtualKeyCode:13});
++    await eventually('!window.__summary.parentElement.open');
++    assert.equal(await evaluate('document.querySelector(".ie-source").checkVisibility()'),false);
++    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
++    assert.equal(await evaluate('!!document.activeElement.closest(".ie-source")'),false);
++    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Tab',code:'Tab',modifiers:8,windowsVirtualKeyCode:9});
++    assert.equal(await evaluate('document.activeElement === window.__summary'),true);
++    const outline=await evaluate('getComputedStyle(document.activeElement).outlineWidth');assert.notEqual(outline,'0px');
++  });
++  await check('UI-07 measured text/background contrast',async()=>{
++    const ratios=await evaluate(`(()=>{const lum=c=>c.match(/[\\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);return ['.ie-title','.ie-kind','.ie-time','.ie-caution','.ie-interpretation p'].map(s=>{const e=document.querySelector(s);let p=e;while(p&&getComputedStyle(p).backgroundColor==='rgba(0, 0, 0, 0)')p=p.parentElement;const a=lum(getComputedStyle(e).color),b=lum(getComputedStyle(p).backgroundColor);return {selector:s,foreground:getComputedStyle(e).color,background:getComputedStyle(p).backgroundColor,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}})})()`);
++    diagnostics.contrast=ratios;assert.ok(ratios.every(x=>x.ratio>=4.5));
++  });
++  if(!baseline) {
++    await check('UI-11 related analysis return restores market and scope',async()=>{
++      await resetScenario('related-return');
++      await evaluate(`(()=>{const s=document.querySelector('[aria-label="분석 시장"]');s.value='KR';s.dispatchEvent(new Event('change'));})()`);
++      await inPage(()=>{const input=document.querySelector('[aria-label="정확한 티커"]');input.value='005930.KS';input.dispatchEvent(new Event('change'));});
++      const count=await evaluate('document.querySelectorAll(".ie-card").length');
++      await evaluate(`[...document.querySelectorAll('.ie-card button')].find(b=>b.textContent.startsWith('연관 이슈')).click()`);
++      await evaluate(`[...document.querySelectorAll('.ie-controls button')].find(b=>b.textContent==='이전 분석 목록으로 돌아가기').click()`);
++      assert.equal(await inPage(selector=>document.querySelector(selector).value, '[aria-label="분석 시장"]'),'KR');
++      assert.equal(await inPage(selector=>document.querySelector(selector).value, '[aria-label="정확한 티커"]'),'005930.KS');
++      assert.equal(await inPage(()=>document.querySelector('[data-today-scope="recommendations"]').getAttribute('aria-pressed')),'true');
++      assert.equal(await evaluate('document.querySelectorAll(".ie-card").length'),count);
++      await evaluate(`(()=>{const s=document.querySelector('[aria-label="분석 시장"]');s.value='all';s.dispatchEvent(new Event('change'));})()`);
++    });
++    await check('UI-13 every original destination remains reachable',async()=>{
++      const tabs=['overview','evidence','portfolio','funds','fund-inventory','validation','org','symbols','details'];
++      for(const tab of tabs){await evaluate(`window.monitorNavigation.go(${JSON.stringify(tab)})`);assert.equal(await evaluate(`document.querySelector('[data-tab-panel="${tab}"]').checkVisibility()`),true);}
++      const details=['fund-trades','validation-raw','strategy-raw','research-raw','org-raw','universe','disclosures','walkforward','backtests'];
++      for(const d of details){await evaluate(`window.monitorNavigation.go('details',${JSON.stringify(d)})`);assert.equal(await evaluate(`document.querySelector('[data-detail-tab-panel="${d}"]').checkVisibility()`),true);}
++    });
++    await check('UI-08 empty performance is one message with optional metrics',async()=>{
++      await resetScenario('empty-performance');
++      emptyOutcomes=true;await evaluate(`switchMonitorTab('validation');ensureTabLoaded('validation',true)`);
++      assert.equal(await evaluate('document.querySelector("#validation-observation-details").open'),false);
++      assert.match(await evaluate('document.querySelector("#validation-daily-summary").innerText'),/0%를 뜻하지/);await capture('empty-performance.png');emptyOutcomes=false;
++    });
++    await check('UI-08 normal confirmed zero is explicit',async()=>{
++      packet=structuredClone(fixture);packet.snapshot.records=packet.snapshot.records.filter(r=>r.scope!=='recommendations');
++      delete packet.scope_snapshots;delete packet.scope_publications;
++      packet.status.state='updated';packet.status.current_usable=true;packet.status.coverage.recommendations={state:'empty',current_usable:true,inputs:{}};
++      await resetScenario('confirmed-zero',packet);
++      assert.match(await evaluate('document.querySelector("#investment-evidence-content").innerText'),/조건을 충족한 추천 없음/);assert.equal(await evaluate('document.querySelectorAll(".ie-card").length'),0);await capture('confirmed-zero.png');
++    });
++  }
++  await check('UI-09/10 failed latest preserves prior original analysis',async()=>{
++    packet=structuredClone(fixture);packet.status.state='failed';packet.status.current_usable=false;
++    await resetScenario('failed-retained',packet);assert.equal(await evaluate('document.querySelectorAll(".ie-card").length'),2);apiFailed=true;
++    await evaluate('window.loadInvestmentEvidence(true)');assert.match(await evaluate('document.querySelector("#investment-evidence-content").innerText'),/조회 실패/);
++    assert.equal(await evaluate('document.querySelectorAll(".ie-card").length'),2);await capture('failed-retained.png');apiFailed=false;
++  });
++  // 200% browser zoom equivalent: halve CSS viewport and double device scale.
++  await resetScenario('zoom');
++  await send('Emulation.setDeviceMetricsOverride',{width:360,height:450,deviceScaleFactor:2,mobile:false});
++  await scopeTo('gainers');await check('UI-05 200 percent CSS viewport',()=>geometry('zoom-200',360));await capture('zoom-200.png');
++  report={status:checks.some(c=>c.status==='fail')||errors.length?'failed':'passed',baseline,browser:version.product,checks,diagnostics,captures,
++    source_root:root,fixture_manifest:JSON.parse(await fs.readFile(path.join(fixtureRoot,'manifest.json'),'utf8')),
++    intercepted_requests:requests.length,requests,external_requests_sent:0,synthetic_only:true,monitor_exceptions:errors,
++    limitation:'Synthetic CDP responses only. Real operating login, Python 3.12 and actual browser toolbar zoom remain operator validation.'};
++} catch(e) {report={status:'not_verified',baseline,error:e.message,checks,diagnostics,captures,stderr:stderr.slice(0,2000)};}
++finally {
++  for(const p of pending.values())clearTimeout(p.timer);
++  if (child.exitCode === null && child.signalCode === null && !child.stdio[3].destroyed) try{await send('Browser.close',{},null);}catch{}
++  child.kill('SIGTERM');
++  await new Promise(resolve=>{if(child.exitCode!==null||child.signalCode!==null)resolve();else{child.once('exit',resolve);setTimeout(()=>{child.kill('SIGKILL');resolve();},1500);}});
++  await fs.rm(profile,{recursive:true,force:true});
++}
++await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));
++console.log(JSON.stringify(report,null,2));if(report.status!=='passed')process.exitCode=1;
+--- a/scripts/check_monitor_ui_contract.py
++++ b/scripts/check_monitor_ui_contract.py
+@@ -35,6 +35,7 @@
+     def __init__(self):
+         super().__init__()
+         self.scripts = []
++        self.links = []
+         self.inert_depth = 0
+ 
+     def handle_starttag(self, tag, attrs):
+@@ -42,6 +43,8 @@
+             self.inert_depth += 1
+         if tag == 'script' and not self.inert_depth:
+             self.scripts.append(dict(attrs))
++        if tag == 'link' and not self.inert_depth:
++            self.links.append(dict(attrs))
+ 
+     def handle_endtag(self, tag):
+         if tag in {'template', 'noscript'}:
+@@ -59,6 +62,26 @@
+     token = monitor_cache_token(js_bytes)
+     require(attrs.get('src') == f'./static/monitor.js?v={token}', f'{label} monitor.js URL/cache token must match the current JavaScript bytes ({token})')
+     return token
++
++
++def check_readability_assets(html: str, label: str) -> None:
++    parser = ScriptLoads()
++    parser.feed(html)
++    for asset in ('style.css', 'investment-evidence.css', 'monitor-readability.css', 'monitor-navigation.js'):
++        is_script = asset.endswith('.js')
++        attr = 'src' if is_script else 'href'
++        tags = parser.scripts if is_script else parser.links
++        loads = [a for a in tags if re.search(r'(?:^|/)' + re.escape(asset) + r'(?:[?#]|$)', a.get(attr) or '')]
++        require(len(loads) == 1, f'{label} must load exactly one active {asset}')
++        attrs = loads[0]
++        require(attrs.get(attr) == './static/' + asset + '?v=' + monitor_cache_token((ROOT / 'static' / asset).read_bytes()), f'{label} must load current bytes of {asset}')
++        if is_script:
++            require(attrs.get('type', '').lower() in {'', 'text/javascript', 'application/javascript'}, f'{label} executable navigation required')
++            require(not {'async', 'defer', 'nomodule'}.intersection(attrs), f'{label} ordered navigation required')
++            order = [a.get('src', '').split('?')[0] for a in parser.scripts]
++            require(order.index('./static/monitor-navigation.js') > order.index('./static/investment-evidence.js') > order.index('./static/monitor.js'), f'{label} presentation dependencies must load in order')
++        else:
++            require(attrs.get('rel') == 'stylesheet', f'{label} {asset} must be a stylesheet')
+ 
+ 
+ def fail(message: str) -> None:
+@@ -401,9 +424,10 @@
+         script_match = re.search(r"monitor\.js\?v=([A-Za-z0-9_-]+)", html)
+         require(style_match is not None, f"{path.name} must load style.css with a cache token")
+         require(script_match is not None, f"{path.name} must load monitor.js with a cache token")
+-        require(style_match.group(1) == "20260810portfolioDecision1", f"{path.name} must load the portfolio decision style.css cache token")
++        check_readability_assets(html, path.name)
+         check_monitor_script_loading(html, MONITOR_JS.read_bytes(), path.name)
+-        require('id="investment-evidence-content"' in html and 'investment-evidence.js?v=20260908' in html, f"{path.name} must load the shared evidence view")
++        evidence_hash = hashlib.sha256((ROOT / 'static/investment-evidence.js').read_bytes()).hexdigest()[:16]
++        require('id="investment-evidence-content"' in html and f'investment-evidence.js?v=sha256-{evidence_hash}' in html, f"{path.name} must load the current shared evidence view")
+         asset_versions.append((path.name, style_match.group(1), script_match.group(1)))
+         tabs = re.findall(r'data-tab="([^"]+)"', html)
+         panels = re.findall(r'data-tab-panel="([^"]+)"', html)
+--- /dev/null
++++ b/scripts/ui_priority_fixture.py
+@@ -0,0 +1,64 @@
++"""Schema-valid synthetic UI inputs, processed by the real evidence producer. Offline only."""
++import argparse
++import copy
++import hashlib
++import json
++from pathlib import Path
++import sys
++import tempfile
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
++from test_investment_evidence import sample_inputs, AT
++from tools.agents.lib.investment_evidence import run, read_view
++
++parser = argparse.ArgumentParser(description=__doc__)
++parser.add_argument('--output', type=Path, default=ROOT.parent / 'artifacts/ui-fixture')
++args = parser.parse_args()
++args.output.mkdir(parents=True, exist_ok=True)
++inputs = sample_inputs()
++long_name = '합성 반도체 공급망 재편과 장기 투자 확대에 따른 수익성 검증이 필요한 기업'
++inputs['recommendations']['items'][0]['name'] = long_name
++other = copy.deepcopy(inputs['recommendations']['items'][0])
++other.update(symbol='SYNTH-LONG.CLASS-A', market='US', name=long_name + ' 미국',
++             recommendation_history_id=43, analysis_price=123456789.123456,
++             analysis_price_date='2026-09-08T11:00:00+00:00')
++other['technical_risk_context'].update(cmf20=-0.123456, mfi14=89.125)
++inputs['recommendations']['items'].append(other)
++for key in ('issues','news'):
++    row = inputs[key]['issues'][0]
++    row['label'] += ' · ' + long_name + '의 수요 둔화 가능성과 반대 관측'
++    row['sources'].append(dict(row['sources'][0], source_id='synthetic-news-2',
++        title='합성 장기 수요 자료 · 직접적인 상승 원인으로 확인되지 않은 다른 발표',
++        url='https://example.invalid/synthetic/' + 'long-source-reference-' * 12,
++        published_at='2026-09-08T09:31:02.123456+00:00'))
++    row['mentioned_symbols'] = ['005930.KS', other['symbol']]
++    if key == 'issues': row['affected_symbols'] = row['mentioned_symbols']
++inputs['gainers']['items'][1].update(symbol=other['symbol'], name=long_name + ' 미국', price=123456789.123456)
++with tempfile.TemporaryDirectory(dir=args.output) as folder:
++    db = Path(folder) / 'synthetic.sqlite3'
++    receipt = run(db, lambda: inputs, AT)
++    assert 'snapshot_id' in receipt, receipt
++    view = read_view(db, at=AT)
++    if view['snapshot'] is None:
++        view = read_view(db, at=AT, snapshot_id=receipt['snapshot_id'])
++assert receipt['metrics']['model_calls'] == 0
++counts = {scope:sum(r['scope'] == scope for r in view['snapshot']['records']) for scope in ('recommendations','issues','gainers')}
++assert all(count >= 2 for count in counts.values()), counts
++for record in view['snapshot']['records']:
++    assert record['opposing_evidence'] and record['reconsideration']
++outcomes = {'items': [dict(symbol=('005930.KS' if i % 2 == 0 else other['symbol']), name=long_name,
++    trade_date='2026-09-08', run_at='2026-09-08T01:00:00+00:00', status='complete', event='stop_hit' if i % 2 else 'target_hit',
++    entry_close=123456789.123456, event_price=123456700.123456,
++    forward_return_pct=-12.3456 if i % 2 else 15.6789, excess_return_pct=-15.2345,
++    hit=i % 2 == 0, market='KR' if i % 2 == 0 else 'US') for i in range(10)], 'summary': {}}
++payloads = {'view.json':view, 'recommendations.json':inputs['recommendations'], 'outcomes.json':outcomes,
++            'inputs.json':inputs, 'worker.json':{'status':'unknown','worker':{'last_run_at':AT,'cadence_recommendation':'3m'}}}
++hashes = {}
++for name, payload in payloads.items():
++    raw = json.dumps(payload, ensure_ascii=False, indent=2).encode()
++    (args.output / name).write_bytes(raw)
++    hashes[name] = hashlib.sha256(raw).hexdigest()
++(args.output / 'manifest.json').write_text(json.dumps({'synthetic_only':True,'as_of':AT,'counts':counts,
++    'files':hashes,'model_calls':0,'external_calls':0,'producer_receipt':receipt},ensure_ascii=False,indent=2))
++print(json.dumps({'synthetic_only':True,'counts':counts,'model_calls':0}))
+--- /dev/null
++++ b/scripts/update_monitor_assets.py
+@@ -0,0 +1,16 @@
++"""Bind both monitor documents to actual local JS/CSS bytes (no build dependencies)."""
++import hashlib
++from pathlib import Path
++import re
++
++ROOT = Path(__file__).resolve().parents[1] / 'static'
++for name in ('monitor.html', 'monitor-mobile-live.html'):
++    path = ROOT / name
++    content = path.read_text()
++    for asset in ('monitor.js', 'investment-evidence.js', 'monitor-navigation.js',
++                  'style.css', 'investment-evidence.css', 'monitor-readability.css'):
++        digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:16]
++        content, count = re.subn(re.escape(asset) + r'\?v=[A-Za-z0-9_-]+',
++                                 asset + '?v=sha256-' + digest, content)
++        assert count == 1, (name, asset, count)
++    path.write_text(content)
+--- a/static/investment-evidence.js
++++ b/static/investment-evidence.js
+@@ -6,6 +6,7 @@
+   const states = {updated: '오늘 유효 자료 갱신 완료', checked_no_change: '오늘 유효 자료 변경 없음 확인', partial: '부분·과거·시점 미확인 자료', failed: '최근 분석 실패', not_run: '아직 실행하지 않음'};
+   const times = {later_context: '추천 후 수집/발표: 사후 맥락', unknown_time: '시점 미확인: 사전 성과 사용 불가', post_move_observation: '상승 후 관측: 예측 성과 아님', available_before_recommendation_not_performance_proof: '추천 전 관측 가능: 성과 입증 아님'};
+   let data = null, scope = 'recommendations', filter = '', focus = '', loading = false;
++  let market = 'all', back = null;
+   const el = (tag, value, cls) => { const node = document.createElement(tag); if (value != null) node.textContent = String(value); if (cls) node.className = cls; return node; };
+   const append = (parent, tag, value, cls) => { const child = el(tag, value, cls); parent.append(child); return child; };
+   const button = (parent, label, action) => { const b = append(parent, 'button', label); b.type = 'button'; b.addEventListener('click', action); return b; };
+@@ -13,7 +14,7 @@
+   function lines(parent, heading, values) {
+     if (!values?.length) return;
+     append(parent, 'h4', heading);
+-    const list = append(parent, 'ul'); values.forEach(value => append(list, 'li', value));
++    const list = append(parent, 'ul', null, heading === '핵심 관측' ? 'ie-observations' : ''); values.forEach(value => append(list, 'li', value));
+   }
+   function fold(parent, title, cls = '') {
+     const details = append(parent, 'details', null, cls);
+@@ -58,7 +59,7 @@
+       if (finite(r.avg_1d_return_pct)) observations.push(`구성종목 평균 1일 등락 ${r.avg_1d_return_pct}%`);
+       if (finite(r.avg_volume_spike)) observations.push(`구성종목 평균 거래량 ${r.avg_volume_spike}배`);
+     } else {
+-      observations.push(finite(r.price) ? `가격 ${r.price.toLocaleString('ko-KR')}` : '가격 관측값 미제공');
++      observations.push(finite(r.price) ? `가격 ${r.price.toLocaleString('ko-KR', {maximumFractionDigits:20})} ${r.currency || '통화 미확인'}` : '가격 관측값 미제공');
+       if (finite(r.change_pct)) observations.push(`당일 등락 ${r.change_pct}%`);
+       const tech = (r.technical_observations || []).filter(t => finite(t.value));
+       const order = ['mfi14','cmf20','atr14_pct','volume_surge_vs_20d','return_5d_pct','return_20d_pct','near_20d_high_pct','adx14'];
+@@ -91,16 +92,35 @@
+   function render() {
+     const target = document.getElementById('investment-evidence-content');
+     if (!target || !data) return;
++    const active = document.activeElement;
++    const focusLabel = target.contains?.(active) && active?.tagName === 'BUTTON' ? active.textContent : null;
++    const inputFocus = target.contains?.(active) ? active?.getAttribute?.('aria-label') : null;
+     target.replaceChildren();
+-    const status = data.status || {}, packet = data.snapshot;
++    document.querySelectorAll('[data-today-scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.todayScope === scope)));
++    const status = data.status || {}, scoped = !data.selectedSnapshot && data.scope_snapshots?.[scope];
++    const packet = scoped && scoped.id !== data.snapshot?.id ? scoped : data.snapshot;
++    const publication = !data.selectedSnapshot && data.scope_publications?.[scope];
++    const limited = ['partial','failed'].includes(status.state) || status.current_usable !== true || publication?.retained_from_previous_attempt || publication?.current_usable === false || packet?.current_usable === false || Object.values(status.coverage || packet?.coverage || {}).some(v => !['available','empty'].includes(v.state) || v.current_usable === false || v.source_errors?.length);
+     const top = append(target, 'div', null, 'ie-status'); top.setAttribute('role', 'status');
+     append(top, 'strong', states[status.state] || '상태 미확인');
+     append(top, 'p', `현재 자료 ${status.current_usable === true ? '유효' : '유효성 확인 필요'} · ${packet?.complete ? '생성 당시 전체 완료본 보존' : '부분 분석/결과 없음'}`);
+-    append(top, 'p', `마지막 유효 성공 ${shortTime(status.last_successful_at)}`, 'ie-time');
++    if (limited) append(top, 'p', `마지막 유효 성공 ${shortTime(status.last_successful_at)}`, 'ie-time');
+     if (['partial','failed'].includes(status.state)) append(top, 'p', packet?.complete ? '최근 자료는 불완전합니다. 이전 전체 완료본을 보존해 표시하며 최신 부분 결과는 별도로 볼 수 있습니다.' : '현재 부분 분석 또는 결과 없음 상태입니다. 전체 완료 결과가 아닙니다.', 'ie-caution');
+     const coverageLabels = {available:'유효',empty:'유효한 빈 결과',partial:'자료 유효성 미충족',unavailable:'입력 미확보/불완전'};
+-    append(top, 'p', Object.entries(status.coverage || packet?.coverage || {}).map(([key,v]) => `${labels[key]}: ${coverageLabels[v.state] || '확인 필요'}`).join(' · '));
++    const coverageSummary = Object.entries(status.coverage || packet?.coverage || {}).map(([key,v]) => `${labels[key]}: ${coverageLabels[v.state] || '확인 필요'}`).join(' · ');
++    if (limited) append(top, 'p', coverageSummary);
++    if (!data.selectedSnapshot && data.scope_publications?.[scope]) {
++      const p = data.scope_publications[scope];
++      if (limited) append(top, 'p', `${labels[scope]} 분석 ${shortTime(p.analysis_generated_at)} · 현재 ${p.current_usable ? '유효' : '유효성 확인 필요'}`, 'ie-time');
++      if (p.retained_from_previous_attempt) append(top, 'p', '이 범주는 이전 유효 결과입니다. 다른 범주의 새 결과와 같은 실행으로 보지 않습니다.', 'ie-caution');
++    }
+     const banner = fold(top, '처리량·자료 상태·원본 시각', 'ie-status-audit');
++    append(banner, 'p', coverageSummary);
++    append(banner, 'p', `마지막 유효 성공 ${shortTime(status.last_successful_at)}`, 'ie-time');
++    if (!data.selectedSnapshot && data.scope_publications?.[scope]) {
++      const p = data.scope_publications[scope];
++      append(banner, 'p', `${labels[scope]} generation ${p.snapshot_id} · 실행 ${p.run_id || '미확인'} · 게시 ${p.published_at} · 분석 ${p.analysis_generated_at}`);
++    }
+     append(banner, 'strong', states[status.state] || status.state);
+     append(banner, 'p', `최근 시도 ${status.attempted_at || '없음'} · 마지막 실제 유효 성공 ${status.last_successful_at || '없음'}`);
+     append(banner, 'p', `자료 처리: ${status.processing_state || status.state} · 오늘 사용 가능: ${status.current_usable === true ? '예' : '아니오 / 확인 필요'}`);
+@@ -116,9 +136,19 @@
+       if (value.source_errors?.length) append(banner, 'p', `상충 출처 해석 보류: ${value.source_errors.join(', ')}`, 'ie-warning');
+     }
+     const controls = append(target, 'div', null, 'ie-controls');
++    const canonicalScopes = document.querySelectorAll('[data-today-scope]');
+     for (const [key, label] of Object.entries(labels)) {
+       const b = button(controls, label, () => { scope = key; focus = ''; render(); }); b.setAttribute('aria-pressed', String(scope === key));
+-    }
++      // Retain old programmatic shortcuts; only one visible/keyboard scope control.
++      b.dataset.evidenceScope = key;
++      b.hidden = canonicalScopes.length === 3;
++    }
++    if (back) button(controls, '이전 분석 목록으로 돌아가기', () => { ({scope, filter, focus, market} = back); back = null; render(); });
++    const marketLabel = append(controls, 'label', '명시된 시장 ');
++    const marketSelect = append(marketLabel, 'select'); marketSelect.setAttribute('aria-label', '분석 시장');
++    for (const [value, label] of [['all','전체 시장'],['KR','한국'],['US','미국'],['unknown','시장 미확인']]) { const option = append(marketSelect, 'option', label); option.value = value; }
++    marketSelect.value = market;
++    marketSelect.addEventListener('change', () => { market = marketSelect.value; focus = ''; render(); });
+     const inputLabel = append(controls, 'label', '정확한 티커 ');
+     const input = append(inputLabel, 'input'); input.value = filter; input.placeholder = '예: 005930.KS'; input.setAttribute('aria-label', '정확한 티커');
+     input.addEventListener('change', () => { filter = input.value.trim().toUpperCase(); focus = ''; render(); });
+@@ -135,8 +165,13 @@
+     append(target, 'p', '현재 자료를 바탕으로 한 관측·해석입니다. 뒤늦게 알려진 사실과 급등 설명은 추천 당시 근거 또는 예측 성과로 사용하지 않습니다.', 'ie-warning');
+     const all = packet.records || [];
+     const relatedIssues = new Set(all.filter(r => r.symbol === filter).flatMap(r => (r.issue_links || []).map(l => l.issue_id)));
+-    const rows = all.filter(r => r.scope === scope && (!filter || r.symbol === filter || relatedIssues.has(r.id)) && (!focus || r.id === focus));
+-    if (!rows.length) append(target, 'p', '이 범위/필터에 표시할 관측이 없습니다. 위 입력 확보 상태와 구분하여 확인하세요.');
++    const rows = all.filter(r => r.scope === scope && (market === 'all' || (r.market || r.source_time?.market || 'unknown') === market) && (!filter || r.symbol === filter || relatedIssues.has(r.id)) && (!focus || r.id === focus));
++    if (!rows.length) {
++      const validity = data.scope_publications?.[scope]?.current_validity || coverage[scope];
++      append(target, 'p', !filter && !focus && market === 'all' && validity?.state === 'empty' && validity?.current_usable === true
++        ? `${scope === 'recommendations' ? '조건을 충족한 추천 없음 · ' : ''}${labels[scope]}: 정상 분석 완료 · 0건 (유효한 빈 결과)`
++        : '이 범위/필터에 표시할 관측이 없습니다. 위 입력 확보 상태와 구분하여 확인하세요.');
++    }
+     for (const r of rows) {
+       const shell = append(target, 'article', null, 'ie-card'); shell.dataset.evidenceId = r.id;
+       const corrections = (data.corrections || []).filter(c => c.target_id === r.id || r.source_ids.includes(c.target_id));
+@@ -147,6 +182,10 @@
+       if (r.scope === 'recommendations') lines(card, '기존 gate/제외 사유', r.gate_reasons?.length ? r.gate_reasons : ['gate/제외 사유 입력 미제공']);
+       append(card, 'p', `${labels[r.scope]} · 개정 ${r.revision} · 자료 기준 ${r.as_of || '미확인'}`);
+       append(card, 'p', `최초 관측 ${r.first_seen_at} · 수락 ${r.accepted_at} · 분석 ${r.analysis_generated_at}`, 'ie-meta');
++      if (r.source_time) {
++        const t = r.source_time;
++        append(card, 'p', `자료 종류 ${t.source_kind} · 시장 ${t.market || '미확인'} · 거래일 ${t.trading_date || '미확인'} · 원본 ${t.provider_value || '미확인'} (${t.precision}) · 수집 ${t.fetched_at || '미확인'}`, 'ie-meta');
++      }
+       if (r.upstream_id) append(card, 'p', `원본 사건 ID ${r.upstream_id} · 원본 개정 ${r.upstream_revision || '미제공'}`, 'ie-meta');
+       if (r.recommended_at) append(card, 'p', `원본 추천 시각 ${r.recommended_at} · 기존 판정 ${r.action || '미제공'} · 승인 가능 ${r.trade_eligible === true ? 'upstream true (실주문 권한 아님)' : '아니오/미확인'}`);
+       if (r.original_rationale) {
+@@ -161,11 +200,11 @@
+       const links = append(shell, 'div', null, 'ie-controls');
+       for (const link of r.issue_links || []) {
+         const issue = all.find(x => x.id === link.issue_id);
+-        button(links, `연관 이슈: ${issue?.label || link.issue_id}`, () => { scope = 'issues'; focus = link.issue_id; filter = ''; render(); });
++        button(links, `연관 이슈: ${issue?.label || link.issue_id}`, () => { back = {scope, filter, focus, market}; scope = 'issues'; focus = link.issue_id; filter = ''; market = 'all'; render(); });
+         append(card, 'p', `기업 연결 근거: ${link.basis.map(b => `${b.symbol} / upstream ${b.basis}`).join(', ')} (연관, 인과 미확인)`);
+       }
+       if (r.scope === 'issues') {
+-        for (const linked of all.filter(x => x.issue_links?.some(l => l.issue_id === r.id))) button(links, `${labels[linked.scope]} ${linked.symbol}`, () => { scope = linked.scope; filter = linked.symbol; focus = ''; render(); });
++        for (const linked of all.filter(x => x.issue_links?.some(l => l.issue_id === r.id))) button(links, `${labels[linked.scope]} ${linked.symbol}`, () => { back = {scope, filter, focus, market}; scope = linked.scope; filter = linked.symbol; focus = ''; market = 'all'; render(); });
+         append(card, 'p', `원본 기업 관계: ${(r.relations || []).map(b => `${b.symbol} (${b.basis})`).join(', ') || '미제공'}`);
+       }
+       if (r.scope === 'recommendations') button(links, r.record_kind === 'research_watch' ? '현재 연구 관찰 카드로 이동' : '현재 추천 상세로 이동', async () => {
+@@ -197,9 +236,14 @@
+       for (const c of (data.corrections || []).filter(c => c.target_id === r.id || r.source_ids.includes(c.target_id))) append(card, 'p', `정정 기록 ${c.recorded_at} · ${c.author}: ${c.note}`, 'ie-warning');
+       const provenance = (data.provenance || []).filter(p => p.entity_id === r.id);
+       if (provenance.length) { const d = append(card, 'details'); append(d, 'summary', `생산자 실행 이력 (${provenance.length})`); lines(d, '동일 사건의 원본 ID·실행시각', provenance.map(p => `${p.upstream_id || 'ID 없음'} · ${p.producer_run_at || '시각 없음'}`)); }
+-      const raw = fold(card, '감사용 전체 필드 (원본 값·정밀도 유지)', 'ie-raw-audit');
++      const raw = fold(shell, '감사용 전체 필드 (원본 값·정밀도 유지)', 'ie-raw-audit');
+       append(raw, 'pre', JSON.stringify({record:r,sources:packet.sources.filter(s=>r.source_ids.includes(s.id)),corrections,provenance}, null, 2));
+     }
++    if (focusLabel) {
++      const restore = [...(target.querySelectorAll?.('button') || [])].find(b => !b.hidden && b.textContent === focusLabel);
++      (restore || target.querySelector?.('.ie-controls button:not([hidden]), .ie-controls input, .ie-controls select'))?.focus();
++    }
++    if (inputFocus) [...(target.querySelectorAll?.('input, select') || [])].find(n => n.getAttribute('aria-label') === inputFocus)?.focus();
+   }
+   async function load(force = false, snapshot = '') {
+     if (loading || (data && !force)) { if (data) render(); return; }
+@@ -211,9 +255,10 @@
+     } catch (error) {
+       const target = document.getElementById('investment-evidence-content');
+       if (data) render();
+-      if (target) { const warning = el('p', `근거 상태 조회 실패 (${error.message}). ${data ? '이전에 조회한 화면을 보존합니다.' : '결과를 확인하지 못했습니다.'}`, 'ie-warning'); warning.setAttribute('role', 'alert'); target.prepend(warning); }
++      if (target) { const warning = el('p', `근거 상태 조회 실패 (${error.message}). ${data ? '이전에 조회한 화면을 보존합니다.' : '결과를 확인하지 못했습니다.'}`, 'ie-warning'); warning.setAttribute('role', 'alert'); target.prepend(warning); button(warning, '다시 조회', () => load(true)); }
+     } finally { loading = false; }
+   }
++  window.selectInvestmentEvidenceScope = value => { if (!labels[value]) return; scope = value; filter = ''; focus = ''; back = null; render(); };
+   window.loadInvestmentEvidence = load;
+   window.openInvestmentEvidence = sym => { filter = String(sym || '').toUpperCase(); focus = ''; scope = 'recommendations'; if (typeof switchMonitorTab === 'function') switchMonitorTab('evidence'); load(); };
+   document.addEventListener('click', event => { const b = event.target.closest('[data-investment-symbol]'); if (b) window.openInvestmentEvidence(b.dataset.investmentSymbol); });
+--- a/static/monitor-mobile-live.html
++++ b/static/monitor-mobile-live.html
+@@ -3,28 +3,35 @@
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-  <title>Paper Trader Recommendation Console</title>
++  <title>Paper Trader · 분석과 검증</title>
+   <meta name="root-path" content="/paper-trader">
+-  <link rel="stylesheet" href="./static/investment-evidence.css?v=20260908review02">
+-  <link rel="stylesheet" href="./static/style.css?v=20260810portfolioDecision1">
++  <link rel="stylesheet" href="./static/investment-evidence.css?v=sha256-f22831fd0c047509">
++  <link rel="stylesheet" href="./static/style.css?v=sha256-4252d5993f114dd6">
++  <link rel="stylesheet" href="./static/monitor-readability.css?v=sha256-58e071e18ee93c7f">
+ </head>
+ <body>
+-<div class="app-shell monitor-compact ux-redesign ui-cleanup ui-system">
++<div class="app-shell monitor-compact ux-redesign ui-cleanup ui-system ui-readability">
+   <header class="topbar app-header">
+     <div>
+       <p class="eyebrow">Paper Research Console</p>
+       <h1>리서치 대시보드</h1>
+-      <p class="header-subtitle">판단 권한과 차단 사유를 먼저 보고, 위원회·Risk Gate·보조 근거는 펼쳐서 확인합니다.</p>
++      <p class="header-subtitle">추천과 시장 관측을 읽고, 근거와 한계를 확인하세요. 모의 연구용이며 실주문 권한은 없습니다.</p>
+     </div>
+     <div class="topbar-actions title-actions">
+       <a class="button admin-button" href="/paper-trader/users">사용자 관리</a>
+-      <button id="logout-btn" class="secondary logout-compact">Logout</button>
++      <button id="logout-btn" class="secondary logout-compact">로그아웃</button>
+     </div>
+   </header>
+ 
+-  <nav class="monitor-tabs" aria-label="monitor sections">
+-    <button class="monitor-tab active primary-tab" data-tab="overview">추천</button>
+-    <button class="monitor-tab" data-tab="evidence">투자 근거</button>
++  <nav class="main-navigation" aria-label="주 목적지">
++    <button type="button" data-main-group="today" aria-pressed="true">오늘 분석</button>
++    <button type="button" data-main-group="validation" aria-pressed="false">성과 검증</button>
++    <button type="button" data-main-group="paper" aria-pressed="false">모의 운용</button>
++    <button type="button" data-main-group="operations" aria-pressed="false">운영 상태</button>
++  </nav>
++  <nav class="monitor-tabs" aria-label="현재 목적지의 화면">
++    <button class="monitor-tab active primary-tab" data-tab="overview">추천 목록</button>
++    <button class="monitor-tab" data-tab="evidence">분석 근거</button>
+     <button class="monitor-tab" data-tab="portfolio">내 포트폴리오</button>
+     <button class="monitor-tab" data-tab="funds">Fund 엔진</button>
+     <button class="monitor-tab" data-tab="fund-inventory">Fund 자산</button>
+@@ -34,6 +41,13 @@
+     <button class="monitor-tab" data-tab="details">상세</button>
+   </nav>
+ 
++  <nav id="group-detail-links" aria-label="관련 상세 화면"></nav>
++  <nav id="today-scopes" class="today-scopes" aria-label="오늘 분석 영역">
++    <button type="button" data-today-scope="recommendations" aria-pressed="true">추천종목</button>
++    <button type="button" data-today-scope="issues" aria-pressed="false">이슈</button>
++    <button type="button" data-today-scope="gainers" aria-pressed="false">급등주</button>
++  </nav>
++  <p id="screen-load-state" class="screen-load-state" role="status" aria-live="polite"></p>
+   <main class="layout ux-layout">
+     <section class="panel metrics tab-panel ux-primary-panel" data-tab-panel="evidence">
+       <div class="section-header"><h2>투자 근거 · 출처와 변경 이력</h2></div>
+@@ -74,11 +88,13 @@
+     <section class="panel metrics tab-panel ux-primary-panel validation-main-panel" data-tab-panel="validation">
+       <div class="section-header"><div><p class="eyebrow">Outcome Observation</p><h2>추천 사후성과</h2></div><span class="tag">paper / historical</span></div>
+       <p id="validation-daily-summary" class="summary-sentence">일일 추천 성과를 불러오는 중입니다.</p>
++      <details id="validation-observation-details" open><summary>성과 지표·관측 결과 전체 보기</summary>
+       <div id="validation-daily-metrics" class="metric-grid"></div>
+       <section class="nested-panel outcome-grid-panel"><div class="section-header"><div><p class="eyebrow">20-Day Window</p><h2>20일 성과 그리드</h2></div><div class="outcome-window-controls"><button id="outcome-window-prev" class="button secondary" type="button">이전 20일</button><span id="outcome-window-label" class="tag">최근 20일</span><button id="outcome-window-next" class="button secondary" type="button">다음 20일</button></div></div><p id="outcome-grid-summary" class="summary-sentence">20일 단위 성과를 불러오는 중입니다.</p><div id="outcome-grid-metrics" class="metric-grid"></div><div id="outcome-grid-table"></div></section>
+       <section class="nested-panel aftermarket-review-panel"><div class="section-header"><div><p class="eyebrow">20:05 KST Review</p><h2>장마감 리뷰</h2></div><span class="tag">last ready</span></div><p id="aftermarket-review-summary" class="summary-sentence">20시 리뷰를 불러오는 중입니다.</p><div id="aftermarket-review-metrics" class="metric-grid"></div><div id="aftermarket-review-cards" class="audit-card-list compact-list"></div></section>
+       <section class="nested-panel validation-worker-panel"><div class="section-header"><div><p class="eyebrow">Validation Worker</p><h2>사후성과 워커 진행 상태</h2></div><span class="tag">3m batch</span></div><p id="validation-worker-summary" class="summary-sentence">사후성과 워커 상태를 불러오는 중입니다.</p><div id="validation-worker-metrics" class="metric-grid"></div></section>
+       <div id="validation-main-cards" class="audit-card-list"></div>
++      </details>
+     </section>
+ 
+     <section class="panel tab-panel ux-primary-panel org-command-panel" data-tab-panel="org">
+@@ -128,9 +144,10 @@
+     </section>
+   </main>
+ </div>
+-<script src="./static/monitor.js?v=sha256-b00f088427389a90"></script>
+-<script src="./static/investment-evidence.js?v=20260908review02"></script>
++<script src="./static/monitor.js?v=sha256-15ca7a51e16b39c3"></script>
++<script src="./static/investment-evidence.js?v=sha256-ab8a8c47130a590d"></script>
+ <script>(function(){const ROOT=document.querySelector('meta[name="root-path"]')?.content||'';const b=document.getElementById('logout-btn');if(b)b.addEventListener('click',async()=>{await fetch(`${ROOT}/api/auth/logout`,{method:'POST'}).catch(()=>{});location.href=`${ROOT}/login`;});})();</script>
+ <a class="floating-admin-button" href="/paper-trader/users">⚙ 사용자 관리</a>
++<script src="./static/monitor-navigation.js?v=sha256-1b8646f180461d6f"></script>
+ </body>
+ </html>
+--- /dev/null
++++ b/static/monitor-navigation.js
+@@ -0,0 +1,65 @@
++/* Presentation routing only. Existing panels/loaders remain the single owners. */
++(() => {
++  'use strict';
++  const groups = {
++    today: {label: '오늘 분석', target: 'overview', tabs: ['overview', 'evidence', 'symbols'], details: ['disclosures']},
++    validation: {label: '성과 검증', target: 'validation', tabs: ['validation'], details: ['validation-raw', 'strategy-raw', 'walkforward', 'backtests']},
++    paper: {label: '모의 운용', target: 'portfolio', tabs: ['portfolio', 'fund-inventory'], details: ['fund-trades']},
++    operations: {label: '운영 상태', target: 'org', tabs: ['org', 'funds', 'details'], details: ['research-raw', 'org-raw', 'universe']}
++  };
++  const names = {'disclosures':'공시 자료', 'validation-raw':'사후 근거 상세', 'strategy-raw':'전략 관측', walkforward:'워크포워드 검증', backtests:'백테스트', 'fund-trades':'Fund 거래 상세', 'research-raw':'연구 실행', 'org-raw':'조직 실행', universe:'분석 대상 종목'};
++  let current = 'today';
++  const remembered = {};
++  function selectDetail(detail) {
++    if (!names[detail]) return;
++    document.querySelectorAll('.inner-tab').forEach(b => {
++      const selected = b.dataset.detailTab === detail;
++      b.classList.toggle('active', selected); b.setAttribute('aria-pressed', String(selected));
++    });
++    document.querySelectorAll('.detail-tab-panel').forEach(p => p.classList.toggle('active', p.dataset.detailTabPanel === detail));
++    try { localStorage.setItem('paper_trader_detail_tab', detail); } catch (_) {}
++  }
++  function sync(tab, detail) {
++    if (tab === 'details') {
++      detail ||= document.querySelector('.inner-tab.active')?.dataset.detailTab;
++      current = Object.keys(groups).find(k => groups[k].details.includes(detail)) || 'operations';
++    } else current = Object.keys(groups).find(k => groups[k].tabs.includes(tab)) || 'today';
++    remembered[current] = {tab, detail};
++    document.querySelectorAll('[data-main-group]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mainGroup === current)));
++    document.querySelectorAll('.monitor-tab').forEach(b => {
++      b.hidden = !groups[current].tabs.includes(b.dataset.tab);
++      b.setAttribute('aria-pressed', String(b.dataset.tab === tab));
++    });
++    document.querySelectorAll('[data-group-detail]').forEach(b => {
++      b.hidden = !groups[current].details.includes(b.dataset.groupDetail);
++      b.setAttribute('aria-pressed', String(tab === 'details' && b.dataset.groupDetail === detail));
++    });
++    document.getElementById('today-scopes').hidden = current !== 'today';
++    if (document.activeElement?.hidden) document.querySelector(`[data-main-group="${current}"]`)?.focus();
++  }
++  function go(tab, detail) {
++    if (detail) selectDetail(detail);
++    switchMonitorTab(tab);
++    sync(tab, detail);
++  }
++  window.monitorNavigation = {sync, go, selectDetail, groups};
++  const sub = document.getElementById('group-detail-links');
++  for (const [key, label] of Object.entries(names)) {
++    const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
++    b.dataset.groupDetail = key; b.addEventListener('click', () => go('details', key)); sub.append(b);
++  }
++  document.querySelectorAll('[data-main-group]').forEach(b => b.addEventListener('click', () => {
++    const k = b.dataset.mainGroup, saved = remembered[k];
++    go(saved?.tab || groups[k].target, saved?.detail);
++  }));
++  document.querySelectorAll('[data-today-scope]').forEach(b => b.addEventListener('click', () => {
++    window.selectInvestmentEvidenceScope?.(b.dataset.todayScope);
++    go('evidence');
++  }));
++  document.addEventListener('click', e => {
++    const b = e.target.closest('.inner-tab');
++    if (b) { selectDetail(b.dataset.detailTab); sync('details', b.dataset.detailTab); }
++  });
++  try { selectDetail(localStorage.getItem('paper_trader_detail_tab')); } catch (_) {}
++  sync(document.querySelector('.monitor-tab.active')?.dataset.tab || 'overview');
++})();
+--- /dev/null
++++ b/static/monitor-readability.css
+@@ -0,0 +1,125 @@
++/* UI readability layer: shared typography, navigation and screen-specific layouts. */
++:root { --read-body: #e5e7eb; --read-muted: #cbd5e1; --read-surface: #111827; --read-line: #475569; --read-link: #93c5fd; --read-warning: #fde68a; }
++html { color-scheme: dark; }
++.ui-system.ui-readability #recommendations-cards :is(p, li, span, em, small, dt, dd, label, summary, button) { font-size: 15px !important; line-height: 1.6 !important; }
++.ui-system.ui-readability #recommendations-cards :is(small, dt, .hint, .badge, .tag, .rec-decision-meta span) { font-size: 13px !important; }
++.ui-system.ui-readability #recommendations-cards :is(.decision-price-summary, .rec-product-card, .decision-card) { overflow: visible !important; }
++/* Legacy recommendation rules use !important. These bounded overrides retain
++   their layout/protection hooks while removing tiny labels and clipped facts. */
++.ui-system.ui-readability #recommendations-cards :is(.authority-badge, .decision-price-summary dt, .decision-price-summary small, .decision-price-summary > p, .decision-summary b, .decision-meta b, .decision-fact-list b, .validation-summary-row > b, .rec-decision-score span, .rec-decision-score em) { font-size: 13px !important; line-height: 1.5 !important; }
++.ui-system.ui-readability #recommendations-cards :is(.decision-summary span, .decision-meta span) { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; font-size: 15px !important; line-height: 1.65 !important; }
++.ui-system.ui-readability #recommendations-cards .decision-price-summary dd { flex-wrap: wrap !important; }
++.ui-system.ui-readability :is(.org-axis-card > span, .org-priority-card span, .org-domain-card span, .fund-voice-breakdown b, .fund-voice-breakdown small) { font-size: 13px !important; line-height: 1.5 !important; }
++.ui-system.ui-readability :is(.outcome-symbol-name b, .outcome-symbol-name span, .outcome-symbol-name em, .outcome-labeled-cell > span, .outcome-day-stats span) { font-size: 13px !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
++.ui-system.ui-readability :is(.outcome-labeled-cell > b, .outcome-price-pair b) { font-size: 15px !important; white-space: normal !important; overflow-wrap: anywhere !important; }
++.ui-system.ui-readability #investment-evidence-content :is(.ie-time, .ie-meta, .ie-kind, .ie-caution) { font-size: 13px; line-height: 1.6; }
++.ui-system.ui-readability #investment-evidence-content .ie-title { font-size: 19px; line-height: 1.45; }
++.ui-system.ui-readability #investment-evidence-content .ie-card h4 { font-size: 15px; margin-top: 18px; }
++.ui-system.ui-readability #investment-evidence-content .ie-observations { padding: 0; }
++body { margin: 0; background: #0b1220; color: var(--read-body); font-size: 16px; line-height: 1.6; }
++.ui-system.ui-readability { max-width: 1240px; margin-inline: auto; padding: 24px; }
++.ui-system.ui-readability *, .ui-system.ui-readability *::before, .ui-system.ui-readability *::after { box-sizing: border-box; }
++.ui-system.ui-readability [hidden] { display: none !important; }
++.ui-system.ui-readability .topbar { align-items: flex-start; gap: 16px; }
++.ui-system.ui-readability h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.3; }
++.ui-system.ui-readability h2 { font-size: 22px; line-height: 1.4; }
++.ui-system.ui-readability h3, .ui-system.ui-readability .ie-title { font-size: 19px; line-height: 1.45; }
++.ui-system.ui-readability p, .ui-system.ui-readability li { line-height: 1.65; }
++.ui-system.ui-readability p { max-width: 76ch; }
++.ui-system.ui-readability .header-subtitle { font-size: 15px; color: var(--read-muted); }
++.ui-system.ui-readability .main-navigation { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 24px 0 12px; }
++.ui-system.ui-readability .monitor-tabs, .ui-system.ui-readability #group-detail-links, .ui-system.ui-readability .today-scopes, .ui-system.ui-readability #detail-tabs { display: flex; flex-wrap: wrap; overflow: visible; gap: 8px; white-space: normal; }
++.ui-system.ui-readability .monitor-tabs { margin: 12px 0 8px; border: 0; }
++.ui-system.ui-readability .monitor-tabs { overflow: visible !important; flex-wrap: wrap !important; white-space: normal !important; }
++.ui-system.ui-readability.monitor-compact > .monitor-tabs { position: static !important; height: auto !important; }
++.ui-system.ui-readability .monitor-tabs .monitor-tab { font-size: 14px !important; height: auto !important; min-height: 44px !important; min-width: 0 !important; white-space: normal !important; padding: 10px 14px !important; }
++.ui-system.ui-readability .monitor-tabs .monitor-tab[data-tab]::after { content: none !important; }
++.ui-system.ui-readability #group-detail-links:empty { display: none; }
++.ui-system.ui-readability .today-scopes { margin: 12px 0 20px; }
++.ui-system.ui-readability button, .ui-system.ui-readability .button, .ui-system.ui-readability select, .ui-system.ui-readability input, .ui-system.ui-readability summary { min-height: 44px; font: inherit; font-size: 14px; }
++.ui-system.ui-readability button, .ui-system.ui-readability .button, .ui-system.ui-readability summary { padding: 10px 14px; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
++.ui-system.ui-readability button, .ui-system.ui-readability .button { color: var(--read-body); background: #1e293b; border: 1px solid var(--read-line); border-radius: 9px; }
++.ui-system.ui-readability button[aria-pressed=true], .ui-system.ui-readability .monitor-tab.active, .ui-system.ui-readability .inner-tab.active { background: #1e3a5f; color: #eff6ff; border-color: #93c5fd; font-weight: 700; }
++.ui-system.ui-readability .main-navigation button { font-size: 16px; }
++/* Operator computed-size findings: legacy button min-height:34px and 11px
++   badges/12px eyebrows/12.5px mobile summaries were all !important. */
++.ui-system.ui-readability .main-navigation > button,
++.ui-system.ui-readability .today-scopes > button { min-height: 44px !important; height: auto !important; padding: 10px 14px !important; line-height: 1.5 !important; box-sizing: border-box !important; }
++.ui-system.ui-readability .tab-panel :is(.tag, .badge, .pill, .decision-badge, .eyebrow) { font-size: 13px !important; line-height: 1.5 !important; }
++.ui-system.ui-readability .tab-panel .summary-sentence { font-size: 15px !important; line-height: 1.6 !important; }
++.ui-system.ui-readability :focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
++.ui-system.ui-readability a { color: var(--read-link); overflow-wrap: anywhere; }
++.ui-system.ui-readability .panel, .ui-system.ui-readability .nested-panel, .ui-system.ui-readability article { min-width: 0; }
++.ui-system.ui-readability .layout { display: block; }
++.ui-system.ui-readability .panel { padding: 24px; margin-block: 16px; }
++.ui-system.ui-readability .tab-panel:not(.active), .ui-system.ui-readability .detail-tab-panel:not(.active) { display: none !important; }
++.ui-system.ui-readability .section-header { flex-wrap: wrap; gap: 12px; }
++.ui-system.ui-readability .summary-sentence, .ui-system.ui-readability .audit-sub, .ui-system.ui-readability .rec-decision-copy, .ui-system.ui-readability .ie-card p, .ui-system.ui-readability .ie-card li { font-size: 15px; }
++.ui-system.ui-readability .hint, .ui-system.ui-readability .tag, .ui-system.ui-readability .badge, .ui-system.ui-readability .eyebrow, .ui-system.ui-readability small, .ui-system.ui-readability .metric-label, .ui-system.ui-readability .audit-foot, .ui-system.ui-readability .ie-meta, .ui-system.ui-readability .ie-kind, .ui-system.ui-readability .ie-time, .ui-system.ui-readability .outcome-cell-label { font-size: 13px; line-height: 1.5; color: var(--read-muted); }
++.ui-system.ui-readability .metric-card { padding: 16px; min-width: 0; }
++.ui-system.ui-readability .metric-value { font-size: 24px; line-height: 1.4; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
++.ui-system.ui-readability .metric-grid { grid-template-columns: repeat(auto-fit,minmax(min(190px,100%),1fr)); gap: 12px; }
++.ui-system.ui-readability .ie-card, .ui-system.ui-readability .rec-product-card, .ui-system.ui-readability .recommendation-card { background: var(--read-surface); padding: 22px; margin-block: 18px; border: 1px solid var(--read-line); border-radius: 12px; }
++.ui-system.ui-readability .ie-card { max-width: 900px; }
++.ui-system.ui-readability .ie-card-head, .ui-system.ui-readability .rec-product-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
++.ui-system.ui-readability .ie-card-head .ie-title { margin: 0; flex: 1 1 240px; }
++.ui-system.ui-readability .ie-symbol, .ui-system.ui-readability code { overflow-wrap: anywhere; white-space: normal; }
++.ui-system.ui-readability .ie-status { background: #172033; color: var(--read-body); padding: 18px; border-left: 4px solid #93c5fd; }
++.ui-system.ui-readability .ie-status p { margin-block: 6px; font-size: 14px; }
++.ui-system.ui-readability .ie-status strong { font-size: 17px; }
++.ui-system.ui-readability .ie-caution, .ui-system.ui-readability .ie-warning { color: var(--read-warning); font-size: 14px; }
++.ui-system.ui-readability .ie-interpretation { margin-block: 20px; padding: 0 0 0 14px; border-left: 3px solid #93c5fd; background: transparent; }
++.ui-system.ui-readability .ie-interpretation h4, .ui-system.ui-readability .ie-card h4 { font-size: 15px; margin: 18px 0 8px; }
++.ui-system.ui-readability .ie-observations { display: grid; gap: 0; padding: 0; list-style: none; }
++.ui-system.ui-readability .ie-observations li { padding: 10px 0; border-bottom: 1px solid #334155; font-variant-numeric: tabular-nums; }
++.ui-system.ui-readability .ie-controls { gap: 10px; align-items: end; margin-block: 16px; }
++.ui-system.ui-readability .ie-controls label { display: grid; gap: 4px; font-size: 13px; }
++.ui-system.ui-readability .ie-controls input, .ui-system.ui-readability .ie-controls select { max-width: 100%; min-width: 0; width: 220px; }
++.ui-system.ui-readability details { margin-block: 12px; border: 1px solid #334155; border-radius: 8px; }
++.ui-system.ui-readability summary { color: #dbeafe; font-size: 14px; }
++.ui-system.ui-readability details[open] > :not(summary) { margin-inline: 14px; }
++.ui-system.ui-readability details details { margin-inline: 14px; }
++.ui-system.ui-readability .ie-source { padding-block: 14px; border-bottom: 1px solid #334155; }
++.ui-system.ui-readability pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; font-size: 13px; }
++.ui-system.ui-readability .table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid #475569; border-radius: 8px; }
++.ui-system.ui-readability .table-wrap { scrollbar-width: auto; }
++.ui-system.ui-readability .table-wrap::-webkit-scrollbar { display: block; width: 10px; height: 10px; }
++.ui-system.ui-readability table { border-collapse: collapse; font-size: 14px; line-height: 1.5; }
++.ui-system.ui-readability .data-table th, .ui-system.ui-readability .data-table td { padding: 12px; font-size: 14px; white-space: normal; min-width: 100px; max-width: 360px; overflow-wrap: anywhere; }
++.ui-system.ui-readability .data-table th { color: #f8fafc; background: #1e293b; text-align: left; }
++.ui-system.ui-readability .data-table td { color: var(--read-body); font-variant-numeric: tabular-nums; }
++.ui-system.ui-readability .table-scroll-hint { color: var(--read-muted); font-size: 13px; margin: 8px 0; }
++.ui-system.ui-readability .outcome-symbol-row { min-width: 0; gap: 12px; }
++.ui-system.ui-readability .outcome-symbol-row > * { min-width: 0; overflow-wrap: anywhere; white-space: normal; text-overflow: clip; font-size: 14px; }
++.ui-system.ui-readability .outcome-labeled-cell > span { color: #cbd5e1 !important; }
++.ui-system.ui-readability :is(.outcome-chip, .outcome-symbol-header, .outcome-price-pair em) { font-size: 13px; line-height: 1.5; }
++.ui-system.ui-readability .outcome-price-pair { display: flex; flex-wrap: wrap; white-space: normal; min-width: 0; max-width: 100%; }
++.ui-system.ui-readability .outcome-price-pair > * { min-width: 0; max-width: 100%; }
++.ui-system.ui-readability .outcome-price-pair small { flex-basis: 100%; }
++.ui-system.ui-readability .outcome-day-card { min-width: 0; padding: 16px; }
++.ui-system.ui-readability .outcome-cell-label { display: block; }
++.ui-system.ui-readability .rec-evidence-strip { display: flex; flex-wrap: wrap; gap: 12px; }
++.ui-system.ui-readability .rec-evidence-strip > * { min-width: 130px; flex: 1; }
++.ui-system.ui-readability .rec-evidence-strip small { font-size: 15px; color: var(--read-body); }
++.ui-system.ui-readability .empty-state, .ui-system.ui-readability .screen-load-state { padding: 18px; font-size: 15px; color: var(--read-body); background: #172033; border-left: 3px solid #93c5fd; }
++.ui-system.ui-readability .screen-load-state:empty { display: none; }
++.ui-system.ui-readability .screen-load-state button { margin-left: 12px; }
++@media(max-width: 700px) {
++  .ui-system.ui-readability .org-axis-grid { grid-template-columns: 1fr !important; }
++  .ui-system.ui-readability :is(.org-domain-grid, .fund-extra-grid) { grid-template-columns: 1fr !important; }
++  .ui-system.ui-readability { padding: 12px; }
++  .ui-system.ui-readability .main-navigation { grid-template-columns: repeat(2,minmax(0,1fr)); }
++  .ui-system.ui-readability .topbar { flex-direction: column; }
++  .ui-system.ui-readability .panel { padding: 16px; }
++  .ui-system.ui-readability .ie-card, .ui-system.ui-readability .rec-product-card, .ui-system.ui-readability .recommendation-card { padding: 16px; }
++  .ui-system.ui-readability .today-scopes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
++  .ui-system.ui-readability .today-scopes button { padding: 10px 6px; }
++  .ui-system.ui-readability .outcome-symbol-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
++  .ui-system.ui-readability .outcome-symbol-header { display: none; }
++  .ui-system.ui-readability .outcome-symbol-row > :first-child { grid-column: 1 / -1; }
++  .ui-system.ui-readability .split-workarea, .ui-system.ui-readability .symbol-workarea { display: block; }
++  .ui-system.ui-readability .side-panel { width: auto; max-width: 100%; }
++  .ui-system.ui-readability .strategy-controls, .ui-system.ui-readability .symbol-filter-grid { flex-wrap: wrap; }
++  .ui-system.ui-readability input, .ui-system.ui-readability select { max-width: 100%; }
++  .ui-system.ui-readability .rec-product-title, .ui-system.ui-readability .audit-card-top { flex-wrap: wrap; }
++}
+--- a/static/monitor.html
++++ b/static/monitor.html
+@@ -3,28 +3,35 @@
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-  <title>Paper Trader Recommendation Console</title>
++  <title>Paper Trader · 분석과 검증</title>
+   <meta name="root-path" content="/paper-trader">
+-  <link rel="stylesheet" href="./static/investment-evidence.css?v=20260908review02">
+-  <link rel="stylesheet" href="./static/style.css?v=20260810portfolioDecision1">
++  <link rel="stylesheet" href="./static/investment-evidence.css?v=sha256-f22831fd0c047509">
++  <link rel="stylesheet" href="./static/style.css?v=sha256-4252d5993f114dd6">
++  <link rel="stylesheet" href="./static/monitor-readability.css?v=sha256-58e071e18ee93c7f">
+ </head>
+ <body>
+-<div class="app-shell monitor-compact ux-redesign ui-cleanup ui-system">
++<div class="app-shell monitor-compact ux-redesign ui-cleanup ui-system ui-readability">
+   <header class="topbar app-header">
+     <div>
+       <p class="eyebrow">Paper Research Console</p>
+       <h1>리서치 대시보드</h1>
+-      <p class="header-subtitle">판단 권한과 차단 사유를 먼저 보고, 위원회·Risk Gate·보조 근거는 펼쳐서 확인합니다.</p>
++      <p class="header-subtitle">추천과 시장 관측을 읽고, 근거와 한계를 확인하세요. 모의 연구용이며 실주문 권한은 없습니다.</p>
+     </div>
+     <div class="topbar-actions title-actions">
+       <a class="button admin-button" href="/paper-trader/users">사용자 관리</a>
+-      <button id="logout-btn" class="secondary logout-compact">Logout</button>
++      <button id="logout-btn" class="secondary logout-compact">로그아웃</button>
+     </div>
+   </header>
+ 
+-  <nav class="monitor-tabs" aria-label="monitor sections">
+-    <button class="monitor-tab active primary-tab" data-tab="overview">추천</button>
+-    <button class="monitor-tab" data-tab="evidence">투자 근거</button>
++  <nav class="main-navigation" aria-label="주 목적지">
++    <button type="button" data-main-group="today" aria-pressed="true">오늘 분석</button>
++    <button type="button" data-main-group="validation" aria-pressed="false">성과 검증</button>
++    <button type="button" data-main-group="paper" aria-pressed="false">모의 운용</button>
++    <button type="button" data-main-group="operations" aria-pressed="false">운영 상태</button>
++  </nav>
++  <nav class="monitor-tabs" aria-label="현재 목적지의 화면">
++    <button class="monitor-tab active primary-tab" data-tab="overview">추천 목록</button>
++    <button class="monitor-tab" data-tab="evidence">분석 근거</button>
+     <button class="monitor-tab" data-tab="portfolio">내 포트폴리오</button>
+     <button class="monitor-tab" data-tab="funds">Fund 엔진</button>
+     <button class="monitor-tab" data-tab="fund-inventory">Fund 자산</button>
+@@ -34,6 +41,13 @@
+     <button class="monitor-tab" data-tab="details">상세</button>
+   </nav>
+ 
++  <nav id="group-detail-links" aria-label="관련 상세 화면"></nav>
++  <nav id="today-scopes" class="today-scopes" aria-label="오늘 분석 영역">
++    <button type="button" data-today-scope="recommendations" aria-pressed="true">추천종목</button>
++    <button type="button" data-today-scope="issues" aria-pressed="false">이슈</button>
++    <button type="button" data-today-scope="gainers" aria-pressed="false">급등주</button>
++  </nav>
++  <p id="screen-load-state" class="screen-load-state" role="status" aria-live="polite"></p>
+   <main class="layout ux-layout">
+     <section class="panel metrics tab-panel ux-primary-panel" data-tab-panel="evidence">
+       <div class="section-header"><h2>투자 근거 · 출처와 변경 이력</h2></div>
+@@ -74,11 +88,13 @@
+     <section class="panel metrics tab-panel ux-primary-panel validation-main-panel" data-tab-panel="validation">
+       <div class="section-header"><div><p class="eyebrow">Outcome Observation</p><h2>추천 사후성과</h2></div><span class="tag">paper / historical</span></div>
+       <p id="validation-daily-summary" class="summary-sentence">일일 추천 성과를 불러오는 중입니다.</p>
++      <details id="validation-observation-details" open><summary>성과 지표·관측 결과 전체 보기</summary>
+       <div id="validation-daily-metrics" class="metric-grid"></div>
+       <section class="nested-panel outcome-grid-panel"><div class="section-header"><div><p class="eyebrow">20-Day Window</p><h2>20일 성과 그리드</h2></div><div class="outcome-window-controls"><button id="outcome-window-prev" class="button secondary" type="button">이전 20일</button><span id="outcome-window-label" class="tag">최근 20일</span><button id="outcome-window-next" class="button secondary" type="button">다음 20일</button></div></div><p id="outcome-grid-summary" class="summary-sentence">20일 단위 성과를 불러오는 중입니다.</p><div id="outcome-grid-metrics" class="metric-grid"></div><div id="outcome-grid-table"></div></section>
+       <section class="nested-panel aftermarket-review-panel"><div class="section-header"><div><p class="eyebrow">20:05 KST Review</p><h2>장마감 리뷰</h2></div><span class="tag">last ready</span></div><p id="aftermarket-review-summary" class="summary-sentence">20시 리뷰를 불러오는 중입니다.</p><div id="aftermarket-review-metrics" class="metric-grid"></div><div id="aftermarket-review-cards" class="audit-card-list compact-list"></div></section>
+       <section class="nested-panel validation-worker-panel"><div class="section-header"><div><p class="eyebrow">Validation Worker</p><h2>사후성과 워커 진행 상태</h2></div><span class="tag">3m batch</span></div><p id="validation-worker-summary" class="summary-sentence">사후성과 워커 상태를 불러오는 중입니다.</p><div id="validation-worker-metrics" class="metric-grid"></div></section>
+       <div id="validation-main-cards" class="audit-card-list"></div>
++      </details>
+     </section>
+ 
+     <section class="panel tab-panel ux-primary-panel org-command-panel" data-tab-panel="org">
+@@ -128,9 +144,10 @@
+     </section>
+   </main>
+ </div>
+-<script src="./static/monitor.js?v=sha256-b00f088427389a90"></script>
+-<script src="./static/investment-evidence.js?v=20260908review02"></script>
++<script src="./static/monitor.js?v=sha256-15ca7a51e16b39c3"></script>
++<script src="./static/investment-evidence.js?v=sha256-ab8a8c47130a590d"></script>
+ <script>(function(){const ROOT=document.querySelector('meta[name="root-path"]')?.content||'';const b=document.getElementById('logout-btn');if(b)b.addEventListener('click',async()=>{await fetch(`${ROOT}/api/auth/logout`,{method:'POST'}).catch(()=>{});location.href=`${ROOT}/login`;});})();</script>
+ <a class="floating-admin-button" href="/paper-trader/users">⚙ 사용자 관리</a>
++<script src="./static/monitor-navigation.js?v=sha256-1b8646f180461d6f"></script>
+ </body>
+ </html>
+--- a/static/monitor.js
++++ b/static/monitor.js
+@@ -105,7 +105,8 @@
+   try {
+     return await api(apiPath);
+   } catch (_) {
+-    const data = await staticJson(staticPath, fallback);
++    const data = await staticJson(staticPath, null);
++    if (data == null) throw new Error('API와 정적 완료본 조회 실패: ' + apiPath);
+     if (data && typeof data === 'object' && !Array.isArray(data)) {
+       return {...data, _artifact_warning: data._artifact_warning || {type: 'static_fallback', path: staticPath}};
+     }
+@@ -218,7 +219,8 @@
+   document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.toggle('active', panel.dataset.tabPanel === next));
+   localStorage.setItem('paper_trader_monitor_tab', next);
+   if (location.hash !== `#${next}`) history.replaceState(null, '', `#${next}`);
+-  if (next === 'evidence') { window.loadInvestmentEvidence?.(); return; }
++  window.monitorNavigation?.sync(next);
++  if (next === 'evidence') { document.getElementById('screen-load-state')?.replaceChildren(); window.loadInvestmentEvidence?.(); return; }
+   ensureTabLoaded(next).catch(console.error);
+ }
+ 
+@@ -293,10 +295,10 @@
+   const target = document.getElementById(targetId);
+   if (!target) return;
+   if (!rows.length) {
+-    target.innerHTML = '<div class="empty-state">No data yet.</div>';
++    target.innerHTML = '<div class="empty-state">표시할 자료가 없습니다. 아직 수집되지 않았거나 조회되지 않은 상태일 수 있습니다.</div>';
+     return;
+   }
+-  target.innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(rowRenderer).join("")}</tbody></table></div>`;
++  target.innerHTML = `<p class="table-scroll-hint">표가 넓으면 이 표 안에서 좌우로 이동하세요. 각 값의 단위는 열 제목과 셀을 확인하세요.</p><div class="table-wrap" role="region" aria-label="${escapeHtml(headers.join(' · '))}" tabindex="0"><table class="data-table"><thead><tr>${headers.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(rowRenderer).join("")}</tbody></table></div>`;
+ }
+ 
+ 
+@@ -3758,8 +3760,9 @@
+ }
+ 
+ function outcomePriceLabel(value) {
++  if (value == null || value === '') return '미확인';
+   const num = Number(value);
+-  return Number.isFinite(num) ? num.toLocaleString() : '-';
++  return Number.isFinite(num) ? num.toLocaleString('ko-KR', {maximumFractionDigits:20}) : '미확인';
+ }
+ 
+ function outcomeExitPrice(row = {}) {
+@@ -3767,7 +3770,8 @@
+ }
+ 
+ function outcomePricePair(row = {}) {
+-  return `<span class="outcome-price-pair"><b>${outcomePriceLabel(row.entry_close)}</b><em>→</em><b>${outcomePriceLabel(outcomeExitPrice(row))}</b></span>`;
++  const unit = row.currency || (row.market === 'KR' ? '원' : row.market === 'US' ? 'USD' : '통화 미확인');
++  return `<span class="outcome-price-pair"><b>${outcomePriceLabel(row.entry_close)}</b><em>→</em><b>${outcomePriceLabel(outcomeExitPrice(row))}</b><small>${escapeHtml(unit)}</small></span>`;
+ }
+ 
+ function sortedOutcomeDates(rows = []) {
+@@ -3837,7 +3841,7 @@
+       const bDone = ['target_hit','stop_hit','timeout'].includes(b.event) ? 1 : 0;
+       return bDone - aDone || Math.abs(Number(b.forward_return_pct) || 0) - Math.abs(Number(a.forward_return_pct) || 0);
+     });
+-    const visible = sortedRows.slice(0, 8);
++    const visible = sortedRows;
+     const rowsHtml = visible.map((row) => {
+       const eventClass = outcomeEventClass(row);
+       const returnClass = outcomeValueClass(row.forward_return_pct);
+@@ -3847,7 +3851,7 @@
+       return `<div class="outcome-symbol-row"><div class="outcome-symbol-name"><span class="outcome-cell-label">종목</span>${symbolTitle}<em>${row.status || '-'}</em></div>${outcomeResultCell('결과', `<span class="outcome-chip ${eventClass}">${outcomeEventLabel(row)}</span>`)}${outcomeResultCell('매입→판정', outcomePricePair(row), 'outcome-price-cell')}${outcomeResultCell('실현수익률', pct(row.forward_return_pct), `outcome-result ${returnClass}`)}${outcomeResultCell('대비', pct(row.excess_return_pct), `outcome-result ${excessClass}`)}</div>`;
+ 
+     }).join('');
+-    const more = day.rows.length > visible.length ? `<div class="outcome-more-row">외 ${day.rows.length - visible.length}개 종목</div>` : '';
++    const more = ''; // Preserve every row in the selected window, including rows after eight.
+     return `<article class="outcome-day-card"><div class="outcome-day-head"><div><span class="outcome-cell-label">평가일</span><b>${day.date}</b></div><div class="outcome-day-stats"><span>표본 ${day.summary.total}</span><span>완료 ${day.summary.completed}</span><span>대기 ${day.summary.pending}</span><span>Hit ${day.summary.hitRate == null ? '-' : pct(day.summary.hitRate)}</span><span class="${outcomeValueClass(day.summary.avgReturn)}">실현 ${pct(day.summary.avgReturn)}</span><span class="${outcomeValueClass(day.summary.avgExcess)}">대비 ${pct(day.summary.avgExcess)}</span></div></div><div class="outcome-symbol-table"><div class="outcome-symbol-header"><span>종목명 / 티커</span><span>결과</span><span>매입 → 판정</span><span>실현</span><span>대비</span></div>${rowsHtml || '<div class="empty-state compact">표시할 종목이 없습니다.</div>'}${more}</div></article>`;
+   }).join('');
+   setHtml('outcome-grid-table', activeRows.length ? `<div class="outcome-day-list">${cards}</div>` : '<div class="empty-state">표시할 20일 성과 데이터가 없습니다.</div>');
+@@ -3876,23 +3880,15 @@
+   const age = worker.age_sec ?? workerStatus.age_sec;
+   const isFresh = Number.isFinite(Number(age)) ? Number(age) < 600 : false;
+   const statusLabel = worker.status === 'ok' && isFresh ? '정상 순환' : (worker.status || 'unknown');
+-  let inferredNextRunAt = workerStatus.next_run_at || null;
+-  if (!inferredNextRunAt && (worker.mtime || worker.last_run_at) && (worker.cadence_recommendation || capacity.cadence_recommendation)) {
+-    const baseMs = worker.mtime ? worker.mtime * 1000 : Date.parse(worker.last_run_at);
+-    const cad = String(worker.cadence_recommendation || capacity.cadence_recommendation || '');
+-    const amount = parseInt(cad, 10);
+-    const durMs = cad.endsWith('m') ? amount * 60000 : amount * 1000;
+-    if (Number.isFinite(baseMs) && Number.isFinite(durMs)) inferredNextRunAt = baseMs + durMs;
+-  }
+-  const inferredNextIn = workerStatus.next_run_in_sec ?? (inferredNextRunAt ? (inferredNextRunAt - Date.now()) / 1000 : null);
+-  const nextRun = inferredNextRunAt ? fmtDateTime(inferredNextRunAt) : '-';
+-  const nextIn = inferredNextIn == null ? '-' : fmtDurationSec(inferredNextIn);
+-  setHtml('validation-worker-summary', `검증 워커 ${statusLabel} · 최근 실행 ${fmtDateTime(worker.last_run_at || worker.mtime)} · 다음 예상 ${nextRun} (${nextIn}) · batch ${worker.processed_combinations ?? sim.processed_combinations ?? '-'}건 · backlog ${fmt(worker.pending_results_estimate ?? capacity.pending_results_estimate)}`);
++  // A cadence recommendation is not a scheduled-run receipt.
++  const nextRun = workerStatus.next_run_at ? fmtDateTime(workerStatus.next_run_at) : '예정 미확인';
++  const nextIn = workerStatus.next_run_in_sec == null ? '미확인' : fmtDurationSec(workerStatus.next_run_in_sec);
++  setHtml('validation-worker-summary', `검증 워커 ${statusLabel} · 최근 실행 ${fmtDateTime(worker.last_run_at || worker.mtime)} · 다음 예정 ${nextRun} (${nextIn}) · batch ${worker.processed_combinations ?? sim.processed_combinations ?? '-'}건 · backlog ${fmt(worker.pending_results_estimate ?? capacity.pending_results_estimate)}`);
+   setHtml('validation-worker-metrics', `
+-    <div class="metric-card verdict ${worker.status || ''}"><div class="metric-label">워커 상태</div><div class="metric-value">${statusLabel}</div><div class="metric-label">실패 ${worker.consecutive_failures ?? 0}</div></div>
++    <div class="metric-card verdict ${worker.status || ''}"><div class="metric-label">워커 상태</div><div class="metric-value">${statusLabel}</div><div class="metric-label">실패 ${worker.consecutive_failures ?? '미확인'}</div></div>
+     <div class="metric-card"><div class="metric-label">마지막 실행</div><div class="metric-value small-text">${fmtDateTime(worker.last_run_at || worker.mtime)}</div><div class="metric-label">${fmtDurationSec(age)} 전</div></div>
+     <div class="metric-card"><div class="metric-label">다음 예정</div><div class="metric-value small-text">${nextRun}</div><div class="metric-label">${nextIn} 후 · ${worker.cadence_recommendation || capacity.cadence_recommendation || '-'}</div></div>
+-    <div class="metric-card"><div class="metric-label">최근 Batch</div><div class="metric-value">${worker.processed_combinations ?? sim.processed_combinations ?? '-'}</div><div class="metric-label">inserted ${worker.saved?.inserted ?? sim.saved?.inserted ?? 0} · skipped ${worker.saved?.skipped ?? sim.saved?.skipped ?? 0}</div></div>
++    <div class="metric-card"><div class="metric-label">최근 Batch</div><div class="metric-value">${worker.processed_combinations ?? sim.processed_combinations ?? '-'}</div><div class="metric-label">inserted ${worker.saved?.inserted ?? sim.saved?.inserted ?? '미확인'} · skipped ${worker.saved?.skipped ?? sim.saved?.skipped ?? '미확인'}</div></div>
+     <div class="metric-card"><div class="metric-label">백로그</div><div class="metric-value small-text">${fmt(worker.pending_results_estimate ?? capacity.pending_results_estimate)}</div><div class="metric-label">coverage ${pct(worker.coverage_pct ?? capacity.coverage_pct)}</div></div>
+     <div class="metric-card"><div class="metric-label">추천 검증</div><div class="metric-value">${current.batch_size ?? sim.processed_combinations ?? '-'}</div><div class="metric-label">symbols ${(current.symbols || []).length || '-'} · logics ${(current.logics || []).length || '-'}</div></div>
+   `);
+@@ -3928,6 +3924,12 @@
+   if ((pipe.recommendations_summary?.trade_eligible_count ?? 0) === 0) blockers.push('trade eligible 0');
+   if ((funnelSummary.critic_high || 0) > 0) blockers.push(`critic high ${funnelSummary.critic_high}`);
+   setHtml('validation-daily-summary', `최신 일자 ${latestDate || '-'} · paper/historical 사후성과 ${dailyRows.length}개 · 완료 ${dailyCompleted.length}개 · 대기 ${dailyPending.length}개${blockers.length ? ` · 주요 blocker: ${blockers.slice(0,3).join(', ')}` : ''}`);
++  const observationDetails = document.getElementById('validation-observation-details');
++  if (observationDetails && observationDetails.dataset.hasRows !== String(rows.length > 0)) {
++    observationDetails.open = rows.length > 0;
++    observationDetails.dataset.hasRows = String(rows.length > 0);
++  }
++  if (!rows.length) setHtml('validation-daily-summary', '아직 비교할 사후성과 자료가 없습니다. 수익률 0%를 뜻하지 않습니다. 관측 완료 여부를 운영 상태에서 확인하거나 상태를 다시 조회하세요. 지표 정의와 진단은 아래에서 펼쳐볼 수 있습니다.');
+   setHtml('validation-daily-metrics', `
+     <div class="metric-card"><div class="metric-label">일일 Hit</div><div class="metric-value">${dailyHitRate == null ? '-' : pct(dailyHitRate)}</div><div class="metric-label">${dailyHits} hit / ${dailyMisses} miss</div></div>
+     <div class="metric-card"><div class="metric-label">일일 평균 실현수익</div><div class="metric-value">${pct(dailyAvgReturn)}</div><div class="metric-label">초과 ${pct(dailyAvgExcess)}</div></div>
+@@ -4111,33 +4113,33 @@
+   orchestrator: () => api('/api/research/org/orchestrator/latest'),
+   pipeline: () => api('/api/research/pipeline/latest?detail=full'),
+   orgEvaluation: () => api('/api/research/org/evaluation/latest'),
+-  orgGuardian: () => api('/api/research/org/improvement-guardian/latest').catch(() => ({status:'not_run'})),
+-  orgBrief: () => api('/api/research/org/brief/latest').catch(() => ({schema:'paper_trader.org_brief.v1', headline:{text:'조직 상태 API 대기'}, axes:[], bottlenecks:[], actions:[], watches:[], domains:[], invariants:{paper_only:true, broker_order_authority:false}})),
+-  integrity: () => api('/api/research/integrity/latest').catch(() => ({status:'not_run', summary:{}})),
+-  marketShock: () => api('/api/research/market-shock/latest').catch(() => ({status:'not_run', summary:{}})),
+-  themeSpillover: () => api('/api/research/theme-spillover/latest').catch(() => ({status:'not_run', summary:{}})),
++  orgGuardian: () => api('/api/research/org/improvement-guardian/latest').catch(() => ({_unavailable:true, status:'not_run'})),
++  orgBrief: () => api('/api/research/org/brief/latest').catch(() => ({_unavailable:true, schema:'paper_trader.org_brief.v1', headline:{text:'조직 상태 API 대기'}, axes:[], bottlenecks:[], actions:[], watches:[], domains:[], invariants:{paper_only:true, broker_order_authority:false}})),
++  integrity: () => api('/api/research/integrity/latest').catch(() => ({_unavailable:true, status:'not_run', summary:{}})),
++  marketShock: () => api('/api/research/market-shock/latest').catch(() => ({_unavailable:true, status:'not_run', summary:{}})),
++  themeSpillover: () => api('/api/research/theme-spillover/latest').catch(() => ({_unavailable:true, status:'not_run', summary:{}})),
+   scout: () => api('/api/research/scout/latest'),
+   curator: () => api('/api/research/curator/latest'),
+   universe: () => api('/api/research/universe?limit=1000'),
+   recommendations: () => apiWithStaticFallback('/api/recommendations/latest?limit=100','/static/recommendations_status_latest.json',{items: []}).then(normalizeRecommendationPayload),
+-  intradayMonitor: () => staticJson('/static/recommendation_intraday_monitor_latest.json', {summary: {}, trend: {items: []}}),
+-  recommendationAudit: () => api('/api/recommendations/audit/latest?limit=80&dedupe=true').catch(() => ({items: [], summary: {}})),
+-  afterMarketReview: () => staticJson('/static/recommendation_aftermarket_review_last_ready.json', null).then((ready) => ready || staticJson('/static/recommendation_aftermarket_review_latest.json', {summary: {}, organization_efficiency: {}})),
++  intradayMonitor: () => staticJson('/static/recommendation_intraday_monitor_latest.json', {_unavailable:true, summary: {}, trend: {items: []}}),
++  recommendationAudit: () => api('/api/recommendations/audit/latest?limit=80&dedupe=true').catch(() => ({_unavailable:true, items: [], summary: {}})),
++  afterMarketReview: () => staticJson('/static/recommendation_aftermarket_review_last_ready.json', null).then((ready) => ready || staticJson('/static/recommendation_aftermarket_review_latest.json', {_unavailable:true, summary: {}, organization_efficiency: {}})),
+   recommendationOutcomes: () => apiWithStaticFallback('/api/recommendations/evaluation-outcomes?limit=500&compact=true','/static/recommendation_evaluation_outcomes.json',{items: [], summary: {}}),
+   recommendationHistory: () => apiWithStaticFallback('/api/recommendations/history?runs=200','/static/recommendation_history.json',{items: []}),
+-  candidateFunnel: () => api('/api/research/recommendation-funnel/latest').catch(() => ({stages: [], summary: {}})),
+-  recommendationCalibration: () => api('/api/recommendations/calibration/latest').catch(() => ({summary: {}, findings: []})),
+-  validationSummary: () => api('/api/validation/summary').catch(() => ({})),
++  candidateFunnel: () => api('/api/research/recommendation-funnel/latest').catch(() => ({_unavailable:true, stages: [], summary: {}})),
++  recommendationCalibration: () => api('/api/recommendations/calibration/latest').catch(() => ({_unavailable:true, summary: {}, findings: []})),
++  validationSummary: () => api('/api/validation/summary').catch(() => ({_unavailable:true})),
+   validationWorkerStatus: () => api('/api/validation/worker-status').catch(() => apiWithStaticFallback('/api/validation/worker-status','/static/validation_worker_status_latest.json',{})),
+   strategies: () => api('/api/strategies'),
+-  strategyPool: () => staticJson('/static/fund_eligible_strategy_pool_latest.json', {summary: {}, family_summary: {}}),
+-  coverage: () => api('/api/validation/coverage').catch(() => ({under_tested: [], by_status: {}})),
++  strategyPool: () => staticJson('/static/fund_eligible_strategy_pool_latest.json', {_unavailable:true, summary: {}, family_summary: {}}),
++  coverage: () => api('/api/validation/coverage').catch(() => ({_unavailable:true, under_tested: [], by_status: {}})),
+   runs: () => api('/api/backtests/runs?limit=50'),
+   names: () => api('/api/symbols/names'),
+   disclosures: () => api('/api/disclosures?limit=50'),
+   disclosureFeatures: () => api('/api/disclosures/features?symbols=AAPL,MSFT,NVDA,SPY,QQQ,005930.KS,000660.KS,035420.KS'),
+-  symbolReviewHistory: () => api('/api/research/symbol-review/history?limit=20').catch(() => ({items: []})),
+-  portfolioDecision: () => api('/api/research/portfolio-decision/latest').catch(() => ({status:'unavailable', trust:{account:{reason:'계좌 판단 API 실패'}, recommendations:{}}, summary:{}, holdings:[], rebalance:{status:'unavailable', rows:[]}}))
++  symbolReviewHistory: () => api('/api/research/symbol-review/history?limit=20').catch(() => ({_unavailable:true, items: []})),
++  portfolioDecision: () => api('/api/research/portfolio-decision/latest').catch(() => ({_unavailable:true, status:'unavailable', trust:{account:{reason:'계좌 판단 API 실패'}, recommendations:{}}, summary:{}, holdings:[], rebalance:{status:'unavailable', rows:[]}}))
+ };
+ const monitorTabDataKeys = {
+   overview: ['names','recommendations','intradayMonitor'],
+@@ -4157,17 +4159,20 @@
+   const fetcher = monitorFetchers[key];
+   if (!fetcher) return monitorDataCache[key];
+   monitorInflight[key] = fetcher().then((value) => {
++    if (value?._unavailable) throw new Error("자료 조회 실패: " + key);
+     monitorDataCache[key] = value || monitorDefaultData[key];
+     return monitorDataCache[key];
+   }).finally(() => { delete monitorInflight[key]; });
+   return monitorInflight[key];
+ }
+ 
++const monitorLoadErrors = new Map();
+ async function loadMonitorData(keys) {
+   const uniqueKeys = [...new Set(keys)];
+   const results = await Promise.allSettled(uniqueKeys.map((key) => fetchMonitorDataKey(key)));
+   results.forEach((result, index) => {
+-    if (result.status === 'rejected') console.warn('monitor data load failed', uniqueKeys[index], result.reason);
++    if (result.status === 'rejected') { monitorLoadErrors.set(uniqueKeys[index], String(result.reason)); console.warn('monitor data load failed', uniqueKeys[index], result.reason); }
++    else monitorLoadErrors.delete(uniqueKeys[index]);
+   });
+ }
+ 
+@@ -4175,9 +4180,24 @@
+   const next = monitorTabDataKeys[tab] ? tab : 'overview';
+   const keys = monitorTabDataKeys[next] || monitorTabDataKeys.overview;
+   if (force) monitorLoadedTabs.delete(next);
+-  if (!monitorLoadedTabs.has(next)) await loadMonitorData(keys);
++  const state = document.getElementById('screen-load-state');
++  if (!monitorLoadedTabs.has(next)) {
++    if (state) state.textContent = '화면 자료를 확인하는 중입니다. 이전 결과가 있으면 유지합니다.';
++    await loadMonitorData(keys);
++  }
+   monitorLoadedTabs.add(next);
+   renderMonitor(monitorDataSnapshot());
++  if (state && activeMonitorTab() === next) {
++    const failures = keys.filter(key => monitorLoadErrors.has(key));
++    const retained = keys.filter(key => monitorDataCache[key]?._artifact_warning);
++    state.replaceChildren();
++    const label = document.createElement('span');
++    label.textContent = failures.length ? `일부 자료 조회 실패 (${failures.length}개). 확인된 자료와 이전 결과를 표시합니다. 비어 있는 값은 정상 0건이 아닙니다.` : '화면 조회 완료 · 자료의 원래 시점과 유효성은 각 결과에서 확인하세요.';
++    if (retained.length) label.textContent += ` API 대신 이전 정적 완료본 ${retained.length}종을 표시합니다. 원래 시점을 확인하세요.`;
++    state.append(label);
++    const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = '상태 다시 조회';
++    retry.addEventListener('click', () => ensureTabLoaded(next, true).catch(console.error)); state.append(retry);
++  }
+   window.paperTraderMonitorLoaded = true;
+ }
+ 
+--- /dev/null
++++ b/tests/test_daily_publication.py
+@@ -0,0 +1,304 @@
++"""24 semantic acceptance cases. All calendars, clocks, DBs and prices synthetic."""
++import copy
++import json
++import sqlite3
++import tempfile
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++from concurrent.futures import ThreadPoolExecutor
++
++from tools.agents.lib import investment_evidence as e, source_time as t, core_publication as core
++from tools.agents.lib.stage_manifest import load_pipeline_config
++from test_investment_evidence import sample_inputs, AT
++from test_status_lifecycle import report_fixture
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def calendar(days=('2026-09-08', '2026-09-09'), market='KR', version='test-v1'):
++    return {'market': market, 'exchange_timezone': 'Asia/Seoul' if market == 'KR' else 'America/New_York',
++            'version': version, 'source_ref': 'https://example.invalid/synthetic-calendar',
++            'coverage_start': '2026-03-01T00:00:00Z', 'coverage_end': '2026-09-30T23:59:59Z',
++            'sessions': [{'session': day, 'open_utc': day + 'T00:00:00Z', 'close_utc': day + 'T06:30:00Z'} for day in days]}
++
++
++def daily(value='2026-09-08', market='KR'):
++    return t.contract({'market': market}, kind='daily_bar', value=value)
++
++
++class DailyPublicationTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++        self.db = Path(self.tmp.name) / 'evidence.sqlite3'
++        self.inputs = sample_inputs()
++        self.report = report_fixture()
++        self.inputs['recommendations']['pipeline_run_id'] = self.report['pipeline_run_id']
++
++    def publish(self, **kwargs):
++        return core.publish(self.db, lambda: copy.deepcopy(self.inputs), self.report['steps'],
++                            load_pipeline_config(), self.report['pipeline_run_id'], self.report['integrity_summary'], at=kwargs.pop('at', AT), **kwargs)
++
++    def view(self, **kwargs):
++        return e.read_view(self.db, at=kwargs.pop('at', AT), **kwargs)
++
++    def test_daily_bar_date_precision_is_valid_for_daily_use(self):
++        source = daily()
++        value = t.evaluate(source, '2026-09-08T20:05:00+09:00', calendar())
++        self.assertEqual(value['state'], 'fresh')
++        self.assertEqual(source['provider_value'], '2026-09-08')
++        self.assertEqual(source['precision'], 'date')
++        self.assertIsNone(source['fetched_at'])
++        self.assertFalse(value['recommendation_authority'])
++
++    def test_daily_bar_does_not_become_realtime_quote(self):
++        value = t.evaluate(daily(), '2026-09-09T10:00:00+09:00', calendar(), intended_use='intraday_quote')
++        self.assertEqual(value['required_session'], '2026-09-08')
++        self.assertEqual(value['reason'], 'daily_context_not_intraday_quote')
++        self.assertNotEqual(value['state'], 'fresh')
++
++    def test_weekend_and_synthetic_holiday_follow_explicit_calendar(self):
++        value = t.evaluate(daily('2026-09-11'), '2026-09-14T20:00:00+09:00', calendar(('2026-09-10', '2026-09-11'), version='fictional-holiday-v1'))
++        self.assertEqual(value['state'], 'fresh')
++        self.assertEqual(value['required_session'], '2026-09-11')
++        self.assertEqual(e.temporal_policy(), {})  # No test calendar installed.
++
++    def test_us_session_is_not_korean_local_date(self):
++        c = calendar(('2026-09-08',), 'US')
++        c['sessions'][0].update(open_utc='2026-09-08T13:30:00Z', close_utc='2026-09-08T20:00:00Z')
++        value = t.evaluate(daily(market='US'), '2026-09-09T06:00:00+09:00', c)
++        self.assertEqual(value['state'], 'fresh')
++        self.assertEqual(value['source_value'], '2026-09-08')
++
++    def test_session_close_handles_dst_and_short_session_metadata(self):
++        c = calendar(('2026-03-06', '2026-03-09', '2026-03-10'), 'US')
++        for row, close in zip(c['sessions'], ('21:00', '20:00', '17:00')):
++            row.update(open_utc=row['session']+'T14:00:00Z', close_utc=row['session']+'T'+close+':00Z')
++        for at, day in [('2026-03-09T19:30:00Z','2026-03-06'), ('2026-03-09T20:30:00Z','2026-03-09'), ('2026-03-10T17:30:00Z','2026-03-10')]:
++            self.assertEqual(t.completed_session(c, 'US', at)[0]['session'], day)
++        self.assertNotEqual(t.evaluate(daily('2026-03-09','US'), '2026-03-09T19:30:00Z', c)['state'], 'fresh')
++
++    def test_missing_calendar_or_market_stays_unknown(self):
++        for market in (None, 'KR'):
++            result = t.evaluate(daily(market=market), AT)
++            self.assertEqual(result['state'], 'unknown_time')
++            self.assertEqual(result['precision'], 'date')
++            self.assertIn(result['reason'], ('market_missing', 'calendar_evidence_missing'))
++        c = calendar()
++        c['market'] = 'US'
++        self.assertEqual(t.evaluate(daily(), AT, c)['reason'], 'calendar_market_conflict')
++
++    def test_new_collection_does_not_refresh_old_source(self):
++        source = dict(daily('2026-09-04'), fetched_at='2026-09-08T20:04:00+09:00')
++        result = t.evaluate(source, '2026-09-08T20:05:00+09:00', calendar())
++        self.assertEqual(result['state'], 'stale')
++        self.assertEqual(result['source_value'], '2026-09-04')
++        self.assertIsNone(source['first_collected_at'])
++
++    def test_intraday_source_time_is_required(self):
++        policy = {'version':'fixture-v1','source_ref':'https://example.invalid/quote-contract','max_age_seconds':300}
++        for value, expected in [('2026-09-08','unknown_time'), ('2026-09-08T09:00:00+09:00','stale')]:
++            source = t.contract({'market':'KR','fetched_at':'2026-09-08T14:00:00+09:00'}, kind='intraday_price', value=value)
++            self.assertEqual(t.evaluate(source, '2026-09-08T14:00:00+09:00', policy=policy)['state'], expected)
++        self.inputs['gainers']['items'][0].pop('provider_timestamp')
++        self.publish()
++        obs = next(o for o in self.view()['status']['coverage']['gainers']['inputs']['gainers']['observations'] if o['entity']=='005930.KS')
++        self.assertEqual(obs['current_validity']['reason'], 'precise_provider_time_missing')
++
++    def test_future_or_conflicting_source_time_is_not_repaired_silently(self):
++        s = t.contract({'market':'KR','fetched_at':'2026-09-08T14:00:00+09:00'}, kind='intraday_price', value='2026-09-09T14:00:00+09:00')
++        self.assertEqual(t.evaluate(s,'2026-09-08T14:00:00+09:00')['state'],'future_time')
++        s['provider_value'] = '2026-09-08T15:00:00+09:00'
++        self.assertEqual(t.evaluate(s,'2026-09-08T16:00:00+09:00')['state'],'inconsistent')
++
++    def test_old_article_remains_background_evidence(self):
++        s = t.contract({'published_at':'2026-08-10T10:00:00Z','fetched_at':'2026-09-08T10:00:00Z','url':'https://example.invalid/old'}, kind='article', value='2026-08-10T10:00:00Z')
++        result = t.evaluate(s, AT, policy={'version':'test-v1','source_ref':s['source_ref'],'max_age_seconds':7*86400})
++        self.assertEqual(result['reason'],'background_only')
++        self.assertEqual(result['cause_status'],'unproven')
++        self.assertEqual(s['published_at'],'2026-08-10T10:00:00Z')
++
++    def test_article_correction_preserves_original_version(self):
++        self.publish()
++        original = self.view()['snapshot']
++        for name in ('issues','news'):
++            self.inputs[name]['issues'][0]['sources'][0].update(modified_at='2026-09-08T12:05:00Z',content_hash='corrected',supersedes='original',title='정정')
++        self.publish(at='2026-09-08T12:10:00Z')
++        current = self.view(at='2026-09-08T12:10:00Z')['snapshot']
++        self.assertEqual(current['sources'][0]['revision'],2)
++        self.assertEqual(current['sources'][0]['supersedes'],'original')
++        self.assertEqual(self.view(snapshot_id=original['id'])['snapshot']['sources'],original['sources'])
++        oldrec = next(r for r in original['records'] if r['scope']=='recommendations')
++        newrec = next(r for r in current['records'] if r['scope']=='recommendations')
++        self.assertEqual(oldrec['original_rationale'],newrec['original_rationale'])
++
++    def test_unchanged_input_reuses_analysis(self):
++        self.publish()
++        original = self.view()['snapshot']
++        with patch.object(e,'build',side_effect=AssertionError('duplicate analysis')):
++            receipt = self.publish(at='2026-09-08T12:01:00Z')['receipt']
++        self.assertEqual(receipt['processing_state'],'checked_no_change')
++        self.assertEqual(receipt['metrics']['model_calls'],0)
++        self.assertEqual(len(self.view()['history']),1)
++        self.assertEqual(self.view()['snapshot']['generated_at'],original['generated_at'])
++
++    def test_unchanged_content_new_session_rechecks_freshness(self):
++        row = self.inputs['recommendations']['items'][0]
++        row.update(source_kind='daily_bar',analysis_price_date='2026-09-08')
++        policy={'calendars':{'KR':calendar()}}
++        first=self.publish(policy=policy)['receipt']
++        self.assertTrue(first['coverage']['recommendations']['current_usable'])
++        with patch.object(e,'build',side_effect=AssertionError('not an analysis')):
++            last=self.publish(at='2026-09-09T12:00:00Z',policy=policy)['receipt']
++        self.assertEqual(last['snapshot_id'],first['snapshot_id'])
++        self.assertFalse(last['coverage']['recommendations']['current_usable'])
++        self.assertEqual(last['coverage']['recommendations']['inputs']['recommendations']['observations'][0]['state'],'stale')
++        self.assertEqual(len(self.view()['history']),1)
++
++    def test_contract_or_calendar_change_invalidates_relevant_cached_decision(self):
++        first=self.publish()['receipt']
++        initial=self.view()['snapshot']
++        policy={'contracts':{'intraday_price':{'version':'v2','source_ref':'https://example.invalid/strict','max_age_seconds':1}}}
++        with patch.object(e,'build',side_effect=AssertionError('irrelevant detail duplication')):
++            second=self.publish(at='2026-09-08T12:01:00Z',policy=policy)['receipt']
++        self.assertNotEqual(first['validity_policy_hash'],second['validity_policy_hash'])
++        self.assertEqual(first['snapshot_id'],second['snapshot_id'])
++        self.assertFalse(self.view(at='2026-09-08T12:01:00Z',policy=policy)['scope_publications']['recommendations']['current_usable'])
++        self.assertEqual(self.view(snapshot_id=initial['id'])['snapshot']['records'],initial['records'])
++        self.assertEqual(t.evaluate(daily(),AT,calendar(version='v2'))['calendar_version'],'v2')
++
++    def test_proven_optional_research_no_longer_delays_core_publication(self):
++        events=['input','recommendation_and_required_gates']
++        published=self.publish()
++        events.append('publish')
++        self.assertEqual(published['publication_state'],'published')
++        events.append('historical_research_complete_at_simulated_120000ms')
++        self.assertLess(events.index('publish'),len(events)-1)
++        # Assert the real wiring, not merely this fixture's hand-written event order.
++        source=(ROOT/'tools/agents/research_pipeline_agent.py').read_text()
++        self.assertLess(source.index('steps.append(publish_daily_core('),source.index("add('research_hypothesis'"))
++        self.assertGreater(source.index('steps.append(publish_daily_core('),source.index("add('paper_trader_integrity'"))
++        self.assertIn("add('paper_fund_historical_replay'",source)
++
++    def test_optional_label_does_not_override_actual_required_dependency(self):
++        self.report['steps'].append({'agent':'labelled_optional_context','status':'failed_optional','produces':['synthetic-required-input']})
++        self.report['steps'][0]['consumes']=['synthetic-required-input']
++        receipt=self.publish()['receipt']
++        self.assertEqual(receipt['publication_guard']['state'],'blocked')
++        self.assertTrue(receipt['publication_guard']['required_consumer_failures'])
++        self.assertNotIn('recommendations',self.view()['scope_publications'])
++
++    def test_post_publication_research_failure_preserves_published_result(self):
++        self.publish()
++        original=self.view()['scope_publications']['recommendations']
++        self.report['steps'].append({'agent':'research_hypothesis','status':'failed_optional','returncode':124})
++        from tools.agents.lib.pipeline_state import build_pipeline_state
++        state=build_pipeline_state(self.report)
++        self.assertEqual(state['result']['state'],'partial')
++        self.assertEqual(self.view()['scope_publications']['recommendations'],original)
++
++    def test_required_gate_failure_preserves_previous_valid_generation(self):
++        self.publish()
++        original=self.view()['scope_publications']['recommendations']
++        self.inputs['recommendations']['items'][0]['analysis_price']=90000
++        self.report['steps'][0].update(status='failed_required',returncode=1)
++        attempt=self.publish(at='2026-09-08T12:01:00Z')['receipt']
++        view=self.view(at='2026-09-08T12:01:00Z')
++        self.assertEqual(view['scope_publications']['recommendations']['snapshot_id'],original['snapshot_id'])
++        self.assertTrue(view['scope_publications']['recommendations']['retained_from_previous_attempt'])
++        self.assertIn('required_gates_blocked',attempt['publication_guard']['reason'])
++
++    def test_normal_zero_recommendations_differs_from_failure_empty_array(self):
++        self.publish()
++        self.inputs['recommendations']['items']=[]
++        self.inputs['recommendations']['status']='ok'
++        zero=self.publish(at='2026-09-08T12:01:00Z')['receipt']
++        self.assertEqual(zero['coverage']['recommendations']['state'],'empty')
++        view=self.view(at='2026-09-08T12:01:00Z')
++        self.assertEqual([r for r in view['scope_snapshots']['recommendations']['records'] if r['scope']=='recommendations'],[])
++        self.inputs['recommendations']['status']='failed'
++        self.publish(at='2026-09-08T12:02:00Z')
++        self.assertEqual(self.view()['scope_publications']['recommendations']['snapshot_id'],zero['snapshot_id'])
++        self.db=Path(self.tmp.name)/'empty.sqlite3'
++        self.publish()
++        self.assertNotIn('recommendations',self.view()['scope_publications'])
++
++    def test_partial_scopes_keep_their_actual_generation_and_source_time(self):
++        self.publish()
++        original=self.view()['scope_publications']['recommendations']
++        self.inputs['recommendations']['status']='failed'
++        self.inputs['gainers']['items'][0]['volume']=3000000
++        attempt=self.publish(at='2026-09-08T12:01:00Z')['receipt']
++        view=self.view(at='2026-09-08T12:01:00Z')
++        self.assertFalse(view['status']['current_usable'])
++        self.assertEqual(view['scope_publications']['recommendations']['published_at'],original['published_at'])
++        self.assertEqual(view['scope_publications']['gainers']['snapshot_id'],attempt['snapshot_id'])
++        g=next(r for r in view['scope_snapshots']['gainers']['records'] if r['scope']=='gainers')
++        self.assertFalse(g['trade_eligible'])
++        self.assertEqual(g['source_time']['provider_value'],AT)
++
++    def test_interrupted_publication_is_atomic_and_retry_is_idempotent(self):
++        self.publish()
++        original=self.view()['scope_publications']
++        with sqlite3.connect(self.db) as conn:
++            original_pointers=conn.execute('SELECT * FROM scope_publications ORDER BY scope').fetchall()
++        self.inputs['gainers']['items'][0]['volume']=3000000
++        def fault(conn):
++            self.assertEqual(self.view()['scope_publications'],original)
++            raise RuntimeError('synthetic pointer commit fault')
++        self.assertEqual(self.publish(before_commit=fault)['receipt']['state'],'failed')
++        retained=self.view()['scope_publications']
++        for name, meta in original.items():
++            self.assertTrue(retained[name]['retained_from_previous_attempt'])
++            self.assertEqual({k:v for k,v in retained[name].items() if k not in ('retained_from_previous_attempt','reused_in_current_attempt')},
++                             {k:v for k,v in meta.items() if k not in ('retained_from_previous_attempt','reused_in_current_attempt')})
++        with sqlite3.connect(self.db) as conn:
++            self.assertEqual(conn.execute('SELECT * FROM scope_publications ORDER BY scope').fetchall(),original_pointers)
++        self.assertEqual(len(self.view()['history']),1)
++        self.publish()
++        count=len(self.view()['history'])
++        self.publish()
++        self.assertEqual(len(self.view()['history']),count)
++        with sqlite3.connect(self.db) as c:
++            self.assertEqual(c.execute('PRAGMA integrity_check').fetchone()[0],'ok')
++
++    def test_overlapping_attempts_preserve_writer_ownership_and_newer_valid_result(self):
++        e.connect(self.db).close()
++        with ThreadPoolExecutor(max_workers=3) as pool:
++            list(pool.map(lambda _:self.publish(),range(6)))
++        self.assertEqual(len(self.view()['history']),1)
++        self.inputs['gainers']['items'][0]['volume']=3000000
++        newer=self.publish(at='2026-09-08T12:02:00Z')['receipt']
++        self.inputs['gainers']['items'][0]['volume']=1
++        self.assertEqual(self.publish(at='2026-09-08T12:01:00Z')['receipt']['state'],'superseded')
++        self.assertEqual(self.view()['scope_publications']['gainers']['snapshot_id'],newer['snapshot_id'])
++        from tools.agents.research_pipeline_agent import runtime_writer_audit
++        audit=runtime_writer_audit('test',{'writes':[],'enforce_writes':True},[],{}, {'/tmp/opendart_financials_latest.json':{'mtime_ns':2,'size':1}})
++        self.assertGreater(audit['unexpected_count'],0)
++
++    def test_fixed_input_decisions_auth_and_phase1_state_contracts_are_preserved(self):
++        before=copy.deepcopy(self.inputs)
++        self.publish()
++        self.assertEqual(self.inputs,before)
++        record=next(r for r in self.view()['snapshot']['records'] if r['scope']=='recommendations')
++        self.assertEqual(record['action'],before['recommendations']['items'][0]['action'])
++        self.assertFalse(record['trade_eligible'])
++        from test_status_lifecycle import APITests
++        APITests('test_http_auth_root_path_and_status_views_with_synthetic_inputs').test_http_auth_root_path_and_status_views_with_synthetic_inputs()
++        APITests('test_recommendation_unknown_and_confirmed_zero_contract').test_recommendation_unknown_and_confirmed_zero_contract()
++
++    def test_resource_measurement_and_natural_run_claims_are_evidence_scoped(self):
++        path=ROOT.parent/'artifacts/resource-comparison.json'
++        data=json.loads(path.read_text())
++        self.assertFalse(data['production_observed'])
++        for name in ('before','after'):
++            for key in ('start_to_core_publish_ms','total_run_ms','stage_durations','reused_detail_count','additional_model_calls','additional_model_tokens','inserted_rows','stored_byte_delta'):
++                self.assertIn(key,data[name])
++            self.assertEqual(data[name]['additional_model_calls'],0)
++        self.assertEqual(data['before']['input_hash'],data['after']['input_hash'])
++        self.assertIn('synthetic',data['measurement_kind'])
++
++
++if __name__=='__main__':
++    unittest.main()
+--- /dev/null
++++ b/tests/test_daily_publication_edges.py
+@@ -0,0 +1,74 @@
++"""Additional edge regressions for immutable scope identities and policy changes."""
++import copy
++import sqlite3
++import unittest
++from unittest.mock import patch
++from test_daily_publication import DailyPublicationTests, calendar, daily
++from tools.agents.lib import investment_evidence as e, source_time as t
++
++
++class EdgeTests(unittest.TestCase):
++    def setUp(self):
++        self.fixture=DailyPublicationTests()
++        self.fixture.setUp()
++        self.addCleanup(self.fixture.doCleanups)
++
++    def test_other_scope_change_preserves_recommendation_publication_time(self):
++        f=self.fixture
++        f.publish()
++        before=f.view()['scope_publications']['recommendations']
++        f.inputs['gainers']['items'][0]['volume']=8000000
++        f.publish(at='2026-09-08T12:01:00Z')
++        after=f.view(at='2026-09-08T12:01:00Z')['scope_publications']['recommendations']
++        for key in ('snapshot_id','content_id','published_at','analysis_generated_at','run_id','input_provenance'):
++            self.assertEqual(before[key],after[key])
++        self.assertTrue(after['reused_in_current_attempt'])
++        self.assertFalse(after['retained_from_previous_attempt'])
++
++    def test_provider_collection_and_wrapper_recheck_do_not_reanalyze(self):
++        f=self.fixture
++        f.publish()
++        f.inputs['gainers']['run_at']='2026-09-08T12:01:00Z'
++        f.inputs['gainers']['items'][0]['captured_at']='2026-09-08T12:01:00Z'
++        with patch.object(e,'build',side_effect=AssertionError('collection is not analysis')):
++            receipt=f.publish(at='2026-09-08T12:01:00Z')['receipt']
++        self.assertEqual(receipt['processing_state'],'checked_no_change')
++        self.assertEqual(len(f.view()['history']),1)
++
++    def test_empty_without_success_contract_and_failed_guard_never_zero(self):
++        f=self.fixture
++        f.inputs['recommendations']['items']=[]
++        self.assertFalse(f.publish()['receipt']['coverage']['recommendations']['current_usable'])
++        self.assertNotIn('recommendations',f.view()['scope_publications'])
++
++    def test_calendar_coverage_timezone_and_session_conflicts_fail_closed(self):
++        for update,reason in [({'coverage_end':'2026-09-07T00:00:00Z'},'calendar_coverage_unknown'),
++                              ({'exchange_timezone':'invalid/zone'},'calendar_timezone_unknown'),
++                              ({'sessions':[{}]},'calendar_session_conflict')]:
++            c=calendar();c.update(update)
++            self.assertEqual(t.evaluate(daily(),'2026-09-08T12:00:00Z',c)['reason'],reason)
++        self.assertEqual(t.evaluate(dict(daily(),trading_date='2026-09-07'),'2026-09-08T12:00:00Z',calendar())['reason'],'provider_trading_date_conflict')
++
++    def test_current_policy_recheck_never_rewrites_stored_details(self):
++        f=self.fixture
++        f.publish()
++        with sqlite3.connect(f.db) as conn:
++            before=conn.execute('SELECT * FROM snapshots').fetchall(),conn.execute('SELECT * FROM revisions').fetchall()
++        policy={'contracts':{'intraday_price':{'version':'strict-v2','source_ref':'https://example.invalid/strict','max_age_seconds':0}}}
++        view=f.view(at='2026-09-08T12:01:00Z',policy=policy)
++        self.assertFalse(view['scope_publications']['recommendations']['current_usable'])
++        with sqlite3.connect(f.db) as conn:
++            self.assertEqual(before,(conn.execute('SELECT * FROM snapshots').fetchall(),conn.execute('SELECT * FROM revisions').fetchall()))
++
++    def test_unverified_eligible_record_does_not_escape_through_gainer_packet(self):
++        f=self.fixture
++        f.inputs['recommendations']['items'][0]['trade_eligible']=True
++        f.report['steps'][0]['status']='failed_required'
++        f.publish()
++        view=f.view(scope='gainers')
++        self.assertNotIn('recommendations',view['scope_publications'])
++        self.assertTrue(all(r['scope']=='gainers' and not r['trade_eligible'] for r in view['snapshot']['records']))
++
++
++if __name__=='__main__':
++    unittest.main()
+--- a/tests/test_investment_evidence.py
++++ b/tests/test_investment_evidence.py
+@@ -16,6 +16,9 @@
+ 
+ 
+ def sample_inputs():
++    # Explicit synthetic provider contract. Legacy captured_at is collection time,
++    # so precise provider observations must be supplied independently in fixtures.
++    age_contract = {'version': 'synthetic-v1', 'source_ref': 'https://example.invalid/fixture-contract', 'max_age_seconds': 43200}
+     source = {'source_id': 'synthetic-news-1', 'revision': 1, 'title': '합성 기업 공급 차질 발표',
+               'url': 'https://example.invalid/synthetic/supply', 'published_at': '2026-09-08T10:00:00+00:00'}
+     issue = {'issue_id': 'synthetic-event-1', 'revision': 1, 'type': 'news_first_market_issue',
+@@ -23,7 +26,7 @@
+              'mentioned_symbols': ['005930.KS'], 'sources': [source],
+              'narrative': '합성 입력: 공급 차질 영향은 원문 확인 필요',
+              'price_confirmation': {'avg_1d_return_pct': 9.4, 'avg_volume_spike': 2.3, 'as_of': AT}}
+-    return {
++    inputs = {
+         'recommendations': {'run_at': '2026-09-08T01:00:00+00:00', 'items': [
+             {'symbol': '005930.KS', 'name': '합성 기업 A', 'market': 'KR', 'action': 'watch',
+              'recommendation_history_id': 42, 'recommendation_reason': '합성 기존 gated 관찰 사유',
+@@ -42,6 +45,19 @@
+             {'symbol': 'ABC', 'name': '합성 무관 기업', 'market': 'US', 'direction': 'gainer',
+              'price': 12, 'change_pct': 8, 'captured_at': AT},
+             {'symbol': 'LOSS', 'direction': 'loser', 'price': 4, 'change_pct': -5}]}}
++    for scope in ('issues', 'news'):
++        for row in inputs[scope]['issues']:
++            for src in row['sources']:
++                src['validity_contract'] = age_contract.copy()
++            row['price_confirmation'].update(market='KR', source_kind='intraday_price', validity_contract=age_contract.copy())
++            for member in row.get('members', []):
++                member.update(market='KR', source_kind='intraday_price', validity_contract=age_contract.copy())
++    for scope in ('recommendations', 'gainers'):
++        for row in inputs[scope]['items']:
++            row.update(source_kind='intraday_price', validity_contract=age_contract.copy())
++            if scope == 'gainers':
++                row['provider_timestamp'] = row.get('captured_at')
++    return inputs
+ 
+ 
+ class EvidenceTests(unittest.TestCase):
+@@ -155,7 +171,7 @@
+         self.assertEqual(receipt['state'], 'partial')
+         self.assertEqual(self.view()['snapshot']['id'], first['snapshot_id'])
+         self.assertEqual(self.view()['status']['coverage']['issues']['state'], 'unavailable')
+-        empty = {k: {'run_at': AT, field: []} for k, (_, field) in e.INPUTS.items()}
++        empty = {k: {'run_at': AT, 'status': 'ok', field: []} for k, (_, field) in e.INPUTS.items()}
+         self.assertEqual(self.run_it(empty)['state'], 'updated')
+         self.assertTrue(all(v['state'] == 'empty' for v in self.view()['snapshot']['coverage'].values()))
+         stale = e.read_view(self.store, at='2026-09-11T12:00:00Z')
+@@ -168,7 +184,7 @@
+         self.assertEqual(self.run_it()['state'], 'failed')
+         self.assertEqual(self.view()['snapshot']['id'], first['snapshot_id'])
+         self.inputs = sample_inputs()
+-        self.inputs['gainers']['run_at'] = '2026-09-08T12:01:00Z'
++        self.inputs['gainers']['items'][0]['volume'] = 2700000  # Change analysis input, not wrapper check time.
+         with patch.object(e, 'build', side_effect=RuntimeError('secret raw payload')):
+             result = self.run_it()
+         self.assertEqual(result['state'], 'failed')
+--- a/tests/test_investment_evidence_review.py
++++ b/tests/test_investment_evidence_review.py
+@@ -118,7 +118,7 @@
+         first = self.view()['snapshot']
+         old = next(r for r in first['records'] if r['scope'] == 'recommendations')
+         self.data['recommendations']['items'][0]['recommendation_reason'] = '나중에 변경된 이유'
+-        self.data['news']['issues'][0]['sources'].append({'url':'https://example.invalid/later', 'title':'추후 뉴스', 'published_at':'2026-09-08T12:10:00Z'})
++        self.data['news']['issues'][0]['sources'].append({'url':'https://example.invalid/later', 'title':'추후 뉴스', 'published_at':'2026-09-08T12:10:00Z', 'validity_contract': self.data['news']['issues'][0]['sources'][0]['validity_contract'].copy()})
+         self.run_it('2026-09-08T12:20:00Z')
+         current = next(r for r in self.view('2026-09-08T12:20:00Z')['snapshot']['records'] if r['scope'] == 'recommendations')
+         self.assertEqual(current['id'], old['id'])
+--- a/tests/test_investment_evidence_ui.mjs
++++ b/tests/test_investment_evidence_ui.mjs
+@@ -11,9 +11,9 @@
+ const script=fs.readFileSync(path.join(root,'static/investment-evidence.js'),'utf8');
+ function all(node){return [node,...node.children.flatMap(all)];}
+ // Structural disclosure model, not layout/rendering or keyboard emulation.
+-function disclosed(node){return node._text+(node.tagName==='details'&&!node.open?node.children.filter(n=>n.tagName==='summary'):node.children).map(disclosed).join('\n');}
++function disclosed(node){return node.hidden?'':node._text+(node.tagName==='details'&&!node.open?node.children.filter(n=>n.tagName==='summary'):node.children).map(disclosed).join('\n');}
+ const cardOf=h=>h.nodes().find(n=>n.tagName==='article');
+-async function setup() {
++async function setup(initialFixture = fixture, failInitially = false, hasCanonicalScopes = false) {
+   class Node {
+     constructor(tag){this.tagName=tag;this.children=[];this.listeners={};this.attributes={};this.dataset={};this._text='';this.open=false;}
+     set textContent(v){this.children=[];this._text=String(v);}get textContent(){return this._text+this.children.map(c=>c.textContent).join('');}
+@@ -23,22 +23,95 @@
+     async click(){for(const f of this.listeners.click||[])await f({target:this});}
+     async change(){for(const f of this.listeners.change||[])await f({target:this});}
+   }
+-  const target=new Node('main');let payload=structuredClone(fixture),fail=false,tab='evidence';const requests=[];
++  const target=new Node('main');let payload=structuredClone(initialFixture),fail=failInitially,tab='evidence';const requests=[];
++  const scopeButtons=hasCanonicalScopes?['recommendations','issues','gainers'].map(key=>{const n=new Node('button');n.dataset.todayScope=key;return n;}):[];
+   const document={createElement:t=>new Node(t),getElementById:id=>id==='investment-evidence-content'?target:null,
+-    querySelector:selector=>selector.includes('root-path')?{content:'/paper-trader'}:null,querySelectorAll:()=>[],addEventListener:()=>{}};
++    querySelector:selector=>selector.includes('root-path')?{content:'/paper-trader'}:null,querySelectorAll:s=>s==='[data-today-scope]'?scopeButtons:[],addEventListener:()=>{}};
+   const window={};
+   const context={document,window,URL,console,location:{hash:''},switchMonitorTab:value=>{tab=value;},fetch:async(url,options)=>{
+     requests.push({url,options});return {ok:!fail,status:fail?503:200,json:async()=>structuredClone(payload)};
+   }};
+   vm.runInNewContext(script,context,{timeout:2000});await window.loadInvestmentEvidence();
+   const findButton=label=>all(target).find(n=>n.tagName==='button'&&n.textContent.startsWith(label));
+-  return {target,window,requests,context,findButton,nodes:()=>all(target),setPayload:p=>{payload=p;},fail:()=>{fail=true;},getTab:()=>tab};
++  return {target,window,requests,context,findButton,scopeButtons,nodes:()=>all(target),setPayload:p=>{payload=p;},fail:()=>{fail=true;},getTab:()=>tab};
+ }
++test('canonical scopes replace duplicate visible controls while legacy shortcuts still select',async()=>{
++  const h=await setup(fixture,false,true);
++  const aliases=h.nodes().filter(n=>n.dataset.evidenceScope);assert.equal(aliases.length,3);assert.ok(aliases.every(n=>n.hidden));
++  assert.equal(h.scopeButtons.filter(n=>n.attributes['aria-pressed']==='true')[0].dataset.todayScope,'recommendations');
++  await h.findButton('시장 이슈').click();
++  assert.equal(h.scopeButtons.filter(n=>n.attributes['aria-pressed']==='true')[0].dataset.todayScope,'issues');
++  assert.ok(h.nodes().filter(n=>n.dataset.evidenceScope).every(n=>n.hidden));
++  const standalone=await setup();assert.equal(standalone.nodes().filter(n=>n.dataset.evidenceScope&&!n.hidden).length,3);
++});
++test('normal global status is compact but one disclosure retains original clocks and per-result evidence',async()=>{
++  const h=await setup(),top=h.nodes().find(n=>n.className==='ie-status');
++  assert.equal(top.children.filter(n=>n.tagName==='p').length,1);
++  assert.doesNotMatch(disclosed(top),/마지막 유효 성공|추천 근거 게시/);
++  const d=top.children.find(n=>n.tagName==='details');d.open=true;
++  assert.ok(disclosed(top).includes(fixture.status.last_successful_at));assert.ok(disclosed(top).includes(fixture.snapshot.generated_at));
++  const r=fixture.snapshot.records.find(r=>r.scope==='recommendations'),card=cardOf(h);
++  assert.match(disclosed(card),/자료 기준.*분석 시각/s);assert.match(disclosed(card),/반대·약화 근거/);
++  assert.match(disclosed(card),/재검토 조건/);assert.ok(card.textContent.includes(r.analysis_generated_at));
++});
++test('dirty market explains generic zero and one retained card; independent scenarios preserve exact expectations',async()=>{
++  const rich=JSON.parse(fs.readFileSync(path.join(root,'../artifacts/ui-fixture/view.json'),'utf8'));
++  const zero=structuredClone(rich);zero.snapshot.records=zero.snapshot.records.filter(r=>r.scope!=='recommendations');delete zero.scope_snapshots;delete zero.scope_publications;
++  zero.status.state='updated';zero.status.current_usable=true;zero.status.coverage.recommendations={state:'empty',current_usable:true,inputs:{}};
++  const dirty=await setup(rich);const select=dirty.nodes().find(n=>n.attributes['aria-label']==='분석 시장');select.value='KR';await select.change();
++  dirty.setPayload(zero);await dirty.window.loadInvestmentEvidence(true);
++  assert.doesNotMatch(disclosed(dirty.target),/조건을 충족한 추천 없음/);
++  const failed=structuredClone(rich);failed.status.state='failed';failed.status.current_usable=false;
++  dirty.setPayload(failed);await dirty.window.loadInvestmentEvidence(true);assert.equal(dirty.nodes().filter(n=>n.tagName==='article').length,1);
++  const cleanZero=await setup(zero);assert.match(disclosed(cleanZero.target),/조건을 충족한 추천 없음/);assert.equal(cleanZero.nodes().filter(n=>n.tagName==='article').length,0);
++  const cleanFailed=await setup(failed);cleanFailed.fail();await cleanFailed.window.loadInvestmentEvidence(true);
++  assert.equal(cleanFailed.nodes().filter(n=>n.tagName==='article').length,2);assert.match(disclosed(cleanFailed.target),/조회 실패/);
++});
+ test('Korean technical facts, source times, counters, root-path and read-only fetch',async()=>{
+   const h=await setup();assert.match(h.target.textContent,/MFI: 84/);assert.match(h.target.textContent,/단일 DX/);
+   assert.match(h.target.textContent,/사후 맥락/);assert.match(h.target.textContent,/모델 0회/);
+   assert.equal(h.requests[0].url,'/paper-trader/api/investment-evidence');assert.equal(h.requests[0].options.credentials,'same-origin');
+   assert.equal(h.nodes().filter(n=>n.tagName==='article').length,1);
++});
++test('rich UI fixture retains all six records, units, sources, formulas and exact raw data',async()=>{
++  const rich=JSON.parse(fs.readFileSync(path.join(root,'../artifacts/ui-fixture/view.json'),'utf8'));
++  const h=await setup(rich);
++  for(const scope of ['recommendations','issues','gainers']) {
++    h.window.selectInvestmentEvidenceScope(scope);
++    const cards=h.nodes().filter(n=>n.tagName==='article');assert.equal(cards.length,2);
++    for(const card of cards) {
++      assert.match(disclosed(card),/반대·약화 근거/);assert.match(disclosed(card),/재검토 조건/);
++      const raw=card.children.find(n=>n.className==='ie-raw-audit');assert.ok(raw);raw.open=true;
++      const data=JSON.parse(raw.children.find(n=>n.tagName==='pre').textContent);
++      assert.deepEqual(data.record,rich.snapshot.records.find(r=>r.id===card.dataset.evidenceId));
++      const full=card.children.find(n=>n.className==='ie-evidence-audit');full.open=true;
++      for(const t of data.record.technical_observations || []) {assert.ok(disclosed(full).includes(t.period_and_basis));assert.ok(disclosed(full).includes(String(t.value)));}
++    }
++  }
++  assert.equal(h.requests.length,1,'scope presentation reuses the loaded result');
++});
++test('related analysis return preserves explicit market, ticker and scope',async()=>{
++  const rich=JSON.parse(fs.readFileSync(path.join(root,'../artifacts/ui-fixture/view.json'),'utf8'));
++  const h=await setup(rich);
++  let market=h.nodes().find(n=>n.attributes['aria-label']==='분석 시장');market.value='KR';await market.change();
++  const ticker=h.nodes().find(n=>n.attributes['aria-label']==='정확한 티커');ticker.value='005930.KS';await ticker.change();
++  const original=h.nodes().filter(n=>n.tagName==='article').map(n=>n.dataset.evidenceId);assert.equal(original.length,1);
++  await h.findButton('연관 이슈:').click();assert.match(disclosed(cardOf(h)),/시장 이슈/);
++  await h.findButton('이전 분석 목록으로 돌아가기').click();
++  assert.equal(h.nodes().find(n=>n.attributes['aria-label']==='분석 시장').value,'KR');
++  assert.equal(h.nodes().find(n=>n.attributes['aria-label']==='정확한 티커').value,'005930.KS');
++  assert.deepEqual(h.nodes().filter(n=>n.tagName==='article').map(n=>n.dataset.evidenceId),original);
++});
++test('explicit market filter does not infer market from a ticker',async()=>{
++  const p=structuredClone(fixture);for(const r of p.snapshot.records){delete r.market;if(r.source_time)r.source_time.market=null;}
++  const h=await setup(p);const select=h.nodes().find(n=>n.attributes['aria-label']==='분석 시장');select.value='KR';await select.change();
++  assert.equal(h.nodes().filter(n=>n.tagName==='article').length,0);assert.doesNotMatch(h.target.textContent,/조건을 충족한 추천 없음/);
++});
++test('first fetch failure exposes a retry control without fake success',async()=>{
++  const h=await setup(fixture,true);
++  assert.ok(h.findButton('다시 조회'));assert.match(h.target.textContent,/조회 실패/);
++  assert.equal(h.nodes().filter(n=>n.tagName==='article').length,0);
++  assert.doesNotMatch(h.target.textContent,/조건을 충족한 추천 없음/);
+ });
+ test('three scopes connect and exact symbol filtering excludes substring matches',async()=>{
+   const h=await setup();await h.findButton('연관 이슈:').click();assert.match(h.target.textContent,/중요도 91/);
+@@ -117,7 +190,8 @@
+     assert.ok(disclosed(audit).includes(String(t.value)));
+   }
+   assert.ok(disclosed(audit).includes(r.recommended_at));assert.ok(disclosed(audit).includes(r.analysis_generated_at));
+-  const raw=all(audit).find(n=>n.className==='ie-raw-audit');raw.open=true;
++  // Exact data is now reachable with one disclosure from the card.
++  const raw=card.children.find(n=>n.className==='ie-raw-audit');assert.ok(raw);raw.open=true;
+   const restored=JSON.parse(raw.children.find(n=>n.tagName==='pre').textContent);
+   assert.deepEqual(restored.record,r);
+   assert.deepEqual(restored.sources,fixture.snapshot.sources.filter(s=>r.source_ids.includes(s.id)));
+@@ -168,6 +242,26 @@
+   assert.match(text,/마지막 유효 성공 2026.09.07 21:00 KST/);assert.match(text,/이전 전체 완료본/);
+   assert.match(text,/추천 근거: 자료 유효성 미충족/);assert.match(text,/시장 이슈:/);assert.match(text,/급등 관측:/);
+   assert.doesNotMatch(text,/checked_no_change|T12:00/);
++});
++test('new valid zero scope hides previous recommendation cards and preserves its identity',async()=>{
++  const h=await setup(),p=structuredClone(fixture);
++  const scope=structuredClone(p.snapshot);scope.id='new-zero';scope.records=[];scope.sources=[];
++  p.scope_snapshots={recommendations:scope};
++  p.scope_publications={recommendations:{snapshot_id:'new-zero',run_id:'zero-run',published_at:'2026-09-08T12:01:00Z',analysis_generated_at:'2026-09-08T12:01:00Z',current_usable:true,current_validity:{state:'empty',current_usable:true}}};
++  h.setPayload(p);await h.window.loadInvestmentEvidence(true);
++  assert.equal(h.nodes().filter(n=>n.tagName==='article').length,0);
++  assert.match(h.target.textContent,/정상 분석 완료 · 0건/);
++  assert.match(h.target.textContent,/zero-run/);
++});
++test('retained category exposes original identity and limitation independently',async()=>{
++  const h=await setup(),p=structuredClone(fixture);
++  p.scope_publications.recommendations.retained_from_previous_attempt=true;
++  p.scope_publications.recommendations.run_id='original-recommendation-run';
++  p.scope_publications.recommendations.current_usable=false;
++  h.setPayload(p);await h.window.loadInvestmentEvidence(true);
++  assert.match(h.target.textContent,/이 범주는 이전 유효 결과/);
++  assert.match(h.target.textContent,/original-recommendation-run/);
++  assert.match(h.target.textContent,/유효성 확인 필요/);
+ });
+ test('explicit dark title and ticker colors exceed 4.5 contrast by declared CSS, not visual QA',async()=>{
+   const h=await setup(),css=fs.readFileSync(path.join(root,'static/investment-evidence.css'),'utf8');
+--- /dev/null
++++ b/tests/test_ui_asset_loading.py
+@@ -0,0 +1,37 @@
++"""New UI assets use real parsed tags and exact in-process HTTP bytes; no lifespan."""
++import contextlib
++from dataclasses import replace
++import io
++import re
++import unittest
++from unittest.mock import patch
++from scripts import check_monitor_ui_contract as check
++
++
++class UIAssetTests(unittest.TestCase):
++    def test_stale_inert_missing_and_duplicate_assets_rejected(self):
++        html = check.MONITOR_HTML.read_text()
++        check.check_readability_assets(html, 'current')
++        for asset in ('monitor-navigation.js', 'monitor-readability.css', 'investment-evidence.css', 'style.css'):
++            tag = re.search(r'<(?:script|link)\b[^>]*' + re.escape(asset) + r'\?v=[^>]+>(?:</script>)?', html)[0]
++            for changed in ('', '<!--' + tag + '-->', '<template>' + tag + '</template>', tag + tag,
++                            re.sub(r'sha256-[a-f0-9]+', 'sha256-0000000000000000', tag)):
++                with self.subTest(asset=asset, mutation=changed), contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
++                    check.check_readability_assets(html.replace(tag, changed), 'synthetic negative')
++
++    def test_new_assets_serve_exact_bytes_under_both_monitor_urls(self):
++        from fastapi.testclient import TestClient
++        from app import main
++        from urllib.parse import urljoin
++        with patch.object(main, 'settings', replace(main.settings, app_root_path='/paper-trader')), patch.object(main, 'load_auth_users', side_effect=AssertionError('private auth forbidden')):
++            client = TestClient(main.app, root_path='/paper-trader')
++            try:
++                for page in ('monitor', 'monitor-mobile-live'):
++                    for name in ('monitor-navigation.js','monitor-readability.css','investment-evidence.js','investment-evidence.css','style.css'):
++                        raw = (check.ROOT / 'static' / name).read_bytes()
++                        url = urljoin('/paper-trader/' + page, './static/' + name + '?v=' + check.monitor_cache_token(raw))
++                        response = client.get(url)
++                        self.assertEqual(response.status_code, 200)
++                        self.assertEqual(response.content, raw)
++            finally:
++                client.close()
+--- /dev/null
++++ b/tests/test_ui_priority.mjs
+@@ -0,0 +1,113 @@
++// Dependency-free routing/loading/state contracts. Does not claim browser layout.
++import fs from 'node:fs';
++import vm from 'node:vm';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++const read=name=>fs.readFileSync(new URL('../static/'+name,import.meta.url),'utf8');
++const source=read('monitor.js');
++const browserSource=fs.readFileSync(new URL('../scripts/browser_ui_priority.mjs',import.meta.url),'utf8');
++test('browser inPage evaluates selectors with quotes as arguments, not nested literals',async()=>{
++  const expressions=[];
++  const ctx={evaluate:async code=>{expressions.push(code);return vm.runInNewContext(code,{document:{querySelector:selector=>({value:selector})}});}};
++  const a=browserSource.indexOf('async function inPage('),b=browserSource.indexOf('async function check(',a);
++  vm.runInNewContext(browserSource.slice(a,b),ctx);
++  for(const selector of ['[aria-label="분석 시장"]','[aria-label="정확한 티커"]',`[data-name="a'quoted\\value"]`]) {
++    assert.equal(await ctx.inPage(s=>document.querySelector(s).value,selector),selector);
++  }
++  assert.equal(expressions.length,3);
++  const old='document.querySelector("[aria-label=\"분석 시장\"]").value';
++  assert.throws(()=>new vm.Script(old),SyntaxError,'reproduces operator Runtime.evaluate failure');
++});
++test('browser resetScenario navigates to a new document, awaits render and resets request fixtures',async()=>{
++  const calls=[],packet={status:{state:'updated'}};
++  const ctx={structuredClone,fixture:packet,apiFailed:true,emptyOutcomes:true,packet:null,scenarioNumber:0,diagnostics:{},baseline:false,assert,
++    inPage:async fn=>fn.toString().includes('__previousUIScenario')?calls.push('mark-old-document'):{market:'all',filter:'',cards:2,selected:'recommendations'},
++    send:async(method,p)=>{calls.push(method);assert.match(p.url,/scenario=isolated-1#evidence$/);},
++    eventually:async expr=>{calls.push('await-new-render');assert.match(expr,/!window.__previousUIScenario/);assert.match(expr,/\.ie-status/);},
++    settleRender:async()=>calls.push('settle')};
++  const a=browserSource.indexOf('async function resetScenario('),b=browserSource.indexOf('async function capture(',a);
++  vm.runInNewContext(browserSource.slice(a,b),ctx);await ctx.resetScenario('isolated');
++  assert.deepEqual(calls,['mark-old-document','Page.navigate','await-new-render','settle']);
++  assert.equal(ctx.apiFailed,false);assert.equal(ctx.emptyOutcomes,false);assert.deepEqual(ctx.packet,packet);
++});
++class Node {
++  constructor(dataset={}){this.dataset=dataset;this.attributes={};this.children=[];this.listeners={};this.hidden=false;this.active=false;this.textContent='';this.classList={toggle:(_,v)=>this.active=v};}
++  setAttribute(k,v){this.attributes[k]=v;}addEventListener(k,f){this.listeners[k]=f;}append(n){this.children.push(n);}replaceChildren(){this.children=[];this.textContent='';}focus(){this.focused=true;}
++  click(){return this.listeners.click?.({target:this});}
++}
++function navigation() {
++  const html=read('monitor.html');
++  const tabs=[...html.matchAll(/data-tab="([^"]+)"/g)].map(m=>new Node({tab:m[1]}));tabs[0].active=true;
++  const details=[...html.matchAll(/data-detail-tab="([^"]+)"/g)].map(m=>new Node({detailTab:m[1]}));details[0].active=true;
++  const panels=details.map(b=>new Node({detailTabPanel:b.dataset.detailTab}));
++  const main=['today','validation','paper','operations'].map(k=>new Node({mainGroup:k}));
++  const scopes=['recommendations','issues','gainers'].map(k=>new Node({todayScope:k}));
++  const links=new Node(),today=new Node(),storage=new Map();let selected='overview',scope;
++  const document={activeElement:null,createElement:()=>new Node(),getElementById:id=>id==='group-detail-links'?links:today,
++    addEventListener:()=>{},querySelector:q=>q==='.monitor-tab.active'?tabs.find(n=>n.active):q==='.inner-tab.active'?details.find(n=>n.active):null,
++    querySelectorAll:q=>({'.monitor-tab':tabs,'.inner-tab':details,'.detail-tab-panel':panels,'[data-main-group]':main,'[data-today-scope]':scopes,'[data-group-detail]':links.children}[q]||[])};
++  const window={selectInvestmentEvidenceScope:s=>scope=s};
++  const ctx={document,window,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},switchMonitorTab:tab=>{selected=tab;window.monitorNavigation.sync(tab);}};
++  vm.runInNewContext(read('monitor-navigation.js'),ctx);
++  return {tabs,details,panels,main,scopes,links,today,window,storage,selected:()=>selected,scope:()=>scope};
++}
++test('four groups expose every original tab and detail, with one canonical panel',()=>{
++  const h=navigation(),seen=new Set();
++  for(const main of h.main){main.click();h.tabs.filter(b=>!b.hidden).forEach(b=>seen.add(b.dataset.tab));h.links.children.filter(b=>!b.hidden).forEach(b=>seen.add(b.dataset.groupDetail));}
++  assert.equal(seen.size,18);
++  for(const detail of h.details){h.window.monitorNavigation.go('details',detail.dataset.detailTab);assert.equal(h.panels.filter(p=>p.active).length,1);assert.equal(h.panels.find(p=>p.active).dataset.detailTabPanel,detail.dataset.detailTab);}
++  assert.equal(h.storage.get('paper_trader_detail_tab'),'backtests');
++});
++test('three visible scopes route to evidence and group return keeps destination',()=>{
++  const h=navigation();
++  for(const b of h.scopes){b.click();assert.equal(h.selected(),'evidence');assert.equal(h.scope(),b.dataset.todayScope);}
++  h.main[1].click();assert.equal(h.today.hidden,true);h.main[0].click();assert.equal(h.selected(),'evidence');assert.equal(h.today.hidden,false);
++  assert.equal(h.scope(),'gainers');
++});
++test('worker cadence is not evidence for scheduled execution; absent counts remain unknown',()=>{
++  const output={};const ctx={setHtml:(k,v)=>output[k]=v,fmtDateTime:x=>String(x),fmtDurationSec:x=>String(x),fmt:x=>String(x),pct:x=>String(x)};
++  vm.runInNewContext(source.slice(source.indexOf('function renderValidationWorkerStatus'),source.indexOf('function renderValidationMain')),ctx);
++  ctx.renderValidationWorkerStatus({worker:{last_run_at:'2026-09-08',cadence_recommendation:'3m'}});
++  assert.match(output['validation-worker-summary'],/예정 미확인/);assert.match(output['validation-worker-metrics'],/실패 미확인/);
++  ctx.renderValidationWorkerStatus({next_run_at:'2026-09-09T00:00:00Z'});assert.match(output['validation-worker-summary'],/2026-09-09T00:00:00Z/);
++});
++test('empty performance folds missing KPIs; rich data opens them; operator choice retained on repeat',()=>{
++  const output={},details={dataset:{},open:true};
++  const ctx={document:{getElementById:()=>details},setHtml:(k,v)=>output[k]=v,renderOutcomeGrid:()=>{},renderAftermarketReviewPanel:()=>{},renderValidationWorkerStatus:()=>{},renderCards:()=>{},avgNum:()=>null,pct:String,auditFlagLabel:String};
++  vm.runInNewContext(source.slice(source.indexOf('function renderValidationMain'),source.indexOf('function evalPayloadForFreshness')),ctx);
++  const render=rows=>ctx.renderValidationMain({}, {},{items:rows},{},{},{},{},{},{});
++  render([]);assert.equal(details.open,false);assert.match(output['validation-daily-summary'],/0%를 뜻하지/);
++  render([{status:'complete',trade_date:'2026-09-08'}]);assert.equal(details.open,true);
++  details.open=false;render([{status:'complete',trade_date:'2026-09-08'}]);assert.equal(details.open,false);
++});
++test('failed endpoints settle, preserve valid cached input and expose retry; ordinary navigation reuses data',async()=>{
++  const state=new Node();let calls=0,fail=true;
++  const ctx={document:{getElementById:()=>state,createElement:()=>new Node()},console:{warn:()=>{},error:()=>{}},window:{},
++    monitorDataCache:{},monitorLoadedTabs:new Set(),monitorTabDataKeys:{overview:['good','bad']},activeMonitorTab:()=> 'overview',
++    fetchMonitorDataKey:async k=>{calls++;if(k==='bad'&&fail)throw Error('synthetic');return {items:[1]};},monitorDataSnapshot:()=>({previous:'retained'}),renderMonitor:p=>assert.equal(p.previous,'retained')};
++  vm.runInNewContext(source.slice(source.indexOf('const monitorLoadErrors ='),source.indexOf('async function load()')),ctx);
++  await ctx.ensureTabLoaded('overview');assert.equal(ctx.window.paperTraderMonitorLoaded,true);assert.match(state.children[0].textContent,/일부 자료 조회 실패/);
++  await ctx.ensureTabLoaded('overview');assert.equal(calls,2);
++  fail=false;await state.children[1].click();assert.equal(calls,4);assert.doesNotMatch(state.children[0].textContent,/조회 실패/);
++});
++test('both failed API and failed static snapshot reject, not silently become empty success',async()=>{
++  let fallback=null;
++  const ctx={api:async()=>{throw Error('synthetic');},staticJson:async()=>fallback};
++  vm.runInNewContext(source.slice(source.indexOf('async function apiWithStaticFallback'),source.indexOf('async function apiPost')),ctx);
++  await assert.rejects(ctx.apiWithStaticFallback('/api/test','/static/test',{}),/조회 실패/);
++  fallback={items:[{id:42}]};const prior=await ctx.apiWithStaticFallback('/api/test','/static/test',{});
++  assert.equal(prior.items[0].id,42);assert.equal(prior._artifact_warning.type,'static_fallback');
++});
++test('table headers and localized scroll have meaningful accessible names',()=>{
++  const target={};const ctx={document:{getElementById:()=>target},escapeHtml:s=>s.replaceAll('<','&lt;')};
++  vm.runInNewContext(source.slice(source.indexOf('function renderTable('),source.indexOf('function marketOf(')),ctx);
++  ctx.renderTable('x',['종목','수익률 (%)'],[{x:1}],()=>'<tr><td>합성</td><td>-123.456</td></tr>');
++  assert.match(target.innerHTML,/scope="col"/);assert.match(target.innerHTML,/role="region"/);assert.match(target.innerHTML,/수익률 \(%\)/);assert.match(target.innerHTML,/-123.456/);assert.match(target.innerHTML,/좌우로 이동/);
++});
++test('performance price preserves decimal precision, declared unit and unknown vs zero',()=>{
++  const ctx={escapeHtml:String};vm.runInNewContext(source.slice(source.indexOf('function outcomePriceLabel'),source.indexOf('function sortedOutcomeDates')),ctx);
++  assert.equal(ctx.outcomePriceLabel(null),'미확인');assert.equal(ctx.outcomePriceLabel(0),'0');
++  const html=ctx.outcomePricePair({entry_close:123456789.123456,event_price:123456700.123456,market:'US'});
++  assert.match(html,/123,456,789.123456/);assert.match(html,/USD/);
++  assert.match(ctx.outcomePricePair({entry_close:1,event_price:0}),/통화 미확인/);
++});
+--- /dev/null
++++ b/tools/agents/lib/core_publication.py
+@@ -0,0 +1,45 @@
++"""Commit daily evidence inside the existing pipeline process and SQLite lock."""
++from . import investment_evidence as evidence
++from .pipeline_state import result_state, recommendation_aggregation, run_identity
++
++
++def publish(store, loader, steps, config, run_id, integrity, *, at=None, policy=None, before_commit=None):
++    clock = evidence.now if at is None else None
++    at = at or evidence.now()
++    # Read inside evidence's BEGIN IMMEDIATE ownership boundary.
++    guard = {'state': 'unknown', 'run_id': run_id, 'reason': 'required_protection_unverified'}
++
++    def checked_inputs():
++        inputs = loader()
++        recommendations = inputs.get('recommendations') or {}
++        report = {'steps': steps, 'status': 'ok', 'pipeline_run_id': run_id,
++                  'run_at': at, 'recommendations_summary': recommendation_aggregation(recommendations),
++                  'integrity_summary': integrity,
++                  'runtime_writer_summary': {'unexpected_count': sum((s.get('runtime_writer_audit') or {}).get('unexpected_count', 0) for s in steps)}}
++        state = result_state(report, config)
++        reasons = []
++        if state['required_gates'] != 'passed':
++            reasons.append('required_gates_' + state['required_gates'])
++        if state['safety'] != 'passed':
++            reasons.append('integrity_' + state['safety'])
++        if state['runtime_writer_audit']['unexpected_count']:
++            reasons.append('undeclared_writer')
++        if not run_id or run_identity(recommendations) != run_id:
++            reasons.append('recommendation_run_identity_unverified')
++        if state['recommendation_count'] is None:
++            reasons.append('recommendation_count_unknown')
++        guard.update(state='blocked' if reasons else 'passed', reason=';'.join(reasons) or 'required_execution_and_safety_passed',
++                     required_failures=[s.get('agent') for s in state['required_failures']],
++                     missing_required_stages=state['missing_required_stages'],
++                     required_consumer_failures=state['required_consumer_failures'])
++        return inputs
++
++    receipt = evidence.run(store, checked_inputs, at, policy=policy, guard=guard, before_commit=before_commit, clock=clock)
++    return {'agent': 'core_daily_publication', 'status': 'ok' if receipt.get('current_usable') else 'failed_optional',
++            'required': False, 'returncode': 0 if receipt.get('current_usable') else 1,
++            'run_id': run_id, 'run_at': at, 'receipt': receipt,
++            'started_at': at, 'ended_at': receipt.get('commit_completed_at') or (clock() if clock else at),
++            'publication_state': 'published' if receipt.get('current_usable') else 'partial_or_retained',
++            'stage_metadata': {'writes': ['state/investment_evidence.sqlite3'],
++                               'consumes': [key + '.json' for key, _ in evidence.INPUTS.values()],
++                               'execution': 'normal', 'lifecycle': 'active'}}
+--- a/tools/agents/lib/investment_evidence.py
++++ b/tools/agents/lib/investment_evidence.py
+@@ -15,8 +15,9 @@
+ from pathlib import Path
+ from urllib.parse import urlsplit
+ from zoneinfo import ZoneInfo
+-
+-VERSION = 'investment_evidence.v2_review01'
++from . import source_time
++
++VERSION = 'investment_evidence.v3_daily_publication'
+ GAIN_MIN_PCT = 5.0  # Display-only sharp-rise criterion; never a trading threshold.
+ INPUTS = {'recommendations': ('recommendations_latest', 'items'),
+           'issues': ('market_issue_scout_latest', 'issues'),
+@@ -129,6 +130,20 @@
+             semantic[scope].pop('as_of', None)  # freshness belongs to the attempt, not analysis identity
+             for row in semantic[scope]['rows']:
+                 row.pop('upstream_id', None)
++    for packet in semantic.values():
++        if packet:
++            packet.pop('as_of', None)  # Producer wrapper time is attempt/provenance metadata.
++            packet.pop('publication_guard', None)
++            packet.pop('run_id', None)
++            # Policy reevaluation does not create another immutable analysis.
++            for row in packet['rows']:
++                if row.get('record_kind') == 'observed_gainer' and row.get('as_of') == (row.get('source_time') or {}).get('fetched_at'):
++                    row.pop('as_of', None)
++                for temporal in [row.get('source_time'), *[s.get('source_time') for s in row.get('sources', [])],
++                                 *[m.get('source_time') for m in row.get('member_observations', [])]]:
++                    if temporal:
++                        temporal.pop('validity_contract', None)
++                        temporal.pop('fetched_at', None)
+     return digest([VERSION, semantic])
+ 
+ 
+@@ -191,7 +206,8 @@
+                 relations += [{'symbol': symbol(m.get('symbol')), 'basis': 'members'} for m in members if symbol(m.get('symbol'))]
+                 sources = []
+                 for source in objects(row.get('sources', [])) + objects(row.get('narrative_sources', [])):
+-                    projected_source = {k: text(source.get(k)) for k in ('source_id', 'id', 'revision', 'title', 'url', 'published_at', 'first_seen_at', 'accepted_at', 'snippet', 'summary', 'source', 'domain', 'correction_note')}
++                    projected_source = {k: text(source.get(k)) for k in ('source_id', 'id', 'revision', 'title', 'url', 'published_at', 'modified_at', 'fetched_at', 'content_hash', 'supersedes', 'first_seen_at', 'accepted_at', 'snippet', 'summary', 'source', 'domain', 'correction_note')}
++                    projected_source['source_time'] = source_time.contract(source, kind='article', value=source.get('published_at'))
+                     projected_source['snippet'] = projected_source['snippet'] or projected_source['summary']
+                     sources.append(projected_source)
+                 projected.append({
+@@ -209,7 +225,8 @@
+                     'avg_5d_return_pct': number(row.get('avg_5d_return_pct')),
+                     'avg_volume_spike': number(row.get('avg_volume_spike', (row.get('price_confirmation') or {}).get('avg_volume_spike'))),
+                     'price_as_of': text((row.get('price_confirmation') or {}).get('as_of')),
+-                    'member_observations': [{k: text(m.get(k)) for k in ('symbol', 'latest_date', 'return_1d_pct', 'return_5d_pct', 'return_20d_pct', 'volume_spike')} for m in members],
++                    'member_observations': [dict({k: text(m.get(k)) for k in ('symbol', 'latest_date', 'return_1d_pct', 'return_5d_pct', 'return_20d_pct', 'volume_spike')}, source_time=source_time.contract(dict(m, market=m.get('market') or row.get('market')), kind='daily_bar', value=m.get('latest_date'))) for m in members],
++                    'source_time': source_time.contract(row.get('price_confirmation') or {}, kind='unknown', value=(row.get('price_confirmation') or {}).get('as_of')),
+                 })
+             else:
+                 sym = symbol(row.get('symbol'))
+@@ -239,8 +256,11 @@
+                     'technical': {k: number(tech.get(k)) for k in TECH},
+                     'obv_trend': text(tech.get('obv_trend')),
+                     'risk_summary': text(row.get('risk_summary')),
++                    'source_time': source_time.contract(dict(row, fetched_at=row.get('fetched_at') or (row.get('captured_at') if scope == 'gainers' else None)), kind='daily_bar' if scope == 'recommendations' else 'intraday_price', value=(row.get('analysis_price_date') or row.get('latest_price_date')) if scope == 'recommendations' else row.get('provider_timestamp')),
+                 })
+-        result[scope] = {'as_of': text(packet.get('run_at')), 'status': text(packet.get('status') or (packet.get('contract') or {}).get('status') or 'ok'),
++        result[scope] = {'as_of': text(packet.get('run_at')), 'status': text(packet.get('status') or (packet.get('contract') or {}).get('status') or ('ok' if rows else 'unknown')),
++                         'run_id': text(packet.get('pipeline_run_id') or (packet.get('lineage') or {}).get('pipeline_run_id')),
++                         'publication_guard': packet.get('publication_guard'),
+                          'rows': sorted({dumps(r): r for r in projected}.values(), key=dumps)}
+     return result
+ 
+@@ -256,13 +276,18 @@
+     CREATE TABLE IF NOT EXISTS corrections(id INTEGER PRIMARY KEY, target_id TEXT, recorded_at TEXT, author TEXT, note TEXT);
+     CREATE TABLE IF NOT EXISTS provenance(entity_id TEXT, token TEXT, payload TEXT, PRIMARY KEY(entity_id,token));
+     CREATE TABLE IF NOT EXISTS original_rationales(identity TEXT PRIMARY KEY, payload TEXT);
++    CREATE TABLE IF NOT EXISTS scope_publications(scope TEXT PRIMARY KEY, snapshot_id TEXT, published_at TEXT, payload TEXT);
+     ''')
+     return conn
+ 
+ 
+-def revision(conn, kind, entity_id, content, at, metrics):
++def revision(conn, kind, entity_id, content, at, metrics, clock=None):
+     old = conn.execute('SELECT revision, content_hash, first_seen_at, payload FROM revisions WHERE kind=? AND entity_id=? ORDER BY revision DESC LIMIT 1', (kind, entity_id)).fetchone()
+-    hashed = digest(content)
++    def analysis_content(value):
++        if isinstance(value, dict):
++            return {k: analysis_content(v) for k, v in value.items() if k not in ('validity_contract', 'time_class')}
++        return [analysis_content(v) for v in value] if isinstance(value, list) else value
++    hashed = digest(analysis_content(content))
+     if old and old[1] == hashed:
+         metrics['reused_analyses'] += 1
+         return json.loads(old[3])
+@@ -274,6 +299,9 @@
+             metrics['unique_new_sources'] += 1
+     item = dict(content, id=entity_id, revision=(old[0] + 1 if old else 1),
+                 first_seen_at=(old[2] if old else at), accepted_at=at, analysis_generated_at=at)
++    completed_at = clock() if clock else at
++    item.update(analysis_started_at=at, analysis_completed_at=completed_at, stored_at=completed_at,
++                local_first_recorded_at=item['first_seen_at'])
+     conn.execute('INSERT INTO revisions VALUES(?,?,?,?,?,?,?)', (kind, entity_id, item['revision'], hashed, item['first_seen_at'], at, dumps(item)))
+     return item
+ 
+@@ -297,7 +325,7 @@
+     return 'available_before_recommendation_not_performance_proof'
+ 
+ 
+-def build(conn, inputs, at, metrics):
++def build(conn, inputs, at, metrics, clock=None):
+     sources, issues, records = {}, [], []
+     source_candidates = {}
+     for scope in ('issues', 'news'):
+@@ -335,7 +363,7 @@
+             content['unknowns'].append('생산자 메타데이터 상충: ' + ', '.join(conflicts) + ' · 해당 출처의 해석만 보류')
+         pub = stamp(content['published_at'])
+         content['time_class'] = ('future_time' if pub > stamp(at) else ('historical' if (stamp(at) - pub).total_seconds() > 7 * 86400 else 'dated')) if pub else 'unknown_time'
+-        sources[sid] = revision(conn, 'source', sid, content, at, metrics)
++        sources[sid] = revision(conn, 'source', sid, content, at, metrics, clock)
+     for scope in ('issues', 'news'):
+         for row in (inputs.get(scope) or {}).get('rows', []):
+             refs = sorted(set(source_key(s) for s in row['sources']))
+@@ -370,7 +398,7 @@
+                         opposing_evidence=contrary, unknowns=unknowns,
+                         reconsideration=['연결 기업을 명시한 원문과 발표시각 확인 시 영향 해석 재검토', f"다음 종가에서 현재 평균 등락 {move if move is not None else '미확인'}%의 방향 유지/반전 확인"],
+                         pre_event_performance_eligible=False)
+-            issues.append(revision(conn, 'record', iid, item, at, metrics))
++            issues.append(revision(conn, 'record', iid, item, at, metrics, clock))
+     records.extend(issues)
+     for scope in ('recommendations', 'gainers'):
+         for row in (inputs.get(scope) or {}).get('rows', []):
+@@ -447,7 +475,7 @@
+                 item['original_rationale'] = origin
+                 item['recommended_at'] = origin['recommended_at']
+                 item['rationale_status'] = 'retrospective_revision' if row['reason'] != origin['reason'] or sorted(refs) != origin['source_ids'] or {sid: sources[sid]['revision'] for sid in refs} != origin['source_revisions'] or tech != origin['technical_observations'] else 'first_accepted'
+-            records.append(revision(conn, 'record', rid, item, at, metrics))
++            records.append(revision(conn, 'record', rid, item, at, metrics, clock))
+     return {'sources': list(sources.values()), 'records': records,
+             'source_errors': [{'source_id': s['id'], 'fields': s['conflicting_fields']} for s in sources.values() if s['conflicting_fields']]}
+ 
+@@ -468,34 +496,52 @@
+     result = []
+     for row in rows:
+         if scope in ('recommendations', 'gainers'):
+-            result.append({'kind': 'price', 'entity': row['symbol'], 'as_of': row['as_of']})
++            result.append({'kind': 'price', 'entity': row['symbol'], 'as_of': row['as_of'], 'source_time': row['source_time']})
+             if any(v is not None for v in row['technical'].values()):
+-                result.append({'kind': 'technical', 'entity': row['symbol'], 'as_of': row['technical_as_of']})
++                result.append({'kind': 'technical', 'entity': row['symbol'], 'as_of': row['technical_as_of'], 'source_time': dict(row['source_time'], provider_value=row['technical_as_of'], precision=source_time.precision(row['technical_as_of']))})
+         else:
+-            result += [{'kind': 'source', 'entity': source_key(s), 'as_of': s['published_at']} for s in row['sources']]
+-            result += [{'kind': 'member_price', 'entity': m['symbol'], 'as_of': m['latest_date']} for m in row['member_observations']]
++            result += [{'kind': 'source', 'entity': source_key(s), 'as_of': s['published_at'], 'source_time': s['source_time']} for s in row['sources']]
++            result += [{'kind': 'member_price', 'entity': m['symbol'], 'as_of': m['latest_date'], 'source_time': m['source_time']} for m in row['member_observations']]
+             if any(row[k] is not None for k in ('avg_1d_return_pct', 'avg_5d_return_pct', 'avg_volume_spike')) and not row['member_observations']:
+-                result.append({'kind': 'price_confirmation', 'entity': row['semantic_id'], 'as_of': row['price_as_of']})
++                result.append({'kind': 'price_confirmation', 'entity': row['semantic_id'], 'as_of': row['price_as_of'], 'source_time': row['source_time']})
+             if not row['sources'] and not row['member_observations']:
+                 result.append({'kind': 'issue_basis', 'entity': row['semantic_id'], 'as_of': None})
+     return result
+ 
+ 
+-def refresh_coverage(cov, at):
++def temporal_policy():
++    # Optional application policy; no calendar installed or inferred by default.
++    path = Path(__file__).resolve().parents[3] / 'configs/research_pipeline.yaml'
++    try:
++        policy = json.loads(path.read_text()).get('evidence_temporal') or {}
++        return policy if isinstance(policy, dict) else {}
++    except (OSError, ValueError):
++        return {}
++
++
++def refresh_coverage(cov, at, policy=None):
++    policy = temporal_policy() if policy is None else policy
+     for value in cov.values():
+         for entry in value['inputs'].values():
+             entry.update(freshness(entry['as_of'], at))
+             for observation in entry.get('observations', []):
+-                observation.update(freshness(observation['as_of'], at))
++                temporal = observation.get('source_time') or source_time.contract({}, value=observation['as_of'])
++                judgment = source_time.evaluate(temporal, at, (policy.get('calendars') or {}).get(temporal.get('market')),
++                                               (policy.get('contracts') or {}).get(temporal.get('source_kind')) or temporal.get('validity_contract'))
++                observation.update(state=judgment['state'], current_validity=judgment)
+             entry['current_usable'] = (entry['availability'] != 'unavailable' and entry['upstream_status'] in ('ok', 'watch', 'ready', 'updated', 'completed')
+-                                       and entry['state'] == 'fresh' and all(o['state'] == 'fresh' for o in entry.get('observations', [])))
++                                       and stamp(entry['as_of']) is not None and entry['state'] != 'future_time'
++                                       and (entry['state'] == 'fresh' if not entry.get('observations') else True)
++                                       and all(o['state'] == 'fresh' for o in entry.get('observations', [])))
+         present = all(e['availability'] != 'unavailable' and e['upstream_status'] in ('ok', 'watch', 'ready', 'updated', 'completed') for e in value['inputs'].values())
+         value['current_usable'] = all(e['current_usable'] for e in value['inputs'].values()) and not value.get('source_errors')
+         value['state'] = ('empty' if all(e['count'] == 0 for e in value['inputs'].values()) else 'available') if value['current_usable'] else ('partial' if present else 'unavailable')
++        if value.get('gate_reason'):
++            value.update(current_usable=False, state='unavailable')
+     return cov
+ 
+ 
+-def coverage(inputs, at):
++def coverage(inputs, at, policy=None):
+     out = {}
+     for scope, keys in [('recommendations', ['recommendations']), ('issues', ['issues', 'news']), ('gainers', ['gainers'])]:
+         entries = {k: {'availability': 'unavailable' if inputs[k] is None else ('empty' if not inputs[k]['rows'] else 'available'),
+@@ -503,10 +549,10 @@
+                        'observations': observations(k, (inputs[k] or {}).get('rows', [])),
+                        **freshness((inputs[k] or {}).get('as_of'), at)} for k in keys}
+         out[scope] = {'inputs': entries}
+-    return refresh_coverage(out, at)
+-
+-
+-def attach_source_errors(cov, data, at):
++    return refresh_coverage(out, at, policy)
++
++
++def attach_source_errors(cov, data, at, policy=None):
+     failed_ids = {s['source_id'] for s in data.get('source_errors', [])}
+     sources = {s['id']: s for s in data['sources']}
+     for value in cov.values():
+@@ -514,12 +560,15 @@
+             for obs in entry.get('observations', []):
+                 if obs['kind'] == 'source' and obs['entity'] in sources:
+                     obs['as_of'] = sources[obs['entity']]['published_at']
++                    # Merge compatible producer timestamps without replacing current policy.
++                    obs['source_time']['provider_value'] = obs['as_of']
++                    obs['source_time']['precision'] = source_time.precision(obs['as_of'])
+     for scope in SCOPES:
+         cov[scope]['source_errors'] = sorted({sid for row in data['records'] if row['scope'] == scope for sid in row['source_ids'] if sid in failed_ids})
+         scoped = [row for row in data['records'] if row['scope'] == scope]
+         cov[scope]['affected_record_ids'] = [row['id'] for row in scoped if failed_ids.intersection(row['source_ids'])]
+         cov[scope]['unaffected_record_count'] = len(scoped) - len(cov[scope]['affected_record_ids'])
+-    return refresh_coverage(cov, at)
++    return refresh_coverage(cov, at, policy)
+ 
+ 
+ def record_provenance(conn, inputs, at):
+@@ -529,37 +578,75 @@
+             conn.execute('INSERT OR IGNORE INTO provenance VALUES(?,?,?)', (row['semantic_id'], digest(payload), dumps(dict(payload, first_recorded_at=at))))
+ 
+ 
+-def run(store, loader, at=None):
++def run(store, loader, at=None, *, policy=None, guard=None, before_commit=None, clock=None):
++    clock = clock or (now if at is None else None)
+     at = at or now()
+     start = time.monotonic()
+     conn = connect(store)
+     metrics = {'unique_new_sources': 0, 'new_analyses': 0, 'reused_analyses': 0, 'changed_analyses': 0, 'model_calls': 0, 'model_tokens': 0, 'analysis_mode': 'deterministic_upstream_reuse'}
+     try:
+         conn.execute('BEGIN IMMEDIATE')
++        latest = conn.execute('SELECT attempted_at FROM attempts ORDER BY id DESC LIMIT 1').fetchone()
++        if latest and stamp(at) and stamp(latest[0]) and stamp(at) < stamp(latest[0]):
++            conn.execute('ROLLBACK')
++            return {'state': 'superseded', 'attempted_at': at, 'current_usable': False,
++                    'reason': 'newer_attempt_already_committed', 'metrics': metrics}
+         # Load after acquiring writer lock so an older waiting run cannot publish stale input.
+         inputs = project(loader())
+         record_provenance(conn, inputs, at)
+         key = input_key(inputs)
+-        cov = coverage(inputs, at)
++        policy = temporal_policy() if policy is None else policy
++        cov = coverage(inputs, at, policy)
+         previous = conn.execute('SELECT payload FROM snapshots WHERE id=?', (key,)).fetchone()
+         if previous:
+             data = json.loads(previous[0])
+             metrics['reused_analyses'] = len(data['sources']) + len(data['records'])
+             processing_state = 'checked_no_change'
+         else:
+-            data = build(conn, inputs, at, metrics)
++            data = build(conn, inputs, at, metrics, clock) if clock else build(conn, inputs, at, metrics)
+             processing_state = 'updated'
+-        attach_source_errors(cov, data, at)
++        attach_source_errors(cov, data, at, policy)
++        recommendation_guard = guard or (inputs.get('recommendations') or {}).get('publication_guard')
++        rec_rows = (inputs.get('recommendations') or {}).get('rows', [])
++        if recommendation_guard is not None or any(r.get('trade_eligible') for r in rec_rows):
++            if not isinstance(recommendation_guard, dict) or recommendation_guard.get('state') != 'passed':
++                cov['recommendations'].update(current_usable=False, state='unavailable', gate_reason=(recommendation_guard or {}).get('reason') or 'required_protection_unverified')
+         complete = all(v['current_usable'] for v in cov.values())
+         if not previous:
+-            packet = dict(data, id=key, schema=VERSION, generated_at=at, complete=complete, current_usable=complete, analysis_complete=True, coverage=cov)
++            packet = dict(data, id=key, schema=VERSION, generated_at=at, complete=complete, current_usable=complete, analysis_complete=True, coverage=cov,
++                          analysis_started_at=at, analysis_completed_at=clock() if clock else at)
+             # A->B->A retains the original immutable A; no duplicate publication.
+             conn.execute('INSERT OR IGNORE INTO snapshots VALUES(?,?,?,?)', (key, at, int(complete), dumps(packet)))
+         state = processing_state if complete else 'partial'
+         metrics['processing_seconds'] = round(time.monotonic() - start, 6)
+-        receipt = dict(state=state, processing_state=processing_state, current_usable=complete, schema=VERSION, attempted_at=at, snapshot_id=key, coverage=cov, metrics=metrics)
++        receipt = dict(state=state, processing_state=processing_state, current_usable=complete, schema=VERSION, attempted_at=at, snapshot_id=key, coverage=cov, metrics=metrics,
++                       validity_policy=policy, validity_policy_hash=source_time.policy_fingerprint(policy),
++                       publication_guard=recommendation_guard, run_id=(guard or {}).get('run_id'), scope_content_ids={})
++        publication_at = clock() if clock else at
++        for scope in SCOPES:
++            keys = ['issues', 'news'] if scope == 'issues' else [scope]
++            provenance = {k: {'run_id': (inputs[k] or {}).get('run_id'), 'producer_run_at': (inputs[k] or {}).get('as_of')} for k in keys}
++            scoped_records = [r for r in data['records'] if r['scope'] == scope]
++            content_id = digest([VERSION, scope, [(r['id'], r['revision']) for r in scoped_records], provenance if not scoped_records else None])
++            receipt['scope_content_ids'][scope] = content_id
++            if not cov[scope]['current_usable']:
++                continue
++            prior = conn.execute('SELECT payload FROM scope_publications WHERE scope=?', (scope,)).fetchone()
++            if prior and json.loads(prior[0]).get('content_id') == content_id:
++                continue
++            publication = {'snapshot_id': key, 'published_at': publication_at, 'scope': scope,
++                           'content_id': content_id,
++                           'run_id': (guard or {}).get('run_id'), 'input_provenance': provenance,
++                           'analysis_generated_at': max((r['analysis_generated_at'] for r in scoped_records), default=data.get('generated_at', at)), 'coverage': cov[scope],
++                           'validity_policy_hash': receipt['validity_policy_hash'], 'schema': VERSION}
++            # A repeated check does not rewrite publication identity or original time.
++            conn.execute('INSERT INTO scope_publications VALUES(?,?,?,?) ON CONFLICT(scope) DO UPDATE SET snapshot_id=excluded.snapshot_id,published_at=excluded.published_at,payload=excluded.payload',
++                         (scope, key, publication_at, dumps(publication)))
+         conn.execute('INSERT INTO attempts(attempted_at,state,snapshot_id,payload) VALUES(?,?,?,?)', (at, state, key, dumps(receipt)))
++        if before_commit:
++            before_commit(conn)  # Isolated fault injection; transaction includes details and pointers.
+         conn.execute('COMMIT')
++        receipt['commit_completed_at'] = clock() if clock else at
+         return receipt
+     except Exception as exc:
+         if conn.in_transaction:
+@@ -572,7 +659,7 @@
+         conn.close()
+ 
+ 
+-def read_view(store, scope=None, sym=None, snapshot_id=None, at=None):
++def read_view(store, scope=None, sym=None, snapshot_id=None, at=None, *, policy=None):
+     if scope and scope not in SCOPES:
+         raise ValueError('invalid_scope')
+     if sym is not None and not symbol(sym):
+@@ -582,12 +669,15 @@
+     conn = sqlite3.connect(Path(store).resolve().as_uri() + '?mode=ro', uri=True)
+     try:
+         conn.execute('BEGIN')
++        policy = temporal_policy() if policy is None else policy
+         attempt = conn.execute('SELECT payload FROM attempts ORDER BY id DESC LIMIT 1').fetchone()
+         status = json.loads(attempt[0]) if attempt else {'state': 'not_run'}
+         success = next((r for r in conn.execute("SELECT attempted_at, snapshot_id, payload FROM attempts WHERE state IN ('updated','checked_no_change') ORDER BY id DESC") if json.loads(r[2]).get('current_usable') is True and json.loads(r[2]).get('schema') == VERSION), None)
+         status['last_successful_at'] = success[0] if success else None
+         if status.get('coverage'):
+-            refresh_coverage(status['coverage'], at or now())
++            refresh_coverage(status['coverage'], at or now(), policy)
++            if status.get('publication_guard') and status['publication_guard'].get('state') != 'passed':
++                status['coverage']['recommendations'].update(current_usable=False, state='unavailable')
+             status['current_usable'] = all(v['current_usable'] for v in status['coverage'].values()) and status.get('schema') == VERSION
+             if not status['current_usable'] and status['state'] != 'failed':
+                 status['state'] = 'partial'
+@@ -598,7 +688,7 @@
+         if packet:
+             if selected == status.get('snapshot_id') and status.get('coverage'):
+                 packet['coverage'] = json.loads(dumps(status['coverage']))
+-            refresh_coverage(packet['coverage'], at or now())
++            refresh_coverage(packet['coverage'], at or now(), policy)
+             packet['current_usable'] = all(v['current_usable'] for v in packet['coverage'].values()) and packet.get('schema') == VERSION
+             records = packet['records']
+             linked = {link['issue_id'] for r in records if r.get('symbol') == symbol(sym) for link in r.get('issue_links', [])} if sym else set()
+@@ -609,7 +699,32 @@
+         corrections = [dict(id=r[0], target_id=r[1], recorded_at=r[2], author=r[3], note=r[4]) for r in conn.execute('SELECT * FROM corrections ORDER BY id DESC LIMIT 100')]
+         has_provenance = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='provenance'").fetchone()
+         provenance = [json.loads(r[0]) for r in conn.execute('SELECT payload FROM provenance ORDER BY rowid DESC LIMIT 300')] if has_provenance else []
++        publications, scope_snapshots = {}, {}
++        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='scope_publications'").fetchone():
++            for name, published_id, payload in conn.execute('SELECT scope,snapshot_id,payload FROM scope_publications'):
++                meta = json.loads(payload)
++                raw = conn.execute('SELECT payload FROM snapshots WHERE id=?', (published_id,)).fetchone()
++                if not raw:
++                    continue
++                scoped_packet = json.loads(raw[0])
++                scoped_packet['records'] = [r for r in scoped_packet['records'] if r['scope'] == name and (not sym or r.get('symbol') == symbol(sym) or any(link.get('symbol') == symbol(sym) for link in r.get('relations', [])))]
++                source_ids = {sid for r in scoped_packet['records'] for sid in r['source_ids']}
++                scoped_packet['sources'] = [s for s in scoped_packet['sources'] if s['id'] in source_ids]
++                same_content = meta.get('content_id') == (status.get('scope_content_ids') or {}).get(name) and meta.get('content_id') is not None
++                cov = {name: json.loads(dumps((status.get('coverage') or {}).get(name) if same_content and name in (status.get('coverage') or {}) else meta['coverage']))}
++                refresh_coverage(cov, at or now(), policy)
++                meta.update(current_usable=cov[name]['current_usable'], checked_at=at or now(),
++                            current_validity=cov[name], reused_in_current_attempt=same_content,
++                            retained_from_previous_attempt=not same_content or not (status.get('coverage') or {}).get(name, {}).get('current_usable', False))
++                scoped_packet.update(publication=meta, current_usable=meta['current_usable'])
++                # Keep linked issue/source versions from this generation, never another scope's.
++                publications[name] = meta
++                if not scope or scope == name:
++                    scope_snapshots[name] = scoped_packet
++        if scope and not snapshot_id and scope in scope_snapshots:
++            packet = scope_snapshots[scope]
+         return {'status': status, 'snapshot': packet, 'history': history, 'corrections': corrections, 'provenance': provenance,
++                'scope_publications': publications, 'scope_snapshots': scope_snapshots,
+                 'latest_attempt_snapshot_id': status.get('snapshot_id')}
+     finally:
+         conn.close()
+--- /dev/null
++++ b/tools/agents/lib/source_time.py
+@@ -0,0 +1,158 @@
++"""Source precision and current validity; never a recommendation gate.
++
++No holiday inference, network, local-date market inference or synthetic fallback.
++Calendar evidence must cover as_of and contain explicit aware session boundaries.
++"""
++from datetime import date, datetime, timezone
++import hashlib
++import json
++import math
++import re
++from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
++
++VERSION = 'source_time.v1'
++
++
++def instant(value):
++    try:
++        parsed = datetime.fromisoformat(str(value).replace('Z', '+00:00'))
++        return parsed.astimezone(timezone.utc) if parsed.tzinfo else None
++    except (ValueError, TypeError):
++        return None
++
++
++def precision(value):
++    try:
++        if isinstance(value, str) and len(value) == 10:
++            date.fromisoformat(value)
++            return 'date'
++    except ValueError:
++        pass
++    if instant(value):
++        clock = re.search(r'[T ]\d{2}:\d{2}(:\d{2})?([.,]\d+)?', value)
++        return ('fractional_second' if clock.group(2) else 'second' if clock.group(1) else 'minute') if clock else 'unknown'
++    return 'unknown'
++
++
++def contract(row, *, kind=None, value=None):
++    """Compatibility adapter: never substitute fetched/stored time for source."""
++    value = row.get('provider_value', value)
++    result = {'source_kind': row.get('source_kind') or kind or 'unknown',
++            'market': row.get('market'), 'exchange': row.get('exchange'),
++            'exchange_timezone': row.get('exchange_timezone'),
++            'provider_value': value, 'precision': row.get('precision') or precision(value),
++            'trading_date': row.get('trading_date') or (value if precision(value) == 'date' else None),
++            'session': row.get('reference_session'), 'session_final': row.get('session_final'),
++            'published_at': row.get('published_at'), 'modified_at': row.get('modified_at'),
++            'fetched_at': row.get('fetched_at'), 'first_collected_at': row.get('first_seen_at'),
++            'source_id': row.get('source_id'), 'source_ref': row.get('url') or row.get('source_ref'),
++            'content_hash': row.get('content_hash'), 'supersedes': row.get('supersedes'),
++            'validity_contract': row.get('validity_contract')}
++    for key, value in result.items():
++        if key not in ('session_final', 'validity_contract'):
++            result[key] = str(value)[:1600] if isinstance(value, (str, int, float)) else None
++    raw_policy = result['validity_contract']
++    result['validity_contract'] = {k: raw_policy.get(k) for k in ('version', 'source_ref', 'max_age_seconds')} if isinstance(raw_policy, dict) else None
++    result['session_final'] = row.get('session_final') if type(row.get('session_final')) is bool else None
++    return result
++
++
++def completed_session(calendar, market, at):
++    if not market:
++        return None, 'market_missing'
++    if not isinstance(calendar, dict) or not calendar.get('version') or not calendar.get('source_ref'):
++        return None, 'calendar_evidence_missing'
++    if calendar.get('market') != market or not calendar.get('exchange_timezone'):
++        return None, 'calendar_market_conflict'
++    try:
++        zone = ZoneInfo(calendar['exchange_timezone'])
++    except (ZoneInfoNotFoundError, ValueError, TypeError):
++        return None, 'calendar_timezone_unknown'
++    start, end = instant(calendar.get('coverage_start')), instant(calendar.get('coverage_end'))
++    current = instant(at)
++    if not current or not start or not end or not start <= current <= end:
++        return None, 'calendar_coverage_unknown'
++    sessions = calendar.get('sessions')
++    if not isinstance(sessions, list) or not sessions:
++        return None, 'calendar_sessions_missing'
++    completed, prior_close, seen = [], None, set()
++    for row in sessions:
++        if not isinstance(row, dict):
++            return None, 'calendar_session_conflict'
++        day = row.get('session')
++        opened, closed = instant(row.get('open_utc')), instant(row.get('close_utc'))
++        if precision(day) != 'date' or day in seen or not opened or not closed or opened >= closed or (prior_close and opened <= prior_close) or opened.astimezone(zone).date().isoformat() != day:
++            return None, 'calendar_session_conflict'
++        seen.add(day)
++        prior_close = closed
++        if closed <= current:
++            completed.append(row)
++    return (completed[-1], None) if completed else (None, 'completed_session_unknown')
++
++
++def evaluate(source, at, calendar=None, policy=None, intended_use='daily_analysis'):
++    current, supplied = instant(at), instant(source.get('provider_value'))
++    value, kind = source.get('provider_value'), source.get('source_kind')
++    policy = policy if policy is not None else source.get('validity_contract')
++    policy = policy if isinstance(policy, dict) else None
++    calendar = calendar if isinstance(calendar, dict) else None
++    basis = {'schema': VERSION, 'as_of': at, 'source_value': value,
++             'precision': source.get('precision') or precision(value), 'intended_use': intended_use,
++             'contract_version': (policy or {}).get('version'),
++             'calendar_version': (calendar or {}).get('version'),
++             'calendar_ref': (calendar or {}).get('source_ref'), 'required_session': None,
++             'age_seconds': (current - supplied).total_seconds() if current and supplied else None,
++             'recommendation_authority': False, 'cause_status': 'unproven'}
++
++    def result(state, reason):
++        return dict(basis, state=state, reason=reason)
++
++    if not current:
++        return result('unknown_time', 'as_of_requires_timezone')
++    if source.get('precision') and source['precision'] != precision(value):
++        return result('unknown_time', 'source_precision_conflict')
++    pub, mod, fetched = (instant(source.get(k)) for k in ('published_at', 'modified_at', 'fetched_at'))
++    if (supplied and supplied > current) or (mod and mod > current) or (fetched and fetched > current):
++        return result('future_time', 'future_source_or_collection')
++    if (pub and mod and mod < pub) or (fetched and (mod or supplied) and fetched < (mod or supplied)):
++        return result('inconsistent', 'source_collection_order_conflict')
++    if kind == 'daily_bar':
++        day = source.get('trading_date')
++        if precision(value) == 'date' and value != day:
++            return result('inconsistent', 'provider_trading_date_conflict')
++        if precision(day) != 'date':
++            return result('unknown_time', 'trading_date_missing')
++        session, reason = completed_session(calendar, source.get('market'), at)
++        if reason:
++            return result('unknown_time', reason)
++        if source.get('exchange_timezone') and source['exchange_timezone'] != calendar['exchange_timezone']:
++            return result('unknown_time', 'source_calendar_timezone_conflict')
++        if source.get('exchange') and calendar.get('exchange') != source['exchange']:
++            return result('unknown_time', 'source_calendar_exchange_conflict')
++        basis['required_session'] = session['session']
++        if day > session['session']:
++            return result('future_time', 'source_session_not_completed')
++        if day < session['session']:
++            return result('stale', 'missing_latest_completed_session')
++        if source.get('session_final') is False:
++            return result('unknown_time', 'bar_not_final')
++        if intended_use != 'daily_analysis':
++            return result('unknown_time', 'daily_context_not_intraday_quote')
++        return result('fresh', 'matches_explicit_completed_session')
++    if kind not in ('intraday_price', 'article'):
++        return result('unknown_time', 'source_kind_unknown')
++    if not supplied:
++        return result('unknown_time', 'precise_provider_time_missing')
++    if kind == 'intraday_price' and basis['precision'] not in ('second', 'fractional_second'):
++        return result('unknown_time', 'provider_time_precision_insufficient')
++    if kind == 'intraday_price' and not source.get('market'):
++        return result('unknown_time', 'market_missing')
++    if not isinstance(policy, dict) or not policy.get('version') or not policy.get('source_ref') or type(policy.get('max_age_seconds')) not in (int, float) or not math.isfinite(policy['max_age_seconds']) or policy['max_age_seconds'] < 0:
++        return result('unknown_time', 'provider_age_contract_missing')
++    if basis['age_seconds'] > policy['max_age_seconds']:
++        return result('stale', 'background_only' if kind == 'article' else 'provider_quote_expired')
++    return result('fresh', 'within_explicit_age_contract')
++
++
++def policy_fingerprint(policy):
++    return hashlib.sha256(json.dumps(policy, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+--- a/tools/agents/lib/stage_manifest.py
++++ b/tools/agents/lib/stage_manifest.py
+@@ -12,6 +12,11 @@
+ # research_pipeline_agent.py; this file centralizes metadata used by audit-only
+ # smoke/integrity reporting.
+ STAGE_DECLARATIONS: dict[str, dict[str, Any]] = {
++    "core_daily_publication": {
++        "consumes": ["/tmp/recommendations_latest.json", "/tmp/market_issue_scout_latest.json", "/tmp/market_news_issue_scout_latest.json", "/tmp/market_mover_seed_latest.json"],
++        "writes": ["state/investment_evidence.sqlite3"],
++        "publication_boundary": "after_profit_improvement_monitor_before_strategy_director",
++    },
+     "shadow_recommendations": {
+         "produces": ["/tmp/shadow_recommendations_latest.json", "static/shadow_recommendations_latest.json"],
+         "required_false": ["real_trading", "policy.active_recommendation_eligible", "policy.external_publish", "policy.broker_sync", "policy.copy_trading"],
+--- a/tools/agents/research_pipeline_agent.py
++++ b/tools/agents/research_pipeline_agent.py
+@@ -854,6 +854,16 @@
+ 
+     add('multiple_testing_guard',['tools/agents/multiple_testing_guard_agent.py'],['/tmp/multiple_testing_guard_latest.json'],consumes=['/tmp/recommendation_outcomes_latest.json','/tmp/strategy_lifecycle_latest.json'])
+     add('profit_improvement_monitor',['tools/agents/profit_improvement_monitor_agent.py'],['/tmp/profit_improvement_monitor_latest.json'],consumes=['/tmp/recommendations_latest.json','/tmp/recommendation_score_calibrator_latest.json','/tmp/selective_admission_gate_latest.json','/tmp/recommendation_horizon_router_latest.json','/tmp/agent_ablation_evaluation_latest.json','/tmp/multiple_testing_guard_latest.json'])
++    # Same process / existing cron ownership. Required gates and integrity have
++    # finished; the following research loop has no output consumed by this commit.
++    from tools.agents.lib.core_publication import publish as publish_daily_core
++    from tools.agents.lib.investment_evidence import INPUTS as EVIDENCE_INPUTS
++    integrity_for_publication = read_json('/tmp/paper_trader_integrity_latest.json')
++    integrity_for_publication = dict(integrity_for_publication, problem_count=len(integrity_for_publication['problems']) if isinstance(integrity_for_publication.get('problems'), list) else None)
++    steps.append(publish_daily_core(
++        ROOT / 'state/investment_evidence.sqlite3',
++        lambda: {scope: read_json('/tmp/' + key + '.json') for scope, (key, _) in EVIDENCE_INPUTS.items()},
++        steps, config, cycle_started_at.isoformat(), integrity_for_publication))
+     add('strategy_director',['tools/agents/strategy_director_agent.py'],['/tmp/strategy_director_latest.json'],consumes=['/tmp/multiple_testing_guard_latest.json'])
+     add('org_evaluator',['tools/agents/org_evaluator_agent.py','--save'],['/tmp/research_org_evaluation_latest.json'])
+     add('research_hypothesis',['tools/agents/research_hypothesis_agent.py'],['/tmp/research_hypotheses_latest.json'])

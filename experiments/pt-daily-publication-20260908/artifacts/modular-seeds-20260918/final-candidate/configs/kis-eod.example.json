@@ -1,0 +1,201 @@
+{
+  "version": "operator-kis-eod-compat-example-v1",
+  "source_ref": "docs/kis-quotes.md",
+  "article_max_age_seconds": 86400,
+  "price_contracts": {
+    "yahoo_chart": {
+      "version": "operator-eod-close-v1",
+      "source_ref": "docs/eod-research.md#eod-policy",
+      "usage": "eod_research",
+      "unit": "price_per_share",
+      "price_basis": "yahoo_chart_close",
+      "confirmation_grace_seconds": 3600,
+      "max_age_seconds": 345600,
+      "allowed_source_prefixes": [
+        "https://query1.finance.yahoo.com/v8/finance/chart/"
+      ],
+      "instruments": {
+        "005930.KS": {
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        },
+        "NVDA": {
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD"
+        }
+      }
+    },
+    "kis_daily": {
+      "version": "kis-daily-date-v1",
+      "source_ref": "docs/kis-quotes.md",
+      "usage": "eod_research",
+      "unit": "price_per_share",
+      "price_basis": "kis_original_close",
+      "confirmation_grace_seconds": 3600,
+      "max_age_seconds": 345600,
+      "allowed_source_prefixes": [
+        "https://openapi.koreainvestment.com:9443/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice?",
+        "https://openapi.koreainvestment.com:9443/uapi/overseas-price/v1/quotations/dailyprice?"
+      ],
+      "instruments": {
+        "NVDA": {
+          "symbol": "NVDA",
+          "provider_symbol": "NVDA",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASNVDA",
+          "identity_source_ref": "docs/kis-rsym-observations.json#NVDA"
+        },
+        "AMD": {
+          "symbol": "AMD",
+          "provider_symbol": "AMD",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASAMD",
+          "identity_source_ref": "docs/kis-rsym-observations.json#AMD"
+        },
+        "AVGO": {
+          "symbol": "AVGO",
+          "provider_symbol": "AVGO",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASAVGO",
+          "identity_source_ref": "docs/kis-rsym-observations.json#AVGO"
+        },
+        "MSFT": {
+          "symbol": "MSFT",
+          "provider_symbol": "MSFT",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASMSFT",
+          "identity_source_ref": "docs/kis-rsym-observations.json#MSFT"
+        },
+        "AAPL": {
+          "symbol": "AAPL",
+          "provider_symbol": "AAPL",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASAAPL",
+          "identity_source_ref": "docs/kis-rsym-observations.json#AAPL"
+        },
+        "GOOGL": {
+          "symbol": "GOOGL",
+          "provider_symbol": "GOOGL",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASGOOGL",
+          "identity_source_ref": "docs/kis-rsym-observations.json#GOOGL"
+        },
+        "META": {
+          "symbol": "META",
+          "provider_symbol": "META",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASMETA",
+          "identity_source_ref": "docs/kis-rsym-observations.json#META"
+        },
+        "TSLA": {
+          "symbol": "TSLA",
+          "provider_symbol": "TSLA",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "timezone": "America/New_York",
+          "currency": "USD",
+          "expected_rsym": "DNASTSLA",
+          "identity_source_ref": "docs/kis-rsym-observations.json#TSLA"
+        },
+        "005930.KS": {
+          "symbol": "005930.KS",
+          "provider_symbol": "005930",
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        },
+        "000660.KS": {
+          "symbol": "000660.KS",
+          "provider_symbol": "000660",
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        },
+        "035420.KS": {
+          "symbol": "035420.KS",
+          "provider_symbol": "035420",
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        },
+        "005380.KS": {
+          "symbol": "005380.KS",
+          "provider_symbol": "005380",
+          "market": "KR",
+          "exchange": "XKRX",
+          "timezone": "Asia/Seoul",
+          "currency": "KRW"
+        }
+      }
+    }
+  },
+  "calendars": {},
+  "qualification": {
+    "version": "research-risk-v1",
+    "source_ref": "docs/terminal-policy.md#research-qualification",
+    "minimum_observations": 6,
+    "max_absolute_change_pct": 10,
+    "max_step_volatility_pct": 15,
+    "minimum_mean_volume": 10000
+  },
+  "calendar_rules": {
+    "XKRX": {
+      "provider": "exchange_calendars",
+      "package_version": "4.13.2",
+      "version": "community-sessions-rule-v1",
+      "calendar_id": "XKRX",
+      "resolved_id": "XKRX",
+      "market": "KR",
+      "timezone": "Asia/Seoul",
+      "source_ref": "https://github.com/gerrymanoim/exchange_calendars",
+      "lookback_days": 40,
+      "lookahead_days": 7
+    },
+    "NASDAQ": {
+      "provider": "exchange_calendars",
+      "package_version": "4.13.2",
+      "version": "community-sessions-rule-v1",
+      "calendar_id": "NASDAQ",
+      "resolved_id": "XNYS",
+      "market": "US",
+      "timezone": "America/New_York",
+      "source_ref": "https://github.com/gerrymanoim/exchange_calendars",
+      "lookback_days": 40,
+      "lookahead_days": 7
+    }
+  },
+  "paper_policy": {
+    "version": "operator-paper-example-v1",
+    "source_ref": "docs/eod-research.md#paper-policy",
+    "entry_assumption": "last_confirmed_close_reference",
+    "round_trip_cost_bps": 20
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "KOSPI": {
+    "total": 2579,
+    "supported": 776,
+    "reasons": {
+      "not_domestic_stock_ST": 1664,
+      "provider_symbol_unsupported": 799,
+      "halted_or_unknown": 32,
+      "preferred_or_class_unknown": 111
+    }
+  },
+  "KOSDAQ": {
+    "total": 1823,
+    "supported": 1626,
+    "reasons": {
+      "not_domestic_stock_ST": 20,
+      "halted_or_unknown": 89,
+      "provider_symbol_unsupported": 54,
+      "spac_or_unknown": 71,
+      "preferred_or_class_unknown": 3
+    }
+  },
+  "NAS": {
+    "total": 5237,
+    "supported": 3941,
+    "reasons": {
+      "not_registered_stock_type2": 1296
+    }
+  },
+  "NYS": {
+    "total": 2850,
+    "supported": 2033,
+    "reasons": {
+      "provider_symbol_unsupported": 439,
+      "not_registered_stock_type2": 378
+    }
+  },
+  "AMS": {
+    "total": 4690,
+    "supported": 255,
+    "reasons": {
+      "not_registered_stock_type2": 4414,
+      "provider_symbol_unsupported": 21
+    }
+  }
+}

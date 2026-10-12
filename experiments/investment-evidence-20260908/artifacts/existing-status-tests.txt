@@ -1,0 +1,11 @@
+test_actual_failure_is_labeled_execution_failure (test_agent_status_truthfulness.AgentStatusTruthfulnessTests.test_actual_failure_is_labeled_execution_failure) ... ok
+test_canonical_fund_consensus_shape_is_counted (test_agent_status_truthfulness.AgentStatusTruthfulnessTests.test_canonical_fund_consensus_shape_is_counted) ... ok
+test_newer_supervisor_replaces_stale_status (test_agent_status_truthfulness.AgentStatusTruthfulnessTests.test_newer_supervisor_replaces_stale_status) ... ok
+test_org_cards_overlay_latest_artifact_status (test_agent_status_truthfulness.AgentStatusTruthfulnessTests.test_org_cards_overlay_latest_artifact_status) ... ok
+test_source_integrity_block_is_not_reported_as_execution_failure (test_agent_status_truthfulness.AgentStatusTruthfulnessTests.test_source_integrity_block_is_not_reported_as_execution_failure) ... ok
+test_watch_only_findings_are_not_action_required (test_agent_status_truthfulness.AgentStatusTruthfulnessTests.test_watch_only_findings_are_not_action_required) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

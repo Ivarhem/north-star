@@ -1,0 +1,374 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -2,7 +2,7 @@
+ 
+ ## Product requirements first
+ - Canonical requirements: [PRD v0.1](docs/PRD.md); current responsibilities and evidence: [requirement/module map](docs/PRD.md#module-map).
+-- Start a task with PRD version, requirement IDs and its acceptance boundary. P0/P1 rounding-01 evidence is preserved. Current authorized CR-007 UI review addresses PT-003/010 recommendation states, bounded previews and filtered browsing in terminal/assets; backend, policy, TTL, order/accounting and P2-A runner hashes stay unchanged. Existing P2-A composes finite synthetic isolated plans, first input binding, durable command reconciliation and readonly status. P2-B/P3 and operating cycle activation are excluded. Historical WHOLE/M5 briefs are evidence, not the active task queue.
++- Start a task with PRD version, requirement IDs and its acceptance boundary. P0/P1 rounding-01 evidence is preserved. Current authorized P2-A composes only finite synthetic isolated plans, first input binding, durable command reconciliation and readonly status. P2-B/P3 and operating cycle activation are excluded. Historical WHOLE/M5 briefs are evidence, not the active task queue.
+ - Follow explicit owner scope changes; record replaced scope/reason and affected IDs. New ideas go to the next candidate; defects within the authorized requirement stay tied to that ID. Inspect only affected modules/tests unless a concrete dependency requires more.
+ - Keep criteria and prior evidence. Requirement meaning changes need a dated PRD revision with affected IDs. No repeated approval for ordinary choices within the authorized scope; live trading/new account access requires its own concrete authority.
+ - Batch execution is not order execution. Price-change observations are not fills, cash/positions or portfolio profit. Separate implementation, local tests, deployment, dated operation observations and investment results.
+--- a/README.md
++++ b/README.md
+@@ -1,7 +1,3 @@
+-# Paper Trader — 추천 상태·콘텐츠 균형 UI 검토
+-
+-현재 범위는 PRD v0.1 CR-007 / PT-003·010이다. 추천 판단 대기와 정상0, 현재 유효·지난 자료를 구분하며 영역별 미리보기3건과 목록20건씩 더보기를 제공한다. backend/TTL/주문/회계/운영은 변경하지 않는다. [이번 UI 인계](../artifacts/ui-recommendations-20260910-01/OPERATOR.md)를 따른다. 아래 P1/P2-A 기록은 과거 구현·검증 근거로 보존한다.
+-
+ # Paper Trader 투자 에이전트 — PRD v0.1 / P2-A 합성 반복 실행
+ 
+ 현재 승인 범위는 [P2-A 실행 계약](docs/paper-repeat.md)과 PRD 10절의 사전 고정 합성 계획·입력 바인딩·복구·readonly 성과 상태다. P1 rounding-01을 재사용하며 운영 cycle/예약에 연결하지 않는다. 이전 P1의 P2 자동착수 금지는 이 합성 개발에 한해 대체됐고 P2-B/P3는 제외한다. [P2-A 보고서](../P2A_IMPLEMENTATION_REPORT.md), [검증/후보](../artifacts/p2a-repeat/OPERATOR.md), [진도](../P2A_IMPLEMENTATION_PROGRESS.json)를 따른다.
+--- a/docs/PRD.md
++++ b/docs/PRD.md
+@@ -195,22 +195,3 @@
+ CR-006 / 2026-09-09 / PT-003/006/008 관리 명령 종료 경계: 이전 문단은 최초 인계 당시 기록이다. 이후 operator는 기존 92개 후보에서 회계·체결·예약·반복 16대조, 실제 Chrome 1440/390px 12case를 통과했지만, skipped 요청의 직접 P1 재실행으로 새 event가 생성되는 합성 결함을 재현했다. retry-01은 요청 준비와 skip 종료를 원자적으로 저장하고, 실행 없는 실패도 P1 event 부재 확인과 같은 transaction에 고정한다. 직접 P1 진입은 runner 종료 영수증을 검사하며 실제 커밋된 정상/실패 P1 event의 동일 요청 복구는 보존한다. 입력 없는 불필요 retry의 대기 해소는 기존 구현을 유지했다.
+ 
+ 수정 전 신규 5개 검사 실행에서 실패 assertion 4건을 보존했고, 수정 후 신규 5 + P2-A 23 + P1 24 = 52개가 통과했다. 앞선 P1 반올림 7개/회계·renderer 근거는 해당 순수 모듈과 UI hash 불변으로 연결하며 무관한 전체 회귀를 반복하지 않았다. [새 경계 검사](../tests_terminal/test_paper_command_guard.py), [review 검증](../../artifacts/p2a-repeat/review/retry-01/validation-results.json), [최신 고정 인계](../../artifacts/p2a-repeat/review/retry-01/OPERATOR.md)를 참조한다. 새 후보의 운영 배포·예약·계좌·실주문·외부 호출은 미수행이며 실제 투자 수익/관리 부담은 미입증이다. P2-B/P3는 시작하지 않았다.
+-
+-## 11. 추천 상태와 콘텐츠 균형 UI
+-
+-CR-007 / 2026-09-10 / PT-003·010. 사용자 UI 개선 승인으로 이번 작업에 한해 P2-A 전용 범위를 대체한다. v0.1의 요구·P0/P1/P2-A 증거는 유지하며 추천 판단이나 TTL 정책을 바꾸지 않는다. 이전 P1/P2-A의 09:08 KST 운영 배포는 artifacts/p2a-repeat/operator-production-20260910-01.json의 operator 근거이며 새 UI 배포와 별개다.
+-
+-| 기준 | 수용 조건 |
+-|---|---|
+-| UI-01 | 전체 폭 추천 요약: 자료미확인/가격수집실패·정상0·검사보류·현재 유효·과거/만료 구분. current_validity=current 레코드만 현재 추천 수로 표시. 429는 추천 판단 대기와 확인 불가 사유·마지막 분석 시각·다음 정기 분석 안내. 회복/거래 가능성 추정 금지 |
+-| UI-02 | 보조 이슈/급등주 2열, 좁은 화면1열. overview 영역당 최대3건, 전체 목록20건씩 더보기. 기존 검색/필터/상세복귀/원문/로그인/성과/운영 유지. 중복 경고와 이력은 요약·상세에 보존 |
+-| UI-03 | 개별 유효/지난/미확인 건수 구분, 현재 자료 우선. 그룹expired만으로 전부 만료 표시 금지. 실제 기업 언급만 표시하며 추천으로 바꾸지 않음 |
+-| UI-04 | 합성300기사(183current/117expired)·추천/급등주0·429, 정상0/유효추천/보존/전부만료/필터0을 실제 renderer와 1440/390px Chrome에서 검사. 더보기·scope·상세복귀, 기존 P1/P2 renderer·readonly/auth 영향검사. backend/TTL hash 불변 |
+-
+-운영·예약·외부 시장/모델·계좌·실주문·P2-B/P3는 제외한다. 합성 화면과 실제 운영 성과는 구분한다. 현재 작업 기록은 UI_IMPLEMENTATION_PROGRESS.json, 최종 근거는 UI_IMPLEMENTATION_REPORT.md와 artifacts/ui-recommendations-20260910-01에 남긴다.
+-
+-### CR-007 로컬 구현 결과
+-
+-추천 전체 폭 요약, 개별 current_validity 건수, 2열/1열 보조 패널, 영역별3건 미리보기와 목록20건씩 더보기·필터 복귀를 구현했다. 동일 합성300기사 입력의 첫 화면 카드는300→3, 첫 목록은300→20이며 모든300건 접근을 검사했다. Node44개(실제 renderer·앱 핸들러의 DOM/HTTP double·기존P1/P2 포함), HTTP/auth/readonly2개 통과. backend/정책/TTL/주문/회계/runner는 hash 불변이다.
+-
+-실제 Chrome은 페이지가 열리기 전 SIGABRT로 종료됐다. geometry/스크린샷/실제 브라우저 이벤트는 관측하지 못했으며 UI-04의 해당 수용 항목은 operator 검증 대기다. DOM double 검사를 실제 브라우저 검사로 대체하지 않는다. 설치·sandbox 우회 없이 [새 고정 인계](../../artifacts/ui-recommendations-20260910-01/OPERATOR.md)와 [검증 결과](../../artifacts/ui-recommendations-20260910-01/validation-results.json)를 제공한다. 새 UI 운영 배포·실제 추천 생성·수익성은 이번 결과가 아니다.
+--- a/terminal/assets/components.js
++++ b/terminal/assets/components.js
+@@ -21,43 +21,13 @@
+ export const badge = (state, text=labels[state]||'미확인') => `<span class="badge ${['failed','cleanup_incomplete'].includes(state)?'bad':['partial','expired','last_good','excluded','unavailable','unknown','paused','blocked'].includes(state)?'warn':['published','current','pass'].includes(state)?'good':''}">${escape(text)}</span>`;
+ export const list = claims => claims?.length ? `<ul class="facts">${claims.map(c=>`<li>${escape(c.text)}${c.observed_at?'<span class="subtle"> · 관측 '+escape(time(c.observed_at))+'</span>':''}</li>`).join('')}</ul>` : '<p class="subtle">확인된 내용 없음</p>';
+ export const safeLink = url => {try {const u=new URL(url); return ['https:','http:'].includes(u.protocol)?`<a href="${escape(u.href)}" target="_blank" rel="noopener noreferrer">원문 열기</a>`:'원문 주소 미제공';}catch{return '원문 주소 미제공';}};
+-export function card(record, back='overview', compact=false) {
++export function card(record, back='overview') {
+   const primary=record.sources?.find(s=>s.kind==='article')||record.sources?.[0];
+   const originalTime=primary?.kind==='daily_bar'?(primary.session_close_at||primary.raw?.observations?.at(-1)?.session_close_at):primary?.published_at||primary?.provider_at;
+-  return `<article class="card" data-record="${escape(record.record_id)}"><header><h3>${escape(record.title)}</h3>${badge(record.current_validity||'unknown')}</header><p class="subtle">${record.scope==='issues'&&record.entities?.length?'원문 이름 일치: '+record.entities.map(t=>escape(t.name+' ('+t.market+')')).join(' · '):escape(record.symbol||'시장 이슈')+' · '+escape(record.market||'시장 미확인')}</p>${record.sources?.some(s=>s.validity?.usage==='eod_research')?'<p class="notice">완료 일봉 연구 · 실시간 가격 아님</p>':''}${record.scope==='issues'?'<p class="badge">기사 기반 분석</p>':''}${record.price_state!=='verified'?'<p class="notice">가격 반응 확인 필요</p>':''}<div class="meta"><span>분석 ${escape(time(record.analysis_completed_at))}</span><span>${primary?.kind==='daily_bar'?'일봉 마감':'원문'} ${escape(time(originalTime))}</span></div>${list(record.facts?.slice(0,compact?1:2))}<div class="counter"><h3>주요 반대 근거</h3>${list(record.counterevidence?.slice(0,compact?1:2))}</div><a class="back" href="#evidence/${encodeURIComponent(record.record_id)}?from=${encodeURIComponent(back)}">근거와 사건 흐름 보기 →</a></article>`;
++  return `<article class="card" data-record="${escape(record.record_id)}"><header><h3>${escape(record.title)}</h3>${badge(record.current_validity||'unknown')}</header><p class="subtle">${record.scope==='issues'&&record.entities?.length?'원문 이름 일치: '+record.entities.map(t=>escape(t.name+' ('+t.market+')')).join(' · '):escape(record.symbol||'시장 이슈')+' · '+escape(record.market||'시장 미확인')}</p>${record.sources?.some(s=>s.validity?.usage==='eod_research')?'<p class="notice">완료 일봉 연구 · 실시간 가격 아님</p>':''}${record.scope==='issues'?'<p class="badge">기사 기반 분석</p>':''}${record.price_state!=='verified'?'<p class="notice">가격 반응 확인 필요</p>':''}<div class="meta"><span>분석 ${escape(time(record.analysis_completed_at))}</span><span>${primary?.kind==='daily_bar'?'일봉 마감':'원문'} ${escape(time(originalTime))}</span></div>${list(record.facts?.slice(0,2))}<div class="counter"><h3>주요 반대 근거</h3>${list(record.counterevidence?.slice(0,2))}</div><a class="back" href="#evidence/${encodeURIComponent(record.record_id)}?from=${encodeURIComponent(back)}">근거와 사건 흐름 보기 →</a></article>`;
+ }
+-// Presentation of query-supplied validity only; never recalculate policy or TTL.
+-export function recordCounts(records=[]) {
+-  return {current:records.filter(r=>r.current_validity==='current').length,
+-    expired:records.filter(r=>r.current_validity==='expired').length,
+-    unknown:records.filter(r=>!['current','expired'].includes(r.current_validity)).length};
++export function scopePanel(group) {
++  const current=group.current, attempt=group.last_attempt;
++  const failure=attempt && attempt.candidate_id!==current?.candidate_id;
++  return `<section class="panel"><header class="section-heading"><h2>${escape(scopeNames[group.scope])}</h2>${badge(group.state)}</header>${current?`<p><span class="scope-count">${current.eligible_count}</span>건 게시 · ${current.excluded_count}건 제외</p>`:'<p class="empty">유효하게 게시된 자료가 없어.</p>'}${current?.synthetic?'<p class="notice">합성 검증 자료 · 운영 실적 아님</p>':''}${group.state==='zero'?'<p class="empty">분석을 마쳤고 해당하는 항목은 0건이야.</p>':''}${group.state==='expired'?'<p class="notice">아래는 과거 게시야. 현재 유효한 분석으로 사용할 수 없어.</p>':''}${failure?`<p class="notice">최근 시도: ${escape(labels[attempt.outcome]||reason(attempt.outcome))}. ${current?'이전 게시의 원래 시각을 유지해.':'게시 가능한 자료를 확인하지 못했어.'}</p>`:''}${(attempt?.input_reasons||[]).filter(x=>!x.scopes||x.scopes.includes(group.scope)).length?`<p class="notice">입력 확인: ${[...new Set(attempt.input_reasons.filter(x=>!x.scopes||x.scopes.includes(group.scope)).map(x=>inputReason(x)))].map(escape).join(' · ')}</p>`:''}${(attempt?.excluded_reasons||[]).length?`<p class="subtle">보류 사유: ${[...new Set(attempt.excluded_reasons.map(reason))].map(escape).join(' · ')}</p>`:''}${group.records.map(r=>card(r)).join('')}${current?`<details><summary>게시 기준과 이력</summary><dl><dt>게시</dt><dd>${escape(time(current.published_at))}</dd><dt>분석</dt><dd>${escape(time(current.analysis_completed_at))}</dd><dt>원래 실행</dt><dd class="mono">${escape(current.run_id)}</dd><dt>정확한 시각</dt><dd class="mono">${escape(current.published_at)}</dd></dl></details>`:''}</section>`;
+ }
+-export function currentFirst(records=[]) {
+-  return records.map((r,i)=>({r,i})).sort((a,b)=>(a.r.current_validity==='current'?0:1)-(b.r.current_validity==='current'?0:1)||a.i-b.i).map(x=>x.r);
+-}
+-export const countText = counts => `현재 유효 ${number(counts.current)}건 · 지난 자료 ${number(counts.expired)}건${counts.unknown?` · 유효성 미확인 ${number(counts.unknown)}건`:''}`;
+-export function scopeStatus(group={}) {
+-  const rows=group.records||[], counts=recordCounts(rows), a=group.last_attempt;
+-  const failed=a&&(a.outcome==='failed'||a.input_state==='failed');
+-  let state,title,message;
+-  if(counts.current){state='current';title='현재 유효';message=failed?'최근 분석은 완료하지 못했어. 아래 현재 유효 자료는 이전 게시에서 유지 중이야.':'각 항목의 원래 분석과 근거 시각을 확인해.';}
+-  else if(failed){state='failed';title='판단 대기';message='입력 자료를 확보하지 못해 새 판단을 만들지 못했어. 조건을 통과한 종목이 없다는 뜻은 아니야.';}
+-  else if(rows.length){state=counts.expired===rows.length?'expired':'unknown';title=counts.expired===rows.length?'이전 자료 · 만료':'유효성 미확인';message='과거 게시 자료를 보존하고 있어. 현재 판단으로 사용할 수 없어.';}
+-  else if(group.state==='zero'&&group.current){state='zero';title='조건 충족 0건';message='분석을 마쳤고 해당하는 항목은 0건이야.';}
+-  else if(group.state==='excluded'||['excluded','blocked'].includes(a?.outcome)){state='excluded';title='검사 보류';message='필요한 근거·자격 검사를 충족하지 못해 게시를 보류했어.';}
+-  else {state='unknown';title='판단 대기';message='게시 가능한 자료를 확인하지 못했어. 정상 0건을 뜻하지 않아.';}
+-  return {state,title,message,counts,failed};
+-}
+-export function publicationDetails(group) {
+-  const c=group.current,a=group.last_attempt;
+-  if(!c&&!a)return '';
+-  return `<details class="publication-details"><summary>분석·게시 이력과 보류 근거</summary>${a?`<p>최근 시도: ${escape(labels[a.outcome]||reason(a.outcome))}</p><p>분석 ${escape(time(a.analysis_completed_at))}</p>${inputNotices((a.input_reasons||[]).filter(x=>!x.scopes||x.scopes.includes(group.scope)))}${a.excluded_reasons?.length?`<p>보류 사유: ${[...new Set(a.excluded_reasons.map(reason))].map(escape).join(' · ')}</p>`:''}`:''}${c?`<dl><dt>원래 게시</dt><dd>${escape(time(c.published_at))}</dd><dt>원래 분석</dt><dd>${escape(time(c.analysis_completed_at))}</dd><dt>당시 게시·제외</dt><dd>${escape(number(c.eligible_count))}건 · ${escape(number(c.excluded_count))}건 (현재 유효 건수와 별개)</dd><dt>원래 실행</dt><dd class="mono">${escape(c.run_id)}</dd><dt>정확한 게시 시각</dt><dd class="mono">${escape(c.published_at)}</dd></dl>`:''}</details>`;
+-}
+-export function scopePanel(group, primary=false) {
+-  const status=scopeStatus(group),rows=currentFirst(group.records),name=scopeNames[group.scope];
+-  const inputs=(group.last_attempt?.input_reasons||[]).filter(x=>!x.scopes||x.scopes.includes(group.scope));
+-  const limited=inputs.filter(x=>x.reason==='provider_rate_limited');
+-  const latest=group.last_attempt?.analysis_completed_at||group.current?.analysis_completed_at;
+-  const headline=primary?(status.counts.current?`현재 유효 추천 ${number(status.counts.current)}건`:status.title==='판단 대기'?'추천 판단 대기':`추천 · ${status.title}`):name;
+-  return `<section class="panel scope-panel ${primary?'recommendation-summary':''}" data-scope="${escape(group.scope)}"><header class="section-heading"><h2>${escape(headline)}</h2>${badge(status.state,status.title)}</header><p>${escape(status.message)}</p><p class="scope-totals">${escape(countText(status.counts))}</p><p class="subtle">마지막 분석 ${escape(time(latest))}</p>${group.current?.synthetic?'<p class="subtle">합성 검증 자료 · 운영 실적 아님</p>':''}${limited.length?`<p class="notice">${[...new Set(limited.map(x=>`${x.input_kind==='news'?'뉴스':x.input_kind==='price'?'시세':'자료'} 공급자 호출 제한으로 확인 불가`))].map(escape).join(' · ')}. 다음 정기 분석에서 확인해.</p>`:status.failed?'<p class="notice">자료 수집·분석 실패 사유는 아래 이력에서 확인할 수 있어. 다음 정기 분석에서 다시 확인해.</p>':''}${primary&&!status.counts.current?'<p class="subtle">다음 확인: 시세 확보와 자격 검사 결과. 그동안 현재 유효한 기사와 근거를 살펴볼 수 있어.</p>':''}<div class="scope-actions"><a class="action-link" href="#evidence?scope=${escape(group.scope)}">${escape(name)} 전체조회 →</a>${primary?'<a class="action-link" href="#evidence?scope=issues">이슈·기사 근거 보기 →</a>':''}</div>${rows.length?`<p class="subtle">미리보기 ${Math.min(3,rows.length)}건 / 전체 ${number(rows.length)}건 · 현재 유효 자료 우선</p><div class="preview-cards">${rows.slice(0,3).map(r=>card(r,'overview',true)).join('')}</div>`:''}${publicationDetails(group)}</section>`;
+-}
+--- a/terminal/assets/tokens.css
++++ b/terminal/assets/tokens.css
+@@ -1,6 +1,4 @@
+ :root{color-scheme:dark;--bg:#101317;--panel:#191e25;--raised:#222a34;--line:#46515e;--text:#edf1f5;--muted:#b6c0cb;--accent:#83d8c3;--warn:#f3c478;--bad:#ff9d9d;--radius:5px;--space:16px;--body:16px;--small:14px;--control:44px;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:var(--body);line-height:1.65;background:var(--bg);color:var(--text)}
+ *{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:4px}button,input,select{font:inherit;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);min-height:var(--control);padding:8px 12px;max-width:100%}button{cursor:pointer}button:hover,a:hover{filter:brightness(1.15)}button:disabled{opacity:.65;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:26px;line-height:1.4}h2{font-size:21px}h3{font-size:18px}small,.subtle{font-size:var(--small);color:var(--muted)}.mono,time,.number{font-family:var(--mono);font-variant-numeric:tabular-nums}.masthead{padding:16px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{font-family:var(--mono);font-size:21px;text-decoration:none;font-weight:700}.brand span{font:600 18px system-ui;color:var(--text)}nav{display:flex;gap:8px;padding:8px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--bg);position:sticky;top:0;z-index:3}nav a{display:inline-flex;align-items:center;min-height:var(--control);padding:8px 12px;text-decoration:none;color:var(--muted);border-radius:var(--radius)}nav a[aria-current=page]{background:var(--raised);color:var(--accent);box-shadow:inset 0 -2px var(--accent)}main{max-width:1720px;margin:auto;padding:24px;min-height:65vh}footer{max-width:1720px;margin:auto;padding:24px;color:var(--muted);font-size:var(--small)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:16px;align-items:start}.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0;overflow-wrap:anywhere}.card{margin-top:16px}.card header,.section-heading,.toolbar{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}.badge{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:2px 8px;color:var(--muted);font-size:var(--small)}.badge.warn,.warning{color:var(--warn)}.badge.bad,.error{color:var(--bad)}.badge.good{color:var(--accent)}.notice{border-left:3px solid var(--warn);padding:8px 12px;margin:12px 0;background:var(--raised)}.facts{padding-left:22px;margin:8px 0}.facts li{margin-bottom:8px}.counter{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.counter h3{color:var(--warn)}.meta{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:var(--small);color:var(--muted);margin:10px 0}.empty{padding:24px 0;color:var(--muted)}.toolbar{margin:16px 0;align-items:end;justify-content:start}.toolbar label{display:flex;gap:6px;flex-direction:column}.toolbar input{min-width:0;width:100%}details{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;color:var(--accent)}dl{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,3fr);gap:8px;margin:8px 0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}.table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:var(--radius)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);background:var(--raised)}.flow{border-left:2px solid var(--line);padding-left:22px}.flow li{margin-bottom:16px}.skip{position:absolute;left:16px;top:-100px;background:var(--panel);padding:12px;z-index:10}.skip:focus{top:8px}[hidden]{display:none}form{display:grid;gap:16px;max-width:480px}form label{display:grid;gap:6px}.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:16px}.evidence-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:20px}.source{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.source a{overflow-wrap:anywhere}.scope-count{font-family:var(--mono);font-size:30px;line-height:1.3}.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ @media(max-width:760px){main{padding:16px}.masthead{padding:12px 16px;gap:8px}.masthead>.subtle{width:100%}nav{padding:8px;gap:4px;position:static}nav a{padding:8px 10px;flex:1 1 auto;justify-content:center}.panel,.card{padding:16px}.evidence-grid{grid-template-columns:minmax(0,1fr)}h1{font-size:23px}.toolbar label{flex:1 1 140px}footer{padding:16px}dl{grid-template-columns:minmax(80px,1fr) minmax(0,2fr)}}
+-.support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space);align-items:start;margin-top:var(--space)}.scope-actions{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}.action-link{display:inline-flex;align-items:center;min-height:var(--control);padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;max-width:100%;overflow-wrap:anywhere}.scope-totals{font-variant-numeric:tabular-nums;color:var(--muted)}.recommendation-summary .preview-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--space);align-items:start}.load-more{margin-top:var(--space)}.scope-panel .card{background:var(--bg)}
+-@media(max-width:760px){.support-grid{grid-template-columns:minmax(0,1fr)}.scope-actions .action-link{flex:1 1 auto}.scope-panel .section-heading h2{font-size:20px}.scope-panel .scope-totals{font-size:var(--small)}}
+ @media(prefers-reduced-motion:no-preference){button,a{transition:background-color .12s ease}}
+--- a/terminal/assets/views.js
++++ b/terminal/assets/views.js
+@@ -1,18 +1,8 @@
+ import {simulationPanel} from './paper-simulation.js';
+ import {repeatPanel} from './paper-repeat.js';
+-import {escape,scopeNames,badge,list,time,card,scopePanel,safeLink,labels,number,direction,reason,inputNotices,recordCounts,currentFirst,countText} from './components.js';
+-export function overview(data) {
+-  const groups=data.scopes||{},group=scope=>groups[scope]||{scope,records:[]};
+-  return `<h1>시장 개요</h1><p class="subtle">추천 판단과 현재 유효한 근거를 먼저 확인해.</p>${scopePanel(group('recommendations'),true)}<div class="support-grid">${['issues','gainers'].map(s=>scopePanel(group(s))).join('')}</div>`;
+-}
+-export function browse(data,{scope='all',search='',shown='20'}={}) {
+-  const all=Object.values(data.scopes||{}).flatMap(g=>g.records||[]);
+-  const records=currentFirst(all.filter(r=>(scope==='all'||r.scope===scope)&&`${r.title} ${r.symbol||''}`.toLowerCase().includes(search.toLowerCase())));
+-  const limit=Math.min(Math.max(20,Math.floor((Number(shown)||20)/20)*20),Math.max(20,Math.ceil(records.length/20)*20));
+-  const params=new URLSearchParams({scope,search,shown:String(limit)}),back='evidence?'+params;
+-  const more=new URLSearchParams(params);more.set('shown',String(limit+20));
+-  return `<h1>근거 탐색</h1><form class="toolbar" id="filters"><label>분류<select name="scope">${[['all','전체'],...Object.entries(scopeNames)].map(([v,l])=>`<option value="${v}" ${v===scope?'selected':''}>${l}</option>`).join('')}</select></label><label>종목·내용<input name="search" value="${escape(search)}" placeholder="종목명 또는 사건"></label><button>찾기</button></form><p class="result-count">필터 결과 ${number(records.length)}건 · ${number(Math.min(limit,records.length))}건 표시</p><p class="subtle">${escape(countText(recordCounts(records)))} · 원래 분석 시각을 확인해.</p><div class="grid browse-cards">${records.slice(0,limit).map(r=>card(r,back)).join('')||'<p class="empty">이 필터에 해당하는 게시 자료가 없어. 전체 분석의 정상 0건을 뜻하지 않아.</p>'}</div>${limit<records.length?`<a class="action-link load-more" href="#evidence?${escape(more)}">20건 더보기 (${number(records.length-limit)}건 남음)</a>`:''}`;
+-}
++import {escape,scopeNames,badge,list,time,card,scopePanel,safeLink,labels,number,direction,reason,inputNotices} from './components.js';
++export function overview(data) {return `<h1>시장 개요</h1><p class="subtle">추천 자격과 설명 가능한 근거를 구분해서 읽어.</p>${!Object.keys(data.scopes||{}).length?'<p class="notice">조회 자료를 확인할 수 없어. 정상 0건을 뜻하지 않아.</p>':`<div class="grid">${Object.values(data.scopes).map(scopePanel).join('')}</div>`}`;}
++export function browse(data,{scope='all',search=''}={}) {const records=Object.values(data.scopes||{}).flatMap(g=>g.records).filter(r=>(scope==='all'||r.scope===scope)&&`${r.title} ${r.symbol||''}`.toLowerCase().includes(search.toLowerCase()));return `<h1>근거 탐색</h1><form class="toolbar" id="filters"><label>분류<select name="scope">${[['all','전체'],...Object.entries(scopeNames)].map(([v,l])=>`<option value="${v}" ${v===scope?'selected':''}>${l}</option>`).join('')}</select></label><label>종목·내용<input name="search" value="${escape(search)}" placeholder="종목명 또는 사건"></label><button>찾기</button></form><p class="subtle">${records.length}건 · 현재 유효성과 원래 분석 시각을 함께 확인해.</p><div class="grid">${records.map(r=>card(r,'evidence?scope='+scope+'&search='+encodeURIComponent(search))).join('')||'<p class="empty">이 필터에 해당하는 게시 자료가 없어.</p>'}</div>`;}
+ function companyMentions(r){const p=r.entity_mentions;if(!p||p.state==='not_configured')return '';return `<details class="panel"><summary>기사에 나온 관찰기업 ${r.entities?.length||0}곳${p.state==='ambiguous'?' · 이름 연결 미확정 포함':''}</summary><p>설정한 기업 이름과 원문 구절을 대조했어. 같은 기업 언급은 기사 영향이나 인과관계의 확인이 아니야.</p>${p.truncated?'<p>일치 구절은 최대100개까지 확인했어. 다른 기업 언급이 더 있을 수 있어.</p>':''}${p.matches.length?`<ul>${p.matches.map(m=>`<li>${escape(m.matched_text)} · ${m.state==='ambiguous'?'시장·종목 연결 미확정 · 후보: '+m.targets.map(t=>escape(t.name+' ('+t.market+' · '+t.symbol+')')).join(', '):m.targets.map(t=>escape(t.name+' ('+t.market+' · '+t.symbol+')')).join(', ')}<p>“${escape(m.excerpt)}”</p></li>`).join('')}</ul>`:'<p>원문에서 설정한 관찰기업 이름을 확인하지 못했어.</p>'}</details>`;}
+ export function detail(r,back='overview') {return `<a class="back" href="#${escape(back)}">← 목록으로 돌아가기</a><header class="section-heading"><h1>${escape(r.title)}</h1>${badge(r.current_validity)}</header>${r.current_validity!=='current'?'<p class="notice">과거 게시 자료야. 현재 추천·최신 근거로 사용할 수 없어.</p>':''}<p class="subtle">${escape(scopeNames[r.scope])} · ${r.qualification==='eligible'?'추천 보호 검사 충족':'설명용 분석 · 추천 자격과 별개'}</p><div class="meta"><span>분석 ${escape(time(r.analysis_completed_at))}</span><span>가격 자료 ${r.price_state==='verified'?'관측 확인':'확인 필요'}</span></div>${r.assessment?`<details class="panel"><summary>자료·위험 자격 평가 근거</summary><p>${escape(r.assessment.limitations.join(' '))}</p><ul>${Object.entries(r.assessment.checks).map(([k,c])=>`<li>${escape({policy:'평가 규칙',source_quality_and_risk:'출처·시점·품질·변동 위험',counterevidence:'반대 근거',producer_identity:'현재 생산 회차 연결',producer_content:'원문 재계산 일치'}[k]||'검사')} · ${badge(c.state)} ${c.reasons.map(x=>escape(reason(x))).join(' · ')}</li>`).join('')}</ul></details>`:''}${companyMentions(r)}<div class="evidence-grid"><section class="panel"><h2>확인된 사실</h2>${list(r.facts)}<div class="counter"><h2>반대 근거</h2>${list(r.counterevidence)}</div><h2>해석과 검증할 가설</h2>${list(r.hypotheses)}${r.related?.length?`<h2>연결된 분석</h2><p class="subtle">같은 원문 또는 같은 시장·종목의 관측이야. 인과관계를 뜻하지 않아.</p><ul>${r.related.map(x=>`<li><a class="back" href="#evidence/${encodeURIComponent(x.record_id)}?from=${encodeURIComponent(back)}">${escape(scopeNames[x.scope]||'분류 미확인')} · ${escape(x.title)}</a> ${badge(x.current_validity)}</li>`).join('')}</ul>`:''}<h2>사건 흐름</h2><p class="subtle">시간적 순서는 인과관계의 확정이 아니야.</p>${r.extraction_limitation?`<p class="subtle">${escape(r.extraction_limitation)}</p>`:''}${r.connection_state==='insufficient_relationship_evidence'?'<p class="notice">현재 원문만으로 다른 사건과의 연결을 확인하기 어려워.</p>':''}<ol class="flow">${r.events?.map(e=>`<li>${escape(e.text)} <span class="badge">${escape({reported_event:"원문에 보도된 사건",related_report:"관련 보도 · 인과 미확인",source_excerpt:"원문 발췌",price_observation:"별도 가격 관측",price_background:"기사 이전 배경 가격",hypothesis:"검증할 가설"}[e.relationship]||"관계 미확인")}</span><p class="subtle">${e.relationship.startsWith('price_')?'가격 관측 ':'기사 발행 '}${escape(time(e.reported_at))}${e.article_published_at?' · 기사 발행 '+escape(time(e.article_published_at)):''}</p>${e.actor?`<p>주체: ${escape(e.actor)}</p>`:''}</li>`).join('')||'<li>검증된 사건 연결 자료 없음</li>'}</ol>${r.unverified?.length?`<details><summary>미검증 참고 자료 ${r.unverified.length}건</summary><p class="notice">현재 확인된 사실이나 가격 영향으로 사용하지 않았어.</p>${list(r.unverified)}</details>`:''}</section><aside class="panel"><h2>원문과 시점</h2>${r.sources?.map(s=>`<section class="source">${s.validity?.usage==='eod_research'?'<p class="notice">완료 일봉 연구용 · 실시간 지연 미확인 가능</p>':''}${s.raw?.session_differences?.length?'<p class="notice">공급자 세션과 달력 마감이 달라. 거래소 세션 근거와 확인 유예를 적용했어.</p>':''}<p>${escape(s.title||s.source_ref)}</p>${safeLink(s.source_ref)}<dl><dt>자료 종류</dt><dd>${escape({article:'기사',daily_bar:'일봉',intraday_price:'장중 가격'}[s.kind]||'미확인')}</dd><dt>원본</dt><dd>${escape(s.trading_day||time(s.published_at||s.provider_at))}</dd><dt>수집</dt><dd>${escape(time(s.collected_at))}</dd></dl><details><summary>정확한 출처 기록</summary><dl><dt>원본 값</dt><dd>${escape(s.published_at||s.provider_at||s.trading_day||'미확인')}</dd><dt>시장·정밀도</dt><dd>${escape(s.market||'미확인')} · ${escape(s.precision||'미확인')}</dd>${s.validity?.usage==='eod_research'?`<dt>일봉 원래 시각</dt><dd>${escape(time(s.provider_at))}</dd><dt>달력 마감</dt><dd>${escape(time(s.session_close_at))}</dd><dt>공급자 보고</dt><dd>${escape(time(s.provider_reported_at))}</dd><dt>실시간 지연</dt><dd>${s.provider_delay_seconds==null?'미확인':escape(number(s.provider_delay_seconds))+'초 (제공값 환산)'}</dd><dt>확인 유예</dt><dd>${escape(number(s.validity.confirmation_grace_seconds/60))}분 · 연구 정책, 공급자 확정 보증 아님</dd>`:''}<dt>원문 해시</dt><dd class="mono">${escape(s.raw_hash)}</dd><dt>정정 관계</dt><dd>${escape(s.corrects_source_id||'없음/미제공')}</dd></dl></details></section>`).join('')}</aside></div>`;}
+ const historyNames={paper_trades:'이전 모의거래',positions:'이전 모의 보유',portfolio_snapshots:'이전 자산 관측',recommendation_history:'이전 추천 판단'};
+--- a/tests_terminal/browser.mjs
++++ b/tests_terminal/browser.mjs
+@@ -10,8 +10,6 @@
+ const fixture=JSON.parse(await fs.readFile(path.join(process.env.PT_TERMINAL_FIXTURE,'fixture.json'),'utf8'));
+ const autonomy=process.env.PT_AUTONOMY_FIXTURE?JSON.parse(await fs.readFile(path.join(process.env.PT_AUTONOMY_FIXTURE,'autonomy.json'),'utf8')):null;
+ const news=process.env.PT_NEWS_FIXTURE?JSON.parse(await fs.readFile(path.join(process.env.PT_NEWS_FIXTURE,'news.json'),'utf8')):null;
+-const recommendationsOnly=process.argv.includes('--recommendations-only');
+-if(recommendationsOnly&&!fixture.ui_scenarios)throw Error('Generate UI recommendations fixture first');
+ const newsOnly=process.argv.includes('--news-only');
+ if(newsOnly&&!news)throw Error('PT_NEWS_FIXTURE required for news-only checks');
+ const autonomyOnly=process.argv.includes('--autonomy-only');
+@@ -28,7 +26,7 @@
+ async function fulfill(p){const u=new URL(p.request.url);requests.push({method:p.request.method,path:u.pathname});let body,type='application/json',code=200;
+   if(p.request.method!=='GET'){code=403;body='Offline harness refuses mutation';errors.push('Unexpected mutation');}
+   else if(u.pathname.endsWith('/paper-trader/')){type='text/html';body=await fs.readFile(path.join(root,'terminal/assets/index.html'));}
+-  else if(u.pathname.includes('/assets/')){const name=path.basename(u.pathname);if(!['tokens.css','app.js','components.js','views.js','paper-simulation.js','paper-repeat.js'].includes(name))throw Error('Unknown asset');type=name.endsWith('.css')?'text/css':'text/javascript';body=await fs.readFile(path.join(root,'terminal/assets',name));}
++  else if(u.pathname.includes('/assets/')){const name=path.basename(u.pathname);if(!['tokens.css','app.js','components.js','views.js'].includes(name))throw Error('Unknown asset');type=name.endsWith('.css')?'text/css':'text/javascript';body=await fs.readFile(path.join(root,'terminal/assets',name));}
+   else if(u.pathname.endsWith('/api/overview')){body=JSON.stringify(packet);if(apiFailure)code=503;}
+   else if(u.pathname.includes('/api/evidence/')){const id=decodeURIComponent(u.pathname.split('/').pop());const r=(packet===news?.overview?news.evidence[id]:packet===news?.ambiguous_overview?news.ambiguous_evidence[id]:null)||(id===autonomy?.detail.record_id?autonomy.detail:null)||(id===fixture.event_detail?.record_id?fixture.event_detail:null)||(packet===fixture.expired?fixture.expired_evidence:packet===fixture.overview?fixture.evidence:{})[id]||Object.values(packet.scopes).flatMap(g=>g.records).find(r=>r.record_id===id);body=JSON.stringify(r||{error:'not_found'});if(!r)code=404;}
+   else if(u.pathname.includes('/api/history/'))body=JSON.stringify(u.searchParams.has('cursor')?fixture.history_next:fixture.history_page);
+@@ -38,19 +36,18 @@
+   await send('Fetch.fulfillRequest',{requestId:p.requestId,responseCode:code,responseHeaders:[{name:'Content-Type',value:type}],body:Buffer.from(body).toString('base64')});}
+ child.stdio[4].on('data',b=>{buffer+=b.toString();let i;while((i=buffer.indexOf('\0'))>=0){const raw=buffer.slice(0,i);buffer=buffer.slice(i+1);if(!raw)continue;const msg=JSON.parse(raw);if(msg.id){const p=pending.get(msg.id);if(p){clearTimeout(p.timer);pending.delete(msg.id);msg.error?p.reject(Error(JSON.stringify(msg.error))):p.resolve(msg.result);}}else if(msg.method==='Fetch.requestPaused')fulfill(msg.params).catch(e=>errors.push(e.message));else if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails);}});
+ async function page(fn,...args){const r=await send('Runtime.evaluate',{expression:`(${fn.toString()})(${args.map(a=>JSON.stringify(a)).join(',')})`,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
+-async function wait(fn,...args){for(let n=0;n<80;n++){if(await page(fn,...args))return;await new Promise(r=>setTimeout(r,50));}throw Error('Render did not complete');}
+-async function waitForCardCount(expected){await wait(count=>document.querySelector('#screen')?.getAttribute('aria-busy')==='false'&&document.querySelectorAll('.card').length===count,expected);}
++async function wait(fn){for(let n=0;n<80;n++){if(await page(fn))return;await new Promise(r=>setTimeout(r,50));}throw Error('Render did not complete');}
+ async function check(name,fn){try{await fn();checks.push({name,status:'pass'});}catch(e){checks.push({name,status:'fail',error:e.message});}}
+ let sequence=0;
+ async function navigate(hash='overview'){await send('Page.navigate',{url:'https://terminal.test/paper-trader/?scenario='+(++sequence)+'#'+hash});await wait(()=>document.querySelector('#screen')?.getAttribute('aria-busy')==='false');await page(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));}
+-async function measure(name){const g=await page(()=>{const visible=e=>e.checkVisibility()&&e.getBoundingClientRect().width>0;return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,small:[...document.querySelectorAll('p,li,span,small,dd,dt,button,a')].filter(e=>visible(e)&&e.innerText.trim()&&parseFloat(getComputedStyle(e).fontSize)<13).map(e=>e.innerText.slice(0,70)),targets:[...document.querySelectorAll('nav a,button,input,select,.action-link,.back')].filter(visible).map(e=>({text:e.innerText,height:e.getBoundingClientRect().height})),heading:document.querySelector('#screen h1')?.innerText};});geometry.push({name,...g});assert.ok(g.scrollWidth<=g.width+1,JSON.stringify(g));assert.equal(g.small.length,0,JSON.stringify(g.small));assert.ok(g.targets.every(t=>t.height>=44),JSON.stringify(g.targets));}
++async function measure(name){const g=await page(()=>{const visible=e=>e.checkVisibility()&&e.getBoundingClientRect().width>0;return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,small:[...document.querySelectorAll('p,li,span,small,dd,dt,button,a')].filter(e=>visible(e)&&e.innerText.trim()&&parseFloat(getComputedStyle(e).fontSize)<13).map(e=>e.innerText.slice(0,70)),targets:[...document.querySelectorAll('nav a,button,input,select')].filter(visible).map(e=>({text:e.innerText,height:e.getBoundingClientRect().height})),heading:document.querySelector('#screen h1')?.innerText};});geometry.push({name,...g});assert.ok(g.scrollWidth<=g.width+1,JSON.stringify(g));assert.equal(g.small.length,0,JSON.stringify(g.small));assert.ok(g.targets.every(t=>t.height>=44),JSON.stringify(g.targets));}
+ async function capture(name){const p=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(path.join(output,name+'.png'),Buffer.from(p.data,'base64'));}
+ async function archiveFlow(){await navigate('performance');await page(()=>document.querySelector('a[href^="#history/"]').click());await wait(()=>document.body.innerText.includes('다음 이력'));assert.ok(await page(()=>document.body.innerText.includes('1,234,567')&&document.body.innerText.includes('매수')));await measure('archive-first-page');const gap=await page(()=>{const a=[...document.querySelectorAll('#screen .toolbar a')].map(e=>e.getBoundingClientRect());return a.length===2?(a[1].top>=a[0].bottom?a[1].top-a[0].bottom:a[1].left-a[0].right):-1;});assert.ok(gap>=8,'archive link gap '+gap);await capture('archive-first-page-'+await page(()=>innerWidth));await page(()=>[...document.querySelectorAll('a')].find(a=>a.innerText.includes('다음 이력')).click());await wait(()=>document.body.innerText.includes('합성기업C'));assert.ok(await page(()=>!document.body.innerText.includes('합성기업A')));await page(()=>[...document.querySelectorAll('a')].find(a=>a.innerText.includes('성과·보관본')).click());await wait(()=>document.querySelector('#screen h1')?.innerText==='모의운용 성과');assert.equal(await page(()=>location.hash),'#performance');assert.ok(requests.filter(r=>r.path.includes('/api/')).at(-1).path.endsWith('/api/performance'));}
+ 
+ try{
+  const target=await send('Target.createTarget',{url:'about:blank'},null);session=(await send('Target.attachToTarget',{targetId:target.targetId,flatten:true},null)).sessionId;
+  await send('Page.enable');await send('Runtime.enable');await send('Fetch.enable',{patterns:[{urlPattern:'*'}]});
+- if(!autonomyOnly&&!newsOnly&&!recommendationsOnly){
++ if(!autonomyOnly&&!newsOnly){
+  for(const [width,height] of [[1280,800],[1440,900],[1920,1080],[390,844]]){
+   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});packet=fixture.overview;apiFailure=false;
+   for(const route of ['overview','evidence','performance','operations'])await check(`${width}-${route}`,async()=>{await navigate(route);await measure(`${width}-${route}`);await capture(`${width}-${route}`);});
+@@ -85,44 +82,6 @@
+    await check(`${width}-archive-active-return`,async()=>{packet=fixture.overview;performancePacket=fixture.performance;await archiveFlow();const g=await page(()=>{const a=[...document.querySelectorAll('#screen a')];return a.length;});assert.ok(g>0);});
+   }
+  }
+- if(recommendationsOnly){
+-  for(const width of [1440,390]){
+-   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390});
+-   for(const [name,data] of Object.entries(fixture.ui_scenarios))await check(`${width}-recommendations-${name}`,async()=>{
+-    packet=data;apiFailure=false;await navigate();await measure(`${width}-${name}`);await capture(`${width}-${name}`);
+-    const count=await page(()=>document.querySelectorAll('#screen .recommendation-summary .card').length);assert.ok(count<=3);
+-    if(name==='rate_limited'){
+-     assert.equal(await page(()=>document.querySelectorAll('#screen .card').length),3);
+-     assert.ok(await page(()=>document.querySelector('#screen').innerText.includes('추천 판단 대기')&&document.querySelector('#screen').innerText.includes('현재 유효 183건 · 지난 자료 117건')));
+-     const rects=await page(()=>[...document.querySelectorAll('.support-grid>.panel')].map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,bottom:r.bottom};}));
+-     if(width>760){assert.equal(rects[0].y,rects[1].y);assert.ok(Math.abs(rects[0].width-rects[1].width)<=1);assert.ok(rects[1].x>rects[0].x+rects[0].width);}
+-     else {assert.equal(rects[0].x,rects[1].x);assert.ok(rects[1].y>=rects[0].bottom+12);}
+-     await page(()=>document.querySelector('[data-scope=issues]').scrollIntoView());await capture(`${width}-issues-preview`);
+-    }
+-    const expected={normal_zero:'추천 · 조건 충족 0건',valid:'현재 유효 추천 1건',previous:'최근 분석은 완료하지 못했어',all_expired:'추천 · 이전 자료 · 만료',unknown:'추천 판단 대기',blocked:'추천 · 검사 보류'}[name];
+-    if(expected)assert.ok(await page(t=>document.querySelector('.recommendation-summary').innerText.includes(t),expected));
+-   });
+-   await check(`${width}-scope-more-filter-detail-return`,async()=>{
+-    packet=fixture.ui_scenarios.rate_limited;await navigate();
+-    await page(()=>document.querySelector('.scope-actions a[href="#evidence?scope=issues"]').click());
+-    await wait(()=>document.querySelectorAll('.browse-cards .card').length===20);
+-    await page(()=>{document.querySelector('[name=search]').value='공급';document.querySelector('#filters').requestSubmit();});
+-    await wait(()=>document.querySelector('[name=search]')?.getAttribute('value')==='공급'&&document.querySelector('#screen').getAttribute('aria-busy')==='false');
+-    await page(()=>document.querySelector('.load-more').click());await wait(()=>document.querySelectorAll('.browse-cards .card').length===40);
+-    await measure(`${width}-list40`);const ids=await page(()=>[...document.querySelectorAll('.card')].map(c=>c.dataset.record));
+-    await page(()=>document.querySelector('.card a').click());await wait(()=>!!document.querySelector('.evidence-grid'));await measure(`${width}-detail`);
+-    assert.ok(await page(()=>document.querySelector('#screen').innerText.includes('원문과 시점')&&document.querySelector('#screen').innerText.includes('반대 근거')));
+-    await page(()=>document.querySelector('#screen a.back').click());await wait(()=>document.querySelectorAll('.browse-cards .card').length===40);
+-    assert.deepEqual(await page(()=>[...document.querySelectorAll('.card')].map(c=>c.dataset.record)),ids);
+-    assert.equal(await page(()=>document.querySelector('[name=scope]').value),'issues');assert.equal(await page(()=>document.querySelector('[name=search]').value),'공급');
+-    while(await page(()=>!!document.querySelector('.load-more'))){const n=await page(()=>document.querySelectorAll('.card').length);await page(()=>document.querySelector('.load-more').click());await waitForCardCount(Math.min(300,n+20));assert.equal(await page(()=>document.querySelectorAll('.card').length),Math.min(300,n+20));}
+-    assert.equal(await page(()=>new Set([...document.querySelectorAll('.card')].map(c=>c.dataset.record)).size),300);
+-    await page(()=>{document.querySelector('[name=search]').value='not-found';document.querySelector('#filters').requestSubmit();});await wait(()=>document.querySelector('.result-count')?.textContent.includes('필터 결과 0건'));
+-    assert.equal(await page(()=>document.querySelectorAll('.card').length),0);await measure(`${width}-search-zero`);await capture(`${width}-search-zero`);
+-   });
+-  }
+-  await check('recommendation-assets-actually-loaded',()=>{for(const file of ['app.js','views.js','components.js','paper-simulation.js','paper-repeat.js','tokens.css'])assert.ok(requests.some(r=>r.path.endsWith('/assets/'+file)),file);});
+- }
+  await check('no-runtime-errors',()=>assert.deepEqual(errors,[]));
+ }catch(e){checks.push({name:'browser-environment',status:'blocked',error:e.message});}
+ finally{try{await send('Browser.close',{},null);}catch{}if(child.exitCode===null)child.kill();const report={status:checks.every(c=>c.status==='pass')?'passed':'not_passed',checks,geometry,errors,requests,stderr,synthetic_only:true,production_verified:false,zoom_note:'640 CSS px / deviceScaleFactor 2 approximates 1280px at 200%; operator must additionally inspect native browser zoom.'};await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));process.exitCode=report.status==='passed'?0:1;}
+--- a/tests_terminal/test_product.py
++++ b/tests_terminal/test_product.py
+@@ -58,7 +58,7 @@
+                 for path in ("/api/overview","/api/scopes/issues","/api/evidence/issue-1","/api/performance","/api/operations","/api/auth/me"):
+                     response=client.get(path);self.assertEqual(response.status_code,200,(path,response.text))
+                     self.assertEqual(response.headers["cache-control"],"no-store")
+-                for path in ("/","/assets/tokens.css","/assets/app.js","/assets/views.js","/assets/components.js","/assets/paper-simulation.js","/assets/paper-repeat.js"):
++                for path in ("/","/assets/tokens.css","/assets/app.js","/assets/views.js","/assets/components.js"):
+                     self.assertEqual(client.get(path).status_code,200,path)
+             self.assertEqual(before,self.r.read_bytes())
+             self.assertEqual(client.post("/api/auth/login",json={"username":"reader","password":"wrong"}).status_code,401)
+--- a/tests_terminal/test_recommendations_app.mjs
++++ /dev/null
+@@ -1,42 +0,0 @@
+-// Actual app.js handlers with a small DOM/HTTP double. No layout claim; Chrome
+-// harness separately checks the real DOM, geometry, keyboard and asset imports.
+-import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
+-const f=JSON.parse(fs.readFileSync(path.join(process.env.PT_RECOMMENDATIONS_FIXTURE,'fixture.json'),'utf8'));
+-test('UI04 actual app routes, form, bounded more, return and auth/read failures',async()=>{
+-  const globals=['document','location','fetch','addEventListener','FormData'],old=Object.fromEntries(globals.map(k=>[k,globalThis[k]]));
+-  const element=()=>({innerHTML:'',hidden:false,attrs:{},events:{},setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},addEventListener(k,v){this.events[k]=v;},focus(){}});
+-  const nodes=Object.fromEntries(['#screen','#login','#logout','#content','#filters','#login-form','#login-message'].map(k=>[k,element()]));
+-  const nav=['overview','evidence','performance','operations'].map(view=>({...element(),dataset:{view}}));
+-  const events={},requests=[];let hash='#overview',auth=true,readFailure=false;
+-  globalThis.document={querySelector:k=>k==='#filters'&&!nodes['#screen'].innerHTML.includes('id="filters"')?null:nodes[k],querySelectorAll:()=>nav};
+-  globalThis.addEventListener=(name,fn)=>{events[name]=fn;};
+-  globalThis.location={get hash(){return hash;},set hash(v){hash='#'+v.replace(/^#/,'');events.hashchange?.();}};
+-  globalThis.FormData=class{constructor(form){this.data=form.data;}[Symbol.iterator](){return this.data[Symbol.iterator]();}};
+-  globalThis.fetch=async(url,options={})=>{requests.push({url,method:options.method||'GET'});let data,status=auth?200:401;
+-    if(readFailure)status=503;
+-    if(url==='api/overview')data=f.ui_scenarios.rate_limited;
+-    else if(url.startsWith('api/evidence/'))data=Object.values(f.ui_scenarios.rate_limited.scopes).flatMap(g=>g.records).find(r=>r.record_id===decodeURIComponent(url.slice(13)));
+-    else if(url==='api/performance')data=f.performance;
+-    else if(url==='api/operations')data=f.operations;
+-    else throw Error('Unplanned request '+url);
+-    return {status,ok:status===200,json:async()=>data};
+-  };
+-  const flush=async()=>{for(let i=0;i<4;i++)await new Promise(setImmediate);assert.equal(nodes['#screen'].attrs['aria-busy'],'false');};
+-  const html=()=>nodes['#screen'].innerHTML,cards=()=>[...html().matchAll(/data-record="([^"]+)"/g)].map(m=>m[1]);
+-  const click=pattern=>{const href=[...html().matchAll(/href="([^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&')).find(s=>pattern.test(s));assert.ok(href,String(pattern));location.hash=href;};
+-  try{
+-    await import('../terminal/assets/app.js?recommendation-ui-test');await flush();assert.equal(cards().length,3);assert.match(html(),/추천 판단 대기/);
+-    click(/^#evidence\?scope=issues$/);await flush();assert.equal(cards().length,20);
+-    const form=nodes['#filters'];form.data=[['scope','issues'],['search','공급']];let prevented=false;
+-    form.events.submit({target:form,preventDefault(){prevented=true;}});await flush();assert.ok(prevented);
+-    click(/shown=40/);await flush();assert.equal(cards().length,40);const before=cards();
+-    click(/^#evidence\//);await flush();assert.match(html(),/원문과 시점/);assert.match(html(),/반대 근거/);
+-    click(/^#evidence\?scope=issues/);await flush();assert.deepEqual(cards(),before);assert.match(location.hash,/shown=40/);assert.ok(decodeURIComponent(location.hash).includes('공급'));
+-    form.data=[['scope','issues'],['search','not-found']];form.events.submit({target:form,preventDefault(){}});await flush();assert.equal(cards().length,0);assert.match(html(),/필터 결과 0건/);
+-    location.hash='performance';await flush();assert.match(html(),/모의운용 성과/);
+-    location.hash='operations';await flush();assert.match(html(),/운영 기록/);
+-    auth=false;location.hash='overview';await flush();assert.equal(nodes['#login'].hidden,false);assert.equal(nodes['#screen'].hidden,true);
+-    auth=true;readFailure=true;location.hash='overview';await flush();assert.match(html(),/조회 요청이 실패/);assert.match(html(),/정상 0건을 뜻하지 않아/);
+-    assert.ok(requests.every(r=>r.method==='GET'));assert.equal(nav.find(n=>n.dataset.view==='overview').attrs['aria-current'],'page');
+-  }finally{for(const k of globals)if(old[k]===undefined)delete globalThis[k];else globalThis[k]=old[k];}
+-});
+--- a/tests_terminal/test_recommendations_ui.mjs
++++ /dev/null
+@@ -1,51 +0,0 @@
+-import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
+-import * as views from '../terminal/assets/views.js';
+-import {recordCounts,currentFirst,scopeStatus,card} from '../terminal/assets/components.js';
+-const folder=process.env.PT_RECOMMENDATIONS_FIXTURE;
+-if(!folder)throw Error('Generate a fresh UI fixture first');
+-const f=JSON.parse(fs.readFileSync(path.join(folder,'fixture.json'),'utf8')),s=f.ui_scenarios;
+-const text=h=>h.replace(/<[^>]*>/g,' '),cards=h=>(h.match(/data-record=/g)||[]).length;
+-test('UI01 rate limit is waiting not a completed zero; no fabricated recovery time',()=>{
+-  const html=views.overview(s.rate_limited);assert.match(html,/추천 판단 대기/);assert.match(html,/시세 공급자 호출 제한으로 확인 불가/);assert.match(html,/09\. 09\. 18:04 KST/);assert.match(html,/다음 정기 분석에서 확인/);
+-  assert.doesNotMatch(text(html.split('data-scope="issues"')[0]),/조건 충족 0건|관망 추천|매수 대상 없음|거래 가능/);assert.doesNotMatch(html,/traceback|synthetic-rate-limit/);
+-});
+-test('UI01 zero unknown blocked current and expired are distinct',()=>{
+-  for(const [name,expected] of [['normal_zero','추천 · 조건 충족 0건'],['unknown','추천 판단 대기'],['blocked','추천 · 검사 보류'],['valid','현재 유효 추천 1건'],['all_expired','추천 · 이전 자료 · 만료']])assert.ok(views.overview(s[name]).includes(expected),name);
+-  assert.match(views.overview(s.previous),/최근 분석은 완료하지 못했어/);
+-});
+-test('UI01 current count uses record validity not old eligible_count',()=>{
+-  const p=structuredClone(s.valid);p.scopes.recommendations.current.eligible_count=999;
+-  p.scopes.recommendations.records.push({...p.scopes.recommendations.records[0],current_validity:'expired'});
+-  assert.match(views.overview(p),/현재 유효 추천 1건/);assert.doesNotMatch(views.overview(p),/현재 유효 추천 999/);
+-});
+-test('UI02 full width recommendation then two bounded supporting previews',()=>{
+-  const h=views.overview(s.rate_limited);assert.equal(cards(h),3);assert.ok(h.indexOf('recommendation-summary')<h.indexOf('support-grid'));
+-  for(const scope of ['recommendations','issues','gainers'])assert.ok(h.includes('href="#evidence?scope='+scope+'"'));
+-  assert.match(h,/미리보기 3건 \/ 전체 300건/);assert.match(h,/원래 게시/);
+-});
+-test('UI03 group expiry cannot erase 183 individually current articles',()=>{
+-  const group=s.rate_limited.scopes.issues;assert.deepEqual(recordCounts(group.records),{current:183,expired:117,unknown:0});
+-  assert.equal(scopeStatus(group).state,'current');const h=views.overview(s.rate_limited);assert.match(h,/현재 유효 183건 · 지난 자료 117건/);
+-  assert.ok(h.includes('data-record="synthetic-article-117"'));assert.ok(!h.includes('data-record="synthetic-article-000"'));
+-  assert.deepEqual(group.records[0].current_validity,'expired');
+-});
+-test('UI03 all expired and unknown are not promoted; genuine mentions only',()=>{
+-  assert.equal(scopeStatus(s.all_expired.scopes.issues).counts.current,0);
+-  const r=s.rate_limited.scopes.issues.records[117];assert.match(card(r),/원문 이름 일치/);
+-  assert.doesNotMatch(card({...r,entities:[]}),/원문 이름 일치/);
+-  assert.equal(recordCounts([{current_validity:'unknown'}]).unknown,1);
+-});
+-test('UI02 twenty at a time keeps every record reachable and preserves filter return',()=>{
+-  for(let n=20;n<=300;n+=20){const h=views.browse(s.rate_limited,{scope:'issues',search:'공급',shown:String(n)});assert.equal(cards(h),n);assert.ok(h.includes('from=evidence%3Fscope%3Dissues%26search%3D'));if(n<300)assert.match(h,/20건 더보기/);else assert.doesNotMatch(h,/20건 더보기/);}
+-  assert.equal(cards(views.browse(s.rate_limited,{scope:'issues',shown:'bad'})),20);
+-  assert.equal(cards(views.browse(s.rate_limited,{scope:'issues',shown:'-20'})),20);
+-});
+-test('UI02 filter zero is not analysis zero and list preserves all evidence',()=>{
+-  assert.match(views.browse(s.rate_limited,{search:'no-match'}),/필터 결과 0건/);assert.match(views.browse(s.rate_limited,{search:'no-match'}),/전체 분석의 정상 0건을 뜻하지 않아/);
+-  const r=currentFirst(s.rate_limited.scopes.issues.records)[0],html=views.detail(r,'evidence?scope=issues&search=공급&shown=40');
+-  for(const t of ['확인된 사실','반대 근거','해석과 검증할 가설','원문과 시점','shown=40'])assert.ok(html.includes(t));
+-});
+-test('UI04 actual rendered HTML snapshots for every state and filtered list',()=>{
+-  const out=path.join(folder,'rendered');fs.mkdirSync(out,{recursive:true});const shell=fs.readFileSync(new URL('../terminal/assets/index.html',import.meta.url),'utf8'),css=fs.readFileSync(new URL('../terminal/assets/tokens.css',import.meta.url),'utf8');
+-  for(const [name,html] of [...Object.entries(s).map(([n,d])=>[n,views.overview(d)]),['list',views.browse(s.rate_limited,{scope:'issues'})],['search-zero',views.browse(s.rate_limited,{search:'no-match'})]])fs.writeFileSync(path.join(out,name+'.html'),shell.replace('<link rel="stylesheet" href="assets/tokens.css">','<style>'+css+'</style>').replace('<p>자료를 불러오는 중이야.</p>',html).replace('<script type="module" src="assets/app.js"></script>',''));
+-});
+--- a/tests_terminal/test_ui.mjs
++++ b/tests_terminal/test_ui.mjs
+@@ -16,7 +16,7 @@
+ test('confirmed zero is not filter empty or unavailable',()=>{const packet=structuredClone(fixture.overview);packet.scopes.issues.state='zero';packet.scopes.issues.records=[];assert.match(views.overview(packet),/분석을 마쳤고 해당하는 항목은 0건/);assert.doesNotMatch(views.overview({scopes:{}}),/정상 0건이야/);assert.match(views.browse(fixture.overview,{search:'does-not-exist'}),/이 필터에 해당/);});
+ test('expired records visibly remain historical',()=>{assert.match(views.overview(fixture.expired),/과거 게시/);assert.match(views.detail(fixture.expired.scopes.issues.records[0]),/현재 추천·최신 근거로 사용할 수 없어/);});
+ test('failed attempt cannot erase original published identity',()=>{const p=structuredClone(fixture.overview);const g=p.scopes.issues;g.state='last_good';g.last_attempt={candidate_id:'failed',outcome:'failed'};const html=views.overview(p);assert.match(html,/최근 시도: 실패/);assert.ok(html.includes(g.current.run_id));});
+-test('no publication cannot claim a preserved previous publication',()=>{assert.doesNotMatch(views.overview(fixture.default),/이전 게시의 원래 시각을 유지해/);assert.equal(fixture.default.scopes.recommendations.current,null);assert.match(views.overview(fixture.default),/추천 · 검사 보류/);assert.match(views.overview(fixture.default),/필요한 근거·자격 검사를 충족하지 못해/);});
++test('no publication cannot claim a preserved previous publication',()=>{assert.doesNotMatch(views.overview(fixture.default),/이전 게시의 원래 시각을 유지해/);assert.match(views.overview(fixture.default),/게시 가능한 자료를 확인하지 못했어/);});
+ test('related return preserves scope and search in URL',()=>{const html=views.browse(fixture.overview,{scope:'issues',search:'공급'});assert.ok(html.includes('from=evidence%3Fscope%3Dissues%26search%3D'));const back='evidence?scope=issues&search=%EA%B3%B5%EA%B8%89';assert.ok(views.detail(issue,back).includes('href="#evidence?scope=issues&amp;search='));});
+ test('operations separate process and semantic state',()=>{const html=views.operations({items:[{state:'failed',process_returncode:0,semantic_status:'partial',started_at:null}]});assert.match(html,/프로세스 종료/);assert.match(html,/분석 결과/);assert.match(html,/일부 완료/);assert.doesNotMatch(html,/필수 보호 통과|상주 AI/);});
+ test('paper return and absent value have distinct displays',()=>{assert.match(views.performance(fixture.performance),/9.80%/);assert.match(views.performance({items:[]}),/수익률 0%를 뜻하지 않아/);});
+--- a/tests_terminal/ui_recommendations_fixture.mjs
++++ /dev/null
+@@ -1,31 +0,0 @@
+-// Synthetic query-shaped UI scenarios derived from fresh producer/query fixtures.
+-// Counts mirror the supplied aggregate only; no operating record is copied.
+-import fs from 'node:fs/promises';
+-import path from 'node:path';
+-import {pathToFileURL} from 'node:url';
+-export function build(base) {
+-  const clone=x=>structuredClone(x),at='2026-09-09T09:04:00+00:00';
+-  const failed=scope=>({scope,state:'unavailable',current:null,records:[],last_attempt:{candidate_id:'synthetic-rate-limit-'+scope,analysis_completed_at:at,outcome:'failed',input_state:'failed',input_reasons:[{reason:'provider_rate_limited',input_kind:'price',scopes:['recommendations','gainers'],observed_at:at,retry_at:null,provider_retry_at:null,retry_basis:'unknown'}]}});
+-  const packet=clone(base.overview),source=base.overview.scopes.issues.records[0];
+-  packet.scopes.recommendations=failed('recommendations');packet.scopes.gainers=failed('gainers');
+-  packet.scopes.issues.records=Array.from({length:300},(_,i)=>({...clone(source),record_id:'synthetic-article-'+String(i).padStart(3,'0'),title:`합성 기사 ${String(i).padStart(3,'0')} 공급 확대와 수요 변화에 관한 긴 한국어 제목`,current_validity:i<117?'expired':'current',entities:i%3===0?[{name:'합성기업A',market:'KR',symbol:'TEST'}]:[]}));
+-  packet.scopes.issues.state='expired';packet.scopes.issues.expired_count=117;
+-  packet.scopes.issues.current={...packet.scopes.issues.current,eligible_count:300};
+-  const scenarios={rate_limited:packet};
+-  for(const name of ['normal_zero','valid','previous','all_expired','unknown','blocked'])scenarios[name]=clone(packet);
+-  const rec=clone(base.overview.scopes.recommendations);
+-  Object.assign(scenarios.normal_zero.scopes.recommendations,{...rec,state:'zero',records:[],current:{...rec.current,outcome:'zero',eligible_count:0},last_attempt:{...rec.last_attempt,outcome:'zero',input_state:'complete'}});
+-  scenarios.valid.scopes.recommendations=rec;
+-  scenarios.previous.scopes.recommendations={...clone(rec),state:'last_good',last_attempt:failed('recommendations').last_attempt};
+-  scenarios.all_expired.scopes.recommendations={...clone(rec),state:'expired',records:rec.records.map(r=>({...r,current_validity:'expired'}))};
+-  scenarios.all_expired.scopes.issues.records.forEach(r=>r.current_validity='expired');
+-  scenarios.unknown.scopes.recommendations={scope:'recommendations',state:'unavailable',records:[],current:null,last_attempt:null};
+-  scenarios.blocked.scopes.recommendations={...failed('recommendations'),last_attempt:{outcome:'excluded',analysis_completed_at:at,input_state:'complete',excluded_reasons:['recommendation_not_eligible']}};
+-  return {...base,ui_scenarios:scenarios,synthetic_ui_note:'300 simulated articles, 183 current/117 expired; operator aggregate only, no live records or outcomes.'};
+-}
+-if(import.meta.url===pathToFileURL(process.argv[1]).href){
+-  const [input,output]=process.argv.slice(2);await fs.mkdir(output,{recursive:true});
+-  const target=path.join(output,'fixture.json');
+-  await fs.writeFile(target,JSON.stringify(build(JSON.parse(await fs.readFile(path.join(input,'fixture.json'),'utf8'))),null,2),{flag:'wx'});
+-  console.log(target);
+-}

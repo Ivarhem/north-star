@@ -1,0 +1,13 @@
+✔ empty/failed aggregation cannot render confirmed zero (6.342208ms)
+✔ only successful zero aggregation renders no pending (1.222917ms)
+✔ later failed attempt remains visible alongside zero prior recommendation count and historical success (1.244458ms)
+✔ unknown count and hostile empty-state reason are rendered safely (1.671834ms)
+✔ all existing tabs and both monitor URLs retain same HTML (1.151166ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.202125

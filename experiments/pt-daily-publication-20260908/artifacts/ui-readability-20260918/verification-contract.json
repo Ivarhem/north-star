@@ -1,0 +1,72 @@
+{
+  "id": "paper-trader-ui-readability-20260918",
+  "source": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908",
+  "goalFile": "/Users/ivarhem/projects/north-star/finance/north_star_status.json",
+  "mode": "verification_only",
+  "requestRef": "owner_chat_20260918_ui_proposal_accepted",
+  "approvalEvidence": "User explicitly approved core-information cards, expanded evidence, filtered comparison and relevant design guidance: 제안대로 해 줘.",
+  "action": "Verify the applied local recommendation readability changes",
+  "goalLink": "Existing paper-trader campaign supports informed review toward economic freedom; UI completion is not economic success",
+  "expectedEffect": "Reduce reading burden while keeping price dates, status and contrary evidence visible",
+  "risk": "Presentation regressions, source-state confusion, lost filters or position",
+  "acceptance": "Fresh renderer and actual app regressions pass; browser local synthetic cards and table preserve data and navigation",
+  "nextObservation": "Owner reviews deployed interface only after separate authorized deployment; satisfaction and economic effect remain unknown",
+  "alternatives": [
+    {
+      "action": "Only change colors",
+      "reasonNotSelected": "Palette already meets user preference; information hierarchy is the reported problem"
+    },
+    {
+      "action": "Documentation only",
+      "reasonNotSelected": "User approved applying the principles to paper-trader"
+    }
+  ],
+  "estimatedCost": null,
+  "timeoutMs": 60000,
+  "files": [
+    "paper-trader/terminal/assets/app.js",
+    "paper-trader/terminal/assets/components.js",
+    "paper-trader/terminal/assets/index.html",
+    "paper-trader/terminal/assets/package.json",
+    "paper-trader/terminal/assets/paper-repeat.js",
+    "paper-trader/terminal/assets/paper-simulation.js",
+    "paper-trader/terminal/assets/tokens.css",
+    "paper-trader/terminal/assets/universe.js",
+    "paper-trader/terminal/assets/views.js",
+    "paper-trader/tests_terminal/test_ui.mjs",
+    "paper-trader/tests_terminal/test_recommendations_ui.mjs",
+    "paper-trader/tests_terminal/test_recommendations_app.mjs",
+    "paper-trader/tests_terminal/test_visibility_ui.mjs",
+    "paper-trader/tests_terminal/test_price_reference_ui.mjs",
+    "paper-trader/tests_terminal/test_research_plan_ui.mjs",
+    "paper-trader/tests_terminal/test_kis_research_ui.mjs",
+    "paper-trader/tests_terminal/test_readability_ui.mjs",
+    "paper-trader/tests_terminal/test_readability_app.mjs",
+    "paper-trader/AGENTS.md",
+    "paper-trader/docs/PRD.md",
+    "paper-trader/docs/UI_DESIGN.md",
+    "paper-trader/docs/task-specs/2026-09-18-ui-readability.md",
+    "artifacts/ui-readability-20260918/ui/fixture.json",
+    "artifacts/ui-readability-20260918/kis/fixture.json"
+  ],
+  "checks": [
+    {
+      "kind": "node_tap",
+      "argv": [
+        "/Users/ivarhem/.nvm/versions/node/v24.15.0/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "paper-trader/tests_terminal/test_ui.mjs",
+        "paper-trader/tests_terminal/test_recommendations_ui.mjs",
+        "paper-trader/tests_terminal/test_recommendations_app.mjs",
+        "paper-trader/tests_terminal/test_visibility_ui.mjs",
+        "paper-trader/tests_terminal/test_price_reference_ui.mjs",
+        "paper-trader/tests_terminal/test_research_plan_ui.mjs",
+        "paper-trader/tests_terminal/test_kis_research_ui.mjs",
+        "paper-trader/tests_terminal/test_readability_ui.mjs",
+        "paper-trader/tests_terminal/test_readability_app.mjs"
+      ],
+      "minimumTests": 60
+    }
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "recorded_at": "2026-09-09T11:49:52.293831+00:00",
+  "status": "local_implementation_passed",
+  "prd_version": "0.1",
+  "requirements": [
+    "PT-001",
+    "PT-002",
+    "PT-003",
+    "PT-004",
+    "PT-005",
+    "PT-006",
+    "PT-007",
+    "PT-008",
+    "PT-009",
+    "PT-010"
+  ],
+  "acceptance_cases": {
+    "S1": [
+      "test_S1_actual_publication_risk_intent_partial_fill_and_cancel"
+    ],
+    "S2": [
+      "test_S2_live_missing_policy_and_declared_identity_rejected",
+      "test_S2_normal_hold_missing_price_and_zero_cash_are_distinct",
+      "test_S2_price_rate_limit_does_not_create_fill_and_preserves_evaluation"
+    ],
+    "S3": [
+      "test_S3_basis_and_relevant_split_change_held_but_unrelated_metadata_accepted",
+      "test_S3_future_collection_and_future_calendar_rejected",
+      "test_S3_prior_bar_no_future_fill_or_client_verified_override",
+      "test_S3_source_forgery_rejected",
+      "test_S3_used_price_correction_preserves_original_accounting_and_last_good"
+    ],
+    "S4": [
+      "test_S4_full_exit_clears_basis",
+      "test_S4_gap_resizes_within_original_reservation",
+      "test_S4_loss_and_position_limits_expiry_and_reduction_while_stopped",
+      "test_S4_reservations_stop_and_oversell",
+      "test_S4_zero_volume_and_expiry_release_reservation"
+    ],
+    "S5": [
+      "test_S5_all_commit_interruptions_retry_without_duplicates",
+      "test_S5_concurrent_requests_reserve_once_and_do_not_overspend",
+      "test_S5_declaration_and_command_order_cannot_be_rewritten"
+    ],
+    "S6": [
+      "test_S6_dependency_direction_keeps_pure_logic_and_readers_separate",
+      "test_S6_deposit_not_profit_and_old_projection_cannot_replace_new",
+      "test_S6_explicit_cli_and_actual_readonly_http_projection",
+      "test_S6_independent_accounting_2000_998_1437_85",
+      "test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown",
+      "test_S6_old_price_does_not_become_current_valuation_on_later_hold",
+      "test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched"
+    ]
+  },
+  "python": {
+    "runtime": "3.14.7",
+    "runs": [
+      {
+        "log": "affected-final.log",
+        "passed": 72,
+        "failed": 0,
+        "tests": [
+          {
+            "name": "test_S1_actual_publication_risk_intent_partial_fill_and_cancel",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S1_actual_publication_risk_intent_partial_fill_and_cancel"
+          },
+          {
+            "name": "test_S2_live_missing_policy_and_declared_identity_rejected",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S2_live_missing_policy_and_declared_identity_rejected"
+          },
+          {
+            "name": "test_S2_normal_hold_missing_price_and_zero_cash_are_distinct",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S2_normal_hold_missing_price_and_zero_cash_are_distinct"
+          },
+          {
+            "name": "test_S2_price_rate_limit_does_not_create_fill_and_preserves_evaluation",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S2_price_rate_limit_does_not_create_fill_and_preserves_evaluation"
+          },
+          {
+            "name": "test_S3_basis_and_relevant_split_change_held_but_unrelated_metadata_accepted",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_basis_and_relevant_split_change_held_but_unrelated_metadata_accepted"
+          },
+          {
+            "name": "test_S3_future_collection_and_future_calendar_rejected",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_future_collection_and_future_calendar_rejected"
+          },
+          {
+            "name": "test_S3_prior_bar_no_future_fill_or_client_verified_override",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_prior_bar_no_future_fill_or_client_verified_override"
+          },
+          {
+            "name": "test_S3_source_forgery_rejected",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_source_forgery_rejected"
+          },
+          {
+            "name": "test_S3_used_price_correction_preserves_original_accounting_and_last_good",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_used_price_correction_preserves_original_accounting_and_last_good"
+          },
+          {
+            "name": "test_S4_full_exit_clears_basis",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_full_exit_clears_basis"
+          },
+          {
+            "name": "test_S4_gap_resizes_within_original_reservation",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_gap_resizes_within_original_reservation"
+          },
+          {
+            "name": "test_S4_loss_and_position_limits_expiry_and_reduction_while_stopped",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_loss_and_position_limits_expiry_and_reduction_while_stopped"
+          },
+          {
+            "name": "test_S4_reservations_stop_and_oversell",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_reservations_stop_and_oversell"
+          },
+          {
+            "name": "test_S4_zero_volume_and_expiry_release_reservation",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_zero_volume_and_expiry_release_reservation"
+          },
+          {
+            "name": "test_S5_all_commit_interruptions_retry_without_duplicates",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S5_all_commit_interruptions_retry_without_duplicates"
+          },
+          {
+            "name": "test_S5_concurrent_requests_reserve_once_and_do_not_overspend",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S5_concurrent_requests_reserve_once_and_do_not_overspend"
+          },
+          {
+            "name": "test_S5_declaration_and_command_order_cannot_be_rewritten",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S5_declaration_and_command_order_cannot_be_rewritten"
+          },
+          {
+            "name": "test_S6_dependency_direction_keeps_pure_logic_and_readers_separate",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_dependency_direction_keeps_pure_logic_and_readers_separate"
+          },
+          {
+            "name": "test_S6_deposit_not_profit_and_old_projection_cannot_replace_new",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_deposit_not_profit_and_old_projection_cannot_replace_new"
+          },
+          {
+            "name": "test_S6_explicit_cli_and_actual_readonly_http_projection",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_explicit_cli_and_actual_readonly_http_projection"
+          },
+          {
+            "name": "test_S6_independent_accounting_2000_998_1437_85",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_independent_accounting_2000_998_1437_85"
+          },
+          {
+            "name": "test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown"
+          },
+          {
+            "name": "test_S6_old_price_does_not_become_current_valuation_on_later_hold",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_old_price_does_not_become_current_valuation_on_later_hold"
+          },
+          {
+            "name": "test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched"
+          },
+          {
+            "name": "test_delayed_old_run_does_not_replace_new",
+            "path": "tests_terminal.test_publication.Publication.test_delayed_old_run_does_not_replace_new"
+          },
+          {
+            "name": "test_expiry_and_policy_invalidation_do_not_write",
+            "path": "tests_terminal.test_publication.Publication.test_expiry_and_policy_invalidation_do_not_write"
+          },
+          {
+            "name": "test_failure_keeps_last_good_not_zero",
+            "path": "tests_terminal.test_publication.Publication.test_failure_keeps_last_good_not_zero"
+          },
+          {
+            "name": "test_idempotence_recheck_no_rows_and_conflicting_run_id",
+            "path": "tests_terminal.test_publication.Publication.test_idempotence_recheck_no_rows_and_conflicting_run_id"
+          },
+          {
+            "name": "test_independent_checks_ignore_forged_gates_and_keep_scopes_separate",
+            "path": "tests_terminal.test_publication.Publication.test_independent_checks_ignore_forged_gates_and_keep_scopes_separate"
+          },
+          {
+            "name": "test_invalid_articles_and_price_only_excluded",
+            "path": "tests_terminal.test_publication.Publication.test_invalid_articles_and_price_only_excluded"
+          },
+          {
+            "name": "test_mixed_subset_all_excluded_and_normal_zero",
+            "path": "tests_terminal.test_publication.Publication.test_mixed_subset_all_excluded_and_normal_zero"
+          },
+          {
+            "name": "test_no_implicit_database_creation",
+            "path": "tests_terminal.test_publication.Publication.test_no_implicit_database_creation"
+          },
+          {
+            "name": "test_query_commit_before_outbox_ack_recovers_without_duplicate",
+            "path": "tests_terminal.test_publication.Publication.test_query_commit_before_outbox_ack_recovers_without_duplicate"
+          },
+          {
+            "name": "test_query_while_analysis_write_locked_and_readonly_enforced",
+            "path": "tests_terminal.test_publication.Publication.test_query_while_analysis_write_locked_and_readonly_enforced"
+          },
+          {
+            "name": "test_real_default_producer_reread_subset_and_no_price_laundering",
+            "path": "tests_terminal.test_publication.Publication.test_real_default_producer_reread_subset_and_no_price_laundering"
+          },
+          {
+            "name": "test_synthetic_cannot_publish_as_production",
+            "path": "tests_terminal.test_publication.Publication.test_synthetic_cannot_publish_as_production"
+          },
+          {
+            "name": "test_transaction_failure_last_good_and_outbox_recovery",
+            "path": "tests_terminal.test_publication.Publication.test_transaction_failure_last_good_and_outbox_recovery"
+          },
+          {
+            "name": "test_valid_hold_clears_previous_recommendation_as_confirmed_zero",
+            "path": "tests_terminal.test_publication.Publication.test_valid_hold_clears_previous_recommendation_as_confirmed_zero"
+          },
+          {
+            "name": "test_actual_cli_automatically_produces_paper_without_observe_command",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_actual_cli_automatically_produces_paper_without_observe_command"
+          },
+          {
+            "name": "test_alias_version_and_timezone_identity_fail_closed",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_alias_version_and_timezone_identity_fail_closed"
+          },
+          {
+            "name": "test_all_three_commit_interruptions_recover_in_next_cycle",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_all_three_commit_interruptions_recover_in_next_cycle"
+          },
+          {
+            "name": "test_automatic_first_wait_next_completion_and_reexecution",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_automatic_first_wait_next_completion_and_reexecution"
+          },
+          {
+            "name": "test_basis_change_holds_previous_performance_and_same_bar_conflict_is_not_picked",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_basis_change_holds_previous_performance_and_same_bar_conflict_is_not_picked"
+          },
+          {
+            "name": "test_bounded_review_and_query_projection",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_bounded_review_and_query_projection"
+          },
+          {
+            "name": "test_calendar_missing_tampered_future_and_identity_only_block_prices",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_calendar_missing_tampered_future_and_identity_only_block_prices"
+          },
+          {
+            "name": "test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity"
+          },
+          {
+            "name": "test_calendar_self_rehashed_forgery_is_not_a_registered_receipt",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_calendar_self_rehashed_forgery_is_not_a_registered_receipt"
+          },
+          {
+            "name": "test_calendar_supported_nontrading_end_date_is_not_last_session_expiry",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_calendar_supported_nontrading_end_date_is_not_last_session_expiry"
+          },
+          {
+            "name": "test_cost_fixed_and_revision_holds_with_last_valid_result",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_cost_fixed_and_revision_holds_with_last_valid_result"
+          },
+          {
+            "name": "test_first_observation_uses_bar_end_not_ingestion_order_and_keeps_history",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_first_observation_uses_bar_end_not_ingestion_order_and_keeps_history"
+          },
+          {
+            "name": "test_future_unfinished_or_already_known_bars_never_mature_and_entry_collection_checked",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_future_unfinished_or_already_known_bars_never_mature_and_entry_collection_checked"
+          },
+          {
+            "name": "test_missing_cost_zero_and_failed_latest_preserve_previous_result",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_missing_cost_zero_and_failed_latest_preserve_previous_result"
+          },
+          {
+            "name": "test_missing_delay_eod_positive_intraday_rejected_and_original_times",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_missing_delay_eod_positive_intraday_rejected_and_original_times"
+          },
+          {
+            "name": "test_no_manual_verified_flag_in_production",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_no_manual_verified_flag_in_production"
+          },
+          {
+            "name": "test_normal_zero_is_not_missing_data_or_waiting",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_normal_zero_is_not_missing_data_or_waiting"
+          },
+          {
+            "name": "test_provider_1500_never_overrides_1530_or_grace",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_provider_1500_never_overrides_1530_or_grace"
+          },
+          {
+            "name": "test_shipped_operator_examples_load_both_markets_with_mock_calendars",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_shipped_operator_examples_load_both_markets_with_mock_calendars"
+          },
+          {
+            "name": "test_stale_out_of_range_collection_contradiction_and_hash_forgery",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_stale_out_of_range_collection_contradiction_and_hash_forgery"
+          },
+          {
+            "name": "test_valid_current_recommendation_does_not_hide_revision_block_in_performance_summary",
+            "path": "tests_terminal.test_autonomy.Autonomy.test_valid_current_recommendation_does_not_hide_revision_block_in_performance_summary"
+          },
+          {
+            "name": "test_actual_http_error_adapter_does_not_read_body_or_add_disguise",
+            "path": "tests_terminal.test_provider_throttle.ProviderThrottle.test_actual_http_error_adapter_does_not_read_body_or_add_disguise"
+          },
+          {
+            "name": "test_cooldown_storage_failure_stops_collection_instead_of_forgetting_limit",
+            "path": "tests_terminal.test_provider_throttle.ProviderThrottle.test_cooldown_storage_failure_stops_collection_instead_of_forgetting_limit"
+          },
+          {
+            "name": "test_delta_and_http_date_preserve_response_evidence",
+            "path": "tests_terminal.test_provider_throttle.ProviderThrottle.test_delta_and_http_date_preserve_response_evidence"
+          },
+          {
+            "name": "test_missing_invalid_past_or_overflow_header_uses_explicit_application_fallback",
+            "path": "tests_terminal.test_provider_throttle.ProviderThrottle.test_missing_invalid_past_or_overflow_header_uses_explicit_application_fallback"
+          },
+          {
+            "name": "test_news_limit_does_not_implicate_prices_or_other_news_host",
+            "path": "tests_terminal.test_provider_throttle.ProviderThrottle.test_news_limit_does_not_implicate_prices_or_other_news_host"
+          },
+          {
+            "name": "test_normal_zero_remains_distinct_from_rate_limit",
+            "path": "tests_terminal.test_provider_throttle.ProviderThrottle.test_normal_zero_remains_distinct_from_rate_limit"
+          },
+          {
+            "name": "test_partial_prices_keep_eligible_records_with_explicit_missing_input",
+            "path": "tests_terminal.test_provider_throttle.ProviderThrottle.test_partial_prices_keep_eligible_records_with_explicit_missing_input"
+          },
+          {
+            "name": "test_persisted_cooldown_in_new_cycle_then_one_normal_request_at_expiry",
+            "path": "tests_terminal.test_provider_throttle.ProviderThrottle.test_persisted_cooldown_in_new_cycle_then_one_normal_request_at_expiry"
+          },
+          {
+            "name": "test_price_limit_retains_last_good_original_identity_decisions_and_return",
+            "path": "tests_terminal.test_provider_throttle.ProviderThrottle.test_price_limit_retains_last_good_original_identity_decisions_and_return"
+          },
+          {
+            "name": "test_same_cycle_stops_even_after_zero_retry_or_clock_crosses_expiry",
+            "path": "tests_terminal.test_provider_throttle.ProviderThrottle.test_same_cycle_stops_even_after_zero_retry_or_clock_crosses_expiry"
+          },
+          {
+            "name": "test_twelve_quotes_stop_after_one_429_and_independent_rss_publishes",
+            "path": "tests_terminal.test_provider_throttle.ProviderThrottle.test_twelve_quotes_stop_after_one_429_and_independent_rss_publishes"
+          },
+          {
+            "name": "test_http_auth_assets_root_path_and_pure_get",
+            "path": "tests_terminal.test_product.Product.test_http_auth_assets_root_path_and_pure_get"
+          },
+          {
+            "name": "test_dependency_direction_and_query_select_boundary",
+            "path": "tests_terminal.test_boundaries.Boundaries.test_dependency_direction_and_query_select_boundary"
+          }
+        ]
+      },
+      {
+        "log": "projection-final.log",
+        "passed": 24,
+        "failed": 0,
+        "tests": [
+          {
+            "name": "test_S1_actual_publication_risk_intent_partial_fill_and_cancel",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S1_actual_publication_risk_intent_partial_fill_and_cancel"
+          },
+          {
+            "name": "test_S2_live_missing_policy_and_declared_identity_rejected",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S2_live_missing_policy_and_declared_identity_rejected"
+          },
+          {
+            "name": "test_S2_normal_hold_missing_price_and_zero_cash_are_distinct",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S2_normal_hold_missing_price_and_zero_cash_are_distinct"
+          },
+          {
+            "name": "test_S2_price_rate_limit_does_not_create_fill_and_preserves_evaluation",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S2_price_rate_limit_does_not_create_fill_and_preserves_evaluation"
+          },
+          {
+            "name": "test_S3_basis_and_relevant_split_change_held_but_unrelated_metadata_accepted",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_basis_and_relevant_split_change_held_but_unrelated_metadata_accepted"
+          },
+          {
+            "name": "test_S3_future_collection_and_future_calendar_rejected",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_future_collection_and_future_calendar_rejected"
+          },
+          {
+            "name": "test_S3_prior_bar_no_future_fill_or_client_verified_override",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_prior_bar_no_future_fill_or_client_verified_override"
+          },
+          {
+            "name": "test_S3_source_forgery_rejected",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_source_forgery_rejected"
+          },
+          {
+            "name": "test_S3_used_price_correction_preserves_original_accounting_and_last_good",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S3_used_price_correction_preserves_original_accounting_and_last_good"
+          },
+          {
+            "name": "test_S4_full_exit_clears_basis",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_full_exit_clears_basis"
+          },
+          {
+            "name": "test_S4_gap_resizes_within_original_reservation",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_gap_resizes_within_original_reservation"
+          },
+          {
+            "name": "test_S4_loss_and_position_limits_expiry_and_reduction_while_stopped",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_loss_and_position_limits_expiry_and_reduction_while_stopped"
+          },
+          {
+            "name": "test_S4_reservations_stop_and_oversell",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_reservations_stop_and_oversell"
+          },
+          {
+            "name": "test_S4_zero_volume_and_expiry_release_reservation",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S4_zero_volume_and_expiry_release_reservation"
+          },
+          {
+            "name": "test_S5_all_commit_interruptions_retry_without_duplicates",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S5_all_commit_interruptions_retry_without_duplicates"
+          },
+          {
+            "name": "test_S5_concurrent_requests_reserve_once_and_do_not_overspend",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S5_concurrent_requests_reserve_once_and_do_not_overspend"
+          },
+          {
+            "name": "test_S5_declaration_and_command_order_cannot_be_rewritten",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S5_declaration_and_command_order_cannot_be_rewritten"
+          },
+          {
+            "name": "test_S6_dependency_direction_keeps_pure_logic_and_readers_separate",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_dependency_direction_keeps_pure_logic_and_readers_separate"
+          },
+          {
+            "name": "test_S6_deposit_not_profit_and_old_projection_cannot_replace_new",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_deposit_not_profit_and_old_projection_cannot_replace_new"
+          },
+          {
+            "name": "test_S6_explicit_cli_and_actual_readonly_http_projection",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_explicit_cli_and_actual_readonly_http_projection"
+          },
+          {
+            "name": "test_S6_independent_accounting_2000_998_1437_85",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_independent_accounting_2000_998_1437_85"
+          },
+          {
+            "name": "test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown"
+          },
+          {
+            "name": "test_S6_old_price_does_not_become_current_valuation_on_later_hold",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_old_price_does_not_become_current_valuation_on_later_hold"
+          },
+          {
+            "name": "test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched",
+            "path": "tests_terminal.test_paper_simulation.PaperSimulation.test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched"
+          }
+        ]
+      }
+    ],
+    "unique_contracts": 72,
+    "final_p1_contracts": 24,
+    "runs_overlap": true
+  },
+  "node": {
+    "runtime": "24.15.0",
+    "passed": 7,
+    "failed": 0,
+    "log": "node-fixed.log",
+    "actual_renderer_html_count": 5,
+    "fixture_sha256": "e4ce6ce6273792e74f2847dc8d9b2378a41213ddd29b964f044e40aa082a9bce"
+  },
+  "browser": {
+    "worker_executed": false,
+    "operator_instructions": "OPERATOR.md",
+    "limitation": "No sandbox bypass/install; actual permitted browser geometry remains operator QA"
+  },
+  "resource_results": {
+    "synthetic_only": true,
+    "same_command_replay_row_delta": {
+      "paper_simulations": 0,
+      "paper_simulation_events": 0,
+      "paper_simulation_outbox": 0,
+      "auto_paper_decisions": 0,
+      "auto_paper_results": 0
+    },
+    "rows_before": {
+      "paper_simulations": 1,
+      "paper_simulation_events": 9,
+      "paper_simulation_outbox": 9,
+      "auto_paper_decisions": 1,
+      "auto_paper_results": 2
+    },
+    "latest_projection_revision": 9,
+    "projection_json_bytes": 9814,
+    "analysis_db_bytes": 565248,
+    "read_db_bytes": 208896,
+    "price_model_calls": 0,
+    "actual_provider_calls": 0,
+    "limits": {
+      "orders_per_evaluation": 100,
+      "commands_per_evaluation": 300,
+      "valuation_slots": 100,
+      "deposits": 20,
+      "input_bytes": 200000
+    },
+    "not_measured": [
+      "production input load",
+      "long-term archive growth",
+      "actual browser geometry",
+      "live trading outcomes"
+    ]
+  },
+  "release_verification": {
+    "source_count": 81,
+    "forward_exact": true,
+    "rollback70_exact": true,
+    "bundle_exact": true,
+    "workspace_matches_candidate": true,
+    "original_PT001_010_and_S1_S6_unchanged": true,
+    "prior_M5_69_unchanged": true,
+    "protected_hashes": {
+      "terminal/auto_performance.py": "7af06024b85ca80e49a61e6b9d6881d5da010428501e6c70d0c5fad4ec38b76e",
+      "terminal/paper_store.py": "8b7d734a1a6746114290a0c799f3ef34b0096ffcb157247227efa5df4acc39fe",
+      "terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+      "terminal/acquisition.py": "21b54e47c9e8166b000676db7a1db684fc888a45829137c99a04e73b4caed344",
+      "terminal/provider_throttle.py": "a9432ba189f1b32bebd440d9ee094b79a3e5cd50c09087d59da3dfc257581927",
+      "terminal/prices.py": "533c00f81f0dba0b09c10520e64743355000c866ab698e91f3d80a88175f5f2f",
+      "terminal/policy.py": "58a9268ddb30ec394aa2a2d272ac6f6779b9d765be743ed4fd237ecd83d2fc0c",
+      "terminal/qualification.py": "fcc09b638f47e2c0c003c721801ba8a5e537278e2d44c2d8aa3f78ead9c2cf45",
+      "terminal/domain.py": "b5fce34704afbbdd0fdc05ceb838c8394716819f2a965a729871a72a55789303",
+      "terminal/query.py": "5b81bbba4961f40250a44bbe9fadb8fcad7245c27b96e73b505248c7bcddf280",
+      "terminal/web.py": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058",
+      "terminal/auth.py": "93a425018b916c5ebcc80e151f14aab4f6e1577cc0afb2f35a2fcd572a7454df",
+      "terminal/archive.py": "60236d66f1299cb8338d20b59ed764d38f27585a8d94886480bbd904b773cc8b",
+      "terminal/migration.py": "921638f1d09c6b99ca56a933482729e2a420700e1e02f886203d7d1bf0accaf8",
+      "configs/terminal-jobs.json": "4260dcdbe6117a5e2cb1e769e9e4cfbbd0f46d2dac0182bf2d55f287356d7d1b",
+      "configs/terminal-policy.json": "5b283d588d3513f92bac326f75b5b4d98e284e0caed2022cf341aff95b10daee",
+      "terminal/assets/tokens.css": "429d3499998e7aab62c26418b23554942a0e9ed4cd3eedc149b30eeb5baded5c",
+      "start.sh": "b0c260c99eae18b3a27e8e52304555c8791ec54182b5caaa777217a96717e475"
+    }
+  },
+  "baseline_count": 70,
+  "candidate_count": 81,
+  "changed_count": 18,
+  "candidate_manifest_sha256": "536458a2238f4836bee80e883e71a7004dcc401dd224ad5d95e4104677fc9011",
+  "source_bundle_sha256": "77ba89813ea505ac39bb98853bbcf722364f4a3af1b695f4a1005b0ae2ed4d12",
+  "preserved_initial_failure": "first-tests.log: test fixture indexed empty eligible records instead of eligible+excluded; corrected without weakening source validation",
+  "unchanged_prior_contracts": [
+    "automatic-eod",
+    "batch execution",
+    "acquisition and provider cooldown",
+    "policy and research qualification",
+    "auth/archive/query",
+    "scheduler config"
+  ],
+  "production_deployed": false,
+  "schedules_changed": false,
+  "actual_account_access": false,
+  "real_orders": 0,
+  "market_or_model_calls": 0,
+  "p2_p3_started": false,
+  "economic_success_verified": false,
+  "limits": [
+    "synthetic one currency/asset only",
+    "fixed declared fill/cost assumptions",
+    "sampled drawdown only",
+    "external-flow-adjusted return not implemented",
+    "meaningful revisions hold rather than rewrite historical fills",
+    "operator Ubuntu/browser validation not performed by worker"
+  ]
+}

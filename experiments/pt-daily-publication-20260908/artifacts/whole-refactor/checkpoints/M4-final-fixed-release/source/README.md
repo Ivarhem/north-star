@@ -1,0 +1,55 @@
+# Paper Trader 근거 터미널 — 전체 재설계 후보
+
+현재 제품 코드는 `paper-trader/terminal`이다. 분석 DB와 조회 DB가 분리된 단일 프로젝트이며, 새 UI는 시장 개요·근거 탐색·모의성과·운영 기록의 네 화면이다. 구형 모듈·탭·cron은 새 릴리스에 포함하지 않는다. 원래 source 302개는 `artifacts/whole-refactor/baseline`에 그대로 보존했다. 운영 데이터·인증 파일을 읽거나 삭제하지 않았다.
+
+**배포/예약 재개/실제 유효 기사 게시/투자 성과는 미확인**이다. M5 operator 인계 문서 `MIGRATION_RUNBOOK.md`와 `artifacts/whole-refactor/OPERATOR.md`를 따른다. 운영 중인 디렉터리에 삭제 patch를 적용하지 않는다. 보호성 거래 감시는 기존 운영 릴리스에 고정한다.
+
+## 격리 검증
+
+명령은 `paper-trader`에서 실행한다. 기존 Python 환경을 사용하며 이 작업에서 설치하지 않는다. Mac에서 사용한 Python은 `/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python`(3.14.7), Node는 `/Users/ivarhem/.nvm/versions/node/v24.15.0/bin/node`(24.15.0)다. 아래 `python`/`node`를 해당 경로 또는 operator의 허용 Ubuntu Python 3.12/Node로 치환한다.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests_terminal -p 'test_*.py' -v
+python -B -m tests_terminal.build_fixture ../artifacts/whole-refactor/operator-fresh-01
+PT_TERMINAL_FIXTURE=../artifacts/whole-refactor/operator-fresh-01 node --test tests_terminal/test_ui.mjs
+python -B -m tests_terminal.benchmark ../artifacts/whole-refactor/operator-resources-01
+```
+
+fixture/output 디렉터리는 **새 이름**을 사용한다. 생성기는 기존 경로를 덮어쓰지 않는다. 실제 기본 기사 정책을 사용하는 별도 default DB와, 양성 대조 전용 합성 캘린더 DB를 함께 생성한다. Node 검사는 반드시 생성 뒤 실행한다. 테스트의 임시 쓰기는 이 체크아웃 상위 `artifacts/whole-refactor/tmp` 안에 한정한다.
+
+worker에서 브라우저와 실제 OS 프로세스 목록 검증은 제한되어 있다. operator는 이미 허용된 환경에서만 아래를 실행한다. 설치·sandbox 해제·다른 실행 도구 우회는 포함하지 않는다.
+
+```sh
+PT_TEST_REAL_PROCESS_METADATA=1 PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_execution -v
+EVIDENCE_CHROME=/path/to/already-permitted-chrome PT_TERMINAL_FIXTURE=../artifacts/whole-refactor/operator-fresh-01 node tests_terminal/browser.mjs ../artifacts/whole-refactor/operator-browser-01
+```
+
+브라우저 harness는 제품 HTML/CSS/JS와 실제 생산자/저장/조회로 만든 합성 API 응답만 로드한다. 모든 요청을 CDP에서 처리하며 외부 통신과 변경 요청을 허용하지 않는다. 1280·1440·1920·390px, 근거 이동/복귀·키보드·표·실패·0·만료의 스크린샷/검사 보고서를 만든다. 200%는 CSS viewport 대응 검사와 별도로 실제 브라우저 확대를 operator가 육안 확인한다. Node의 HTML 산출물을 실제 브라우저 통과로 부르지 않는다.
+
+## 명시적 명령
+
+```sh
+python -m terminal.cli init
+python -m terminal.cli preview cycle --input /path/to/normalized-source-bundle.json
+python -m terminal.cli run cycle --input /path/to/normalized-source-bundle.json
+python -m terminal.cli run observe --input /path/to/paper-observations.json
+python -m terminal.cli recover
+```
+
+`configs/terminal-jobs.json`은 paused다. run/recover는 이 상태에서 child를 만들지 않는다. preview는 입력 파일도 읽지 않고 명령 계획만 반환한다. `_worker`는 실제 상속된 잠금 소유/조상/회차가 검증되어야만 실행된다. Mac의 기존 `--dry-run` 코드는 실행하거나 수정하지 않았고 새 계약으로 퇴역한다.
+
+실제 활성화 참조·일정·서비스/프록시 전환은 operator 책임이다. 신규 source bundle은 `pt.source_bundle.v1`, 직접 근거 envelope는 `pt.terminal.v1`, 모의 관측은 `pt.paper_observation.v1`을 쓴다. 합성 자료는 `synthetic:true`이며 별도 테스트 저장소의 `--isolated`에서만 게시한다. 이 옵션은 실제 모델/시장 API를 호출하는 옵션이 아니다.
+
+## 계약과 유지보수
+
+- `domain`, `ingestion`, `producer/analysis`, `policy`, `analysis_store`, `publication`, `query`, `performance`, `execution`, `cli`, `auth/web`, `assets`의 책임을 분리했다. 의존 위반 검사가 이를 고정한다.
+- 수집은 **명시적 RSS/Atom 어댑터와 파일 교환 어댑터**다. `pt.acquisition.v1` 입력의 `feeds` 배열은 HTTPS 피드 URL만 지정한다. cycle 안에서 한 피드를 한 번 읽고 ETag/Last-Modified의 304 응답에는 원래 수집 시각을 보존한다. Atom updated를 published로 바꾸지 않는다. 실제 피드는 operator가 설정하며 Native 검사는 합성 응답만 사용했다. 생산자는 실제 원문·발행/공급자 시각을 받아 기사 근거와 투명한 5회 가격 평균/변화 가설을 만든다. 모델 호출과 실주문 기능은 없다. 실제 feed 주소와 가격 제공자/운영 계약 연결은 operator가 검증할 입력 경계다.
+- 가격 기반 연구 신호는 독립적인 critic/regime/risk/committee/lifecycle/integrity/writer 검사 receipt를 대신하지 않는다. 일치하는 run/input hash/stage ID와 통과 결과가 없으면 추천은 게시하지 않는다. fund나 기사 설명으로 우회하지 않는다.
+- 기본 정책은 기사 발행 후 24시간. 실제 가격 유효기간·거래소 캘린더 정책은 제공되지 않아 기본값을 발명하지 않았다. 추천·급등주는 그 근거가 없으면 보류한다. 모든 사용 기사 시점을 검증하고 기사 기반 기록 subset만 게시한다. 미검증 가격은 확인된 사실 영역에 들어가지 않는다.
+- 동일 분석은 `analysis_id`로 재사용하며 원래 분석 실행·시각·출처를 유지한다. 새 확인 회차는 `publication_run_id`로 구분한다. 저장된 후보를 다시 읽어 내용 hash를 확인한 뒤 게시한다. 지연된 옛 회차는 최신 포인터를 덮지 못한다.
+- 분석/outbox와 조회 DB의 동시 커밋을 가정하지 않는다. 조회 DB의 짧은 트랜잭션에서 generation/records/pointer/receipt를 함께 공개하고 outbox ack는 별도로 멱등 처리한다. 실패/제외/unknown은 정상0을 만들지 않으며 마지막 유효 게시가 남는다.
+- `query`는 mode=ro와 query_only 연결로 SELECT만 수행한다. HTTP GET은 분석·외부 요청·DDL/DML을 하지 않는다. 읽을 수 없으면 자료 미확인이다. 정책 hash/버전 또는 만료 시각이 달라지면 과거 게시로 표시한다.
+- 모의성과는 판단 시점에 해당 추천이 실제 게시되었는지 조회 이력과 대조하고, 이후 첫 검증 관측과 명시한 왕복 비용으로 계산한다. 실제 체결/수익/시장 충격을 주장하지 않는다. 과거 거래·원장은 migration archive로 보존한다.
+- 인증은 기존 PBKDF2 local user 형식·pjtmgr POST login/GET me 계약·HMAC v2 cookie를 지원한다. session secret이 없으면 앱 생성 실패. 인증 없는 데이터 GET은 401. 외부 인증은 로그인 POST에서만 일어난다. 기본 secure cookie와 root_path를 operator 프록시에서 검증한다.
+
+`start.sh`는 기존 환경의 uvicorn만 실행한다. 의존성 설치·환경 파일 탐색·DB 생성·배치 실행을 하지 않는다. `PAPER_TRADER_SESSION_SECRET`, `PAPER_TRADER_AUTH_USERS` 또는 pjtmgr 설정, `APP_ROOT_PATH`, `PT_READ_DB`, `PT_PYTHON`을 운영 경계에서 명시한다. 실제 서비스 시작은 이 worker가 하지 않는다.

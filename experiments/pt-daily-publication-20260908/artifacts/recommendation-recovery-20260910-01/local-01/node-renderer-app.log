@@ -1,0 +1,71 @@
+✔ actual acquired published price is visible in overview list and detail with unavailable levels (69.145333ms)
+✔ expiry and failed-latest preserve original prices; confirmed zero does not show old prices (30.10475ms)
+✔ legacy missing projection never guesses a price from an unrelated source or title (1.031959ms)
+✔ date-only retains date and tiny positive prices do not display as zero (0.765625ms)
+✔ source name escapes markup and readonly renderer never requests a quote (1.695125ms)
+node:path:1339
+      validateString(arg, 'path');
+      ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string. Received undefined
+    at Object.join (node:path:1339:7)
+    at file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_recommendations_app.mjs:4:41
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v24.15.0
+✖ tests_terminal/test_recommendations_app.mjs (157.374084ms)
+file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_recommendations_ui.mjs:5
+if(!folder)throw Error('Generate a fresh UI fixture first');
+                 ^
+
+Error: Generate a fresh UI fixture first
+    at file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_recommendations_ui.mjs:5:18
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.15.0
+✖ tests_terminal/test_recommendations_ui.mjs (161.874542ms)
+✔ actual overview uses three scopes and explicit synthetic limitation (58.316ms)
+✔ article default projection cannot present unknown price as fact (1.402959ms)
+✔ offline feed response reaches actual current article renderer (2.821334ms)
+✔ positive technical source retains facts and contrary evidence (1.200667ms)
+✔ detail retains all source times hypotheses and contrary evidence (2.550417ms)
+✔ confirmed zero is not filter empty or unavailable (8.601334ms)
+✔ expired records visibly remain historical (5.916625ms)
+✔ failed attempt cannot erase original published identity (5.4595ms)
+✔ no publication cannot claim a preserved previous publication (8.409041ms)
+✔ related return preserves scope and search in URL (2.263667ms)
+✔ operations separate process and semantic state (0.599667ms)
+✔ paper return and absent value have distinct displays (1.394458ms)
+✔ archive history is paged and historical with common Korean formatting (2.928292ms)
+✔ actual detail query connects all three scopes without asserting causation (1.575792ms)
+✔ untrusted source text and URLs cannot inject scripts (0.599917ms)
+✔ times readable in Korean KST and missing means unknown (0.392709ms)
+✔ export actual view HTML for operator visual inspection (15.5035ms)
+✔ related links carry distinct category names (1.213125ms)
+✔ rule extracted events show real subject report times and honest limitations (1.97475ms)
+✔ unconnected event cannot pretend a proven chain (1.038375ms)
+✔ history zero remains zero and null unknown without raw buy sell prose (1.516417ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 26
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 692.566875
+
+✖ failing tests:
+
+test at tests_terminal/test_recommendations_app.mjs:1:1
+✖ tests_terminal/test_recommendations_app.mjs (157.374084ms)
+  'test failed'
+
+test at tests_terminal/test_recommendations_ui.mjs:1:1
+✖ tests_terminal/test_recommendations_ui.mjs (161.874542ms)
+  'test failed'

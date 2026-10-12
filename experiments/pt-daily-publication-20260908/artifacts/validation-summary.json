@@ -1,0 +1,22 @@
+{
+  "phase2_checkpoint_summary": "artifacts/phase2-checkpoint/validation-summary.json",
+  "ui_and_cumulative_final": "artifacts/ui-acceptance-results.json",
+  "node_passed": 41,
+  "phase2_acceptance_passed": 24,
+  "baseline_and_changed_tests": 111,
+  "known_failure_only": true,
+  "application_files": 22,
+  "ui_only_files": 13,
+  "protected_phase2_files_unchanged": 177,
+  "browser_rendering_performed": false,
+  "production_deployment_performed": false,
+  "natural_execution_observed": false,
+  "financial_success_verified": false,
+  "review_id": "pt_ui_browser_fix_20260908_01",
+  "operator_prior_browser_checks": {
+    "pass": 15,
+    "fail": 13
+  },
+  "corrected_candidate_browser_verified": false,
+  "release_ready": false
+}

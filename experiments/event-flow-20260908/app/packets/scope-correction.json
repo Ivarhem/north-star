@@ -1,0 +1,403 @@
+{
+  "schema_version": "event_flow.packet.v1",
+  "language": "ko",
+  "dataset_mode": "historical_sample",
+  "display_notice": "2025~2026년 공개 발표를 검토한 과거 사례입니다. 오늘의 뉴스나 전체 시장 동향을 대표하지 않습니다.",
+  "review": {
+    "reviewed_on": "2026-09-08",
+    "reviewer": "local_implementation_public_source_review",
+    "method": "event_flow_review_20260908_01: OpenAI 2025-09-23 신규 부지 원문을 2026-09-08 공개 웹 도구로 재확인. 7월 계약 참조 문단, Oracle 개발 3곳과 SoftBank·OpenAI 2곳 문단을 대조하여 연결 범위를 정정. 과거 사건의 신규 발생 또는 당시 시스템 인지를 주장하지 않음."
+  },
+  "sources": [
+    {
+      "id": "src_nvidia_tsmc_volume",
+      "publisher": "NVIDIA",
+      "title": "The Engines of American-Made Intelligence: NVIDIA and TSMC Celebrate First NVIDIA Blackwell Wafer Produced in the US",
+      "url": "https://blogs.nvidia.com/blog/tsmc-blackwell-manufacturing/",
+      "published_date": "2025-10-17",
+      "publication_time": null,
+      "known_update_date": null,
+      "reviewed_on": "2026-09-08",
+      "source_type": "primary_company_announcement",
+      "rights_status": "review_required",
+      "revision": 1
+    },
+    {
+      "id": "src_nvidia_us_overview",
+      "publisher": "NVIDIA",
+      "title": "NVIDIA and Partners Build in America, for America",
+      "url": "https://blogs.nvidia.com/blog/nvidia-and-partners-build-in-america-for-america/",
+      "published_date": "2026-07-01",
+      "publication_time": null,
+      "known_update_date": "2026-08-05",
+      "reviewed_on": "2026-09-08",
+      "source_type": "primary_company_announcement",
+      "rights_status": "review_required",
+      "date_note": "원문은 최초 게시일 7월 1일, 갱신일 8월 5일을 구분합니다. 여기서는 사업 연결의 사후 확인에만 사용하며 7월 당시의 원문 상태로 취급하지 않습니다.",
+      "revision": 1
+    },
+    {
+      "id": "src_nvidia_us_plan",
+      "publisher": "NVIDIA",
+      "title": "NVIDIA to Manufacture American-Made AI Supercomputers in US for First Time",
+      "url": "https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/",
+      "published_date": "2025-04-14",
+      "publication_time": null,
+      "known_update_date": null,
+      "reviewed_on": "2026-09-08",
+      "source_type": "primary_company_announcement",
+      "rights_status": "review_required",
+      "revision": 1
+    },
+    {
+      "id": "src_nvidia_wistron_opening",
+      "publisher": "NVIDIA",
+      "title": "Built in Fort Worth: Wistron Opens Advanced Manufacturing Plant to Produce NVIDIA AI Systems",
+      "url": "https://blogs.nvidia.com/blog/wistron-manufacturing-texas/",
+      "published_date": "2026-07-21",
+      "publication_time": null,
+      "known_update_date": null,
+      "reviewed_on": "2026-09-08",
+      "source_type": "primary_company_announcement",
+      "rights_status": "review_required",
+      "revision": 1
+    },
+    {
+      "id": "src_stargate_launch",
+      "publisher": "OpenAI, SoftBank",
+      "title": "Announcing The Stargate Project",
+      "url": "https://openai.com/index/announcing-the-stargate-project/",
+      "published_date": "2025-01-21",
+      "publication_time": null,
+      "known_update_date": "2025-01-31",
+      "reviewed_on": "2026-09-08",
+      "source_type": "primary_company_announcement",
+      "rights_status": "review_required",
+      "date_note": "본문의 1월 31일 RFP/RFQ 추가 안내는 1월 21일 최초 발표와 구분했습니다.",
+      "revision": 1
+    },
+    {
+      "id": "src_stargate_oracle",
+      "publisher": "OpenAI",
+      "title": "Stargate advances with 4.5 GW partnership with Oracle",
+      "url": "https://openai.com/index/stargate-advances-with-partnership-with-oracle/",
+      "published_date": "2025-07-22",
+      "publication_time": null,
+      "known_update_date": null,
+      "reviewed_on": "2026-09-08",
+      "source_type": "primary_company_announcement",
+      "rights_status": "review_required",
+      "revision": 1
+    },
+    {
+      "id": "src_stargate_sites",
+      "publisher": "OpenAI",
+      "title": "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites",
+      "url": "https://openai.com/index/five-new-stargate-sites/",
+      "published_date": "2025-09-23",
+      "publication_time": null,
+      "known_update_date": "2025-10-22",
+      "reviewed_on": "2026-09-08",
+      "source_type": "primary_company_announcement",
+      "rights_status": "review_required",
+      "date_note": "중서부 부지가 위스콘신이라는 후속 정보는 10월 22일 갱신 내용입니다. 9월 23일 사건 요약에 소급 삽입하지 않았습니다.",
+      "revision": 1
+    },
+    {
+      "id": "src_wistron_opening",
+      "publisher": "Wistron",
+      "title": "Wistron Celebrates Grand Opening of First U.S. Smart Factory Marking Milestone in Global Smart Manufacturing Strategy",
+      "url": "https://www.wistron.com/en/Newsroom/2026-07-22",
+      "published_date": "2026-07-21",
+      "publication_time": null,
+      "known_update_date": null,
+      "reviewed_on": "2026-09-08",
+      "source_type": "primary_company_announcement",
+      "rights_status": "review_required",
+      "date_note": "URL 경로는 2026-07-22지만 화면 날짜와 본문 발표일은 2026-07-21입니다. URL로 날짜를 추정하지 않았고 실제 게시 시각은 알 수 없습니다.",
+      "revision": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_nvidia_tsmc_volume",
+      "title": "TSMC 애리조나 Blackwell 양산 기념 행사",
+      "event_date": "2025-10-17",
+      "event_time": null,
+      "date_precision": "day",
+      "date_basis": "event_explicitly_same_day_as_publication",
+      "event_type": "manufacturing_milestone",
+      "actors": [
+        "NVIDIA",
+        "TSMC"
+      ],
+      "summary": "NVIDIA와 TSMC가 피닉스 공장에서 미국산 Blackwell 웨이퍼를 기념했습니다. NVIDIA는 이를 양산 단계 도달로 설명했습니다.",
+      "status_caveat": "행사일은 원문의 당일 표현으로 확인했습니다. 정확한 양산 개시일이나 생산량은 이 자료만으로 확정하지 않습니다.",
+      "source_ids": [
+        "src_nvidia_tsmc_volume"
+      ],
+      "fact_status": "confirmed_in_primary_source",
+      "independent_verification": false,
+      "market_reaction": null,
+      "revision": 1,
+      "occurrence": "observed",
+      "planned_date": null
+    },
+    {
+      "id": "evt_nvidia_us_plan",
+      "title": "미국 내 AI 인프라 생산 확대 계획",
+      "event_date": "2025-04-14",
+      "event_time": null,
+      "date_precision": "day",
+      "date_basis": "announcement_date",
+      "event_type": "manufacturing_plan_announcement",
+      "actors": [
+        "NVIDIA",
+        "TSMC",
+        "Foxconn",
+        "Wistron",
+        "Amkor",
+        "SPIL"
+      ],
+      "summary": "NVIDIA가 미국에서 칩·AI 시스템 생산을 확대하는 협력 계획을 발표했습니다. TSMC 애리조나 생산과 텍사스의 협력 공장 계획을 함께 소개했습니다.",
+      "status_caveat": "4월 14일은 이 발표의 날짜입니다. 본문이 이미 시작됐다고 한 칩 생산의 정확한 개시일은 알 수 없습니다.",
+      "source_ids": [
+        "src_nvidia_us_plan"
+      ],
+      "fact_status": "confirmed_in_primary_source",
+      "independent_verification": false,
+      "market_reaction": null,
+      "revision": 1,
+      "occurrence": "observed",
+      "planned_date": null
+    },
+    {
+      "id": "evt_stargate_launch",
+      "title": "Stargate 투자 계획 발표",
+      "event_date": "2025-01-21",
+      "event_time": null,
+      "date_precision": "day",
+      "date_basis": "announcement_date",
+      "event_type": "plan_announcement",
+      "actors": [
+        "OpenAI",
+        "SoftBank",
+        "Oracle",
+        "MGX"
+      ],
+      "summary": "OpenAI와 SoftBank가 미국 AI 인프라에 4년간 5,000억 달러를 투자하려는 Stargate 계획을 발표했습니다.",
+      "status_caveat": "당시 발표한 투자 의향·계획입니다. 실제 지출액이나 완공 실적이 아닙니다.",
+      "source_ids": [
+        "src_stargate_launch"
+      ],
+      "fact_status": "confirmed_in_primary_source",
+      "independent_verification": false,
+      "market_reaction": null,
+      "revision": 1,
+      "occurrence": "observed",
+      "planned_date": null
+    },
+    {
+      "id": "evt_stargate_oracle",
+      "title": "Oracle과 추가 4.5GW 개발 계약 발표",
+      "event_date": "2025-07-22",
+      "event_time": null,
+      "date_precision": "day",
+      "date_basis": "announcement_date",
+      "event_type": "agreement_announcement",
+      "actors": [
+        "OpenAI",
+        "Oracle"
+      ],
+      "summary": "OpenAI는 Oracle과 미국 내 Stargate 데이터센터 용량 4.5GW를 추가 개발하는 계약을 맺었다고 발표했습니다.",
+      "status_caveat": "계약 발표일을 기록했습니다. 정확한 계약 체결일은 명시되지 않았고 4.5GW가 이미 가동 중이라는 뜻도 아닙니다.",
+      "source_ids": [
+        "src_stargate_oracle"
+      ],
+      "fact_status": "confirmed_in_primary_source",
+      "independent_verification": false,
+      "market_reaction": null,
+      "revision": 1,
+      "occurrence": "observed",
+      "planned_date": null
+    },
+    {
+      "id": "evt_stargate_sites",
+      "title": "Stargate 신규 부지 5곳·계획 용량 발표",
+      "event_date": "2025-09-23",
+      "event_time": null,
+      "date_precision": "day",
+      "date_basis": "announcement_date",
+      "event_type": "site_selection_announcement",
+      "actors": [
+        "OpenAI",
+        "Oracle",
+        "SoftBank"
+      ],
+      "summary": "세 회사가 미국 신규 데이터센터 부지 5곳을 발표했습니다. 기존 사업을 합친 계획 용량은 약 7GW라고 설명했습니다.",
+      "status_caveat": "약 7GW는 발표에 포함된 전체 계획 용량입니다. 새 부지 5곳만의 용량 또는 당시 가동 용량이 아닙니다. 5곳 모두 Oracle 계약에 속하는 것은 아닙니다.",
+      "source_ids": [
+        "src_stargate_sites"
+      ],
+      "fact_status": "confirmed_in_primary_source",
+      "independent_verification": false,
+      "market_reaction": null,
+      "revision": 3,
+      "occurrence": "observed",
+      "planned_date": null,
+      "correction_note": "2026-09-08 원문 재검토: 신규 5곳 중 Oracle 개발 3곳과 SoftBank·OpenAI 사업 2곳을 구분하는 한계를 추가했습니다. 기존 표제·사건 날짜·약 7GW 계획 전체 용량 설명은 보존했습니다."
+    },
+    {
+      "id": "evt_wistron_opening",
+      "title": "Wistron 텍사스 공장 개소",
+      "event_date": "2026-07-21",
+      "event_time": null,
+      "date_precision": "day",
+      "date_basis": "explicit_event_date_in_two_company_sources",
+      "event_type": "factory_opening",
+      "actors": [
+        "NVIDIA",
+        "Wistron"
+      ],
+      "summary": "Wistron이 포트워스에서 첫 미국 제조 공장을 열었습니다. 두 회사는 이 시설에서 NVIDIA GB300 시스템용 제품을 생산한다고 발표했습니다.",
+      "status_caveat": "개소와 생산 사실은 두 당사자의 발표로 확인했습니다. 독립적인 생산량 감사 또는 수익성 검증을 뜻하지 않습니다.",
+      "source_ids": [
+        "src_nvidia_wistron_opening",
+        "src_wistron_opening"
+      ],
+      "fact_status": "confirmed_in_primary_source",
+      "independent_verification": false,
+      "market_reaction": null,
+      "revision": 1,
+      "occurrence": "observed",
+      "planned_date": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_nvidia_plan_tsmc",
+      "from": "evt_nvidia_us_plan",
+      "to": "evt_nvidia_tsmc_volume",
+      "type": "direct_reference",
+      "label": "미국 생산 계획의 칩 제조 진전",
+      "evidence_source_ids": [
+        "src_nvidia_tsmc_volume",
+        "src_nvidia_us_plan"
+      ],
+      "evidence_locator": "10월 글의 미국 제조 관련 절 마지막 문단에 있는 신규 미국 생산시설 링크가 4월 14일 발표로 연결됨",
+      "evidence_summary": "10월 양산 기념 글이 4월 미국 생산 계획에 직접 연결됩니다. 두 글에서 TSMC 피닉스 Blackwell 생산을 확인했습니다.",
+      "causal_claim": false,
+      "verified_relation": "same_program_explicit_follow_up",
+      "revision": 1
+    },
+    {
+      "id": "edge_nvidia_plan_wistron",
+      "from": "evt_nvidia_us_plan",
+      "to": "evt_wistron_opening",
+      "type": "direct_reference",
+      "label": "미국 생산 계획의 시스템 제조 진전",
+      "evidence_source_ids": [
+        "src_nvidia_us_plan",
+        "src_nvidia_wistron_opening",
+        "src_nvidia_us_overview"
+      ],
+      "evidence_locator": "개소 글의 투자 설명 절 및 마지막 문단; 미국 생산 개요 글의 Wistron 개소 절과 전국 생산 현황 절",
+      "evidence_summary": "4월 계획은 Wistron을 제조 파트너로 명시합니다. 개소 글은 포트워스 공장이 NVIDIA 미국 생산 계획의 일부라고 설명하고 후속 개요로 연결합니다.",
+      "causal_claim": false,
+      "verified_relation": "same_program_explicit_follow_up",
+      "review_caveat": "사업 연속성만 확인했습니다. 4월의 Dallas 표기와 실제 개소한 Fort Worth를 같은 정확 주소라고 단정하지 않습니다. 8월 갱신 개요는 사후 검증 자료입니다.",
+      "revision": 1
+    },
+    {
+      "id": "edge_stargate_launch_oracle",
+      "from": "evt_stargate_launch",
+      "to": "evt_stargate_oracle",
+      "type": "direct_reference",
+      "label": "초기 계획을 이행하는 후속 계약",
+      "evidence_source_ids": [
+        "src_stargate_oracle"
+      ],
+      "evidence_locator": "첫 두 본문 문단: Stargate 링크 및 1월에 발표한 미국 인프라 투자 약속의 진전이라는 설명",
+      "evidence_summary": "7월 발표가 Stargate 초기 발표를 연결하고 1월 투자 약속의 진전이라고 명시합니다.",
+      "causal_claim": false,
+      "verified_relation": "same_program_explicit_follow_up",
+      "revision": 1
+    },
+    {
+      "id": "edge_stargate_oracle_sites",
+      "from": "evt_stargate_oracle",
+      "to": "evt_stargate_sites",
+      "type": "direct_reference",
+      "label": "신규 부지 중 Oracle 개발분과 연결",
+      "evidence_source_ids": [
+        "src_stargate_sites"
+      ],
+      "evidence_locator": "7월 Oracle 계약을 회고하는 문단과 그 아래 Oracle 개발 부지 설명",
+      "evidence_summary": "9월 발표는 7월 계약을 직접 참조한다. 신규 5곳 중 Oracle 개발 3곳에 해당하는 연결이며, 나머지 2곳은 SoftBank·OpenAI 사업이다.",
+      "causal_claim": false,
+      "verified_relation": "same_program_explicit_follow_up",
+      "revision": 2,
+      "correction_note": "2026-09-08 원문 재검토: 신규 부지 5곳 전체가 Oracle 계약의 후속인 것으로 읽히지 않도록 Oracle 개발 3곳에 연결 범위를 한정했습니다. 경제적 인과 주장은 추가하지 않았습니다."
+    }
+  ],
+  "flows": [
+    {
+      "id": "flow_nvidia_us_manufacturing",
+      "title": "NVIDIA 미국 생산: 계획에서 칩 양산·시스템 공장으로",
+      "summary": "하나의 미국 생산 계획이 반도체 제조와 시스템 조립이라는 두 갈래로 진행됩니다. 칩 양산이 Wistron 공장 개소의 원인이라고 주장하지 않습니다.",
+      "historical_sample": true,
+      "event_ids": [
+        "evt_nvidia_us_plan",
+        "evt_nvidia_tsmc_volume",
+        "evt_wistron_opening"
+      ],
+      "edge_ids": [
+        "edge_nvidia_plan_tsmc",
+        "edge_nvidia_plan_wistron"
+      ],
+      "open_questions": [
+        "기업이 발표한 계획과 실제 생산량·가동률·수익은 구분해야 합니다.",
+        "2025년 발표의 Dallas와 2026년 개소 발표의 Fort Worth 표기를 동일한 정확 주소로 합치지 않았습니다."
+      ],
+      "revision": 2,
+      "background": [
+        "반도체 칩 제조와 AI 시스템 제조를 구분하면 이 흐름의 두 갈래가 보입니다. 2025년 4월 계획은 TSMC의 애리조나 생산과 텍사스 협력 공장을 함께 소개했습니다.",
+        "10월의 TSMC Blackwell 행사는 칩 제조의 진전이고, 2026년 7월 Wistron 개소는 시스템 제조의 진전입니다. 둘 다 초기 미국 생산 계획과의 연결 근거가 있지만, TSMC 행사가 Wistron 공장 개소를 일으켰다는 연결은 표시하지 않습니다.",
+        "4월은 생산 확대 계획의 발표일이지 정확한 칩 생산 개시일이 아닙니다. 10월의 양산 단계 설명과 7월의 공장 개소도 생산량·가동률·수익성을 독립적으로 검증한 결과가 아닙니다."
+      ],
+      "correction_note": "동일한 검토 사실과 출처를 사용해 배경 읽기를 별도 문단으로 명료화했습니다. 새 사건이나 인과 주장을 추가하지 않았습니다."
+    },
+    {
+      "id": "flow_stargate_capacity",
+      "title": "Stargate: 투자 구상에서 추가 용량 계약·부지 발표까지",
+      "summary": "인프라 계획이 후속 계약과 부지 선정으로 구체화되는 흐름입니다. 발표된 계획 용량을 현재 가동 용량으로 읽으면 안 됩니다.",
+      "historical_sample": true,
+      "event_ids": [
+        "evt_stargate_launch",
+        "evt_stargate_oracle",
+        "evt_stargate_sites"
+      ],
+      "edge_ids": [
+        "edge_stargate_launch_oracle",
+        "edge_stargate_oracle_sites"
+      ],
+      "open_questions": [
+        "계약·부지 계획 중 실제 가동으로 이어진 용량과 시점은 이 표본에서 검증하지 않았습니다.",
+        "관련 기업의 매출·수익·주가 변화는 별도 자료 없이는 연결하지 않습니다."
+      ],
+      "revision": 3,
+      "background": [
+        "이 흐름은 AI 인프라를 확보하려는 계획이 계약과 부지 발표로 이어지는 과정을 보여 줍니다. 2025년 1월의 투자 구상, 7월 Oracle 추가 용량 계약 발표, 9월 신규 부지 발표를 구분해서 읽습니다.",
+        "7월 원문은 1월의 Stargate 약속을 직접 참조하고, 9월 원문은 7월 Oracle 계약에 연결됩니다. 이 연결은 신규 부지 5곳 중 Oracle 개발 3곳에 해당하며, 나머지 2곳은 SoftBank·OpenAI 사업입니다. 같은 사업의 후속 발표라는 근거이지, 발표가 다음 발표를 경제적으로 유발했다는 인과 증명은 아닙니다.",
+        "발표한 투자 의향은 실제 지출이 아니고, 계획 용량은 가동 용량이 아닙니다. 특히 9월에 설명한 약 7GW는 신규 부지 5곳만이 아니라 기존 사업을 합친 계획입니다. 이후 가동 실적은 이 과거 표본에서 확인하지 않았습니다."
+      ],
+      "correction_note": "2026-09-08 원문 재검토: 배경 읽기에서 Oracle 계약과 연결되는 3곳 및 별도 SoftBank·OpenAI 사업 2곳을 구분했습니다. 약 7GW 계획 전체 용량의 한계는 유지했습니다."
+    }
+  ],
+  "market_data": {
+    "status": "unavailable",
+    "prices": null,
+    "returns": null,
+    "reason": "시세 원자료와 공개 이용 권리를 확보하지 않았습니다. 이 표본은 주가 상승·하락이나 사건의 가격 영향을 주장하지 않습니다."
+  }
+}

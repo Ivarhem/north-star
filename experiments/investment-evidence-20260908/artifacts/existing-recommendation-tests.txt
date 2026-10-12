@@ -1,0 +1,13 @@
+test_compact_card_carries_reason_and_risk_without_verbose_payload (test_recommendation_summary_contract.RecommendationSummaryContractTest.test_compact_card_carries_reason_and_risk_without_verbose_payload) ... ok
+test_decision_brief_does_not_present_zero_weight_fund_vote_as_positive (test_recommendation_summary_contract.RecommendationSummaryContractTest.test_decision_brief_does_not_present_zero_weight_fund_vote_as_positive) ... ok
+test_falls_back_to_existing_evidence (test_recommendation_summary_contract.RecommendationSummaryContractTest.test_falls_back_to_existing_evidence) ... ok
+test_full_recommendation_reason_precedes_fund_only_newbie_copy (test_recommendation_summary_contract.RecommendationSummaryContractTest.test_full_recommendation_reason_precedes_fund_only_newbie_copy) ... ok
+test_kis_compaction_allowlists_market_context_only (test_recommendation_summary_contract.RecommendationSummaryContractTest.test_kis_compaction_allowlists_market_context_only) ... ok
+test_newbie_reason_is_preferred_and_kept_compact (test_recommendation_summary_contract.RecommendationSummaryContractTest.test_newbie_reason_is_preferred_and_kept_compact) ... ok
+test_presentation_arrays_remain_arrays_for_monitor_renderer (test_recommendation_summary_contract.RecommendationSummaryContractTest.test_presentation_arrays_remain_arrays_for_monitor_renderer) ... ok
+test_presentation_wrong_types_degrade_to_empty_arrays (test_recommendation_summary_contract.RecommendationSummaryContractTest.test_presentation_wrong_types_degrade_to_empty_arrays) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK

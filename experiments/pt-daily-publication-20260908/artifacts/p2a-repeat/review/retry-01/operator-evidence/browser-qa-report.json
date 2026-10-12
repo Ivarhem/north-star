@@ -1,0 +1,714 @@
+{
+  "status": "passed",
+  "html_directory": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/p2a-repeat/ui-first",
+  "output_directory": "/Users/ivarhem/backups/polestar-pt-daily-publication-20260908/p2a-implementation-20260909-01/browser-first-correct",
+  "synthetic_only": true,
+  "production_verified": false,
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "cases": [
+    {
+      "name": "blocked.html @ 1440x1000",
+      "file": "blocked.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/blocked--1440x1000.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "blocked.html @ 1440x1000",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 1440,
+        "viewport_height": 1000,
+        "scroll_width": 1440,
+        "scroll_height": 1000,
+        "visible_text_nodes": 73,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    },
+    {
+      "name": "blocked.html @ 390x844",
+      "file": "blocked.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/blocked--390x844.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "blocked.html @ 390x844",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 390,
+        "viewport_height": 844,
+        "scroll_width": 375,
+        "scroll_height": 1106,
+        "visible_text_nodes": 63,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    },
+    {
+      "name": "full.html @ 1440x1000",
+      "file": "full.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/full--1440x1000.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "full.html @ 1440x1000",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 1440,
+        "viewport_height": 1000,
+        "scroll_width": 1425,
+        "scroll_height": 1848,
+        "visible_text_nodes": 137,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    },
+    {
+      "name": "full.html @ 390x844",
+      "file": "full.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/full--390x844.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "full.html @ 390x844",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 390,
+        "viewport_height": 844,
+        "scroll_width": 375,
+        "scroll_height": 2447,
+        "visible_text_nodes": 137,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    },
+    {
+      "name": "interrupted.html @ 1440x1000",
+      "file": "interrupted.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/interrupted--1440x1000.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "interrupted.html @ 1440x1000",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 1440,
+        "viewport_height": 1000,
+        "scroll_width": 1440,
+        "scroll_height": 1000,
+        "visible_text_nodes": 36,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    },
+    {
+      "name": "interrupted.html @ 390x844",
+      "file": "interrupted.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/interrupted--390x844.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "interrupted.html @ 390x844",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 390,
+        "viewport_height": 844,
+        "scroll_width": 375,
+        "scroll_height": 1021,
+        "visible_text_nodes": 36,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    },
+    {
+      "name": "partial.html @ 1440x1000",
+      "file": "partial.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/partial--1440x1000.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "partial.html @ 1440x1000",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 1440,
+        "viewport_height": 1000,
+        "scroll_width": 1440,
+        "scroll_height": 1000,
+        "visible_text_nodes": 61,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    },
+    {
+      "name": "partial.html @ 390x844",
+      "file": "partial.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/partial--390x844.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "partial.html @ 390x844",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 390,
+        "viewport_height": 844,
+        "scroll_width": 375,
+        "scroll_height": 1075,
+        "visible_text_nodes": 61,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    },
+    {
+      "name": "recovered.html @ 1440x1000",
+      "file": "recovered.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/recovered--1440x1000.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "recovered.html @ 1440x1000",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 1440,
+        "viewport_height": 1000,
+        "scroll_width": 1440,
+        "scroll_height": 1000,
+        "visible_text_nodes": 45,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    },
+    {
+      "name": "recovered.html @ 390x844",
+      "file": "recovered.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/recovered--390x844.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "recovered.html @ 390x844",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 390,
+        "viewport_height": 844,
+        "scroll_width": 375,
+        "scroll_height": 1075,
+        "visible_text_nodes": 45,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    },
+    {
+      "name": "waiting.html @ 1440x1000",
+      "file": "waiting.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/waiting--1440x1000.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "waiting.html @ 1440x1000",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 1440,
+        "viewport_height": 1000,
+        "scroll_width": 1440,
+        "scroll_height": 1000,
+        "visible_text_nodes": 45,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    },
+    {
+      "name": "waiting.html @ 390x844",
+      "file": "waiting.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "checks": [
+        {
+          "name": "requested-viewport",
+          "status": "pass"
+        },
+        {
+          "name": "no-horizontal-page-overflow",
+          "status": "pass"
+        },
+        {
+          "name": "visible-text-at-least-13px",
+          "status": "pass"
+        },
+        {
+          "name": "full-page-screenshot",
+          "status": "pass"
+        },
+        {
+          "name": "no-runtime-errors",
+          "status": "pass"
+        }
+      ],
+      "screenshot": "screenshots/waiting--390x844.png",
+      "runtime_errors": [],
+      "console_errors": [],
+      "blocked_requests": [
+        {
+          "case": "waiting.html @ 390x844",
+          "method": "GET",
+          "url": "https://p2a-fixture.test/favicon.ico",
+          "resource_type": "Other"
+        }
+      ],
+      "geometry": {
+        "viewport_width": 390,
+        "viewport_height": 844,
+        "scroll_width": 375,
+        "scroll_height": 1075,
+        "visible_text_nodes": 45,
+        "text_below_13px": [],
+        "horizontal_page_overflow_px": 0
+      }
+    }
+  ],
+  "environment_errors": [],
+  "blocked_requests": [
+    {
+      "case": "blocked.html @ 1440x1000",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    },
+    {
+      "case": "blocked.html @ 390x844",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    },
+    {
+      "case": "full.html @ 1440x1000",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    },
+    {
+      "case": "full.html @ 390x844",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    },
+    {
+      "case": "interrupted.html @ 1440x1000",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    },
+    {
+      "case": "interrupted.html @ 390x844",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    },
+    {
+      "case": "partial.html @ 1440x1000",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    },
+    {
+      "case": "partial.html @ 390x844",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    },
+    {
+      "case": "recovered.html @ 1440x1000",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    },
+    {
+      "case": "recovered.html @ 390x844",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    },
+    {
+      "case": "waiting.html @ 1440x1000",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    },
+    {
+      "case": "waiting.html @ 390x844",
+      "method": "GET",
+      "url": "https://p2a-fixture.test/favicon.ico",
+      "resource_type": "Other"
+    }
+  ],
+  "browser_stderr": "[91046:19374913:0909/220215.549612:ERROR:components/os_crypt/common/keychain_password_mac.mm:102] Keychain lookup failed: Error Domain=NSOSStatusErrorDomain Code=-25308 \"errKCInteractionNotAllowed / errSecInteractionNotAllowed: / Interaction is not allowed with the Security Server.\" (-25308)\nTrying to load the allocator multiple times. This is *not* supported.\n[91052:19374933:0909/220215.793932:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220215.794316:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220215.794508:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220215.794552:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220215.794637:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220215.794678:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220215.794764:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220215.794802:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220215.794888:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220215.794924:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91046:19374913:0909/220215.835529:ERROR:components/password_manager/core/browser/password_store/login_database_async_helper.cc:99] Encryption is not available.\n[91046:19374916:0909/220215.836178:ERROR:components/password_manager/core/browser/password_store/login_database_async_helper.cc:99] Encryption is not available.\n[91052:19374933:0909/220215.860812:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220215.860862:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220216.004556:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220216.004613:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220216.171404:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220216.171447:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220216.364577:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220216.364621:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220216.527061:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220216.527109:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220216.651794:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.651806:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.651809:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.651810:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.651812:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.651813:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.651814:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.651816:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.651819:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.651820:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.651822:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.651824:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.651825:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.651826:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.651828:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.651829:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.651830:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.651832:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.651834:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.651835:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.681742:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220216.681806:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220216.755827:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.755838:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.755840:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.755842:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.755844:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.755845:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.761812:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.761821:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.761823:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.761826:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.761828:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:370] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[91052:19374933:0909/220216.761829:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[91052:19374933:0909/220216.790939:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220216.791003:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220217.063888:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220217.063944:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220217.207329:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220217.207385:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220217.357058:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220217.357100:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220217.503664:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220217.503719:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220217.655469:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220217.655521:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374933:0909/220217.837646:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[91052:19374970:0909/220217.837707:ERROR:ui/display/mac/cv_display_link_mac.mm:195] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/152.0.7977.83",
+    "revision": "@79460ebecaa5625e57a5fb679a735659e73dc687",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.0.0 Safari/537.36",
+    "jsVersion": "15.2.124.21"
+  }
+}

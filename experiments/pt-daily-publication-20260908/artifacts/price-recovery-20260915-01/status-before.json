@@ -1,0 +1,12 @@
+{
+  "phase": "implementation_complete",
+  "summary": "CR011 추천 영역/주CTA 상시노출·시도완료/마지막게시·제한하한 의미와 공유 가독성 구현. fresh Node51·시각/readonly-auth Python4·source-only patch/rollback 검증 완료. Chrome77/육안/배포·429입력복구·실추천게시는 operator 별도 미완료. readonly 시각 projection만 추가; 정책/자격/바인딩/주문/계좌/권한/예산/운영 미변경.",
+  "artifact_refs": [
+    "RECOMMENDATION_VISIBILITY_REPORT.md",
+    "RECOMMENDATION_VISIBILITY_PROGRESS.json",
+    "RECOMMENDATION_VISIBILITY_CHANGED_FILES.json",
+    "artifacts/recommendation-visibility-20260914-01/validation-results.json",
+    "artifacts/recommendation-visibility-20260914-01/final-candidate/source-manifest.json",
+    "artifacts/recommendation-visibility-20260914-01/OPERATOR.md"
+  ]
+}

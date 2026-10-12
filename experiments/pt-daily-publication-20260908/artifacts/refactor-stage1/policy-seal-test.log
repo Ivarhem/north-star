@@ -1,0 +1,6 @@
+test_paused_missing_malformed_unknown_policy_never_starts_child (test_research_execution.ResearchExecutionTests.test_paused_missing_malformed_unknown_policy_never_starts_child) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.042s
+
+OK

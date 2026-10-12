@@ -1,0 +1,11 @@
+{
+  "operator_evidence_copies_unchanged": {
+    "accounting_integration_probe.py": "2fea33ec80f19ebb1369f3ef99f5769b74763afb14626e678b9f82fd1afe809e",
+    "candidate-01-review.json": "946bec0f80f60271990a247167e6fba6203e96107e2b63085d9465756fb03ac3",
+    "p1-accounting-oracle.json": "e8fec70a5482910f9a56d99bf0312defdf1b4aee27cb55ddf685af871ac23062",
+    "rounding_probe.py.stdout.json": "3657bea15ec34f05f2bf7c0973ca2ba1371c4fe2f12b0d8d5da373625de30a42",
+    "rounding_probe.py": "4d91a3ec514f2cef457ec503d2f61fc7c5ae266b2a1f9119c175126fab53e60d"
+  },
+  "checked_document_links": 69,
+  "missing_links": []
+}

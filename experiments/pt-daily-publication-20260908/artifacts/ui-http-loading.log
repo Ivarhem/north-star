@@ -1,0 +1,30 @@
+test_calendar_coverage_timezone_and_session_conflicts_fail_closed (test_daily_publication_edges.EdgeTests.test_calendar_coverage_timezone_and_session_conflicts_fail_closed) ... ok
+test_current_policy_recheck_never_rewrites_stored_details (test_daily_publication_edges.EdgeTests.test_current_policy_recheck_never_rewrites_stored_details) ... ok
+test_empty_without_success_contract_and_failed_guard_never_zero (test_daily_publication_edges.EdgeTests.test_empty_without_success_contract_and_failed_guard_never_zero) ... ok
+test_other_scope_change_preserves_recommendation_publication_time (test_daily_publication_edges.EdgeTests.test_other_scope_change_preserves_recommendation_publication_time) ... ok
+test_provider_collection_and_wrapper_recheck_do_not_reanalyze (test_daily_publication_edges.EdgeTests.test_provider_collection_and_wrapper_recheck_do_not_reanalyze) ... ok
+test_unverified_eligible_record_does_not_escape_through_gainer_packet (test_daily_publication_edges.EdgeTests.test_unverified_eligible_record_does_not_escape_through_gainer_packet) ... ok
+test_changed_javascript_requires_new_cache_key (test_monitor_loading_contract.MonitorLoadingTests.test_changed_javascript_requires_new_cache_key) ... ok
+test_comments_templates_and_data_scripts_cannot_fake_loading (test_monitor_loading_contract.MonitorLoadingTests.test_comments_templates_and_data_scripts_cannot_fake_loading) ... ok
+test_current_release_passes_all_existing_html_contracts (test_monitor_loading_contract.MonitorLoadingTests.test_current_release_passes_all_existing_html_contracts) ... ok
+test_exact_versioned_url_serves_current_js_bytes_with_proxy_root (test_monitor_loading_contract.MonitorLoadingTests.test_exact_versioned_url_serves_current_js_bytes_with_proxy_root) ... <frozen importlib._bootstrap_external>:511: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x108a4c9a0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/typing_inspection/typing_objects.py:88: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x108a4d5d0>
+  t_obj = getattr(typing, member)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+test_missing_or_unversioned_loader_fails (test_monitor_loading_contract.MonitorLoadingTests.test_missing_or_unversioned_loader_fails) ... ok
+test_mobile_token_mismatch_fails_existing_contract (test_monitor_loading_contract.MonitorLoadingTests.test_mobile_token_mismatch_fails_existing_contract) ... ok
+test_old_literal_and_same_stale_token_on_both_urls_fail (test_monitor_loading_contract.MonitorLoadingTests.test_old_literal_and_same_stale_token_on_both_urls_fail) ... ok
+test_wrong_path_duplicate_async_or_nomodule_loader_fails (test_monitor_loading_contract.MonitorLoadingTests.test_wrong_path_duplicate_async_or_nomodule_loader_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.527s
+
+OK

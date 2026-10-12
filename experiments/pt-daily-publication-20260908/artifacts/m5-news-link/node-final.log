@@ -1,0 +1,39 @@
+✔ actual overview uses three scopes and explicit synthetic limitation (51.736542ms)
+✔ article default projection cannot present unknown price as fact (1.309375ms)
+✔ offline feed response reaches actual current article renderer (1.378125ms)
+✔ positive technical source retains facts and contrary evidence (0.864375ms)
+✔ detail retains all source times hypotheses and contrary evidence (2.487625ms)
+✔ confirmed zero is not filter empty or unavailable (3.375625ms)
+✔ expired records visibly remain historical (3.293333ms)
+✔ failed attempt cannot erase original published identity (3.147916ms)
+✔ no publication cannot claim a preserved previous publication (1.909667ms)
+✔ related return preserves scope and search in URL (5.680167ms)
+✔ operations separate process and semantic state (0.784458ms)
+✔ paper return and absent value have distinct displays (1.363666ms)
+✔ archive history is paged and historical with common Korean formatting (11.359791ms)
+✔ actual detail query connects all three scopes without asserting causation (1.401375ms)
+✔ untrusted source text and URLs cannot inject scripts (0.881ms)
+✔ times readable in Korean KST and missing means unknown (0.476166ms)
+✔ export actual view HTML for operator visual inspection (16.499916ms)
+✔ related links carry distinct category names (1.61175ms)
+✔ rule extracted events show real subject report times and honest limitations (2.572291ms)
+✔ unconnected event cannot pretend a proven chain (1.148042ms)
+✔ history zero remains zero and null unknown without raw buy sell prose (3.232416ms)
+✔ actual automatic EOD card separates research from real time (1.994875ms)
+✔ first automatic cycle shows waiting not a zero return (0.868292ms)
+✔ following cycle shows actual computed return and pinned assumptions (1.744333ms)
+✔ revised source blocks current return and labels preserved previous result (1.351458ms)
+✔ export automatic actual renderer with source and fixed cost disclosures (11.737625ms)
+✔ actual RSS company evidence reaches rendered detail and both category links (10.32525ms)
+✔ multiple companies and market ambiguity do not collapse into one ticker (5.074208ms)
+✔ prior daily close is rendered before reports with background label (2.390708ms)
+✔ archive navigation uses shared spacing component (1.398042ms)
+✔ export actual RSS detail renderings for operator browser review (11.454ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 418.397125

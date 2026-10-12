@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "actual_harness_function": true,
+  "transition_checks": 8,
+  "transitions": [
+    "20->40",
+    "40->60"
+  ],
+  "old_idle_page_rejected": true,
+  "actual_browser": false
+}

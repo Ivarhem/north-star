@@ -1,0 +1,14 @@
+{
+  "phase": "implementation_complete",
+  "summary": "분석가격·기준일/출처를 게시·조회·카드/상세에 연결하고 원래 분석시각 보존. Python38·Node40 및 기존 레코드/보호해시·patch/rollback 검증 완료. 실제 공급자429 입력 복구·운영 추천게시·Chrome 수용은 미완료. 현재 전략의 검증된 목표/손절 산식이 없어 숫자는 미산출로 명시. 로컬 인계 완료이며 전체 추천 복구/수익 성공 아님.",
+  "artifact_refs": [
+    "RECOMMENDATION_RECOVERY_REPORT.md",
+    "RECOMMENDATION_RECOVERY_PROGRESS.json",
+    "RECOMMENDATION_RECOVERY_CHANGED_FILES.json",
+    "paper-trader/docs/price-reference.md",
+    "paper-trader/docs/PRD.md",
+    "artifacts/recommendation-recovery-20260910-01/validation-results.json",
+    "artifacts/recommendation-recovery-20260910-01/final-candidate/source-manifest.json",
+    "artifacts/recommendation-recovery-20260910-01/OPERATOR.md"
+  ]
+}

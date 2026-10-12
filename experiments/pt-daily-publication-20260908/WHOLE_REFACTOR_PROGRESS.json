@@ -1,0 +1,509 @@
+{
+  "updated_at": "2026-09-09T10:33:09.988239+00:00",
+  "last_code_change_at": "2026-09-09T10:29:21.748243+00:00",
+  "phase": "implementation_complete",
+  "current_milestone": "M5-provider-throttle",
+  "current_one": "로컬 복구 완료: 수익률 허용오차/None 구분·문서·고정69개·영향 Python50/Node7 통과",
+  "next_one": "operator가 최종 고정본을 확인; 이슈 범주 만료·외부 인증 문제는 별도 후속 검토",
+  "completed_slices": [
+    "M0-design",
+    "M1-issue-publication",
+    "M2-producers-execution",
+    "M3-terminal-product",
+    "M4-migration-release",
+    "M4-acquisition-complete",
+    "M4-final-fixed-release",
+    "M5 F1 archive 등록·상한 페이지 조회 로컬11검사",
+    "M5 F2 공개시세 adapter·독립 평가·실제 CLI 경로 합성5검사",
+    "M5 F3 실제 원문 사건·가격 분리·범주 링크·이력 formatter",
+    "M5 최종 영향 Python49/Node21·합성 자원 비교·정방향51/rollback43 hash 검증",
+    "F4a EOD·장중 계약 분리와 공급자/달력 차이 보존",
+    "F4b 매 회차 달력 생성·등록 hash 검증·안정 정책 분리",
+    "F4c 자동 판단·후속관측·세 커밋 중단 복구 합성16검사 통과",
+    "F4 최종21 Python·강화 query 경계·새 renderer26 통과",
+    "F4 동일 입력 재실행 모든 측정 행 delta0",
+    "F4 고정60개·정방향60/rollback51/bundle60 hash 검증 완료",
+    "M5 뉴스 실제 RSS→원문 이름 재검증→양방향 API/UI 연결",
+    "M5 커밋 후 판단 시각·동일가격 정정·원본/last-valid 보존",
+    "M5 영향78·마지막경계36·새fixture Node31 통과",
+    "M5 고정66개·정방향66/rollback60/bundle66 검증 완료",
+    "M5 429 host별 중지·회차 간 대기·뉴스/가격 상태 분리",
+    "M5 사용량 복구: 수익률 허용오차와 None 구분, 영향 Python50/Node7 통과",
+    "M5 최종69개·누적66/복구68 양방향 patch·bundle 검증; 복구 런타임 변경0"
+  ],
+  "blockers": [],
+  "checkpoint_path": "artifacts/m5-provider-throttle/final-candidate/source-manifest.json",
+  "test_results": {
+    "recorded_at": "2026-09-09T10:33:09.988239+00:00",
+    "scope": "bounded provider throttle usage recovery",
+    "status": "local_implementation_passed",
+    "environment": {
+      "host": "Mac.ivarhem",
+      "account": "ivarhem",
+      "python": "3.14.7",
+      "node": "24.15.0",
+      "workspace": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908"
+    },
+    "python": {
+      "passed": 50,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "test_actual_http_error_adapter_does_not_read_body_or_add_disguise",
+          "module": "tests_terminal.test_provider_throttle.ProviderThrottle.test_actual_http_error_adapter_does_not_read_body_or_add_disguise",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_cooldown_storage_failure_stops_collection_instead_of_forgetting_limit",
+          "module": "tests_terminal.test_provider_throttle.ProviderThrottle.test_cooldown_storage_failure_stops_collection_instead_of_forgetting_limit",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_delta_and_http_date_preserve_response_evidence",
+          "module": "tests_terminal.test_provider_throttle.ProviderThrottle.test_delta_and_http_date_preserve_response_evidence",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_missing_invalid_past_or_overflow_header_uses_explicit_application_fallback",
+          "module": "tests_terminal.test_provider_throttle.ProviderThrottle.test_missing_invalid_past_or_overflow_header_uses_explicit_application_fallback",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_news_limit_does_not_implicate_prices_or_other_news_host",
+          "module": "tests_terminal.test_provider_throttle.ProviderThrottle.test_news_limit_does_not_implicate_prices_or_other_news_host",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_normal_zero_remains_distinct_from_rate_limit",
+          "module": "tests_terminal.test_provider_throttle.ProviderThrottle.test_normal_zero_remains_distinct_from_rate_limit",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_partial_prices_keep_eligible_records_with_explicit_missing_input",
+          "module": "tests_terminal.test_provider_throttle.ProviderThrottle.test_partial_prices_keep_eligible_records_with_explicit_missing_input",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_persisted_cooldown_in_new_cycle_then_one_normal_request_at_expiry",
+          "module": "tests_terminal.test_provider_throttle.ProviderThrottle.test_persisted_cooldown_in_new_cycle_then_one_normal_request_at_expiry",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_price_limit_retains_last_good_original_identity_decisions_and_return",
+          "module": "tests_terminal.test_provider_throttle.ProviderThrottle.test_price_limit_retains_last_good_original_identity_decisions_and_return",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_same_cycle_stops_even_after_zero_retry_or_clock_crosses_expiry",
+          "module": "tests_terminal.test_provider_throttle.ProviderThrottle.test_same_cycle_stops_even_after_zero_retry_or_clock_crosses_expiry",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_twelve_quotes_stop_after_one_429_and_independent_rss_publishes",
+          "module": "tests_terminal.test_provider_throttle.ProviderThrottle.test_twelve_quotes_stop_after_one_429_and_independent_rss_publishes",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_atom_updated_is_not_publication_and_unknown_feed_is_not_empty_success",
+          "module": "tests_terminal.test_acquisition.Acquisition.test_atom_updated_is_not_publication_and_unknown_feed_is_not_empty_success",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_default_feed_adapter_producer_store_query_and_conditional_reuse",
+          "module": "tests_terminal.test_acquisition.Acquisition.test_default_feed_adapter_producer_store_query_and_conditional_reuse",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_feed_failure_preserves_last_good_and_is_not_zero",
+          "module": "tests_terminal.test_acquisition.Acquisition.test_feed_failure_preserves_last_good_and_is_not_zero",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_actual_cli_automatically_produces_paper_without_observe_command",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_actual_cli_automatically_produces_paper_without_observe_command",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_alias_version_and_timezone_identity_fail_closed",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_alias_version_and_timezone_identity_fail_closed",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_all_three_commit_interruptions_recover_in_next_cycle",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_all_three_commit_interruptions_recover_in_next_cycle",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_automatic_first_wait_next_completion_and_reexecution",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_automatic_first_wait_next_completion_and_reexecution",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_basis_change_holds_previous_performance_and_same_bar_conflict_is_not_picked",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_basis_change_holds_previous_performance_and_same_bar_conflict_is_not_picked",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_bounded_review_and_query_projection",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_bounded_review_and_query_projection",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_calendar_missing_tampered_future_and_identity_only_block_prices",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_calendar_missing_tampered_future_and_identity_only_block_prices",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_calendar_self_rehashed_forgery_is_not_a_registered_receipt",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_calendar_self_rehashed_forgery_is_not_a_registered_receipt",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_calendar_supported_nontrading_end_date_is_not_last_session_expiry",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_calendar_supported_nontrading_end_date_is_not_last_session_expiry",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_cost_fixed_and_revision_holds_with_last_valid_result",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_cost_fixed_and_revision_holds_with_last_valid_result",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_first_observation_uses_bar_end_not_ingestion_order_and_keeps_history",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_first_observation_uses_bar_end_not_ingestion_order_and_keeps_history",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_future_unfinished_or_already_known_bars_never_mature_and_entry_collection_checked",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_future_unfinished_or_already_known_bars_never_mature_and_entry_collection_checked",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_missing_cost_zero_and_failed_latest_preserve_previous_result",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_missing_cost_zero_and_failed_latest_preserve_previous_result",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_missing_delay_eod_positive_intraday_rejected_and_original_times",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_missing_delay_eod_positive_intraday_rejected_and_original_times",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_no_manual_verified_flag_in_production",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_no_manual_verified_flag_in_production",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_normal_zero_is_not_missing_data_or_waiting",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_normal_zero_is_not_missing_data_or_waiting",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_provider_1500_never_overrides_1530_or_grace",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_provider_1500_never_overrides_1530_or_grace",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_shipped_operator_examples_load_both_markets_with_mock_calendars",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_shipped_operator_examples_load_both_markets_with_mock_calendars",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_stale_out_of_range_collection_contradiction_and_hash_forgery",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_stale_out_of_range_collection_contradiction_and_hash_forgery",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_valid_current_recommendation_does_not_hide_revision_block_in_performance_summary",
+          "module": "tests_terminal.test_autonomy.Autonomy.test_valid_current_recommendation_does_not_hide_revision_block_in_performance_summary",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_actual_http_query_retains_name_evidence_and_reverse_link_without_get_writes",
+          "module": "tests_terminal.test_news_link.NewsLink.test_actual_http_query_retains_name_evidence_and_reverse_link_without_get_writes",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_commit_ack_interruption_recovers_conservatively_without_rewriting_old_receipt",
+          "module": "tests_terminal.test_news_link.NewsLink.test_commit_ack_interruption_recovers_conservatively_without_rewriting_old_receipt",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_completed_close_is_prior_background_sorted_before_article_not_open_label",
+          "module": "tests_terminal.test_news_link.NewsLink.test_completed_close_is_prior_background_sorted_before_article_not_open_label",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_decision_uses_commit_observation_not_evaluation_and_rejects_intervening_bar",
+          "module": "tests_terminal.test_news_link.NewsLink.test_decision_uses_commit_observation_not_evaluation_and_rejects_intervening_bar",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_legacy_evaluation_timestamp_is_not_repackaged_as_actual_publication",
+          "module": "tests_terminal.test_news_link.NewsLink.test_legacy_evaluation_timestamp_is_not_repackaged_as_actual_publication",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_mapping_and_match_limits_are_explicit",
+          "module": "tests_terminal.test_news_link.NewsLink.test_mapping_and_match_limits_are_explicit",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_mapping_original_and_record_forgery_fail_closed_for_issues_only",
+          "module": "tests_terminal.test_news_link.NewsLink.test_mapping_original_and_record_forgery_fail_closed_for_issues_only",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_multicompany_names_boundaries_and_ambiguous_market",
+          "module": "tests_terminal.test_news_link.NewsLink.test_multicompany_names_boundaries_and_ambiguous_market",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_old_news_is_not_current_link_evidence",
+          "module": "tests_terminal.test_news_link.NewsLink.test_old_news_is_not_current_link_evidence",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_real_rss_to_bidirectional_query_with_original_name_evidence",
+          "module": "tests_terminal.test_news_link.NewsLink.test_real_rss_to_bidirectional_query_with_original_name_evidence",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_rehashed_derivation_cannot_override_preserved_rss_xml",
+          "module": "tests_terminal.test_news_link.NewsLink.test_rehashed_derivation_cannot_override_preserved_rss_xml",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_same_price_split_metadata_correction_blocks_but_unrelated_raw_change_does_not",
+          "module": "tests_terminal.test_news_link.NewsLink.test_same_price_split_metadata_correction_blocks_but_unrelated_raw_change_does_not",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_unrelated_article_does_not_accept_supplied_symbol_or_actor",
+          "module": "tests_terminal.test_news_link.NewsLink.test_unrelated_article_does_not_accept_supplied_symbol_or_actor",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_dependency_direction_and_query_select_boundary",
+          "module": "tests_terminal.test_boundaries.Boundaries.test_dependency_direction_and_query_select_boundary",
+          "status": "passed",
+          "log": "python-recovery.log"
+        },
+        {
+          "name": "test_http_auth_assets_root_path_and_pure_get",
+          "module": "tests_terminal.test_product.Product.test_http_auth_assets_root_path_and_pure_get",
+          "status": "passed",
+          "log": "http-recovery.log"
+        }
+      ]
+    },
+    "node": {
+      "passed": 7,
+      "failed": 0,
+      "log": "node-recovery.log",
+      "actual_renderer_html_count": 4,
+      "browser_executed": false
+    },
+    "fixture": {
+      "path": "recovery-ui/fixture.json",
+      "sha256": "2c79d432580e30106ae065e396fc47e64045b400ff2a9459d54b01f5ed8ff670",
+      "synthetic_only": true
+    },
+    "preserved_failure_log": "python-first.log",
+    "failure_classification": "new exact-equality assertion error, not the historical 111-test bucket failure",
+    "return_assertion": {
+      "expected": 4.8,
+      "reported_actual": 4.800000000000004,
+      "absolute_tolerance": 1e-12,
+      "observed_non_null_checked": true,
+      "waiting_null_checked": true,
+      "runtime_formula_unchanged": true
+    },
+    "release_verification": {
+      "forward69_exact": true,
+      "rollback66_exact": true,
+      "recovery_forward69_exact": true,
+      "recovery_rollback68_exact": true,
+      "bundle69_exact": true,
+      "workspace_matches_fixed": true,
+      "prior66_unchanged": true,
+      "recovery68_preserved": true,
+      "runtime_configuration_unchanged_from_recovery68": true,
+      "runtime_hashes": {
+        "AGENTS.md": "34b8b7439761e1e51ed1a99be3c7c14d9564ad80b59df2e694563cedcdb970ed",
+        "configs/daily-acquisition.example.json": "1ba38c5ea526da8fce32aa8f961cad0511284d96c909854ca700b3712be45bf2",
+        "configs/eod-research.example.json": "0f4d7b0b1fb9f4673c0f79dea98f9f4cfbeef720c419236c69f28f474615d404",
+        "configs/news-acquisition.example.json": "f80af412c59bfc629a922fc814daae9338853f718dbc441fcb4d98aecf9cbf38",
+        "configs/news-watch.example.json": "2de58a1df4c592da03f16a03420fb20de8b4f3ba59e82c70c7a723e7f61c063f",
+        "configs/terminal-jobs.json": "4260dcdbe6117a5e2cb1e769e9e4cfbbd0f46d2dac0182bf2d55f287356d7d1b",
+        "configs/terminal-policy.json": "5b283d588d3513f92bac326f75b5b4d98e284e0caed2022cf341aff95b10daee",
+        "start.sh": "b0c260c99eae18b3a27e8e52304555c8791ec54182b5caaa777217a96717e475",
+        "terminal/__init__.py": "710c614134c4163385a2d3049eda5d0a290fce02cf7a6b9812302928ce55510f",
+        "terminal/acquisition.py": "21b54e47c9e8166b000676db7a1db684fc888a45829137c99a04e73b4caed344",
+        "terminal/analysis.py": "d6ceb5b37033f6ce7c2b722f91b0994f09bdcc0b0b24775302c3e5f572b66ad7",
+        "terminal/analysis_store.py": "6f0e88ff4f1cc24efba1ab857441f230b2ac6347660aeee324a9e015887579fd",
+        "terminal/archive.py": "60236d66f1299cb8338d20b59ed764d38f27585a8d94886480bbd904b773cc8b",
+        "terminal/assets/app.js": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4",
+        "terminal/assets/components.js": "f8f908f6030ef02f92747c121f36bdcd55affac9d391e1c32582fe8e822273d5",
+        "terminal/assets/index.html": "6eac71ea184148e4f22ac2fc65fe8fc58bf48169aa87133aee3edb1d24e42d51",
+        "terminal/assets/package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+        "terminal/assets/tokens.css": "429d3499998e7aab62c26418b23554942a0e9ed4cd3eedc149b30eeb5baded5c",
+        "terminal/assets/views.js": "9e13eaf515acd98c245b29a78030ca7307328f71f567ef2c197591ed8a024bf2",
+        "terminal/auth.py": "93a425018b916c5ebcc80e151f14aab4f6e1577cc0afb2f35a2fcd572a7454df",
+        "terminal/auto_performance.py": "7af06024b85ca80e49a61e6b9d6881d5da010428501e6c70d0c5fad4ec38b76e",
+        "terminal/cli.py": "eaf447ee6c6806a5ca55e9c294f98b6e2fd3ad94049692732ff4688d9de05790",
+        "terminal/domain.py": "b5fce34704afbbdd0fdc05ceb838c8394716819f2a965a729871a72a55789303",
+        "terminal/events.py": "a10266a3cf75f50098ee58a2f59a4bf5fec280edf7f78245631b10793c6127ca",
+        "terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+        "terminal/ingestion.py": "34ced396b9ef5bb97bd10e002ba17170bd5ed8d27fb9587c505eed0931138cf2",
+        "terminal/migration.py": "921638f1d09c6b99ca56a933482729e2a420700e1e02f886203d7d1bf0accaf8",
+        "terminal/news_entities.py": "732d6174a5e6321afe9ae0006c8bb4cba7b82a18d6d8d7e862c347683afa00c0",
+        "terminal/paper_store.py": "8b7d734a1a6746114290a0c799f3ef34b0096ffcb157247227efa5df4acc39fe",
+        "terminal/performance.py": "40603ba0293f1adebaba0612baf0228119962ae536bf60941e621757679cea9e",
+        "terminal/policy.py": "58a9268ddb30ec394aa2a2d272ac6f6779b9d765be743ed4fd237ecd83d2fc0c",
+        "terminal/prices.py": "533c00f81f0dba0b09c10520e64743355000c866ab698e91f3d80a88175f5f2f",
+        "terminal/producer.py": "1a1e4e400d4b9f621c1e7f2be6bd5bb36f4f4863c6f4006cf92174ffde6d3fb4",
+        "terminal/provider_throttle.py": "a9432ba189f1b32bebd440d9ee094b79a3e5cd50c09087d59da3dfc257581927",
+        "terminal/publication.py": "09089365568c220470672603d55e5c151d6f0b334640f08ec4e63f97a9de1db2",
+        "terminal/qualification.py": "fcc09b638f47e2c0c003c721801ba8a5e537278e2d44c2d8aa3f78ead9c2cf45",
+        "terminal/query.py": "5b81bbba4961f40250a44bbe9fadb8fcad7245c27b96e73b505248c7bcddf280",
+        "terminal/service.py": "de7476144a56f232bab8efe637a409a5f13079c8d6d81a61fbef0560efa2707c",
+        "terminal/session_calendar.py": "dfc284844e1636eca16994b017ab1f3c11de073f065c4c8a3d649f09aaa79643",
+        "terminal/web.py": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058"
+      }
+    },
+    "candidate_count": 69,
+    "cumulative_changed_count": 9,
+    "recovery_changed_count": 3,
+    "candidate_manifest_sha256": "1569f6ca56ce4085a365f0d65908222cf493b4017ed291de1f3fdfe8cd60f761",
+    "source_bundle_sha256": "25bddd09f2a37c039622f178fe62c99f272ce9d25a14425b78a3228a6c1cee10",
+    "actual_provider_requests": 0,
+    "model_calls": 0,
+    "production_access": false,
+    "worker_deployment": false,
+    "worker_schedule_changes": false,
+    "not_repeated": [
+      "whole legacy111",
+      "large archive regression",
+      "full browser suite",
+      "full Linux execution tests"
+    ],
+    "remaining": [
+      "provider cooldown resolution",
+      "later daily cycles and price-derived recommendation/performance",
+      "issue scope expiry semantics investigation",
+      "external unauthenticated auth middleware",
+      "long-term resource/demand/economic outcomes"
+    ],
+    "operator_evidence": "operator-reported-status.json"
+  },
+  "production_deployed": false,
+  "schedules_enabled": true,
+  "release_ready": false,
+  "independent_qa_complete": false,
+  "natural_publication_verified": false,
+  "remaining_operational_validation": [
+    "provider cooldown resolution",
+    "later daily cycles and price-derived recommendation/performance",
+    "issue scope expiry semantics investigation",
+    "external unauthenticated auth middleware",
+    "long-term resource/demand/economic outcomes"
+  ],
+  "production_deployed_field_scope": "this final69 documentation/test candidate; existing reviewed05 is operator-reported deployed",
+  "schedules_evidence": "owner relayed operator activation, not worker reverified or changed",
+  "worker_production_changes": false,
+  "existing_operational_release": {
+    "evidence_basis": "owner supplied recovery request pt_whole_m5_recover_usage_20260909_02; not independently accessed by worker",
+    "release": "reviewed-05",
+    "source_count": 68,
+    "deployed": true,
+    "public_ui_active": true,
+    "daily_cycle_enabled": true,
+    "daily_cycle_time": "17:10 Asia/Seoul",
+    "cycle_local_time": "2026-09-09 18:04 Asia/Seoul",
+    "news_published_count": 300,
+    "company_link_count": 8,
+    "yahoo_429_responses": 1,
+    "remaining_price_requests_stopped": 11,
+    "lock_released": true,
+    "semantic_status": "partial",
+    "independent_tests": {
+      "total": 108,
+      "passed": 107,
+      "failed": 1,
+      "failure": "exact floating point equality in provider throttle preservation test",
+      "separate_tolerance_1e_12_and_following_assertions": "reported passed"
+    },
+    "provider_limit_resolved": null,
+    "long_term_effect_verified": false,
+    "economic_success_verified": false,
+    "followup_only": [
+      {
+        "issue": "whole issue scope expiry banner shortly after publication",
+        "code_path": "terminal/analysis.py:97 -> terminal/query.py:44",
+        "cause_status": "possible code path confirmed; runtime minimum valid_until and policy hash comparison unfinished",
+        "modified": false
+      },
+      {
+        "issue": "legacy unauthenticated pjtmgr auth/me500",
+        "cause_status": "operator-reported middleware defect; not reproduced against production",
+        "modified": false
+      }
+    ]
+  },
+  "natural_publication_evidence": "one 18:04 partial cycle reported by operator through owner; worker did not inspect production",
+  "release_readiness_note": "Final69 local acceptance met; final documentation/test candidate independent acceptance is operator-owned. Existing reviewed05 runtime is operator-reported deployed."
+}

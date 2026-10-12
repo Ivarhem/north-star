@@ -1,0 +1,23 @@
+{
+  "raw_producer_equal": true,
+  "recommendation_all_prior_fields_equal": true,
+  "outcomes_equal": [
+    "published",
+    "published",
+    "published"
+  ],
+  "only_price_reference_changed_fields": [
+    "levels_policy_version",
+    "levels_reason",
+    "research_plan_id",
+    "levels_state",
+    "levels_calculated_at",
+    "target_price",
+    "stop_price"
+  ],
+  "PST": [
+    125,
+    100.0,
+    175.0
+  ]
+}

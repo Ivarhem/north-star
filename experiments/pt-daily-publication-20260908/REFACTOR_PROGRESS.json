@@ -1,0 +1,51 @@
+{
+  "phase": "implementation_complete",
+  "current_bundle": 1,
+  "summary": "연구 배치 실행 관리 모듈·호환 진입점 로컬 완료. 고유62검사와 분석 본문 불변/patch 검증 통과. 실제 OS 귀속·Linux subreaper QA는 sandbox 제한으로 operator 대기. 운영 중지 유지, 다음 묶음 미착수.",
+  "completed_substeps": [
+    "새298개 baseline 대조",
+    "공통 paused/unknown 정책 및 모든 연구 진입 guard",
+    "기존 flock 상속·background 위임·전체 timeout",
+    "SIGTERM/SIGINT·별도 세션 grandchild 정리 및 종료 이후 receipt",
+    "분석/단계/writer 본문 보존·진단 consumer 연결",
+    "합성 프로세스와 영향 회귀·최소 patch 인계"
+  ],
+  "next_one": "operator 묶음1 독립 검토/실제 OS metadata 검사 뒤 묶음2 수집·갱신/이슈 맥락 진입점 조사; 이번에는 착수하지 않음",
+  "blockers": [
+    {
+      "scope": "actual OS metadata/Linux subreaper independent QA",
+      "command": [
+        "ps",
+        "-axo",
+        "pid=,ppid=,lstart=,stat="
+      ],
+      "observed_error": "PermissionError: [Errno 1] Operation not permitted: 'ps'",
+      "handling": "No bypass. Default runtime fails closed before research child; local tests inject synthetic PID metadata and verify actual signaling/termination/flock.",
+      "operator_command": "PT_TEST_REAL_PROCESS_METADATA=1 PYTHONPATH=paper-trader:paper-trader/tests <existing-qa-python3.12> -m unittest -v test_research_execution"
+    }
+  ],
+  "operations": {
+    "source_reference": "references/REFACTOR_MAINTENANCE_EVIDENCE.json",
+    "source_checked_at": "2026-09-09T03:23:38.848426+00:00",
+    "native_operational_reads_or_changes": false,
+    "schedules_reactivated": false,
+    "stage1_deployed": false,
+    "natural_publication_accepted": false,
+    "other_bundles_started": false,
+    "economic_success": "not_claimed"
+  },
+  "validation": {
+    "unique_passed": 62,
+    "candidate_files": 302,
+    "changed_files": 9,
+    "operator_backend_pending": true
+  },
+  "artifact_refs": [
+    "REFACTOR_ROADMAP.md",
+    "REFACTOR_STAGE1_REPORT.md",
+    "REFACTOR_STAGE1_CHANGED_FILES.json",
+    "artifacts/refactor-stage1/patch.diff",
+    "artifacts/refactor-stage1/validation-results.json",
+    "artifacts/refactor-stage1/OPERATOR.md"
+  ]
+}

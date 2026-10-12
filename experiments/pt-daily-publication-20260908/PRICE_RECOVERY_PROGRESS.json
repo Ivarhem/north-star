@@ -1,0 +1,43 @@
+{
+  "updated_at": "2026-09-15T00:51:30.131717+00:00",
+  "last_code_change_at": "2026-09-15T00:42:48.097401+00:00",
+  "current_step": "compat-01: local implementation, related validation and frozen operator handoff complete",
+  "completed_steps": [
+    "121-source baseline/evidence preserved",
+    "operator GET9/tokenPOST0 and observed US8 mapped",
+    "legacy readonly cache and credential reference implemented",
+    "exact request provenance and separate validity preserved",
+    "26 related Python checks passed; unchanged renderer53 reused",
+    "126-source handoff and both baseline patch/rollback verified"
+  ],
+  "blockers": [],
+  "test_results": {
+    "compat_python_unique": 26,
+    "previous_python_unique": 46,
+    "unchanged_renderer_reused": 53,
+    "browser_executed": false
+  },
+  "operator_pending": [
+    "새 후보 Ubuntu3.12·기존cache/credential 참조 연결 확인",
+    "실제20완료세션 자격·추천 게시·UI 수용",
+    "기업행위 비교 근거·KIS날짜 후속성과는 이번 미구현 한계"
+  ],
+  "outcomes": {
+    "native_implementation_complete": true,
+    "isolated_validation_complete": true,
+    "native_market_calls": 0,
+    "operator_existing_kis_probe_success": true,
+    "operator_probe_gets": 9,
+    "operator_probe_token_posts": 0,
+    "this_candidate_operator_python312_verified": false,
+    "this_candidate_deployed": false,
+    "actual_recommendation_publication_recovered": false,
+    "actual_browser_acceptance": false,
+    "yahoo429_recovered": false,
+    "research_kis_levels_available": false,
+    "investment_performance_verified": false
+  },
+  "release_ready": false,
+  "checkpoint_path": "artifacts/price-recovery-20260915-01/review/compat-01/final-candidate/source-manifest.json",
+  "next_one": "operator fixed-candidate Python3.12/connection/qualification/publication and approved deployment acceptance"
+}

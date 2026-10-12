@@ -1,0 +1,12 @@
+patching file AGENTS.md
+patching file README.md
+patching file 'docs/PRD.md'
+patching file 'docs/kis-research-levels.md'
+patching file 'docs/research-price-plan.md'
+patching file 'docs/task-specs/2026-09-16-kis-research-levels.md'
+patching file 'terminal/assets/components.js'
+patching file 'terminal/research_price_plan.py'
+patching file 'tests_terminal/build_kis_research_fixture.py'
+patching file 'tests_terminal/test_kis_prices.py'
+patching file 'tests_terminal/test_kis_research_levels.py'
+patching file 'tests_terminal/test_kis_research_ui.mjs'

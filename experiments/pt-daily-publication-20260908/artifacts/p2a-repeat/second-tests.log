@@ -1,0 +1,29 @@
+test_A1_future_ids_not_needed_binding_fixed_and_immutable (tests_terminal.test_paper_repeat.PaperRepeat.test_A1_future_ids_not_needed_binding_fixed_and_immutable) ... ok
+test_A2_ownership_live_direct_command_and_budget (tests_terminal.test_paper_repeat.PaperRepeat.test_A2_ownership_live_direct_command_and_budget) ... ok
+test_A2_plan_cannot_adopt_existing_evaluation_or_future_id_fields (tests_terminal.test_paper_repeat.PaperRepeat.test_A2_plan_cannot_adopt_existing_evaluation_or_future_id_fields) ... ok
+test_B1_independent_repeated_accounting_and_same_cycle_replay (tests_terminal.test_paper_repeat.PaperRepeat.test_B1_independent_repeated_accounting_and_same_cycle_replay) ... ok
+test_B2_concurrent_execution_lock_and_stale_progress_cas (tests_terminal.test_paper_repeat.PaperRepeat.test_B2_concurrent_execution_lock_and_stale_progress_cas) ... ok
+test_B2_failed_publication_after_durable_event_does_not_advance_progress (tests_terminal.test_paper_repeat.PaperRepeat.test_B2_failed_publication_after_durable_event_does_not_advance_progress) ... ok
+test_B2_interruptions_recover_in_new_runner_without_duplicate_effects (tests_terminal.test_paper_repeat.PaperRepeat.test_B2_interruptions_recover_in_new_runner_without_duplicate_effects) ... ok
+test_B2_real_process_exit_releases_stable_lock_and_recovers (tests_terminal.test_paper_repeat.PaperRepeat.test_B2_real_process_exit_releases_stable_lock_and_recovers) ... ok
+test_B3_expired_order_and_stopped_risk_not_round_success (tests_terminal.test_paper_repeat.PaperRepeat.test_B3_expired_order_and_stopped_risk_not_round_success) ... ok
+test_B3_failure_hold_old_replay_uses_original_event_not_latest_doc (tests_terminal.test_paper_repeat.PaperRepeat.test_B3_failure_hold_old_replay_uses_original_event_not_latest_doc) ... ok
+test_B3_finite_new_input_retry_retains_failure (tests_terminal.test_paper_repeat.PaperRepeat.test_B3_finite_new_input_retry_retains_failure) ... ok
+test_B3_future_binding_and_modified_bound_input_rejected (tests_terminal.test_paper_repeat.PaperRepeat.test_B3_future_binding_and_modified_bound_input_rejected) ... ok
+test_B3_old_input_and_unfinished_bar_never_become_current_fill (tests_terminal.test_paper_repeat.PaperRepeat.test_B3_old_input_and_unfinished_bar_never_become_current_fill) ... ok
+test_B3_rate_limit_and_price_correction_preserve_last_normal_cycle (tests_terminal.test_paper_repeat.PaperRepeat.test_B3_rate_limit_and_price_correction_preserve_last_normal_cycle) ... ok
+test_B3_successful_attempt_does_not_execute_planned_retry (tests_terminal.test_paper_repeat.PaperRepeat.test_B3_successful_attempt_does_not_execute_planned_retry) ... ok
+test_C1_actual_http_pure_query_during_analysis_write_and_cli (tests_terminal.test_paper_repeat.PaperRepeat.test_C1_actual_http_pure_query_during_analysis_write_and_cli) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+ok
+test_C1_interventions_unknown_time_cost_and_idempotent_observation (tests_terminal.test_paper_repeat.PaperRepeat.test_C1_interventions_unknown_time_cost_and_idempotent_observation) ... ok
+test_C1_observed_zero_values_are_distinct_from_missing_and_bounded (tests_terminal.test_paper_repeat.PaperRepeat.test_C1_observed_zero_values_are_distinct_from_missing_and_bounded) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 15.893s
+
+OK

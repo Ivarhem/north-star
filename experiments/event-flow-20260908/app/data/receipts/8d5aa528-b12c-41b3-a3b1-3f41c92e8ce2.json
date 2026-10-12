@@ -1,0 +1,17 @@
+{
+  "attempt_id": "8d5aa528-b12c-41b3-a3b1-3f41c92e8ce2",
+  "started_at": "2026-09-08T05:23:25.369Z",
+  "status": "failed",
+  "processing_counts": {
+    "sources": 0,
+    "events": 0,
+    "edges": 0,
+    "flows": 0,
+    "changes": 0
+  },
+  "operator_review_time_ms": null,
+  "input_sha256": "e2e922347790a385f1e9cb5e25f781ce08c35d104a8045f1a086ca30ebbb562d",
+  "error": "edge_nvidia_plan_tsmc: 없는 참조 src_intentionally_invalid_qa",
+  "finished_at": "2026-09-08T05:23:25.380Z",
+  "elapsed_ms": 10.118
+}

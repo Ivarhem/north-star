@@ -1,0 +1,20 @@
+{
+  "measured_at": "2026-09-09T00:13:55.535227+00:00",
+  "synthetic_as_of": "2026-09-08T12:00:00+00:00",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "config_sha256": "3d32a8ef3713333bb3f2157e32d0dc9e4d787b40d1340623fae9288ba6d58011",
+  "synthetic_only": true,
+  "stored_rows": {
+    "snapshots": 1,
+    "revisions": 9,
+    "attempts": 2,
+    "scope_publications": 1
+  },
+  "database_bytes": 200704,
+  "first_model_calls": 0,
+  "retry_model_calls": 0,
+  "retry_processing_state": "checked_no_change",
+  "retry_reused_analyses": 9,
+  "production_storage_growth": null,
+  "reason": "No production pipeline or DB accessed; local synthetic file/core/CLI interval only."
+}

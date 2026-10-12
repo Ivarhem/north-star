@@ -1,0 +1,8 @@
+{
+  "status": "native_implementation_complete",
+  "candidate_count": 96,
+  "changes": 8,
+  "manifest_sha256": "d6b64e12c8a66eccd3d03703da4e9f260c2ede4d385c1c230c0afab4400be976",
+  "bundle_sha256": "7681aa43a6d60833d9e68a7c82dacd3600888f3e6c141bc806a32a13a236abf5",
+  "release_ready": false
+}

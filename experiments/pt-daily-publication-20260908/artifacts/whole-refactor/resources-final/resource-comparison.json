@@ -1,0 +1,54 @@
+{
+  "measured_at": "2026-09-09T04:51:00.931688+00:00",
+  "environment": {
+    "python": "3.14.7",
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "sqlite": "3.53.4"
+  },
+  "input_hash": "b7a3073d9d08e40e11c0003ff599775dd7d4cba967bd6e1d6d652742b7c66682",
+  "synthetic_only": true,
+  "source_to_core_ms": 53.123749792575836,
+  "cycle_total_ms": 53.123749792575836,
+  "cpu_ms": 46.07400000000006,
+  "reused_cycle_ms": 35.67837504670024,
+  "reused_receipts": 3,
+  "rows_before": {
+    "raw_sources": 2,
+    "analyses": 1,
+    "runs": 1,
+    "candidates": 3
+  },
+  "rows_after": {
+    "raw_sources": 2,
+    "analyses": 1,
+    "runs": 1,
+    "candidates": 3
+  },
+  "bytes_before": {
+    "read.sqlite3": 77824,
+    "analysis.sqlite3": 77824
+  },
+  "bytes_after": {
+    "read.sqlite3": 77824,
+    "analysis.sqlite3": 77824
+  },
+  "split_db_read_under_analysis_lock": {
+    "samples": 100,
+    "median_ms": 1.7980210250243545,
+    "max_ms": 67.90725002065301
+  },
+  "single_file_rollback_journal_reference": {
+    "result": "locked",
+    "timeout_seconds": 0.05,
+    "elapsed_ms": 966.2097080145031
+  },
+  "additional_model_calls": 0,
+  "additional_model_tokens": 0,
+  "production_comparison": null,
+  "unmeasured": {
+    "production_comparison": "운영 pipeline/데이터 미접근; 단일 파일 비교는 합성 경합 참조만",
+    "browser_layout": "worker sandbox 제한; operator harness 필요",
+    "peak_memory": "독립 프로세스 RSS 표본 미수집",
+    "resource_isolation": "DB lock 분리는 CPU·디스크 격리를 뜻하지 않음"
+  }
+}

@@ -1,0 +1,11 @@
+patching file AGENTS.md
+patching file README.md
+patching file 'docs/PRD.md'
+patching file 'docs/research-price-plan.md'
+patching file 'docs/task-specs/2026-09-10-research-price-plan.md'
+patching file 'terminal/analysis_store.py'
+patching file 'terminal/assets/components.js'
+patching file 'terminal/research_price_plan.py'
+patching file 'tests_terminal/browser.mjs'
+patching file 'tests_terminal/test_research_plan_ui.mjs'
+patching file 'tests_terminal/test_research_price_plan.py'

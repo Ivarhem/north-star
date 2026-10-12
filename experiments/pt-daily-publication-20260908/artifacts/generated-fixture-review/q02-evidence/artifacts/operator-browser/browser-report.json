@@ -1,0 +1,1822 @@
+{
+  "status": "passed",
+  "baseline": false,
+  "browser": "HeadlessChrome/149.0.7827.55",
+  "checks": [
+    {
+      "name": "UI-01 four visible main destinations, three scopes",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 mobile recommendations",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 mobile issues",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 mobile gainers",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 mobile overview",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 mobile validation",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 mobile org",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 desktop recommendations",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 desktop issues",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 desktop gainers",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 desktop overview",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 desktop validation",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 desktop org",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 narrow recommendations",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 narrow issues",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 narrow gainers",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 narrow overview",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 narrow validation",
+      "status": "pass"
+    },
+    {
+      "name": "UI-03/04/05 narrow org",
+      "status": "pass"
+    },
+    {
+      "name": "UI-02/11 exact facts and original times after one disclosure",
+      "status": "pass"
+    },
+    {
+      "name": "UI-06 native keyboard disclosure preserves focus and hides closed descendants",
+      "status": "pass"
+    },
+    {
+      "name": "UI-07 measured text/background contrast",
+      "status": "pass"
+    },
+    {
+      "name": "UI-11 related analysis return restores market and scope",
+      "status": "pass"
+    },
+    {
+      "name": "UI-13 every original destination remains reachable",
+      "status": "pass"
+    },
+    {
+      "name": "UI-08 empty performance is one message with optional metrics",
+      "status": "pass"
+    },
+    {
+      "name": "UI-08 normal confirmed zero is explicit",
+      "status": "pass"
+    },
+    {
+      "name": "UI-09/10 failed latest preserves prior original analysis",
+      "status": "pass"
+    },
+    {
+      "name": "UI-05 200 percent CSS viewport",
+      "status": "pass"
+    },
+    {
+      "name": "RECOVERY F03/F04 actual org renderer preserves approval populations and failed health",
+      "status": "pass"
+    },
+    {
+      "name": "ARTICLE current subset and unverified price separation",
+      "status": "pass"
+    },
+    {
+      "name": "ARTICLE expired pointer is not a confirmed empty result",
+      "status": "pass"
+    }
+  ],
+  "diagnostics": {
+    "mainDestinations": [
+      {
+        "label": "오늘 분석",
+        "visible": true,
+        "left": 10,
+        "right": 191,
+        "width": 181,
+        "height": 46,
+        "minHeight": "44px",
+        "padding": "10px 14px",
+        "fontSize": "16px",
+        "lineHeight": "24px"
+      },
+      {
+        "label": "성과 검증",
+        "visible": true,
+        "left": 199,
+        "right": 380,
+        "width": 181,
+        "height": 46,
+        "minHeight": "44px",
+        "padding": "10px 14px",
+        "fontSize": "16px",
+        "lineHeight": "24px"
+      },
+      {
+        "label": "모의 운용",
+        "visible": true,
+        "left": 10,
+        "right": 191,
+        "width": 181,
+        "height": 46,
+        "minHeight": "44px",
+        "padding": "10px 14px",
+        "fontSize": "16px",
+        "lineHeight": "24px"
+      },
+      {
+        "label": "운영 상태",
+        "visible": true,
+        "left": 199,
+        "right": 380,
+        "width": 181,
+        "height": 46,
+        "minHeight": "44px",
+        "padding": "10px 14px",
+        "fontSize": "16px",
+        "lineHeight": "24px"
+      }
+    ],
+    "compactStatus": {
+      "paragraphs": 1,
+      "text": "현재 기준 유효 자료 · 분석 갱신 완료\n\n현재 자료 유효 · 생성 당시 전체 완료본 보존\n\n처리량·자료 상태·원본 시각",
+      "height": 154.671875,
+      "firstCardTop": 1088.59375
+    },
+    "mobile-recommendations": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 3914,
+      "smallText": []
+    },
+    "mobile-issues": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 3449,
+      "smallText": []
+    },
+    "mobile-gainers": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 3560,
+      "smallText": []
+    },
+    "mobile-overview": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 2390,
+      "smallText": []
+    },
+    "mobile-validation": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 7536,
+      "smallText": []
+    },
+    "mobile-org": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 2060,
+      "smallText": []
+    },
+    "desktop-recommendations": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 3005,
+      "smallText": []
+    },
+    "desktop-issues": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 2741,
+      "smallText": []
+    },
+    "desktop-gainers": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 2805,
+      "smallText": []
+    },
+    "desktop-overview": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 2970,
+      "smallText": []
+    },
+    "desktop-validation": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 3506,
+      "smallText": []
+    },
+    "desktop-org": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 1484,
+      "smallText": []
+    },
+    "narrow-recommendations": {
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 4398,
+      "smallText": []
+    },
+    "narrow-issues": {
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 3698,
+      "smallText": []
+    },
+    "narrow-gainers": {
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 3999,
+      "smallText": []
+    },
+    "narrow-overview": {
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 2551,
+      "smallText": []
+    },
+    "narrow-validation": {
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 7745,
+      "smallText": []
+    },
+    "narrow-org": {
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 2178,
+      "smallText": []
+    },
+    "contrast": [
+      {
+        "selector": ".ie-title",
+        "foreground": "rgb(238, 244, 255)",
+        "background": "rgb(17, 24, 39)",
+        "ratio": 16.066863387043455
+      },
+      {
+        "selector": ".ie-kind",
+        "foreground": "rgb(191, 219, 254)",
+        "background": "rgb(23, 37, 84)",
+        "ratio": 10.34165880551046
+      },
+      {
+        "selector": ".ie-time",
+        "foreground": "rgb(203, 213, 225)",
+        "background": "rgb(17, 24, 39)",
+        "ratio": 11.948333368856327
+      },
+      {
+        "selector": ".ie-caution",
+        "foreground": "rgb(253, 230, 138)",
+        "background": "rgb(17, 24, 39)",
+        "ratio": 14.244359786595233
+      },
+      {
+        "selector": ".ie-interpretation p",
+        "foreground": "rgb(229, 231, 235)",
+        "background": "rgb(17, 24, 39)",
+        "ratio": 14.328284912339392
+      }
+    ],
+    "scenario-related-return": {
+      "market": "all",
+      "filter": "",
+      "cards": 2,
+      "selected": "recommendations"
+    },
+    "scenario-empty-performance": {
+      "market": "all",
+      "filter": "",
+      "cards": 2,
+      "selected": "recommendations"
+    },
+    "scenario-confirmed-zero": {
+      "market": "all",
+      "filter": "",
+      "cards": 0,
+      "selected": "recommendations"
+    },
+    "scenario-failed-retained": {
+      "market": "all",
+      "filter": "",
+      "cards": 2,
+      "selected": "recommendations"
+    },
+    "scenario-zoom": {
+      "market": "all",
+      "filter": "",
+      "cards": 2,
+      "selected": "recommendations"
+    },
+    "zoom-200": {
+      "width": 360,
+      "scrollWidth": 360,
+      "height": 3744,
+      "smallText": []
+    },
+    "scenario-article-subset": {
+      "market": "all",
+      "filter": "",
+      "cards": 1,
+      "selected": "recommendations"
+    },
+    "article-subset": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 2292,
+      "smallText": []
+    },
+    "scenario-article-expired": {
+      "market": "all",
+      "filter": "",
+      "cards": 1,
+      "selected": "recommendations"
+    }
+  },
+  "captures": [
+    "mobile-recommendations-top.png",
+    "mobile-recommendations-card.png",
+    "mobile-issues-top.png",
+    "mobile-issues-card.png",
+    "mobile-gainers-top.png",
+    "mobile-gainers-card.png",
+    "mobile-overview.png",
+    "mobile-validation.png",
+    "mobile-org.png",
+    "desktop-recommendations-top.png",
+    "desktop-recommendations-card.png",
+    "desktop-issues-top.png",
+    "desktop-issues-card.png",
+    "desktop-gainers-top.png",
+    "desktop-gainers-card.png",
+    "desktop-overview.png",
+    "desktop-validation.png",
+    "desktop-org.png",
+    "narrow-recommendations-top.png",
+    "narrow-recommendations-card.png",
+    "narrow-issues-top.png",
+    "narrow-issues-card.png",
+    "narrow-gainers-top.png",
+    "narrow-gainers-card.png",
+    "narrow-overview.png",
+    "narrow-validation.png",
+    "narrow-org.png",
+    "mobile-expanded.png",
+    "empty-performance.png",
+    "confirmed-zero.png",
+    "failed-retained.png",
+    "zoom-200.png",
+    "recovery-org.png",
+    "article-subset.png",
+    "article-expired.png"
+  ],
+  "source_root": "/Users/ivarhem/backups/polestar-pt-daily-publication-20260908/recovery-qa-02/paper-trader",
+  "fixture_manifest": {
+    "synthetic_only": true,
+    "as_of": "2026-09-08T12:00:00+00:00",
+    "counts": {
+      "recommendations": 2,
+      "issues": 2,
+      "gainers": 2
+    },
+    "files": {
+      "view.json": "e2ad5f982886c5f8bf2e2bc95b78a98f4ec8c56bf1cffdcfadf212a4933d6305",
+      "recommendations.json": "f5bf3fdf32289771c22d8441e1512e9de90bb0397455393abc5bfd9289eba1d4",
+      "outcomes.json": "c033a32a6c5fd17273daf9601eab651084a20afe057365b5eef06e02bcca78fd",
+      "inputs.json": "e999a56b2cdce0dbb51bae086b2b779a802b512434e54a078a7f878fd2742a83",
+      "worker.json": "2c8ee3bc203b00997532802de68492ce786a86a0381a5c77070d52226a73b76e"
+    },
+    "model_calls": 0,
+    "external_calls": 0,
+    "producer_receipt": {
+      "state": "updated",
+      "processing_state": "updated",
+      "current_usable": true,
+      "schema": "investment_evidence.v3_daily_publication",
+      "attempted_at": "2026-09-08T12:00:00+00:00",
+      "snapshot_id": "131ef4378d2e126c3f8b0832110b359583aea2f0c1b9b40dd3cce01d68ff0c18",
+      "coverage": {
+        "recommendations": {
+          "inputs": {
+            "recommendations": {
+              "availability": "available",
+              "count": 2,
+              "upstream_status": "ok",
+              "observations": [
+                {
+                  "kind": "price",
+                  "entity": "SYNTH-LONG.CLASS-A",
+                  "as_of": "2026-09-08T11:00:00+00:00",
+                  "source_time": {
+                    "source_kind": "intraday_price",
+                    "market": "US",
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T11:00:00+00:00",
+                    "precision": "second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": null,
+                    "modified_at": null,
+                    "fetched_at": null,
+                    "first_collected_at": null,
+                    "source_id": null,
+                    "source_ref": null,
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T11:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "synthetic-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 3600,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                },
+                {
+                  "kind": "technical",
+                  "entity": "SYNTH-LONG.CLASS-A",
+                  "as_of": "2026-09-08T11:00:00+00:00",
+                  "source_time": {
+                    "source_kind": "intraday_price",
+                    "market": "US",
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T11:00:00+00:00",
+                    "precision": "second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": null,
+                    "modified_at": null,
+                    "fetched_at": null,
+                    "first_collected_at": null,
+                    "source_id": null,
+                    "source_ref": null,
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T11:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "synthetic-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 3600,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                },
+                {
+                  "kind": "price",
+                  "entity": "005930.KS",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_time": {
+                    "source_kind": "intraday_price",
+                    "market": "KR",
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": null,
+                    "modified_at": null,
+                    "fetched_at": null,
+                    "first_collected_at": null,
+                    "source_id": null,
+                    "source_ref": null,
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "synthetic-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 0,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                },
+                {
+                  "kind": "technical",
+                  "entity": "005930.KS",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_time": {
+                    "source_kind": "intraday_price",
+                    "market": "KR",
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": null,
+                    "modified_at": null,
+                    "fetched_at": null,
+                    "first_collected_at": null,
+                    "source_id": null,
+                    "source_ref": null,
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "synthetic-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 0,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                }
+              ],
+              "as_of": "2026-09-08T01:00:00+00:00",
+              "state": "fresh",
+              "age_seconds": 39600,
+              "limitation_reasons": [],
+              "current_usable": true
+            }
+          },
+          "current_usable": true,
+          "state": "available",
+          "limitation_reasons": [],
+          "source_errors": [],
+          "affected_record_ids": [],
+          "unaffected_record_count": 2
+        },
+        "issues": {
+          "inputs": {
+            "issues": {
+              "availability": "available",
+              "count": 1,
+              "upstream_status": "ok",
+              "observations": [
+                {
+                  "kind": "source",
+                  "entity": "src_6e17070e0681f9b96d189f9f",
+                  "as_of": "2026-09-08T09:31:02.123456+00:00",
+                  "source_time": {
+                    "source_kind": "article",
+                    "market": null,
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T09:31:02.123456+00:00",
+                    "precision": "fractional_second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": "2026-09-08T09:31:02.123456+00:00",
+                    "modified_at": null,
+                    "fetched_at": null,
+                    "first_collected_at": null,
+                    "source_id": "synthetic-news-2",
+                    "source_ref": "https://example.invalid/synthetic/long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-",
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T09:31:02.123456+00:00",
+                    "precision": "fractional_second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "daily-news-editorial-24h-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 8937.876544,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                },
+                {
+                  "kind": "source",
+                  "entity": "src_3a38eb5e56ca262e7a41c89b",
+                  "as_of": "2026-09-08T10:00:00+00:00",
+                  "source_time": {
+                    "source_kind": "article",
+                    "market": null,
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T10:00:00+00:00",
+                    "precision": "second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": "2026-09-08T10:00:00+00:00",
+                    "modified_at": null,
+                    "fetched_at": null,
+                    "first_collected_at": null,
+                    "source_id": "synthetic-news-1",
+                    "source_ref": "https://example.invalid/synthetic/supply",
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T10:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "daily-news-editorial-24h-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 7200,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                },
+                {
+                  "kind": "member_price",
+                  "entity": "005930.KS",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_time": {
+                    "source_kind": "intraday_price",
+                    "market": "KR",
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": null,
+                    "modified_at": null,
+                    "fetched_at": null,
+                    "first_collected_at": null,
+                    "source_id": null,
+                    "source_ref": null,
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "synthetic-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 0,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                }
+              ],
+              "as_of": "2026-09-08T12:00:00+00:00",
+              "state": "fresh",
+              "age_seconds": 0,
+              "limitation_reasons": [],
+              "current_usable": true
+            },
+            "news": {
+              "availability": "available",
+              "count": 1,
+              "upstream_status": "ok",
+              "observations": [
+                {
+                  "kind": "source",
+                  "entity": "src_6e17070e0681f9b96d189f9f",
+                  "as_of": "2026-09-08T09:31:02.123456+00:00",
+                  "source_time": {
+                    "source_kind": "article",
+                    "market": null,
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T09:31:02.123456+00:00",
+                    "precision": "fractional_second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": "2026-09-08T09:31:02.123456+00:00",
+                    "modified_at": null,
+                    "fetched_at": null,
+                    "first_collected_at": null,
+                    "source_id": "synthetic-news-2",
+                    "source_ref": "https://example.invalid/synthetic/long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-",
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T09:31:02.123456+00:00",
+                    "precision": "fractional_second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "daily-news-editorial-24h-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 8937.876544,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                },
+                {
+                  "kind": "source",
+                  "entity": "src_3a38eb5e56ca262e7a41c89b",
+                  "as_of": "2026-09-08T10:00:00+00:00",
+                  "source_time": {
+                    "source_kind": "article",
+                    "market": null,
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T10:00:00+00:00",
+                    "precision": "second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": "2026-09-08T10:00:00+00:00",
+                    "modified_at": null,
+                    "fetched_at": null,
+                    "first_collected_at": null,
+                    "source_id": "synthetic-news-1",
+                    "source_ref": "https://example.invalid/synthetic/supply",
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T10:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "daily-news-editorial-24h-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 7200,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                },
+                {
+                  "kind": "price_confirmation",
+                  "entity": "issue_01ac2b494d6b864bba99afef",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_time": {
+                    "source_kind": "intraday_price",
+                    "market": "KR",
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": null,
+                    "modified_at": null,
+                    "fetched_at": null,
+                    "first_collected_at": null,
+                    "source_id": null,
+                    "source_ref": null,
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "synthetic-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 0,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                }
+              ],
+              "as_of": "2026-09-08T12:00:00+00:00",
+              "state": "fresh",
+              "age_seconds": 0,
+              "limitation_reasons": [],
+              "current_usable": true
+            }
+          },
+          "current_usable": true,
+          "state": "available",
+          "limitation_reasons": [],
+          "source_errors": [],
+          "affected_record_ids": [],
+          "unaffected_record_count": 2,
+          "article_publication": {
+            "schema": "article_publication.v1",
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "policy_version": "daily-news-editorial-24h-v1",
+            "policy_hash": "b4797fe229f14429f0d57d7a5371e0d116027cabe49722a9341f8ca24f21d8aa",
+            "records": [
+              {
+                "articles": [
+                  {
+                    "id": "src_6e17070e0681f9b96d189f9f",
+                    "title": "합성 장기 수요 자료 · 직접적인 상승 원인으로 확인되지 않은 다른 발표",
+                    "source_time": {
+                      "source_kind": "article",
+                      "market": null,
+                      "exchange": null,
+                      "exchange_timezone": null,
+                      "provider_value": "2026-09-08T09:31:02.123456+00:00",
+                      "precision": "fractional_second",
+                      "trading_date": null,
+                      "session": null,
+                      "session_final": null,
+                      "published_at": "2026-09-08T09:31:02.123456+00:00",
+                      "modified_at": null,
+                      "fetched_at": null,
+                      "first_collected_at": null,
+                      "source_id": "synthetic-news-2",
+                      "source_ref": "https://example.invalid/synthetic/long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-",
+                      "content_hash": null,
+                      "supersedes": null,
+                      "validity_contract": {
+                        "version": "synthetic-v1",
+                        "source_ref": "https://example.invalid/fixture-contract",
+                        "max_age_seconds": 43200
+                      }
+                    },
+                    "conflict": false,
+                    "source_hash": "914ac47b9ffac29b6d620471d0c683531884a59333d421698e647d62bb51d433",
+                    "source_revision": 1,
+                    "current_validity": {
+                      "schema": "source_time.v1",
+                      "as_of": "2026-09-08T12:00:00+00:00",
+                      "source_value": "2026-09-08T09:31:02.123456+00:00",
+                      "precision": "fractional_second",
+                      "intended_use": "daily_analysis",
+                      "contract_version": "daily-news-editorial-24h-v1",
+                      "calendar_version": null,
+                      "calendar_ref": null,
+                      "required_session": null,
+                      "age_seconds": 8937.876544,
+                      "recommendation_authority": false,
+                      "cause_status": "unproven",
+                      "state": "fresh",
+                      "reason": "within_explicit_age_contract"
+                    }
+                  },
+                  {
+                    "id": "src_3a38eb5e56ca262e7a41c89b",
+                    "title": "합성 기업 공급 차질 발표",
+                    "source_time": {
+                      "source_kind": "article",
+                      "market": null,
+                      "exchange": null,
+                      "exchange_timezone": null,
+                      "provider_value": "2026-09-08T10:00:00+00:00",
+                      "precision": "second",
+                      "trading_date": null,
+                      "session": null,
+                      "session_final": null,
+                      "published_at": "2026-09-08T10:00:00+00:00",
+                      "modified_at": null,
+                      "fetched_at": null,
+                      "first_collected_at": null,
+                      "source_id": "synthetic-news-1",
+                      "source_ref": "https://example.invalid/synthetic/supply",
+                      "content_hash": null,
+                      "supersedes": null,
+                      "validity_contract": {
+                        "version": "synthetic-v1",
+                        "source_ref": "https://example.invalid/fixture-contract",
+                        "max_age_seconds": 43200
+                      }
+                    },
+                    "conflict": false,
+                    "source_hash": "480fa2030ae1ee89fb8195055e112dacd0a38a9bff76f7548d398f2cc6b2dbc2",
+                    "source_revision": 1,
+                    "current_validity": {
+                      "schema": "source_time.v1",
+                      "as_of": "2026-09-08T12:00:00+00:00",
+                      "source_value": "2026-09-08T10:00:00+00:00",
+                      "precision": "second",
+                      "intended_use": "daily_analysis",
+                      "contract_version": "daily-news-editorial-24h-v1",
+                      "calendar_version": null,
+                      "calendar_ref": null,
+                      "required_session": null,
+                      "age_seconds": 7200,
+                      "recommendation_authority": false,
+                      "cause_status": "unproven",
+                      "state": "fresh",
+                      "reason": "within_explicit_age_contract"
+                    }
+                  }
+                ],
+                "prices": [
+                  {
+                    "kind": "member_price",
+                    "entity": "005930.KS",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_time": {
+                      "source_kind": "intraday_price",
+                      "market": "KR",
+                      "exchange": null,
+                      "exchange_timezone": null,
+                      "provider_value": "2026-09-08T12:00:00+00:00",
+                      "precision": "second",
+                      "trading_date": null,
+                      "session": null,
+                      "session_final": null,
+                      "published_at": null,
+                      "modified_at": null,
+                      "fetched_at": null,
+                      "first_collected_at": null,
+                      "source_id": null,
+                      "source_ref": null,
+                      "content_hash": null,
+                      "supersedes": null,
+                      "validity_contract": {
+                        "version": "synthetic-v1",
+                        "source_ref": "https://example.invalid/fixture-contract",
+                        "max_age_seconds": 43200
+                      }
+                    }
+                  }
+                ],
+                "id": "issue_36340ccac7d80c825fe216bd",
+                "producer_status": "ok",
+                "producer_at": "2026-09-08T12:00:00+00:00",
+                "eligible": true,
+                "exclusion_reasons": [],
+                "price_verified": true,
+                "price_validity": [
+                  {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "synthetic-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 0,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                ]
+              },
+              {
+                "articles": [
+                  {
+                    "id": "src_6e17070e0681f9b96d189f9f",
+                    "title": "합성 장기 수요 자료 · 직접적인 상승 원인으로 확인되지 않은 다른 발표",
+                    "source_time": {
+                      "source_kind": "article",
+                      "market": null,
+                      "exchange": null,
+                      "exchange_timezone": null,
+                      "provider_value": "2026-09-08T09:31:02.123456+00:00",
+                      "precision": "fractional_second",
+                      "trading_date": null,
+                      "session": null,
+                      "session_final": null,
+                      "published_at": "2026-09-08T09:31:02.123456+00:00",
+                      "modified_at": null,
+                      "fetched_at": null,
+                      "first_collected_at": null,
+                      "source_id": "synthetic-news-2",
+                      "source_ref": "https://example.invalid/synthetic/long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-",
+                      "content_hash": null,
+                      "supersedes": null,
+                      "validity_contract": {
+                        "version": "synthetic-v1",
+                        "source_ref": "https://example.invalid/fixture-contract",
+                        "max_age_seconds": 43200
+                      }
+                    },
+                    "conflict": false,
+                    "source_hash": "914ac47b9ffac29b6d620471d0c683531884a59333d421698e647d62bb51d433",
+                    "source_revision": 1,
+                    "current_validity": {
+                      "schema": "source_time.v1",
+                      "as_of": "2026-09-08T12:00:00+00:00",
+                      "source_value": "2026-09-08T09:31:02.123456+00:00",
+                      "precision": "fractional_second",
+                      "intended_use": "daily_analysis",
+                      "contract_version": "daily-news-editorial-24h-v1",
+                      "calendar_version": null,
+                      "calendar_ref": null,
+                      "required_session": null,
+                      "age_seconds": 8937.876544,
+                      "recommendation_authority": false,
+                      "cause_status": "unproven",
+                      "state": "fresh",
+                      "reason": "within_explicit_age_contract"
+                    }
+                  },
+                  {
+                    "id": "src_3a38eb5e56ca262e7a41c89b",
+                    "title": "합성 기업 공급 차질 발표",
+                    "source_time": {
+                      "source_kind": "article",
+                      "market": null,
+                      "exchange": null,
+                      "exchange_timezone": null,
+                      "provider_value": "2026-09-08T10:00:00+00:00",
+                      "precision": "second",
+                      "trading_date": null,
+                      "session": null,
+                      "session_final": null,
+                      "published_at": "2026-09-08T10:00:00+00:00",
+                      "modified_at": null,
+                      "fetched_at": null,
+                      "first_collected_at": null,
+                      "source_id": "synthetic-news-1",
+                      "source_ref": "https://example.invalid/synthetic/supply",
+                      "content_hash": null,
+                      "supersedes": null,
+                      "validity_contract": {
+                        "version": "synthetic-v1",
+                        "source_ref": "https://example.invalid/fixture-contract",
+                        "max_age_seconds": 43200
+                      }
+                    },
+                    "conflict": false,
+                    "source_hash": "480fa2030ae1ee89fb8195055e112dacd0a38a9bff76f7548d398f2cc6b2dbc2",
+                    "source_revision": 1,
+                    "current_validity": {
+                      "schema": "source_time.v1",
+                      "as_of": "2026-09-08T12:00:00+00:00",
+                      "source_value": "2026-09-08T10:00:00+00:00",
+                      "precision": "second",
+                      "intended_use": "daily_analysis",
+                      "contract_version": "daily-news-editorial-24h-v1",
+                      "calendar_version": null,
+                      "calendar_ref": null,
+                      "required_session": null,
+                      "age_seconds": 7200,
+                      "recommendation_authority": false,
+                      "cause_status": "unproven",
+                      "state": "fresh",
+                      "reason": "within_explicit_age_contract"
+                    }
+                  }
+                ],
+                "prices": [
+                  {
+                    "kind": "price_confirmation",
+                    "entity": "issue_01ac2b494d6b864bba99afef",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_time": {
+                      "source_kind": "intraday_price",
+                      "market": "KR",
+                      "exchange": null,
+                      "exchange_timezone": null,
+                      "provider_value": "2026-09-08T12:00:00+00:00",
+                      "precision": "second",
+                      "trading_date": null,
+                      "session": null,
+                      "session_final": null,
+                      "published_at": null,
+                      "modified_at": null,
+                      "fetched_at": null,
+                      "first_collected_at": null,
+                      "source_id": null,
+                      "source_ref": null,
+                      "content_hash": null,
+                      "supersedes": null,
+                      "validity_contract": {
+                        "version": "synthetic-v1",
+                        "source_ref": "https://example.invalid/fixture-contract",
+                        "max_age_seconds": 43200
+                      }
+                    }
+                  }
+                ],
+                "id": "issue_01ac2b494d6b864bba99afef",
+                "producer_status": "ok",
+                "producer_at": "2026-09-08T12:00:00+00:00",
+                "eligible": true,
+                "exclusion_reasons": [],
+                "price_verified": true,
+                "price_validity": [
+                  {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "synthetic-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 0,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                ]
+              }
+            ],
+            "selected_record_ids": [
+              "issue_01ac2b494d6b864bba99afef",
+              "issue_36340ccac7d80c825fe216bd"
+            ],
+            "eligible_count": 2,
+            "excluded_count": 0,
+            "exclusion_reasons": [],
+            "price_pending_count": 0,
+            "confirmed_empty": false,
+            "current_usable": true
+          }
+        },
+        "gainers": {
+          "inputs": {
+            "gainers": {
+              "availability": "available",
+              "count": 2,
+              "upstream_status": "ok",
+              "observations": [
+                {
+                  "kind": "price",
+                  "entity": "SYNTH-LONG.CLASS-A",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_time": {
+                    "source_kind": "intraday_price",
+                    "market": "US",
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": null,
+                    "modified_at": null,
+                    "fetched_at": "2026-09-08T12:00:00+00:00",
+                    "first_collected_at": null,
+                    "source_id": null,
+                    "source_ref": null,
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "synthetic-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 0,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                },
+                {
+                  "kind": "price",
+                  "entity": "005930.KS",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_time": {
+                    "source_kind": "intraday_price",
+                    "market": "KR",
+                    "exchange": null,
+                    "exchange_timezone": null,
+                    "provider_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "trading_date": null,
+                    "session": null,
+                    "session_final": null,
+                    "published_at": null,
+                    "modified_at": null,
+                    "fetched_at": "2026-09-08T12:00:00+00:00",
+                    "first_collected_at": null,
+                    "source_id": null,
+                    "source_ref": null,
+                    "content_hash": null,
+                    "supersedes": null,
+                    "validity_contract": {
+                      "version": "synthetic-v1",
+                      "source_ref": "https://example.invalid/fixture-contract",
+                      "max_age_seconds": 43200
+                    }
+                  },
+                  "state": "fresh",
+                  "current_validity": {
+                    "schema": "source_time.v1",
+                    "as_of": "2026-09-08T12:00:00+00:00",
+                    "source_value": "2026-09-08T12:00:00+00:00",
+                    "precision": "second",
+                    "intended_use": "daily_analysis",
+                    "contract_version": "synthetic-v1",
+                    "calendar_version": null,
+                    "calendar_ref": null,
+                    "required_session": null,
+                    "age_seconds": 0,
+                    "recommendation_authority": false,
+                    "cause_status": "unproven",
+                    "state": "fresh",
+                    "reason": "within_explicit_age_contract"
+                  }
+                }
+              ],
+              "as_of": "2026-09-08T12:00:00+00:00",
+              "state": "fresh",
+              "age_seconds": 0,
+              "limitation_reasons": [],
+              "current_usable": true
+            }
+          },
+          "current_usable": true,
+          "state": "available",
+          "limitation_reasons": [],
+          "source_errors": [],
+          "affected_record_ids": [],
+          "unaffected_record_count": 2
+        }
+      },
+      "metrics": {
+        "unique_new_sources": 2,
+        "new_analyses": 8,
+        "reused_analyses": 0,
+        "changed_analyses": 0,
+        "model_calls": 0,
+        "model_tokens": 0,
+        "analysis_mode": "deterministic_upstream_reuse",
+        "processing_seconds": 0.005156
+      },
+      "validity_policy": {
+        "contracts": {
+          "article": {
+            "version": "daily-news-editorial-24h-v1",
+            "source_ref": "docs/article_publication_policy.md",
+            "max_age_seconds": 86400
+          }
+        }
+      },
+      "validity_policy_hash": "b4797fe229f14429f0d57d7a5371e0d116027cabe49722a9341f8ca24f21d8aa",
+      "publication_guard": null,
+      "run_id": null,
+      "scope_content_ids": {
+        "recommendations": "e0c33eec212a2803bc825b59d81ff07648c2419ad6c46397eea79741534e2331",
+        "issues": "0668b2bb9a1af65b58ca41102b6e01bf232ae529e1d3b98981d5bc4fbe007e4f",
+        "gainers": "8943dc8dc4c4ff5560977ccfd643491ea3c05ab8a053a63b4d47b4691cd82fee"
+      },
+      "commit_completed_at": "2026-09-08T12:00:00+00:00"
+    }
+  },
+  "intercepted_requests": 384,
+  "requests": [
+    "/paper-trader/monitor",
+    "/paper-trader/static/investment-evidence.css",
+    "/paper-trader/static/style.css",
+    "/paper-trader/static/monitor-readability.css",
+    "/paper-trader/static/monitor.js",
+    "/paper-trader/static/investment-evidence.js",
+    "/paper-trader/static/monitor-navigation.js",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/investment-evidence",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/recommendations/history",
+    "/paper-trader/api/recommendations/audit/latest",
+    "/paper-trader/api/recommendations/evaluation-outcomes",
+    "/paper-trader/api/research/recommendation-funnel/latest",
+    "/paper-trader/api/recommendations/calibration/latest",
+    "/paper-trader/api/validation/summary",
+    "/paper-trader/api/validation/worker-status",
+    "/paper-trader/api/validation/coverage",
+    "/paper-trader/static/recommendation_aftermarket_review_last_ready.json",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/research/org/brief/latest",
+    "/paper-trader/api/research/org/orchestrator/latest",
+    "/paper-trader/api/research/pipeline/latest",
+    "/paper-trader/api/research/org/evaluation/latest",
+    "/paper-trader/api/research/org/improvement-guardian/latest",
+    "/paper-trader/api/research/integrity/latest",
+    "/paper-trader/api/research/market-shock/latest",
+    "/paper-trader/api/research/theme-spillover/latest",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/api/recommendations/audit/latest",
+    "/paper-trader/api/validation/summary",
+    "/paper-trader/static/recommendation_aftermarket_review_last_ready.json",
+    "/paper-trader/static/fund_eligible_strategy_pool_latest.json",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/monitor",
+    "/paper-trader/static/investment-evidence.css",
+    "/paper-trader/static/style.css",
+    "/paper-trader/static/monitor-readability.css",
+    "/paper-trader/static/monitor.js",
+    "/paper-trader/static/investment-evidence.js",
+    "/paper-trader/static/monitor-navigation.js",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/investment-evidence",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/portfolio-decision/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/performance/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/registry/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/recommendations/history",
+    "/paper-trader/api/recommendations/audit/latest",
+    "/paper-trader/api/recommendations/evaluation-outcomes",
+    "/paper-trader/api/research/recommendation-funnel/latest",
+    "/paper-trader/api/recommendations/calibration/latest",
+    "/paper-trader/api/validation/summary",
+    "/paper-trader/api/validation/worker-status",
+    "/paper-trader/api/validation/coverage",
+    "/paper-trader/static/recommendation_aftermarket_review_last_ready.json",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/research/org/brief/latest",
+    "/paper-trader/api/research/org/orchestrator/latest",
+    "/paper-trader/api/research/pipeline/latest",
+    "/paper-trader/api/research/org/evaluation/latest",
+    "/paper-trader/api/research/org/improvement-guardian/latest",
+    "/paper-trader/api/research/integrity/latest",
+    "/paper-trader/api/research/market-shock/latest",
+    "/paper-trader/api/research/theme-spillover/latest",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/fund_eligible_strategy_pool_latest.json",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/research/universe",
+    "/paper-trader/api/research/scout/latest",
+    "/paper-trader/api/research/curator/latest",
+    "/paper-trader/api/research/symbol-review/history",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/stock/latest",
+    "/paper-trader/api/strategies",
+    "/paper-trader/static/fund_eligible_strategy_pool_latest.json",
+    "/paper-trader/api/validation/coverage",
+    "/paper-trader/api/backtests/runs",
+    "/paper-trader/api/disclosures",
+    "/paper-trader/api/disclosures/features",
+    "/paper-trader/api/recommendations/audit/latest",
+    "/paper-trader/api/recommendations/evaluation-outcomes",
+    "/paper-trader/api/recommendations/history",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/trades/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/monitor",
+    "/paper-trader/static/investment-evidence.css",
+    "/paper-trader/static/style.css",
+    "/paper-trader/static/monitor-readability.css",
+    "/paper-trader/static/monitor.js",
+    "/paper-trader/static/investment-evidence.js",
+    "/paper-trader/static/monitor-navigation.js",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/investment-evidence",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/recommendations/history",
+    "/paper-trader/api/recommendations/audit/latest",
+    "/paper-trader/api/recommendations/evaluation-outcomes",
+    "/paper-trader/api/research/recommendation-funnel/latest",
+    "/paper-trader/api/recommendations/calibration/latest",
+    "/paper-trader/api/validation/summary",
+    "/paper-trader/api/validation/worker-status",
+    "/paper-trader/api/validation/coverage",
+    "/paper-trader/static/recommendation_aftermarket_review_last_ready.json",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/monitor",
+    "/paper-trader/static/investment-evidence.css",
+    "/paper-trader/static/style.css",
+    "/paper-trader/static/monitor-readability.css",
+    "/paper-trader/static/monitor.js",
+    "/paper-trader/static/investment-evidence.js",
+    "/paper-trader/static/monitor-navigation.js",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/investment-evidence",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/monitor",
+    "/paper-trader/static/investment-evidence.css",
+    "/paper-trader/static/style.css",
+    "/paper-trader/static/monitor-readability.css",
+    "/paper-trader/static/monitor.js",
+    "/paper-trader/static/investment-evidence.js",
+    "/paper-trader/static/monitor-navigation.js",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/investment-evidence",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/investment-evidence",
+    "/paper-trader/monitor",
+    "/paper-trader/static/investment-evidence.css",
+    "/paper-trader/static/style.css",
+    "/paper-trader/static/monitor-readability.css",
+    "/paper-trader/static/monitor.js",
+    "/paper-trader/static/investment-evidence.js",
+    "/paper-trader/static/monitor-navigation.js",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/investment-evidence",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/research/org/brief/latest",
+    "/paper-trader/api/research/org/orchestrator/latest",
+    "/paper-trader/api/research/pipeline/latest",
+    "/paper-trader/api/research/org/evaluation/latest",
+    "/paper-trader/api/research/org/improvement-guardian/latest",
+    "/paper-trader/api/research/integrity/latest",
+    "/paper-trader/api/research/market-shock/latest",
+    "/paper-trader/api/research/theme-spillover/latest",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/api/recommendations/audit/latest",
+    "/paper-trader/api/validation/summary",
+    "/paper-trader/static/recommendation_aftermarket_review_last_ready.json",
+    "/paper-trader/static/fund_eligible_strategy_pool_latest.json",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/monitor",
+    "/paper-trader/static/investment-evidence.css",
+    "/paper-trader/static/style.css",
+    "/paper-trader/static/monitor-readability.css",
+    "/paper-trader/static/monitor.js",
+    "/paper-trader/static/investment-evidence.js",
+    "/paper-trader/static/monitor-navigation.js",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/investment-evidence",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest",
+    "/paper-trader/monitor",
+    "/paper-trader/static/investment-evidence.css",
+    "/paper-trader/static/style.css",
+    "/paper-trader/static/monitor-readability.css",
+    "/paper-trader/static/monitor.js",
+    "/paper-trader/static/investment-evidence.js",
+    "/paper-trader/static/monitor-navigation.js",
+    "/paper-trader/api/symbols/names",
+    "/paper-trader/api/recommendations/latest",
+    "/paper-trader/static/recommendation_intraday_monitor_latest.json",
+    "/paper-trader/api/investment-evidence",
+    "/paper-trader/api/research/fund/org/latest",
+    "/paper-trader/api/research/fund/recommendation-consensus/latest",
+    "/paper-trader/api/research/fund/committee-universe/latest",
+    "/paper-trader/api/research/fund/consensus/latest"
+  ],
+  "external_requests_sent": 0,
+  "synthetic_only": true,
+  "monitor_exceptions": [],
+  "limitation": "Synthetic CDP responses only. Real operating login, Python 3.12 and actual browser toolbar zoom remain operator validation."
+}

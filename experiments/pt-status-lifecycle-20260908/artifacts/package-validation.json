@@ -1,0 +1,10 @@
+{
+  "baseline_file_count": 273,
+  "application_files": 18,
+  "unchanged_baseline_files": 261,
+  "unchanged_hashes_verified": true,
+  "patch_root_relative": true,
+  "patch_apply_hashes_match": true,
+  "reverse_patch_restores_baseline": true,
+  "patch_sha256": "032d0e5b32f22b4c4cbf5ba504996297481dfd9cae9548ec0211d49d374322ea"
+}

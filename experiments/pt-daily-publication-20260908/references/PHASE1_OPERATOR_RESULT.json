@@ -1,0 +1,242 @@
+{
+  "deployment": {
+    "state": "deployed",
+    "at": "2026-09-08T11:46:00.604489+00:00",
+    "backup": "/service/services/paper_trader/backups/pt-status-lifecycle-20260908/release-reviewed-01/pre-deploy-backup",
+    "application_files": 18,
+    "prior_main_pid": "178199",
+    "python312_qa": "passed_with_verified_preexisting_test_failure",
+    "database_modified": false,
+    "cron_modified": false,
+    "health": 200,
+    "main_pid": "271148",
+    "hashes_match": true,
+    "finished_at": "2026-09-08T11:46:01.951123+00:00"
+  },
+  "ubuntu_qa": {
+    "at": "2026-09-08T11:24:44.046273+00:00",
+    "python": "Python 3.12.3",
+    "baseline_known_failure_only": true,
+    "implemented_known_failure_only": true,
+    "accepted": true,
+    "checks": [
+      {
+        "check": "baseline-python",
+        "exit_code": 1,
+        "summary": [
+          "FAIL: unittest.case.FunctionTestCase (test_trade_gate_never_promotes_committee_support)",
+          "Traceback (most recent call last):",
+          "AssertionError",
+          "Ran 86 tests in 2.008s",
+          "FAILED (failures=1)"
+        ]
+      },
+      {
+        "check": "implemented-python",
+        "exit_code": 1,
+        "summary": [
+          "FAIL: unittest.case.FunctionTestCase (test_trade_gate_never_promotes_committee_support)",
+          "Traceback (most recent call last):",
+          "AssertionError",
+          "Ran 111 tests in 2.067s",
+          "FAILED (failures=1)"
+        ]
+      },
+      {
+        "check": "status-python",
+        "exit_code": 0,
+        "summary": [
+          "Ran 25 tests in 0.686s",
+          "OK"
+        ]
+      },
+      {
+        "check": "monitor-loading",
+        "exit_code": 0,
+        "summary": [
+          "Ran 8 tests in 0.612s",
+          "OK"
+        ]
+      },
+      {
+        "check": "monitor-contract",
+        "exit_code": 0,
+        "summary": [
+          "OK: monitor UI contract"
+        ]
+      },
+      {
+        "check": "research-cron-syntax",
+        "exit_code": 0,
+        "summary": []
+      }
+    ],
+    "changed_files": 18,
+    "source_unchanged": true,
+    "production_modified": false,
+    "manifest_sha256": "a6a4f37daeb32b0c8bf801757be419197b0a2cc94268c0403381452d27a191d2"
+  },
+  "verification": {
+    "at": "2026-09-08T11:47:25.361525+00:00",
+    "health": 200,
+    "hashes_match": true,
+    "changed_files": 18,
+    "unchanged_files": 261,
+    "checks": [
+      {
+        "check": "local_health",
+        "status": 200,
+        "expected": 200,
+        "ok": true
+      },
+      {
+        "check": "local_monitor",
+        "status": 303,
+        "expected": 303,
+        "ok": true,
+        "location": "/paper-trader/login?next=%2Fmonitor"
+      },
+      {
+        "check": "local_monitor_mobile",
+        "status": 303,
+        "expected": 303,
+        "ok": true,
+        "location": "/paper-trader/login?next=%2Fmonitor-mobile-live"
+      },
+      {
+        "check": "local_evidence_auth",
+        "status": 401,
+        "expected": 401,
+        "ok": true
+      },
+      {
+        "check": "local_monitor_js",
+        "status": 200,
+        "expected": 200,
+        "ok": true,
+        "sha256": "b00f088427389a90e2e7f30c21601fe285127d383046f3009a901172e193e4bc",
+        "bytes": 352129,
+        "content_matches": true
+      },
+      {
+        "check": "proxy_monitor",
+        "status": 303,
+        "expected": 303,
+        "ok": true,
+        "location": "/paper-trader/login?next=%2Fmonitor"
+      },
+      {
+        "check": "proxy_monitor_mobile",
+        "status": 303,
+        "expected": 303,
+        "ok": true,
+        "location": "/paper-trader/login?next=%2Fmonitor-mobile-live"
+      },
+      {
+        "check": "proxy_evidence_auth",
+        "status": 401,
+        "expected": 401,
+        "ok": true
+      },
+      {
+        "check": "proxy_monitor_js",
+        "status": 200,
+        "expected": 200,
+        "ok": true,
+        "sha256": "b00f088427389a90e2e7f30c21601fe285127d383046f3009a901172e193e4bc",
+        "bytes": 352129,
+        "content_matches": true
+      }
+    ],
+    "evidence_attempts": [
+      {
+        "id": 7,
+        "attempted_at": "2026-09-08T11:45:25.187339+00:00",
+        "state": "partial",
+        "snapshot_id": "53d98456ba28e8ce633cf7bed74ad47f449ffd40b190cc235464156e33bd402a"
+      },
+      {
+        "id": 6,
+        "attempted_at": "2026-09-08T11:35:25.174224+00:00",
+        "state": "partial",
+        "snapshot_id": "51a9e073c10d4d4cdd763a61ba98c2743efe8862c338685b2fddb084c5c5cee8"
+      },
+      {
+        "id": 5,
+        "attempted_at": "2026-09-08T11:25:24.526235+00:00",
+        "state": "partial",
+        "snapshot_id": "51a9e073c10d4d4cdd763a61ba98c2743efe8862c338685b2fddb084c5c5cee8"
+      },
+      {
+        "id": 4,
+        "attempted_at": "2026-09-08T11:15:20.971998+00:00",
+        "state": "partial",
+        "snapshot_id": "34216f804a7346d2cc72baf582430ae4fa9e01da8aab1102c2abd5cf56ed1142"
+      },
+      {
+        "id": 3,
+        "attempted_at": "2026-09-08T11:05:18.226552+00:00",
+        "state": "partial",
+        "snapshot_id": "f61697cb0f9169b32b155e93e8efc76de20b59da768320a11746034a53ae7248"
+      },
+      {
+        "id": 2,
+        "attempted_at": "2026-09-08T09:32:27.229458+00:00",
+        "state": "partial",
+        "snapshot_id": "9a7688e9948a8147cd6f2e1c6223615ac8edac87bc1fa82a67a0d477a600883a"
+      },
+      {
+        "id": 1,
+        "attempted_at": "2026-09-08T09:32:27.028682+00:00",
+        "state": "partial",
+        "snapshot_id": "9a7688e9948a8147cd6f2e1c6223615ac8edac87bc1fa82a67a0d477a600883a"
+      }
+    ],
+    "evidence_snapshot_count": 5,
+    "post_deploy_natural_pipeline_observed": false,
+    "last_pipeline_artifact_modified_at": "2026-09-08T10:31:39.154083+00:00",
+    "authenticated_runtime_api_checked": false,
+    "runtime_data_modified_by_operator": false,
+    "read_only_staged_artifact_probe": {
+      "at": "2026-09-08T11:32:59.300702+00:00",
+      "probe": "read_only_staged_state_model_on_existing_pipeline_artifact",
+      "status": "partial",
+      "status_version": "ecc14bac063e5ffd72a6",
+      "result_is_current_attempt": true,
+      "parts": {
+        "last_attempt": {
+          "run_id": "2026-09-08T10:15:05.491397+00:00",
+          "started_at": null,
+          "completed_at": "2026-09-08T10:31:24.393928+00:00",
+          "state": "partial"
+        },
+        "result": {
+          "run_id": "2026-09-08T10:15:05.491397+00:00",
+          "started_at": null,
+          "completed_at": "2026-09-08T10:31:24.393928+00:00",
+          "state": "partial"
+        },
+        "last_valid_result": {
+          "run_id": "2026-09-08T10:15:05.491397+00:00",
+          "started_at": null,
+          "completed_at": "2026-09-08T10:31:24.393928+00:00",
+          "state": "partial"
+        },
+        "publication": "blocked"
+      },
+      "runtime_written": false,
+      "source_report_run_id": "2026-09-08T10:15:05.491397+00:00"
+    },
+    "predeployment_pipeline_outcome_observed_after_deployment": {
+      "observed_at": "2026-09-08T11:48:03.823510+00:00",
+      "source": "research_pipeline_status.json",
+      "fields": {
+        "status": "failed",
+        "pipeline_status": "ok",
+        "last_run_at": "2026-09-08T10:31:24.393928+00:00",
+        "last_ok_at": "2026-09-08T10:31:24.393928+00:00",
+        "last_fail_at": "2026-09-08T20:15:20+09:00"
+      }
+    }
+  }
+}

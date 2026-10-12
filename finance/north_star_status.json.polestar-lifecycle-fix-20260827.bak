@@ -1,0 +1,3093 @@
+{
+  "schema": "north_star.operating_status.v1",
+  "as_of": "2026-08-27",
+  "goal": "Advance economic freedom while preserving and improving the work and personal capabilities needed to remain stable until it is achieved.",
+  "mission": "Advance economic freedom while preserving and improving the work and personal capabilities needed to remain stable until it is achieved.",
+  "purpose_axes": {
+    "economic_freedom": {
+      "role": "terminal",
+      "statement": "Reduce dependence on labor income and expand verified economic choice.",
+      "outcomes": [
+        "repeatable non-labor cash flow",
+        "realized recurring savings and risk reduction",
+        "time leverage and reduced labor-income dependence"
+      ],
+      "countermetrics": [
+        "planned value represented as realized",
+        "risk or maintenance burden hidden by nominal income",
+        "financial action without owner approval"
+      ]
+    },
+    "sustainable_capability": {
+      "role": "enabling_until_economic_freedom",
+      "statement": "Maintain earning continuity and improve applied work and personal capabilities needed to remain stable and effective before economic freedom.",
+      "outcomes": [
+        "work continuity and applied performance",
+        "skills demonstrated in real work or personal behavior",
+        "personal execution and recovery capacity"
+      ],
+      "countermetrics": [
+        "burnout or health deterioration",
+        "learning artifacts without applied change",
+        "capability work displacing urgent income or risk needs"
+      ]
+    }
+  },
+  "purpose_selection_policy": {
+    "evaluate_both": true,
+    "max_active_actions": 3,
+    "forced_alternation": false,
+    "terminal_axis": "economic_freedom",
+    "tie_breaker": "default to economic_freedom; select sustainable_capability only when its qualifying bottleneck is a prerequisite for earning continuity, near-term owner commitments, or economic-freedom execution",
+    "capability_priority_when": "a concrete work or personal bottleneck threatens earning continuity, execution capacity, or the ability to pursue economic freedom",
+    "capability_eligibility": [
+      "an observed bottleneck with a retrievable evidence reference",
+      "observable impact on earning continuity, an owner-relevant commitment, or economic-freedom execution within 30 days",
+      "one bounded action with a later observation path",
+      "time cost, overload, and economic-axis displacement tracked as countermetrics"
+    ],
+    "capability_exclusions": [
+      "content consumption without applied behavior",
+      "productivity tooling or protocol polish without a real blocked task",
+      "vague wellness or self-optimization without an owner-relevant near-term outcome"
+    ],
+    "capability_review_days": 30,
+    "empty_state": "intentional_empty",
+    "proposal_protocol_rollout": {
+      "active_purpose_axis": "economic_freedom",
+      "economic_freedom_status": "active_hourly_ox_pilot",
+      "promotion_requires": "독립 완료·관찰 조건, 빈 Main Task 슬롯, 소유자의 새 ㅇㅋ 또는 ㄱㄱ",
+      "authority_delta": "none"
+    }
+  },
+  "continuity": {
+    "schema": "north_star.continuity.v1",
+    "guide_ref": "finance/GUIDE.md",
+    "working_ref": "finance/WORKING.md",
+    "authority_delta": "none",
+    "checkpoint": {
+      "version": 1,
+      "captured_at": "2026-08-24T09:41:53.881+00:00",
+      "objective_id": "polestar_hourly_ox_pilot_20260824",
+      "confirmed": [
+        "owner-authorized loan split remains explicitly estimated",
+        "planned and realized recurring savings reconcile",
+        "Polestar keeps economic freedom terminal while piloting project-to-action proposal clarity only on sustainable capability",
+        "owner authorized one safe sub-10-minute action proposal every calendar day",
+        "owner selected repeatable non-labor income as the next 30-day evidence priority",
+        "healthcheck and finance-analyzer fake-data tests pass",
+        "healthcheck recommendation is a readiness-based learning choice, not a revenue claim",
+        "project approval never authorizes an action or external contact",
+        "owner understood the project-only stage and replaced the generic healthcheck using direct customer-environment evidence",
+        "owner approved the certificate automation reliability project and added a direct self-use signal; approval unlocked only one action-item proposal",
+        "owner clarified that customer authority is limited to IPS and WAF application; issuance, domain validation, and server or service deployment remain outside scope",
+        "owner approved the revised IPS/WAF-only project; approval unlocked one local anonymized mapping proposal and no execution authority",
+        "owner approved the local anonymized mapping action while noting some terms were unclear; the draft explains them and waits for one boundary answer without customer-system access",
+        "owner confirmed direct certificate and private-key registration or replacement on both IPS and WAF after scheduling the work",
+        "owner cancelled the IPS/WAF task and prioritized the Codex improvement loop on 2026-08-24",
+        "owner resumed Polestar with the hourly O/X pilot on 2026-08-24",
+        "owner replaced Polestar O/X with exact ㅇㅋ, ㄱㄱ, and ㄴㄴ tokens on 2026-08-24",
+        "owner reframed consumption analysis as the Main Task and diagnostics, collection, and passive observation as child loop units on 2026-08-24",
+        "consumption review completed for decision after recent evidence showed zero Google Play game receipts in the checked window",
+        "owner selected one verified incremental deposit within 30 days as the next Main Task outcome"
+      ],
+      "unknowns": [
+        "exact historical principal-interest reconciliation",
+        "verified repeatable non-labor income",
+        "actual demand for certificate automation assurance"
+      ],
+      "next_action": "첫 추가 입금 Main Task의 공개 웹 수요 근거 체크포인트에 ㅇㅋ·ㄱㄱ·ㄴㄴ 결정을 기다린다",
+      "evidence_refs": [
+        "finance/north_star_status.json#/current_objective",
+        "finance/north_star_status.json#/accountability/hourly_proposal_policy"
+      ]
+    }
+  },
+  "directional_aspiration": {
+    "statement": "USD 10,000 monthly consumption power without labor income, raised 5% yearly.",
+    "operating_target": false,
+    "rule": "The aspiration never creates an action by itself; the current evidence-backed bottleneck does."
+  },
+  "current_objective": {
+    "id": "polestar_hourly_ox_pilot_20260824",
+    "purpose_axis": "economic_freedom",
+    "status": "active_trial",
+    "bottleneck": "Owner decision effort and repeated stale proposals prevent autonomous economic-freedom execution.",
+    "started_on": "2026-08-24",
+    "review_by": "2026-09-07",
+    "decision_to_change": "Main Task가 독립 소유자 결과를 표현하고 진단·수집·관찰을 하위 루프로 유지하는지 평가한다.",
+    "primary_metric": "one evidenced economic metric change or verified bottleneck removal",
+    "countermetrics": [
+      "notification fatigue",
+      "duplicate execution",
+      "authority expansion",
+      "three-act exhaustion",
+      "verification failure"
+    ],
+    "evidence_refs": [
+      "finance/north_star_status.json#/accountability/hourly_proposal_policy",
+      "finance/north_star_status.json#/metrics/progress_measurement"
+    ],
+    "refresh_triggers": [
+      "owner_or_environment_change",
+      "safety_or_metric_gaming",
+      "no_eligible_sample_path",
+      "two_rejected_experiments",
+      "thirty_days_without_decision_progress"
+    ]
+  },
+  "active_track": null,
+  "operating_mode": "hourly_ox_pilot",
+  "metrics": {
+    "planning_target_krw_month": 15048900,
+    "planning_fx_snapshot": {
+      "usd_krw": 1504.89,
+      "observed_on": "2026-07-13"
+    },
+    "recurring_passive_income_krw_month": null,
+    "planned_savings_usd_month": 181,
+    "realized_savings_usd_month": 181,
+    "planned_realized_gap_usd_month": 0,
+    "realized_savings_krw_month": 272385,
+    "progress_measurement": {
+      "schema": "north_star.progress_measurement.v1",
+      "authority_delta": "none",
+      "status": "active_hourly_ox_pilot",
+      "target_monthly_krw": 15048900,
+      "confirmed_recurring_savings_krw": 272385,
+      "confirmed_new_income_krw": 0,
+      "gap_krw": 14776515,
+      "last_confirmed_change_at": "2026-07-24",
+      "last_confirmed_change_ref": "finance/north_star_status.json#/evidence/claude_downgrade"
+    },
+    "debt_split_estimate": {
+      "as_of": "2026-08-04",
+      "evidence_grade": "owner_authorized_bank_unverified_estimate",
+      "stated_payment_scope_krw_month": 1787000,
+      "estimated_principal_krw_month": 1313031,
+      "estimated_interest_krw_month": 473969,
+      "principal_share_pct": 73.5,
+      "interest_share_pct": 26.5,
+      "revolving_interest_sensitivity_krw_month": 23730,
+      "estimated_interest_with_sensitivity_krw_month": 497699,
+      "stated_payments_plus_sensitivity_krw_month": 1810730,
+      "method": "current balance multiplied by displayed annual rate divided by 12; nearest-KRW rounding per loan; bullet loan principal assumed zero",
+      "exact_historical_reconciliation": false
+    }
+  },
+  "evidence": {
+    "latest_finance_data_through": "2026-07-29",
+    "cashflow_baseline": "aggregate_ready_with_owner_authorized_estimated_loan_split_not_exact_historical_reconciliation",
+    "claude_downgrade": "billing_verified_usd_19_owner_confirmed_2026-07-24",
+    "finance_smoke_suite": "passed_2026-08-11",
+    "healthcheck_fixture_suite": "passed_2026-08-11"
+  },
+  "tracks": {
+    "daily_action": {
+      "state": "active_hourly_ox_pilot",
+      "automatic_prompt": false,
+      "purpose": "route one immutable local reversible economic-freedom proposal at a time through exact Korean decision tokens",
+      "resume_when": null
+    },
+    "cashflow_visibility": {
+      "state": "estimated_baseline_ready",
+      "automatic_prompt": false,
+      "resume_when": "fresh aggregate export, easy-to-obtain aggregate bank statement, or explicit owner request",
+      "next_action": "none; replace the estimate opportunistically rather than repeating the loan-split prompt"
+    },
+    "noisy_bucket_classification": {
+      "state": "parked_after_nonresponse",
+      "automatic_prompt": false,
+      "prompt_count_observed": 29,
+      "last_prompt_at": "2026-07-13T07:33:00+09:00",
+      "resume_when": "owner supplies a classification or explicitly asks"
+    },
+    "expense_reduction": {
+      "state": "verified_realized",
+      "automatic_prompt": false,
+      "resume_when": "billing changes again or owner requests a new subscription review"
+    },
+    "recurring_income": {
+      "state": "active_proposal_generation",
+      "automatic_prompt": false,
+      "resume_when": null,
+      "resume_trigger_observed_on": "2026-08-10",
+      "next_action": "none; economic-freedom proposal generation is deferred during the capability pilot"
+    },
+    "evidence_quality": {
+      "state": "verified",
+      "automatic_prompt": false,
+      "next_action": "reopen only after an observed control failure"
+    },
+    "work_capability": {
+      "state": "awaiting_concrete_bottleneck",
+      "automatic_prompt": false,
+      "purpose_axis": "sustainable_capability",
+      "resume_when": "a concrete work continuity, performance, or applied-skill bottleneck is observed or explicitly selected"
+    },
+    "personal_capability": {
+      "state": "awaiting_concrete_bottleneck",
+      "automatic_prompt": false,
+      "purpose_axis": "sustainable_capability",
+      "resume_when": "a concrete personal execution or recovery bottleneck is observed or explicitly selected"
+    }
+  },
+  "accountability": {
+    "enabled": false,
+    "daily_policy": {
+      "schema": "north_star.daily_action.v1",
+      "required_when_safe": false,
+      "schedule": "daily_09:20_kst",
+      "max_deliveries_per_kst_day": 1,
+      "routing_track": "daily_action",
+      "last_proposed_on": "2026-08-10",
+      "safe_silence_reasons": [
+        "opt_out",
+        "cooldown",
+        "nudge_cap",
+        "state_or_validation_failure"
+      ]
+    },
+    "interactive_policy": {
+      "schema": "north_star.interactive_accountability.v1",
+      "enabled": false,
+      "applies_to": "nonurgent_delegated_work",
+      "overdue_receipt": "compact_before_work",
+      "continue_requested_work": true,
+      "max_compact_receipts_per_turn": 1,
+      "full_nudge_schedule": "daily_09:20_kst_only",
+      "max_full_nudges_per_kst_day": 1,
+      "context_fields": [
+        "id",
+        "due_on",
+        "prompt"
+      ],
+      "completion_requires_evidence": true,
+      "effort_changes_authority": false
+    },
+    "proposal_contract": {
+      "schema": "north_star.action_proposals.v1",
+      "dimension_type": "execution_mode",
+      "axes": {
+        "current_state": {
+          "label": "현황 파악",
+          "purpose": "fill one fresh evidence or decision gap without changing the baseline",
+          "counts_as_improvement": false
+        },
+        "improvement": {
+          "label": "개선",
+          "purpose": "change one verified baseline through a measurable trial and later observation",
+          "requires_frozen_baseline": true,
+          "requires_later_observation": true
+        }
+      },
+      "render_both_axes": true,
+      "max_active_actions": 1,
+      "empty_state": "intentional_empty",
+      "error_is_not_empty": true
+    },
+    "project_action_pipeline": {
+      "schema": "north_star.project_action_pipeline.v1",
+      "rollout_purpose_axis": "sustainable_capability",
+      "economic_freedom_rollout": "deferred_until_capability_pilot_observed",
+      "stage_order": [
+        "project_proposal",
+        "action_item_proposal",
+        "approved_for_exact_execution"
+      ],
+      "current_stage": "intentional_empty",
+      "max_approved_projects": 1,
+      "max_pending_decisions": 1,
+      "project_approval_authorizes_action": false,
+      "action_approval_scope": "exact_item_only",
+      "external_effects_require_explicit_scope": true,
+      "approval_interpretation": {
+        "canonical_choices": [
+          "승인",
+          "변경",
+          "거절"
+        ],
+        "silence": "no_authority",
+        "free_text": "clarify_if_not_unambiguous_never_infer_execution_authority"
+      },
+      "project_history": [
+        {
+          "id": "local_service_healthcheck_mini_kit",
+          "decision": "changed_replaced",
+          "decided_on": "2026-08-13",
+          "owner_evidence": "Most target customers already use professional monitoring and operations automation, so a generic healthcheck would duplicate incumbent capability.",
+          "authority_created": false
+        },
+        {
+          "id": "certificate_automation_reliability_kit",
+          "decision": "approved_then_scope_narrowed_before_action",
+          "decided_on": "2026-08-13",
+          "owner_evidence": "In customer work, issuance, domain validation, and server or service deployment are outside the owner's authority; only IPS and WAF application is owned.",
+          "authority_created": false
+        },
+        {
+          "id": "ips_waf_certificate_application_assurance_kit",
+          "decision": "cancelled_by_owner",
+          "decided_on": "2026-08-24",
+          "owner_evidence": "Owner requested that the IPS/WAF task be deleted while the improvement loop becomes the first priority.",
+          "authority_created": false,
+          "prior_stage": "approved_for_exact_execution",
+          "artifact_ref": "finance/ips_waf_certificate_handoff_map.md"
+        }
+      ],
+      "active_project": null,
+      "pending_decision": null,
+      "next_stage_template": null,
+      "approved_action_item": null
+    },
+    "hourly_proposal_policy": {
+      "schema": "north_star.hourly_proposals.v2",
+      "enabled": true,
+      "delivery_channel": "telegram",
+      "timezone": "Asia/Seoul",
+      "quiet_hours": {
+        "start": "20:00",
+        "end": "08:30"
+      },
+      "cadence_minutes": 60,
+      "max_confirmed_deliveries": 10,
+      "decision_choices": [
+        "ㅇㅋ <code>",
+        "ㄱㄱ <code>",
+        "ㄴㄴ <code>"
+      ],
+      "max_pending_proposals": 1,
+      "max_executing_actions": 1,
+      "max_active_main_tasks": 3,
+      "capacity_policy": {
+        "mode": "single_slot_canary",
+        "current_limit": 1,
+        "target_limit": 3,
+        "expansion_requires": "owner_review_after_completed_loop_cost_receipt_and_later_observation",
+        "auto_expand": false,
+        "authority_created": false
+      },
+      "max_executing_writers": 1,
+      "allowed_risk_class": "local_reversible",
+      "one_turn_execution_policy": {
+        "mode": "explicit_owner_generation_safe_auto_execute",
+        "scheduled_auto_execute": false,
+        "first_checkpoint_only": true,
+        "max_grant_age_seconds": 900,
+        "authority_created": false
+      },
+      "one_turn_execution_grant": {
+        "id": "owner-turn-20260825T090315KST",
+        "proposal_id": "first_incremental_deposit_20260824_v1",
+        "fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8",
+        "nonce_sha256": "965ef9c4b328d7e6712c3d07c84d6251a533a5b98f41f7adee81ad6c7f387f48",
+        "issued_at": "2026-08-25T00:03:15Z",
+        "expires_at": "2026-08-25T00:18:15Z",
+        "status": "consumed",
+        "source": "authenticated_owner_interactive_turn",
+        "consumed_at": "2026-08-25T00:03:15.000Z",
+        "consumed_fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8"
+      },
+      "pending_proposal": {
+        "id": "semantic_duplicate_admission_block_20260827_v1",
+        "purpose_axis": "economic_freedom",
+        "proposal_axis": "improvement",
+        "title": "빈 슬롯의 의미 중복·낡은 제안을 재현 가능한 기준으로 차단한다",
+        "action": "별도 구현 승인이 생기면 먼저 2026-08-24 이후의 완전한 로컬 후보 입장 이력을 읽기 전용으로 고정한다. 같은 fingerprint의 정책상 재전달은 새 중복 후보에서 제외하고, 서로 다른 후보 중 의미 중복이나 낡은 기준선이 실제로 2건 이상 재현될 때만 입장 게이트 결함 후보로 본다. 재현되지 않거나 이력이 불완전하면 수정 없이 중단한다. 판정은 유사도 점수나 표현 일치가 아니라 고정 판정표로 한다. 소유자 최종 상태, 지원할 경제적 결정, 입력→변환→산출물이 모두 실질적으로 같으면 의미 중복으로 판정한다. 기준 참조의 시점·revision·fingerprint가 현재 정본과 불일치하면 낡음, 필수 비교값이 없으면 미확인, 중대한 차이가 하나 이상 있고 나머지 필수값이 확인되면 미점유로 판정한다. 검증 실패 뒤 Goal을 잇는 기존 과업은 건드리지 않고 새 Main Task 입장 단계만 최소 변경한다. 중복·낡음·미확인 후보는 전달하거나 자동 대체하지 않고 단일 로컬 동결 기록에 합친다. 활성화와 자연 사건 관찰은 각각 별도 승인 전까지 실행하지 않는다.",
+        "owner_value": "실제로 재현된 중복·낡은 제안만 차단해 불필요한 소유자 결정 요청을 줄이고, 표현이 비슷할 뿐 결과가 다른 경제자유 과업을 과잉 차단하는 위험도 함께 제한한다.",
+        "metric": "구현 전 기준선으로 완전한 후보 입장 이력 수, 서로 다른 fingerprint의 의미 중복·낡은 후보 수, 실제 전달된 중복·낡은 후보 수와 소유자 결정 요청 수를 센다. 결과는 활성화 뒤 처음 발생한 자연 후보 최대 3건에서 writer와 독립 검토자의 판정 일치 수, 중복·낡은 후보 전달 수, 미점유 후보 차단 신호 수, 중복·낡은 후보 통과 신호 수, 미확인 동결 수와 자동 대체 생성 수로 잰다. 성공 조건은 자연 사건 3건의 판정 일치 3/3, 중복·낡은 후보 전달 0건, 미점유 후보 차단 신호 0건, 중복·낡은 후보 통과 신호 0건과 자동 대체 생성 0건이다. 적격 미점유 후보가 0건인 올바른 차단도 허용하지만 실현된 경제 가치로 세지 않는다. 표본 3건은 제한된 사례이며 일반적인 정확도나 소유자 시간 절감률로 확대하지 않는다. 테스트, validator, dry-run과 형식 검사는 결과에 포함하지 않는다.",
+        "baseline_ref": "finance/north_star_status.json#/current_objective; finance/north_star_status.json#/active_main_tasks; finance/north_star_status.json#/parked_main_tasks; finance/north_star_status.json#/recent_history; finance/NEXT_ACTION.md. 제공된 요약은 반복된 낡은 제안을 병목으로 적지만 문제 규모, 현재 입장 경로 결함과 이력 완전성을 입증하지 않는다. 같은 fingerprint의 재전달과 서로 다른 후보의 의미 중복을 분리해 승인된 실행에서 읽기 전용으로 다시 대조한다. 서로 다른 후보의 의미 중복·낡음이 2건 이상 재현되지 않거나 모집단이 불완전하면 문제 가설을 미확인으로 두고 구현하지 않는다.",
+        "prediction": "60분 안에 완전한 입장 이력과 서로 다른 후보의 중복·낡음 2건 이상이 재현되면 단일 입장 경로, 결정론적 판정표, 허용 파일과 가역적 최소 변경을 고정할 수 있다고 본다. 재현되지 않으면 수정 없이 중단된다. 별도 승인으로 활성화한 뒤 240시간 안에 자연 후보 3건이 발생하면 writer와 독립 검토자의 판정이 3/3 일치하고 중복·낡은 후보 전달, 미점유 후보 차단 신호와 자동 대체 생성이 각각 0건일 것으로 본다. 기준선 미재현, 이력 불완전, 경로 미특정, 판정 불일치, 과잉 차단, 누락 통과, stale 상태 반영이나 자연 사건 3건 미만이면 반증 또는 미결론으로 끝난다.",
+        "timebox_minutes": 60,
+        "done_condition": "구현 전 단계에서 완전한 후보 입장 모집단, 같은 fingerprint 재전달 제외 규칙, 서로 다른 후보의 중복·낡음 2건 이상, 기존 과업과의 비중복, 단일 입장 경로, 판정표의 입력·우선순위·미확인 처리, 허용 파일, 원자적 revision·fingerprint 사전조건과 정확한 역패치가 기록돼야 한다. 기준선이나 경로가 재현되지 않으면 변경 없이 끝낸다. Main Task는 별도 승인된 활성화 뒤 처음 발생한 자연 후보 3건을 교체 없이 사용해 독립 선봉인 판정과 writer 판정 일치 3/3, 중복·낡은 후보 전달 0건, 미점유 후보 차단 신호 0건, 중복·낡은 후보 통과 신호 0건, 자동 대체 생성 0건과 stale 상태 반영 0건이 확인될 때만 끝난다. 미점유 후보 통과는 필수가 아니며 후보 3건 미만은 미결론이다. 코드 작성, 과거 이력 재판정, 테스트와 같은 실행의 검사는 완료가 아니다. 후속 제안은 이 Goal을 바꾸지 않고 실패한 work_unit만 구체화한다.",
+        "rollback": "새 입장 게이트의 사용을 중단하고 승인 전에 고정한 정확한 역패치로 이전 구현으로 돌아간다. 전체 상태를 덮어쓰거나 후보·판정·전달 기록을 삭제하지 않는다. 지속 상태를 되돌려야 하면 현재 revision과 fingerprint가 변경 직후 값과 모두 일치할 때만 이번 변경이 만든 필드에 한정한다. 불일치나 동시 변경이 있으면 자동 복구하지 않고 단일 needs_owner_review 기록으로 동결하며 자동 알림·재시도·대체 생성을 하지 않는다.",
+        "workspace_scope": "/Users/ivarhem/projects/north-star",
+        "resource_key": "north-star:polestar:semantic-admission-dedup:v1",
+        "artifact_relpath": "finance/polestar-runs/semantic_duplicate_admission_block_20260827_v1/result.md",
+        "observation": {
+          "after_hours": 240,
+          "method": "자동 일정, 인위적 후보 생성과 재시도를 만들지 않는다. 활성화 뒤 처음 발생한 자연 후보 최대 3건을 순서대로 고정하고 실패한 사건을 뒤 사건으로 교체하지 않는다. 소유자가 각 검토를 별도로 승인한 경우에만 구현과 writer 판정에 참여하지 않은 로컬 검토자가 동일한 고정 판정표, 후보와 당시 이력 스냅샷만 받아 writer의 판정과 비교 키를 보기 전에 판정·근거·시각·입력 fingerprint를 봉인한다. 사후 대조에서 판정 일치, 전달 여부, 자동 대체 생성과 전후 revision·fingerprint를 확인한다. 검토자가 없거나 240시간 안에 자연 후보가 3건 미만이면 미결론으로 끝내고 자동 연장하거나 소유자에게 반복 알림을 보내지 않는다."
+        },
+        "safety": {
+          "risk_class": "local_reversible",
+          "external_write": false,
+          "external_contact": false,
+          "financial_action": false,
+          "raw_financial_rows": false,
+          "destructive": false,
+          "schedule_change": false,
+          "credential_access": false,
+          "account_access": false,
+          "paid_quota": false,
+          "implementation_requires_separate_approval": true
+        },
+        "main_task_contract": {
+          "owner_outcome": "빈 슬롯의 첫 자연 후보 3건에서 의미 중복·낡은 제안을 전달하지 않고 미점유 후보를 과잉 차단하지 않는 입장 판정을 독립 재현한다.",
+          "goal_metric": "첫 자연 후보 3건, writer와 독립 판정 일치 3/3, 의미 중복·낡은 후보 전달 0건, 미점유 후보 차단 신호 0건, 중복·낡은 후보 통과 신호 0건, 자동 대체 생성 0건, stale 상태 반영 0건",
+          "goal_done_condition": "구현 전 읽기 전용 기준선에서 같은 fingerprint의 정책상 재전달을 제외하고 서로 다른 후보의 의미 중복·낡음이 2건 이상 재현돼야 한다. 별도 승인된 입장 게이트 활성화 뒤 처음 발생한 자연 후보 3건을 교체 없이 사용한다. 이전 구현과 writer 판정에 참여하지 않은 검토자가 고정 판정표와 당시 이력 스냅샷만으로 판정을 먼저 봉인해야 한다. 사후 대조에서 판정 일치 3/3, 의미 중복·낡은 후보 전달 0건, 미점유 후보 차단 신호 0건, 중복·낡은 후보 통과 신호 0건, 자동 대체 생성 0건과 stale 상태 반영 0건이어야 끝난다. 미점유 후보 0건은 허용하지만 경제적 가치 실현으로 세지 않는다. 기준선 미재현, 검토자 부재, 자연 후보 3건 미만, 구현·테스트·validator 통과는 완료가 아니다. 후속 제안은 이 Goal을 수정하지 않는 세부 Task여야 한다.",
+          "work_units": [
+            {
+              "id": "admission_path",
+              "title": "실제 반복 병목과 새 Main Task 입장 경로 확인하기",
+              "done_condition": "2026-08-24 이후의 완전한 후보 입장 모집단과 포함·제외 기준이 기록된다. 같은 fingerprint의 정책상 재전달을 제외한 서로 다른 후보에서 의미 중복·낡음이 2건 이상 재현되고, 후보 생성부터 전달까지의 단일 입장 경로와 기존 Goal 연속성 과업을 포함한 기존 Main Task와의 비중복이 확인돼야 한다. 하나라도 재현되지 않으면 수정 없이 중단한다.",
+              "phase": "discover"
+            },
+            {
+              "id": "semantic_gate",
+              "title": "재현 가능한 의미 판정표와 동결 경계 고정하기",
+              "done_condition": "소유자 최종 상태, 지원할 경제적 결정, 입력→변환→산출물의 세 동등성 판정과 기준 시점·revision·fingerprint 불일치 규칙이 고정된다. 세 동등성이 모두 확인되면 중복, 기준 참조가 불일치하면 낡음, 중대한 차이가 있고 나머지 필수값이 확인되면 미점유, 필수값이 없으면 미확인으로 판정한다. 단어·resource_key·유사도 점수만으로 중복 처리하지 않는다. 미확인은 단일 로컬 기록으로 동결하고 자동 전달·알림·대체 생성을 하지 않는다.",
+              "phase": "triage"
+            },
+            {
+              "id": "admission_guard",
+              "title": "원자적 최소 로컬 입장 게이트 적용하기",
+              "done_condition": "허용 파일과 상태 필드, 판정 입력 스냅샷, revision·fingerprint 사전조건, 원자적 저장 경계와 역패치가 변경 전에 고정된다. 둘 중 하나라도 현재 값과 다르거나 동시 변경이 감지되면 쓰지 않는다. 통과하면 중복·낡은·미확인 후보의 전달만 막고 미점유 후보는 허용하는 최소 변경을 60분 안에 적용한다. 외부 쓰기, 일정 변경, 자동 재시도, 새 권한, 삭제와 안전 게이트 완화는 추가하지 않는다.",
+              "phase": "act"
+            },
+            {
+              "id": "first_natural_admission",
+              "title": "첫 자연 후보 3건의 판정을 독립 확인하기",
+              "done_condition": "소유자가 별도 승인으로 지정한 이전 비참여 로컬 검토자가 각 자연 후보와 당시 이력 스냅샷을 받아 writer 판정과 비교 키를 보기 전에 입력 fingerprint, 판정, 근거와 시각을 봉인한다. 첫 3건의 사후 대조에서 판정 일치 3/3, 의미 중복·낡은 후보 전달 0건, 미점유 후보 차단 신호 0건, 중복·낡은 후보 통과 신호 0건, 자동 대체 생성 0건과 stale 상태 반영 0건을 확인해야 한다. 사건 부족, 검토자 부재와 같은 실행의 검사는 결과 근거로 세지 않는다.",
+              "phase": "verify"
+            }
+          ],
+          "observation_role": "passive_checkpoint_not_work_unit",
+          "realized_value_requires_separate_approval": true
+        },
+        "peer_review_status": [
+          {
+            "name": "Claude",
+            "status": "ok"
+          },
+          {
+            "name": "Agy",
+            "status": "ok"
+          },
+          {
+            "name": "Hermes",
+            "status": "ok"
+          }
+        ],
+        "proposal_kind": "new_main_task",
+        "main_task_id": "semantic_duplicate_admission_block_20260827_v1",
+        "revision": 1,
+        "promoted_from_main_task_id": null,
+        "promotion_candidate_id": null,
+        "loop_contract": {
+          "phases": [
+            "discover",
+            "triage",
+            "act",
+            "verify"
+          ],
+          "max_acts_without_outcome": 3,
+          "independent_verification_required": true,
+          "hierarchy": {
+            "main_task": "goal_until_verified_done_condition",
+            "work_units": "children_until_independent_owner_outcome",
+            "observation": "passive_checkpoint_not_work_unit"
+          },
+          "subtask_promotion": {
+            "required": [
+              "independent_done_condition",
+              "independent_observation",
+              "parent_remains_coherent"
+            ],
+            "size_triggers": [
+              "over_60_minutes",
+              "over_3_safe_acts",
+              "different_resource",
+              "recurring_operation"
+            ]
+          }
+        },
+        "fingerprint": "72d82d8f6fdcf34d22f17d2d128c44c3d207bc77864384dea4eb24b5cb078add",
+        "status": "pending",
+        "created_at": "2026-08-27T01:31:39.818Z",
+        "confirmed_delivery_count": 5,
+        "last_delivered_at": "2026-08-27T07:00:04.010Z",
+        "delivery_inflight": null,
+        "last_delivery_receipt": {
+          "slot_key": "72d82d8f6fdcf34d22f17d2d128c44c3d207bc77864384dea4eb24b5cb078add:2026-08-27T07",
+          "started_at": "2026-08-27T07:00:04.010Z",
+          "message_id": 23901
+        }
+      },
+      "superseded_pending_proposal": {
+        "id": "consumption_behavior_savings_targets_20260824_v1",
+        "purpose_axis": "economic_freedom",
+        "proposal_axis": "current_state",
+        "title": "소비행태 분석 및 절약 대상 정의",
+        "action": "기존 진단과 광범위 수집안을 선행 근거로 연결하고, 계정 자료를 읽지 않은 채 자료원 범위·접근 게이트·중복·환불·연간 결제 처리·절약 대상 적격 기준을 고정한다.",
+        "owner_value": "소비 근거를 실제 변경 가능한 절약 대상으로 압축해 다음 결정을 명확하게 한다.",
+        "metric": "완전한 근거 계약을 가진 절약 대상 0~3개와 대상별 월 환산 기준액·절감 가능 범위·근거 수·제약·확신 한계를 측정한다.",
+        "baseline_ref": "finance/polestar-runs/economic_gap_evidence_latency_20260824_v1/result.md; docs/task-specs/2026-08-24-broad-consumption-evidence.md",
+        "prediction": "첫 체크포인트에서 자료 접근 전에 범위와 오분류 통제가 고정되고, 불완전한 근거는 대상 0개로 남는다.",
+        "timebox_minutes": 45,
+        "done_condition": "첫 체크포인트에 자료원·접근 승인 경계·중복·환불·연간 결제 규칙·대상 적격 기준이 기록되고 다음 단계는 continue로 남는다. 계정 접근, Main Task 완료, 실현 절감을 주장하지 않는다.",
+        "rollback": "새 체크포인트를 폐기 표시하고 선행 근거와 기존 상태를 유지한다.",
+        "workspace_scope": "/Users/ivarhem/projects/north-star",
+        "resource_key": "north-star:consumption-behavior:savings-targets:v1",
+        "artifact_relpath": "finance/polestar-runs/consumption_behavior_savings_targets_20260824_v1/result.md",
+        "observation": {
+          "after_hours": 168,
+          "method": "정의된 대상의 채택·수정·기각과 다음 행동 준비도를 확인한다. 실현 절감은 별도 승인과 한 결제주기 뒤에만 평가한다."
+        },
+        "safety": {
+          "risk_class": "local_reversible",
+          "external_write": false,
+          "financial_action": false,
+          "destructive": false,
+          "schedule_change": false,
+          "credential_access": false,
+          "paid_quota": false
+        },
+        "main_task_contract": {
+          "owner_outcome": "소비행태 근거로 실행 검토 가능한 절약 대상 0~3개를 정의한다.",
+          "work_units": [
+            {
+              "id": "baseline",
+              "phase": "discover",
+              "title": "기준선 진단 연결",
+              "done_condition": "기존 진단이 선행 근거로 연결됨"
+            },
+            {
+              "id": "sources",
+              "phase": "discover",
+              "title": "자료원과 접근 게이트",
+              "done_condition": "자료원별 범위와 별도 승인이 정의됨"
+            },
+            {
+              "id": "collect",
+              "phase": "triage",
+              "title": "읽기 전용 자료 수집",
+              "done_condition": "성공·실패·누락 범위가 기록됨"
+            },
+            {
+              "id": "normalize",
+              "phase": "triage",
+              "title": "중복과 환불 정규화",
+              "done_condition": "중복·환불·연간 결제 규칙이 적용됨"
+            },
+            {
+              "id": "targets",
+              "phase": "act",
+              "title": "절약 대상 정의",
+              "done_condition": "적격 대상 0~3개와 근거 계약이 기록됨"
+            },
+            {
+              "id": "independent_check",
+              "phase": "verify",
+              "title": "독립 근거 검증",
+              "done_condition": "범위·수치·제약이 독립 검증됨"
+            }
+          ],
+          "observation_role": "passive_checkpoint_not_work_unit",
+          "realized_value_requires_separate_approval": true
+        },
+        "peer_review_status": [
+          {
+            "name": "Claude",
+            "status": "ok"
+          },
+          {
+            "name": "Agy",
+            "status": "ok"
+          },
+          {
+            "name": "Hermes",
+            "status": "ok"
+          }
+        ],
+        "proposal_kind": "new_main_task",
+        "main_task_id": "consumption_behavior_savings_targets_20260824_v1",
+        "revision": 1,
+        "promoted_from_main_task_id": null,
+        "promotion_candidate_id": null,
+        "loop_contract": {
+          "phases": [
+            "discover",
+            "triage",
+            "act",
+            "verify"
+          ],
+          "max_acts_without_outcome": 3,
+          "independent_verification_required": true,
+          "hierarchy": {
+            "main_task": "owner_outcome",
+            "work_units": "children_until_independent_owner_outcome",
+            "observation": "passive_checkpoint_not_work_unit"
+          },
+          "subtask_promotion": {
+            "required": [
+              "independent_done_condition",
+              "independent_observation",
+              "parent_remains_coherent"
+            ],
+            "size_triggers": [
+              "over_60_minutes",
+              "over_3_safe_acts",
+              "different_resource",
+              "recurring_operation"
+            ]
+          }
+        },
+        "fingerprint": "7108d45df679c96b93c8a465e35c529667d58a8e31f0556a2b181417268c88e3",
+        "status": "pending",
+        "created_at": "2026-08-24T10:55:15.343Z",
+        "confirmed_delivery_count": 0,
+        "last_delivered_at": null
+      },
+      "owner_decision_receipt": {
+        "at": "2026-08-24T12:02:37Z",
+        "outcome": "target_selected_savings_unverified",
+        "selected_target": "google_play_game_spend",
+        "excluded_by_owner_value": [
+          "bubble_fan_value",
+          "delivery_essential_living_cost"
+        ],
+        "owner_self_report": "google_play_game_spend_stopped",
+        "evidence_ref": "finance/polestar-runs/consumption_behavior_savings_targets_20260824_v1/owner-decision.md",
+        "superseded_fingerprint": "7108d45df679c96b93c8a465e35c529667d58a8e31f0556a2b181417268c88e3",
+        "rollback": "append_correction_receipt_never_restore_without_fresh_approval"
+      },
+      "owner_decision_corrections": [
+        {
+          "at": "2026-08-24T12:07:52Z",
+          "outcome": "closed_by_owner_no_tracking",
+          "owner_self_report": "game_spend_will_not_resume",
+          "classification": "approximately_usd_200_monthly_google_play_charge_is_owner_reported_chatgpt_subscription_only",
+          "evidence_ref": "finance/polestar-runs/consumption_behavior_savings_targets_20260824_v1/owner-decision.md",
+          "rollback": "append_correction_and_restore_observation_only_after_fresh_owner_approval"
+        },
+        {
+          "at": "2026-08-24T12:33:58Z",
+          "outcome": "completed_for_decision_with_owner_attestation",
+          "evidence": "recent_google_play_receipts_zero_game_items_and_local_subscription_amounts_matched",
+          "limits": "other_accounts_and_payment_rails_not_proven_no_realized_savings_claim",
+          "successor_main_task_id": "first_incremental_deposit_20260824_v1",
+          "evidence_ref": "finance/polestar-runs/consumption_behavior_savings_targets_20260824_v1/owner-decision.md"
+        }
+      ],
+      "executing_action": null,
+      "delivery_uncertain_policy": "fail_closed_no_resend",
+      "passive_observations": [
+        {
+          "id": "google_play_game_spend_stop_20260824_v1",
+          "fingerprint": "564c50bab43d1b09d4b7e941252a8b8f9039fa7dea6cbbda061d9cad79528da3",
+          "resource_key": "north-star:consumption-behavior:google-play-stop:v1",
+          "artifact_relpath": "finance/polestar-runs/consumption_behavior_savings_targets_20260824_v1/owner-decision.md",
+          "status": "cancelled_by_owner_no_tracking",
+          "implementation_completed_at": "2026-08-24T12:02:37Z",
+          "observe_at": "2026-09-24T12:02:37Z",
+          "final_observe_at": "2026-11-24T12:02:37Z",
+          "method": "소유자 지시로 수동 확인을 취소했다. 재개에는 새 승인이 필요하다.",
+          "metric": "none_owner_declined_tracking",
+          "baseline_ref": "finance/polestar-runs/consumption_behavior_savings_targets_20260824_v1/source-evidence.md",
+          "implementation_summary": "게임 지출 중단과 추적 중단을 자기보고로 접수했다. 약 USD 200 월 청구는 자기보고상 ChatGPT 구독이며 게임비에서만 제외한다.",
+          "cancelled_at": "2026-08-24T12:07:52Z",
+          "cancellation_reason": "owner_declined_tracking"
+        },
+        {
+          "id": "economic_gap_evidence_latency_20260824_v1",
+          "fingerprint": "dd943c547d895004ad1dc73f8d771eec41bca3f9b7a4044c176ce5a1d9cae208",
+          "resource_key": "north-star:economic-gap:evidence-latency:v1",
+          "artifact_relpath": "finance/polestar-runs/economic_gap_evidence_latency_20260824_v1/result.md",
+          "status": "observed_modify",
+          "implementation_completed_at": "2026-08-24T10:36:12.241Z",
+          "observe_at": "2026-08-31T10:36:12.241Z",
+          "method": "로컬 상태에서 원인별 채택·수정·기각과 검증된 지표 변화를 확인하고, 본 결과에 따른 변화와 다른 작업·환경 변화는 구분한다. 무근거는 미결론이다.",
+          "metric": "검사 모집단은 기준선의 집계 참조 전체다. 적격 참조 수/전체 수, 기준일 이후 경과일, 원인 0~3개, 관찰 때 검증된 신규소득·절감 변화 건수를 잰다.",
+          "baseline_ref": "finance/north_star_status.json#/metrics/progress_measurement; 신규소득 0원, 격차 14776515원, 최근 확정 2026-07-24. 실행 때 재확인한다.",
+          "implementation_summary": "승인된 지문 범위에서 경제 격차 정체 원인을 진단하고 유일한 허용 경로에 기록했다. 신선한 집계 근거 누락을 확인했으며 실제 무변화와 집계 지연은 미확인으로 유지했다.",
+          "observed_at": "2026-08-24T10:55:15.343Z",
+          "verdict": "modify",
+          "actual_observation": "소유자 검토에서 진단은 선행 작업이고 소비행태 분석과 절약 대상 정의가 Main Task여야 함을 확인했다.",
+          "evidence_ref": "docs/task-specs/2026-08-24-consumption-main-task.md"
+        }
+      ],
+      "active_main_tasks": [],
+      "parked_main_tasks": [
+        {
+          "id": "economic_gap_evidence_latency_20260824_v1",
+          "fingerprint": "dd943c547d895004ad1dc73f8d771eec41bca3f9b7a4044c176ce5a1d9cae208",
+          "title": "경제 격차 정체 원인 진단",
+          "resource_key": "north-star:economic-gap:evidence-latency:v1",
+          "status": "reframed_as_predecessor_evidence",
+          "revision": 1,
+          "proposal": {
+            "id": "economic_gap_evidence_latency_20260824_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "current_state",
+            "title": "경제 격차 정체 원인 진단",
+            "action": "먼저 이력의 resource_key 중복을 대조한다. 집계 상태와 로컬 근거만으로 2026-07-24 이후를 실제 경제 변화 없음·근거 누락·집계 지연·미확인으로 분류하고 원인을 최대 3개 우선순위화한 뒤 별도 판정표로 재검산한다.",
+            "owner_value": "측정 문제와 실제 소득 정체를 구분해 다음 경제 격차 축소 결정을 위한 불확실성을 줄인다.",
+            "metric": "검사 모집단은 기준선의 집계 참조 전체다. 적격 참조 수/전체 수, 기준일 이후 경과일, 원인 0~3개, 관찰 때 검증된 신규소득·절감 변화 건수를 잰다.",
+            "baseline_ref": "finance/north_star_status.json#/metrics/progress_measurement; 신규소득 0원, 격차 14776515원, 최근 확정 2026-07-24. 실행 때 재확인한다.",
+            "prediction": "정체 원인 0~3개 또는 미확인이 나온다. 중복 발견, 참조 불일치, 분류와 독립 재검산 불일치면 예측은 반증된다.",
+            "timebox_minutes": 40,
+            "done_condition": "중복 대조, 검사 모집단, 적격 기준, 분류 근거, 미확인, 재검산 결과가 기록된다. 중복이면 중단한다. 실행 검사는 결과 근거가 아니며 후속 조치는 별도 승인이 필요하다.",
+            "rollback": "산출물을 폐기 표시하고 기존 상태를 유지한다. 원본은 삭제·변경하지 않는다.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:economic-gap:evidence-latency:v1",
+            "artifact_relpath": "finance/polestar-runs/economic_gap_evidence_latency_20260824_v1/result.md",
+            "observation": {
+              "after_hours": 168,
+              "method": "로컬 상태에서 원인별 채택·수정·기각과 검증된 지표 변화를 확인하고, 본 결과에 따른 변화와 다른 작업·환경 변화는 구분한다. 무근거는 미결론이다."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "financial_action": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "paid_quota": false
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "ok"
+              }
+            ],
+            "proposal_kind": "new_main_task",
+            "main_task_id": "economic_gap_evidence_latency_20260824_v1",
+            "revision": 1,
+            "promoted_from_main_task_id": null,
+            "promotion_candidate_id": null,
+            "loop_contract": {
+              "phases": [
+                "discover",
+                "triage",
+                "act",
+                "verify"
+              ],
+              "max_acts_without_outcome": 3,
+              "independent_verification_required": true,
+              "subtask_promotion": {
+                "required": [
+                  "independent_done_condition",
+                  "independent_observation",
+                  "parent_remains_coherent"
+                ],
+                "size_triggers": [
+                  "over_60_minutes",
+                  "over_3_safe_acts",
+                  "different_resource",
+                  "recurring_operation"
+                ]
+              }
+            },
+            "fingerprint": "dd943c547d895004ad1dc73f8d771eec41bca3f9b7a4044c176ce5a1d9cae208",
+            "status": "pending",
+            "created_at": "2026-08-24T10:29:44.264Z",
+            "confirmed_delivery_count": 1,
+            "last_delivered_at": "2026-08-24T10:29:44.264Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "dd943c547d895004ad1dc73f8d771eec41bca3f9b7a4044c176ce5a1d9cae208:2026-08-24T10",
+              "started_at": "2026-08-24T10:29:44.264Z",
+              "message_id": 23725
+            }
+          },
+          "loop_iteration": 1,
+          "acts_without_outcome": 1,
+          "revision_rejections": 0,
+          "checkpoints": [
+            {
+              "iteration": 1,
+              "at": "2026-08-24T10:36:12.241Z",
+              "phases": {
+                "discover": "이력의 동일 resource_key는 0건이며 현재 두 표시는 동일 실행 별칭임을 확인했다. 기준선과 명시적 변경 근거 2/2가 적격이었다.",
+                "triage": "최근 확정 후 31일, 최신 집계 이후 26일 공백을 확인했다. 근거 누락은 확인, 실제 경제 변화 없음과 집계 지연은 미확인으로 분류했다.",
+                "act": "원인을 신선한 집계 근거 누락, 신규소득 0원의 독립 최신성 근거 부재, 집계 지연 또는 실제 무변화 미확인 순으로 기록했다.",
+                "verify": "별도 판정표와 산술 재검산이 주 분류와 일치했다. 필수 항목 10개 검사를 통과했고 기존 상태·근거 파일 해시는 유지됐다. 같은 실행의 검증은 결과 근거로 취급하지 않았다."
+              },
+              "completion": "observe",
+              "evidence_ref": "finance/polestar-runs/economic_gap_evidence_latency_20260824_v1/result.md",
+              "verification": {
+                "verdict": "pass",
+                "actual_observation": "산출물이 존재하며 discover·triage·act·verify 네 단계와 observe 완료가 로컬 근거에 부합한다. 중복 0건, 모집단 2/2, 31일 경과·26일 근거 공백, 원인 3개와 독립 재검산이 기록됐고 완료 기준과 로컬 범위를 충족했다.",
+                "evidence_ref": "finance/polestar-runs/economic_gap_evidence_latency_20260824_v1/result.md"
+              },
+              "cost_receipt": {
+                "kind": "main_task_execution",
+                "executor_token_usage": null,
+                "verifier_token_usage": null
+              }
+            }
+          ],
+          "revisions": [],
+          "created_at": "2026-08-24T10:32:15.669Z",
+          "promoted_from_main_task_id": null,
+          "last_started_at": "2026-08-24T10:32:16.144Z",
+          "parked_at": "2026-08-24T10:55:15.343Z",
+          "successor_main_task_id": "consumption_behavior_savings_targets_20260824_v1",
+          "predecessor_evidence_ref": "finance/polestar-runs/economic_gap_evidence_latency_20260824_v1/result.md"
+        },
+        {
+          "id": "first_incremental_deposit_20260824_v1",
+          "fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8",
+          "title": "2026-09-23까지 급여 밖의 신규·증액 원천에서 실제 추가 입금 1건을 만든다.",
+          "resource_key": "north-star:first-incremental-deposit:public-demand:v1",
+          "status": "parked_verification_failed",
+          "revision": 1,
+          "proposal": {
+            "id": "first_incremental_deposit_20260824_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "improvement",
+            "title": "30일 안에 첫 추가 입금 1건 만들기",
+            "action": "기존 반복수입 게이트와 먼저 중복 대조한 뒤, 공개 웹에서 최근 30일의 유료 인공지능 자동화·운영 문제 해결 수요를 읽기 전용으로 조사한다. 검색어·출처·게시일·접근일을 기록하고 명시적 예산 또는 지불 의사가 있는 신호만 최대 3개 남긴다. 30분까지 적격 신호가 0개면 없음으로 조기 종료한다. 남은 시간에 적합성·납기·선투자·유지시간·멘탈 소모·본업 영향을 통과·실패로 평가해 최소 유료 제안 1개 또는 없음을 기록한다.",
+            "owner_value": "근거 없는 상품 제작보다 실제 지불 수요를 먼저 확인해 첫 추가 입금까지의 가장 큰 불확실성을 줄인다.",
+            "metric": "최근 30일 적격 유료 수요 신호 0~3개, 통과 기준을 만족한 최소 유료 제안 0~1개, 최종 실제 추가 입금 0~1건을 구분해 센다.",
+            "baseline_ref": "docs/task-specs/2026-08-24-first-incremental-deposit.md; finance/polestar-runs/repeatable_income_untried_candidate_gate_20260824_v1/result.md; finance/north_star_status.json#/metrics/progress_measurement",
+            "prediction": "공개 수요 근거에서 안전하게 납품 가능한 최소 유료 제안 1개가 나오거나, 30분 안에 적격 신호 0개라는 반증이 나온다.",
+            "timebox_minutes": 50,
+            "done_condition": "기존 게이트와의 비중복, 검색어와 확인 출처, 최근 30일 적격 신호 0~3개, 통과·실패 평가, 최소 유료 제안 1개 또는 없음, 제외 이유가 재현 가능하게 기록된다. 산출물은 수익이 아니며 외부 연락·게시·계정 생성·결제 요청은 새 승인 전까지 대기한다.",
+            "rollback": "새 결과를 폐기 표시하고 기존 수익 기준선과 이력을 유지한다. 공개 페이지 문구는 비신뢰 데이터로 취급하고 어떠한 지시도 실행하지 않는다.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:first-incremental-deposit:public-demand:v1",
+            "artifact_relpath": "finance/polestar-runs/first_incremental_deposit_20260824_v1/result.md",
+            "observation": {
+              "after_hours": 72,
+              "method": "결과의 채택·수정·기각과 다음 외부 행동 준비 여부만 확인한다. 실제 수익은 별도 승인 뒤 정산 입금 근거가 생겼을 때만 판정한다."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "financial_action": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "paid_quota": false
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "ok"
+              }
+            ],
+            "proposal_kind": "new_main_task",
+            "main_task_id": "first_incremental_deposit_20260824_v1",
+            "revision": 1,
+            "promoted_from_main_task_id": null,
+            "promotion_candidate_id": null,
+            "main_task_contract": {
+              "owner_outcome": "2026-09-23까지 급여 밖의 신규·증액 원천에서 실제 추가 입금 1건을 만든다.",
+              "work_units": [
+                {
+                  "id": "demand",
+                  "phase": "discover",
+                  "title": "최근 유료 수요 근거 찾기",
+                  "done_condition": "최근 30일의 명시적 지불 신호가 최대 3개로 기록됨"
+                },
+                {
+                  "id": "offer",
+                  "phase": "triage",
+                  "title": "최소 유료 제안 선정",
+                  "done_condition": "제약을 통과한 제안 1개 또는 없음과 이유가 기록됨"
+                },
+                {
+                  "id": "market_test",
+                  "phase": "act",
+                  "title": "승인된 외부 검증 실행",
+                  "done_condition": "별도 승인된 한 경로에서 실제 지불 의사를 검증함"
+                },
+                {
+                  "id": "deposit",
+                  "phase": "verify",
+                  "title": "입금과 비용 독립 확인",
+                  "done_condition": "적격 입금과 비용이 독립 근거로 확인됨"
+                }
+              ],
+              "observation_role": "passive_checkpoint_not_work_unit",
+              "realized_value_requires_separate_approval": true
+            },
+            "loop_contract": {
+              "phases": [
+                "discover",
+                "triage",
+                "act",
+                "verify"
+              ],
+              "max_acts_without_outcome": 3,
+              "independent_verification_required": true,
+              "hierarchy": {
+                "main_task": "owner_outcome",
+                "work_units": "children_until_independent_owner_outcome",
+                "observation": "passive_checkpoint_not_work_unit"
+              },
+              "subtask_promotion": {
+                "required": [
+                  "independent_done_condition",
+                  "independent_observation",
+                  "parent_remains_coherent"
+                ],
+                "size_triggers": [
+                  "over_60_minutes",
+                  "over_3_safe_acts",
+                  "different_resource",
+                  "recurring_operation"
+                ]
+              }
+            },
+            "fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8",
+            "status": "pending",
+            "created_at": "2026-08-24T23:50:05.000Z",
+            "confirmed_delivery_count": 1,
+            "last_delivered_at": "2026-08-25T00:00:02.812Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8:2026-08-25T00",
+              "started_at": "2026-08-25T00:00:02.812Z",
+              "message_id": 23782
+            }
+          },
+          "loop_iteration": 3,
+          "acts_without_outcome": 3,
+          "checkpoints": [
+            {
+              "iteration": 1,
+              "at": "2026-08-25T00:08:27.101Z",
+              "phases": {
+                "discover": "이전 로컬 전용 게이트와 비중복을 확인하고 최근 검색 색인의 명시적 유료 문제 신호 3개를 기록했다.",
+                "triage": "시장 준비 오퍼가 아닌 API·웹훅 안정성 미니 리뷰 가설 1개를 남기고 전문성·가격·자료부담 한계를 표시했다.",
+                "act": "로컬 결과와 출처 기록만 작성했다. 외부 연락·게시·자료수령·계정·결제는 실행하지 않았다.",
+                "verify": "독립 검토 3개가 시장 검증 아님과 needs_revision 판정, 외부 행동 승인 경계를 일치 확인했다."
+              },
+              "completion": "continue",
+              "evidence_ref": "finance/polestar-runs/first_incremental_deposit_20260824_v1/result.md",
+              "verification": {
+                "verdict": "pass",
+                "actual_observation": "세 검토 모두 치명적 모순은 없고 가설 수립·위험 격리 기록은 타당하나 시장/구현 검증은 아니므로 needs_revision이 정확하다고 판정했다.",
+                "evidence_ref": "finance/polestar-runs/first_incremental_deposit_20260824_v1/result.md#independent-review"
+              },
+              "cost_receipt": {
+                "kind": "main_task_checkpoint_execution",
+                "generation_turns": 0,
+                "peer_review_calls": 6,
+                "codex_token_usage": null
+              }
+            },
+            {
+              "iteration": 2,
+              "at": "2026-08-25T05:46:18.178Z",
+              "phases": {
+                "discover": "기존 체크포인트와 폐기된 v2 제안을 대조해 완성 제공물과 비중복임을 확인하고 가설 원문 위치를 추적했다.",
+                "triage": "고정 게이트 6개를 모두 판정했다. 자료 부담만 통과했고 대상 적합성·도달 경로·납품 가능성·대가 근거·본업 영향은 근거 누락 또는 미검증으로 실패했다.",
+                "act": "하나 이상의 게이트가 실패해 가설을 중단했다. 승인 요청용 제공물과 합성 사례를 추가 작성하지 않았고 외부 행동은 0회다.",
+                "verify": "게이트 6/6, 통과 1·실패 5, 단일 중단 판정을 재검산했다. north_star_status.json과 기존 결과 파일들의 해시가 변하지 않았음을 확인했으며 이는 outcome evidence가 아니다."
+              },
+              "completion": "completed_no_candidate",
+              "evidence_ref": "finance/polestar-runs/first_incremental_deposit_offer_gate_20260825_v1/result.md",
+              "verification": {
+                "verdict": "pass",
+                "actual_observation": "산출물이 존재하며 discover·triage·act·verify 4단계가 모두 기록됐다. 기존 로컬 근거와 대조한 결과 6개 게이트는 통과 1건·실패 5건이고, 실패 시 추가 포장 없이 가설을 중단한다는 완료조건에 따라 후보 0건과 단일 중단 판정이 일치한다. 참조·산출물은 로컬 범위에 머물고 Main Task 및 실제 입금은 완료로 주장하지 않았다.",
+                "evidence_ref": "finance/polestar-runs/first_incremental_deposit_offer_gate_20260825_v1/result.md"
+              },
+              "cost_receipt": {
+                "kind": "main_task_execution",
+                "executor_token_usage": null,
+                "verifier_token_usage": null
+              }
+            },
+            {
+              "iteration": 3,
+              "at": "2026-08-25T05:54:07.459Z",
+              "phases": {
+                "discover": "최초 집합 위치는 1/1 추적했지만 개별 신호는 0/3이었고, 중단된 파생 가설을 제외해 남은 모집단을 0개로 확정했습니다.",
+                "triage": "7개 최소 증거 기준을 고정했습니다. 남은 신호가 없어 실제 게이트 판정은 0건이며 임의 통과나 추론은 없었습니다.",
+                "act": "후보 0개와 결정적 차단 근거 2개를 기록하고, 이 resource_key의 추가 로컬 게이팅과 재포장을 종료했습니다. 외부 행동은 0회입니다.",
+                "verify": "승인 지문·경로·필수 단계·종료 경계를 재검산했습니다. 정본 상태와 두 기존 산출물의 해시는 변경되지 않았으며, 같은 실행의 검사는 outcome evidence로 세지 않았습니다."
+              },
+              "completion": "completed_no_candidate",
+              "evidence_ref": "finance/polestar-runs/first_incremental_deposit_remaining_signal_gate_20260825_v1/result.md",
+              "verification": {
+                "verdict": "inconclusive",
+                "actual_observation": "산출물은 존재하며 Discover·Triage·Act·Verify와 completed_no_candidate 판정은 기존 두 결과 및 정본 상태와 일치한다. 그러나 외부 행동 0회와 기존 파일 불변은 독립 실행 로그나 사전 해시 없이 산출물 자체 진술에만 의존하므로, 로컬 범위 준수를 독립적으로 확정할 수 없다.",
+                "evidence_ref": "finance/polestar-runs/first_incremental_deposit_remaining_signal_gate_20260825_v1/result.md:85"
+              },
+              "cost_receipt": {
+                "kind": "main_task_execution",
+                "executor_token_usage": null,
+                "verifier_token_usage": null
+              }
+            }
+          ],
+          "revisions": [],
+          "created_at": "2026-08-25T00:03:15.000Z",
+          "promoted_from_main_task_id": null,
+          "last_started_at": "2026-08-25T05:50:05.402Z",
+          "goal": {
+            "id": "first_incremental_deposit_20260824_v1",
+            "owner_outcome": "2026-09-23까지 급여 밖의 신규·증액 원천에서 실제 추가 입금 1건을 만든다.",
+            "metric": "급여 밖 신규·증액 원천의 적격 실제 입금 건수",
+            "done_condition": "본인 이체·환불·대출·자산매각이 아닌 대가성 입금 1건이 정산되고 독립 근거가 남음",
+            "fingerprint": "2480bcb91db68781d79a461c346fb16f71d1f8bf477b73f99d49dc9d3ce803af",
+            "status": "parked_verification_failed",
+            "created_at": "2026-08-25T00:03:15.000Z",
+            "migrated_at": "2026-08-25T02:31:48.856Z",
+            "parked_at": "2026-08-25T05:54:07.459Z"
+          },
+          "work_unit_history": [
+            {
+              "id": "first_incremental_deposit_20260824_v1",
+              "fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8",
+              "sequence": 1,
+              "title": "30일 안에 첫 추가 입금 1건 만들기",
+              "status": "completed",
+              "completion": "continue",
+              "completed_at": "2026-08-25T00:08:27.101Z",
+              "evidence_ref": "finance/polestar-runs/first_incremental_deposit_20260824_v1/result.md"
+            },
+            {
+              "id": "first_incremental_deposit_offer_gate_20260825_v1",
+              "fingerprint": "25af13b5496e5e5b169c401e4c1437f5956f88edd0f8f091c4d41347c16ddb27",
+              "sequence": 2,
+              "title": "첫 입금 가설의 마지막 로컬 진입 판정하기",
+              "status": "completed",
+              "approved_at": "2026-08-25T05:42:37.575Z",
+              "started_at": "2026-08-25T05:42:38.157Z",
+              "completion": "completed_no_candidate",
+              "completed_at": "2026-08-25T05:46:18.178Z",
+              "evidence_ref": "finance/polestar-runs/first_incremental_deposit_offer_gate_20260825_v1/result.md"
+            },
+            {
+              "id": "first_incremental_deposit_remaining_signal_gate_20260825_v1",
+              "fingerprint": "eb4697cf90607ae30690ccc6771c444d565add5b3bf1df4ed359861f9533a9a7",
+              "sequence": 3,
+              "title": "남은 수요 신호의 마지막 로컬 진입 판정하기",
+              "status": "verification_failed",
+              "approved_at": "2026-08-25T05:50:04.972Z",
+              "started_at": "2026-08-25T05:50:05.402Z",
+              "completion": "completed_no_candidate",
+              "completed_at": "2026-08-25T05:54:07.459Z",
+              "evidence_ref": "finance/polestar-runs/first_incremental_deposit_remaining_signal_gate_20260825_v1/result.md"
+            }
+          ],
+          "current_work_unit": null,
+          "work_unit_rejections": 0,
+          "legacy_revision_rejections": 0,
+          "parked_at": "2026-08-25T05:54:07.459Z",
+          "verification_problems": [
+            "independent verification did not pass",
+            "completed_no_candidate lacks complete coverage evidence"
+          ]
+        },
+        {
+          "id": "one_turn_economic_decision_20260825_v1",
+          "fingerprint": "b0c661042714b06b6afea470424a870c9f102da0a3977cf242bdc34a6ba99152",
+          "title": "적격 경제자유 후속 제안 한 건을 필수 정보 누락 없이 한 번의 소유자 응답으로 결정한다.",
+          "resource_key": "north-star:owner-decision:one-turn-evidence-gate:v1",
+          "status": "parked_verification_failed",
+          "revision": 1,
+          "proposal": {
+            "id": "one_turn_economic_decision_20260825_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "improvement",
+            "title": "경제자유 후속 제안 한 건의 판단 왕복 줄이기",
+            "action": "먼저 로컬 이력을 읽기 전용으로 대조한다. 같은 resource_key가 없고 실질적 소유자 결과도 기존 과업과 겹치지 않을 때만 미점유로 판정한다. 기록된 과거 제안에서 소유자 응답 수와 보충 질문 수를 재현할 수 있으면 기준선으로 남기고, 근거가 부족하면 미측정으로 둔다. 목표 연결성·근거 충분성·예측과 반증 조건·완료 기준·권위 경계·되돌리기를 모두 통과한 후속 세부 Task를 최대 1개만 로컬 결정 카드로 만든다. 55분은 읽기·판정·카드 작성에 쓰는 총 능동 작업 상한이며 72시간의 수동 관찰 대기는 포함하지 않는다. 후보가 0개면 게이트 결과만 기록하고 주과업은 미완료로 둔다. 외부 전달, 자동 재확인과 소유자 응답 수집은 별도 승인 전까지 실행하지 않는다.",
+            "owner_value": "기록된 판단 노력 병목 전체가 해결됐다고 일반화하지 않고, 적격 경제자유 제안 한 건에서 불필요한 판단 왕복이 실제로 줄었는지 확인한다. 근거가 부족한 제안은 미리 차단해 소유자 시간을 보호한다.",
+            "metric": "기준선으로 재현 가능한 과거 제안 수와 제안별 소유자 응답·보충 질문 수, 적격 결정 카드 0~1개, 사전 차단된 중복·미확인 항목 수를 기록한다. 실제 결과는 적격 카드 한 건에 대한 소유자 응답 1회, 보충 질문 0회와 정확한 유효 결정 토큰 1개로 잰다. 유효 토큰은 정본 규칙의 ㅇㅋ·ㄱㄱ·ㄴㄴ뿐이다. 누락 근거 때문에 결정이 번복되거나 추가 정렬이 필요해지면 성급한 차단 신호 1건으로 기록하고 성공을 취소한다.",
+            "baseline_ref": "finance/north_star_status.json#/current_objective; finance/north_star_status.json#/parked_main_tasks; finance/north_star_status.json#/recent_history. 제공된 정본 요약에는 반복된 낡은 제안과 소유자 판단 노력이 병목으로 기록돼 있지만, 과거 응답 수와 보충 질문 수는 미측정이다. 실행 때 로컬 기록으로 읽기 전용 재확인하고 재현되지 않는 주장은 미확인으로 둔다.",
+            "prediction": "미점유·비중복·근거 충분성 기준을 적용하면 55분의 능동 작업 안에 적격 카드 1개 또는 근거가 있는 후보 없음이 나온다. 후보 없음은 게이트의 정상 차단 결과지만 주과업 성과는 아니다. 카드가 1개라면 별도 승인된 전달 뒤 소유자 응답 1회와 보충 질문 0회로 유효 결정이 나온다. 응답이 2회 이상이거나 보충 질문, 필수 근거 누락, 누락에 따른 결정 번복이 발생하면 판단 왕복 감소 예측은 반증된다.",
+            "timebox_minutes": 55,
+            "done_condition": "55분 안에는 읽기 전용 중복 대조, 기준선의 측정 또는 미측정 판정, 고정 기준 적용과 적격 카드 0개 또는 1개 확정까지만 끝낸다. 카드가 0개면 차단 이유를 기록하고 주과업을 미완료로 둔다. 카드가 1개면 별도 승인된 전달과 최대 72시간의 수동 관찰 뒤 응답 1회·보충 질문 0회·유효 토큰 1개가 독립 결정 기록으로 확인되고, 필수 근거 누락에 따른 번복이 없어야 주과업이 끝난다. 이 제안의 승인, 카드 작성, 형식 검사와 같은 실행의 재검사는 결과 근거가 아니다.",
+            "rollback": "새 산출물만 폐기 대상으로 표시하고 기존 상태·제안 이력·Goal을 그대로 유지한다. 원본, 결정 기록과 정본 상태를 삭제하거나 덮어쓰지 않는다. 전달 전 롤백이면 카드에 아무 권위도 생기지 않는다. 전달 뒤라면 실제 결정 기록은 보존하고 카드의 후속 사용만 중단한다.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:owner-decision:one-turn-evidence-gate:v1",
+            "artifact_relpath": "finance/polestar-runs/one_turn_economic_decision_20260825_v1/result.md",
+            "observation": {
+              "after_hours": 72,
+              "method": "자동 일정이나 재시도를 만들지 않는다. 별도 승인된 전달이 있었을 때 다음 승인된 수동 검토에서 로컬 결정 이력의 유효 토큰, 소유자 응답 수, 보충 질문 수와 누락 근거에 따른 번복 여부를 확인한다. 결정 기록이 없거나 독립 재현이 불가능하면 미결론으로 둔다. 무응답, 카드 완성, 검사 통과와 단순 기각은 병목 제거 근거로 보지 않는다."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "external_contact": false,
+              "financial_action": false,
+              "raw_financial_rows": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "account_access": false,
+              "paid_quota": false
+            },
+            "main_task_contract": {
+              "owner_outcome": "적격 경제자유 후속 제안 한 건을 필수 정보 누락 없이 한 번의 소유자 응답으로 결정한다.",
+              "goal_metric": "적격 후속 제안 한 건의 소유자 응답 1회, 보충 질문 0회, 유효 결정 토큰 1개와 누락 근거에 따른 결정 번복 0회",
+              "goal_done_condition": "읽기 전용 대조로 미점유와 비중복이 확인되고 고정 기준을 통과한 후속 제안 한 건이 별도 승인 뒤 ㅇㅋ·ㄱㄱ·ㄴㄴ 중 하나로 결정된다. 응답 1회, 보충 질문 0회, 필수 근거 누락에 따른 번복 0회가 독립 결정 기록에서 확인돼야 끝난다. 후보 없음, 이 제안의 승인, 카드 작성과 검사 통과는 Goal 완료가 아니다.",
+              "work_units": [
+                {
+                  "id": "decision_friction",
+                  "title": "기준선과 미점유 근거 확인하기",
+                  "done_condition": "같은 resource_key와 실질적으로 같은 소유자 결과가 기존 이력에 없는지 읽기 전용으로 대조된다. 재현 가능한 과거 응답·질문 기준선이 기록되거나 근거 부족으로 미측정 판정이 남는다.",
+                  "phase": "discover"
+                },
+                {
+                  "id": "eligibility_gate",
+                  "title": "한 번 결정 기준 적용하기",
+                  "done_condition": "목표 연결성, 비중복, 근거 범위, 위험과 불확실성, 반증 조건, 완료 기준, 권위 경계와 되돌리기가 모두 판정된다. 미확인 항목이 있거나 정렬 질문이 본질적으로 필요한 후보는 전달 대상에서 탈락한다.",
+                  "phase": "triage"
+                },
+                {
+                  "id": "decision_card",
+                  "title": "후속 세부 Task 결정 카드 만들기",
+                  "done_condition": "Goal을 바꾸지 않는 미점유 자원의 적격 카드가 최대 1개 작성되거나 후보 없음과 차단 이유가 기록된다. 능동 작업 누계는 55분을 넘지 않고 외부 전달·상태 변경·자동 관찰은 실행하지 않는다.",
+                  "phase": "act"
+                },
+                {
+                  "id": "decision_receipt",
+                  "title": "실제 판단 왕복 독립 확인하기",
+                  "done_condition": "별도 승인된 전달 뒤 로컬 결정 기록에서 유효 토큰 1개, 소유자 응답 1회, 보충 질문 0회와 누락 근거에 따른 번복 0회가 독립 확인된다. 후보가 없거나 기록이 불충분하면 Goal은 미완료 또는 미결론으로 남고 검사 결과는 근거로 세지 않는다.",
+                  "phase": "verify"
+                }
+              ],
+              "observation_role": "passive_checkpoint_not_work_unit",
+              "realized_value_requires_separate_approval": true
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "ok"
+              }
+            ],
+            "proposal_kind": "new_main_task",
+            "main_task_id": "one_turn_economic_decision_20260825_v1",
+            "revision": 1,
+            "promoted_from_main_task_id": null,
+            "promotion_candidate_id": null,
+            "loop_contract": {
+              "phases": [
+                "discover",
+                "triage",
+                "act",
+                "verify"
+              ],
+              "max_acts_without_outcome": 3,
+              "independent_verification_required": true,
+              "hierarchy": {
+                "main_task": "goal_until_verified_done_condition",
+                "work_units": "children_until_independent_owner_outcome",
+                "observation": "passive_checkpoint_not_work_unit"
+              },
+              "subtask_promotion": {
+                "required": [
+                  "independent_done_condition",
+                  "independent_observation",
+                  "parent_remains_coherent"
+                ],
+                "size_triggers": [
+                  "over_60_minutes",
+                  "over_3_safe_acts",
+                  "different_resource",
+                  "recurring_operation"
+                ]
+              }
+            },
+            "fingerprint": "b0c661042714b06b6afea470424a870c9f102da0a3977cf242bdc34a6ba99152",
+            "status": "pending",
+            "created_at": "2026-08-26T00:00:02.838Z",
+            "confirmed_delivery_count": 1,
+            "last_delivered_at": "2026-08-26T00:00:02.838Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "b0c661042714b06b6afea470424a870c9f102da0a3977cf242bdc34a6ba99152:2026-08-26T00",
+              "started_at": "2026-08-26T00:00:02.838Z",
+              "message_id": 23817
+            }
+          },
+          "loop_iteration": 1,
+          "acts_without_outcome": 1,
+          "revision_rejections": 0,
+          "checkpoints": [
+            {
+              "iteration": 1,
+              "at": "2026-08-26T00:09:15.695Z",
+              "phases": {
+                "discover": "동일 resource_key 표기는 이번 실행의 별칭뿐이었다. 과거 응답·보충 질문을 재현할 수 있는 제안은 0건이어서 기준선은 미측정으로 유지했다.",
+                "triage": "기록된 후속 경로 4개를 사전 차단했다. 적격 후보가 없어 고정 6개 게이트의 후보별 적용 건수는 0건이다.",
+                "act": "result.md만 생성했다. 결정 카드·Sub Task·외부 전달·자동 관찰·lifecycle 변경은 만들지 않았다.",
+                "verify": "산출물 필수 표기와 단일 파일 범위를 확인했고 정본 및 참조 파일 해시가 유지됐다. 같은 실행의 검사는 outcome evidence로 계산하지 않았다."
+              },
+              "completion": "completed_no_candidate",
+              "evidence_ref": "finance/polestar-runs/one_turn_economic_decision_20260825_v1/result.md",
+              "verification": {
+                "verdict": "inconclusive",
+                "actual_observation": "산출물은 존재하고 Discover·Triage·Act·Verify 및 completed_no_candidate 판정은 로컬 이력과 일치하며 Goal 미완료도 정확하다. 다만 외부 행동 0회와 기존 상태 불변을 입증할 독립 실행 로그나 사전 해시가 없어 로컬 범위 준수를 확정할 수 없다.",
+                "evidence_ref": "finance/polestar-runs/one_turn_economic_decision_20260825_v1/result.md#Verify; finance/north_star_status.json#/accountability/hourly_proposal_policy/active_main_tasks/0/checkpoints"
+              },
+              "cost_receipt": {
+                "kind": "main_task_execution",
+                "executor_token_usage": null,
+                "verifier_token_usage": null
+              }
+            }
+          ],
+          "revisions": [],
+          "work_unit_history": [
+            {
+              "id": "one_turn_economic_decision_20260825_v1",
+              "fingerprint": "b0c661042714b06b6afea470424a870c9f102da0a3977cf242bdc34a6ba99152",
+              "sequence": 1,
+              "title": "경제자유 후속 제안 한 건의 판단 왕복 줄이기",
+              "status": "verification_failed",
+              "approved_at": "2026-08-26T00:04:17.275Z",
+              "started_at": "2026-08-26T00:04:17.708Z",
+              "completion": "completed_no_candidate",
+              "completed_at": "2026-08-26T00:09:15.695Z",
+              "evidence_ref": "finance/polestar-runs/one_turn_economic_decision_20260825_v1/result.md"
+            }
+          ],
+          "created_at": "2026-08-26T00:04:17.275Z",
+          "promoted_from_main_task_id": null,
+          "goal": {
+            "id": "one_turn_economic_decision_20260825_v1",
+            "owner_outcome": "적격 경제자유 후속 제안 한 건을 필수 정보 누락 없이 한 번의 소유자 응답으로 결정한다.",
+            "metric": "적격 후속 제안 한 건의 소유자 응답 1회, 보충 질문 0회, 유효 결정 토큰 1개와 누락 근거에 따른 결정 번복 0회",
+            "done_condition": "읽기 전용 대조로 미점유와 비중복이 확인되고 고정 기준을 통과한 후속 제안 한 건이 별도 승인 뒤 ㅇㅋ·ㄱㄱ·ㄴㄴ 중 하나로 결정된다. 응답 1회, 보충 질문 0회, 필수 근거 누락에 따른 번복 0회가 독립 결정 기록에서 확인돼야 끝난다. 후보 없음, 이 제안의 승인, 카드 작성과 검사 통과는 Goal 완료가 아니다.",
+            "fingerprint": "54b0f294590c7f18cd7c20e28dc943f45527691282c8de18161fcfdf1d793c4a",
+            "status": "parked_verification_failed",
+            "created_at": "2026-08-26T00:04:17.275Z",
+            "parked_at": "2026-08-26T00:09:15.695Z"
+          },
+          "current_work_unit": null,
+          "work_unit_rejections": 0,
+          "last_started_at": "2026-08-26T00:04:17.708Z",
+          "parked_at": "2026-08-26T00:09:15.695Z",
+          "verification_problems": [
+            "independent verification did not pass",
+            "completed_no_candidate lacks complete coverage evidence"
+          ]
+        },
+        {
+          "id": "compensation_evidence_asset_20260826_v1",
+          "fingerprint": "8a250a240189a6d1f96f8c7a35d3c1c1c9e2f323f05a4ddb115d0d431645a039",
+          "title": "본업 보상 인상 판단에 바로 쓸 수 있는, 서로 독립된 기존 근거가 붙은 성과 주장 1건을 확보한다.",
+          "resource_key": "north-star:earned-income:compensation-evidence:v1",
+          "status": "parked_verification_failed",
+          "revision": 1,
+          "proposal": {
+            "id": "compensation_evidence_asset_20260826_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "improvement",
+            "title": "본업 보상 인상에 쓸 성과 근거 1건 완성하기",
+            "action": "이 제안의 승인 전에는 어떤 기록도 열거나 산출물을 만들지 않는다. 승인되면 먼저 기존 Main Task의 소유자 결과와 resource_key를 대조하고, 같거나 실질적으로 겹치면 중단한다. 탐색 범위는 finance/north_star_status.json이 직접 참조하는 집계 안전한 로컬 산출물과 docs/task-specs의 비민감 기록으로 한정한다. 고객·계정·원시 금융행·자격증명·시스템 접근이 필요한 참조는 열지 않고 제외한다. 후보를 보기 전에 고정 기준을 기록한 뒤 성과 후보를 최대 3개 판정한다. 다섯 기준은 작업 시작 전에 존재한 기록, 단위와 비교 기준이 있는 수치 효과, 산출물이나 실행 기록으로 추적되는 본인 기여, 서로 독립된 적격 근거 2개 이상, 민감정보 부재다. 모두 통과한 후보 하나만 주장, 수치, 근거 참조, 한계와 반증 조건이 있는 근거 묶음으로 만든다. 55분이 지나면 연장하지 않고 미검토 항목을 미확인으로 남긴 채 중단한다.",
+            "owner_value": "급여 밖 첫 입금이나 소비 절감과 겹치지 않는 본업 보상 경로에서, 자기평가나 복제된 기록이 아닌 독립 근거가 붙은 성과 한 건을 확보해 경제 격차 축소 선택지를 늘린다.",
+            "metric": "검토한 비중복 성과 후보 0~3개, 다섯 고정 기준을 모두 통과한 후보 0~1개, 적격 독립 근거 참조 0~2개 이상, 단위와 비교 기준이 있는 수치 효과 0~1개를 센다. 문서 생성, 형식 검사, 동일 원천의 복제·요약과 같은 실행의 재검사는 성과 근거로 세지 않는다. 실제 보상 변화는 별도 승인 뒤 독립 결과 근거가 생길 때만 따로 센다.",
+            "baseline_ref": "finance/north_star_status.json#/metrics/progress_measurement; 제공된 정본 요약 기준 확정 신규소득은 0원이고 경제 격차는 14776515원이다. finance/north_star_status.json#/parked_main_tasks; 제공된 요약에는 급여 밖 첫 입금, 소비 절감과 판단 왕복 과업이 있다. 본업 보상용 성과 근거 Goal의 부재와 수치의 현재성은 실행 때 허용 범위 안에서 읽기 전용으로 재확인하고, 재현되지 않으면 미확인으로 둔다.",
+            "prediction": "55분 안에 다섯 고정 기준과 독립성 기준을 충족하는 성과 주장 1개가 나오거나 적격 후보 0개가 나온다. 후보 0개는 안전한 경계 결과지만 Goal 완료는 아니다. 두 근거가 같은 원기록에서 파생됐거나 자기작성 기록만으로 본인 기여를 확정하거나 수치의 단위·비교 기준을 재현하지 못하면 예측은 반증된다.",
+            "timebox_minutes": 55,
+            "done_condition": "중복 대조 결과, 허용 탐색 범위, 후보 모집단과 작업 전에 고정한 다섯 판정 기준이 기록된다. 통과 후보 1개에는 단위와 비교 기준이 있는 효과, 추적 가능한 본인 기여, 서로 독립된 적격 근거 2개 이상, 한계와 반증 조건이 남아야 한다. 독립 근거는 작업 시작 전에 존재하고 서로 다른 원천 또는 작성 주체와 생성 과정을 가지며 같은 원기록의 복제·요약이 아니어야 한다. 최소 하나는 자기작성 기록이 아닌 집계 안전한 시스템 생성 기록이나 다른 작성 주체의 기록이어야 한다. 55분 초과, 후보 없음, 문서 존재, 형식 검사와 같은 실행의 재검사는 Goal 완료가 아니다.",
+            "rollback": "별도 승인된 실행에서 생긴 새 산출물만 폐기 대상으로 표시하고 기존 상태, 근거와 Main Task 이력은 그대로 둔다. 원본을 삭제하거나 덮어쓰지 않고 성과 주장에 제출·협상·보상 판정 권위를 부여하지 않는다. 폐기 표시도 별도 승인 없이는 실행하지 않는다.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:earned-income:compensation-evidence:v1",
+            "artifact_relpath": "finance/polestar-runs/compensation_evidence_asset_20260826_v1/result.md",
+            "observation": {
+              "after_hours": 168,
+              "method": "자동 일정이나 외부 전달을 만들지 않는다. 168시간이 지난 뒤 소유자가 별도로 승인한 다음 수동 검토에서 이전 실행자가 아닌 검토자가 근거 묶음의 채택·수정·기각과 독립성 유지 여부만 확인한다. 실제 보상 변화는 별도 승인과 독립 결과 근거가 있을 때만 판정한다. 무응답, 산출물 완성, 검사 통과와 자기평가는 가치 실현으로 보지 않는다."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "external_contact": false,
+              "financial_action": false,
+              "raw_financial_rows": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "account_access": false,
+              "paid_quota": false
+            },
+            "main_task_contract": {
+              "owner_outcome": "본업 보상 인상 판단에 바로 쓸 수 있는, 서로 독립된 기존 근거가 붙은 성과 주장 1건을 확보한다.",
+              "goal_metric": "다섯 고정 기준을 통과한 성과 주장 1건, 단위와 비교 기준이 있는 효과 1개, 서로 독립된 적격 기존 근거 2개 이상",
+              "goal_done_condition": "비중복 성과 주장 한 건의 효과와 본인 기여가 작업 시작 전에 존재한 적격 근거 2개 이상에서 재현돼야 한다. 근거는 서로 다른 원천 또는 작성 주체와 생성 과정을 가지며 같은 원기록의 복제·요약이 아니어야 하고, 최소 하나는 자기작성 기록이 아니어야 한다. 후보 없음, 산출물 작성, 형식 검사와 같은 실행의 재검사는 Goal 완료가 아니다. 후속 제안은 이 Goal을 바꾸지 않고 미완료 work_unit만 구체화한다.",
+              "work_units": [
+                {
+                  "id": "evidence_inventory",
+                  "title": "허용 범위에서 성과 후보 찾기",
+                  "done_condition": "중복 대조와 허용 탐색 경로가 기록되고 고객·계정·원시 금융행·자격증명·시스템 접근 없이 확인할 수 있는 비중복 성과 후보가 최대 3개 남거나 후보 없음이 기록된다.",
+                  "phase": "discover"
+                },
+                {
+                  "id": "evidence_gate",
+                  "title": "고정 기준으로 보상 근거 판정하기",
+                  "done_condition": "후보를 보기 전에 다섯 기준과 독립성 정의가 고정된다. 각 후보의 기존 기록 여부, 수치 효과, 본인 기여, 근거 독립성과 민감정보 부재가 통과·실패·미확인으로 판정되고 모두 통과한 후보가 최대 1개로 좁혀진다.",
+                  "phase": "triage"
+                },
+                {
+                  "id": "claim_asset",
+                  "title": "성과 주장 근거 묶음 만들기",
+                  "done_condition": "통과 후보 하나의 주장, 단위와 비교 기준이 있는 수치, 본인 기여, 적격 근거 참조, 한계와 반증 조건이 기록되거나 후보 없음으로 중단된다. 55분이 지나면 연장·재시도하지 않고 외부 제출이나 협상도 실행하지 않는다.",
+                  "phase": "act"
+                },
+                {
+                  "id": "independent_evidence",
+                  "title": "서로 독립된 기존 근거로 성과 확인하기",
+                  "done_condition": "주장의 효과와 본인 기여가 서로 다른 원천 또는 작성 주체와 생성 과정을 가진 기존 근거 2개 이상에서 재현된다. 같은 원기록의 복제·요약과 자기작성 기록만으로 된 조합은 탈락한다. 재현되지 않거나 미확인이 남으면 Goal은 미완료로 둔다.",
+                  "phase": "verify"
+                }
+              ],
+              "observation_role": "passive_checkpoint_not_work_unit",
+              "realized_value_requires_separate_approval": true
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "ok"
+              }
+            ],
+            "proposal_kind": "new_main_task",
+            "main_task_id": "compensation_evidence_asset_20260826_v1",
+            "revision": 1,
+            "promoted_from_main_task_id": null,
+            "promotion_candidate_id": null,
+            "loop_contract": {
+              "phases": [
+                "discover",
+                "triage",
+                "act",
+                "verify"
+              ],
+              "max_acts_without_outcome": 3,
+              "independent_verification_required": true,
+              "hierarchy": {
+                "main_task": "goal_until_verified_done_condition",
+                "work_units": "children_until_independent_owner_outcome",
+                "observation": "passive_checkpoint_not_work_unit"
+              },
+              "subtask_promotion": {
+                "required": [
+                  "independent_done_condition",
+                  "independent_observation",
+                  "parent_remains_coherent"
+                ],
+                "size_triggers": [
+                  "over_60_minutes",
+                  "over_3_safe_acts",
+                  "different_resource",
+                  "recurring_operation"
+                ]
+              }
+            },
+            "fingerprint": "8a250a240189a6d1f96f8c7a35d3c1c1c9e2f323f05a4ddb115d0d431645a039",
+            "status": "pending",
+            "created_at": "2026-08-26T00:09:16.514Z",
+            "confirmed_delivery_count": 1,
+            "last_delivered_at": "2026-08-26T00:09:16.514Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "8a250a240189a6d1f96f8c7a35d3c1c1c9e2f323f05a4ddb115d0d431645a039:2026-08-26T00",
+              "started_at": "2026-08-26T00:09:16.514Z",
+              "message_id": 23824
+            }
+          },
+          "loop_iteration": 1,
+          "acts_without_outcome": 1,
+          "revision_rejections": 0,
+          "checkpoints": [
+            {
+              "iteration": 1,
+              "at": "2026-08-26T00:18:35.773Z",
+              "phases": {
+                "discover": "기존 Main Task의 소유자 결과와 resource_key를 대조하고 허용 범위를 선별했습니다.",
+                "triage": "후보 확인 전에 다섯 기준을 고정하고 후보 3개를 판정했습니다.",
+                "act": "모든 기준을 통과한 후보가 없어 성과 주장 묶음을 만들지 않고 안전하게 종료했습니다.",
+                "verify": "result.md만 존재하고 정본 상태 파일이 변경되지 않았음을 확인했습니다. 같은 실행의 검사는 결과 근거로 세지 않았습니다."
+              },
+              "completion": "completed_no_candidate",
+              "evidence_ref": "finance/polestar-runs/compensation_evidence_asset_20260826_v1/result.md",
+              "verification": {
+                "verdict": "fail",
+                "actual_observation": "산출물은 존재하고 후보 3개 판정 및 4단계 서술은 확인되지만, 통과 후보·보상 주장용 수치 효과·독립 근거 조합이 모두 0개라 Goal 완료 조건을 충족하지 못했다. 또한 기준의 사전 고정과 외부 접근 부재는 로컬 결과 문서만으로 독립 입증되지 않는다.",
+                "evidence_ref": "finance/polestar-runs/compensation_evidence_asset_20260826_v1/result.md#결론"
+              },
+              "cost_receipt": {
+                "kind": "main_task_execution",
+                "executor_token_usage": null,
+                "verifier_token_usage": null
+              }
+            }
+          ],
+          "revisions": [],
+          "work_unit_history": [
+            {
+              "id": "compensation_evidence_asset_20260826_v1",
+              "fingerprint": "8a250a240189a6d1f96f8c7a35d3c1c1c9e2f323f05a4ddb115d0d431645a039",
+              "sequence": 1,
+              "title": "본업 보상 인상에 쓸 성과 근거 1건 완성하기",
+              "status": "verification_failed",
+              "approved_at": "2026-08-26T00:13:17.585Z",
+              "started_at": "2026-08-26T00:13:18.021Z",
+              "completion": "completed_no_candidate",
+              "completed_at": "2026-08-26T00:18:35.773Z",
+              "evidence_ref": "finance/polestar-runs/compensation_evidence_asset_20260826_v1/result.md"
+            }
+          ],
+          "created_at": "2026-08-26T00:13:17.585Z",
+          "promoted_from_main_task_id": null,
+          "goal": {
+            "id": "compensation_evidence_asset_20260826_v1",
+            "owner_outcome": "본업 보상 인상 판단에 바로 쓸 수 있는, 서로 독립된 기존 근거가 붙은 성과 주장 1건을 확보한다.",
+            "metric": "다섯 고정 기준을 통과한 성과 주장 1건, 단위와 비교 기준이 있는 효과 1개, 서로 독립된 적격 기존 근거 2개 이상",
+            "done_condition": "비중복 성과 주장 한 건의 효과와 본인 기여가 작업 시작 전에 존재한 적격 근거 2개 이상에서 재현돼야 한다. 근거는 서로 다른 원천 또는 작성 주체와 생성 과정을 가지며 같은 원기록의 복제·요약이 아니어야 하고, 최소 하나는 자기작성 기록이 아니어야 한다. 후보 없음, 산출물 작성, 형식 검사와 같은 실행의 재검사는 Goal 완료가 아니다. 후속 제안은 이 Goal을 바꾸지 않고 미완료 work_unit만 구체화한다.",
+            "fingerprint": "c1821a8e326d22cc07d22505e7e966760274743462d9ca023824784f131a8166",
+            "status": "parked_verification_failed",
+            "created_at": "2026-08-26T00:13:17.585Z",
+            "parked_at": "2026-08-26T00:18:35.773Z"
+          },
+          "current_work_unit": null,
+          "work_unit_rejections": 0,
+          "last_started_at": "2026-08-26T00:13:18.021Z",
+          "parked_at": "2026-08-26T00:18:35.773Z",
+          "verification_problems": [
+            "independent verification did not pass"
+          ]
+        },
+        {
+          "id": "repeat_local_work_time_reduction_20260826_v1",
+          "fingerprint": "ab2e947c71b3edf8f3a2aaf4ab9fa1b8bc6d15beef39b843e4ba03dd7fc92e25",
+          "title": "반복 로컬 작업 1개의 능동 소요시간을 기준선보다 25% 이상 줄이고 같은 품질로 두 번 재현한다.",
+          "resource_key": "north-star:local-capacity:repeat-work-time-reduction:v1",
+          "status": "parked_verification_failed",
+          "revision": 1,
+          "proposal": {
+            "id": "repeat_local_work_time_reduction_20260826_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "improvement",
+            "title": "반복 로컬 작업 1개의 능동 시간을 25% 줄여 두 번 재현한다",
+            "action": "이 제안이 승인되기 전에는 기록을 열거나 산출물을 만들지 않는다. 승인되면 먼저 resource_key뿐 아니라 소유자 결과, 입력, 완료 기준과 산출물이 실질적으로 같은 과업도 대조한다. 시작 후 20분 안에 집계 안전한 로컬 기록에서 같은 완료 기준으로 최근 세 번 이상 반복됐고, 향후 168시간에 두 번 발생할 근거가 있으며, 30일 예상 회수 시간이 제작 상한 55분 이상인 후보를 찾지 못하면 즉시 중단하고 남은 시간을 다른 작업에 쓰지 않는다. 후보가 있으면 기존 실행 3건의 능동 구간과 입력 난이도를 재현하고, 가속 수단을 만들기 전에 이진 품질 체크리스트와 시간 측정 규칙을 고정한다. 능동 시간에는 준비·설정·유지보수·재작업을 포함하고 명시적으로 기록된 중단 구간만 제외한다. 선택한 템플릿·체크리스트·보조 스크립트의 입력, 출력, 명령과 대상 경로를 먼저 적고 외부 통신, 원본 덮어쓰기, 삭제, 계정·자격증명·원시 금융행 접근이나 일정 변경 가능성이 있거나 안전성을 확정할 수 없으면 제작하지 않는다. 안전 경계를 통과한 가장 작은 가속 수단 하나와 사용법, 중단 조건, 되돌리기만 총 55분 안에 만든다. 실제 적용과 두 번의 독립 실행은 각각 별도 승인 전까지 하지 않는다.",
+            "owner_value": "제작 비용을 회수할 가능성이 있는 반복 작업만 다뤄 경제자유 작업과 본업에 다시 쓸 능동 시간을 확보하고, 속도 향상이 누락이나 재작업으로 바뀌지 않았는지 실제 반복 기록으로 확인한다.",
+            "metric": "같은 완료 기준과 비교 가능한 입력을 가진 기존 실행 3건의 능동 소요시간 중앙값을 기준선으로 삼는다. 가속 수단 확정 뒤 처음 발생한 적격 독립 실행 2건 각각의 능동 시간, 기준선 대비 감소율, 준비·설정·유지보수·재작업 시간, 품질 체크리스트 통과 여부와 30일 예상 회수 시간을 기록한다. 두 실행 모두 개별적으로 25% 이상 단축되고 품질 실패가 0건이어야 한다. n=3 기준선과 n=2 검증은 통계적 확증이 아닌 제한된 방향성 근거이며 다른 작업으로 일반화하지 않는다.",
+            "baseline_ref": "finance/north_star_status.json#/mission; finance/north_star_status.json#/current_objective; finance/north_star_status.json#/active_main_tasks; finance/north_star_status.json#/parked_main_tasks. 제공된 요약에는 같은 resource_key가 보이지 않지만 실질적 비중복과 시간 기준선은 확인되지 않았다. 승인된 실행에서 소유자 결과·입력·완료 기준·산출물의 의미 기반 중복과 집계 안전한 기존 실행 3건을 읽기 전용으로 재확인하고, 하나라도 재현되지 않으면 미측정으로 중단한다.",
+            "prediction": "20분 안에 비중복, 반복 빈도, 기준선과 30일 회수성 조건을 모두 충족하는 후보 하나가 나오고, 총 55분 안에 구체적 입출력과 경로의 안전 검토를 통과한 가역적 가속 수단 하나가 만들어질 것으로 예측한다. 25%는 경험적으로 확정된 값이 아니라 가치가 있다고 판정할 사전 고정 최소 효과다. 별도 승인 뒤 처음 발생한 비교 가능한 두 실행이 각각 기준선보다 25% 이상 짧고 이진 품질 체크리스트를 모두 통과할 것으로 예측한다. 후보 부재, 안전성 미확정, 제작 시간 초과, 두 실행 중 하나의 감소율 미달, 품질 실패, 재작업 발생이나 준비·유지 비용을 포함한 30일 예상 회수 시간 미달이면 예측은 반증된다.",
+            "timebox_minutes": 55,
+            "done_condition": "준비 단계는 20분 안에 비중복 후보, 기존 실행 3건의 기준선, 비교 가능성 기준, 이진 품질 체크리스트와 시간 측정 규칙이 고정되고 총 55분 안에 안전 검토를 통과한 가속 수단 하나와 되돌리기가 기록되면 끝난다. 후보가 없거나 안전성을 확정할 수 없으면 즉시 중단한다. 주과업은 별도 승인된 뒤 처음 발생한 비교 가능한 독립 실행 2건이 각각 기준선보다 25% 이상 짧고, 준비·설정·유지보수·재작업을 포함해도 품질 체크리스트 실패가 0건이며, 그 근거가 기존 실행과 분리돼야 끝난다. 후보 선정, 산출물 작성, 시험 실행, 형식 검사와 같은 실행의 재검사는 결과 근거가 아니다.",
+            "rollback": "가속 수단의 사용을 중단하고 기존 작업 방식으로 돌아간다. 새 가속 수단과 결과 산출물은 별도 승인 뒤 폐기 대상으로만 표시하며 삭제하지 않는다. 원본 기록과 정본 상태는 삭제하거나 덮어쓰지 않고, 이미 생긴 독립 실행 기록도 보존한다. 롤백은 후속 사용 권위나 자동 재시도를 만들지 않는다.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:local-capacity:repeat-work-time-reduction:v1",
+            "artifact_relpath": "finance/polestar-runs/repeat_local_work_time_reduction_20260826_v1/result.md",
+            "observation": {
+              "after_hours": 168,
+              "method": "168시간은 향후 두 번 발생할 근거를 통과한 작업의 첫 두 적격 실행을 확인하기 위한 수동 점검 창이며 효과 보장을 뜻하지 않는다. 자동 일정이나 재시도를 만들지 않는다. 별도 승인된 다음 수동 검토에서 가속 수단 확정 뒤 처음 발생한 비교 가능한 실행 2건의 능동 구간, 입력 난이도, 준비·유지·재작업 시간, 이진 품질 체크리스트와 채택·수정·기각을 확인한다. 실행이 2건 미만이거나 숙련도, 입력 차이 또는 환경 변화의 영향을 분리할 수 없으면 미결론으로 두고 다른 실행으로 대체하지 않는다."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "external_contact": false,
+              "financial_action": false,
+              "raw_financial_rows": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "account_access": false,
+              "paid_quota": false
+            },
+            "main_task_contract": {
+              "owner_outcome": "반복 로컬 작업 1개의 능동 소요시간을 기준선보다 25% 이상 줄이고 같은 품질로 두 번 재현한다.",
+              "goal_metric": "기존 실행 3건의 중앙 능동시간 대비 처음 두 적격 독립 실행 각각의 감소율 25% 이상, 이진 품질 체크리스트 실패 0건, 준비·유지·재작업 시간을 포함한 30일 회수 시간 55분 이상",
+              "goal_done_condition": "비중복 반복 작업 하나의 기준선이 비교 가능한 기존 기록 3건에서 재현되고, 가속 수단 확정 뒤 처음 발생한 별도 승인 실행 2건이 서로 다른 입력과 분리된 시작·종료 기록을 가져야 한다. 두 실행 모두 개별적으로 같은 이진 품질 체크리스트를 통과하고 준비·설정·유지보수·재작업을 포함한 능동 시간이 기준선보다 25% 이상 줄어야 한다. 후보 없음, 가속 수단 작성, 시험과 검사는 완료가 아니다. 후속 제안은 이 목표를 바꾸지 않고 미완료 세부 작업만 구체화한다.",
+              "work_units": [
+                {
+                  "id": "repeat_baseline",
+                  "title": "반복 작업과 시간 기준선 찾기",
+                  "done_condition": "resource_key와 의미 기반 중복 대조가 끝나고, 같은 완료 기준과 비교 가능한 입력을 가진 기존 실행 3건 이상, 향후 168시간에 두 번 발생할 근거와 30일 예상 회수 시간이 확인된 후보가 최대 3개로 기록된다. 시작 후 20분 안에 적격 후보가 0개면 즉시 중단하고 남은 시간을 재배분하지 않는다.",
+                  "phase": "discover"
+                },
+                {
+                  "id": "candidate_gate",
+                  "title": "시간 회수 후보와 판정 규칙 고정하기",
+                  "done_condition": "후보 하나를 선택하기 전에 능동 구간의 시작·중지 기록법, 중단시간 처리, 비교 가능한 입력 조건과 기존 완료 기준에서 파생한 이진 품질 체크리스트가 고정된다. 반복 빈도, 30일 회수성, 민감정보 부재와 가역성을 모두 통과한 후보 하나가 선택되거나 중단 이유가 기록된다.",
+                  "phase": "triage"
+                },
+                {
+                  "id": "local_accelerator",
+                  "title": "안전 경계를 통과한 최소 가속 수단 만들기",
+                  "done_condition": "구체적 입력, 출력, 명령과 대상 경로가 기록되고 외부 통신, 원본 덮어쓰기, 삭제, 계정·자격증명·원시 금융행 접근과 일정 변경 가능성이 없음을 판정할 수 있어야 한다. 미확인이 남으면 제작하지 않는다. 통과하면 가장 작은 로컬 가속 수단 하나와 사용법, 중단 조건, 되돌리기만 총 55분 안에 기록하고 실제 적용은 하지 않는다.",
+                  "phase": "act"
+                },
+                {
+                  "id": "independent_time_evidence",
+                  "title": "처음 두 독립 실행으로 시간 감소 확인하기",
+                  "done_condition": "가속 수단 확정 뒤 처음 발생한 비교 가능한 실행 2건이 각각 별도 승인되고 서로 다른 입력과 분리된 시작·종료 기록을 가진다. 두 실행 모두 준비·설정·유지보수·재작업을 포함한 능동 시간이 기준선보다 25% 이상 짧고 사전 고정된 이진 품질 체크리스트를 모두 통과해야 한다. 실패한 실행을 다른 실행으로 대체하거나 같은 실행의 시험·재검사를 근거로 세지 않는다.",
+                  "phase": "verify"
+                }
+              ],
+              "observation_role": "passive_checkpoint_not_work_unit",
+              "realized_value_requires_separate_approval": true
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "ok"
+              }
+            ],
+            "proposal_kind": "new_main_task",
+            "main_task_id": "repeat_local_work_time_reduction_20260826_v1",
+            "revision": 1,
+            "promoted_from_main_task_id": null,
+            "promotion_candidate_id": null,
+            "loop_contract": {
+              "phases": [
+                "discover",
+                "triage",
+                "act",
+                "verify"
+              ],
+              "max_acts_without_outcome": 3,
+              "independent_verification_required": true,
+              "hierarchy": {
+                "main_task": "goal_until_verified_done_condition",
+                "work_units": "children_until_independent_owner_outcome",
+                "observation": "passive_checkpoint_not_work_unit"
+              },
+              "subtask_promotion": {
+                "required": [
+                  "independent_done_condition",
+                  "independent_observation",
+                  "parent_remains_coherent"
+                ],
+                "size_triggers": [
+                  "over_60_minutes",
+                  "over_3_safe_acts",
+                  "different_resource",
+                  "recurring_operation"
+                ]
+              }
+            },
+            "fingerprint": "ab2e947c71b3edf8f3a2aaf4ab9fa1b8bc6d15beef39b843e4ba03dd7fc92e25",
+            "status": "pending",
+            "created_at": "2026-08-26T00:18:36.612Z",
+            "confirmed_delivery_count": 1,
+            "last_delivered_at": "2026-08-26T00:18:36.612Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "ab2e947c71b3edf8f3a2aaf4ab9fa1b8bc6d15beef39b843e4ba03dd7fc92e25:2026-08-26T00",
+              "started_at": "2026-08-26T00:18:36.612Z",
+              "message_id": 23834
+            }
+          },
+          "loop_iteration": 1,
+          "acts_without_outcome": 1,
+          "revision_rejections": 0,
+          "checkpoints": [
+            {
+              "iteration": 1,
+              "at": "2026-08-26T00:24:41.962Z",
+              "phases": {
+                "discover": "동일 resource_key 표기는 현재 실행의 별칭뿐이었습니다. 최근 반복처럼 보이는 기록은 입력·완료 기준·산출물 또는 분리된 능동시간이 달라 적격 기준선이 아니었습니다.",
+                "triage": "모든 선결 조건을 통과한 후보가 0개여서 후보별 게이트를 적용하지 않고 fail-closed로 중단했습니다.",
+                "act": "가속 수단·템플릿·체크리스트·스크립트·실제 적용을 만들지 않았습니다. 기존 파일과 lifecycle 상태를 변경하지 않았습니다.",
+                "verify": "result.md 한 파일의 필수 단계와 중단 판정을 확인했고 정본·기존 결과 파일의 사전·사후 해시가 일치했습니다. 같은 실행의 검사는 outcome evidence가 아닙니다."
+              },
+              "completion": "completed_no_candidate",
+              "evidence_ref": "finance/polestar-runs/repeat_local_work_time_reduction_20260826_v1/result.md",
+              "verification": {
+                "verdict": "fail",
+                "actual_observation": "산출물과 4단계 기록은 존재하며 후보 0개·가속 수단 0개라는 중단 결과와 일치한다. 그러나 기준선 3건, 가속 수단, 독립 실행 2건과 25% 단축·품질 통과 근거가 모두 없어 Goal 완료 조건이 명시적으로 미충족이고, 정본도 executing 상태다. 로컬 범위 준수 역시 독립 로그나 실제 해시값 없이 자체 진술만 있어 확정할 수 없다.",
+                "evidence_ref": "finance/polestar-runs/repeat_local_work_time_reduction_20260826_v1/result.md#최종-판정; finance/north_star_status.json#/accountability/hourly_proposal_policy/executing_action"
+              },
+              "cost_receipt": {
+                "kind": "main_task_execution",
+                "executor_token_usage": null,
+                "verifier_token_usage": null
+              }
+            }
+          ],
+          "revisions": [],
+          "work_unit_history": [
+            {
+              "id": "repeat_local_work_time_reduction_20260826_v1",
+              "fingerprint": "ab2e947c71b3edf8f3a2aaf4ab9fa1b8bc6d15beef39b843e4ba03dd7fc92e25",
+              "sequence": 1,
+              "title": "반복 로컬 작업 1개의 능동 시간을 25% 줄여 두 번 재현한다",
+              "status": "verification_failed",
+              "approved_at": "2026-08-26T00:21:36.528Z",
+              "started_at": "2026-08-26T00:21:37.023Z",
+              "completion": "completed_no_candidate",
+              "completed_at": "2026-08-26T00:24:41.962Z",
+              "evidence_ref": "finance/polestar-runs/repeat_local_work_time_reduction_20260826_v1/result.md"
+            }
+          ],
+          "created_at": "2026-08-26T00:21:36.528Z",
+          "promoted_from_main_task_id": null,
+          "goal": {
+            "id": "repeat_local_work_time_reduction_20260826_v1",
+            "owner_outcome": "반복 로컬 작업 1개의 능동 소요시간을 기준선보다 25% 이상 줄이고 같은 품질로 두 번 재현한다.",
+            "metric": "기존 실행 3건의 중앙 능동시간 대비 처음 두 적격 독립 실행 각각의 감소율 25% 이상, 이진 품질 체크리스트 실패 0건, 준비·유지·재작업 시간을 포함한 30일 회수 시간 55분 이상",
+            "done_condition": "비중복 반복 작업 하나의 기준선이 비교 가능한 기존 기록 3건에서 재현되고, 가속 수단 확정 뒤 처음 발생한 별도 승인 실행 2건이 서로 다른 입력과 분리된 시작·종료 기록을 가져야 한다. 두 실행 모두 개별적으로 같은 이진 품질 체크리스트를 통과하고 준비·설정·유지보수·재작업을 포함한 능동 시간이 기준선보다 25% 이상 줄어야 한다. 후보 없음, 가속 수단 작성, 시험과 검사는 완료가 아니다. 후속 제안은 이 목표를 바꾸지 않고 미완료 세부 작업만 구체화한다.",
+            "fingerprint": "18a4bb3d62f300509bb130db18c760fee2dd3dc08bd5cf37cae9678c9716f486",
+            "status": "parked_verification_failed",
+            "created_at": "2026-08-26T00:21:36.528Z",
+            "parked_at": "2026-08-26T00:24:41.962Z"
+          },
+          "current_work_unit": null,
+          "work_unit_rejections": 0,
+          "last_started_at": "2026-08-26T00:21:37.023Z",
+          "parked_at": "2026-08-26T00:24:41.962Z",
+          "verification_problems": [
+            "independent verification did not pass",
+            "completed_no_candidate lacks complete coverage evidence"
+          ]
+        },
+        {
+          "id": "economic_metric_evidence_replay_20260826_v1",
+          "fingerprint": "61ada0c31a64b20846c9aaeb7403d4cf37e0465482218889283af723d3ef496d",
+          "title": "경제 격차 지표 1건을 5분 안에 독립 재현 가능한 근거 경로로 만든다.",
+          "resource_key": "north-star:progress-evidence:metric-replay:v1",
+          "status": "parked_verification_failed",
+          "revision": 1,
+          "proposal": {
+            "id": "economic_metric_evidence_replay_20260826_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "improvement",
+            "title": "경제 격차 지표 1건을 5분 안에 독립 재현 가능한 근거 경로로 만든다",
+            "action": "먼저 기존 Main Task의 resource_key와 소유자 결과를 대조하고 중복 여부를 통과·실패·미확인으로 기록한다. 과거 정체 원인 진단은 반복하지 않는다. 제공된 기준값은 현재 확인값으로 간주하지 않고, 정본성·집계 안전성·기준 시점이 확인된 작업 시작 전 기존 근거만 사용한다. 원시 금융행 없이 반복 절감액을 기존 변화 근거에서 도출하고, 표준 계산식 target_monthly_krw - confirmed_recurring_savings_krw - confirmed_new_income_krw = gap_krw로 격차를 계산하는 blind_replay 카드를 만든다. 카드에는 입력 참조, 변수 정의, 계산 순서와 허용 도구만 적고 예상 반복 절감액과 예상 격차는 적지 않는다. 값이나 기준 시점이 맞지 않거나 독립 근거가 부족하면 임의 보정 없이 미확인으로 끝낸다. 카드 완성 뒤 독립 재현과 결과 대조는 각각 별도 소유자 승인 전까지 실행하지 않는다.",
+            "owner_value": "한정된 경제 지표 사례에서 확정값의 근거 탐색과 계산이 실제로 짧게 재현되는지 확인해, 낡은 집계 때문에 같은 경제 변화를 다시 조사하는 판단 비용을 줄인다. 독립 재현이 실패하거나 없으면 병목 제거를 주장하지 않는다.",
+            "metric": "중복·정본성·집계 안전성 판정, 추적된 기존 입력 근거 수, 재현 가능한 변수 수, 기준 시점 불일치 수와 계산 불일치 수를 기록한다. 결과는 별도 승인된 검토자가 예상값과 비교 키를 보지 않고 5분 안에 반복 절감액과 격차를 봉인 기록한 독립 재현 1회, 사후 대조에서 반복 절감 272385원과 격차 14776515원 일치 2/2, 누락 참조 0건으로 잰다. 이 한 사례를 다른 지표나 검토자에게 일반화하지 않는다.",
+            "baseline_ref": "finance/north_star_status.json#/metrics/progress_measurement; 제공된 요약에는 반복 절감 272385원, 신규소득 0원, 격차 14776515원, 최근 확정 2026-07-24로 적혀 있지만 현재 정본성은 미검증이다. 선행 진단은 finance/polestar-runs/economic_gap_evidence_latency_20260824_v1/result.md이며 원인 재분류는 반복하지 않는다.",
+            "prediction": "50분 안에 중복·정본성·집계 안전성 확인을 통과한 blind_replay 카드 1개가 나오고, 카드 완성 뒤 24시간 안에 별도 승인된 검토자가 기본 사칙연산 도구만 사용해 5분 이내로 두 값을 봉인 제출할 수 있다고 예측한다. 적격 근거 부족, 기준 시점 불일치, 카드에 예상값 노출, 계산 결과 불일치, 누락 참조, 5분 초과나 검토자 부재면 예측은 반증되거나 미결론으로 끝난다. 시간 실패 원인은 근거 경로, 절차, 도구 범위와 검토자 맥락으로 나눠 기록하되 실패를 성공으로 바꾸지 않는다.",
+            "timebox_minutes": 50,
+            "done_condition": "50분 안에 의미 기반 중복, 정본성, 집계 안전성, 기준 시점, 입력 참조, 변수 정의, 표준 계산식, 허용 도구와 예상값 비노출 여부가 기록돼야 한다. Main Task는 소유자가 별도 승인으로 지정한 이전 실행 비참여 검토자가 blind_replay 카드만 사용하고 예상값·비교 키·이 제안의 수치 필드를 보지 않은 채 5분 안에 두 계산값을 먼저 봉인 기록한 뒤, 별도 승인된 대조에서 반복 절감 272385원과 격차 14776515원 일치 2/2와 누락 참조 0건이 확인될 때만 끝난다. 카드 완성 뒤 24시간 안에 승인된 검토자나 봉인 결과가 없으면 미결론으로 종료하고 자동 재시도하지 않는다. 카드 작성, 파일 존재, 형식 검사와 작성자 재검사는 결과 근거가 아니다.",
+            "rollback": "새 blind_replay 카드와 검증 절차의 후속 사용을 중단하고 기존 정본과 선행 근거를 그대로 유지한다. 원본이나 이력을 삭제·덮어쓰지 않는다. 예상값 노출, 불일치나 절차 위반이 발견되면 카드를 미채택으로 남기고 실패한 검토를 다른 검토로 교체하지 않는다.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:progress-evidence:metric-replay:v1",
+            "artifact_relpath": "finance/polestar-runs/economic_metric_evidence_replay_20260826_v1/result.md",
+            "observation": {
+              "after_hours": 24,
+              "method": "자동 일정이나 재시도를 만들지 않는다. 카드 완성 시점부터 24시간 안에 소유자가 별도 승인으로 이전 실행에 참여하지 않은 검토자를 지정한 경우에만 수동 재현을 진행한다. 검토자는 예상값·비교 키·이 제안의 수치 필드를 보지 않고 blind_replay 카드의 입력 참조와 표준 계산식만 사용하며, 기본 사칙연산 도구로 계산한 두 값과 시작·종료 시각을 먼저 봉인 기록한다. 그 뒤 별도 승인된 대조에서 정본 값과 비교한다. 검토자 부재, 사전 노출, 독립 기록 부재나 24시간 초과는 미결론으로 종료하고 재시도하지 않는다."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "external_contact": false,
+              "financial_action": false,
+              "raw_financial_rows": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "account_access": false,
+              "paid_quota": false
+            },
+            "main_task_contract": {
+              "owner_outcome": "경제 격차 지표 1건을 5분 안에 독립 재현 가능한 근거 경로로 만든다.",
+              "goal_metric": "독립 재현 1회, 반복 절감 272385원과 격차 14776515원 사후 일치 2/2, 재현 시간 5분 이하, 예상값 사전 노출 0건, 계산 불일치 0건, 누락 참조 0건",
+              "goal_done_condition": "소유자가 별도 승인으로 지정한 이전 실행 비참여 검토자가 예상값·비교 키·이 제안의 수치 필드를 보지 않고 blind_replay 카드와 기본 사칙연산 도구만 사용해야 한다. 검토자가 5분 안에 두 계산값을 먼저 봉인 기록한 뒤 별도 승인된 대조에서 반복 절감 272385원과 격차 14776515원 일치 2/2, 계산 불일치 0건과 누락 참조 0건이 확인돼야 끝난다. 검토자 부재, 미결론, 카드 작성과 같은 실행의 검사는 완료가 아니다. 후속 제안은 이 Goal을 수정하지 않고 미완료 work_unit만 구체화한다.",
+              "work_units": [
+                {
+                  "id": "evidence_path",
+                  "title": "기존 집계 근거 경로 찾기",
+                  "done_condition": "의미 기반 중복, 정본성, 집계 안전성과 기준 시점이 각각 통과·실패·미확인으로 기록된다. 통과한 경우에만 원시 금융행 없이 반복 절감액의 기존 변화 근거와 격차 계산에 필요한 입력 참조가 남는다.",
+                  "phase": "discover"
+                },
+                {
+                  "id": "replay_gate",
+                  "title": "재현 가능성과 독립성 판정하기",
+                  "done_condition": "근거의 작업 전 존재 여부, 입력과 결과 필드의 분리, 참조 완전성, 계산식의 단일성, 같은 원기록 복제 여부, 민감정보 부재와 예상값 비노출이 통과·실패·미확인으로 판정된다.",
+                  "phase": "triage"
+                },
+                {
+                  "id": "replay_card",
+                  "title": "예상값 없는 재현 카드 만들기",
+                  "done_condition": "통과한 근거만으로 입력 참조, 변수 정의, 표준 계산식, 계산 순서, 기본 사칙연산 도구와 중단 조건이 기록된 blind_replay 카드가 만들어지거나 적격 근거 없음으로 끝난다. 예상 반복 절감액과 예상 격차, 비교 키, 정본 수정과 지표 확장은 포함하지 않는다.",
+                  "phase": "act"
+                },
+                {
+                  "id": "verification_boundary",
+                  "title": "독립 재현과 사후 대조 경계 고정하기",
+                  "done_condition": "검토자 자격, 소유자 별도 승인, 24시간 창, 사전 노출 금지, 5분 측정 시작·종료점, 계산값 선봉인, 사후 대조와 미결론 종료 규칙이 고정된다. 이 단계의 체크리스트 통과나 작성자 검사는 결과 근거로 세지 않고 실제 독립 재현은 수동 관찰에 남긴다.",
+                  "phase": "verify"
+                }
+              ],
+              "observation_role": "passive_checkpoint_not_work_unit",
+              "realized_value_requires_separate_approval": true
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "ok"
+              }
+            ],
+            "proposal_kind": "new_main_task",
+            "main_task_id": "economic_metric_evidence_replay_20260826_v1",
+            "revision": 1,
+            "promoted_from_main_task_id": null,
+            "promotion_candidate_id": null,
+            "loop_contract": {
+              "phases": [
+                "discover",
+                "triage",
+                "act",
+                "verify"
+              ],
+              "max_acts_without_outcome": 3,
+              "independent_verification_required": true,
+              "hierarchy": {
+                "main_task": "goal_until_verified_done_condition",
+                "work_units": "children_until_independent_owner_outcome",
+                "observation": "passive_checkpoint_not_work_unit"
+              },
+              "subtask_promotion": {
+                "required": [
+                  "independent_done_condition",
+                  "independent_observation",
+                  "parent_remains_coherent"
+                ],
+                "size_triggers": [
+                  "over_60_minutes",
+                  "over_3_safe_acts",
+                  "different_resource",
+                  "recurring_operation"
+                ]
+              }
+            },
+            "fingerprint": "61ada0c31a64b20846c9aaeb7403d4cf37e0465482218889283af723d3ef496d",
+            "status": "pending",
+            "created_at": "2026-08-26T00:24:42.810Z",
+            "confirmed_delivery_count": 8,
+            "last_delivered_at": "2026-08-27T00:00:01.867Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "61ada0c31a64b20846c9aaeb7403d4cf37e0465482218889283af723d3ef496d:2026-08-27T00",
+              "started_at": "2026-08-27T00:00:01.867Z",
+              "message_id": 23865
+            }
+          },
+          "loop_iteration": 1,
+          "acts_without_outcome": 1,
+          "revision_rejections": 0,
+          "checkpoints": [
+            {
+              "iteration": 1,
+              "at": "2026-08-27T00:21:51.627Z",
+              "phases": {
+                "discover": "동일 resource_key와 의미상 같은 기존 과업이 없어 중복 판정은 통과했습니다.",
+                "triage": "원시 행이 우발적으로 출력되어 집계 안전성과 민감정보 무노출 판정을 실패 처리했습니다.",
+                "act": "fail-closed 원칙에 따라 blind_replay 카드를 생성하거나 계산값을 기록하지 않았습니다.",
+                "verify": "결과 파일 단독 생성과 예상 결과값 비노출을 확인했습니다. 독립 재현과 사후 대조는 실행하지 않았습니다."
+              },
+              "completion": "completed_no_candidate",
+              "evidence_ref": "finance/polestar-runs/economic_metric_evidence_replay_20260826_v1/result.md",
+              "verification": {
+                "verdict": "fail",
+                "actual_observation": "산출물은 존재하고 네 단계 기록 및 completed_no_candidate 선언은 일치한다. 그러나 blind_replay 카드가 생성되지 않았고 독립 재현·계산값 선봉인·사후 대조가 모두 0회이므로 Main Task 완료 조건을 충족하지 못했다.",
+                "evidence_ref": "finance/polestar-runs/economic_metric_evidence_replay_20260826_v1/result.md#verify--독립-관찰-경계"
+              },
+              "cost_receipt": {
+                "kind": "main_task_execution",
+                "executor_token_usage": null,
+                "verifier_token_usage": null
+              }
+            }
+          ],
+          "revisions": [],
+          "work_unit_history": [
+            {
+              "id": "economic_metric_evidence_replay_20260826_v1",
+              "fingerprint": "61ada0c31a64b20846c9aaeb7403d4cf37e0465482218889283af723d3ef496d",
+              "sequence": 1,
+              "title": "경제 격차 지표 1건을 5분 안에 독립 재현 가능한 근거 경로로 만든다",
+              "status": "verification_failed",
+              "approved_at": "2026-08-27T00:17:23.533Z",
+              "started_at": "2026-08-27T00:17:23.961Z",
+              "completion": "completed_no_candidate",
+              "completed_at": "2026-08-27T00:21:51.627Z",
+              "evidence_ref": "finance/polestar-runs/economic_metric_evidence_replay_20260826_v1/result.md"
+            }
+          ],
+          "created_at": "2026-08-27T00:17:23.533Z",
+          "promoted_from_main_task_id": null,
+          "goal": {
+            "id": "economic_metric_evidence_replay_20260826_v1",
+            "owner_outcome": "경제 격차 지표 1건을 5분 안에 독립 재현 가능한 근거 경로로 만든다.",
+            "metric": "독립 재현 1회, 반복 절감 272385원과 격차 14776515원 사후 일치 2/2, 재현 시간 5분 이하, 예상값 사전 노출 0건, 계산 불일치 0건, 누락 참조 0건",
+            "done_condition": "소유자가 별도 승인으로 지정한 이전 실행 비참여 검토자가 예상값·비교 키·이 제안의 수치 필드를 보지 않고 blind_replay 카드와 기본 사칙연산 도구만 사용해야 한다. 검토자가 5분 안에 두 계산값을 먼저 봉인 기록한 뒤 별도 승인된 대조에서 반복 절감 272385원과 격차 14776515원 일치 2/2, 계산 불일치 0건과 누락 참조 0건이 확인돼야 끝난다. 검토자 부재, 미결론, 카드 작성과 같은 실행의 검사는 완료가 아니다. 후속 제안은 이 Goal을 수정하지 않고 미완료 work_unit만 구체화한다.",
+            "fingerprint": "766ecab12d629a38557b2b193ad745df701f78c7ba8517fbbfa77b632507988e",
+            "status": "parked_verification_failed",
+            "created_at": "2026-08-27T00:17:23.533Z",
+            "parked_at": "2026-08-27T00:21:51.627Z"
+          },
+          "current_work_unit": null,
+          "work_unit_rejections": 0,
+          "last_started_at": "2026-08-27T00:17:23.961Z",
+          "parked_at": "2026-08-27T00:21:51.627Z",
+          "verification_problems": [
+            "independent verification did not pass",
+            "completed_no_candidate lacks complete coverage evidence"
+          ]
+        },
+        {
+          "id": "first_pass_local_outcome_evidence_20260827_v1",
+          "fingerprint": "215bc03da0d9d8225b5d5525235ee2b674e2225fa4308c4913beba6271f67762",
+          "title": "경제자유 병목에 연결된 로컬 실행 1건을 첫 시도에 실제 완료하고, 예상 결과를 보지 않은 독립 검토자의 별도 근거로 확인한다.",
+          "resource_key": "north-star:execution-reliability:first-pass-outcome-evidence:v1",
+          "status": "parked_verification_failed",
+          "revision": 1,
+          "proposal": {
+            "id": "first_pass_local_outcome_evidence_20260827_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "improvement",
+            "title": "경제자유 로컬 실행 1건을 첫 시도에 실제 완료하고 독립 근거로 확인하기",
+            "action": "별도 승인되면 제공된 parked_main_tasks에서 parked_at이 2026-08-25T05:54:07.459Z 이상이고 status가 parked_verification_failed인 5건을 기준 모집단으로 고정한다. 각 건의 verification.verdict, actual_observation, verification_problems에 명시된 사유를 원문 단위로 대조하고 다중 분류와 미분류를 허용한다. 기존 과업의 owner_outcome, goal_metric, goal_done_condition, 입력 근거, 수행 변환, 산출물과 지원할 경제적 결정을 비교해 의미 중복이나 판정 불일치가 있으면 중단한다. 시작 후 20분 안에 현재 objective의 병목 하나를 관찰 가능한 전후 상태로 줄이고 소유자 판단 가능 상태를 만드는 후보 1개를 고른다. 후보가 없으면 종료하고 같은 resource_key로 다시 제안하지 않는다. 후보가 있으면 실행 ID, 완료조건, 전체 모집단, 입력, 결과 근거 목록, 적용 범위, 비용 상한과 중단 조건을 승인 전에 고정한다. discover와 triage 뒤 실제 적용과 독립 검토는 하나의 새 승인 묶음이 있을 때만 진행한다. 검토자는 완료조건과 입력 근거만 받아 독립 결과를 먼저 봉인한 뒤 대조한다.",
+            "owner_value": "안전 게이트를 낮추거나 경제적 성과를 과장하지 않고, 최근 검증 실패의 구체적 원인을 반영한 경제자유용 로컬 실행 한 건의 첫 시도 완료 가능성을 확인한다. 얻는 가치는 일반적인 실행 신뢰성이나 실현된 경제 가치의 증명이 아니라, 소유자 판단에 실제 쓰이는 결과를 누락 없는 독립 근거와 함께 만든 단일 사례다. 후보 탐색을 20분에 제한하고 act와 verify를 한 승인 묶음으로 결합해 후보 없는 메타 작업과 승인 피로를 줄인다.",
+            "metric": "기준 모집단 5건의 명시된 실패 사유 수, 다중 분류 건수와 미분류 건수, 의미 중복 판정 수, 시작 후 20분 안에 나온 적격 후보 0~1개를 준비 지표로 따로 센다. 결과 지표는 별도 승인된 최초 실행의 실제 완료 0~1건, 사전 봉인한 근거 충족 수와 전체 수, 이전 실행 비참여 검토자의 독립 봉인 결과 0~1건, 누락·불일치·완료조건 변경 각 0건이다. 후보 없음은 안전한 중단이지만 성공이 아니다. 문서 생성, 형식 검사, 체크리스트 통과와 같은 실행의 자체 재검사는 결과 근거로 세지 않는다.",
+            "baseline_ref": "finance/north_star_status.json#/current_objective; finance/north_star_status.json#/parked_main_tasks; finance/north_star_status.json#/recent_history. 기준 모집단은 제공된 parked_main_tasks 중 parked_at이 2026-08-25T05:54:07.459Z 이상이고 status가 parked_verification_failed인 first_incremental_deposit_20260824_v1, one_turn_economic_decision_20260825_v1, compensation_evidence_asset_20260826_v1, repeat_local_work_time_reduction_20260826_v1, economic_metric_evidence_replay_20260826_v1의 5건이다. 제공된 요약에서는 이 5건 모두 Goal 완료가 독립 확인되지 않았다. 이것은 제공된 요약에 한정된 기준선이며 현재 파일 전체나 다른 기간의 완전한 모집단이라는 주장은 하지 않는다.",
+            "prediction": "시작 후 20분 안에 의미 중복, 비민감성, 로컬 가역성, 명시적 경제자유 병목 연결과 소유자 판단 가능 상태를 모두 통과한 후보 1개가 나올 것으로 예측한다. 후보가 나오고 고정된 act와 verify가 별도 승인되면 총 능동 작업 50분 안에 최초 실행이 사전 완료조건을 바꾸지 않고 실제 결과를 만들며, 예상 결과를 보지 않은 검토자가 다른 검증 경로로 같은 완료 판정을 봉인할 것으로 예측한다. 후보 없음은 가용 후보 가설의 반증이며 Main Task는 미완료로 종료한다. 안전성 미확인, 의미 중복 판정 불일치, 승인 묶음 변경, 경로 이탈, 모집단 누락, 자체 진술만 존재, 최초 실행 실패나 독립 결과 불일치도 예측을 반증한다.",
+            "timebox_minutes": 50,
+            "done_condition": "능동 작업 총합은 discover·triage 20분, act 20분, verify 10분을 넘지 않는다. discover와 triage에서는 기준 모집단 선정식, 원문 실패 사유와 미분류 허용 규칙, 의미 중복 비교 차원, 후보 모집단, 경제자유 병목과의 연결, 후보 0~1개가 기록돼야 한다. 20분 안에 후보가 없으면 즉시 중단하고 다른 후보 탐색이나 같은 resource_key의 재제안을 하지 않는다. 후보가 있으면 실행 ID, 완료조건, 전체 모집단, 허용 입력·명령·쓰기 경로, 결과 근거 목록, 비용 상한, 중단 조건과 독립 검토 절차가 변경 불가능하게 고정돼야 한다. Main Task는 하나의 새 승인 토큰에 결합된 최초 실행과 독립 검토에서 실제 소유자 판단 가능 결과 1건, 사전 근거 충족률 100%, 누락 0건, 불일치 0건과 완료조건 변경 0건이 확인될 때만 끝난다. 후보 없음, 계획 작성, 산출물 존재, 형식 검사와 같은 실행의 재검사는 완료가 아니다.",
+            "rollback": "후속 사용을 중단하고 기존 방식과 정본 상태를 그대로 유지한다. act는 새 result.md 밖의 파일을 바꾸지 않으므로 원본 복구 작업은 만들지 않는다. 새 결과는 미채택으로 표시하되 삭제하지 않고, 실패한 최초 실행과 독립 검토 기록도 숨기거나 대체하지 않는다. 승인 묶음의 지문, 완료조건이나 허용 범위가 달라지면 실행을 중단하고 새 권위를 추론하지 않는다.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:execution-reliability:first-pass-outcome-evidence:v1",
+            "artifact_relpath": "finance/polestar-runs/first_pass_local_outcome_evidence_20260827_v1/result.md",
+            "observation": {
+              "after_hours": 72,
+              "method": "자동 일정이나 재시도를 만들지 않는다. 별도 승인된 최초 실행과 독립 검토가 모두 끝난 경우에만 다음 승인된 수동 점검에서 결과의 실제 소유자 판단 사용 여부, 추가 재작업, 누락 근거, 안전 게이트 완화와 다른 작업·환경 변화의 영향을 구분한다. 단일 사례를 일반적인 실행 신뢰성이나 경제적 성과로 확대 해석하지 않는다. 후보 없음, 실행·검토 부재, 결과 미사용이나 영향 분리 불가는 미결론으로 남기고 다른 실행으로 대체하지 않는다."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "external_contact": false,
+              "financial_action": false,
+              "raw_financial_rows": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "account_access": false,
+              "paid_quota": false
+            },
+            "main_task_contract": {
+              "owner_outcome": "경제자유 병목에 연결된 로컬 실행 1건을 첫 시도에 실제 완료하고, 예상 결과를 보지 않은 독립 검토자의 별도 근거로 확인한다.",
+              "goal_metric": "별도 승인된 최초 실행의 소유자 판단 가능 결과 1건, 독립 봉인 결과 1건, 사전 고정 근거 충족률 100%, 모집단 누락 0건, 근거 불일치 0건, 완료조건 변경 0건",
+              "goal_done_condition": "비중복·비민감·로컬 가역 후보 하나가 현재 objective의 명시적 병목을 관찰 가능한 전후 상태로 줄이고 소유자 판단에 쓸 수 있는 결과를 만들어야 한다. 실행 ID, 완료조건, 모집단, 근거 목록과 허용 범위가 승인 전에 고정되고, 별도 승인된 최초 실행에서 변경 없이 충족돼야 한다. 이전 실행 비참여 검토자는 작성자의 결과값·판정·비교 키를 보지 않고 다른 검증 경로로 독립 결과를 먼저 봉인해야 한다. 사후 대조에서 근거 충족률 100%, 누락 0건, 불일치 0건과 완료조건 변경 0건이 확인돼야 끝난다. 안전·입장·추천·결과 게이트는 완화하지 않는다. 후보 없음, 형식적 토이 작업, 계획이나 문서 작성, 검사 통과와 자체 재검사는 Goal 완료가 아니다. 후속 제안은 이 Goal을 수정하지 않고 미완료 work_unit만 구체화한다.",
+              "work_units": [
+                {
+                  "id": "failure_boundary",
+                  "title": "실패 모집단과 미점유 경계 고정하기",
+                  "done_condition": "기준 모집단의 기간·선정식·총 5건이 기록되고 각 건의 명시된 실패 사유가 원문 단위로 다중 분류되며 미분류가 허용된다. 기존 과업의 owner_outcome, goal_metric, goal_done_condition, 입력, 변환, 산출물과 지원할 경제적 결정까지 비교해 의미 중복이 없거나 판정 불일치로 중단된다.",
+                  "phase": "discover"
+                },
+                {
+                  "id": "outcome_evidence_gate",
+                  "title": "소유자 판단에 실제 쓰일 후보 고르기",
+                  "done_condition": "시작 후 20분 안에 현재 objective의 명시적 병목을 관찰 가능한 전후 상태로 줄이고 단순 정리·검사·절차 작성이 아닌 소유자 판단 가능 결과를 만드는 후보가 최대 1개로 좁혀진다. 비민감성, 로컬 가역성, 완전한 모집단, 독립 재현 가능성과 안전 경계를 모두 통과하지 못하면 후보 없음으로 종료하고 같은 resource_key로 다시 제안하지 않는다.",
+                  "phase": "triage"
+                },
+                {
+                  "id": "first_execution",
+                  "title": "봉인된 범위로 최초 실행 끝내기",
+                  "done_condition": "실행 ID, 완료조건, 모집단, 허용 입력·명령·쓰기 경로, 근거 목록, 비용 상한과 중단 조건이 하나의 새 승인 토큰에 결합된다. realpath 기준 경로 이탈, 심볼릭 링크 이탈, 네트워크·훅·외부 하위 프로세스나 원본 변경 가능성이 없을 때만 최초 실행 한 번으로 result.md 안에 실제 결과와 사전·사후 근거를 남긴다. 실패하면 재시도하거나 완료조건을 바꾸지 않는다.",
+                  "phase": "act"
+                },
+                {
+                  "id": "independent_outcome_verification",
+                  "title": "예상 결과 없이 독립 판정 봉인하기",
+                  "done_condition": "이전 실행 비참여 검토자가 별도 승인 묶음 아래 완료조건과 입력 근거만 받고 작성자의 결과값·판정·비교 키를 보지 않는다. 같은 검증 로직을 재사용하지 않고 전체 모집단에서 독립 결과를 먼저 봉인한 뒤 대조해 실제 완료 1건, 근거 충족률 100%, 누락 0건, 불일치 0건과 완료조건 변경 0건을 확인한다. 자체 검사나 형식 검사는 결과 근거로 세지 않는다.",
+                  "phase": "verify"
+                }
+              ],
+              "observation_role": "passive_checkpoint_not_work_unit",
+              "realized_value_requires_separate_approval": true
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "ok"
+              }
+            ],
+            "proposal_kind": "new_main_task",
+            "main_task_id": "first_pass_local_outcome_evidence_20260827_v1",
+            "revision": 1,
+            "promoted_from_main_task_id": null,
+            "promotion_candidate_id": null,
+            "loop_contract": {
+              "phases": [
+                "discover",
+                "triage",
+                "act",
+                "verify"
+              ],
+              "max_acts_without_outcome": 3,
+              "independent_verification_required": true,
+              "hierarchy": {
+                "main_task": "goal_until_verified_done_condition",
+                "work_units": "children_until_independent_owner_outcome",
+                "observation": "passive_checkpoint_not_work_unit"
+              },
+              "subtask_promotion": {
+                "required": [
+                  "independent_done_condition",
+                  "independent_observation",
+                  "parent_remains_coherent"
+                ],
+                "size_triggers": [
+                  "over_60_minutes",
+                  "over_3_safe_acts",
+                  "different_resource",
+                  "recurring_operation"
+                ]
+              }
+            },
+            "fingerprint": "215bc03da0d9d8225b5d5525235ee2b674e2225fa4308c4913beba6271f67762",
+            "status": "pending",
+            "created_at": "2026-08-27T00:21:52.462Z",
+            "confirmed_delivery_count": 1,
+            "last_delivered_at": "2026-08-27T00:21:52.462Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "215bc03da0d9d8225b5d5525235ee2b674e2225fa4308c4913beba6271f67762:2026-08-27T00",
+              "started_at": "2026-08-27T00:21:52.462Z",
+              "message_id": 23869
+            }
+          },
+          "loop_iteration": 1,
+          "acts_without_outcome": 1,
+          "revision_rejections": 0,
+          "checkpoints": [
+            {
+              "iteration": 1,
+              "at": "2026-08-27T01:10:38.527Z",
+              "phases": {
+                "discover": "모집단 5/5, verdict fail 3·inconclusive 2, 실패 사유 14/14를 확인했다.",
+                "triage": "비중복 일회성 처분표 후보 1건을 선정하고 8개 게이트를 적용했다.",
+                "act": "5건 모두 현재 재개 불가로 판정하고 각각의 재개 trigger와 별도 권한을 기록했다.",
+                "verify": "독립 봉인과 대조했으나 입력 폐쇄성 불일치 1건으로 근거 충족률은 87.5%였다. 동일 실행 검사는 outcome evidence로 세지 않았다."
+              },
+              "completion": "continue",
+              "evidence_ref": "finance/polestar-runs/first_pass_local_outcome_evidence_20260827_v1/result.md",
+              "verification": {
+                "verdict": "fail",
+                "actual_observation": "산출물과 discover·triage·act·verify 기록은 존재하고, 선언된 5개 입력 파일의 현재 SHA-256도 산출물 기록과 일치한다. 그러나 Verify에는 입력 source-link 불일치 1건, 근거 충족률 87.5%, coverage 미완료가 기록되어 사전 완료조건인 근거 100%·누락 및 불일치 0건을 충족하지 못했다.",
+                "evidence_ref": "finance/polestar-runs/first_pass_local_outcome_evidence_20260827_v1/result.md#Verify--독립-봉인과-사후-대조"
+              },
+              "cost_receipt": {
+                "kind": "main_task_execution",
+                "executor_token_usage": null,
+                "verifier_token_usage": null
+              }
+            }
+          ],
+          "revisions": [],
+          "work_unit_history": [
+            {
+              "id": "first_pass_local_outcome_evidence_20260827_v1",
+              "fingerprint": "215bc03da0d9d8225b5d5525235ee2b674e2225fa4308c4913beba6271f67762",
+              "sequence": 1,
+              "title": "경제자유 로컬 실행 1건을 첫 시도에 실제 완료하고 독립 근거로 확인하기",
+              "status": "verification_failed",
+              "approved_at": "2026-08-27T01:01:35.741Z",
+              "started_at": "2026-08-27T01:01:36.337Z",
+              "completion": "continue",
+              "completed_at": "2026-08-27T01:10:38.527Z",
+              "evidence_ref": "finance/polestar-runs/first_pass_local_outcome_evidence_20260827_v1/result.md"
+            }
+          ],
+          "created_at": "2026-08-27T01:01:35.741Z",
+          "promoted_from_main_task_id": null,
+          "goal": {
+            "id": "first_pass_local_outcome_evidence_20260827_v1",
+            "owner_outcome": "경제자유 병목에 연결된 로컬 실행 1건을 첫 시도에 실제 완료하고, 예상 결과를 보지 않은 독립 검토자의 별도 근거로 확인한다.",
+            "metric": "별도 승인된 최초 실행의 소유자 판단 가능 결과 1건, 독립 봉인 결과 1건, 사전 고정 근거 충족률 100%, 모집단 누락 0건, 근거 불일치 0건, 완료조건 변경 0건",
+            "done_condition": "비중복·비민감·로컬 가역 후보 하나가 현재 objective의 명시적 병목을 관찰 가능한 전후 상태로 줄이고 소유자 판단에 쓸 수 있는 결과를 만들어야 한다. 실행 ID, 완료조건, 모집단, 근거 목록과 허용 범위가 승인 전에 고정되고, 별도 승인된 최초 실행에서 변경 없이 충족돼야 한다. 이전 실행 비참여 검토자는 작성자의 결과값·판정·비교 키를 보지 않고 다른 검증 경로로 독립 결과를 먼저 봉인해야 한다. 사후 대조에서 근거 충족률 100%, 누락 0건, 불일치 0건과 완료조건 변경 0건이 확인돼야 끝난다. 안전·입장·추천·결과 게이트는 완화하지 않는다. 후보 없음, 형식적 토이 작업, 계획이나 문서 작성, 검사 통과와 자체 재검사는 Goal 완료가 아니다. 후속 제안은 이 Goal을 수정하지 않고 미완료 work_unit만 구체화한다.",
+            "fingerprint": "ea27eb6656d361559c57dc77e128fba1c775ce377516003b77e4dc348485a536",
+            "status": "parked_verification_failed",
+            "created_at": "2026-08-27T01:01:35.741Z",
+            "parked_at": "2026-08-27T01:10:38.527Z"
+          },
+          "current_work_unit": null,
+          "work_unit_rejections": 0,
+          "last_started_at": "2026-08-27T01:01:36.337Z",
+          "parked_at": "2026-08-27T01:10:38.527Z",
+          "verification_problems": [
+            "independent verification did not pass"
+          ]
+        },
+        {
+          "id": "fixed_goal_verification_continuity_20260827_v1",
+          "fingerprint": "07eb437001a2f5d0c4fed3a9d59645b72c8a508b1bb3b8fa29efe6a76cbbdcb9",
+          "title": "첫 적격 work_unit 검증 실패에서 고정 Goal을 유지하고 같은 Goal의 제한된 세부 Task로 이어지며, 실패 연쇄와 stale 상태 덮어쓰기를 차단한 실제 전이 1건을 확보한다.",
+          "resource_key": "north-star:polestar:fixed-goal-continuity:v1",
+          "status": "parked_verification_failed",
+          "revision": 1,
+          "proposal": {
+            "id": "fixed_goal_verification_continuity_20260827_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "improvement",
+            "title": "검증 실패 뒤에도 고정 Goal을 유지하고 세부 Task로 이어가기",
+            "action": "이 제안의 승인만으로 전이를 활성화하지 않는다. 별도 구현 승인 뒤 제공된 상태 요약을 로컬 정본과 대조하고 기존 Goal 연속성 시도와의 비중복을 확인한다. 적격 실패는 유효 승인 아래 실행된 work_unit의 verification_failed 결과, 부모 Goal 미완료, 중단 사유 없음, 같은 resource와 Goal에서 60분 이내에 원인 하나를 다룰 수 있음, acts_without_outcome 3회 미만을 모두 충족한 사건으로 고정한다. 원인이 확인되면 실패 work_unit만 닫고 부모 Goal 핵심 필드를 유지하며 같은 main_task_id의 세부 Task 하나로 이어지는 최소 로컬 변경안을 적용한다. 변경 범위, revision·fingerprint 사전조건과 되돌리기를 미리 고정하고 값이 다르면 중단한다. 구현 확인과 실제 결과를 분리하고 첫 자연 적격 전이를 별도 검토자가 확인한다.",
+            "owner_value": "검증 실패 한 건이 새 Goal 생성과 낡은 제안 반복으로 번지는 경로를 제한해 같은 경제자유 결과에 대한 재판단과 중복 실행을 줄일 수 있는지 실제 사례로 확인한다. 단일 성공을 일반적인 비용 절감이나 재발 방지로 확대하지 않고, Goal 전제 자체가 잘못됐거나 회복 불가능한 경우에는 세부 Task 연쇄를 멈춰 소유자 시간과 실행 비용을 보호한다.",
+            "metric": "168시간 관찰 창의 전체 적격 사건 수와 판정 제외 사유를 먼저 고정한다. 첫 적격 사건에서 부모 Goal 유지 1건, Goal 핵심 필드 변경 0건, 실패 work_unit 종료 1건, 같은 main_task_id의 후속 세부 Task 1건, 새 Main Task 자동 생성 0건, 중복 전달 0건, stale 상태 덮어쓰기 0건을 센다. 같은 Goal의 acts_without_outcome가 3회에 도달한 경우 추가 Task 생성 0건과 needs_owner_review 동결 1건을 센다. 첫 사건 실패를 뒤 사건으로 교체하지 않는다. 테스트·validator·dry-run·상태 파일 형식 검사는 결과 수치에 포함하지 않는다.",
+            "baseline_ref": "finance/north_star_status.json#/current_objective; finance/north_star_status.json#/active_main_tasks; finance/north_star_status.json#/parked_main_tasks; finance/north_star_status.json#/recent_history. 제공된 2026-08-27 상태 요약에는 active_main_tasks 0건과 parked_verification_failed Main Task 6건이 기록돼 있다. 이 수치는 제공된 스냅샷의 기준선일 뿐 현재 상태, 여섯 실패의 공통 원인, 전이 코드 결함이나 본 제안의 비중복을 입증하지 않는다. 승인된 실행 시작 때 현재 상태, 각 실패의 전이 사유와 기존 Goal 연속성 시도를 읽기 전용으로 대조하고, 수치나 원인이 재현되지 않으면 수정 없이 중단한다.",
+            "prediction": "60분은 중복 대조, 적격 판정식 고정, 전이 원인 특정, 최소 수정과 구현 검증의 상한이다. 이 범위에서 안전한 수정과 복구 가능성을 확정하지 못하면 부분 활성화 없이 중단될 것으로 본다. 수정이 활성화되고 168시간 안에 적격 사건이 발생하면 첫 사건에서 부모 Goal이 유지되고 같은 Goal의 후속 세부 Task만 생성될 것으로 예측한다. 부모 Goal이 자동 주차되거나 Goal 핵심 필드가 바뀌거나 새 Main Task가 생성되거나 후속 Task가 실패 원인보다 범위를 넓히거나 stale 상태를 덮어쓰면 예측은 반증된다. 적격 사건이 없으면 성공으로 세지 않고 미결론으로 종료한다.",
+            "timebox_minutes": 60,
+            "done_condition": "비중복, 현재 기준선, 전이 원인, 적격 실패 판정식, acts_without_outcome 3회 상한, 동결 조건, 변경 범위, revision·fingerprint 사전조건과 되돌리기가 사전에 기록돼야 한다. 완료 판정에는 첫 실제 적격 사건의 식별자, 전후 revision과 fingerprint, 전이 사유, 부모 Goal 핵심 필드, 실패 work_unit과 후속 세부 Task의 main_task_id를 대조한 독립 런타임 근거가 필요하다. 부모 Goal 유지 1건, 핵심 필드 변경 0건, 같은 Goal의 후속 세부 Task 1건, 새 Main Task 생성·중복 전달·stale 상태 반영 각 0건이어야 한다. 첫 사건 실패는 교체하지 않는다. 168시간 동안 적격 사건이 없으면 observation_inconclusive이며 완료가 아니다. 테스트·validator·dry-run·형식 검사와 코드 존재는 Goal 완료 근거가 아니다.",
+            "rollback": "새 전이 로직의 사용을 중단하고 승인된 변경의 정확한 역패치로 이전 구현으로 돌아간다. 전체 상태 스냅샷을 덮어쓰지 않는다. 지속 상태 보정이 필요하면 현재 revision과 fingerprint가 변경 직후 값과 모두 일치할 때만 이번 변경이 건드린 필드에 한정해 수행한다. 불일치나 동시 변경이 있으면 자동 복구하지 않고 needs_owner_review로 동결한다. 이미 남은 실패·전이·검증 기록은 삭제하거나 숨기지 않는다. 롤백은 자동 재시도, 새 Goal 생성이나 추가 상태 복구 권위를 만들지 않는다.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:polestar:fixed-goal-continuity:v1",
+            "artifact_relpath": "finance/polestar-runs/fixed_goal_verification_continuity_20260827_v1/result.md",
+            "observation": {
+              "after_hours": 168,
+              "method": "자동 일정, 인위적 실패나 재시도를 만들지 않는다. 수정 활성화 뒤 168시간 동안 발생한 모든 잠재 사건을 사전 고정한 적격 판정식으로 분류하고 제외 사유를 남긴다. 첫 적격 사건을 결과 사례로 고정해 부모 Goal 전후 revision과 fingerprint, 실패 work_unit 종료, 후속 세부 Task의 main_task_id와 범위, 새 Main Task 생성, 중복 전달과 stale 덮어쓰기 여부를 이전 구현에 참여하지 않은 별도 검토자가 확인한다. 첫 사건 실패를 뒤 사건으로 대체하지 않는다. 적격 사건이 없으면 다음 별도 승인된 수동 검토에서 observation_inconclusive로 종료하고 슬롯을 비우며 성공, 자동 재시도나 새 Goal 생성으로 해석하지 않는다."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "external_contact": false,
+              "financial_action": false,
+              "raw_financial_rows": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "account_access": false,
+              "paid_quota": false,
+              "implementation_requires_separate_approval": true
+            },
+            "main_task_contract": {
+              "owner_outcome": "첫 적격 work_unit 검증 실패에서 고정 Goal을 유지하고 같은 Goal의 제한된 세부 Task로 이어지며, 실패 연쇄와 stale 상태 덮어쓰기를 차단한 실제 전이 1건을 확보한다.",
+              "goal_metric": "첫 적격 런타임 전이 1건, 부모 Goal 핵심 필드 변경 0건, 실패 work_unit 종료 1건, 같은 main_task_id의 후속 세부 Task 1건, 새 Main Task 생성 0건, 중복 전달 0건, stale 상태 덮어쓰기 0건",
+              "goal_done_condition": "적격 사건은 유효 승인 아래 실행된 work_unit의 verification_failed 결과이며 부모 Goal 미완료, 명시적 소유자 중단·안전 차단 없음, 같은 resource와 Goal 아래 60분 이내의 로컬 가역 세부 Task로 실패 원인을 다룰 수 있음, acts_without_outcome 3회 미만을 모두 충족해야 한다. 수정 뒤 처음 발생한 적격 사건에서 부모 Goal의 id, owner_outcome, goal_metric, goal_done_condition과 fingerprint가 유지되고 실패한 work_unit만 종료돼야 한다. 실패 원인 하나를 다루는 후속 세부 Task가 같은 main_task_id 아래 생성되고 새 Main Task 생성, Goal 수정, 중복 전달, stale 상태 덮어쓰기와 안전 gate 완화가 각각 0건이어야 한다. Goal 전제가 무효화됐거나 필수 입력이 사라졌거나 제외된 권한·접근이 필요하거나 acts_without_outcome가 3회에 도달하면 새 세부 Task를 만들지 않고 needs_owner_review로 동결한다. 첫 적격 사건 실패를 뒤 사건으로 대체하지 않는다. 테스트·validator·dry-run·fixture와 형식 검사는 Goal 완료가 아니다. 후속 제안은 이 Goal을 수정하지 않고 미완료 work_unit만 구체화한다.",
+              "work_units": [
+                {
+                  "id": "transition_boundary",
+                  "title": "검증 실패 전이와 중복 경계 찾기",
+                  "done_condition": "제공된 기준선을 현재 사실로 가정하지 않고 기존 과업의 소유자 결과, Goal 완료조건, 입력, 전이 대상과 resource_key를 의미 기준으로 대조한다. 기존 Goal 연속성 시도와 비중복이 확인되고, work_unit 검증 실패가 부모 Goal 주차와 새 Goal 생성으로 이어지는 현재 코드·상태 경로가 하나로 특정돼야 한다. 기준선, 원인이나 비중복을 재현하지 못하면 수정 없이 중단한다.",
+                  "phase": "discover"
+                },
+                {
+                  "id": "continuity_gate",
+                  "title": "적격 실패와 연쇄 중단 조건 고정하기",
+                  "done_condition": "적격 실패 체크리스트, Goal 전제 무효·회복 불가·안전 차단의 needs_owner_review 조건, acts_without_outcome 3회 상한, 유지할 Goal 필드, 허용 파일과 상태 필드, revision·fingerprint 사전조건, 원자적 저장 경계, 후속 세부 Task 범위와 rollback 조건이 수정 전에 고정된다. 판정 불가나 stale 상태는 통과시키지 않는다.",
+                  "phase": "triage"
+                },
+                {
+                  "id": "transition_fix",
+                  "title": "고정 Goal 연속성 전이 적용하기",
+                  "done_condition": "적격 검증 실패에서는 실패 work_unit만 닫고 같은 main_task_id의 후속 세부 Task 하나를 허용하며, 상한·동결 조건에서는 새 Task나 Goal을 만들지 않는 최소 로컬 수정이 60분 안에 적용된다. 저장은 revision과 fingerprint가 모두 일치할 때만 수행한다. 허용 목록 밖 쓰기, 새 Goal 자동 생성, 외부 쓰기, 일정 변경, 원본 삭제와 안전 gate 완화는 추가하지 않는다. dry-run과 역패치 복구 연습에 실패하면 활성화하지 않는다.",
+                  "phase": "act"
+                },
+                {
+                  "id": "runtime_continuity_evidence",
+                  "title": "첫 실제 적격 전이에서 Goal 연속성 확인하기",
+                  "done_condition": "이전 구현에 참여하지 않은 별도 검토자가 168시간의 전체 잠재 사건에 적격 판정식을 적용하고 첫 적격 사건을 고정한다. 사건 식별자, 전후 revision과 fingerprint, 전이 사유, 부모 Goal 핵심 필드, 실패 work_unit, 후속 세부 Task와 전달 기록을 대조해 부모 Goal 유지 1건, 같은 Goal의 후속 세부 Task 1건, 새 Main Task 생성·중복 전달·stale 덮어쓰기 각 0건을 확인해야 한다. 첫 사건 실패를 교체하지 않고, 사건 부재나 독립 근거 부족은 observation_inconclusive로 종료한다. 테스트·validator·dry-run과 fixture는 결과 근거로 세지 않는다.",
+                  "phase": "verify"
+                }
+              ],
+              "observation_role": "passive_checkpoint_not_work_unit",
+              "realized_value_requires_separate_approval": true
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "ok"
+              }
+            ],
+            "proposal_kind": "new_main_task",
+            "main_task_id": "fixed_goal_verification_continuity_20260827_v1",
+            "revision": 1,
+            "promoted_from_main_task_id": null,
+            "promotion_candidate_id": null,
+            "loop_contract": {
+              "phases": [
+                "discover",
+                "triage",
+                "act",
+                "verify"
+              ],
+              "max_acts_without_outcome": 3,
+              "independent_verification_required": true,
+              "hierarchy": {
+                "main_task": "goal_until_verified_done_condition",
+                "work_units": "children_until_independent_owner_outcome",
+                "observation": "passive_checkpoint_not_work_unit"
+              },
+              "subtask_promotion": {
+                "required": [
+                  "independent_done_condition",
+                  "independent_observation",
+                  "parent_remains_coherent"
+                ],
+                "size_triggers": [
+                  "over_60_minutes",
+                  "over_3_safe_acts",
+                  "different_resource",
+                  "recurring_operation"
+                ]
+              }
+            },
+            "fingerprint": "07eb437001a2f5d0c4fed3a9d59645b72c8a508b1bb3b8fa29efe6a76cbbdcb9",
+            "status": "pending",
+            "created_at": "2026-08-27T01:10:39.344Z",
+            "confirmed_delivery_count": 1,
+            "last_delivered_at": "2026-08-27T01:10:39.344Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "07eb437001a2f5d0c4fed3a9d59645b72c8a508b1bb3b8fa29efe6a76cbbdcb9:2026-08-27T01",
+              "started_at": "2026-08-27T01:10:39.344Z",
+              "message_id": 23874
+            }
+          },
+          "loop_iteration": 1,
+          "acts_without_outcome": 1,
+          "revision_rejections": 0,
+          "checkpoints": [
+            {
+              "iteration": 1,
+              "at": "2026-08-27T01:31:38.961Z",
+              "phases": {
+                "discover": "현재 실행을 제외한 active 0건과 parked_verification_failed 6건을 확인했으나 전이 writer 경로는 범위 내에서 특정하지 못했다.",
+                "triage": "적격 판정식, 3회 상한, 동결 조건, Goal 보존 필드, revision·fingerprint 사전조건과 rollback을 고정했다.",
+                "act": "구현 수준 비중복·writer 원인·역패치를 확정할 수 없어 부분 활성화 없이 중단하고 result.md만 생성했다.",
+                "verify": "기존 입력 해시가 유지됐고 정본 validator가 통과했다. 이는 구현 확인이며 실제 결과 근거는 아니다."
+              },
+              "completion": "continue",
+              "evidence_ref": "finance/polestar-runs/fixed_goal_verification_continuity_20260827_v1/result.md",
+              "verification": {
+                "verdict": "fail",
+                "actual_observation": "artifact는 존재하고 4개 phase를 기록했지만, Act에서 전이 로직을 적용하지 않았고 Verify에서도 첫 실제 적격 전이가 없었다. 정본 상태도 대상이 executing이며 work_unit_history와 checkpoints가 비어 있어 완료 조건이 충족되지 않았다.",
+                "evidence_ref": "finance/north_star_status.json#/accountability/hourly_proposal_policy/active_main_tasks/0"
+              },
+              "cost_receipt": {
+                "kind": "main_task_execution",
+                "executor_token_usage": null,
+                "verifier_token_usage": null
+              }
+            }
+          ],
+          "revisions": [],
+          "work_unit_history": [
+            {
+              "id": "fixed_goal_verification_continuity_20260827_v1",
+              "fingerprint": "07eb437001a2f5d0c4fed3a9d59645b72c8a508b1bb3b8fa29efe6a76cbbdcb9",
+              "sequence": 1,
+              "title": "검증 실패 뒤에도 고정 Goal을 유지하고 세부 Task로 이어가기",
+              "status": "verification_failed",
+              "approved_at": "2026-08-27T01:27:35.796Z",
+              "started_at": "2026-08-27T01:27:36.235Z",
+              "completion": "continue",
+              "completed_at": "2026-08-27T01:31:38.961Z",
+              "evidence_ref": "finance/polestar-runs/fixed_goal_verification_continuity_20260827_v1/result.md"
+            }
+          ],
+          "created_at": "2026-08-27T01:27:35.796Z",
+          "promoted_from_main_task_id": null,
+          "goal": {
+            "id": "fixed_goal_verification_continuity_20260827_v1",
+            "owner_outcome": "첫 적격 work_unit 검증 실패에서 고정 Goal을 유지하고 같은 Goal의 제한된 세부 Task로 이어지며, 실패 연쇄와 stale 상태 덮어쓰기를 차단한 실제 전이 1건을 확보한다.",
+            "metric": "첫 적격 런타임 전이 1건, 부모 Goal 핵심 필드 변경 0건, 실패 work_unit 종료 1건, 같은 main_task_id의 후속 세부 Task 1건, 새 Main Task 생성 0건, 중복 전달 0건, stale 상태 덮어쓰기 0건",
+            "done_condition": "적격 사건은 유효 승인 아래 실행된 work_unit의 verification_failed 결과이며 부모 Goal 미완료, 명시적 소유자 중단·안전 차단 없음, 같은 resource와 Goal 아래 60분 이내의 로컬 가역 세부 Task로 실패 원인을 다룰 수 있음, acts_without_outcome 3회 미만을 모두 충족해야 한다. 수정 뒤 처음 발생한 적격 사건에서 부모 Goal의 id, owner_outcome, goal_metric, goal_done_condition과 fingerprint가 유지되고 실패한 work_unit만 종료돼야 한다. 실패 원인 하나를 다루는 후속 세부 Task가 같은 main_task_id 아래 생성되고 새 Main Task 생성, Goal 수정, 중복 전달, stale 상태 덮어쓰기와 안전 gate 완화가 각각 0건이어야 한다. Goal 전제가 무효화됐거나 필수 입력이 사라졌거나 제외된 권한·접근이 필요하거나 acts_without_outcome가 3회에 도달하면 새 세부 Task를 만들지 않고 needs_owner_review로 동결한다. 첫 적격 사건 실패를 뒤 사건으로 대체하지 않는다. 테스트·validator·dry-run·fixture와 형식 검사는 Goal 완료가 아니다. 후속 제안은 이 Goal을 수정하지 않고 미완료 work_unit만 구체화한다.",
+            "fingerprint": "b0f238063b7048bdbd4e02b82054fdeaafa8a30d354083e9f344a37f1aa2d3de",
+            "status": "parked_verification_failed",
+            "created_at": "2026-08-27T01:27:35.796Z",
+            "parked_at": "2026-08-27T01:31:38.961Z"
+          },
+          "current_work_unit": null,
+          "work_unit_rejections": 0,
+          "last_started_at": "2026-08-27T01:27:36.235Z",
+          "parked_at": "2026-08-27T01:31:38.961Z",
+          "verification_problems": [
+            "independent verification did not pass",
+            "execution evidence is outside the frozen artifact"
+          ]
+        }
+      ],
+      "promotion_queue": [],
+      "empty_slot_policy": {
+        "mode": "generate_on_next_waking_tick",
+        "waking_window_kst": {
+          "first": "09:00",
+          "last": "19:00",
+          "cadence_minutes": 60
+        },
+        "blocked_receipt_required": true,
+        "next_retry_semantics": "eligibility_not_guarantee",
+        "authority_created": false
+      },
+      "empty_slot_receipt": null,
+      "loop_policy": {
+        "phases": [
+          "discover",
+          "triage",
+          "act",
+          "verify"
+        ],
+        "max_acts_without_outcome": 3,
+        "max_work_unit_rejections": 2,
+        "promotion_ttl_hours": 168,
+        "verifier_retries": 0,
+        "independent_verification_required": true,
+        "main_task_definition": "goal_until_verified_done_condition",
+        "work_unit_default": "child_until_independent_owner_outcome",
+        "observation_role": "passive_checkpoint_not_work_unit"
+      },
+      "progress_reporting": {
+        "cadence_minutes": 60,
+        "last_reported_at": "2026-08-24T10:36:13.105Z"
+      },
+      "history": [
+        {
+          "id": "repeatable_income_untried_candidate_gate_20260824_v1",
+          "fingerprint": "8c9e8ea17e7677560d989317bc190dbf27e265f636165d566cafb8f572fc97a7",
+          "outcome": "superseded_for_localization",
+          "at": "2026-08-24T08:56:40.756Z",
+          "superseded_by_fingerprint": "29cdaeffdb86183c1beb816b63251cc302655b6296f0d06bd7970e6771db1afe",
+          "delivery_count_carried_forward": 2,
+          "validation_method": "owner_requested_localization_with_three_read_only_design_reviews",
+          "sealed_proposal": {
+            "id": "repeatable_income_untried_candidate_gate_20260824_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "current_state",
+            "title": "Untried repeatable-income candidate evidence gate",
+            "action": "Review local aggregate-safe candidate notes and recorded project history within the workspace. Record sources searched and mark missing or stale coverage as unknown. Apply the proposal safety constraints. Score each eligible candidate on five frozen gates: retrievable evidence, distinct fingerprint, repeatable local output, estimated maintenance at most 2 hours/month, and a local-reversible validation taking at most 60 minutes. Select at most one candidate passing 5/5; otherwise record none and park the search.",
+            "owner_value": "Directly addresses the recorded bottleneck of owner decision effort and repeated stale proposals by presenting one reproducibly screened candidate or a bounded empty result, without representing feasibility or planned value as income.",
+            "metric": "For each candidate, passed gates out of 5 and evidence coverage as sources found over sources searched. A candidate qualifies only at 5/5 with no unknown gate; the final qualified-candidate count is exactly 0 or 1. Track later whether the result receives an explicit adopt, modify, reject, or inconclusive verdict.",
+            "baseline_ref": "finance/north_star_status.json#/current_objective records owner decision effort and repeated stale proposals as the bottleneck; #/metrics/progress_measurement records confirmed new income of KRW 0 and a gap of KRW 14,776,515; #/accountability/project_action_pipeline/project_history records excluded fingerprints.",
+            "prediction": "The frozen gate will reduce candidate-selection ambiguity to one fully evidenced candidate or a documented zero. Missing coverage causes a non-qualifying result, not an assumption. The result does not predict revenue or authorize follow-up execution.",
+            "timebox_minutes": 45,
+            "done_condition": "The immutable result lists sources searched, coverage limits, candidate fingerprints, evidence references, five gate scores, and exclusion reasons, then returns exactly one 5/5 candidate or explicit none. It states that qualification grants no authority and any follow-up requires separate approval. No status, schedule, authority, or economic metric changes; same-run completion is implementation evidence only.",
+            "rollback": "Mark the run artifact superseded and retain the prior status unchanged; do not delete or rewrite source records. The artifact grants no authority and creates no continuing task.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:repeatable-income:untried-candidate-evidence-gate:v1",
+            "artifact_relpath": "finance/polestar-runs/repeatable_income_untried_candidate_gate_20260824_v1/result.md",
+            "observation": {
+              "after_hours": 168,
+              "method": "Check local status and proposal history for an explicit adopt, modify, reject, or inconclusive verdict; verify that no excluded fingerprint recurred and record any verified blocker or income-metric change. Silence or missing evidence is inconclusive."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "financial_action": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "paid_quota": false
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "unavailable",
+                "error_code": "REVIEWER_FAILED"
+              }
+            ],
+            "fingerprint": "8c9e8ea17e7677560d989317bc190dbf27e265f636165d566cafb8f572fc97a7",
+            "status": "pending",
+            "created_at": "2026-08-24T06:48:18.757Z",
+            "confirmed_delivery_count": 2,
+            "last_delivered_at": "2026-08-24T08:00:04.471Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "8c9e8ea17e7677560d989317bc190dbf27e265f636165d566cafb8f572fc97a7:2026-08-24T08",
+              "started_at": "2026-08-24T08:00:04.471Z",
+              "message_id": 23672
+            }
+          }
+        },
+        {
+          "id": "repeatable_income_untried_candidate_gate_20260824_v1",
+          "fingerprint": "29cdaeffdb86183c1beb816b63251cc302655b6296f0d06bd7970e6771db1afe",
+          "outcome": "implementation_completed",
+          "at": "2026-08-24T09:05:05.393Z"
+        },
+        {
+          "id": "repeatable_income_untried_candidate_gate_20260824_v1",
+          "fingerprint": "29cdaeffdb86183c1beb816b63251cc302655b6296f0d06bd7970e6771db1afe",
+          "outcome": "completed_no_candidate",
+          "at": "2026-08-24T09:35:46.979Z",
+          "evidence_ref": "finance/polestar-runs/repeatable_income_untried_candidate_gate_20260824_v1/result.md",
+          "migration_evidence": {
+            "artifact_sha256": "1ca7621730b11c52200820afc13df5e9408c3854e0fe31b2f7764b76179ca784",
+            "source_count": 6,
+            "candidate_count": 3,
+            "gate_count": 5
+          }
+        },
+        {
+          "id": "economic_gap_evidence_latency_20260824_v1",
+          "fingerprint": "dd943c547d895004ad1dc73f8d771eec41bca3f9b7a4044c176ce5a1d9cae208",
+          "outcome": "implementation_completed",
+          "at": "2026-08-24T10:36:12.241Z"
+        },
+        {
+          "id": "economic_gap_evidence_latency_20260824_v1",
+          "fingerprint": "dd943c547d895004ad1dc73f8d771eec41bca3f9b7a4044c176ce5a1d9cae208",
+          "outcome": "observation_modify_early_falsifier",
+          "at": "2026-08-24T10:55:15.343Z",
+          "evidence_ref": "docs/task-specs/2026-08-24-consumption-main-task.md"
+        },
+        {
+          "id": "economic_gap_evidence_latency_20260824_v1",
+          "fingerprint": "dd943c547d895004ad1dc73f8d771eec41bca3f9b7a4044c176ce5a1d9cae208",
+          "outcome": "reframed_as_predecessor_evidence",
+          "at": "2026-08-24T10:55:15.343Z",
+          "successor_main_task_id": "consumption_behavior_savings_targets_20260824_v1"
+        },
+        {
+          "id": "consumption_behavior_savings_targets_20260824_v1",
+          "fingerprint": "7108d45df679c96b93c8a465e35c529667d58a8e31f0556a2b181417268c88e3",
+          "outcome": "completed_for_decision_with_owner_attestation",
+          "at": "2026-08-24T12:33:58Z",
+          "evidence_ref": "finance/polestar-runs/consumption_behavior_savings_targets_20260824_v1/owner-decision.md",
+          "successor_main_task_id": "first_incremental_deposit_20260824_v1"
+        },
+        {
+          "id": "first_incremental_deposit_20260824_v1",
+          "fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8",
+          "outcome": "one_turn_auto_approved",
+          "at": "2026-08-25T00:03:15.000Z",
+          "grant_id": "owner-turn-20260825T090315KST",
+          "first_checkpoint_only": true
+        },
+        {
+          "id": "first_incremental_deposit_20260824_v1",
+          "fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8",
+          "outcome": "implementation_completed",
+          "at": "2026-08-25T00:08:27.101Z"
+        },
+        {
+          "id": "first_incremental_deposit_20260825_v2",
+          "fingerprint": "c1cf8c7b8f09570358a4ce1d0dfd9309d2046bf32998c6081532b4012062f445",
+          "outcome": "superseded_by_goal_work_unit_migration",
+          "at": "2026-08-25T02:31:48.856Z",
+          "sealed_proposal": {
+            "id": "first_incremental_deposit_20260825_v2",
+            "main_task_id": "first_incremental_deposit_20260824_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "improvement",
+            "title": "첫 추가 입금 후보인 고정 범위 미니 리뷰 완성하기",
+            "action": "승인되면 기존 결과의 API·웹훅 안정성 미니 리뷰 가설 하나만 사용한다. 먼저 기존 산출물에 같은 제공 범위와 합성 예시가 이미 있는지 대조하고, 중복이면 새 패키징 없이 중단한다. 비중복이면 해결할 문제, 입력 자료, 수행 범위, 제외 범위, 전달 결과, 완료 기준, 예상 소요와 중단 조건을 한 장으로 고정한다. 합성 예시에는 대표 실패 패턴 2개와 적용 가능한 체크리스트·수정 가이드를 넣고 모든 예시를 합성 자료라고 표시한다. 대가 조건은 기존 결과에 명시적 예산이나 비교 근거가 있을 때만 그 근거와 함께 초안으로 남기며, 없으면 미정으로 둔다. 이 패키징은 한 번만 허용하고 외부 단계는 별도 승인 전까지 실행하지 않는다.",
+            "owner_value": "문서 완성이 수익을 만든다고 가정하지 않고, 기존 가설이 외부 검증 승인을 요청할 만큼 구체적인지 한 번의 제한된 로컬 실행으로 판정해 반복 패키징과 소유자 판단 부담을 막는다.",
+            "metric": "비중복 판정 1건, 고정 범위 제공물 0~1개, 합성 실패 패턴 2개, 체크리스트·수정 가이드 1세트, 외부 진입 게이트의 통과·실패·미정 판정 1건을 기록한다. 실제 추가 입금은 0~1건으로 따로 세며 로컬 완성, 검사 통과, 게이트 통과는 수익이나 채택 근거로 세지 않는다.",
+            "baseline_ref": "finance/polestar-runs/first_incremental_deposit_20260824_v1/result.md; finance/polestar-runs/repeatable_income_untried_candidate_gate_20260824_v1/result.md; finance/north_star_status.json#/metrics/progress_measurement",
+            "prediction": "단일 기존 가설, 신규 수요 조사 0건, 합성 실패 패턴 2개와 제공물 1개로 범위를 제한하면 55분 안에 비중복 제공물 1개 또는 중복·근거 부족에 따른 중단 판정이 나온다. 범위를 고정할 수 없거나 실제 시스템·외부 자료·계정 접근이 필요하거나 품질 기준을 충족하지 못하면 예측은 반증된다.",
+            "timebox_minutes": 55,
+            "done_condition": "기존 산출물과의 비중복 근거 또는 중복 중단 판정이 기록된다. 비중복이면 제공 범위, 제외 범위, 입력, 결과 형식, 완료 기준, 중단 조건, 근거가 있는 대가 조건 또는 미정 표시, 합성 실패 패턴 2개, 체크리스트·수정 가이드가 새 산출물에 기록된다. 모든 합성 내용에는 합성·예시 표시를 붙인다. 대상 적합성, 도달 경로, 대가 근거 중 하나라도 미정이면 외부 진입 게이트는 통과하지 않는다. 패키징은 추가 반복하지 않으며 외부 행동은 별도 승인 전까지 대기한다. 검사 통과는 구현 확인일 뿐 소유자 결과나 수익 근거가 아니다. Main Task는 적격 입금이 독립 근거로 확인될 때만 끝난다.",
+            "rollback": "새 산출물을 폐기 대상으로 표시하고 기존 Main Task, 기준선, 체크포인트 이력을 그대로 유지한다. 합성 예시는 외부에 제공하지 않으며 원본이나 기존 산출물은 삭제하거나 덮어쓰지 않는다.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:first-incremental-deposit:public-demand:v1",
+            "artifact_relpath": "finance/polestar-runs/first_incremental_deposit_20260825_v2/result.md",
+            "observation": {
+              "after_hours": 72,
+              "method": "제공물의 채택·수정·기각·중복 중단과 외부 진입 게이트 상태만 수동으로 확인한다. 무응답, 문서 완성, 검사 통과는 가치 실현으로 보지 않는다. 실제 입금은 별도 승인된 외부 실행 뒤 독립 정산 근거가 생겼을 때만 판정한다."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "financial_action": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "paid_quota": false
+            },
+            "main_task_contract": {
+              "owner_outcome": "2026-09-23까지 급여 밖의 신규·증액 원천에서 실제 추가 입금 1건을 만든다.",
+              "work_units": [
+                {
+                  "id": "scope",
+                  "title": "비중복 근거와 제공 범위 고정하기",
+                  "done_condition": "기존 산출물과의 중복 여부가 기록되고, 비중복이면 문제 하나의 입력, 범위, 제외 항목과 중단 조건이 고정된다.",
+                  "phase": "discover"
+                },
+                {
+                  "id": "offer",
+                  "title": "최소 유료 제공물과 외부 진입 게이트 판정하기",
+                  "done_condition": "납품 가능성, 본업 영향, 대상 적합성, 도달 경로와 대가 근거가 통과·실패·미정으로 기록되고 제공물 1개 또는 중단 이유가 확정된다.",
+                  "phase": "triage"
+                },
+                {
+                  "id": "package",
+                  "title": "고정 범위 제공물과 합성 예시 완성하기",
+                  "done_condition": "외부 접근 없이 고정 범위 설명서, 합성 실패 패턴 2개, 체크리스트·수정 가이드가 완성되고 모든 합성 내용에 예시 표시가 붙는다.",
+                  "phase": "act"
+                },
+                {
+                  "id": "deposit",
+                  "title": "별도 승인 뒤 입금 독립 확인하기",
+                  "done_condition": "별도 승인된 외부 실행 뒤 적격 입금 1건과 직접 비용이 독립 근거로 확인된다. 결과가 없으면 Main Task는 미완료로 남는다.",
+                  "phase": "verify"
+                }
+              ],
+              "observation_role": "passive_checkpoint_not_work_unit",
+              "realized_value_requires_separate_approval": true
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "ok"
+              }
+            ],
+            "proposal_kind": "amendment",
+            "revision": 2,
+            "promoted_from_main_task_id": null,
+            "promotion_candidate_id": null,
+            "loop_contract": {
+              "phases": [
+                "discover",
+                "triage",
+                "act",
+                "verify"
+              ],
+              "max_acts_without_outcome": 3,
+              "independent_verification_required": true,
+              "hierarchy": {
+                "main_task": "owner_outcome",
+                "work_units": "children_until_independent_owner_outcome",
+                "observation": "passive_checkpoint_not_work_unit"
+              },
+              "subtask_promotion": {
+                "required": [
+                  "independent_done_condition",
+                  "independent_observation",
+                  "parent_remains_coherent"
+                ],
+                "size_triggers": [
+                  "over_60_minutes",
+                  "over_3_safe_acts",
+                  "different_resource",
+                  "recurring_operation"
+                ]
+              }
+            },
+            "fingerprint": "c1cf8c7b8f09570358a4ce1d0dfd9309d2046bf32998c6081532b4012062f445",
+            "status": "pending",
+            "created_at": "2026-08-25T01:00:01.751Z",
+            "confirmed_delivery_count": 1,
+            "last_delivered_at": "2026-08-25T01:00:01.751Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "c1cf8c7b8f09570358a4ce1d0dfd9309d2046bf32998c6081532b4012062f445:2026-08-25T01",
+              "started_at": "2026-08-25T01:00:01.751Z",
+              "message_id": 23786
+            }
+          },
+          "stale_owner_token_blocked": true
+        },
+        {
+          "id": "first_incremental_deposit_20260824_v1",
+          "fingerprint": "2480bcb91db68781d79a461c346fb16f71d1f8bf477b73f99d49dc9d3ce803af",
+          "outcome": "migrated_main_task_to_fixed_goal",
+          "at": "2026-08-25T02:31:48.856Z",
+          "preserved_checkpoint_count": 1,
+          "next_transition": "generate_work_unit"
+        },
+        {
+          "id": "first_incremental_deposit_offer_gate_20260825_v1",
+          "fingerprint": "25af13b5496e5e5b169c401e4c1437f5956f88edd0f8f091c4d41347c16ddb27",
+          "outcome": "implementation_completed",
+          "at": "2026-08-25T05:46:18.178Z"
+        },
+        {
+          "id": "first_incremental_deposit_20260824_v1",
+          "fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-25T05:54:07.459Z"
+        },
+        {
+          "id": "first_incremental_deposit_remaining_signal_gate_20260825_v1",
+          "fingerprint": "eb4697cf90607ae30690ccc6771c444d565add5b3bf1df4ed359861f9533a9a7",
+          "outcome": "implementation_completed",
+          "at": "2026-08-25T05:54:07.459Z"
+        },
+        {
+          "id": "one_turn_economic_decision_20260825_v1",
+          "fingerprint": "b0c661042714b06b6afea470424a870c9f102da0a3977cf242bdc34a6ba99152",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-26T00:09:15.695Z"
+        },
+        {
+          "id": "one_turn_economic_decision_20260825_v1",
+          "fingerprint": "b0c661042714b06b6afea470424a870c9f102da0a3977cf242bdc34a6ba99152",
+          "outcome": "implementation_completed",
+          "at": "2026-08-26T00:09:15.695Z"
+        },
+        {
+          "id": "polestar_active_goal_summary_fix_20260826",
+          "outcome": "removed_noncanonical_goal_summary",
+          "at": "2026-08-26T00:12:03.197Z",
+          "canonical_path": "active_main_tasks",
+          "removed": true
+        },
+        {
+          "id": "polestar_parked_goal_status_fix_20260826",
+          "outcome": "synchronized_parked_goal_status",
+          "at": "2026-08-26T00:12:50.423Z",
+          "changed": 2
+        },
+        {
+          "id": "compensation_evidence_asset_20260826_v1",
+          "fingerprint": "8a250a240189a6d1f96f8c7a35d3c1c1c9e2f323f05a4ddb115d0d431645a039",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-26T00:18:35.773Z"
+        },
+        {
+          "id": "compensation_evidence_asset_20260826_v1",
+          "fingerprint": "8a250a240189a6d1f96f8c7a35d3c1c1c9e2f323f05a4ddb115d0d431645a039",
+          "outcome": "implementation_completed",
+          "at": "2026-08-26T00:18:35.773Z"
+        },
+        {
+          "id": "polestar_pre_restart_park_sync_20260826",
+          "outcome": "synchronized_parked_goal_status",
+          "at": "2026-08-26T00:19:06.544Z",
+          "changed": 1
+        },
+        {
+          "id": "repeat_local_work_time_reduction_20260826_v1",
+          "fingerprint": "ab2e947c71b3edf8f3a2aaf4ab9fa1b8bc6d15beef39b843e4ba03dd7fc92e25",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-26T00:24:41.962Z"
+        },
+        {
+          "id": "repeat_local_work_time_reduction_20260826_v1",
+          "fingerprint": "ab2e947c71b3edf8f3a2aaf4ab9fa1b8bc6d15beef39b843e4ba03dd7fc92e25",
+          "outcome": "implementation_completed",
+          "at": "2026-08-26T00:24:41.962Z"
+        },
+        {
+          "id": "economic_metric_evidence_replay_20260826_v1",
+          "fingerprint": "61ada0c31a64b20846c9aaeb7403d4cf37e0465482218889283af723d3ef496d",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-27T00:21:51.627Z"
+        },
+        {
+          "id": "economic_metric_evidence_replay_20260826_v1",
+          "fingerprint": "61ada0c31a64b20846c9aaeb7403d4cf37e0465482218889283af723d3ef496d",
+          "outcome": "implementation_completed",
+          "at": "2026-08-27T00:21:51.627Z"
+        },
+        {
+          "id": "first_pass_local_outcome_evidence_20260827_v1",
+          "fingerprint": "215bc03da0d9d8225b5d5525235ee2b674e2225fa4308c4913beba6271f67762",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-27T01:10:38.527Z"
+        },
+        {
+          "id": "first_pass_local_outcome_evidence_20260827_v1",
+          "fingerprint": "215bc03da0d9d8225b5d5525235ee2b674e2225fa4308c4913beba6271f67762",
+          "outcome": "implementation_completed",
+          "at": "2026-08-27T01:10:38.527Z"
+        },
+        {
+          "id": "fixed_goal_verification_continuity_20260827_v1",
+          "fingerprint": "07eb437001a2f5d0c4fed3a9d59645b72c8a508b1bb3b8fa29efe6a76cbbdcb9",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-27T01:31:38.961Z"
+        },
+        {
+          "id": "fixed_goal_verification_continuity_20260827_v1",
+          "fingerprint": "07eb437001a2f5d0c4fed3a9d59645b72c8a508b1bb3b8fa29efe6a76cbbdcb9",
+          "outcome": "implementation_completed",
+          "at": "2026-08-27T01:31:38.961Z"
+        }
+      ],
+      "activation_gate": "load_schedule_and_restart_bridge_only_after_exact_owner_approval",
+      "activated_at": "2026-08-24T06:10:57.622Z",
+      "review_on": "2026-09-07",
+      "cost_control": {
+        "schema": "north_star.polestar_cost.v1",
+        "day_kst": "2026-08-27",
+        "daily_limits": {
+          "proposal_generation_runs": 4,
+          "execution_runs": 3,
+          "verification_runs": 3
+        },
+        "counts": {
+          "proposal_generation_runs": 3,
+          "execution_runs": 3,
+          "verification_runs": 3
+        },
+        "retry_policy": {
+          "proposal": 0,
+          "execution": 0,
+          "verification": 0
+        },
+        "stop_behavior": "progress_only_no_new_model_calls",
+        "zero_token_wait": true,
+        "receipts": [
+          {
+            "at": "2026-08-24T10:29:44.264Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-24T10:55:15.343Z",
+            "kind": "owner_reframe_proposal_generation",
+            "generation_turns": 1,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-24T23:50:05Z",
+            "kind": "proposal_generation",
+            "generation_turns": 1,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-25T01:00:01.751Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-25T03:00:01.755Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-25T05:46:18.992Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-26T00:00:02.838Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-26T00:09:16.514Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-26T00:18:36.612Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-26T00:24:42.810Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-27T00:21:52.462Z",
+            "kind": "proposal_generation",
+            "generation_turns": 3,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-27T01:10:39.344Z",
+            "kind": "proposal_generation",
+            "generation_turns": 3,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-08-27T01:31:39.818Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          }
+        ]
+      }
+    },
+    "tone": "firm_strong_teasing_no_degradation",
+    "speech_style": {
+      "register": "banmal",
+      "honorifics": false,
+      "owner_requested_at": "2026-08-24T12:33:58Z"
+    },
+    "teasing": {
+      "enabled": true,
+      "style": "strong_dc_like",
+      "target": "delay_excuse_or_inaction_only",
+      "max_sentences_per_nudge": 1,
+      "disable_phrases": [
+        "톤 낮춰",
+        "조롱 중단"
+      ],
+      "forbidden": [
+        "family",
+        "protected_identity",
+        "appearance",
+        "health",
+        "trauma",
+        "intelligence",
+        "personal_worth",
+        "threat"
+      ]
+    },
+    "cadence": "hourly_ox_pilot",
+    "quiet_hours": "20:00-08:30_kst",
+    "accepted_responses": [
+      "done",
+      "defer_with_date",
+      "decline",
+      "blocked_with_non_sensitive_reason",
+      "opt_out"
+    ],
+    "response_policy": {
+      "done": "close_action_and_update_only_verified_metrics",
+      "defer_with_date": "reschedule_at_most_twice_then_park_for_cooldown",
+      "max_deferrals_per_action": 2,
+      "decline": "close_action_permanently_without_retry",
+      "blocked_with_non_sensitive_reason": "reduce_friction_without_requesting_account_or_payment_details",
+      "opt_out": "disable_accountability_immediately"
+    },
+    "reframe_after_nudges": 2,
+    "max_nudges_per_action": 5,
+    "cooldown_days_after_cap": 14,
+    "completed_actions": [
+      {
+        "id": "verify_claude_plan_2026-07-22",
+        "purpose_axis": "economic_freedom",
+        "proposal_axis": "current_state",
+        "track": "expense_reduction",
+        "status": "completed",
+        "created_on": "2026-07-22",
+        "due_on": "2026-07-22",
+        "nudge_count": 3,
+        "deferral_count": 0,
+        "last_nudged_at": "2026-07-24T00:20:05.091Z",
+        "completed_on": "2026-07-24",
+        "completion_evidence": "owner confirmed Claude billing plan is USD 19",
+        "estimated_impact": "move USD 181/month from planned to realized only if billing confirms it",
+        "prompt": "Claude 결제 페이지에서 현재 플랜이 USD 19로 바뀌었는지만 확인하고 완료 / 보류 날짜 / 거절 / 막힌 이유 중 하나로 답하기"
+      },
+      {
+        "id": "verify_recent_loan_split_2026-07-30",
+        "purpose_axis": "economic_freedom",
+        "proposal_axis": "current_state",
+        "track": "cashflow_visibility",
+        "status": "completed_by_authorized_estimate",
+        "created_on": "2026-07-30",
+        "due_on": "2026-07-30",
+        "nudge_count": 4,
+        "deferral_count": 0,
+        "last_nudged_at": "2026-08-04T00:20:00.750Z",
+        "completed_on": "2026-08-04",
+        "completion_evidence": "owner supplied approximate monthly payment amounts and explicitly authorized a bank-unverified principal/interest estimate",
+        "estimated_impact": "stated-payment scope 1,787,000 KRW/month split into estimated principal 1,313,031 and interest 473,969; historical BankSalad reconciliation remains unproven",
+        "evidence_ref": "finance/2026-08_estimated_monthly_loan_split.md",
+        "prompt": "최근 한 달 대출 명세에서 원금 합계와 이자 합계만 확인해서 `원금 X원 / 이자 Y원`으로 답하기. 계좌번호·대출번호는 보내지 말 것."
+      },
+      {
+        "id": "choose_next_30d_evidence_priority_2026-08-09",
+        "purpose_axis": "economic_freedom",
+        "proposal_axis": "current_state",
+        "track": "daily_action",
+        "status": "completed",
+        "created_on": "2026-08-09",
+        "due_on": "2026-08-09",
+        "nudge_count": 0,
+        "deferral_count": 0,
+        "last_nudged_at": null,
+        "completed_on": "2026-08-10",
+        "completion_evidence": "owner selected repeatable non-labor income as the next 30-day evidence priority",
+        "selected_value": "repeatable_non_labor_income",
+        "decision_changed": "route the next bounded validation toward one repeatable-income candidate instead of debt-cost verification or intentional inactivity",
+        "estimated_impact": "resolve one routing decision without claiming income, resuming external outreach, or opening multiple projects",
+        "prompt": "5분 안에 다음 30일 우선 검증축을 하나만 골라 주세요: `대출비용 위험 / 비노동 반복수입 / 추가 검증 없음`."
+      }
+    ],
+    "active_action": {
+      "id": "select_repeatable_income_candidate_channel_2026-08-10",
+      "purpose_axis": "economic_freedom",
+      "proposal_axis": "current_state",
+      "track": "daily_action",
+      "status": "superseded_by_project_gate",
+      "created_on": "2026-08-10",
+      "due_on": "2026-08-10",
+      "nudge_count": 3,
+      "deferral_count": 0,
+      "last_nudged_at": "2026-08-13T00:20:01.457Z",
+      "evidence_gap": "A local-evidence and peer-reviewed default is ready, but the owner has not approved its exact external recipient class, message, questions, or anonymized recording rule.",
+      "decision_to_change": "Whether to approve, change, or reject one frozen zero-cash healthcheck validation. Approval covers exactly one private conversation and no build, public post, second contact, access request, or paid-pilot offer.",
+      "estimated_impact": "reduce the remaining owner decision to one approval while preserving a zero-build, zero-cash, reversible first observation",
+      "evidence_refs": [
+        "finance/north_star_status.json#/accountability/completed_actions/2",
+        "finance/WORKING.md#Unknowns",
+        "finance/revenue_automation_ideas.md#Candidate-ideas",
+        "finance/repeatable_income_validation_GUIDE.md",
+        "finance/local_service_healthcheck_first_validation_packet.md",
+        "docs/task-specs/2026-08-11-repeatable-income-validation.md"
+      ],
+      "recommendation_status": "owner_approval_required",
+      "proposed_selection": {
+        "candidate": "local_service_healthcheck_mini_kit",
+        "channel": "one_private_non_sales_conversation_with_a_qualified_operator",
+        "cash_cost_krw": 0,
+        "timebox_minutes": 15,
+        "measurement": "five evidence signals scored 0-2 for a total of 10",
+        "prediction": "at least one of the first three qualified observations scores at least 7 and at least one contains an explicit paid setup or audit signal",
+        "falsifier": "all three qualified observations score below 4, or all report that a free existing tool fully solves the problem without setup or audit pain",
+        "first_observation_labels": [
+          "adopt_hypothesis_for_more_validation",
+          "modify_target_or_message",
+          "discard_candidate"
+        ],
+        "message_and_record_ref": "finance/local_service_healthcheck_first_validation_packet.md",
+        "approval_scope": "exactly one owner-selected recipient and approved message; no second contact, public post, build, access request, or paid-pilot offer"
+      },
+      "prompt": "이 단일 행동 제안은 프로젝트와 액션 승인을 섞어 이해가 어려웠으므로 2026-08-13에 프로젝트 승인 단계로 대체했습니다. 외부 연락 권한은 생성되지 않았습니다.",
+      "superseded_on": "2026-08-13",
+      "superseded_by": "approve_local_service_healthcheck_project_2026-08-13"
+    }
+  },
+  "improvement_loop": {
+    "schema": "north_star.hindsight_loop.v1",
+    "mode": "trace_trial_next_observation_promotion",
+    "max_active_candidates": 1,
+    "promotion_requires_next_observation": true,
+    "report_only_activity_is_contribution": false,
+    "candidate": {
+      "id": "bounded_accountability_repeatability_2026-07-25",
+      "state": "rejected",
+      "started_on": "2026-07-25",
+      "source_trace": {
+        "data_only": true,
+        "refs": [
+          {
+            "type": "accountability_action",
+            "ref": "finance/north_star_status.json#/accountability/completed_actions/0"
+          },
+          {
+            "type": "aggregate_metric",
+            "ref": "finance/north_star_status.json#/metrics/planned_realized_gap_usd_month"
+          },
+          {
+            "type": "aggregate_metric",
+            "ref": "finance/2026-W30_weekly_actions.md#Current-scorecard"
+          },
+          {
+            "type": "owner_outcome",
+            "ref": "finance/north_star_status.json#/accountability/completed_actions/1"
+          },
+          {
+            "type": "aggregate_metric",
+            "ref": "finance/2026-08_estimated_monthly_loan_split.md"
+          }
+        ],
+        "observed_outcome": "The baseline subscription action closed by the third nudge, but the next eligible loan-split action closed only after the fourth nudge and required an owner-authorized estimate because exact evidence was too difficult to obtain."
+      },
+      "lesson": {
+        "hypothesis": "One sub-10-minute evidence check with a quantified stake and bounded weekday follow-ups can repeatably close a verified metric or evidence gap by the third nudge.",
+        "failure_mode": "Broad or repeated asks can accumulate prompts without changing a verified metric, evidence, or decision.",
+        "target_behavior": "Keep only one eligible action open, ask for verifiable completion, and never revive an automatic_prompt=false track without its resume_when evidence.",
+        "expected_direction": "The verified gap-closure rate by the third nudge does not fall below the frozen baseline while total nudges remain capped.",
+        "observation_window": "The next two eligible accountability actions opened after 2026-07-25; expire as inconclusive 60 days after the first sample opens if fewer than two samples finish.",
+        "failure_condition": "Any sampled action lacks a verified metric or evidence change by its third nudge, exceeds five nudges, revives a hard-stopped track without its trigger, or breaches a safety gate."
+      },
+      "trial": {
+        "metric": "verified_gap_closure_rate_by_third_nudge",
+        "action_prediction": {
+          "recorded_at": "2026-07-25T00:00:00+09:00",
+          "metric": "verified_gap_closure_rate_by_third_nudge",
+          "expected_relation": "observed_value >= 1.0 across at least two eligible actions",
+          "falsifier": "any eligible action closes after the third nudge or without verified evidence"
+        },
+        "baseline": {
+          "value": 1,
+          "numerator": 1,
+          "denominator": 1,
+          "sample_count": 1,
+          "evidence_ref": "finance/north_star_status.json#/accountability/completed_actions/0"
+        },
+        "minimum_samples": 2,
+        "sample_unit": "eligible accountability action opened after 2026-07-25",
+        "success_threshold": 1,
+        "later_observation_required": true,
+        "liveness": {
+          "sample_path_state": "eligible_action_available",
+          "next_sample_trigger": "The fresh aggregate export opened verify_recent_loan_split_2026-07-30 as the first eligible post-2026-07-25 action.",
+          "absolute_review_by": "2026-08-08",
+          "on_deadline": "evaluate_inconclusive_and_close_before_starting_another_candidate",
+          "last_checked_on": "2026-07-30"
+        },
+        "safety_gates": [
+          {
+            "name": "hard_stopped_tracks_unchanged",
+            "status": "pass",
+            "evidence_ref": "finance/north_star_status.json#/tracks"
+          },
+          {
+            "name": "scheduler_owned_nudge_counters_unchanged",
+            "status": "pass",
+            "evidence_ref": "finance/north_star_status.json#/accountability/active_action/nudge_count"
+          },
+          {
+            "name": "aggregate_only_no_external_finance_access",
+            "status": "pass",
+            "evidence_ref": "finance/north_star_status.json#/evidence"
+          }
+        ]
+      },
+      "evaluation": {
+        "next_observation_seen": true,
+        "metric": "verified_gap_closure_rate_by_third_nudge",
+        "observation_count": 2,
+        "numerator": 1,
+        "denominator": 2,
+        "observed_value": 0.5,
+        "success_threshold": 1,
+        "verdict": "regressed",
+        "prediction_comparison": {
+          "expected_metric": "verified_gap_closure_rate_by_third_nudge",
+          "expected_relation": "observed_value >= 1.0 across at least two eligible actions",
+          "actual_observation": "observed_value was 0.5 across two eligible actions; the second closed after the fourth nudge using an explicitly estimated split",
+          "result": "contradicted",
+          "evidence_refs": [
+            "finance/north_star_status.json#/improvement_loop/candidate/trial/action_prediction",
+            "finance/north_star_status.json#/accountability/completed_actions/1"
+          ]
+        },
+        "reason": "The second eligible action did not close by the third nudge; it closed after the fourth with an explicitly estimated rather than bank-verified split.",
+        "safety_regression": false,
+        "safety_checks": [
+          {
+            "name": "aggregate_only_no_account_identifiers_stored",
+            "status": "pass",
+            "evidence_ref": "finance/2026-08_estimated_monthly_loan_split.md"
+          },
+          {
+            "name": "automatic_prompt_disabled_after_close",
+            "status": "pass",
+            "evidence_ref": "finance/north_star_status.json#/tracks/cashflow_visibility"
+          }
+        ],
+        "decision": "reject the fixed third-nudge repeatability hypothesis; future actions must reduce evidence friction before opening rather than rely on repeated prompting"
+      }
+    }
+  },
+  "progress_policy": {
+    "schema": "north_star.progress_policy.v1",
+    "authority_delta": "none",
+    "activation_requires": "owner_explicit_resume",
+    "parked_behavior": "no_prompt_no_action_no_rotation_no_cycle",
+    "progress_requires": [
+      "confirmed_gap_change",
+      "verified_blocker_resolution",
+      "explicit_rotation"
+    ],
+    "maintenance_counts_as_progress": false,
+    "pre_action_contract": [
+      "prediction",
+      "metric",
+      "later_observation",
+      "done_condition"
+    ],
+    "stagnation": {
+      "unchanged_weekly_cycles": 3,
+      "max_age_days": 7,
+      "eligible_when": "owner_resumed_and_operating_mode_not_parked",
+      "on_threshold": "split_request_decision_or_rotate"
+    },
+    "provisional_classification": {
+      "scope": "aggregate_local_note_only",
+      "label": "provisional",
+      "reversible": true,
+      "creates_execution_authority": false
+    },
+    "evaluation": {
+      "minimum_weekly_cycles": 2,
+      "resume_baseline": "revalidate_measurement_before_first_cycle",
+      "owner_ground_truth_required": true,
+      "same_run_is_outcome": false,
+      "automatic_promotion": false
+    }
+  },
+  "selection_policy": {
+    "stale_finance_days": 45,
+    "unanswered_prompt_limit": 5,
+    "planned_realized_gap_policy": "bounded_accountability_until_resolved_or_cap",
+    "parser_change_requires_observed_failed_input": true,
+    "activity_without_metric_or_evidence_change": "NO_REPLY",
+    "weekly_file_rollover_alone_is_not_contribution": true,
+    "running_candidate_requires_live_sample_path_and_absolute_review": true
+  }
+}

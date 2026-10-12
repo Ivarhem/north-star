@@ -1,0 +1,17 @@
+{
+  "probe": "skipped_prepared_command_direct_execution",
+  "candidate": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/p2a-repeat/final-candidate/source",
+  "runner_state": "completed",
+  "retry_state": "skipped",
+  "prepared_request_exists": true,
+  "events_before": 2,
+  "events_after": 3,
+  "error": null,
+  "direct_result": {
+    "state": "blocked",
+    "reason": "price_input_missing",
+    "command_id": "d413b153d3903fd116e3edc1828d4cedb4b12eb526b61d98c5d4765ca681668d",
+    "as_of": "2026-09-11T08:10:00+00:00"
+  },
+  "matches_expected": false
+}

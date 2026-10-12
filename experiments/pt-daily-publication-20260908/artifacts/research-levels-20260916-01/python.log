@@ -1,0 +1,30 @@
+test_adjusted_incomplete_missing_duplicate_and_mixed_response_never_publishes (tests_terminal.test_kis_research_levels.KISResearchLevels.test_adjusted_incomplete_missing_duplicate_and_mixed_response_never_publishes) ... ok
+test_forged_modes_body_source_mixed_and_incompatible_rejected (tests_terminal.test_kis_research_levels.KISResearchLevels.test_forged_modes_body_source_mixed_and_incompatible_rejected) ... ok
+test_kr_us_pipeline_numeric_reloaded_binding_and_readonly_http (tests_terminal.test_kis_research_levels.KISResearchLevels.test_kr_us_pipeline_numeric_reloaded_binding_and_readonly_http) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+ok
+test_original_old_plans_unchanged_when_adjusted_policy_activated (tests_terminal.test_kis_research_levels.KISResearchLevels.test_original_old_plans_unchanged_when_adjusted_policy_activated) ... ok
+test_same_input_qualification_and_candidates_unchanged_except_display_plan (tests_terminal.test_kis_research_levels.KISResearchLevels.test_same_input_qualification_and_candidates_unchanged_except_display_plan) ... ok
+test_same_response_flat_and_rounding_rejected_without_correcting_prices (tests_terminal.test_kis_research_levels.KISResearchLevels.test_same_response_flat_and_rounding_rejected_without_correcting_prices) ... ok
+test_universe_latest_twenty_of_hundred_and_old_original_cache_rejected (tests_terminal.test_kis_research_levels.KISResearchLevels.test_universe_latest_twenty_of_hundred_and_old_original_cache_rejected) ... ok
+test_actual_store_reread_publication_query_and_schema_unchanged (tests_terminal.test_research_price_plan.ResearchPlan.test_actual_store_reread_publication_query_and_schema_unchanged) ... ok
+test_authenticated_readonly_http_returns_same_fixed_plan (tests_terminal.test_research_price_plan.ResearchPlan.test_authenticated_readonly_http_returns_same_fixed_plan) ... ok
+test_bad_windows_no_correction_and_no_selection_change (tests_terminal.test_research_price_plan.ResearchPlan.test_bad_windows_no_correction_and_no_selection_change) ... ok
+test_delayed_first_binding_strict_future_boundary_and_retry (tests_terminal.test_research_price_plan.ResearchPlan.test_delayed_first_binding_strict_future_boundary_and_retry) ... ok
+test_first_binding_retry_changed_input_and_old_generation_immutable (tests_terminal.test_research_price_plan.ResearchPlan.test_first_binding_retry_changed_input_and_old_generation_immutable) ... ok
+test_formula_twenty_and_twenty_one_and_scale (tests_terminal.test_research_price_plan.ResearchPlan.test_formula_twenty_and_twenty_one_and_scale) ... ok
+test_hash_collection_clock_grace_and_contract_conflicts (tests_terminal.test_research_price_plan.ResearchPlan.test_hash_collection_clock_grace_and_contract_conflicts) ... ok
+test_no_selection_order_or_query_module_consumes_research_plan (tests_terminal.test_research_price_plan.ResearchPlan.test_no_selection_order_or_query_module_consumes_research_plan) ... ok
+test_previously_bound_legacy_plan_is_not_retrofitted (tests_terminal.test_research_price_plan.ResearchPlan.test_previously_bound_legacy_plan_is_not_retrofitted) ... ok
+test_publication_interruption_keeps_first_bound_plan_and_no_partial_query (tests_terminal.test_research_price_plan.ResearchPlan.test_publication_interruption_keeps_first_bound_plan_and_no_partial_query) ... ok
+test_stale_grace_future_calendar_missing_and_adjusted_basis (tests_terminal.test_kis_prices.KISPrices.test_stale_grace_future_calendar_missing_and_adjusted_basis) ... ok
+test_twenty_bars_both_markets_atomic_reread_readonly_references (tests_terminal.test_kis_prices.KISPrices.test_twenty_bars_both_markets_atomic_reread_readonly_references) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 12.237s
+
+OK

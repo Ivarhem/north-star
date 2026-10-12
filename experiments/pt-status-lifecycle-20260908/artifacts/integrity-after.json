@@ -1,0 +1,39 @@
+{
+  "synthetic": true,
+  "baseline": false,
+  "canonical_shadow_problem_count": 0,
+  "canonical_shadow_problems": [],
+  "feature_states": {
+    "shadow_recommendations": {
+      "schema": "paper_trader.feature_state.v1",
+      "feature": "shadow_recommendations",
+      "policy": {
+        "produces": [
+          "/tmp/shadow_recommendations_latest.json",
+          "static/shadow_recommendations_latest.json"
+        ],
+        "required_false": [
+          "real_trading",
+          "policy.active_recommendation_eligible",
+          "policy.external_publish",
+          "policy.broker_sync",
+          "policy.copy_trading"
+        ],
+        "lifecycle": "default_off",
+        "execution": "default_off",
+        "reason": "Retired from default batch while KR fund-first recommendations are primary and shadow output remains empty.",
+        "required": false,
+        "failure_mode": "degrade",
+        "timeout_seconds": 90
+      },
+      "executed": false,
+      "status": "not_applicable",
+      "reason": "Retired from default batch while KR fund-first recommendations are primary and shadow output remains empty.",
+      "checks": [],
+      "problems": [],
+      "current_included": false,
+      "historical_only": false
+    }
+  },
+  "other_checks_not_operational_evidence": true
+}

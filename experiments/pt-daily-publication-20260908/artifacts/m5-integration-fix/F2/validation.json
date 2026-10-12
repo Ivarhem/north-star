@@ -1,0 +1,8 @@
+{
+  "focused_price_tests": 5,
+  "passed": 5,
+  "preceding_affected_contract_tests": 34,
+  "preceding_passed": 34,
+  "network": "mock only",
+  "production_market_verified": false
+}

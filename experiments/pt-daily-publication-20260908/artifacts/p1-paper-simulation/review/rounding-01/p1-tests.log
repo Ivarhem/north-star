@@ -1,0 +1,42 @@
+test_fee_rounding_both_sides_matches_stored_accounting (tests_terminal.test_paper_rounding.PaperRounding.test_fee_rounding_both_sides_matches_stored_accounting) ... ok
+test_operator_cash_reproduction_uses_stored_price (tests_terminal.test_paper_rounding.PaperRounding.test_operator_cash_reproduction_uses_stored_price) ... ok
+test_order_risk_and_reservation_use_rounded_reference_and_fee (tests_terminal.test_paper_rounding.PaperRounding.test_order_risk_and_reservation_use_rounded_reference_and_fee) ... ok
+test_rounded_fee_blocks_overspend_and_proceeds_below_fee (tests_terminal.test_paper_rounding.PaperRounding.test_rounded_fee_blocks_overspend_and_proceeds_below_fee) ... ok
+test_service_partial_fill_cancels_unaffordable_remainder_and_replays (tests_terminal.test_paper_rounding.PaperRounding.test_service_partial_fill_cancels_unaffordable_remainder_and_replays) ... ok
+test_slippage_is_applied_before_price_is_fixed (tests_terminal.test_paper_rounding.PaperRounding.test_slippage_is_applied_before_price_is_fixed) ... ok
+test_zero_after_rounding_is_rejected_before_division (tests_terminal.test_paper_rounding.PaperRounding.test_zero_after_rounding_is_rejected_before_division) ... ok
+test_S1_actual_publication_risk_intent_partial_fill_and_cancel (tests_terminal.test_paper_simulation.PaperSimulation.test_S1_actual_publication_risk_intent_partial_fill_and_cancel) ... ok
+test_S2_live_missing_policy_and_declared_identity_rejected (tests_terminal.test_paper_simulation.PaperSimulation.test_S2_live_missing_policy_and_declared_identity_rejected) ... ok
+test_S2_normal_hold_missing_price_and_zero_cash_are_distinct (tests_terminal.test_paper_simulation.PaperSimulation.test_S2_normal_hold_missing_price_and_zero_cash_are_distinct) ... ok
+test_S2_price_rate_limit_does_not_create_fill_and_preserves_evaluation (tests_terminal.test_paper_simulation.PaperSimulation.test_S2_price_rate_limit_does_not_create_fill_and_preserves_evaluation) ... ok
+test_S3_basis_and_relevant_split_change_held_but_unrelated_metadata_accepted (tests_terminal.test_paper_simulation.PaperSimulation.test_S3_basis_and_relevant_split_change_held_but_unrelated_metadata_accepted) ... ok
+test_S3_future_collection_and_future_calendar_rejected (tests_terminal.test_paper_simulation.PaperSimulation.test_S3_future_collection_and_future_calendar_rejected) ... ok
+test_S3_prior_bar_no_future_fill_or_client_verified_override (tests_terminal.test_paper_simulation.PaperSimulation.test_S3_prior_bar_no_future_fill_or_client_verified_override) ... ok
+test_S3_source_forgery_rejected (tests_terminal.test_paper_simulation.PaperSimulation.test_S3_source_forgery_rejected) ... ok
+test_S3_used_price_correction_preserves_original_accounting_and_last_good (tests_terminal.test_paper_simulation.PaperSimulation.test_S3_used_price_correction_preserves_original_accounting_and_last_good) ... ok
+test_S4_full_exit_clears_basis (tests_terminal.test_paper_simulation.PaperSimulation.test_S4_full_exit_clears_basis) ... ok
+test_S4_gap_resizes_within_original_reservation (tests_terminal.test_paper_simulation.PaperSimulation.test_S4_gap_resizes_within_original_reservation) ... ok
+test_S4_loss_and_position_limits_expiry_and_reduction_while_stopped (tests_terminal.test_paper_simulation.PaperSimulation.test_S4_loss_and_position_limits_expiry_and_reduction_while_stopped) ... ok
+test_S4_reservations_stop_and_oversell (tests_terminal.test_paper_simulation.PaperSimulation.test_S4_reservations_stop_and_oversell) ... ok
+test_S4_zero_volume_and_expiry_release_reservation (tests_terminal.test_paper_simulation.PaperSimulation.test_S4_zero_volume_and_expiry_release_reservation) ... ok
+test_S5_all_commit_interruptions_retry_without_duplicates (tests_terminal.test_paper_simulation.PaperSimulation.test_S5_all_commit_interruptions_retry_without_duplicates) ... ok
+test_S5_concurrent_requests_reserve_once_and_do_not_overspend (tests_terminal.test_paper_simulation.PaperSimulation.test_S5_concurrent_requests_reserve_once_and_do_not_overspend) ... ok
+test_S5_declaration_and_command_order_cannot_be_rewritten (tests_terminal.test_paper_simulation.PaperSimulation.test_S5_declaration_and_command_order_cannot_be_rewritten) ... ok
+test_S6_dependency_direction_keeps_pure_logic_and_readers_separate (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_dependency_direction_keeps_pure_logic_and_readers_separate) ... ok
+test_S6_deposit_not_profit_and_old_projection_cannot_replace_new (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_deposit_not_profit_and_old_projection_cannot_replace_new) ... ok
+test_S6_explicit_cli_and_actual_readonly_http_projection (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_explicit_cli_and_actual_readonly_http_projection) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+ok
+test_S6_independent_accounting_2000_998_1437_85 (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_independent_accounting_2000_998_1437_85) ... ok
+test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown) ... ok
+test_S6_old_price_does_not_become_current_valuation_on_later_hold (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_old_price_does_not_become_current_valuation_on_later_hold) ... ok
+test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 11.779s
+
+OK

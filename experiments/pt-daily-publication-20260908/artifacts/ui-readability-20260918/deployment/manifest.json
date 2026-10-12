@@ -1,0 +1,34 @@
+{
+  "schema": "paper_trader.ui_assets_release.v1",
+  "release_id": "ui-readability-20260918",
+  "remote_target_expected": "/service/services/paper_trader_releases/terminal-20260916-research-levels-01/terminal/assets",
+  "authorization": "owner follow-up 이어서 진행해 줘 after explicit pending deployment report",
+  "baseline": {
+    "app.js": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4",
+    "components.js": "891e649824dccd013ddd4a34e7b3a6a360b2b69258541e502c5a5c9f9afc35e8",
+    "index.html": "6eac71ea184148e4f22ac2fc65fe8fc58bf48169aa87133aee3edb1d24e42d51",
+    "package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+    "paper-repeat.js": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41",
+    "paper-simulation.js": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3",
+    "tokens.css": "33be7081f41806b9a8709896ff409a14c9cb7748a036bb8eec8ef7122153d19c",
+    "universe.js": "19413b9e1b6922cdcfc98ba067cafa958b8ed0bd6d14b2d8db820da6609d24a5",
+    "views.js": "623da7a95390ffca8fd1462efa73cfcf768592cb7a12fdf135107439858c337a"
+  },
+  "candidate": {
+    "app.js": "c7f07de2f86649b4019755c9698c3cba7c69743867f273c98c2449d70c82af33",
+    "components.js": "68c0442e1a30d285fd9bed0e5b61c5f4cc66bbf028482923436e1471a667474e",
+    "index.html": "6eac71ea184148e4f22ac2fc65fe8fc58bf48169aa87133aee3edb1d24e42d51",
+    "package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+    "paper-repeat.js": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41",
+    "paper-simulation.js": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3",
+    "tokens.css": "d540c8276c8280d3dc364221c311c211a8c3e7987bc03b440e46a84dfb5889c3",
+    "universe.js": "19413b9e1b6922cdcfc98ba067cafa958b8ed0bd6d14b2d8db820da6609d24a5",
+    "views.js": "07548de3d9b8047ab498e8723a07cd959a699f06e385cf0fa115c01b52035c5d"
+  },
+  "changed": [
+    "app.js",
+    "components.js",
+    "tokens.css",
+    "views.js"
+  ]
+}

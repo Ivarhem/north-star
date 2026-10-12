@@ -1,0 +1,7 @@
+{
+  "checked_at": "2026-09-10T09:32:31.263567+00:00",
+  "source_files": 96,
+  "manifest_sha256": "d6b64e12c8a66eccd3d03703da4e9f260c2ede4d385c1c230c0afab4400be976",
+  "worktree_mismatches": [],
+  "production_match": "operator supplied; Native did not access production"
+}

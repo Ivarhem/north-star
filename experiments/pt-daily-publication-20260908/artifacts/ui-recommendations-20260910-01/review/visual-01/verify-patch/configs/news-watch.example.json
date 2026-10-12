@@ -1,0 +1,22 @@
+{
+  "version": "operator-company-names-v1",
+  "source_ref": "docs/news-links.md",
+  "companies": [
+    {
+      "name": "삼성전자",
+      "aliases": [
+        "Samsung Electronics"
+      ],
+      "market": "KR",
+      "symbol": "005930.KS"
+    },
+    {
+      "name": "엔비디아",
+      "aliases": [
+        "NVIDIA"
+      ],
+      "market": "US",
+      "symbol": "NVDA"
+    }
+  ]
+}

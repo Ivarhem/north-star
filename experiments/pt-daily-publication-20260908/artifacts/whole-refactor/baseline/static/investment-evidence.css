@@ -1,0 +1,32 @@
+/* Scoped to the existing dark monitor theme; explicit pairs override global headings. */
+#investment-evidence-content .ie-status,
+#investment-evidence-content .ie-card {border:1px solid #334155;border-radius:12px;padding:16px;margin:12px 0;background:#111827;color:#e5e7eb;min-width:0;overflow-wrap:anywhere;}
+#investment-evidence-content .ie-card h3 {color:#f8fafc;font-size:18px;line-height:1.4;margin:0;}
+#investment-evidence-content .ie-card h4 {color:#f8fafc;font-size:14px;line-height:1.4;margin:12px 0 4px;}
+.ie-status p,.ie-card p,.ie-card li {font-size:14px;line-height:1.5;white-space:normal;}
+.ie-card p,.ie-status p {margin:6px 0;}.ie-card ul {padding-left:20px;margin:4px 0;}
+.ie-card-head {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;}
+#investment-evidence-content .ie-symbol {color:#cbd5e1;background:transparent;font-size:13px;padding:0;}
+#investment-evidence-content .ie-time,
+#investment-evidence-content .ie-meta {color:#cbd5e1;font-size:12px;line-height:1.45;}
+#investment-evidence-content .ie-kind {display:inline-block;color:#bfdbfe;background:#172554;border:1px solid #3b5280;border-radius:6px;padding:4px 8px;font-size:12px;}
+#investment-evidence-content .ie-caution {color:#fde68a;font-size:13px;}
+#investment-evidence-content .ie-warning {color:#713700;background:#fff3df;padding:8px;border-radius:6px;font-size:13px;}
+.ie-controls {display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.ie-controls button,.ie-controls input,.ie-controls select {min-height:44px;max-width:100%;font:inherit;}
+#investment-evidence-content .ie-controls button,
+#investment-evidence-content .ie-controls input,
+#investment-evidence-content .ie-controls select {color:#e5e7eb;background:#182235;border:1px solid #64748b;border-radius:8px;}
+.ie-controls button {white-space:normal;padding:8px 12px;cursor:pointer;}
+#investment-evidence-content .ie-controls button[aria-pressed=true] {background:#1e3a5f;color:#fff;border-color:#93c5fd;}
+.ie-controls label {display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%;}
+.ie-card>.ie-controls {margin-top:10px;}
+.ie-source {border-top:1px solid #334155;margin-top:10px;padding-top:10px;}
+#investment-evidence-content a {color:#93c5fd;text-decoration:underline;}
+#investment-evidence-content summary {cursor:pointer;min-height:44px;box-sizing:border-box;padding:12px 0;color:#bfdbfe;font-size:14px;}
+#investment-evidence-content summary:focus-visible,
+#investment-evidence-content button:focus-visible {outline:2px solid #93c5fd;outline-offset:3px;}
+.ie-card>details,.ie-status>details {border-top:1px solid #334155;margin-top:10px;}
+.ie-card details[open]>summary {font-weight:600;}
+.ie-card pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.5;color:#e5e7eb;max-width:100%;}
+@media(max-width:600px) {.ie-card,.ie-status{padding:12px!important;}.ie-controls{align-items:stretch;}.ie-controls>button{flex:1 1 30%;}.ie-controls label{width:100%;}.ie-controls select{width:100%;}#investment-evidence-content .ie-card h3{font-size:17px;}}

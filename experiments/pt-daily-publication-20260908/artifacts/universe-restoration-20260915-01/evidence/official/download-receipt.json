@@ -1,0 +1,82 @@
+[
+  {
+    "filename": "kospi_code.mst.zip",
+    "url": "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
+    "retrieved_at": "2026-09-15T08:08:24.695162+00:00",
+    "status": 200,
+    "bytes": 119548,
+    "sha256": "8c4fd98a0385bdf71525186d1639529dee586a2871971abb3edced7562c674c3",
+    "http_last_modified": "Tue, 15 Sep 2026 01:55:03 GMT",
+    "http_date": "Tue, 15 Sep 2026 08:08:25 GMT"
+  },
+  {
+    "filename": "kosdaq_code.mst.zip",
+    "url": "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip",
+    "retrieved_at": "2026-09-15T08:08:25.404812+00:00",
+    "status": 200,
+    "bytes": 103760,
+    "sha256": "58cfc9a0b8e4f9affc2ebc12dccc983e01575462e4dd703bdc525cbbe93e8891",
+    "http_last_modified": "Tue, 15 Sep 2026 01:55:03 GMT",
+    "http_date": "Tue, 15 Sep 2026 08:08:25 GMT"
+  },
+  {
+    "filename": "nasmst.cod.zip",
+    "url": "https://new.real.download.dws.co.kr/common/master/nasmst.cod.zip",
+    "retrieved_at": "2026-09-15T08:08:25.463778+00:00",
+    "status": 200,
+    "bytes": 157151,
+    "sha256": "23c668e9b79e95f0a2302eea4842954bd558d5934b9de6cd74f82b3fede4881d",
+    "http_last_modified": "Tue, 15 Sep 2026 01:55:15 GMT",
+    "http_date": "Tue, 15 Sep 2026 08:08:25 GMT"
+  },
+  {
+    "filename": "nysmst.cod.zip",
+    "url": "https://new.real.download.dws.co.kr/common/master/nysmst.cod.zip",
+    "retrieved_at": "2026-09-15T08:08:25.535653+00:00",
+    "status": 200,
+    "bytes": 90069,
+    "sha256": "00cf39b83569faa77e9212f6ddbe4fbd4f97fd8d42bd70295653347e90a51436",
+    "http_last_modified": "Tue, 15 Sep 2026 01:55:15 GMT",
+    "http_date": "Tue, 15 Sep 2026 08:08:25 GMT"
+  },
+  {
+    "filename": "amsmst.cod.zip",
+    "url": "https://new.real.download.dws.co.kr/common/master/amsmst.cod.zip",
+    "retrieved_at": "2026-09-15T08:08:25.591337+00:00",
+    "status": 200,
+    "bytes": 130714,
+    "sha256": "62978038be90c8cf3adc5751cb6dfc65f1041ec0e4d599053c67990c74e0c54f",
+    "http_last_modified": "Tue, 15 Sep 2026 01:55:15 GMT",
+    "http_date": "Tue, 15 Sep 2026 08:08:25 GMT"
+  },
+  {
+    "filename": "kis_kospi_code_mst.py",
+    "url": "https://raw.githubusercontent.com/koreainvestment/open-trading-api/main/stocks_info/kis_kospi_code_mst.py",
+    "retrieved_at": "2026-09-15T08:08:25.654249+00:00",
+    "status": 200,
+    "bytes": 4182,
+    "sha256": "135ed22451832935f3d962d1997a05726aaec84cc9d1472ff40ea24685edd0d4",
+    "http_last_modified": null,
+    "http_date": "Tue, 15 Sep 2026 08:08:26 GMT"
+  },
+  {
+    "filename": "kis_kosdaq_code_mst.py",
+    "url": "https://raw.githubusercontent.com/koreainvestment/open-trading-api/main/stocks_info/kis_kosdaq_code_mst.py",
+    "retrieved_at": "2026-09-15T08:08:25.987224+00:00",
+    "status": 200,
+    "bytes": 4536,
+    "sha256": "fcacb0f401c745bf1810c731a1c533d16ff6af83729ca0771faab876cd0e56bc",
+    "http_last_modified": null,
+    "http_date": "Tue, 15 Sep 2026 08:08:26 GMT"
+  },
+  {
+    "filename": "overseas_stock_code.py",
+    "url": "https://raw.githubusercontent.com/koreainvestment/open-trading-api/main/stocks_info/overseas_stock_code.py",
+    "retrieved_at": "2026-09-15T08:08:26.258821+00:00",
+    "status": 200,
+    "bytes": 3750,
+    "sha256": "063be09b764645ac0a99a559c4324ba2c22436f0eb88acf71d78d3c998c393a8",
+    "http_last_modified": null,
+    "http_date": "Tue, 15 Sep 2026 08:08:26 GMT"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "archive_and_working_hashes_verified": true,
+  "deployed_changes": 37,
+  "evidence_archive_sha256": "331c3f0eaaca6cdc1d27b1314801895332d8287dd588c9bf3b52d7b614ab04c2",
+  "frozen_at": "2026-09-15T08:54:33.451009+00:00",
+  "manifest_sha256": "f8d5c26d13853f64f94a9f23d8fb5da2a507197dac15b8a92fa3776b8438c901",
+  "operator_qa_complete": false,
+  "patch_roundtrip_checks": [
+    "previous-patch.diff",
+    "previous-rollback.diff",
+    "deployed-patch.diff",
+    "deployed-rollback.diff"
+  ],
+  "previous_changes": 21,
+  "production_deployed": false,
+  "release_ready": false,
+  "source_archive_sha256": "2606677492fb458d737edeadd9d2102036f04cdeaf10cd2e28bd35acfac422d6",
+  "source_count": 146
+}

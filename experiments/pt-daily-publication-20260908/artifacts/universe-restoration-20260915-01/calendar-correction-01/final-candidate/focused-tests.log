@@ -1,0 +1,26 @@
+test_absent_empty_outside_range_and_already_closed_are_noop (tests_terminal.test_calendar_corrections.CalendarCorrections.test_absent_empty_outside_range_and_already_closed_are_noop) ... ok
+test_closed_price_not_reintroduced_and_future_identity_checks_remain (tests_terminal.test_calendar_corrections.CalendarCorrections.test_closed_price_not_reintroduced_and_future_identity_checks_remain) ... ok
+test_hundred_bar_missing_closure_reproduced_and_same_strict_parser_passes (tests_terminal.test_calendar_corrections.CalendarCorrections.test_hundred_bar_missing_closure_reproduced_and_same_strict_parser_passes) ... ok
+test_malformed_closed_declarations_fail_price_calendar_only (tests_terminal.test_calendar_corrections.CalendarCorrections.test_malformed_closed_declarations_fail_price_calendar_only) ... ok
+test_omitted_replaced_or_rehashed_correction_evidence_is_rejected (tests_terminal.test_calendar_corrections.CalendarCorrections.test_omitted_replaced_or_rehashed_correction_evidence_is_rejected) ... ok
+test_policy_change_rejects_old_evidence_and_requires_new_version (tests_terminal.test_calendar_corrections.CalendarCorrections.test_policy_change_rejects_old_evidence_and_requires_new_version) ... ok
+test_registered_context_immutable_and_rehashed_package_forgery_rejected (tests_terminal.test_calendar_corrections.CalendarCorrections.test_registered_context_immutable_and_rehashed_package_forgery_rejected) ... ok
+test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity (tests_terminal.test_autonomy.Autonomy.test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity) ... ok
+test_calendar_missing_tampered_future_and_identity_only_block_prices (tests_terminal.test_autonomy.Autonomy.test_calendar_missing_tampered_future_and_identity_only_block_prices) ... ok
+test_calendar_self_rehashed_forgery_is_not_a_registered_receipt (tests_terminal.test_autonomy.Autonomy.test_calendar_self_rehashed_forgery_is_not_a_registered_receipt) ... ok
+test_calendar_supported_nontrading_end_date_is_not_last_session_expiry (tests_terminal.test_autonomy.Autonomy.test_calendar_supported_nontrading_end_date_is_not_last_session_expiry) ... ok
+test_alias_version_and_timezone_identity_fail_closed (tests_terminal.test_autonomy.Autonomy.test_alias_version_and_timezone_identity_fail_closed) ... ok
+test_wide_actual_path_atomic_coverage_readonly_and_names (tests_terminal.test_universe.UniverseCycle.test_wide_actual_path_atomic_coverage_readonly_and_names) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+ok
+test_success_cache_keeps_times_next_session_requires_new_input (tests_terminal.test_universe.UniverseCycle.test_success_cache_keeps_times_next_session_requires_new_input) ... ok
+test_additive_metadata_migration_and_explicit_read_policy_activation (tests_terminal.test_universe.UniverseCycle.test_additive_metadata_migration_and_explicit_read_policy_activation) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 12.905s
+
+OK

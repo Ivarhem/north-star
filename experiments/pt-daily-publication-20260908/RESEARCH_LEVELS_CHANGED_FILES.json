@@ -1,0 +1,91 @@
+{
+  "application_files": [
+    {
+      "baseline_sha256": "cd40ac0d59c06caeb0f3bea1e17f4cd143f807db71fc083898fbb5674a0553ca",
+      "bytes": 8848,
+      "implemented_sha256": "88fc35255036029ff9e85a88f075fd4b4e012088bce4c4c71b8bb5d7a2c278ee",
+      "operation": "modify",
+      "path": "AGENTS.md"
+    },
+    {
+      "baseline_sha256": "a7d6578cb50e07c5d574e501d3951dc709bdd980f85b390f00e25bc20ad835e0",
+      "bytes": 33272,
+      "implemented_sha256": "c3f992a28d2db4abc2a651319df87856be5d5938e61d510e5ef0681dd1f313e9",
+      "operation": "modify",
+      "path": "README.md"
+    },
+    {
+      "baseline_sha256": "9d63763770dc625c3f6c3a022dc6d10aaa4ef270e6af4b1a4e98a7afb109fda4",
+      "bytes": 68281,
+      "implemented_sha256": "aa01c0dd694c76b16bc3172f6976e67c9341c9b1e79f05e93199179a28ec27f1",
+      "operation": "modify",
+      "path": "docs/PRD.md"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 5557,
+      "implemented_sha256": "19d8a3b54dfdd74791f5558ea172ebd1ececeef7ff8f5f13b002eac439166808",
+      "operation": "add",
+      "path": "docs/kis-research-levels.md"
+    },
+    {
+      "baseline_sha256": "2040c40a4c81f46dca8479f8844ae1fdafc17bee7a473db48ee4c6f2f87b5573",
+      "bytes": 8625,
+      "implemented_sha256": "32c858c57de16b63d513c9a1bc0c2a592fd75adecf09b81b1f47c19027cfb8d2",
+      "operation": "modify",
+      "path": "docs/research-price-plan.md"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 1464,
+      "implemented_sha256": "6854e5bfac7be2f6e3cab985d244144dea3f6c9f70a565802a16f07831088f48",
+      "operation": "add",
+      "path": "docs/task-specs/2026-09-16-kis-research-levels.md"
+    },
+    {
+      "baseline_sha256": "9b44609828fe8ed1100e264259abaf0c403f3f99a87f83a64b6dd9d7f0e8dd43",
+      "bytes": 24310,
+      "implemented_sha256": "891e649824dccd013ddd4a34e7b3a6a360b2b69258541e502c5a5c9f9afc35e8",
+      "operation": "modify",
+      "path": "terminal/assets/components.js"
+    },
+    {
+      "baseline_sha256": "2f456403b8b7b615d53e20cbdc2702bfe7d918f37e02833db6608cb9b8beb8d1",
+      "bytes": 10593,
+      "implemented_sha256": "e7ec87070fc1b1f277e8b99231e8d26fd236fa07e43bd338511ab178d0f4a507",
+      "operation": "modify",
+      "path": "terminal/research_price_plan.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 1057,
+      "implemented_sha256": "628c338dccc65aa8ca7313959ffe87ddb2fa713b80de9bb55f9f14142a89eab3",
+      "operation": "add",
+      "path": "tests_terminal/build_kis_research_fixture.py"
+    },
+    {
+      "baseline_sha256": "96bac45a4c83ed4fc82a012082e3b6877462dedbb24f18002400f04c03911d3f",
+      "bytes": 15471,
+      "implemented_sha256": "484678b0ad01c103c1a7eb3650f04b4097a2e6e88d08cf5669eb886f33bb3454",
+      "operation": "modify",
+      "path": "tests_terminal/test_kis_prices.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 9821,
+      "implemented_sha256": "3c61974be7e8a9fe361d8c5d076d40a4c753ab6eea1a47693937d9bf6a0512ba",
+      "operation": "add",
+      "path": "tests_terminal/test_kis_research_levels.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 2126,
+      "implemented_sha256": "6398ea0e38319b6631db43dea16a72aecf44fa93a09a5f14e8a7a9736d6d3676",
+      "operation": "add",
+      "path": "tests_terminal/test_kis_research_ui.mjs"
+    }
+  ],
+  "baseline_count": 149,
+  "baseline_manifest_sha256": "f7dd0121b0c03e84e7b6a98b6d3181cecc9da16722c8076ca848c0dc730d54c3",
+  "source_count": 154
+}

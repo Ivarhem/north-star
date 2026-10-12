@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "working_and_frozen_sources_match",
+    "archive_exact_manifest_source_only",
+    "patch.diff_exact_hashes_verified",
+    "rollback.diff_exact_hashes_verified"
+  ],
+  "production_applied": false
+}

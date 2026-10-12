@@ -1,0 +1,117 @@
+{
+  "at": "2026-09-09T00:20:11.011285+00:00",
+  "goal_turn": "01a08376-99e0-7471-8273-cea4ad6315fc",
+  "manifest_sha256": "18fe411f0505474d52766017d7c659f59c03c0012f627798fb76db39b23a7b45",
+  "candidate_files": 298,
+  "baseline_files": 290,
+  "changed_files": 36,
+  "checks": [
+    {
+      "check": "smoke",
+      "exit_code": 0,
+      "seconds": 0.09,
+      "summary": []
+    },
+    {
+      "check": "ui-fixture",
+      "exit_code": 0,
+      "seconds": 0.08,
+      "summary": []
+    },
+    {
+      "check": "recovery-integration",
+      "exit_code": 0,
+      "seconds": 0.17,
+      "summary": [
+        "Ran 9 tests in 0.056s",
+        "OK"
+      ]
+    },
+    {
+      "check": "writer-receipts",
+      "exit_code": 0,
+      "seconds": 1.27,
+      "summary": [
+        "Ran 10 tests in 1.160s",
+        "OK"
+      ]
+    },
+    {
+      "check": "article-publication",
+      "exit_code": 0,
+      "seconds": 0.18,
+      "summary": [
+        "Ran 8 tests in 0.090s",
+        "OK"
+      ]
+    },
+    {
+      "check": "article-fixture",
+      "exit_code": 0,
+      "seconds": 0.11,
+      "summary": []
+    },
+    {
+      "check": "node-ui",
+      "exit_code": 1,
+      "seconds": 0.17,
+      "summary": [
+        "# tests 47",
+        "# pass 46",
+        "# fail 1",
+        "# skipped 0"
+      ]
+    },
+    {
+      "check": "monitor-contract",
+      "exit_code": 0,
+      "seconds": 0.04,
+      "summary": [
+        "OK: monitor UI contract"
+      ]
+    },
+    {
+      "check": "assets-http",
+      "exit_code": 0,
+      "seconds": 0.3,
+      "summary": [
+        "Ran 10 tests in 0.226s",
+        "OK"
+      ]
+    },
+    {
+      "check": "baseline-regressions",
+      "exit_code": 1,
+      "seconds": 1.15,
+      "summary": [
+        "FAIL: unittest.case.FunctionTestCase (test_trade_gate_never_promotes_committee_support)",
+        "Traceback (most recent call last):",
+        "AssertionError",
+        "Ran 111 tests in 0.935s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "check": "candidate-regressions",
+      "exit_code": 1,
+      "seconds": 1.12,
+      "summary": [
+        "FAIL: unittest.case.FunctionTestCase (test_trade_gate_never_promotes_committee_support)",
+        "Traceback (most recent call last):",
+        "AssertionError",
+        "Ran 111 tests in 0.901s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "check": "browser",
+      "exit_code": 0,
+      "seconds": 5.01,
+      "summary": []
+    }
+  ],
+  "source_hashes_unchanged": true,
+  "production_modified": false,
+  "visual_review_complete": false,
+  "release_ready": false
+}

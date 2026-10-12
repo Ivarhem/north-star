@@ -1,0 +1,11 @@
+{
+  "at": "2026-09-10T10:17:41.313481+00:00",
+  "candidate_count": 107,
+  "manifest_sha256": "5b15db4f9f93d6c3802412d394130d4fa3d9426a39bb42ee9fb60a06e3949bf9",
+  "bundle_sha256": "fb4ca3bd50443ba7279ce2850bc8d33fbf972390259b3196c7f8a6128f1339c8",
+  "archive_exact": true,
+  "prior_candidates_unchanged": true,
+  "release_ready": false,
+  "baseline101_change_count": 16,
+  "baseline96_change_count": 21
+}

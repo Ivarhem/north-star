@@ -1,0 +1,269 @@
+{
+  "schema": "paper_trader.generated_fixture_alignment.v1",
+  "review": "pt_recovery_generated_fixture_alignment_20260909_01",
+  "sealed_at": "2026-09-09T00:26:43.894253+00:00",
+  "local_status": "passed",
+  "release_ready": false,
+  "source_delta": {
+    "baseline": "Q02 source manifest; one test only",
+    "operator_receipt_manifest_sha256": "18fe411f0505474d52766017d7c659f59c03c0012f627798fb76db39b23a7b45",
+    "observed_q02_manifest_sha256": "44da6e4cd46580e861546cf058a37f12c6fe05e4a9e3f32aa9a7538ed99d3ed9",
+    "manifest_hash_note": "Receipt reports 18fe411f…; local Q02 manifest bytes are 44da6e4c…. Q02 actual298 source hashes equal the pre-edit workspace manifest. Cause of metadata hash discrepancy not inferred; operator should verify final seal.",
+    "q02_evidence_sha256": {
+      "RECOVERY_CHANGED_FILES.json": "44da6e4cd46580e861546cf058a37f12c6fe05e4a9e3f32aa9a7538ed99d3ed9",
+      "artifacts/operator-node-ui.log": "69c997722dd080648cadd570650a6ec99ef2e15a1dd41e29eabc3ae6e9a6fe4b",
+      "artifacts/operator-qa-result.json": "d34f7fb16b69ee27ee1f2728b58c98cdb808b87f66102edcd131d0d947b9ea6b",
+      "artifacts/operator-browser/browser-report.json": "e95a32d09cf5b3a852ff9d6b1004b02c3052ed90776f57fb47f363294cf9c7c5"
+    },
+    "candidate_manifest_sha256": "9461dc40317063cca80d5d79dfc4be7dae8df408281812d991e399e1243341bc",
+    "application_files": [
+      {
+        "path": "tests/test_investment_evidence_ui.mjs",
+        "before_sha256": "7eee64b4d1e05bb69c5f63a8f9879926c208223e555cad8fe560932911984845",
+        "after_sha256": "7ac2e52a72ee0c9db3df7b2b40ea696033538f272c5759898dc2cbad069fb741"
+      }
+    ],
+    "other_source_files_unchanged": 297,
+    "runtime_changed": false,
+    "prior_files_sha256": {
+      "RECOVERY_IMPLEMENTATION_REPORT.md": "72d81d05b19c90c9a022f497492e5921906dcd60dfa7e10326f80fe37bd4ae79",
+      "RECOVERY_PROGRESS.json": "aa4ad3afd8a1134cfeeb5b87b7028c59df46c336c8aa5e1c4f205b03501bfd37",
+      "RECOVERY_CHANGED_FILES.json": "44da6e4cd46580e861546cf058a37f12c6fe05e4a9e3f32aa9a7538ed99d3ed9",
+      "README.md": "c44421a7a2c31c7aba793db2f25d1bede74823342bb88ed17129287b842aae04",
+      "artifacts/recovery.patch": "bcee4bd1248e39864bc601604e5a290fdd37206815fa89aa85bd1b3baa579663",
+      "artifacts/recovery/validation-results.json": "5f561e8073b71e71d29b9095a60f37b7c5e17ba2c3741a330dc7185d5801c1d2",
+      "artifacts/recovery/package-verification.json": "da0d9d4d14e82599aa1b66ffe1cbe6a8f6b2c26e4eb7ff2c713c2a43046797e7",
+      "artifacts/recovery/OPERATOR.md": "eb3250c483dca2130a44cbc3b30cc04e41f449f4bdd66a006c276a0eca3d4436"
+    }
+  },
+  "package": {
+    "changed_count": 37,
+    "candidate_files": 298,
+    "unchanged_baseline_count": 261,
+    "patch_apply_and_reverse": "passed",
+    "python_312_grammar": "passed",
+    "historical_reports": "unchanged",
+    "manifest_sha256": "9461dc40317063cca80d5d79dfc4be7dae8df408281812d991e399e1243341bc",
+    "patch_sha256": "8a9eb317490c60bbf47fcea1dea1f28d812410f00d33af3708b5dc61be41aa9d"
+  },
+  "fresh_run": "artifacts/generated-fixture-review/fresh-01/fresh-run.json",
+  "fresh_run_sha256": "0c0ba75b97d9856dbc28df078da49bbf57f675a0abb79bd697dcd0cc37187e3e",
+  "node": {
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "runs": 1,
+    "log_sha256": "3f641ef35cefb58d25cb8cc0b4be5127b8566ad59296acc81547cd5357cfb4cb"
+  },
+  "fixture_generation": [
+    {
+      "name": "smoke",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "paper-trader/scripts/smoke_investment_evidence.py",
+        "--output",
+        "artifacts/smoke"
+      ],
+      "exit_code": 0,
+      "log": "smoke.log"
+    },
+    {
+      "name": "ui-priority",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "paper-trader/scripts/ui_priority_fixture.py",
+        "--output",
+        "artifacts/ui-fixture"
+      ],
+      "exit_code": 0,
+      "log": "ui-priority.log"
+    },
+    {
+      "name": "article",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "artifacts/article-publication-review/build_fixture.py"
+      ],
+      "exit_code": 0,
+      "log": "article.log"
+    },
+    {
+      "name": "org",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "artifacts/recovery/build_ui_fixture.py"
+      ],
+      "exit_code": 0,
+      "log": "org.log"
+    }
+  ],
+  "fixture_hashes": {
+    "artifacts/smoke/market_issue_scout_latest.json": "550300f3322c8bd566992c0ee14fe39708d719a0c0fbfd5629166862ec1c32f4",
+    "artifacts/smoke/recommendations_latest.json": "aa57b0c03a9249af071789247819c4611e38e1cef5b53f64f5e52cfbf4e00d1e",
+    "artifacts/smoke/view.json": "efdb09837e2996335bf446a716a0c0f196de7bdca621c3b607e6c3ed5d38b21a",
+    "artifacts/smoke/market_mover_seed_latest.json": "1c579ac9e0f3dd643894398c0be9b83420ff97080d03de1f183fa54ca75931e0",
+    "artifacts/smoke/receipts.json": "66e2298b30baae4f44a5e37a5348c887780618fc1961aecb2942d2e937bbe928",
+    "artifacts/smoke/market_news_issue_scout_latest.json": "9eeba8e286eac662f712a3b3b70cb33c9bc42ef44854412dd4ab32867efdaf66",
+    "artifacts/article-publication-review/history-view.json": "8b8ce1b43fba0847a31b1809460456b55a712dc7e09affd0a7fd4e9e15b7718d",
+    "artifacts/article-publication-review/resource-results.json": "afeef88f2ea195ae1d0fed1b69cfb1c2f8cbb0018d32707743dee47f7913aa4f",
+    "artifacts/article-publication-review/view.json": "17a6f81529abf5458f1dd0bbc1c5e5a429dccf2607055905bff1f75f61e909b4",
+    "artifacts/article-publication-review/receipts.json": "623d1cb3c53894d19f578b26cd130e379fd53f7e331539fe7ca34c91c3098341",
+    "artifacts/article-publication-review/expired-view.json": "68ca02af7e0d53ddd62d0da2052efcc9929331f215f4b00c7387e048ff2392d2",
+    "artifacts/recovery/ui-state.json": "4be99ec34f5df5fff7c4be4864de1c59beb9a547c3c9784b2ba25a11c3f5824d",
+    "artifacts/ui-fixture/outcomes.json": "c033a32a6c5fd17273daf9601eab651084a20afe057365b5eef06e02bcca78fd",
+    "artifacts/ui-fixture/view.json": "8d7a13817ecb701e75f332b0809456de1d953a149c44ce496dfd4aabf00097f1",
+    "artifacts/ui-fixture/worker.json": "2c8ee3bc203b00997532802de68492ce786a86a0381a5c77070d52226a73b76e",
+    "artifacts/ui-fixture/inputs.json": "e999a56b2cdce0dbb51bae086b2b779a802b512434e54a078a7f878fd2742a83",
+    "artifacts/ui-fixture/manifest.json": "9087699fbcf774eea46057398736730f5d9fe9f4aab7d37f23b6142e5968561a",
+    "artifacts/ui-fixture/recommendations.json": "f5bf3fdf32289771c22d8441e1512e9de90bb0397455393abc5bfd9289eba1d4"
+  },
+  "runtime_changed": false,
+  "source_files_changed": 1,
+  "source_files_unchanged": 297,
+  "assertions": [
+    "MFI84 and CMF-0.15 exact technical counterevidence retained in collapsed card",
+    "no news-direction conflict in card or recommendation/gainer opposing_evidence",
+    "linked records retain explicit source/price-time review limitation"
+  ],
+  "positive_price_control": "Unchanged test_article_publication.py:66; unverified price hidden, valid explicit price shown, expired price hidden. Q02 article8 passed; not redundantly rerun.",
+  "q02_operator_result": {
+    "at": "2026-09-09T00:20:11.011285+00:00",
+    "goal_turn": "01a08376-99e0-7471-8273-cea4ad6315fc",
+    "manifest_sha256": "18fe411f0505474d52766017d7c659f59c03c0012f627798fb76db39b23a7b45",
+    "candidate_files": 298,
+    "baseline_files": 290,
+    "changed_files": 36,
+    "checks": [
+      {
+        "check": "smoke",
+        "exit_code": 0,
+        "seconds": 0.09,
+        "summary": []
+      },
+      {
+        "check": "ui-fixture",
+        "exit_code": 0,
+        "seconds": 0.08,
+        "summary": []
+      },
+      {
+        "check": "recovery-integration",
+        "exit_code": 0,
+        "seconds": 0.17,
+        "summary": [
+          "Ran 9 tests in 0.056s",
+          "OK"
+        ]
+      },
+      {
+        "check": "writer-receipts",
+        "exit_code": 0,
+        "seconds": 1.27,
+        "summary": [
+          "Ran 10 tests in 1.160s",
+          "OK"
+        ]
+      },
+      {
+        "check": "article-publication",
+        "exit_code": 0,
+        "seconds": 0.18,
+        "summary": [
+          "Ran 8 tests in 0.090s",
+          "OK"
+        ]
+      },
+      {
+        "check": "article-fixture",
+        "exit_code": 0,
+        "seconds": 0.11,
+        "summary": []
+      },
+      {
+        "check": "node-ui",
+        "exit_code": 1,
+        "seconds": 0.17,
+        "summary": [
+          "# tests 47",
+          "# pass 46",
+          "# fail 1",
+          "# skipped 0"
+        ]
+      },
+      {
+        "check": "monitor-contract",
+        "exit_code": 0,
+        "seconds": 0.04,
+        "summary": [
+          "OK: monitor UI contract"
+        ]
+      },
+      {
+        "check": "assets-http",
+        "exit_code": 0,
+        "seconds": 0.3,
+        "summary": [
+          "Ran 10 tests in 0.226s",
+          "OK"
+        ]
+      },
+      {
+        "check": "baseline-regressions",
+        "exit_code": 1,
+        "seconds": 1.15,
+        "summary": [
+          "FAIL: unittest.case.FunctionTestCase (test_trade_gate_never_promotes_committee_support)",
+          "Traceback (most recent call last):",
+          "AssertionError",
+          "Ran 111 tests in 0.935s",
+          "FAILED (failures=1)"
+        ]
+      },
+      {
+        "check": "candidate-regressions",
+        "exit_code": 1,
+        "seconds": 1.12,
+        "summary": [
+          "FAIL: unittest.case.FunctionTestCase (test_trade_gate_never_promotes_committee_support)",
+          "Traceback (most recent call last):",
+          "AssertionError",
+          "Ran 111 tests in 0.901s",
+          "FAILED (failures=1)"
+        ]
+      },
+      {
+        "check": "browser",
+        "exit_code": 0,
+        "seconds": 5.01,
+        "summary": []
+      }
+    ],
+    "source_hashes_unchanged": true,
+    "production_modified": false,
+    "visual_review_complete": false,
+    "release_ready": false
+  },
+  "q02_browser": {
+    "status": "passed",
+    "checks": 31,
+    "rerun_this_review": false
+  },
+  "known_111_failure": {
+    "source": "Q02 actual baseline/candidate checks",
+    "same_single_failure": "test_trade_gate_never_promotes_committee_support",
+    "rerun_this_review": false
+  },
+  "prior_local_evidence": "artifacts/generated-fixture-review/before/artifacts/recovery/validation-results.json",
+  "prior_36_limitation": "Used old preserved fixtures and missed the current generated contract mismatch. This review regenerates all fixtures in a new checkout.",
+  "packaging_correction": "Expected cumulative36 corrected to37 because this previously unchanged baseline test file is now modified; apply/reverse hashes pass.",
+  "operation": {
+    "production_modified": false,
+    "external_model_calls": 0,
+    "browser_rerun": false,
+    "deployment": "not_performed",
+    "natural_nonempty_valid_article_publication": "not_observed",
+    "final_operator_seal": "pending; verify reported-vs-observed Q02 manifest metadata hash",
+    "modularization": "not_started",
+    "economic_success": "not_claimed"
+  }
+}

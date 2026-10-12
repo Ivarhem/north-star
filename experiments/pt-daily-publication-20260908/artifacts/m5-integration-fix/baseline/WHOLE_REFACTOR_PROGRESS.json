@@ -1,0 +1,70 @@
+{
+  "updated_at": "2026-09-09T06:09:58.615544+00:00",
+  "last_code_change_at": "2026-09-09T05:05:34.292293+00:00",
+  "phase": "implementation_review",
+  "current_milestone": "M5-integration-fix",
+  "current_one": "수정전43개 기준 보존 및 F1 archive 계약 확인",
+  "next_one": "F1 불변 archive 등록·페이지 조회 구현",
+  "completed_slices": [
+    "M0-design",
+    "M1-issue-publication",
+    "M2-producers-execution",
+    "M3-terminal-product",
+    "M4-migration-release",
+    "M4-acquisition-complete",
+    "M4-final-fixed-release"
+  ],
+  "blockers": [
+    {
+      "scope": "M5",
+      "item": "actual_browser",
+      "reason": "기존 worker sandbox 제한 유지. 실제 Chrome harness/200% native zoom/시각 확인은 operator 미실행"
+    },
+    {
+      "scope": "M5",
+      "item": "linux_process_inventory",
+      "reason": "실제 ps inventory/subreaper 미검증. 로컬은 메타데이터만 합성; OS 자식·신호·잠금은 실제 사용"
+    },
+    {
+      "scope": "M5",
+      "item": "production_activation",
+      "reason": "운영 auth/proxy·DB 사본 이관·실제 feed/가격 계약/보호 receipt 연결·배포·제한 게시 회차·필요 예약 재개 미수행"
+    }
+  ],
+  "checkpoint_path": "artifacts/whole-refactor/checkpoints/M4-final-fixed-release",
+  "test_results": [
+    {
+      "slice": "M1-issue-publication",
+      "result": "실제 기본 정책/생산자→저장→재읽기→별도 조회 12검사 통과; UI 실제 브라우저 검증은 M3/operator 예정"
+    },
+    {
+      "slice": "M2-producers-execution",
+      "result": "M2 19개 중 초기17통과, 발견한2건 수정 후 해당2개 통과. 합성 PID 메타데이터+실제 자식/손자 종료; 실제 OS 조회 미검증"
+    },
+    {
+      "slice": "M3-terminal-product",
+      "result": "새 producer fixture에서 actual renderer Node13 통과, 한국어/시점/반대근거/실패/만료 검증. 실제 브라우저는 제한 유지; offline CDP harness 문법 통과, operator 실행 필요"
+    },
+    {
+      "slice": "M4-migration-release",
+      "result": "Python43/43, 실제 producer+query+migration fixture의 Node16/16. 소스41개 고정. 실제 브라우저/Linux inventory/운영 전환은 별도 미검증"
+    },
+    {
+      "slice": "M4-acquisition-complete",
+      "result": "Python48/48, 새 RSS/Atom 수집→생산→별도조회DB→UI fixture Node17/17; 모든 수집 응답은 합성, 실제 feed/브라우저/운영 미실행"
+    },
+    {
+      "slice": "final",
+      "python_passed": 48,
+      "node_passed": 17,
+      "patch_forward": "exact 43 hashes",
+      "patch_reverse": "exact 302 hashes",
+      "validation_ref": "artifacts/whole-refactor/validation-results.json"
+    }
+  ],
+  "production_deployed": false,
+  "schedules_enabled": false,
+  "release_ready": false,
+  "independent_qa_complete": false,
+  "natural_publication_verified": false
+}

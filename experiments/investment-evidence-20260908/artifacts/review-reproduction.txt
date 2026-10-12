@@ -1,0 +1,97 @@
+test_fresh_containers_do_not_hide_stale_individual_observations (test_investment_evidence_review.ReviewTests.test_fresh_containers_do_not_hide_stale_individual_observations) ... FAIL
+test_future_unknown_containers_never_success (test_investment_evidence_review.ReviewTests.test_future_unknown_containers_never_success) ... FAIL
+test_gain_criterion_survives_producer_best_rank_dedup (test_investment_evidence_review.ReviewTests.test_gain_criterion_survives_producer_best_rank_dedup) ... FAIL
+test_minute_ids_and_run_metadata_keep_semantic_issue (test_investment_evidence_review.ReviewTests.test_minute_ids_and_run_metadata_keep_semantic_issue) ... FAIL
+test_original_reason_and_information_set_are_frozen (test_investment_evidence_review.ReviewTests.test_original_reason_and_information_set_are_frozen) ... ERROR
+test_research_only_preserves_authority_and_exclusion (test_investment_evidence_review.ReviewTests.test_research_only_preserves_authority_and_exclusion) ... ERROR
+test_source_metadata_conflicts_are_local_and_keep_variants (test_investment_evidence_review.ReviewTests.test_source_metadata_conflicts_are_local_and_keep_variants) ... FAIL
+test_stale_no_change_cannot_refresh_genuine_success (test_investment_evidence_review.ReviewTests.test_stale_no_change_cannot_refresh_genuine_success) ... FAIL
+
+======================================================================
+ERROR: test_original_reason_and_information_set_are_frozen (test_investment_evidence_review.ReviewTests.test_original_reason_and_information_set_are_frozen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/investment-evidence-20260908/paper-trader/tests/test_investment_evidence_review.py", line 117, in test_original_reason_and_information_set_are_frozen
+    self.assertEqual(current['original_rationale'], old['original_rationale'])
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'original_rationale'
+
+======================================================================
+ERROR: test_research_only_preserves_authority_and_exclusion (test_investment_evidence_review.ReviewTests.test_research_only_preserves_authority_and_exclusion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/investment-evidence-20260908/paper-trader/tests/test_investment_evidence_review.py", line 102, in test_research_only_preserves_authority_and_exclusion
+    self.assertEqual(row['record_kind'], 'research_watch')
+                     ~~~^^^^^^^^^^^^^^^
+KeyError: 'record_kind'
+
+======================================================================
+FAIL: test_fresh_containers_do_not_hide_stale_individual_observations (test_investment_evidence_review.ReviewTests.test_fresh_containers_do_not_hide_stale_individual_observations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/investment-evidence-20260908/paper-trader/tests/test_investment_evidence_review.py", line 84, in test_fresh_containers_do_not_hide_stale_individual_observations
+    self.assertEqual(receipt['state'], 'partial')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'updated' != 'partial'
+- updated
++ partial
+
+
+======================================================================
+FAIL: test_future_unknown_containers_never_success (test_investment_evidence_review.ReviewTests.test_future_unknown_containers_never_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/investment-evidence-20260908/paper-trader/tests/test_investment_evidence_review.py", line 92, in test_future_unknown_containers_never_success
+    self.assertEqual(self.run_it()['state'], 'partial')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'updated' != 'partial'
+- updated
++ partial
+
+
+======================================================================
+FAIL: test_gain_criterion_survives_producer_best_rank_dedup (test_investment_evidence_review.ReviewTests.test_gain_criterion_survives_producer_best_rank_dedup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/investment-evidence-20260908/paper-trader/tests/test_investment_evidence_review.py", line 41, in test_gain_criterion_survives_producer_best_rank_dedup
+    self.assertIn('005930.KS', gainers)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '005930.KS' not found in {'ABC', 'NEG', 'NULL'}
+
+======================================================================
+FAIL: test_minute_ids_and_run_metadata_keep_semantic_issue (test_investment_evidence_review.ReviewTests.test_minute_ids_and_run_metadata_keep_semantic_issue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/investment-evidence-20260908/paper-trader/tests/test_investment_evidence_review.py", line 64, in test_minute_ids_and_run_metadata_keep_semantic_issue
+    self.assertEqual(current['id'], original['id'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'issue_714249349022e25f174c7567' != 'issue_318a491569041cf4da90bf95'
+- issue_714249349022e25f174c7567
++ issue_318a491569041cf4da90bf95
+
+
+======================================================================
+FAIL: test_source_metadata_conflicts_are_local_and_keep_variants (test_investment_evidence_review.ReviewTests.test_source_metadata_conflicts_are_local_and_keep_variants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/investment-evidence-20260908/paper-trader/tests/test_investment_evidence_review.py", line 48, in test_source_metadata_conflicts_are_local_and_keep_variants
+    self.assertNotEqual(result['state'], 'failed')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' == 'failed'
+
+======================================================================
+FAIL: test_stale_no_change_cannot_refresh_genuine_success (test_investment_evidence_review.ReviewTests.test_stale_no_change_cannot_refresh_genuine_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/investment-evidence-20260908/paper-trader/tests/test_investment_evidence_review.py", line 74, in test_stale_no_change_cannot_refresh_genuine_success
+    self.assertEqual(receipt['state'], 'partial')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'checked_no_change' != 'partial'
+- checked_no_change
++ partial
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.222s
+
+FAILED (failures=6, errors=2)

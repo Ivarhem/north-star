@@ -1,0 +1,47 @@
+[
+  {
+    "seed": "research",
+    "command": [
+      "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "tests_terminal.test_research_price_plan",
+      "tests_terminal.test_kis_research_levels"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 2.9,
+    "log": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/modular-seeds-20260918/research-qa.log",
+    "output": "ent-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead\n  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))\n................\n----------------------------------------------------------------------\nRan 17 tests in 2.769s\n\nOK\n"
+  },
+  {
+    "seed": "simulation",
+    "command": [
+      "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "tests_terminal.test_paper_simulation",
+      "tests_terminal.test_paper_rounding"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 2.792,
+    "log": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/modular-seeds-20260918/simulation-qa.log",
+    "output": "estment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead\n  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))\n............\n----------------------------------------------------------------------\nRan 31 tests in 2.674s\n\nOK\n"
+  },
+  {
+    "seed": "repeat",
+    "command": [
+      "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "tests_terminal.test_paper_repeat",
+      "tests_terminal.test_paper_command_guard"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 4.78,
+    "log": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/modular-seeds-20260918/repeat-qa.log",
+    "output": "nvestment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead\n  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))\n..........\n----------------------------------------------------------------------\nRan 28 tests in 4.658s\n\nOK\n"
+  }
+]

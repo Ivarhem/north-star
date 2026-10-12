@@ -1,0 +1,204 @@
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,8 @@
+ # Paper Trader 투자 에이전트 — PRD v0.1 / P2-A 합성 반복 실행
+ 
+ 현재 승인 범위는 [P2-A 실행 계약](docs/paper-repeat.md)과 PRD 10절의 사전 고정 합성 계획·입력 바인딩·복구·readonly 성과 상태다. P1 rounding-01을 재사용하며 운영 cycle/예약에 연결하지 않는다. 이전 P1의 P2 자동착수 금지는 이 합성 개발에 한해 대체됐고 P2-B/P3는 제외한다. [P2-A 보고서](../P2A_IMPLEMENTATION_REPORT.md), [검증/후보](../artifacts/p2a-repeat/OPERATOR.md), [진도](../P2A_IMPLEMENTATION_PROGRESS.json)를 따른다.
++
++최신 관리 명령 종료 경계 보완은 [retry-01 인계](../artifacts/p2a-repeat/review/retry-01/OPERATOR.md)를 따른다. 원래 92개 후보는 비교 기준으로 보존하며, skip/실행 없는 실패가 직접 P1 호출로 새 효과를 만들지 못하게 한다. 관련 검사 명령은 `python -B -m unittest tests_terminal.test_paper_command_guard tests_terminal.test_paper_repeat tests_terminal.test_paper_simulation -v`다. UI·회계 계산은 변경하지 않았다.
+ 
+ P2-A 재현은 paper-trader에서 기존 Python/Node로 새 합성 폴더에 실행한다. 설치·시장/모델 호출은 없다:
+ 
+--- a/docs/PRD.md
++++ b/docs/PRD.md
+@@ -191,3 +191,7 @@
+ [실행 계약/공개 API](paper-repeat.md), [P2-A 검사](../tests_terminal/test_paper_repeat.py), [진도](../../P2A_IMPLEMENTATION_PROGRESS.json), [결과](../../artifacts/p2a-repeat/validation-results.json), [고정 인계](../../artifacts/p2a-repeat/OPERATOR.md)가 현재 근거다. P2-A23+기존P1/반올림31의54개 관련 계약을 확인했고 최종 회차 표시 보완 뒤 P2-A23개를 다시 확인했다(중복). 새 fixture의 renderer13(P2-A6/P1 7)과 독립 고정 회계24필드 대조가 통과했다. 실제 합성 child exit77 후 같은 잠금 inode로 복구했고 명령/체결 중복이 없었다. 입력/계획/event 변조, 동일 회차 경쟁, 실패→hold→실패 재생, 첫 바인딩 고정과 명시 유한 attempt를 확인했다. 이전 P1 rounding-01 82개와 그 검사/회계13 증거는 보존했다.
+ 
+ 이 결과는 합성 P2-A 구현 완료다. 실제 Ubuntu/브라우저 기하·native200%·운영 배포·일일 반복 표본·사용자 관리 시간/비용·수익성은 별도 미검증이다. operator의 기존 허용 브라우저로 실행할 좁은 harness를 제공하며 worker는 sandbox 우회/설치를 하지 않았다. P2-B/P3는 미착수다.
++
++CR-006 / 2026-09-09 / PT-003/006/008 관리 명령 종료 경계: 이전 문단은 최초 인계 당시 기록이다. 이후 operator는 기존 92개 후보에서 회계·체결·예약·반복 16대조, 실제 Chrome 1440/390px 12case를 통과했지만, skipped 요청의 직접 P1 재실행으로 새 event가 생성되는 합성 결함을 재현했다. retry-01은 요청 준비와 skip 종료를 원자적으로 저장하고, 실행 없는 실패도 P1 event 부재 확인과 같은 transaction에 고정한다. 직접 P1 진입은 runner 종료 영수증을 검사하며 실제 커밋된 정상/실패 P1 event의 동일 요청 복구는 보존한다. 입력 없는 불필요 retry의 대기 해소는 기존 구현을 유지했다.
++
++수정 전 신규 5개 검사 실행에서 실패 assertion 4건을 보존했고, 수정 후 신규 5 + P2-A 23 + P1 24 = 52개가 통과했다. 앞선 P1 반올림 7개/회계·renderer 근거는 해당 순수 모듈과 UI hash 불변으로 연결하며 무관한 전체 회귀를 반복하지 않았다. [새 경계 검사](../tests_terminal/test_paper_command_guard.py), [review 검증](../../artifacts/p2a-repeat/review/retry-01/validation-results.json), [최신 고정 인계](../../artifacts/p2a-repeat/review/retry-01/OPERATOR.md)를 참조한다. 새 후보의 운영 배포·예약·계좌·실주문·외부 호출은 미수행이며 실제 투자 수익/관리 부담은 미입증이다. P2-B/P3는 시작하지 않았다.
+--- a/docs/paper-repeat.md
++++ b/docs/paper-repeat.md
+@@ -43,6 +43,8 @@
+ 
+ 평가별 stable inode 파일 잠금(`paper-plan-<hash>.lock`, 기존 분석 DB 옆)을 비차단 flock으로 사용한다. 경쟁 실행은 plan_busy로 거절하고 현재 실행의 상태를 덮지 않는다. 잠금 파일을 지우거나 기한을 추정하여 소유권을 빼앗지 않는다. 프로세스 종료 시 OS가 잠금을 해제한다. 계획 진행점은 revision CAS로 저장해 후퇴/건너뛰기를 막는다. 별도 P1 직접 호출도 계획이 준비한 동일 요청만 허용하므로 미약정 주문을 추가할 수 없다.
+ 
++준비한 hash만으로 종료된 명령을 다시 실행할 수는 없다. 불필요 retry의 skipped 영수증은 요청 준비와 같은 transaction에 저장한다. P1 event가 없는 실행 실패는 event 부재 확인과 같은 transaction에 runner 실패 영수증을 저장한다. 두 경우 모두 진행점 저장 전 중단돼도 직접 P1 호출은 `managed_command_not_executable`로 거절하고 event·잔고 revision·조회 게시를 바꾸지 않는다. 동일 분석 DB의 BEGIN IMMEDIATE가 이 종료 결정과 P1 쓰기를 직렬화한다. 이미 커밋된 정확한 P1 event는 정상/실패 여부와 무관하게 기존 멱등 재생·게시 복구를 유지한다. 종료 영수증으로 기존 P1 event를 덮지 않는다. 새 schema나 실행 권한을 추가하지 않았다.
++
+ 의도 커밋/체결·잔고 커밋/P1 게시 후 및 진행점 전후 중단을 시험한다. 다음 명시 호출은 동일 request로 P1 게시를 재조정한 뒤 저장 event와 진행점을 맞춘다. 호출이 완료됐어도 open/partial 주문이 남으면 평가 완료가 아니다. 실제 프로세스가 강제 종료된 경우 마지막 running 기록을 살아 있는 프로세스라고 해석하지 않는다. 다음 소유권 획득 시 복구 시도로 관측한다. 새로운 timer/무한 재시도/자동 스케줄을 만들지 않았다.
+ 
+ ## 조회와 개입 의미
+@@ -56,3 +58,5 @@
+ `tests_terminal.test_paper_repeat`는 PRD A1/A2/B1/B2/B3/C1/C2와 실제 합성→저장→조회 경로를 검사한다. P1 test_paper_simulation/test_paper_rounding도 관련 회귀다. Node test_paper_repeat_ui와 test_paper_simulation_ui는 새 fixture로 실제 renderer를 검사한다. `browser_paper_repeat.mjs`는 operator의 기존 허용 Chrome에서 생성 HTML 기하/키보드/스크린샷을 확인한다. worker에서는 기존 브라우저 sandbox 제한을 우회·설치하지 않는다. 실제 native200%/모바일 가독성과 Ubuntu QA는 별도 관측이다.
+ 
+ 자세한 실행 명령/고정 hash/검사 기록/소스 rollback은 [인계](../../artifacts/p2a-repeat/OPERATOR.md), [보고서](../../P2A_IMPLEMENTATION_REPORT.md)를 따른다. 소스 rollback으로 이전 P1 기준으로 돌아갈 수 있지만 신규 plan 기록을 삭제·재작성하지 않는다. 이전 코드에는 계획 소유권 보호가 없으므로 동일 평가를 이전 P1에서 계속 실행하는 것은 호환 복구가 아니다. 운영 적용·기록 이관·P2-B/P3는 이 작업에 포함하지 않는다.
++
++관리 명령 종료 경계의 최신 검사는 `tests_terminal.test_paper_command_guard`이며 [retry-01 인계](../../artifacts/p2a-repeat/review/retry-01/OPERATOR.md)를 따른다. 원래 92개 후보와 당시 검사 결과는 보존한다.
+--- a/terminal/paper_run_store.py
++++ b/terminal/paper_run_store.py
+@@ -40,8 +40,25 @@
+     if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_plans'").fetchone():return
+     owner=db.execute('SELECT id FROM paper_plans WHERE evaluation_id=?',(evaluation_id,)).fetchone()
+     if not owner:return
+-    row=db.execute('SELECT request_hash FROM paper_plan_commands WHERE plan_id=? AND command_id=?',(owner[0],request['command_id'])).fetchone()
++    row=db.execute('SELECT request_hash,event FROM paper_plan_commands WHERE plan_id=? AND command_id=?',(owner[0],request['command_id'])).fetchone()
+     if not row or row[0]!=identity(request):raise ValueError('evaluation_owned_by_plan')
++    terminal=json.loads(row[1]) if row[1] else None
++    if terminal and terminal.get('origin')=='runner':
++        # A runner-only terminal receipt authorizes no new P1 effects. Existing
++        # exact P1 events still own their idempotent recovery path.
++        if not event(db,{'evaluation_id':evaluation_id},request):raise ValueError('managed_command_not_executable')
++
++
++def terminate(db,p,req,receipt):
++    """Persist an executionless outcome while holding the P1 writer exclusion."""
++    if receipt.get('origin')!='runner' or receipt.get('state') not in ('skipped','failed'):raise ValueError('runner_terminal_contract')
++    if receipt.get('command_id')!=req['command_id'] or receipt.get('as_of')!=req['as_of']:raise ValueError('runner_terminal_identity')
++    if event(db,p,req):raise ValueError('runner_terminal_event_conflict')
++    row=db.execute('SELECT request_hash,event FROM paper_plan_commands WHERE plan_id=? AND command_id=?',(p['plan_id'],req['command_id'])).fetchone()
++    if not row or row[0]!=identity(req):raise ValueError('evaluation_owned_by_plan')
++    if row[1] and json.loads(row[1])!=receipt:raise ValueError('reconciled_event_changed')
++    db.execute('UPDATE paper_plan_commands SET event=? WHERE plan_id=? AND command_id=?',(canonical(receipt),p['plan_id'],req['command_id']))
++    return receipt
+ 
+ 
+ @contextmanager
+--- a/terminal/paper_runner.py
++++ b/terminal/paper_runner.py
+@@ -82,6 +82,7 @@
+         if row:
+             if row[0]!=identity(req) or identity(json.loads(row[1]))!=row[0]:raise ValueError('prepared_command_conflict')
+         else:db.execute('INSERT INTO paper_plan_commands VALUES(?,?,?,?,?,NULL)',(p['plan_id'],step['step_id'],req['command_id'],identity(req),canonical(req)))
++        if retry_done:store.terminate(db,p,req,{'state':'skipped','reason':'retry_not_needed','origin':'runner','command_id':req['command_id'],'as_of':req['as_of']})
+     return req
+ 
+ 
+@@ -92,15 +93,15 @@
+         if cached and cached.get('origin')=='runner':return cached
+         if step.get('retry_of'):
+             _,s=store.get(db,p['plan_id']);earlier=s['results'][step['retry_of']]['event']
+-            if earlier['state'] not in BAD:return {'state':'skipped','reason':'retry_not_needed','origin':'runner','command_id':req['command_id'],'as_of':req['as_of']}
++            if earlier['state'] not in BAD:return store.terminate(db,p,req,{'state':'skipped','reason':'retry_not_needed','origin':'runner','command_id':req['command_id'],'as_of':req['as_of']})
+     try:
+         # No parent SQLite transaction across this call. Ignore its latest-document
+         # return: replay may refer to a different successful command.
+         paper_simulation.run(a,r,req,isolated=True,checkpoint=checkpoint)
+     except ValueError as exc:
+-        with store.transaction(a) as db:found=store.event(db,p,req)
+-        if found:raise # A committed command with failed publication needs recovery.
+-        return {'state':'failed','reason':str(exc),'origin':'runner','command_id':req['command_id'],'as_of':req['as_of']}
++        with store.transaction(a) as db:
++            if store.event(db,p,req):raise # A committed command with failed publication needs recovery.
++            return store.terminate(db,p,req,{'state':'failed','reason':str(exc),'origin':'runner','command_id':req['command_id'],'as_of':req['as_of']})
+     with store.transaction(a) as db:found=store.event(db,p,req)
+     if not found:raise ValueError('durable_command_event_missing')
+     return found
+--- /dev/null
++++ b/tests_terminal/test_paper_command_guard.py
+@@ -0,0 +1,104 @@
++"""Managed runner-only terminal commands must never create a later P1 event."""
++import json,sqlite3,unittest
++from contextlib import closing
++from unittest.mock import patch
++from terminal import service,paper_simulation
++from tests_terminal.paper_repeat_fixture import RepeatFixture,slot,step,at
++from tests_terminal.support import temporary
++
++
++class CommandGuard(unittest.TestCase):
++    def setUp(self):
++        network=patch('urllib.request.urlopen',side_effect=AssertionError('offline only'))
++        network.start();self.addCleanup(network.stop)
++
++    def request(self,f,name):
++        with closing(sqlite3.connect(f.a)) as db:
++            row=db.execute('SELECT request,event FROM paper_plan_commands WHERE step_id=?',(name,)).fetchone()
++        return (json.loads(row[0]),json.loads(row[1]) if row[1] else None) if row else (None,None)
++
++    def snapshot(self,f):
++        with closing(sqlite3.connect(f.a)) as db:
++            data={t:db.execute('SELECT * FROM '+t+' ORDER BY 1,2').fetchall() for t in ('paper_simulations','paper_simulation_events','paper_simulation_outbox')}
++        return data,f.current(),f.r.read_bytes()
++
++    def deny_unchanged(self,f,req):
++        before=self.snapshot(f)
++        with self.assertRaisesRegex(ValueError,'managed_command_not_executable'):service.simulate_paper(f.a,f.r,req,isolated=True)
++        self.assertEqual(before,self.snapshot(f))
++
++    def plan(self,f,with_retry=True):
++        f.plan['input_slots']=[slot('first',10),slot('later',11)]
++        f.plan['steps']=[step('first-mark',10,'mark',input_slot='first')]
++        if with_retry:f.plan['steps'].append(dict(step('retry',11,'mark',input_slot='later'),attempt=2,retry_of='first-mark'))
++        f.plan['steps'].append(step('next-hold',12,'hold'))
++        f.repeat('register');cid=f.source(10,100)
++        return cid
++
++    def test_skipped_exact_request_rejected_with_and_without_retry_input(self):
++        for supplied in (False,True):
++            with self.subTest(supplied=supplied),temporary() as root:
++                f=RepeatFixture(root);cid=self.plan(f);f.repeat(through=at(10),inputs={'first':cid})
++                inputs={'later':f.source(11,110)} if supplied else {}
++                result=f.repeat(through=at(11),inputs=inputs)
++                self.assertEqual(result['recent_steps'][-1]['event']['state'],'skipped')
++                req,event=self.request(f,'retry');self.assertEqual(event['origin'],'runner')
++                self.assertNotIn('price_candidate_id',req)
++                before=self.snapshot(f);self.assertEqual(len(before[0]['paper_simulation_events']),2)
++                self.deny_unchanged(f,req)
++                result=f.repeat(through=at(12));self.assertEqual(result['state'],'completed');self.assertEqual(result['cursor'],4)
++                self.assertEqual(len(self.snapshot(f)[0]['paper_simulation_events']),3)
++                self.deny_unchanged(f,req)
++
++    def test_skip_is_terminal_at_prepare_commit_before_runner_progress(self):
++        with temporary() as root:
++            f=RepeatFixture(root);cid=self.plan(f);f.repeat(through=at(10),inputs={'first':cid})
++            def stop(name):
++                if name=='after_command_prepare':raise RuntimeError('prepared_skip')
++            with self.assertRaises(RuntimeError):f.repeat(through=at(11),checkpoint=stop)
++            req,event=self.request(f,'retry')
++            self.assertIsNotNone(event);self.assertEqual(event['state'],'skipped')
++            self.deny_unchanged(f,req)
++            result=f.repeat(through=at(12));self.assertEqual(result['state'],'completed')
++            self.assertEqual(result['recovery_attempts'],1);self.assertEqual(len(self.snapshot(f)[0]['paper_simulation_events']),3)
++
++    def test_executionless_failure_is_terminal_before_progress_and_after_recovery(self):
++        with temporary() as root:
++            f=RepeatFixture(root);cid=self.plan(f,with_retry=False)
++            original=paper_simulation.run
++            def fail(*args,**kwargs):
++                if args[2]['operation']=='mark':raise ValueError('synthetic_execution_not_started')
++                return original(*args,**kwargs)
++            def stop(name):
++                req,event=self.request(f,'first-mark')
++                if name=='before_progress_commit' and req:raise RuntimeError('failed_before_progress')
++            with patch.object(paper_simulation,'run',side_effect=fail):
++                with self.assertRaises(RuntimeError):f.repeat(through=at(10),inputs={'first':cid},checkpoint=stop)
++            req,event=self.request(f,'first-mark')
++            self.assertIsNotNone(event);self.assertEqual(event['state'],'failed');self.assertEqual(event['origin'],'runner')
++            self.deny_unchanged(f,req)
++            result=f.repeat(through=at(12));self.assertEqual(result['state'],'partial')
++            self.assertEqual(result['last_issue']['event']['reason'],'synthetic_execution_not_started')
++            self.assertEqual(len(self.snapshot(f)[0]['paper_simulation_events']),2) # declare + hold, no mark
++            self.deny_unchanged(f,req)
++
++    def test_normal_prepared_request_can_commit_and_replay_without_duplicate(self):
++        with temporary() as root:
++            f=RepeatFixture(root);cid=self.plan(f,with_retry=False);observed=[]
++            def direct(name):
++                req,event=self.request(f,'first-mark')
++                if name=='after_command_prepare' and req:
++                    self.assertIsNone(event)
++                    doc=service.simulate_paper(f.a,f.r,req,isolated=True);observed.append(doc['last_attempt']['state'])
++            f.repeat(through=at(10),inputs={'first':cid},checkpoint=direct)
++            self.assertEqual(observed,['completed']);req,_=self.request(f,'first-mark');before=self.snapshot(f)
++            service.simulate_paper(f.a,f.r,req,isolated=True);self.assertEqual(before,self.snapshot(f))
++
++    def test_committed_p1_failure_replay_remains_allowed(self):
++        with temporary() as root:
++            f=RepeatFixture(root);f.plan['input_slots']=[slot('missing',10,'record_failure')]
++            f.plan['steps']=[step('bad',10,'mark',input_slot='missing'),step('hold',10,'hold')]
++            f.repeat('register');f.repeat(through=at(10));req,event=self.request(f,'bad')
++            self.assertEqual(event['state'],'blocked');self.assertNotEqual(event.get('origin'),'runner')
++            before=self.snapshot(f);latest=service.simulate_paper(f.a,f.r,req,isolated=True)
++            self.assertEqual(latest['last_attempt']['state'],'hold');self.assertEqual(before,self.snapshot(f))

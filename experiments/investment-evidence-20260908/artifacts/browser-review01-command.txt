@@ -1,0 +1,6 @@
+{
+  "status": "not_verified",
+  "error": "Chrome exit null/SIGTRAP: [0908/180142.122712:ERROR:base/power_monitor/thermal_state_observer_mac.mm:140] ThermalStateObserverMac unable to register to power notifications. Result: 9\n[0908/180142.129155:ERROR:net/dns/dns_config_service_posix.cc:138] DNS config watch failed to start.\n[0908/180142.131771:WARNING:net/dns/dns_config_service_posix.cc:197] Failed to read DnsConfig.\n[0908/180142.137419:FATAL:content/browser/sandbox_parameters_mac.mm:67] Check failed: . : Input/output error (5)\n",
+  "checks": [],
+  "stderr": "[0908/180142.122712:ERROR:base/power_monitor/thermal_state_observer_mac.mm:140] ThermalStateObserverMac unable to register to power notifications. Result: 9\n[0908/180142.129155:ERROR:net/dns/dns_config_service_posix.cc:138] DNS config watch failed to start.\n[0908/180142.131771:WARNING:net/dns/dns_config_service_posix.cc:197] Failed to read DnsConfig.\n[0908/180142.137419:FATAL:content/browser/sandbox_parameters_mac.mm:67] Check failed: . : Input/output error (5)\n"
+}

@@ -1,0 +1,479 @@
+--- a/README.md
++++ b/README.md
+@@ -78,7 +78,7 @@
+ 
+ ## M5 뉴스 연결 보완 — 최신 인계
+ 
+-`../M5_NEWS_LINK_IMPLEMENTATION_REPORT.md`와 `../artifacts/m5-news-link/OPERATOR.md`는 F5 뉴스 연결 후보의 인계 기록이다. [뉴스 연결 계약](docs/news-links.md)은 이름 매핑·모호함·원문 재검증·사건 순서·실제 게시 시각·가격 메타데이터 정정을 설명한다. F4 고정60개와 이전 QA/배포 기록은 보존했다.
++`../M5_NEWS_LINK_IMPLEMENTATION_REPORT.md`와 `../artifacts/m5-news-link/OPERATOR.md`가 최신 후보의 인계 기록이다. [뉴스 연결 계약](docs/news-links.md)은 이름 매핑·모호함·원문 재검증·사건 순서·실제 게시 시각·가격 메타데이터 정정을 설명한다. F4 고정60개와 이전 QA/배포 기록은 보존했다.
+ 
+ `configs/news-watch.example.json`을 검토한 정책의 `news_entities`로 넣고 최상위 version을 갱신한다. `news-acquisition.example.json`의 broad RSS URL 세 개는 실제 허용 URL로 교체하는 자리표시자다. 관찰기업은 계좌에서 읽지 않는다. 이 설정을 worker가 활성화하거나 실제 피드를 호출하지 않았다.
+ 
+@@ -99,17 +99,3 @@
+ 390/1440의 기업 링크·목록 복귀/필터 유지·다대다/모호함·선행 가격·archive 페이지 이동/간격을 확인한다. 숨겨진 로그인 제목이 아니라 `#screen h1`과 실제 URL/API를 확인한다. 기존 browser 실패 보고서는 수정하지 않았다. worker는 Chrome을 실행하거나 설치·sandbox 우회하지 않는다.
+ 
+ 새 명시적 init은 모의 가격 원본의 정정 근거 테이블/인덱스를 추가한다. 전체 원장을 재이관하거나 지우지 않는다. 운영 반영/실제 UI/제한 cycle/예약 재개는 operator 검증 뒤의 별도 단계다.
+-
+-## M5 공급자 429 제한과 사용량 중단 복구
+-
+-[공급자 대기 계약](docs/provider-throttle.md)에 host별 중지·Retry-After·1시간 앱 기본 대기·뉴스/시세 구분·분석 DB 초기화와 rollback 제약을 명시했다. 최신 고정 후보는 `../artifacts/m5-provider-throttle/final-candidate/`, 실제 검사와 인계는 `../M5_PROVIDER_THROTTLE_IMPLEMENTATION_REPORT.md` 및 `../artifacts/m5-provider-throttle/OPERATOR.md`다. 새 의존성이나 실제 공급자 요청은 필요 없다.
+-
+-```sh
+-PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_provider_throttle tests_terminal.test_acquisition tests_terminal.test_autonomy tests_terminal.test_news_link tests_terminal.test_boundaries.Boundaries.test_dependency_direction_and_query_select_boundary -v
+-PYTHONDONTWRITEBYTECODE=1 python -B ../artifacts/m5-provider-throttle/build_throttle_fixture.py ../artifacts/m5-provider-throttle/operator-fresh-ui
+-PT_THROTTLE_FIXTURE=../artifacts/m5-provider-throttle/operator-fresh-ui node --test ../artifacts/m5-provider-throttle/test_throttle_ui.mjs
+-```
+-
+-fixture는 기존 폴더를 덮어쓰지 않는 새 경로로 생성한다. 모든 입력은 합성이며 운영 기사·계좌·DB를 읽지 않는다. 현재 수익률 수식을 반올림하지 않고 관측값에는 `delta=1e-12`, 미관측에는 `None`을 검사한다.
+-
+-2026-09-09 사용자 전달에 따르면 operator는 중단 당시 reviewed-05 68개 소스를 배포했고, 18:04 회차에서 뉴스 300개/기업 연결 8개 게시·Yahoo429 1회 뒤 11개 중지·잠금 해제·의미상 partial을 관측했다. 공개 UI와 매일 17:10 KST cycle 활성도 전달됐다. 이는 worker가 운영에 접근해 재검증한 결과가 아니다. 이번 복구는 검사와 문서만 마무리하며 운영 설정을 변경하지 않는다. 공급자 제한 해제·지속 운용·경제적 성과는 미확인이다. 이슈 전체 만료 배너와 기존 무인증 auth/me 500은 별도 후속 문제로 남긴다.
+--- a/docs/provider-throttle.md
++++ /dev/null
+@@ -1,35 +0,0 @@
+-# 공급자 요청 제한 계약
+-
+-`terminal/provider_throttle.py`의 `pt.provider-throttle.v1`은 수집 실행의 운영 정책이다. 투자 근거 유효기간·거래일·자격 정책을 바꾸지 않는다. HTTP429에 응답 본문을 읽거나 저장하지 않고, 상태 429와 관측 시각, 회차, host, Retry-After 해석 근거만 기록한다. 실제 Yahoo 제한이 일시적인지, 언제 정상 응답할지는 이 코드로 확인할 수 없다.
+-
+-## 요청과 대기
+-
+-- Retry-After의 음이 아닌 정수는 응답 관측 시각부터의 초다. 시간대가 있는 HTTP 날짜는 절대 대기 기준 시각이다. 이 시각 이후 성공 응답을 보장한다는 뜻은 아니다.
+-- 헤더 누락·잘못된 형식·과거 날짜·지원 범위를 넘는 값은 앱 기본 **3,600초** 대기를 적용한다. `provider_retry_at=null`, `retry_basis=application_default`로 공급자 시각 미확인을 보존한다. 임의 헤더 텍스트와 응답 본문은 저장하지 않는다. 정상 해석 가능한 Retry-After 값만 보존한다.
+-- host는 소문자와 끝의 점 제거로 정규화한다. 피드와 시세가 같은 host면 같은 중지 상태를 공유한다. 다른 독립 host는 계속 수집할 수 있다. URL·종목·헤더·IP·프록시를 바꿔 제한을 우회하지 않는다.
+-- 한 `collect`에서 429를 한 번 받거나 저장된 대기를 확인하면 그 host는 회차가 끝날 때까지 요청하지 않는다. 회차 중 대기가 만료되거나 Retry-After가 0이어도 나머지 요청을 재개하지 않는다.
+-- 다음 일반 실행은 저장된 `retry_at`보다 빠르면 요청하지 않는다. 만료 이후에는 원래 계획된 일반 수집을 한다. 별도 타이머·잠깐 대기·재시도 루프는 없다. 수동 실행도 같은 분석 DB의 동일 수집 경로를 사용한다.
+-
+-## 저장·실행 경계
+-
+-명시적 `init`의 `analysis_store.initialize`가 분석 DB에 `provider_cooldowns(host PRIMARY KEY, payload)`를 추가한다. 기존 DB를 비우지 않는다. 조회 DB와 GET에는 테이블 생성·대기 확인·요청을 추가하지 않는다. 기존 실행기의 중지·회차 잠금 아래 단일 cycle이 수집한다. `collect`를 우회한 별도 병렬 수집은 지원 계약이 아니다.
+-
+-429의 대기 근거를 분석 DB에 커밋한 뒤 나머지 요청을 처리한다. 저장 실패는 회차 오류로 전파되며 대기를 잊은 채 다음 요청을 하지 않는다. DB/테이블이 없는 경우 먼저 초기화가 필요하다. 알 수 없는 DB 상태를 대기 없음으로 간주하지 않는다. 해당 host의 다음 429는 최신 대기 근거를 갱신한다. 만료된 행은 남아도 활성 대기는 아니며, 과거 시도의 개별 오류 근거는 게시 시도에 남는다. 전체 공급자 사건 원장이나 무한 응답 목록을 만들지 않는다.
+-
+-기존 root에서의 스키마 적용은 operator가 `python -m terminal.cli --root <configured-root> init`으로 수행한다. 같은 분석 DB를 유지해야 회차 간 대기가 유지된다. 이 명령은 서비스/예약 활성화가 아니며 worker는 운영 DB에 실행하지 않는다. 새 의존 패키지는 없다.
+-
+-## 산출물과 화면
+-
+-`acquisition.collect → collection_errors → producer.produce → analysis input_reasons → publication attempt → query → scopePanel`로 제한 이유를 보존한다. `input_kind=news`는 이슈 입력, `price`는 추천·급등주 입력에 적용한다. `request_state`는 실제 429 응답, 이번 회차 중지, 저장된 대기를 구분한다. 중지된 요청의 429/관측 회차·시각은 원래 제한 근거이며 그 요청을 새로 실행했다는 뜻이 아니다.
+-
+-UI는 “뉴스/시세 공급자 호출 제한으로 대기 중”과 KST 대기 기준을 보여준다. 공급자 시각 미확인일 때는 “앱 기본 대기 기준”으로 구분한다. 대기 시각에 자동으로 재요청하거나 제한이 해제된다고 말하지 않는다. 정확한 ISO 시각·host·관측 근거는 API 시도 데이터에 보존되며 본문/토큰을 오류 메시지에 싣지 않는다.
+-
+-모든 가격이 제한되면 추천·급등주 최신 시도는 실패이고 이전 유효 게시의 원래 ID/시각은 유지한다. 일부 확인된 가격은 기존 부분 게시 계약을 따르며 누락을 밝힌다. 독립 RSS의 적격 기사는 계속 게시할 수 있다. 뉴스 제한만으로 정상 가격의 자격이나 모의성과를 실패 처리하지 않는다.
+-
+-모의성과는 현재 가격의 제한을 `input_limits`로 표시하고 `partial`로 남긴다. 저장된 판단과 관측 성과를 지우거나 수익률 0으로 바꾸지 않는다. 정상 판단 0건, 후속 관측 대기(`null`), 기존 성과 보존은 별도 상태다. 실제 수식의 부동소수점 출력은 변경하지 않으며 검사는 `delta=1e-12`로 수치 오차만 허용한다.
+-
+-## 검증·운영 인계
+-
+-paper-trader root에서 `python -B -m unittest tests_terminal.test_provider_throttle -v`를 실행한다. 네트워크는 금지된 mock 경로이며 합성 DB만 사용한다. 12종목 중 첫 429 뒤 11개 중지, 다른 cycle 대기 중 요청 0, 만료 후 일반 요청 1, 독립 RSS 게시, 기존 게시·판단·성과/정상0 구분을 검증한다. 관련 명령과 실제 결과는 campaign의 `artifacts/m5-provider-throttle/OPERATOR.md`와 `validation-results.json`을 참고한다.
+-
+-되돌릴 때는 DB나 대기 행을 삭제하지 않는다. 이전 F5 버전은 대기를 시행하지 않으므로 활성 대기 중 구형 수집을 실행하는 rollback은 안전하지 않다. operator가 수집 중지를 유지하고 검토해야 한다. 이번 worker는 운영 설정과 예약을 변경하지 않는다.
+--- a/terminal/acquisition.py
++++ b/terminal/acquisition.py
+@@ -10,7 +10,6 @@
+ import xml.etree.ElementTree as ET
+ from . import analysis_store
+ from .domain import identity,instant,utcnow
+-from .provider_throttle import Requests,RateLimited
+ 
+ MAX_BYTES=2_000_000
+ 
+@@ -24,10 +23,6 @@
+             if len(body)>MAX_BYTES:raise ValueError("feed_too_large")
+             return {"status":response.status,"body":body,"etag":response.headers.get("ETag"),"modified":response.headers.get("Last-Modified")}
+     except urllib.error.HTTPError as exc:
+-        if exc.code==429:
+-            retry_after=exc.headers.get('Retry-After') if exc.headers else None
+-            exc.close()  # Do not read, retain or log a provider response body.
+-            return {"status":429,"retry_after":retry_after}
+         if exc.code==304:return {"status":304,"body":b""}
+         raise
+ 
+@@ -72,7 +67,6 @@
+ def collect(analysis_db,manifest,run_id,*,fetcher=fetch,clock=utcnow,policy=None,calendar_loader=None):
+     if manifest.get("schema")!="pt.acquisition.v1":raise ValueError("acquisition_contract")
+     started=clock();sources={};errors=[];success=0
+-    requests=Requests(analysis_db,run_id,fetcher,clock)
+     from .service import load_policy
+     from .session_calendar import generate,evaluation_policy
+     selected=policy if policy is not None else load_policy()
+@@ -93,7 +87,7 @@
+         if cached and cached.get("etag"):headers["If-None-Match"]=cached["etag"]
+         if cached and cached.get("modified"):headers["If-Modified-Since"]=cached["modified"]
+         try:
+-            response=requests.fetch(url,headers)
++            response=fetcher(url,headers)
+             if response["status"]==304:
+                 if not cached:raise ValueError("cache_missing_for_304")
+                 body=cached["body"];collected_at=cached["collected_at"]
+@@ -105,10 +99,8 @@
+                 analysis_store.cache_feed(analysis_db,url,response,collected_at)
+             for row in rows:sources[row["source_id"]]=row
+             success+=1
+-        except RateLimited as exc:
+-            errors.append(dict(exc.evidence,source_ref=url,scopes=['issues'],input_kind='news'))
+         except (OSError,ValueError,ET.ParseError):
+-            errors.append({"source_ref":url,"reason":"collection_failed","scopes":["issues"]})
++            errors.append({"source_ref":url,"reason":"collection_failed"})
+     for row in manifest.get("supplied_sources",[]):
+         if row["source_id"] in sources and sources[row["source_id"]]!=row:raise ValueError("source_alias_conflict")
+         sources[row["source_id"]]=row
+@@ -129,14 +121,11 @@
+                 ref=chart_url(spec)
+                 if ref in seen:continue
+                 seen.add(ref)
+-                response=requests.fetch(ref,{"Accept":"application/json"})
++                response=fetcher(ref,{"Accept":"application/json"})
+                 if response["status"]!=200:raise ValueError("quote_response_failed")
+                 row=parse_chart(response["body"],spec,evaluated,clock())
+                 if calendar:row["calendar_evidence_hash"]=calendar["evidence_hash"]
+                 sources[row["source_id"]]=row;price_success+=1
+-            except RateLimited as exc:
+-                price_errors+=1
+-                errors.append(dict(exc.evidence,source_ref=ref,scopes=['recommendations','gainers'],input_kind='price'))
+             except (OSError,ValueError,KeyError,TypeError,IndexError,OverflowError) as exc:
+                 price_errors+=1
+                 errors.append({"source_ref":ref,"reason":str(exc) if isinstance(exc,ValueError) else "quote_response_invalid","scopes":["recommendations","gainers"]})
+--- a/terminal/analysis_store.py
++++ b/terminal/analysis_store.py
+@@ -24,7 +24,6 @@
+         CREATE TABLE IF NOT EXISTS feed_cache(url TEXT PRIMARY KEY,body BLOB NOT NULL,etag TEXT,modified TEXT,collected_at TEXT NOT NULL);
+         CREATE TABLE IF NOT EXISTS calendar_evidence(id TEXT PRIMARY KEY,payload TEXT NOT NULL);
+         CREATE TABLE IF NOT EXISTS paper_jobs(candidate_id TEXT PRIMARY KEY,done INTEGER NOT NULL DEFAULT 0);
+-        CREATE TABLE IF NOT EXISTS provider_cooldowns(host TEXT PRIMARY KEY,payload TEXT NOT NULL);
+         """)
+ 
+ 
+@@ -99,17 +98,6 @@
+         return dict(zip(("body","etag","modified","collected_at"),row)) if row else None
+ 
+ 
+-def provider_cooldown(path,host):
+-    with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True)) as db:
+-        row=db.execute("SELECT payload FROM provider_cooldowns WHERE host=?",(host,)).fetchone()
+-        return json.loads(row[0]) if row else None
+-
+-
+-def save_provider_cooldown(path,evidence):
+-    with closing(sqlite3.connect(path)) as db,db:
+-        db.execute("INSERT OR REPLACE INTO provider_cooldowns VALUES(?,?)",(evidence['host'],canonical(evidence)))
+-
+-
+ def cache_feed(path,url,response,collected_at):
+     with closing(sqlite3.connect(path)) as db,db:
+         db.execute("INSERT OR REPLACE INTO feed_cache VALUES(?,?,?,?,?)",(url,response["body"],response.get("etag"),response.get("modified"),collected_at))
+--- a/terminal/assets/components.js
++++ b/terminal/assets/components.js
+@@ -6,16 +6,6 @@
+ Object.assign(reasons,{news_mentions_mismatch:'원문 이름과 연결 근거 불일치',news_record_mapping_mismatch:'기사와 기업 연결의 재검증 불일치',news_original_fields_mismatch:'RSS 원문과 추출 필드 불일치',calendar_evidence_unverified:'회차 거래일 근거 검증 실패',calendar_binding_mismatch:'회차 달력 근거 연결 불일치','calendar_dependency_missing_exchange_calendars_4.13.2':'거래일 달력 의존성 미설치',calendar_identity_conflict:'거래일 달력 식별자 불일치',eod_confirmation_pending:'장 종료 후 확인 유예 중',eod_contract_not_intraday:'완료 일봉 계약은 장중 가격에 사용할 수 없어',price_basis_unknown:'가격 기준 미설정',session_close_conflict:'봉 종료와 거래소 세션 근거 불일치'});
+ export const reason = code => reasons[code] || (String(code).startsWith('gate_') ? '필수 추천 보호 검사 미통과' : '필요한 근거를 확인하지 못했어.');
+ export const time = value => {if(!value)return '시각 미확인';const d=new Date(value);return Number.isNaN(d.valueOf())?'시각 미확인':new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)+' KST';};
+-export function inputReason(input) {
+-  if(input.reason!=='provider_rate_limited')return reason(input.reason);
+-  const name=input.input_kind==='price'?'시세':input.input_kind==='news'?'뉴스':'자료';
+-  const supplier=['provider_delta_seconds','provider_http_date'].includes(input.retry_basis)&&input.provider_retry_at;
+-  const wait=supplier?`공급자 안내 대기 기준 ${time(input.provider_retry_at)}`:`공급자 대기 시각 미확인 · 앱 기본 대기 기준 ${time(input.retry_at)}`;
+-  return `${name} 공급자 호출 제한으로 대기 중 · ${wait} · 이후 정기 실행에서 확인`;
+-}
+-export function inputNotices(inputs=[]) {
+-  return [...new Set(inputs.map(inputReason))].map(text=>`<p class="notice">${escape(text)}</p>`).join('');
+-}
+ export const number = value => typeof value==='number' && Number.isFinite(value) ? new Intl.NumberFormat('ko-KR',{maximumFractionDigits:6}).format(value) : value===null||value===undefined?'미확인':String(value);
+ export const direction = value => ({buy:'매수',sell:'매도',hold:'보유',watch:'관찰',recommend:'추천 검토',reject:'제외'}[String(value).toLowerCase()]||'방향 미확인');
+ export const badge = (state, text=labels[state]||'미확인') => `<span class="badge ${['failed','cleanup_incomplete'].includes(state)?'bad':['partial','expired','last_good','excluded','unavailable','unknown','paused','blocked'].includes(state)?'warn':['published','current','pass'].includes(state)?'good':''}">${escape(text)}</span>`;
+@@ -29,5 +19,5 @@
+ export function scopePanel(group) {
+   const current=group.current, attempt=group.last_attempt;
+   const failure=attempt && attempt.candidate_id!==current?.candidate_id;
+-  return `<section class="panel"><header class="section-heading"><h2>${escape(scopeNames[group.scope])}</h2>${badge(group.state)}</header>${current?`<p><span class="scope-count">${current.eligible_count}</span>건 게시 · ${current.excluded_count}건 제외</p>`:'<p class="empty">유효하게 게시된 자료가 없어.</p>'}${current?.synthetic?'<p class="notice">합성 검증 자료 · 운영 실적 아님</p>':''}${group.state==='zero'?'<p class="empty">분석을 마쳤고 해당하는 항목은 0건이야.</p>':''}${group.state==='expired'?'<p class="notice">아래는 과거 게시야. 현재 유효한 분석으로 사용할 수 없어.</p>':''}${failure?`<p class="notice">최근 시도: ${escape(labels[attempt.outcome]||reason(attempt.outcome))}. ${current?'이전 게시의 원래 시각을 유지해.':'게시 가능한 자료를 확인하지 못했어.'}</p>`:''}${(attempt?.input_reasons||[]).filter(x=>!x.scopes||x.scopes.includes(group.scope)).length?`<p class="notice">입력 확인: ${[...new Set(attempt.input_reasons.filter(x=>!x.scopes||x.scopes.includes(group.scope)).map(x=>inputReason(x)))].map(escape).join(' · ')}</p>`:''}${(attempt?.excluded_reasons||[]).length?`<p class="subtle">보류 사유: ${[...new Set(attempt.excluded_reasons.map(reason))].map(escape).join(' · ')}</p>`:''}${group.records.map(r=>card(r)).join('')}${current?`<details><summary>게시 기준과 이력</summary><dl><dt>게시</dt><dd>${escape(time(current.published_at))}</dd><dt>분석</dt><dd>${escape(time(current.analysis_completed_at))}</dd><dt>원래 실행</dt><dd class="mono">${escape(current.run_id)}</dd><dt>정확한 시각</dt><dd class="mono">${escape(current.published_at)}</dd></dl></details>`:''}</section>`;
++  return `<section class="panel"><header class="section-heading"><h2>${escape(scopeNames[group.scope])}</h2>${badge(group.state)}</header>${current?`<p><span class="scope-count">${current.eligible_count}</span>건 게시 · ${current.excluded_count}건 제외</p>`:'<p class="empty">유효하게 게시된 자료가 없어.</p>'}${current?.synthetic?'<p class="notice">합성 검증 자료 · 운영 실적 아님</p>':''}${group.state==='zero'?'<p class="empty">분석을 마쳤고 해당하는 항목은 0건이야.</p>':''}${group.state==='expired'?'<p class="notice">아래는 과거 게시야. 현재 유효한 분석으로 사용할 수 없어.</p>':''}${failure?`<p class="notice">최근 시도: ${escape(labels[attempt.outcome]||reason(attempt.outcome))}. ${current?'이전 게시의 원래 시각을 유지해.':'게시 가능한 자료를 확인하지 못했어.'}</p>`:''}${(attempt?.input_reasons||[]).filter(x=>!x.scopes||x.scopes.includes(group.scope)).length?`<p class="notice">입력 확인: ${[...new Set(attempt.input_reasons.filter(x=>!x.scopes||x.scopes.includes(group.scope)).map(x=>reason(x.reason)))].map(escape).join(' · ')}</p>`:''}${(attempt?.excluded_reasons||[]).length?`<p class="subtle">보류 사유: ${[...new Set(attempt.excluded_reasons.map(reason))].map(escape).join(' · ')}</p>`:''}${group.records.map(r=>card(r)).join('')}${current?`<details><summary>게시 기준과 이력</summary><dl><dt>게시</dt><dd>${escape(time(current.published_at))}</dd><dt>분석</dt><dd>${escape(time(current.analysis_completed_at))}</dd><dt>원래 실행</dt><dd class="mono">${escape(current.run_id)}</dd><dt>정확한 시각</dt><dd class="mono">${escape(current.published_at)}</dd></dl></details>`:''}</section>`;
+ }
+--- a/terminal/assets/views.js
++++ b/terminal/assets/views.js
+@@ -1,4 +1,4 @@
+-import {escape,scopeNames,badge,list,time,card,scopePanel,safeLink,labels,number,direction,reason,inputNotices} from './components.js';
++import {escape,scopeNames,badge,list,time,card,scopePanel,safeLink,labels,number,direction,reason} from './components.js';
+ export function overview(data) {return `<h1>시장 개요</h1><p class="subtle">추천 자격과 설명 가능한 근거를 구분해서 읽어.</p>${!Object.keys(data.scopes||{}).length?'<p class="notice">조회 자료를 확인할 수 없어. 정상 0건을 뜻하지 않아.</p>':`<div class="grid">${Object.values(data.scopes).map(scopePanel).join('')}</div>`}`;}
+ export function browse(data,{scope='all',search=''}={}) {const records=Object.values(data.scopes||{}).flatMap(g=>g.records).filter(r=>(scope==='all'||r.scope===scope)&&`${r.title} ${r.symbol||''}`.toLowerCase().includes(search.toLowerCase()));return `<h1>근거 탐색</h1><form class="toolbar" id="filters"><label>분류<select name="scope">${[['all','전체'],...Object.entries(scopeNames)].map(([v,l])=>`<option value="${v}" ${v===scope?'selected':''}>${l}</option>`).join('')}</select></label><label>종목·내용<input name="search" value="${escape(search)}" placeholder="종목명 또는 사건"></label><button>찾기</button></form><p class="subtle">${records.length}건 · 현재 유효성과 원래 분석 시각을 함께 확인해.</p><div class="grid">${records.map(r=>card(r,'evidence?scope='+scope+'&search='+encodeURIComponent(search))).join('')||'<p class="empty">이 필터에 해당하는 게시 자료가 없어.</p>'}</div>`;}
+ function companyMentions(r){const p=r.entity_mentions;if(!p||p.state==='not_configured')return '';return `<details class="panel"><summary>기사에 나온 관찰기업 ${r.entities?.length||0}곳${p.state==='ambiguous'?' · 이름 연결 미확정 포함':''}</summary><p>설정한 기업 이름과 원문 구절을 대조했어. 같은 기업 언급은 기사 영향이나 인과관계의 확인이 아니야.</p>${p.truncated?'<p>일치 구절은 최대100개까지 확인했어. 다른 기업 언급이 더 있을 수 있어.</p>':''}${p.matches.length?`<ul>${p.matches.map(m=>`<li>${escape(m.matched_text)} · ${m.state==='ambiguous'?'시장·종목 연결 미확정 · 후보: '+m.targets.map(t=>escape(t.name+' ('+t.market+' · '+t.symbol+')')).join(', '):m.targets.map(t=>escape(t.name+' ('+t.market+' · '+t.symbol+')')).join(', ')}<p>“${escape(m.excerpt)}”</p></li>`).join('')}</ul>`:'<p>원문에서 설정한 관찰기업 이름을 확인하지 못했어.</p>'}</details>`;}
+@@ -12,6 +12,6 @@
+ function archiveLinks(data) {return (data.archives||[]).map(a=>`<section class="panel"><h2>${a.kind==='evidence'?'근거 보관본':'모의운용 보관본'}</h2><p>보관 기준 ${escape(time(a.snapshot_at))} · 서로 다른 DB의 동시 스냅샷을 뜻하지 않아.</p>${a.tables.map(t=>`<a class="back" href="#history/${encodeURIComponent(a.id)}/${encodeURIComponent(t)}">${escape(historyNames[t])} 페이지 조회 →</a>`).join('')||'<p class="subtle">화면에 공개할 과거 이력 항목 없음. 원본 보관은 유지돼.</p>'}</section>`).join('');}
+ function paperAssumptions(p){return p.rows?.some(r=>r.paper_policy)?`<details><summary>판단 당시 고정한 진입·비용 가정</summary><ul>${p.rows.filter(r=>r.paper_policy).map(r=>`<li>${escape(r.symbol)} · 가정 진입 ${escape(number(r.entry_price))} ${escape(r.currency)} · 왕복 비용 ${escape(number(r.paper_policy.round_trip_cost_bps/100))}% · ${escape(time(r.entry_known_at))}에 수집 확인</li>`).join('')}</ul></details>`:'';}
+ function paperReturn(r){return r.net_return_pct===null ? r.last_valid_result?.net_return_pct!=null ? `미확인 · 이전 결과 ${escape(r.last_valid_result.net_return_pct.toFixed(2))}% 보존 (현재 기준 재확인 필요)` : '미확인' : escape(r.net_return_pct.toFixed(2))+'%';}
+-export function performance(data) {return `<h1>모의운용 성과</h1><p class="subtle">판단 이후 관측으로 계산한 참고 결과야. 실거래 수익이 아니야.</p>${data.items.length?data.items.map(p=>`<section class="panel"><h2>${escape(p.label||'모의 판단 관측')}</h2><p>${escape(p.summary||'')}</p>${inputNotices(p.input_limits)}<div class="table-scroll" tabindex="0" role="region" aria-label="모의성과 표"><table><thead><tr><th>종목</th><th>판단</th><th>후속 관측</th><th>비용 반영 수익률</th><th>상태</th></tr></thead><tbody>${p.rows.map(r=>`<tr><td>${escape(r.symbol)}</td><td>${escape(time(r.decided_at))}</td><td>${escape(time(r.observed_at))}</td><td>${paperReturn(r)}</td><td>${escape(r.reason||'관측 완료')}</td></tr>`).join('')}</tbody></table></div>${paperAssumptions(p)}<p class="notice">${escape(p.limitation)}</p>${p.rotating_review_backlog?`<p class="notice">순차 재검토 대기 ${escape(number(p.rotating_review_backlog))}건 · 모든 판단을 이번 회차에 확인한 것은 아니야.</p>`:''}</section>`).join(''):'<p class="panel empty">검증할 모의 판단·후속 관측 자료가 없어. 수익률 0%를 뜻하지 않아.</p>'}${archiveLinks(data)}`;}
++export function performance(data) {return `<h1>모의운용 성과</h1><p class="subtle">판단 이후 관측으로 계산한 참고 결과야. 실거래 수익이 아니야.</p>${data.items.length?data.items.map(p=>`<section class="panel"><h2>${escape(p.label||'모의 판단 관측')}</h2><p>${escape(p.summary||'')}</p><div class="table-scroll" tabindex="0" role="region" aria-label="모의성과 표"><table><thead><tr><th>종목</th><th>판단</th><th>후속 관측</th><th>비용 반영 수익률</th><th>상태</th></tr></thead><tbody>${p.rows.map(r=>`<tr><td>${escape(r.symbol)}</td><td>${escape(time(r.decided_at))}</td><td>${escape(time(r.observed_at))}</td><td>${paperReturn(r)}</td><td>${escape(r.reason||'관측 완료')}</td></tr>`).join('')}</tbody></table></div>${paperAssumptions(p)}<p class="notice">${escape(p.limitation)}</p>${p.rotating_review_backlog?`<p class="notice">순차 재검토 대기 ${escape(number(p.rotating_review_backlog))}건 · 모든 판단을 이번 회차에 확인한 것은 아니야.</p>`:''}</section>`).join(''):'<p class="panel empty">검증할 모의 판단·후속 관측 자료가 없어. 수익률 0%를 뜻하지 않아.</p>'}${archiveLinks(data)}`;}
+ const executionLabels={blocked:'게시 보류',completed:'실행 완료',ok:'분석 완료',partial:'일부 완료',failed:'실패',watch:'주의 관찰',degraded:'일부 검사 미충족',unknown:'미확인',paused:'유지보수 중지',not_executed:'정책으로 미실행',timeout:'시간 제한 초과',interrupted:'중단',cleanup_incomplete:'종료 확인 필요',running:'실행 중'};
+ export function operations(data) {return `<h1>운영 기록</h1><p class="subtle">예약 여부·프로세스 종료·분석 결과·추천 자격은 서로 다른 상태야.</p>${data.items.length?data.items.map(r=>`<section class="panel"><header class="section-heading"><h2>${escape(r.label||'분석 작업')}</h2>${badge(r.state,executionLabels[r.state]||'미확인')}</header><p>${escape(r.summary||'상세 결과 미확인')}</p><dl><dt>마지막 시작</dt><dd>${escape(time(r.started_at))}</dd><dt>마지막 종료</dt><dd>${escape(time(r.completed_at))}</dd><dt>프로세스 종료</dt><dd>${r.process_returncode===null||r.process_returncode===undefined?'미확인':escape(r.process_returncode)}</dd><dt>분석 결과</dt><dd>${escape(executionLabels[r.semantic_status]||'미확인')}</dd></dl>${r.state==='paused'?'<p class="notice">유지보수 중지 상태야. 기록이 남아 있어도 현재 실행 중이라는 뜻은 아니야.</p>':''}<details><summary>정확한 실행 기록</summary><p class="mono">${escape(r.execution_id||'실행 이력 없음')}</p><p>${escape(r.started_at||'시작 기록 없음')} → ${escape(r.completed_at||'종료 기록 없음')}</p></details></section>`).join(''):'<p class="panel empty">새 실행 기록 없음. 예약 활성 여부는 확인되지 않았어.</p>'}`;}
+--- a/terminal/auto_performance.py
++++ b/terminal/auto_performance.py
+@@ -129,17 +129,15 @@
+     paper_store.save_results(a,rows)
+     visible,total,evaluated=paper_store.projection(a)
+     current_outcome=receipt['outcome']
+-    input_limits=[e for e in envelope.get('collection_errors',[]) if e.get('reason')=='provider_rate_limited' and 'recommendations' in e.get('scopes',[])]
+     failed=current_outcome not in ('published','partial','zero')
+     blocked=any(x['state']=='blocked' for x in visible)
+-    state=('partial' if failed or capture_reasons or reasons or blocked or input_limits else 'observed' if any(x['state']=='observed' for x in visible)
++    state=('partial' if failed or capture_reasons or reasons or blocked else 'observed' if any(x['state']=='observed' for x in visible)
+            else 'waiting' if total else 'zero' if current_outcome=='zero' else 'unavailable')
+     document={'id':'automatic-eod','label':'일봉 기준 자동 모의 관측','state':state,'run_id':envelope['run_id'],
+               'rows':visible,'total_decisions':total,'evaluated_decisions':evaluated,'new_decisions':new,
+               'reviewed_this_cycle':len(rows),'rotating_review_backlog':max(0,total-len(rows)),
+               'summary':('모의 비용·진입 정책 확인 필요 · 신규 판단 미생성' if 'paper_policy_missing' in capture_reasons else '현재 가격 입력 확인 필요 · 이전 모의 결과 보존' if failed else '가격 기준 재확인 필요 · 이전 모의 결과 보존' if blocked else '후속 완료 관측 대기' if state=='waiting' else '모의 판단 0건' if state=='zero' else f'모의 판단 {total}건 · 최근 최대100건 표시'),
+               'last_attempt':{'outcome':current_outcome,'reasons':sorted(set(capture_reasons+reasons))},
+-              'input_limits':input_limits,
+               'limitation':'판단 당시에 확인한 과거 종가를 가정 진입 기준으로 고정했어. 해당 가격에 실제 체결된 거래가 아니며, 당시 비용·통화·가격 기준을 유지해.'}
+     publication.publish_document(r,'performance','automatic-eod',document)
+     mark('after_performance_commit')
+--- a/terminal/provider_throttle.py
++++ /dev/null
+@@ -1,71 +0,0 @@
+-"""Host-scoped acquisition cooldown. No retry loop, timer or alternate endpoint.
+-
+-Operational policy, independent of investment validity policy. See
+-docs/provider-throttle.md. A missing database/table is an initialization error,
+-never permission to request without checking the durable cooldown.
+-"""
+-import re
+-from datetime import timedelta,timezone
+-from email.utils import parsedate_to_datetime
+-from urllib.parse import urlsplit
+-from . import analysis_store
+-from .domain import instant
+-
+-VERSION='pt.provider-throttle.v1'
+-DEFAULT_WAIT_SECONDS=3600
+-
+-
+-def receipt(host,observed_at,retry_after,run_id):
+-    observed=instant(observed_at)
+-    retry_at=None;basis='application_default';header_state='missing' if retry_after is None else 'invalid'
+-    # Only recognized Retry-After syntax is persisted; no arbitrary header/body text.
+-    value=retry_after.strip() if isinstance(retry_after,str) and len(retry_after)<=128 else None
+-    try:
+-        if value and re.fullmatch(r'[0-9]+',value):
+-            retry_at=observed+timedelta(seconds=int(value));basis='provider_delta_seconds'
+-        elif value:
+-            parsed=parsedate_to_datetime(value)
+-            if parsed.tzinfo is not None and parsed>=observed:
+-                retry_at=parsed;basis='provider_http_date'
+-    except (ValueError,TypeError,OverflowError):
+-        retry_at=None
+-    if retry_at is None:
+-        retry_at=observed+timedelta(seconds=DEFAULT_WAIT_SECONDS)
+-        basis='application_default';value=None
+-    else:header_state='valid'
+-    return {'version':VERSION,'host':host,'reason':'provider_rate_limited','response_status':429,
+-            'observed_at':observed_at,'observed_run_id':run_id,'retry_at':retry_at.astimezone(timezone.utc).isoformat(),
+-            'retry_basis':basis,'retry_after':value,'retry_header_state':header_state,
+-            'provider_retry_at':None if basis=='application_default' else retry_at.astimezone(timezone.utc).isoformat(),
+-            'default_wait_seconds':DEFAULT_WAIT_SECONDS if basis=='application_default' else None}
+-
+-
+-class RateLimited(Exception):
+-    def __init__(self,evidence,request_state):
+-        super().__init__('provider_rate_limited')
+-        self.evidence=dict(evidence,request_state=request_state)
+-
+-
+-class Requests:
+-    """One collect invocation, sharing cooldown across feeds and prices by host."""
+-    def __init__(self,path,run_id,fetcher,clock):
+-        self.path=path;self.run_id=run_id;self.fetcher=fetcher;self.clock=clock;self.stopped={}
+-
+-    def fetch(self,url,headers):
+-        host=urlsplit(url).hostname.lower().rstrip('.')
+-        if host in self.stopped:raise RateLimited(self.stopped[host],'stopped_this_cycle')
+-        prior=analysis_store.provider_cooldown(self.path,host)
+-        if prior and (prior.get('version')!=VERSION or prior.get('host')!=host or prior.get('response_status')!=429):
+-            raise RuntimeError('provider_cooldown_invalid')
+-        if prior and instant(self.clock())<instant(prior['retry_at']):
+-            self.stopped[host]=prior
+-            raise RateLimited(prior,'persisted_cooldown')
+-        response=self.fetcher(url,headers)
+-        if response['status']==429:
+-            evidence=receipt(host,self.clock(),response.get('retry_after'),self.run_id)
+-            # Persist before returning failure/allowing any later request. Storage
+-            # failure propagates; a run cannot silently forget a provider's stop.
+-            analysis_store.save_provider_cooldown(self.path,evidence)
+-            self.stopped[host]=evidence
+-            raise RateLimited(evidence,'response_received')
+-        return response
+--- a/tests_terminal/test_provider_throttle.py
++++ /dev/null
+@@ -1,178 +0,0 @@
+-"""Offline HTTP429 across the real acquisition -> paper/publication path."""
+-import copy
+-import io
+-import json
+-import sqlite3
+-import unittest
+-from contextlib import closing
+-from datetime import timedelta
+-from email.utils import format_datetime
+-from pathlib import Path
+-from unittest.mock import patch
+-from urllib.error import HTTPError
+-from terminal import acquisition,analysis_store,service,query
+-from terminal.domain import instant
+-from terminal.producer import produce
+-from terminal.provider_throttle import receipt,DEFAULT_WAIT_SECONDS,Requests,RateLimited
+-from tests_terminal.test_autonomy import setup_policy,loader,response_at,NOW,NEXT
+-from tests_terminal.support import temporary
+-
+-
+-def feed(now):
+-    at=format_datetime(instant(now)-timedelta(minutes=10),usegmt=True)
+-    return f'<rss><channel><item><title>Synthetic supply plan</title><link>https://news.invalid/article</link><description>Supply plan announced.</description><pubDate>{at}</pubDate></item></channel></rss>'.encode()
+-
+-
+-class ProviderThrottle(unittest.TestCase):
+-    def setUp(self):
+-        self.tmp=temporary();self.addCleanup(self.tmp.cleanup);root=Path(self.tmp.name)
+-        self.a,self.r=root/'a.db',root/'r.db';self.p,self.manifest,self.response=setup_policy()
+-        self.manifest.pop('supplied_sources');self.manifest['feeds']=['https://news.invalid/feed']
+-        service.initialize(self.a,self.r,self.p)
+-        self.network=patch('urllib.request.urlopen',side_effect=AssertionError('offline only'));self.network.start();self.addCleanup(self.network.stop)
+-
+-    def collect(self,run='first',now=NOW,fetcher=None):
+-        return acquisition.collect(self.a,self.manifest,run,policy=self.p,clock=lambda:now,calendar_loader=loader,
+-            fetcher=fetcher or (lambda url,_:{'status':200,'body':feed(now) if 'news.invalid' in url else json.dumps(self.response).encode()}))
+-
+-    def cycle(self,run='first',now=NOW,fetcher=None):
+-        b=self.collect(run,now,fetcher)
+-        return service.cycle(self.a,self.r,produce(b),policy=self.p,as_of=now,isolated=True),b
+-
+-    def performance(self):return next(x for x in query.documents(self.r,'performance') if x['id']=='automatic-eod')
+-
+-    def counts(self):
+-        with closing(sqlite3.connect(self.a)) as db:
+-            return {t:db.execute('SELECT count(*) FROM '+t).fetchone()[0] for t in ('auto_paper_decisions','auto_paper_prices','auto_paper_results')}
+-
+-    def test_delta_and_http_date_preserve_response_evidence(self):
+-        delta=receipt('host.invalid',NOW,'120','run')
+-        date=receipt('host.invalid',NOW,'Wed, 09 Sep 2026 08:12:00 GMT','run')
+-        for r in (delta,date):
+-            self.assertEqual(r['response_status'],429);self.assertEqual(r['observed_at'],NOW)
+-            self.assertEqual(r['provider_retry_at'],'2026-09-09T08:12:00+00:00')
+-            self.assertEqual(r['retry_header_state'],'valid');self.assertIsNone(r['default_wait_seconds'])
+-        self.assertEqual(delta['retry_basis'],'provider_delta_seconds');self.assertEqual(date['retry_basis'],'provider_http_date')
+-
+-    def test_missing_invalid_past_or_overflow_header_uses_explicit_application_fallback(self):
+-        for value in (None,'','secret-token-not-a-date','-1','1.5','Wed, 09 Sep 2026 08:09:00 GMT','9'*128,[],17):
+-            with self.subTest(value=value):
+-                r=receipt('host.invalid',NOW,value,'run')
+-                self.assertEqual(r['retry_at'],'2026-09-09T09:10:00+00:00')
+-                self.assertEqual(r['default_wait_seconds'],DEFAULT_WAIT_SECONDS)
+-                self.assertIsNone(r['provider_retry_at']);self.assertIsNone(r['retry_after'])
+-                self.assertEqual(r['retry_header_state'],'missing' if value is None else 'invalid')
+-
+-    def test_actual_http_error_adapter_does_not_read_body_or_add_disguise(self):
+-        class Body(io.BytesIO):
+-            def read(self,*args):raise AssertionError('must not read body')
+-        body=Body(b'secret body')
+-        error=HTTPError('https://provider.invalid/data',429,'secret message',{'Retry-After':'120'},body)
+-        with patch('urllib.request.urlopen',side_effect=error) as transport:
+-            result=acquisition.fetch(error.url,{'Accept':'application/json'})
+-        self.assertEqual(result,{'status':429,'retry_after':'120'});self.assertTrue(body.closed)
+-        request=transport.call_args.args[0]
+-        self.assertIsNone(request.get_header('User-agent'));self.assertNotIn('secret',str(result))
+-
+-    def test_twelve_quotes_stop_after_one_429_and_independent_rss_publishes(self):
+-        self.manifest['price_sources']=[dict(self.manifest['price_sources'][0],symbol='SYNTH'+str(i)) for i in range(12)]
+-        calls=[]
+-        def fetcher(url,_):
+-            calls.append(url)
+-            return {'status':200,'body':feed(NOW)} if 'news.invalid' in url else {'status':429,'retry_after':'180'}
+-        result,b=self.cycle(fetcher=fetcher)
+-        self.assertEqual(len(calls),2);self.assertEqual(sum('yahoo.com' in u for u in calls),1)
+-        self.assertEqual(len(b['collection_errors']),12)
+-        self.assertEqual([e['request_state'] for e in b['collection_errors']],['response_received']+['stopped_this_cycle']*11)
+-        self.assertEqual(result['receipts'][0]['outcome'],'failed');self.assertEqual(result['receipts'][1]['outcome'],'published')
+-        group=query.scope(self.r,'recommendations',NOW)
+-        self.assertIsNone(group['current']);self.assertEqual(group['state'],'unavailable')
+-        self.assertEqual(group['last_attempt']['input_reasons'],b['collection_errors'])
+-        self.assertEqual(self.performance()['state'],'partial');self.assertEqual(self.performance()['rows'],[])
+-        self.assertEqual(self.performance()['input_limits'],b['collection_errors'])
+-
+-    def test_persisted_cooldown_in_new_cycle_then_one_normal_request_at_expiry(self):
+-        self.manifest['feeds']=[]
+-        b=self.collect(fetcher=lambda *_:{'status':429,'retry_after':'120'})
+-        saved=analysis_store.provider_cooldown(self.a,'query1.finance.yahoo.com')
+-        service.initialize(self.a,self.r,self.p)  # additive init preserves the cooldown
+-        calls=[]
+-        def good(url,_):calls.append(url);return {'status':200,'body':json.dumps(self.response).encode()}
+-        later=self.collect('second','2026-09-09T08:11:59Z',good)
+-        self.assertEqual(calls,[]);self.assertEqual(later['collection_errors'][0]['request_state'],'persisted_cooldown')
+-        self.assertEqual(later['collection_errors'][0]['observed_run_id'],'first')
+-        resumed=self.collect('third','2026-09-09T08:12:00Z',good)
+-        self.assertEqual(len(calls),1);self.assertEqual(resumed['collection_errors'],[])
+-        self.assertEqual(analysis_store.provider_cooldown(self.a,saved['host']),saved)
+-        self.assertEqual(b['collection_errors'][0]['observed_at'],NOW)
+-
+-    def test_same_cycle_stops_even_after_zero_retry_or_clock_crosses_expiry(self):
+-        calls=[];now=[NOW]
+-        requests=Requests(self.a,'first',lambda *args:(calls.append(args) or {'status':429,'retry_after':'0'}),lambda:now[0])
+-        with self.assertRaises(RateLimited):requests.fetch('https://NEWS.invalid/a',{})
+-        now[0]=NEXT
+-        with self.assertRaises(RateLimited) as stop:requests.fetch('https://news.invalid./b',{})
+-        self.assertEqual(stop.exception.evidence['request_state'],'stopped_this_cycle');self.assertEqual(len(calls),1)
+-
+-    def test_news_limit_does_not_implicate_prices_or_other_news_host(self):
+-        self.manifest['feeds']=['https://blocked.invalid/a','https://blocked.invalid/b','https://news.invalid/feed']
+-        calls=[]
+-        def fetcher(url,_):
+-            calls.append(url)
+-            if 'blocked.invalid' in url:return {'status':429}  # explicit application default
+-            return {'status':200,'body':feed(NOW) if 'news.invalid' in url else json.dumps(self.response).encode()}
+-        result,b=self.cycle(fetcher=fetcher)
+-        self.assertEqual(len(calls),3);self.assertNotIn('https://blocked.invalid/b',calls)
+-        self.assertEqual([r['outcome'] for r in result['receipts']],['published','partial','published'])
+-        self.assertTrue(all(e['scopes']==['issues'] and e['input_kind']=='news' for e in b['collection_errors']))
+-        self.assertEqual(self.performance()['input_limits'],[]);self.assertEqual(self.performance()['state'],'waiting')
+-
+-    def test_price_limit_retains_last_good_original_identity_decisions_and_return(self):
+-        self.cycle();self.response=response_at(self.response,10);self.cycle('next',NEXT)
+-        before=query.scope(self.r,'recommendations',NEXT);performance=self.performance();counts=self.counts()
+-        def fetcher(url,_):return {'status':200,'body':feed(NEXT)} if 'news.invalid' in url else {'status':429}
+-        result,b=self.cycle('limited',NEXT,fetcher)
+-        after=query.scope(self.r,'recommendations',NEXT)
+-        self.assertEqual(after['state'],'last_good');self.assertEqual(after['current'],before['current']);self.assertEqual(after['records'],before['records'])
+-        self.assertEqual(self.counts(),counts);self.assertEqual(self.performance()['rows'],performance['rows'])
+-        observed=[r for r in performance['rows'] if r['state']=='observed']
+-        self.assertEqual(len(observed),1)
+-        self.assertIsNotNone(observed[0]['net_return_pct'])
+-        self.assertAlmostEqual(observed[0]['net_return_pct'],4.8,delta=1e-12)
+-        waiting=[r for r in performance['rows'] if r['state']=='waiting']
+-        self.assertEqual(len(waiting),1)
+-        self.assertIsNone(waiting[0]['net_return_pct'])
+-        self.assertEqual(self.performance()['state'],'partial');self.assertEqual(self.performance()['new_decisions'],0)
+-        self.assertEqual(result['receipts'][1]['outcome'],'published')
+-
+-    def test_normal_zero_remains_distinct_from_rate_limit(self):
+-        self.response=response_at(self.response,9,[110,109,108,107,106,105,104]);self.cycle('zero')
+-        self.assertEqual(query.scope(self.r,'recommendations',NOW)['state'],'zero')
+-        self.assertEqual(self.performance()['state'],'zero')
+-        def fetcher(url,_):return {'status':200,'body':feed(NOW)} if 'news.invalid' in url else {'status':429}
+-        self.cycle('limited',NOW,fetcher)
+-        g=query.scope(self.r,'recommendations',NOW)
+-        self.assertEqual(g['state'],'last_good');self.assertEqual(g['current']['outcome'],'zero')
+-        self.assertEqual(g['last_attempt']['outcome'],'failed');self.assertEqual(self.performance()['state'],'partial')
+-        self.assertNotEqual(self.performance()['summary'],'모의 판단 0건')
+-
+-    def test_cooldown_storage_failure_stops_collection_instead_of_forgetting_limit(self):
+-        calls=[]
+-        def fetcher(url,_):calls.append(url);return {'status':429}
+-        with patch('terminal.analysis_store.save_provider_cooldown',side_effect=sqlite3.OperationalError('synthetic disk failure')):
+-            with self.assertRaises(sqlite3.OperationalError):self.collect(fetcher=fetcher)
+-        self.assertEqual(len(calls),1)
+-
+-    def test_partial_prices_keep_eligible_records_with_explicit_missing_input(self):
+-        original=self.manifest['price_sources'][0];self.manifest['price_sources']=[original,dict(original,symbol='SECOND'),dict(original,symbol='THIRD')]
+-        calls=[]
+-        def fetcher(url,_):
+-            calls.append(url)
+-            if 'SECOND' in url:return {'status':429,'retry_after':'60'}
+-            return {'status':200,'body':feed(NOW) if 'news.invalid' in url else json.dumps(self.response).encode()}
+-        result,b=self.cycle(fetcher=fetcher)
+-        self.assertEqual(len(calls),3);self.assertEqual(result['receipts'][0]['outcome'],'partial')
+-        self.assertEqual(len(query.scope(self.r,'recommendations',NOW)['records']),1)
+-        self.assertEqual(self.performance()['state'],'partial');self.assertEqual(self.performance()['total_decisions'],1)
+-
+-if __name__=='__main__':unittest.main()

@@ -1,0 +1,72 @@
+// Operator-only actual Chrome harness. Offline interception; no install or sandbox bypass.
+import {spawn} from 'node:child_process';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+if(!process.env.EVIDENCE_CHROME)throw Error('Set EVIDENCE_CHROME to an already permitted browser; do not install or bypass sandbox');
+if(!process.env.PT_TERMINAL_FIXTURE)throw Error('Set PT_TERMINAL_FIXTURE to newly generated fixture');
+const fixture=JSON.parse(await fs.readFile(path.join(process.env.PT_TERMINAL_FIXTURE,'fixture.json'),'utf8'));
+const autonomy=process.env.PT_AUTONOMY_FIXTURE?JSON.parse(await fs.readFile(path.join(process.env.PT_AUTONOMY_FIXTURE,'autonomy.json'),'utf8')):null;
+const autonomyOnly=process.argv.includes('--autonomy-only');
+if(autonomyOnly&&!autonomy)throw Error('PT_AUTONOMY_FIXTURE required for autonomy-only checks');
+let performancePacket=fixture.performance;
+const output=path.resolve(process.argv[2]);await fs.mkdir(output,{recursive:true});
+const profile=await fs.mkdtemp(path.join(output,'profile-'));
+const child=spawn(process.env.EVIDENCE_CHROME,['--headless=new','--remote-debugging-pipe','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-component-update','--disable-sync','--disable-extensions','--disable-breakpad','--disable-crash-reporter','--disable-features=MediaRouter,OptimizationHints','--host-resolver-rules=MAP * ~NOTFOUND','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe','pipe','pipe']});
+let counter=0,buffer='',session,stderr='',packet=fixture.overview,apiFailure=false;
+const pending=new Map(),checks=[],errors=[],requests=[],geometry=[];
+function rejectAll(e){for(const p of pending.values()){clearTimeout(p.timer);p.reject(e);}pending.clear();}
+child.on('error',rejectAll);child.stdio[3].on('error',rejectAll);child.stderr.on('data',b=>stderr+=b.toString());child.on('exit',(c,s)=>rejectAll(Error(`Browser exited ${c}/${s}: ${stderr.slice(-600)}`)));
+function send(method,params={},sid=session){return new Promise((resolve,reject)=>{const id=++counter,timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout '+method));},10000);pending.set(id,{resolve,reject,timer});child.stdio[3].write(JSON.stringify({id,method,params,...(sid?{sessionId:sid}:{})})+'\0');});}
+async function fulfill(p){const u=new URL(p.request.url);requests.push({method:p.request.method,path:u.pathname});let body,type='application/json',code=200;
+  if(p.request.method!=='GET'){code=403;body='Offline harness refuses mutation';errors.push('Unexpected mutation');}
+  else if(u.pathname.endsWith('/paper-trader/')){type='text/html';body=await fs.readFile(path.join(root,'terminal/assets/index.html'));}
+  else if(u.pathname.includes('/assets/')){const name=path.basename(u.pathname);if(!['tokens.css','app.js','components.js','views.js'].includes(name))throw Error('Unknown asset');type=name.endsWith('.css')?'text/css':'text/javascript';body=await fs.readFile(path.join(root,'terminal/assets',name));}
+  else if(u.pathname.endsWith('/api/overview')){body=JSON.stringify(packet);if(apiFailure)code=503;}
+  else if(u.pathname.includes('/api/evidence/')){const id=decodeURIComponent(u.pathname.split('/').pop());const r=(id===autonomy?.detail.record_id?autonomy.detail:null)||(id===fixture.event_detail?.record_id?fixture.event_detail:null)||(packet===fixture.expired?fixture.expired_evidence:packet===fixture.overview?fixture.evidence:{})[id]||Object.values(packet.scopes).flatMap(g=>g.records).find(r=>r.record_id===id);body=JSON.stringify(r||{error:'not_found'});if(!r)code=404;}
+  else if(u.pathname.includes('/api/history/'))body=JSON.stringify(u.searchParams.has('cursor')?fixture.history_next:fixture.history_page);
+  else if(u.pathname.endsWith('/api/performance'))body=JSON.stringify(performancePacket);
+  else if(u.pathname.endsWith('/api/operations'))body=JSON.stringify(fixture.operations);
+  else{code=404;body='{}';}
+  await send('Fetch.fulfillRequest',{requestId:p.requestId,responseCode:code,responseHeaders:[{name:'Content-Type',value:type}],body:Buffer.from(body).toString('base64')});}
+child.stdio[4].on('data',b=>{buffer+=b.toString();let i;while((i=buffer.indexOf('\0'))>=0){const raw=buffer.slice(0,i);buffer=buffer.slice(i+1);if(!raw)continue;const msg=JSON.parse(raw);if(msg.id){const p=pending.get(msg.id);if(p){clearTimeout(p.timer);pending.delete(msg.id);msg.error?p.reject(Error(JSON.stringify(msg.error))):p.resolve(msg.result);}}else if(msg.method==='Fetch.requestPaused')fulfill(msg.params).catch(e=>errors.push(e.message));else if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails);}});
+async function page(fn,...args){const r=await send('Runtime.evaluate',{expression:`(${fn.toString()})(${args.map(a=>JSON.stringify(a)).join(',')})`,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
+async function wait(fn){for(let n=0;n<80;n++){if(await page(fn))return;await new Promise(r=>setTimeout(r,50));}throw Error('Render did not complete');}
+async function check(name,fn){try{await fn();checks.push({name,status:'pass'});}catch(e){checks.push({name,status:'fail',error:e.message});}}
+let sequence=0;
+async function navigate(hash='overview'){await send('Page.navigate',{url:'https://terminal.test/paper-trader/?scenario='+(++sequence)+'#'+hash});await wait(()=>document.querySelector('#screen')?.getAttribute('aria-busy')==='false');await page(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));}
+async function measure(name){const g=await page(()=>{const visible=e=>e.checkVisibility()&&e.getBoundingClientRect().width>0;return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,small:[...document.querySelectorAll('p,li,span,small,dd,dt,button,a')].filter(e=>visible(e)&&e.innerText.trim()&&parseFloat(getComputedStyle(e).fontSize)<13).map(e=>e.innerText.slice(0,70)),targets:[...document.querySelectorAll('nav a,button,input,select')].filter(visible).map(e=>({text:e.innerText,height:e.getBoundingClientRect().height})),heading:document.querySelector('h1')?.innerText};});geometry.push({name,...g});assert.ok(g.scrollWidth<=g.width+1,JSON.stringify(g));assert.equal(g.small.length,0,JSON.stringify(g.small));assert.ok(g.targets.every(t=>t.height>=44),JSON.stringify(g.targets));}
+async function capture(name){const p=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(path.join(output,name+'.png'),Buffer.from(p.data,'base64'));}
+try{
+ const target=await send('Target.createTarget',{url:'about:blank'},null);session=(await send('Target.attachToTarget',{targetId:target.targetId,flatten:true},null)).sessionId;
+ await send('Page.enable');await send('Runtime.enable');await send('Fetch.enable',{patterns:[{urlPattern:'*'}]});
+ if(!autonomyOnly){
+ for(const [width,height] of [[1280,800],[1440,900],[1920,1080],[390,844]]){
+  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});packet=fixture.overview;apiFailure=false;
+  for(const route of ['overview','evidence','performance','operations'])await check(`${width}-${route}`,async()=>{await navigate(route);await measure(`${width}-${route}`);await capture(`${width}-${route}`);});
+  await check(`${width}-detail`,async()=>{await navigate('evidence/'+fixture.overview.scopes.issues.records[0].record_id);await measure(`${width}-detail`);await capture(`${width}-detail`);});
+ }
+ await check('200-percent-zoom-layout',async()=>{await send('Emulation.setDeviceMetricsOverride',{width:640,height:400,deviceScaleFactor:2,mobile:false});await navigate();await measure('1280-at-200-percent-css-viewport');await capture('zoom-200');});
+ await check('keyboard-focus-and-navigation',async()=>{await navigate();await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});const focus=await page(()=>({tag:document.activeElement.tagName,outline:getComputedStyle(document.activeElement).outlineStyle}));assert.notEqual(focus.tag,'BODY');assert.notEqual(focus.outline,'none');});
+ await check('filter-detail-return',async()=>{await navigate('evidence?scope=issues&search='+encodeURIComponent('공급'));await page(()=>document.querySelector('.card a').click());await wait(()=>!!document.querySelector('.evidence-grid'));await page(()=>document.querySelector('a.back').click());await wait(()=>!!document.querySelector('#filters'));assert.deepEqual(await page(()=>({scope:document.querySelector('[name=scope]').value,search:document.querySelector('[name=search]').value})),{scope:'issues',search:'공급'});});
+ await check('unknown-price-explicit',async()=>{packet=fixture.default;await navigate();assert.ok(await page(()=>document.body.innerText.includes('가격 반응 확인 필요')));});
+ await check('expiry-visible',async()=>{packet=fixture.expired;await navigate();assert.ok(await page(()=>document.body.innerText.includes('과거 게시')));});
+ await check('confirmed-zero',async()=>{packet=structuredClone(fixture.overview);packet.scopes.issues.state='zero';packet.scopes.issues.records=[];await navigate();assert.ok(await page(()=>document.body.innerText.includes('분석을 마쳤고 해당하는 항목은 0건')));});
+ await check('failure-not-zero',async()=>{apiFailure=true;await navigate();assert.ok(await page(()=>document.body.innerText.includes('조회 요청이 실패')));});
+ apiFailure=false;packet=fixture.overview;
+ await check('archive-page-next-and-return',async()=>{await navigate('performance');await page(()=>document.querySelector('a[href^="#history/"]').click());await wait(()=>document.body.innerText.includes('다음 이력'));assert.ok(await page(()=>document.body.innerText.includes('1,234,567')&&document.body.innerText.includes('매수')));await measure('archive-first-page');await capture('archive-first-page');await page(()=>[...document.querySelectorAll('a')].find(a=>a.innerText.includes('다음 이력')).click());await wait(()=>document.body.innerText.includes('합성기업C'));assert.ok(await page(()=>!document.body.innerText.includes('합성기업A')));await page(()=>[...document.querySelectorAll('a')].find(a=>a.innerText.includes('성과·보관본')).click());await wait(()=>document.querySelector('h1')?.innerText==='모의운용 성과');});
+ await check('actual-event-explanation-and-category-links',async()=>{await navigate('evidence/'+fixture.event_detail.record_id);await measure('event-explanation');await capture('event-explanation');assert.ok(await page(()=>['규칙으로 추출','관련 보도 · 인과 미확인','추천종목 ·','급등주 ·','별도 가격 관측'].every(t=>document.body.innerText.includes(t))));});
+ }
+ if(autonomy){
+  apiFailure=false;packet=autonomy.overview;
+  for(const width of [390,1440]){
+   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390});
+   await check(`${width}-eod-source-contract`,async()=>{await navigate('evidence/'+autonomy.detail.record_id);await measure(`${width}-eod-source-contract`);assert.ok(await page(()=>document.body.innerText.includes('완료 일봉 연구용 · 실시간 지연 미확인 가능')));await page(()=>{for(const d of document.querySelectorAll('details'))d.open=true;});await measure(`${width}-eod-source-details`);await capture(`${width}-eod-source-details`);assert.ok(await page(()=>document.body.innerText.includes('공급자')&&document.body.innerText.includes('60')));});
+   for(const [state,expected] of [['waiting','후속 완료 관측 대기'],['observed','4.80%'],['blocked','이전 결과 4.80% 보존']])await check(`${width}-automatic-${state}`,async()=>{performancePacket=autonomy[state];await navigate('performance');assert.ok(await page(text=>document.body.innerText.includes(text),expected));await page(()=>{for(const d of document.querySelectorAll('details'))d.open=true;});await measure(`${width}-automatic-${state}`);await capture(`${width}-automatic-${state}`);if(state==='observed')assert.ok(await page(()=>document.body.innerText.includes('왕복 비용 0.2%')&&document.body.innerText.includes('실제 체결')));});
+  }
+ }
+ await check('no-runtime-errors',()=>assert.deepEqual(errors,[]));
+}catch(e){checks.push({name:'browser-environment',status:'blocked',error:e.message});}
+finally{try{await send('Browser.close',{},null);}catch{}if(child.exitCode===null)child.kill();const report={status:checks.every(c=>c.status==='pass')?'passed':'not_passed',checks,geometry,errors,requests,stderr,synthetic_only:true,production_verified:false,zoom_note:'640 CSS px / deviceScaleFactor 2 approximates 1280px at 200%; operator must additionally inspect native browser zoom.'};await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));process.exitCode=report.status==='passed'?0:1;}

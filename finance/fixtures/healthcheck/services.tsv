@@ -1,0 +1,4 @@
+service	status	detail
+control-panel	ok	responding on local health endpoint
+receipt-watcher	warning	3 retries in the last hour
+backup-sync	needs_attention	last successful run is stale

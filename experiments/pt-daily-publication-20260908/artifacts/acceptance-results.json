@@ -1,0 +1,182 @@
+{
+  "at": "2026-09-08T13:05:06.532632+00:00",
+  "environment": {
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  },
+  "acceptance_input_sha256": "daa8cd60a9d510d182024dd2221fc16b2769e124f064bfb32c8821a28b4e3b89",
+  "synthetic_calendars_only": true,
+  "production_observed": false,
+  "cases": [
+    {
+      "id": "daily_bar_date_precision_is_valid_for_daily_use",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "daily_bar_does_not_become_realtime_quote",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "weekend_and_synthetic_holiday_follow_explicit_calendar",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "us_session_is_not_korean_local_date",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "session_close_handles_dst_and_short_session_metadata",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "missing_calendar_or_market_stays_unknown",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "new_collection_does_not_refresh_old_source",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "intraday_source_time_is_required",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "future_or_conflicting_source_time_is_not_repaired_silently",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "old_article_remains_background_evidence",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "article_correction_preserves_original_version",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "unchanged_input_reuses_analysis",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "unchanged_content_new_session_rechecks_freshness",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "contract_or_calendar_change_invalidates_relevant_cached_decision",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "proven_optional_research_no_longer_delays_core_publication",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "optional_label_does_not_override_actual_required_dependency",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "post_publication_research_failure_preserves_published_result",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "required_gate_failure_preserves_previous_valid_generation",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "normal_zero_recommendations_differs_from_failure_empty_array",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "partial_scopes_keep_their_actual_generation_and_source_time",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "interrupted_publication_is_atomic_and_retry_is_idempotent",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "overlapping_attempts_preserve_writer_ownership_and_newer_valid_result",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "fixed_input_decisions_auth_and_phase1_state_contracts_are_preserved",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "id": "resource_measurement_and_natural_run_claims_are_evidence_scoped",
+      "passed": true,
+      "tests_run": 1,
+      "failures": [],
+      "errors": []
+    }
+  ],
+  "passed": 24,
+  "total": 24
+}

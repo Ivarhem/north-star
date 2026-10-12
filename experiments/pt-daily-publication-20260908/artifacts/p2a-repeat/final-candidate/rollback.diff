@@ -1,0 +1,1096 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -2,7 +2,7 @@
+ 
+ ## Product requirements first
+ - Canonical requirements: [PRD v0.1](docs/PRD.md); current responsibilities and evidence: [requirement/module map](docs/PRD.md#module-map).
+-- Start a task with PRD version, requirement IDs and its acceptance boundary. P0/P1 rounding-01 evidence is preserved. Current authorized P2-A composes only finite synthetic isolated plans, first input binding, durable command reconciliation and readonly status. P2-B/P3 and operating cycle activation are excluded. Historical WHOLE/M5 briefs are evidence, not the active task queue.
++- Start a task with PRD version, requirement IDs and its acceptance boundary. P0 alignment is complete. Current authorized P1 implements only the synthetic isolated order/fill/portfolio path and S1–S6; P2/P3 and operating cycle activation are excluded. Historical WHOLE/M5 briefs are evidence, not the active task queue.
+ - Follow explicit owner scope changes; record replaced scope/reason and affected IDs. New ideas go to the next candidate; defects within the authorized requirement stay tied to that ID. Inspect only affected modules/tests unless a concrete dependency requires more.
+ - Keep criteria and prior evidence. Requirement meaning changes need a dated PRD revision with affected IDs. No repeated approval for ordinary choices within the authorized scope; live trading/new account access requires its own concrete authority.
+ - Batch execution is not order execution. Price-change observations are not fills, cash/positions or portfolio profit. Separate implementation, local tests, deployment, dated operation observations and investment results.
+@@ -17,7 +17,6 @@
+ - RSS/company names: `acquisition`, `news_entities`, `events`, `producer`; independent eligibility: `analysis`, `qualification`, `policy`.
+ - Publication/time/receipts: `publication`, `service`, `analysis_store`; automatic paper observations: `auto_performance`, `paper_store`. Readonly APIs: `query`, `archive`, `web`; UI: `terminal/assets`.
+ - P1 synthetic paper orders: `paper_simulation` composes commands; `paper_risk` owns capital limits, `paper_execution` simulated fills, `paper_portfolio` pure accounting, `paper_order_store` analysis-side events/outbox. `assets/paper-simulation.js` only renders the published projection. See `docs/paper-simulation.md`; never call this path from daily `cycle` or GET without a separately scoped task.
+-- P2-A repeat plans: `paper_plan` is the finite contract, `paper_run_store` owns plan/evaluation ownership and first slot bindings, `paper_runner` invokes P1 outside parent write transactions and reconciles the exact stored event. The stable evaluation lock is never unlinked. `assets/paper-repeat.js` renders only the published summary. See `docs/paper-repeat.md`; `paper-repeat --isolated` is explicit synthetic invocation, not a scheduler. Preserve P1 limits and its rounding-01 price/fee contract.
+ - Use the corresponding `tests_terminal/test_*.py`, fresh fixture generators and actual renderer tests. Run wider regression only for affected contracts. Deleted `app/`, `tools/agents/`, `static/` are not current entrypoints.
+ - One Native Goal writes product code. Operator validates a frozen candidate and owns operational access/activation. No model calls are required for name matching or research qualification.
+ 
+--- a/README.md
++++ b/README.md
+@@ -1,16 +1,4 @@
+-# Paper Trader 투자 에이전트 — PRD v0.1 / P2-A 합성 반복 실행
+-
+-현재 승인 범위는 [P2-A 실행 계약](docs/paper-repeat.md)과 PRD 10절의 사전 고정 합성 계획·입력 바인딩·복구·readonly 성과 상태다. P1 rounding-01을 재사용하며 운영 cycle/예약에 연결하지 않는다. 이전 P1의 P2 자동착수 금지는 이 합성 개발에 한해 대체됐고 P2-B/P3는 제외한다. [P2-A 보고서](../P2A_IMPLEMENTATION_REPORT.md), [검증/후보](../artifacts/p2a-repeat/OPERATOR.md), [진도](../P2A_IMPLEMENTATION_PROGRESS.json)를 따른다.
+-
+-P2-A 재현은 paper-trader에서 기존 Python/Node로 새 합성 폴더에 실행한다. 설치·시장/모델 호출은 없다:
+-
+-```sh
+-PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_paper_repeat tests_terminal.test_paper_simulation tests_terminal.test_paper_rounding -v
+-PYTHONDONTWRITEBYTECODE=1 python -B -m tests_terminal.build_paper_repeat_fixture ../artifacts/p2a-repeat/operator-fresh
+-PT_PAPER_REPEAT_FIXTURE=../artifacts/p2a-repeat/operator-fresh node --test tests_terminal/test_paper_repeat_ui.mjs
+-```
+-
+-아래는 기존 P1/M5 인계 기록이다. 원래 구현·배포·실제 관측은 해당 시점의 증거로 보존하며 P2-A 검증과 합치지 않는다. 합성 반복 검사는 실제 운용·수익성 입증이 아니다.
++# Paper Trader 투자 에이전트 — PRD v0.1 / P1 합성 모의 주문 경로
+ 
+ 먼저 [제품 PRD 정본](docs/PRD.md)과 [요구 ID별 모듈·검증 지도](docs/PRD.md#module-map)를 읽는다. 최종 목적은 사용자 자금·위험 한도 안의 저관리 자동 투자 에이전트다. P0 문서 정렬을 보존하고, 사용자 후속 승인으로 P1의 합성 격리 모의 주문·부분체결·현금/포지션·비용 포함 평가·복구를 구현했다. 기존 배치 실행 관리와 automatic-eod 가격 관측은 별도이며 실주문 기능은 없다. P2 반복 운영/P3 실거래를 자동 시작하지 않는다.
+ 
+--- a/docs/PRD.md
++++ b/docs/PRD.md
+@@ -2,7 +2,7 @@
+ 
+ 버전: 0.1 / 기준일: 2026-09-09 / 제품 책임자: 사용자 / 실행 책임자: 동일 Native Goal
+ 
+-이 문서는 제품 요구사항 정본이다. [승인 입력 기준선](../../PRD_BASELINE_20260909.md)과 [현재 Goal](../../GOAL_BRIEF.md)을 반영한다. 입력 사본과 과거 WHOLE/M5 명세는 증거로 보존하며 현행 실행 목록으로 병행 관리하지 않는다. P0/P1 완료 증거를 보존하고 사용자 후속 승인으로 아래 P2-A 합성 반복 실행 구현·격리 검증을 완료했다. P2-B/P3·운영 활성화는 현재 범위가 아니다. 기존 구현·운영·성과의 상태는 각 증거와 관측 시각을 따른다.
++이 문서는 제품 요구사항 정본이다. [승인 입력 기준선](../../PRD_BASELINE_20260909.md)과 [현재 Goal](../../GOAL_BRIEF.md)을 반영한다. 입력 사본과 과거 WHOLE/M5 명세는 증거로 보존하며 현행 실행 목록으로 병행 관리하지 않는다. P0 정렬을 보존하고 사용자 후속 승인으로 P1 합성 격리 구현을 완료했다. P2/P3·운영 활성화는 현재 범위가 아니다. 기존 구현·운영·성과의 상태는 각 증거와 관측 시각을 따른다.
+ 
+ ## 1. 제품 목적과 사용자
+ 
+@@ -160,34 +160,3 @@
+ P1 단위/통합 검사는 합성 경로의 계약 확인이며 수익성 입증이 아니다. 실제 브라우저 환경의 기하/가독성, 운영 반영, 반복 표본·사용자 관리 시간, 실제 계정/실주문은 미검증/미승인이다. P2/P3를 자동 시작하지 않는다.
+ 
+ CR-004 / 2026-09-09 / PT-004/005/006/007 반올림 계약 수정: 독립 검토에서 반올림 전 수량 판정과 반환 단가의 불일치를 재현했다. 기존 six_decimals_half_up 규칙을 위험/예약/수량 검사에도 일관 적용했다. 원본과 과거 체결은 보존하고 새 회계 정책을 추가하지 않았다. `paper_risk`/`paper_execution` 두 순수 모듈만 런타임 변경이며, `tests_terminal/test_paper_rounding.py` 7개(실제 합성 서비스·재조회·잔량 취소 포함)와 기존 P1 24개가 통과했다. 독립 회계13대조와 새 fixture renderer7도 통과했다. 기존 관련72개 검사는 당시 근거로 보존하며 이번에 전수 반복하지 않았다. 최신 [review 결과](../../artifacts/p1-paper-simulation/review/rounding-01/validation-results.json)와 [새 고정 인계](../../artifacts/p1-paper-simulation/review/rounding-01/OPERATOR.md)를 참조한다. P1 국소 보완 완료는 운영 반영이나 합성 손익의 실제 수익성을 뜻하지 않는다.
+-
+-## 10. P2-A 합성 반복 실행·복구·조회
+-
+-CR-005 / 2026-09-09: 사용자 “승인할게” 및 현재 GOAL_BRIEF에 따라 P1의 P2 자동착수 금지를 **합성 P2-A 개발에 한해** 대체한다. PT-001/006/008이 중심이고 PT-003/004/005/007/009/010 보호는 유지한다. P1 rounding-01 82개 고정본을 기준으로 삼는다. 실제 반복 운영(P2-B), 예약/배포, 실계좌·실주문(P3), 외부 시장/모델 호출은 제외한다.
+-
+-평가 선언·계획 ID·회차/가상시각·행동/수량/종료 규칙을 실행 전에 고정한다. 미래 가격 ID를 요구하지 않고 고정 입력 슬롯의 첫 후보 ID/hash를 영속 바인딩한다. P1의 명령 event `(evaluation_id, command_id, request_hash)`가 성공 판정 근거이며 재생 반환 문서의 다른 last_attempt를 사용하지 않는다. 대기와 영속 실패, 같은 명령 복구와 새 입력을 쓰는 유한한 사전 약정 재시도를 구분한다. 평가별 단독 계획/실행 잠금·진행점 단조 증가와 기존 위험/반올림/300명령/100주문/100평가시점 한도를 유지한다.
+-
+-| 책임 | 최소 모듈 / 기존 경계 | 요구 |
+-|---|---|---|
+-| 계획·슬롯·고정 명령 | [paper_plan](../terminal/paper_plan.py) 순수 계약 | PT-001/004/006 |
+-| 소유권·바인딩·진행점 | [paper_run_store](../terminal/paper_run_store.py) 기존 분석 DB의 별도 테이블 | PT-003/006/008/009 |
+-| 반복 실행·event 대조·복구 | [paper_runner](../terminal/paper_runner.py) → 기존 paper_simulation | PT-004/005/006/008 |
+-| readonly 성과 게시·표현 | 기존 publication/query/성과 패널 + [paper-repeat](../terminal/assets/paper-repeat.js) | PT-003/007/010 |
+-
+-| 기준 | 수용 조건 |
+-|---|---|
+-| A1 계획/입력 | 불변 선언·고정 버전·가용 시각 슬롯, 미래 ID 없이 등록; 첫 바인딩 이후 교체/변조 거절 |
+-| A2 소유권/예산 | 같은 평가의 다른 계획/계획 변조/live 거절, 명령·주문·평가 한도를 실행 전에 확인 |
+-| B1 반복/회계 | 매수10 의도→D1 4주부분체결/6취소→2주매도→D2 체결→D3평가, 현금1817/2주/원가201/실현18/미실현15/총손익33/1.65%/비용3/예약0/체결2 |
+-| B2 멱등/경쟁/복구 | 의도·잔고·게시 커밋 및 진행점 저장 전 중단을 새 실행기로 복구; 동일/경쟁 실행에 중복·후퇴 없음 |
+-| B3 실패 의미 | 미래/미완료/누락/429/정정/만료 구분; 실패→hold→실패 재생에서 원래 event 실패 유지. 새 입력은 명시적 유한 attempt |
+-| C1 조회/개입 | 최근 정상 회차·보류/실패·잔량·복구·기록된 개입 구분, 가상 시각≠실제 관측 시각, 미관측 시간/비용 null. GET은 실행/쓰기를 하지 않음 |
+-| C2 인계 | fresh 합성 fixture·실제 renderer·관련 P1 회귀, source/manifest/patch/rollback. 실제 브라우저 미실행이면 operator 절차로 명시 |
+-
+-표본 낙폭 기대값은 4÷2037×100%, 같은 자산 비교는 −10%다. 이는 사전 고정 합성 회계 대조이며 전략/실제 수익·저관리 성과를 입증하지 않는다. 과거 §9의 P1 완료·미검증 기록은 당시 증거로 보존한다.
+-
+-### P2-A 현재 구현·검증 근거
+-
+-[실행 계약/공개 API](paper-repeat.md), [P2-A 검사](../tests_terminal/test_paper_repeat.py), [진도](../../P2A_IMPLEMENTATION_PROGRESS.json), [결과](../../artifacts/p2a-repeat/validation-results.json), [고정 인계](../../artifacts/p2a-repeat/OPERATOR.md)가 현재 근거다. P2-A23+기존P1/반올림31의54개 관련 계약을 확인했고 최종 회차 표시 보완 뒤 P2-A23개를 다시 확인했다(중복). 새 fixture의 renderer13(P2-A6/P1 7)과 독립 고정 회계24필드 대조가 통과했다. 실제 합성 child exit77 후 같은 잠금 inode로 복구했고 명령/체결 중복이 없었다. 입력/계획/event 변조, 동일 회차 경쟁, 실패→hold→실패 재생, 첫 바인딩 고정과 명시 유한 attempt를 확인했다. 이전 P1 rounding-01 82개와 그 검사/회계13 증거는 보존했다.
+-
+-이 결과는 합성 P2-A 구현 완료다. 실제 Ubuntu/브라우저 기하·native200%·운영 배포·일일 반복 표본·사용자 관리 시간/비용·수익성은 별도 미검증이다. operator의 기존 허용 브라우저로 실행할 좁은 harness를 제공하며 worker는 sandbox 우회/설치를 하지 않았다. P2-B/P3는 미착수다.
+--- a/docs/paper-repeat.md
++++ /dev/null
+@@ -1,58 +0,0 @@
+-# P2-A 합성 반복 실행 계약
+-
+-PRD v0.1 PT-001/006/008 중심, PT-003/004/005/007/009/010 보호. P1 rounding-01의 모의 주문·위험·원본·반올림·회계 계약을 재사용한다. 새 전략/실제 예약/브로커 경로가 아니다. 한 평가의 사전 행동을 합성 가상 시각으로 실행한다. 자동 시장 수집이나 실시간 실행 대기는 없다.
+-
+-## 인터페이스와 예제
+-
+-`service.repeat_paper(analysis_db, read_db, request, isolated=True)` 또는 `python -B -m terminal.cli --root SYNTHETIC_ROOT paper-repeat --isolated --input request.json`. root는 테스트가 생성한 격리 root이며 실제 운영 경로를 사용하지 않는다. `service.initialize`의 명시 호출이 기존 두 DB에 별도 plan 테이블을 추가한다. GET은 초기화하지 않는다. 이전 상태/원본/automatic-eod는 변환하지 않는다.
+-
+-요청 공통은 `schema: pt.paper_repeat.v1`, `mode: paper`, `synthetic: true`와 action이다. 알 수 없는 요청 필드는 거절한다.
+-
+-| action | 필드 | 의미 |
+-|---|---|---|
+-| register | plan | 현재 유효한 기존 합성 게시 판단에 계획을 고정. 같은 ID/내용은 재사용, 변경은 새 평가 ID |
+-| advance | plan_id, through, inputs(선택) | through까지 고정한 명령만 순서대로 수행. inputs는 슬롯명→저장된 후보 ID. 기다리거나 재수집하지 않음 |
+-| reconcile | plan_id, step_id | 이미 처리한 단계의 고정 요청 재생·원래 event 대조. 진행점은 바꾸지 않고 복구 시도로 기록 |
+-| intervention | plan_id, observation | 명시적으로 관측한 개입만 기록. 주문/정책 변경 기능이 아님 |
+-
+-`tests_terminal.build_paper_repeat_fixture`가 실제 합성 acquisition→producer→게시→판단을 만든 뒤 P2-A를 실행한다. 출력 `plan.example.json`은 register 요청 전체이고 `requests.json`은 이어 실행한 요청들이다. 미래 가격은 등록 시 생성되어 있지 않으며 D1/D2/D3 후보 생성 뒤 해당 advance 입력으로 연결한다. 해당 full root에 같은 requests를 다시 주면 이미 고정한 평가/명령을 재사용한다. 단, through를 과거로 되돌리는 요청은 명시적으로 거절하므로 전체 완료 뒤 재검증에는 마지막 advance 또는 reconcile을 사용한다.
+-
+-```json
+-{"schema":"pt.paper_repeat.v1","mode":"paper","synthetic":true,"action":"advance","plan_id":"synthetic-plan","through":"2026-09-10T08:10:00+00:00","inputs":{"d1":"생성된-합성-후보-ID"}}
+-```
+-
+-ID 예시는 자리표시자다. 실행 가능한 실제 합성 ID는 생성기의 파일에 있다. 실제 시장 데이터로 바꿔 운영 성과를 주장하는 예제가 아니다.
+-
+-## 사전 고정 계획
+-
+-plan은 `schema: pt.paper_plan.v1`, mode/synthetic, plan_id/evaluation_id/decision_id, P1 declaration 전체, `end_rule: no_open_orders`, input_slots, steps를 요구한다. P1 declaration이 평가·가상 기간·전략/정책·비용/체결 버전·자금/위험/수량/평가 시점·종료 규칙을 고정한다. 기존 평가를 새 계획으로 인수하지 않는다. 평가당 계획 하나를 DB UNIQUE로 보장한다.
+-
+-input_slots의 필드는 slot_id, available_from, available_until, on_missing다. 이 범위는 후보의 analysis_completed_at과 단계 as_of에 대한 가용성 계약이며 P1의 공급자 시각/봉 완료/시효/달력 검사와 별도로 적용한다. 범위 밖 또는 미래 후보는 연결하지 않는다. 후보가 아직 없으면 `wait`는 진행점을 유지한다. `record_failure`는 후보 없음 자체를 첫 바인딩(null)으로 고정하여 P1 실패 event를 남긴다. 원래 슬롯에 나중 자료를 덮어쓰지 않는다.
+-
+-steps는 step_id/cycle_id/as_of/operation/attempt를 필수로 둔다. 가능한 동작은 hold/order/fill/cancel/mark/stop/resume뿐이다. order는 side/quantity, fill/cancel은 이전 order_step 참조, fill/mark는 input_slot, mark는 선택 valuation_slot을 둔다. 임의 분기나 계산된 종목 선정은 없다. 시각은 단조 증가, 회차는 연속이어야 한다. 실제 실행 시각은 별도 observed_at이며 가상 through와 혼합하지 않는다.
+-
+-초기 declare를 포함해 최악의 경우300명령 이내다(steps≤299). 등록 시 주문 수≤선언 max_orders≤100, 평가 슬롯≤100을 검사한다. 입력 슬롯≤100, 요청/계획 JSON≤200KB, 실행 호출≤200, 개입 기록≤100이다. 가격당/평가당 기존 P1 한도를 늘리지 않았다. 조회에는 최근20단계 요약만 투영하고 전체 명령/request_hash/event는 분석 DB에 최대300개 보존한다. 계획당 한도를 넘으면 새 평가를 요구하며 기존 이력을 삭제하지 않는다.
+-
+-명시 재시도는 미리 약정한 후속 fill/mark 단계만 가능하다. attempt는1–3, retry_of는 이전 같은 동작·주문·평가 슬롯, input_slot은 새 슬롯이어야 한다. 앞선 blocked/unknown/unfilled/failed/expired만 후속 attempt를 실행한다. 이미 성공한 경우 새 명령은 skipped로 기록하고 P1을 호출하지 않는다. 정상 부분체결의 후속 봉 처리에는 별도 사전 fill 단계를 사용한다. 실패 이력은 새 성공으로 지우지 않으며 과거 실패가 있으면 전체 계획 상태는 partial로 남는다.
+-
+-## 바인딩·잠금·세 커밋 복구
+-
+-첫 사용 전에 후보 ID와 **전체 후보 payload hash**를 paper_plan_bindings에 저장한다. raw source hash·수집 시각·시장/통화·완료 봉·정책/달력 검사는 P1이 계속 수행한다. 첫 바인딩은 동일 슬롯/후보만 재사용하고, 후보 내용 변조나 다른 ID 교체는 거절한다. 최신 후보를 자동 선택하는 코드는 없다. 입력 대기에는 미완료 명령을 만들지 않는다.
+-
+-명령 ID는 고정 plan_hash와 step_id의 hash다. 불변 계획에 attempt/시각/동작/슬롯이 포함된다. 준비한 request/hash를 먼저 커밋한 뒤, 부모 쓰기 transaction을 종료하고 P1을 호출한다. P1 결과는 해당 evaluation_id+command_id+request_hash의 paper_simulation_events에서 읽는다. 재생이 반환한 최신 문서의 last_attempt는 사용하지 않는다. P1 이벤트가 없는 검증 실패는 origin=runner인 실패로 별도 보존하며 P1 체결 성공처럼 기록하지 않는다.
+-
+-평가별 stable inode 파일 잠금(`paper-plan-<hash>.lock`, 기존 분석 DB 옆)을 비차단 flock으로 사용한다. 경쟁 실행은 plan_busy로 거절하고 현재 실행의 상태를 덮지 않는다. 잠금 파일을 지우거나 기한을 추정하여 소유권을 빼앗지 않는다. 프로세스 종료 시 OS가 잠금을 해제한다. 계획 진행점은 revision CAS로 저장해 후퇴/건너뛰기를 막는다. 별도 P1 직접 호출도 계획이 준비한 동일 요청만 허용하므로 미약정 주문을 추가할 수 없다.
+-
+-의도 커밋/체결·잔고 커밋/P1 게시 후 및 진행점 전후 중단을 시험한다. 다음 명시 호출은 동일 request로 P1 게시를 재조정한 뒤 저장 event와 진행점을 맞춘다. 호출이 완료됐어도 open/partial 주문이 남으면 평가 완료가 아니다. 실제 프로세스가 강제 종료된 경우 마지막 running 기록을 살아 있는 프로세스라고 해석하지 않는다. 다음 소유권 획득 시 복구 시도로 관측한다. 새로운 timer/무한 재시도/자동 스케줄을 만들지 않았다.
+-
+-## 조회와 개입 의미
+-
+-기존 performance 문서에 별도 `paper_repeat` 요약을 게시하고 paper_simulation 평가와 함께 표시한다. 초기화/계산/수집/쓰기/실행은 GET에서 하지 않는다. repeat 투영도 revision 단조 게시라 늦은 문서가 최신 진행점을 덮지 않는다. `last_normal_cycle`은 그 회차 명령에 실패가 없고 미결 주문이 없는 시점만 갱신하며, 과거 평가 metrics의 원래 as_of를 유지한다. hold만 있는 정상 회차는 metrics가 null일 수 있다. 최근 보류·실패는 별도로 남는다. 명령의 partial과 전체 계획의 partial은 서로 다른 필드다.
+-
+-개입 observation은 고정 id, kind(inspection/input_supplied/manual_resume), 선택 started_at/ended_at, cost/currency/evidence_ref다. 알려진 시간·비용에는 근거 참조가 필요하고 음수/미래 종료는 거절한다. 같은 id는 중복 집계하지 않는다. 개입 기록0건은 실제 관리 시간0초가 아니다. 측정하지 않은 시간/비용과 불완전 합계는 null이다. 실행 요청·복구 시도 수는 자동 관측된 호출 수이며 사람 개입 횟수나 성공률로 바꾸지 않는다. 실제 사용자 관리 부담이나 경제적 성과는 미측정이다.
+-
+-## 검사·인계
+-
+-`tests_terminal.test_paper_repeat`는 PRD A1/A2/B1/B2/B3/C1/C2와 실제 합성→저장→조회 경로를 검사한다. P1 test_paper_simulation/test_paper_rounding도 관련 회귀다. Node test_paper_repeat_ui와 test_paper_simulation_ui는 새 fixture로 실제 renderer를 검사한다. `browser_paper_repeat.mjs`는 operator의 기존 허용 Chrome에서 생성 HTML 기하/키보드/스크린샷을 확인한다. worker에서는 기존 브라우저 sandbox 제한을 우회·설치하지 않는다. 실제 native200%/모바일 가독성과 Ubuntu QA는 별도 관측이다.
+-
+-자세한 실행 명령/고정 hash/검사 기록/소스 rollback은 [인계](../../artifacts/p2a-repeat/OPERATOR.md), [보고서](../../P2A_IMPLEMENTATION_REPORT.md)를 따른다. 소스 rollback으로 이전 P1 기준으로 돌아갈 수 있지만 신규 plan 기록을 삭제·재작성하지 않는다. 이전 코드에는 계획 소유권 보호가 없으므로 동일 평가를 이전 P1에서 계속 실행하는 것은 호환 복구가 아니다. 운영 적용·기록 이관·P2-B/P3는 이 작업에 포함하지 않는다.
+--- a/terminal/assets/paper-repeat.js
++++ /dev/null
+@@ -1,21 +0,0 @@
+-import {escape,number,time} from './components.js';
+-import {paperReason} from './paper-simulation.js';
+-const labels={registered:'계획 등록 · 아직 실행 전',running:'처리 중으로 기록됨',waiting_cycle:'다음 합성 회차 대기',waiting_input:'가격 입력 대기',input_rejected:'입력 확인 필요',interrupted:'중단 · 복구 확인 필요',completed:'계획 처리 완료',partial:'계획 처리에 보류 또는 미결 주문 있음'};
+-const commandStates={completed:'처리 완료',filled:'가정 체결 완료',open:'모의 주문 대기',partial:'일부 가정 체결',cancelled:'잔량 취소',hold:'정상 보류',blocked:'안전 조건에 따라 보류',unknown:'근거 미확인',unfilled:'미체결',failed:'명령 처리 실패',expired:'유효기간 경과',skipped:'추가 시도 불필요'};
+-const causes={input_waiting:'약정한 시각에 사용할 가격 입력이 아직 연결되지 않았어.',input_not_available_at_step:'이 회차의 가상 시각에는 알 수 없었던 가격 입력이야.',bound_input_modified:'처음 연결한 가격 근거가 달라져 확인이 필요해.',command_or_publication_interrupted:'명령·게시·진행 기록 사이 처리가 중단됐어. 같은 명령으로 복구를 확인해야 해.',explicit_invocation:'명시적 합성 실행 요청',recovery:'저장된 명령과 진행 기록을 대조하는 복구 시도',retry_not_needed:'앞선 명령이 처리되어 약정한 추가 시도를 실행하지 않았어.'};
+-const n=x=>x==null?'미관측':number(Number(x));
+-Object.assign(causes,{no_pending_commands:'약정 명령을 모두 확인했어. 반복 요청으로 주문·체결을 추가하지 않았어.',awaiting_planned_time:'다음에 약정한 합성 시각까지 진행할 명령이 없어.'});
+-const cycle=x=>x==='$declaration'?'평가 준비':x||'시작 전';
+-const dt=(k,v)=>`<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`;
+-const why=x=>causes[x]||paperReason(x);
+-export function repeatPanel(p){
+- const last=p.last_normal_cycle,attempt=p.last_attempt,obs=p.interventions;
+- return `<section class="panel" data-paper-repeat="${escape(p.plan_id)}"><header class="section-heading"><h2>합성 반복 실행</h2><span class="badge warn">실제 예약 운용 아님</span></header><p>${escape(p.summary)}</p><p class="notice">${escape(labels[p.state]||'최근 상태 미확인')}${attempt?' · '+escape(why(attempt.reason)):''}</p>
+- <dl>${dt('현재 회차 / 처리 명령',cycle(p.current_cycle)+' / '+n(p.cursor)+' / '+n(p.total_commands))}${dt('가상 실행 범위',time(p.virtual_through))}${dt('실제 마지막 상태 관측',time(p.last_observed_at))}${dt('실행 요청 / 복구 시도',n(p.invocations)+' / '+n(p.recovery_attempts))}${dt('남은 모의 주문',n(p.open_orders))}${dt('기록된 개입',n(obs.recorded_count)+'건')}${dt('관측된 개입 시간',n(obs.seconds)+(obs.seconds==null?'':'초'))}${dt('관측된 개입 비용',n(obs.cost)+(obs.cost==null?'':' '+obs.currency))}</dl>
+- <p class="subtle">실행 요청 수는 사람의 개입 횟수가 아니야. 개입 기록이 없다고 관리 시간·비용이 0인 것은 아니야. 상태 관측 시각과 합성 평가 시각을 구분해.</p>
+- ${p.open_orders?'<p class="notice">명령을 처리했어도 아직 남은 모의 주문이 있어. 체결·취소가 끝난 것으로 표시하지 않아.</p>':''}
+- ${last?`<p>최근 정상 회차: ${escape(cycle(last.cycle_id))} · 가상 시각 ${escape(time(last.virtual_at))} · 확인 ${escape(time(last.observed_at))}</p>`:'<p class="empty">정상 완료로 기록된 회차가 아직 없어.</p>'}
+- ${p.last_issue?`<p class="notice">이전 보류·실패 보존: ${escape(commandStates[p.last_issue.event.state]||'미확인')} · ${escape(why(p.last_issue.event.reason))} · 원래 가상 시각 ${escape(time(p.last_issue.event.as_of))}. 이후 정상 명령으로 지우지 않아.</p>`:''}
+- <details><summary>최근 명령 결과와 복구 근거</summary><p>최근 20개 명령. 같은 명령의 저장된 결과로 대조하며, 최신 화면 상태를 과거 명령의 성공으로 사용하지 않아.</p>
+- <div class="table-scroll" tabindex="0" role="region" aria-label="합성 회차별 명령 결과"><table><thead><tr><th>회차</th><th>약정 시도</th><th>저장 결과</th><th>가상 시각</th></tr></thead><tbody>${p.recent_steps.map(x=>`<tr><td>${escape(cycle(x.cycle_id))}</td><td>${escape(n(x.attempt))}</td><td>${escape(commandStates[x.event.state]||'미확인')}</td><td>${escape(time(x.event.as_of))}</td></tr>`).join('')}</tbody></table></div><dl>${dt('계획 / 평가 기록',p.plan_id+' / '+p.evaluation_id)}${dt('고정 계획 해시',p.plan_hash)}${dt('투영 버전',n(p.revision))}</dl></details></section>`;
+-}
+--- a/terminal/assets/paper-simulation.js
++++ b/terminal/assets/paper-simulation.js
+@@ -8,7 +8,6 @@
+  paper_mark_recorded:'완료 가격으로 모의 잔고를 평가했어.',synthetic_deposit:'합성 입금 · 투자 수익에서 제외',intent_expired:'주문 유효기간이 지나 잔량 예약을 해제했어.',remaining_reservation_unaffordable:'남은 예약액이 부족해 잔량을 취소했어.',
+  decision_expired:'원래 판단의 유효기간 경과',price_basis_changed:'가격·통화 기준 변경으로 보류',price_candidate_integrity:'가격 원본 연결 검증 실패',command_time_order:'평가 기간 또는 처리 시각 순서 불일치'};
+ const n=x=>x===null||x===undefined?'미확인':number(Number(x));
+-export function paperReason(value){return causes[value]||reason(value);}
+ const dt=(label,value)=>`<dt>${label}</dt><dd>${escape(value)}</dd>`;
+ export function simulationPanel(p){
+  const m=p.metrics,d=p.declaration,a=p.anchor,e=a.evidence||{},attempt=p.last_attempt;
+--- a/terminal/assets/views.js
++++ b/terminal/assets/views.js
+@@ -1,5 +1,4 @@
+ import {simulationPanel} from './paper-simulation.js';
+-import {repeatPanel} from './paper-repeat.js';
+ import {escape,scopeNames,badge,list,time,card,scopePanel,safeLink,labels,number,direction,reason,inputNotices} from './components.js';
+ export function overview(data) {return `<h1>시장 개요</h1><p class="subtle">추천 자격과 설명 가능한 근거를 구분해서 읽어.</p>${!Object.keys(data.scopes||{}).length?'<p class="notice">조회 자료를 확인할 수 없어. 정상 0건을 뜻하지 않아.</p>':`<div class="grid">${Object.values(data.scopes).map(scopePanel).join('')}</div>`}`;}
+ export function browse(data,{scope='all',search=''}={}) {const records=Object.values(data.scopes||{}).flatMap(g=>g.records).filter(r=>(scope==='all'||r.scope===scope)&&`${r.title} ${r.symbol||''}`.toLowerCase().includes(search.toLowerCase()));return `<h1>근거 탐색</h1><form class="toolbar" id="filters"><label>분류<select name="scope">${[['all','전체'],...Object.entries(scopeNames)].map(([v,l])=>`<option value="${v}" ${v===scope?'selected':''}>${l}</option>`).join('')}</select></label><label>종목·내용<input name="search" value="${escape(search)}" placeholder="종목명 또는 사건"></label><button>찾기</button></form><p class="subtle">${records.length}건 · 현재 유효성과 원래 분석 시각을 함께 확인해.</p><div class="grid">${records.map(r=>card(r,'evidence?scope='+scope+'&search='+encodeURIComponent(search))).join('')||'<p class="empty">이 필터에 해당하는 게시 자료가 없어.</p>'}</div>`;}
+@@ -14,6 +13,6 @@
+ function archiveLinks(data) {return (data.archives||[]).map(a=>`<section class="panel"><h2>${a.kind==='evidence'?'근거 보관본':'모의운용 보관본'}</h2><p>보관 기준 ${escape(time(a.snapshot_at))} · 서로 다른 DB의 동시 스냅샷을 뜻하지 않아.</p>${a.tables.map(t=>`<a class="back" href="#history/${encodeURIComponent(a.id)}/${encodeURIComponent(t)}">${escape(historyNames[t])} 페이지 조회 →</a>`).join('')||'<p class="subtle">화면에 공개할 과거 이력 항목 없음. 원본 보관은 유지돼.</p>'}</section>`).join('');}
+ function paperAssumptions(p){return p.rows?.some(r=>r.paper_policy)?`<details><summary>판단 당시 고정한 진입·비용 가정</summary><ul>${p.rows.filter(r=>r.paper_policy).map(r=>`<li>${escape(r.symbol)} · 가정 진입 ${escape(number(r.entry_price))} ${escape(r.currency)} · 왕복 비용 ${escape(number(r.paper_policy.round_trip_cost_bps/100))}% · ${escape(time(r.entry_known_at))}에 수집 확인</li>`).join('')}</ul></details>`:'';}
+ function paperReturn(r){return r.net_return_pct===null ? r.last_valid_result?.net_return_pct!=null ? `미확인 · 이전 결과 ${escape(r.last_valid_result.net_return_pct.toFixed(2))}% 보존 (현재 기준 재확인 필요)` : '미확인' : escape(r.net_return_pct.toFixed(2))+'%';}
+-export function performance(data) {return `<h1>모의운용 성과</h1><p class="subtle">가격 관측과 합성 모의 체결 평가를 구분해서 읽어. 실거래 수익이 아니야.</p>${data.items.length?data.items.map(p=>p.kind==='paper_repeat'?repeatPanel(p):p.kind==='paper_simulation'?simulationPanel(p):`<section class="panel"><h2>${escape(p.label||'모의 판단 관측')}</h2><p>${escape(p.summary||'')}</p>${inputNotices(p.input_limits)}<div class="table-scroll" tabindex="0" role="region" aria-label="모의성과 표"><table><thead><tr><th>종목</th><th>판단</th><th>후속 관측</th><th>비용 반영 수익률</th><th>상태</th></tr></thead><tbody>${p.rows.map(r=>`<tr><td>${escape(r.symbol)}</td><td>${escape(time(r.decided_at))}</td><td>${escape(time(r.observed_at))}</td><td>${paperReturn(r)}</td><td>${escape(r.reason||'관측 완료')}</td></tr>`).join('')}</tbody></table></div>${paperAssumptions(p)}<p class="notice">${escape(p.limitation)}</p>${p.rotating_review_backlog?`<p class="notice">순차 재검토 대기 ${escape(number(p.rotating_review_backlog))}건 · 모든 판단을 이번 회차에 확인한 것은 아니야.</p>`:''}</section>`).join(''):'<p class="panel empty">검증할 모의 판단·후속 관측 자료가 없어. 수익률 0%를 뜻하지 않아.</p>'}${archiveLinks(data)}`;}
++export function performance(data) {return `<h1>모의운용 성과</h1><p class="subtle">가격 관측과 합성 모의 체결 평가를 구분해서 읽어. 실거래 수익이 아니야.</p>${data.items.length?data.items.map(p=>p.kind==='paper_simulation'?simulationPanel(p):`<section class="panel"><h2>${escape(p.label||'모의 판단 관측')}</h2><p>${escape(p.summary||'')}</p>${inputNotices(p.input_limits)}<div class="table-scroll" tabindex="0" role="region" aria-label="모의성과 표"><table><thead><tr><th>종목</th><th>판단</th><th>후속 관측</th><th>비용 반영 수익률</th><th>상태</th></tr></thead><tbody>${p.rows.map(r=>`<tr><td>${escape(r.symbol)}</td><td>${escape(time(r.decided_at))}</td><td>${escape(time(r.observed_at))}</td><td>${paperReturn(r)}</td><td>${escape(r.reason||'관측 완료')}</td></tr>`).join('')}</tbody></table></div>${paperAssumptions(p)}<p class="notice">${escape(p.limitation)}</p>${p.rotating_review_backlog?`<p class="notice">순차 재검토 대기 ${escape(number(p.rotating_review_backlog))}건 · 모든 판단을 이번 회차에 확인한 것은 아니야.</p>`:''}</section>`).join(''):'<p class="panel empty">검증할 모의 판단·후속 관측 자료가 없어. 수익률 0%를 뜻하지 않아.</p>'}${archiveLinks(data)}`;}
+ const executionLabels={blocked:'게시 보류',completed:'실행 완료',ok:'분석 완료',partial:'일부 완료',failed:'실패',watch:'주의 관찰',degraded:'일부 검사 미충족',unknown:'미확인',paused:'유지보수 중지',not_executed:'정책으로 미실행',timeout:'시간 제한 초과',interrupted:'중단',cleanup_incomplete:'종료 확인 필요',running:'실행 중'};
+ export function operations(data) {return `<h1>운영 기록</h1><p class="subtle">예약 여부·프로세스 종료·분석 결과·추천 자격은 서로 다른 상태야.</p>${data.items.length?data.items.map(r=>`<section class="panel"><header class="section-heading"><h2>${escape(r.label||'분석 작업')}</h2>${badge(r.state,executionLabels[r.state]||'미확인')}</header><p>${escape(r.summary||'상세 결과 미확인')}</p><dl><dt>마지막 시작</dt><dd>${escape(time(r.started_at))}</dd><dt>마지막 종료</dt><dd>${escape(time(r.completed_at))}</dd><dt>프로세스 종료</dt><dd>${r.process_returncode===null||r.process_returncode===undefined?'미확인':escape(r.process_returncode)}</dd><dt>분석 결과</dt><dd>${escape(executionLabels[r.semantic_status]||'미확인')}</dd></dl>${r.state==='paused'?'<p class="notice">유지보수 중지 상태야. 기록이 남아 있어도 현재 실행 중이라는 뜻은 아니야.</p>':''}<details><summary>정확한 실행 기록</summary><p class="mono">${escape(r.execution_id||'실행 이력 없음')}</p><p>${escape(r.started_at||'시작 기록 없음')} → ${escape(r.completed_at||'종료 기록 없음')}</p></details></section>`).join(''):'<p class="panel empty">새 실행 기록 없음. 예약 활성 여부는 확인되지 않았어.</p>'}`;}
+--- a/terminal/cli.py
++++ b/terminal/cli.py
+@@ -30,9 +30,6 @@
+     sub=commands.add_parser('paper-simulate',help='Explicit synthetic isolated simulation only; never scheduled')
+     sub.add_argument('--input',type=Path,required=True)
+     sub.add_argument('--isolated',action='store_true')
+-    sub=commands.add_parser('paper-repeat',help='Explicit synthetic repeat plan; no scheduling')
+-    sub.add_argument('--input',type=Path,required=True)
+-    sub.add_argument('--isolated',action='store_true')
+     for name in ("preview", "run", "_worker"):
+         sub = commands.add_parser(name)
+         sub.add_argument("job", choices=("cycle", "observe", "recover"))
+@@ -54,11 +51,6 @@
+     root = args.root.resolve()
+     a, r = root/"state/terminal/analysis.sqlite3", root/"state/terminal/read.sqlite3"
+     policy = root/"configs/terminal-policy.json"
+-    if args.command=='paper-repeat':
+-        if not args.isolated:raise ValueError('isolated_paper_plan_only')
+-        if args.input.stat().st_size>200000:raise ValueError('plan_input_limit')
+-        result=service.repeat_paper(a,r,json.loads(args.input.read_text()),isolated=True)
+-        print(canonical({k:result[k] for k in ('plan_id','state','cursor','last_attempt')}));return 0
+     if args.command=='paper-simulate':
+         if not args.isolated:raise ValueError('isolated_paper_only')
+         if args.input.stat().st_size>200000:raise ValueError('simulation_input_limit')
+--- a/terminal/paper_plan.py
++++ /dev/null
+@@ -1,76 +0,0 @@
+-"""Finite synthetic repeat plan; no IO, strategy selection or future price IDs."""
+-from .domain import identity,instant,canonical
+-from .paper_risk import validate as validate_declaration
+-
+-
+-def validate(p):
+-    if p.get('schema')!='pt.paper_plan.v1' or p.get('mode')!='paper' or p.get('synthetic') is not True:raise ValueError('isolated_paper_plan_only')
+-    if len(canonical(p))>200000:raise ValueError('plan_input_limit')
+-    if set(p)!={'schema','mode','synthetic','plan_id','evaluation_id','decision_id','declaration','end_rule','steps','input_slots'}:raise ValueError('plan_fields')
+-    for k in ('plan_id','evaluation_id','decision_id'):
+-        if not isinstance(p.get(k),str) or not 0<len(p[k])<=128:raise ValueError('plan_identity')
+-    d=p['declaration'];validate_declaration(d)
+-    if d['evaluation_id']!=p['evaluation_id']:raise ValueError('plan_evaluation_mismatch')
+-    if p.get('end_rule')!='no_open_orders':raise ValueError('plan_end_rule')
+-    steps=p['steps'];slots=p['input_slots']
+-    if not isinstance(steps,list) or not 1<=len(steps)<=299:raise ValueError('plan_command_budget')
+-    if not isinstance(slots,list) or len(slots)>100:raise ValueError('plan_slot_limit')
+-    byslot={s['slot_id']:s for s in slots}
+-    if len(byslot)!=len(slots):raise ValueError('duplicate_input_slot')
+-    for s in slots:
+-        if set(s)!={'slot_id','available_from','available_until','on_missing'} or not isinstance(s['slot_id'],str) or not 0<len(s['slot_id'])<=128 or s['on_missing'] not in ('wait','record_failure'):raise ValueError('input_slot_contract')
+-        if not instant(d['start_at'])<=instant(s['available_from'])<=instant(s['available_until'])<=instant(d['end_at']):raise ValueError('input_slot_time')
+-    seen={};cycles=[];last=instant(d['declared_at']);orders=0;marks=set()
+-    for s in steps:
+-        op=s['operation'];at=instant(s['as_of'])
+-        allowed={'step_id','cycle_id','as_of','operation','attempt','retry_of','input_slot','order_step','side','quantity','valuation_slot'}
+-        if set(s)-allowed or not isinstance(s.get('step_id'),str) or not 0<len(s['step_id'])<=128 or s['step_id'].startswith('$') or s['step_id'] in seen:raise ValueError('plan_step_contract')
+-        if not max(last,instant(d['start_at']))<=at<=instant(d['end_at']):raise ValueError('plan_time_order')
+-        last=at
+-        if not isinstance(s.get('cycle_id'),str) or not 0<len(s['cycle_id'])<=128 or s['cycle_id'].startswith('$'):raise ValueError('plan_cycle_identity')
+-        if not cycles or cycles[-1]!=s['cycle_id']:
+-            if s['cycle_id'] in cycles:raise ValueError('plan_cycle_order')
+-            cycles.append(s['cycle_id'])
+-        if op not in ('hold','order','fill','cancel','mark','stop','resume'):raise ValueError('plan_operation')
+-        if op=='order':
+-            orders+=1
+-            if s.get('side') not in ('buy','sell') or type(s.get('quantity')) is not int or s['quantity']<=0:raise ValueError('plan_order_shape')
+-        elif 'side' in s or 'quantity' in s:raise ValueError('plan_unused_order_fields')
+-        if op in ('fill','cancel'):
+-            if seen.get(s.get('order_step'),{}).get('operation')!='order':raise ValueError('plan_order_reference')
+-        elif 'order_step' in s:raise ValueError('plan_unused_order_reference')
+-        if op in ('fill','mark'):
+-            slot=byslot.get(s.get('input_slot'))
+-            if not slot or not instant(slot['available_from'])<=at<=instant(slot['available_until']):raise ValueError('plan_input_reference')
+-        elif 'input_slot' in s:raise ValueError('plan_unused_input')
+-        if s.get('valuation_slot'):
+-            if op!='mark' or s['valuation_slot'] not in d['valuation_times'] or instant(s['valuation_slot'])>at:raise ValueError('plan_valuation_slot')
+-            if s['valuation_slot'] in marks and not s.get('retry_of'):raise ValueError('plan_duplicate_valuation')
+-            marks.add(s['valuation_slot'])
+-        attempt=s.get('attempt')
+-        if type(attempt) is not int or not 1<=attempt<=3:raise ValueError('plan_attempt_limit')
+-        if attempt>1:
+-            old=seen.get(s.get('retry_of'),{})
+-            if op not in ('fill','mark') or old.get('operation')!=op or old.get('attempt')!=attempt-1 or old.get('order_step')!=s.get('order_step') or old.get('valuation_slot')!=s.get('valuation_slot') or old.get('input_slot')==s.get('input_slot'):raise ValueError('plan_retry_contract')
+-        elif s.get('retry_of'):raise ValueError('plan_retry_contract')
+-        seen[s['step_id']]=s
+-    if orders>d['max_orders'] or len(marks)>100:raise ValueError('plan_command_budget')
+-    return p
+-
+-
+-def command_id(plan,step_id):return identity({'plan_hash':identity(plan),'step_id':step_id})
+-
+-
+-def command(p,s,candidate_id=None):
+-    req={'schema':'pt.paper_simulation.v1','mode':'paper','synthetic':True,'evaluation_id':p['evaluation_id'],
+-         'command_id':command_id(p,s['step_id']),'operation':s['operation'],'as_of':s['as_of']}
+-    if s['operation']=='declare':req.update(declaration=p['declaration'],decision_id=p['decision_id'])
+-    for k in ('side','quantity'):
+-        if k in s:req[k]=s[k]
+-    if 'order_step' in s:req['intent_id']=identity({'evaluation_id':p['evaluation_id'],'command_id':command_id(p,s['order_step'])})
+-    if candidate_id:req['price_candidate_id']=candidate_id
+-    if s.get('valuation_slot'):req['slot']=s['valuation_slot']
+-    return req
+-
+-
+-def steps(p):return [{'step_id':'$declare','cycle_id':'$declaration','operation':'declare','as_of':p['declaration']['declared_at'],'attempt':1}]+p['steps']
+--- a/terminal/paper_run_store.py
++++ /dev/null
+@@ -1,65 +0,0 @@
+-"""Repeat ownership, input bindings and monotone checkpoints in the analysis DB."""
+-import fcntl,json,os,sqlite3
+-from contextlib import closing,contextmanager
+-from pathlib import Path
+-from .domain import canonical,identity
+-
+-
+-def initialize(path):
+-    with closing(sqlite3.connect(path)) as db,db:
+-        db.executescript('''
+-        CREATE TABLE IF NOT EXISTS paper_plans(id TEXT PRIMARY KEY,evaluation_id TEXT UNIQUE NOT NULL,plan_hash TEXT NOT NULL,plan TEXT NOT NULL,state TEXT NOT NULL);
+-        CREATE TABLE IF NOT EXISTS paper_plan_bindings(plan_id TEXT NOT NULL,slot_id TEXT NOT NULL,candidate_id TEXT,candidate_hash TEXT,observed_at TEXT NOT NULL,PRIMARY KEY(plan_id,slot_id));
+-        CREATE TABLE IF NOT EXISTS paper_plan_commands(plan_id TEXT NOT NULL,step_id TEXT NOT NULL,command_id TEXT NOT NULL,request_hash TEXT NOT NULL,request TEXT NOT NULL,event TEXT,PRIMARY KEY(plan_id,step_id));
+-        CREATE TABLE IF NOT EXISTS paper_plan_interventions(plan_id TEXT NOT NULL,id TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(plan_id,id));
+-        ''')
+-
+-
+-@contextmanager
+-def transaction(path):
+-    with closing(sqlite3.connect(Path(path).resolve().as_uri()+'?mode=rw',uri=True,timeout=5)) as db,db:
+-        db.execute('BEGIN IMMEDIATE');yield db
+-
+-
+-def get(db,key):
+-    row=db.execute('SELECT plan_hash,plan,state FROM paper_plans WHERE id=?',(key,)).fetchone()
+-    if not row:raise ValueError('plan_missing')
+-    p=json.loads(row[1])
+-    if identity(p)!=row[0]:raise ValueError('plan_integrity')
+-    return p,json.loads(row[2])
+-
+-
+-def save(db,p,s):
+-    revision=s['revision'];s['revision']+=1
+-    result=db.execute("UPDATE paper_plans SET state=? WHERE id=? AND json_extract(state,'$.revision')=?",(canonical(s),p['plan_id'],revision))
+-    if result.rowcount!=1:raise ValueError('plan_progress_conflict')
+-
+-
+-def authorize(db,evaluation_id,request):
+-    # Old P1 databases remain usable; initialization is an explicit command.
+-    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_plans'").fetchone():return
+-    owner=db.execute('SELECT id FROM paper_plans WHERE evaluation_id=?',(evaluation_id,)).fetchone()
+-    if not owner:return
+-    row=db.execute('SELECT request_hash FROM paper_plan_commands WHERE plan_id=? AND command_id=?',(owner[0],request['command_id'])).fetchone()
+-    if not row or row[0]!=identity(request):raise ValueError('evaluation_owned_by_plan')
+-
+-
+-@contextmanager
+-def lease(path,evaluation_id):
+-    # Stable inode, no unlink/lease expiry/lock stealing. OS releases on death.
+-    name=Path(path).parent/('paper-plan-'+identity(evaluation_id)+'.lock')
+-    fd=os.open(name,os.O_RDWR|os.O_CREAT,0o600)
+-    try:
+-        try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-        except BlockingIOError:raise ValueError('plan_busy') from None
+-        yield
+-    finally:os.close(fd)
+-
+-
+-def event(db,p,req):
+-    row=db.execute('SELECT request_hash,payload FROM paper_simulation_events WHERE evaluation_id=? AND command_id=?',(p['evaluation_id'],req['command_id'])).fetchone()
+-    if not row:return None
+-    if row[0]!=identity(req):raise ValueError('plan_event_hash_conflict')
+-    found=json.loads(row[1])
+-    if found.get('command_id')!=req['command_id'] or found.get('as_of')!=req['as_of']:raise ValueError('plan_event_identity_conflict')
+-    return found
+--- a/terminal/paper_runner.py
++++ /dev/null
+@@ -1,219 +0,0 @@
+-"""Explicit synthetic repetition of P1 commands; never called by GET or cycle."""
+-import json,sqlite3
+-from . import paper_plan as contract,paper_run_store as store,paper_simulation,publication
+-from .domain import canonical,identity,instant,utcnow,candidate_identity
+-from .paper_risk import decimal,money
+-
+-BAD={'blocked','unknown','unfilled','failed','expired'}
+-OPEN={'open','partial','unknown','unfilled'}
+-
+-
+-def projection(p,s):
+-    observations=s['interventions'];times=[x.get('seconds') for x in observations];costs=[x.get('cost') for x in observations]
+-    remaining=contract.steps(p)[s['cursor']:s['cursor']+1]
+-    active=remaining[0]['cycle_id'] if remaining and s['state'] in ('running','interrupted','waiting_input','input_rejected') and instant(remaining[0]['as_of'])<=instant(s['through']) else s['current_cycle']
+-    return {'id':'paper-repeat:'+p['plan_id'],'kind':'paper_repeat','mode':'paper','synthetic':True,
+-      'plan_id':p['plan_id'],'evaluation_id':p['evaluation_id'],'plan_hash':identity(p),'revision':s['revision'],
+-      'state':s['state'],'cursor':s['cursor'],'total_commands':len(contract.steps(p)),
+-      'current_cycle':active,'last_attempt':s['last_attempt'],'last_normal_cycle':s['last_normal_cycle'],
+-      'last_issue':s['last_issue'],'open_orders':s['open_orders'],'invocations':s['invocations'],'recovery_attempts':s['recoveries'],
+-      'last_observed_at':s['observed_at'],'virtual_through':s['through'],'recent_steps':list(s['results'].values())[-20:],
+-      'interventions':{'recorded_count':len(observations),'seconds':sum(times) if times and all(t is not None for t in times) else None,
+-        'cost':money(sum((decimal(c) for c in costs))) if costs and all(c is not None for c in costs) else None,
+-        'currency':p['declaration']['currency'],'scope':'explicit_observations_only'},
+-      'label':'합성 반복 모의 실행','rows':[],
+-      'summary':'사전에 정한 합성 계획의 처리 기록 · 실제 반복 운용이나 수익성 검증 아님'}
+-
+-
+-def publish(a,r,key):
+-    with store.transaction(a) as db:p,s=store.get(db,key);doc=projection(p,s)
+-    publication.publish_document(r,'performance',doc['id'],doc)
+-    return doc
+-
+-
+-def register(a,r,p,clock):
+-    contract.validate(p);observed=clock()
+-    with store.transaction(a) as db:
+-        row=db.execute('SELECT id,plan_hash FROM paper_plans WHERE evaluation_id=? OR id=?',(p['evaluation_id'],p['plan_id'])).fetchone()
+-        if row:
+-            if row!=(p['plan_id'],identity(p)):raise ValueError('plan_ownership_or_identity_conflict')
+-        else:
+-            if db.execute('SELECT 1 FROM paper_simulations WHERE id=?',(p['evaluation_id'],)).fetchone():raise ValueError('existing_evaluation_not_adopted')
+-            # Bind only an existing verified publication; future prices are slots.
+-            paper_simulation.anchor(db,r,{'decision_id':p['decision_id']},p['declaration'])
+-            s={'revision':1,'cursor':0,'state':'registered','current_cycle':None,'through':p['declaration']['declared_at'],
+-               'results':{},'open_orders':0,'last_normal_cycle':None,'last_issue':None,'last_attempt':None,
+-               'invocations':0,'recoveries':0,'interventions':[],'observed_at':observed}
+-            db.execute('INSERT INTO paper_plans VALUES(?,?,?,?,?)',(p['plan_id'],p['evaluation_id'],identity(p),canonical(p),canonical(s)))
+-    return publish(a,r,p['plan_id'])
+-
+-
+-def check_inputs(db,p,inputs):
+-    if not isinstance(inputs,dict) or set(inputs)-{x['slot_id'] for x in p['input_slots']}:raise ValueError('unknown_input_slot')
+-    for slot,cid in inputs.items():
+-        if not isinstance(cid,str) or not cid:raise ValueError('candidate_identity_missing')
+-        row=db.execute('SELECT candidate_id FROM paper_plan_bindings WHERE plan_id=? AND slot_id=?',(p['plan_id'],slot)).fetchone()
+-        if row and row[0]!=cid:raise ValueError('input_binding_conflict')
+-
+-
+-def prepare(a,p,step,inputs,clock):
+-    with store.transaction(a) as db:
+-        cid=None
+-        _,saved=store.get(db,p['plan_id'])
+-        retry_done=bool(step.get('retry_of') and saved['results'][step['retry_of']]['event']['state'] not in BAD)
+-        if step.get('input_slot') and not retry_done:
+-            slot=next(x for x in p['input_slots'] if x['slot_id']==step['input_slot'])
+-            row=db.execute('SELECT candidate_id,candidate_hash FROM paper_plan_bindings WHERE plan_id=? AND slot_id=?',(p['plan_id'],slot['slot_id'])).fetchone()
+-            if row:cid,saved_hash=row
+-            else:cid=inputs.get(slot['slot_id']);saved_hash=None
+-            if not row and not cid and slot['on_missing']=='wait':raise ValueError('input_waiting')
+-            if cid:
+-                raw=db.execute('SELECT payload FROM candidates WHERE id=?',(cid,)).fetchone()
+-                if not raw:raise ValueError('price_candidate_missing')
+-                c=json.loads(raw[0]);digest=identity(c)
+-                if row and digest!=saved_hash:raise ValueError('bound_input_modified')
+-                if c.get('synthetic') is not True or c.get('scope')!='recommendations' or candidate_identity(c)!=cid:raise ValueError('price_candidate_integrity')
+-                if not instant(slot['available_from'])<=instant(c['analysis_completed_at'])<=instant(step['as_of']):raise ValueError('input_not_available_at_step')
+-                if not row:
+-                    db.execute('INSERT INTO paper_plan_bindings VALUES(?,?,?,?,?)',(p['plan_id'],slot['slot_id'],cid,digest,clock()))
+-            elif not row:db.execute('INSERT INTO paper_plan_bindings VALUES(?,?,?,?,?)',(p['plan_id'],slot['slot_id'],None,None,clock()))
+-        req=contract.command(p,step,cid)
+-        row=db.execute('SELECT request_hash,request FROM paper_plan_commands WHERE plan_id=? AND step_id=?',(p['plan_id'],step['step_id'])).fetchone()
+-        if row:
+-            if row[0]!=identity(req) or identity(json.loads(row[1]))!=row[0]:raise ValueError('prepared_command_conflict')
+-        else:db.execute('INSERT INTO paper_plan_commands VALUES(?,?,?,?,?,NULL)',(p['plan_id'],step['step_id'],req['command_id'],identity(req),canonical(req)))
+-    return req
+-
+-
+-def execute(a,r,p,step,req,checkpoint):
+-    with store.transaction(a) as db:
+-        row=db.execute('SELECT event FROM paper_plan_commands WHERE plan_id=? AND step_id=?',(p['plan_id'],step['step_id'])).fetchone()
+-        cached=json.loads(row[0]) if row and row[0] else None
+-        if cached and cached.get('origin')=='runner':return cached
+-        if step.get('retry_of'):
+-            _,s=store.get(db,p['plan_id']);earlier=s['results'][step['retry_of']]['event']
+-            if earlier['state'] not in BAD:return {'state':'skipped','reason':'retry_not_needed','origin':'runner','command_id':req['command_id'],'as_of':req['as_of']}
+-    try:
+-        # No parent SQLite transaction across this call. Ignore its latest-document
+-        # return: replay may refer to a different successful command.
+-        paper_simulation.run(a,r,req,isolated=True,checkpoint=checkpoint)
+-    except ValueError as exc:
+-        with store.transaction(a) as db:found=store.event(db,p,req)
+-        if found:raise # A committed command with failed publication needs recovery.
+-        return {'state':'failed','reason':str(exc),'origin':'runner','command_id':req['command_id'],'as_of':req['as_of']}
+-    with store.transaction(a) as db:found=store.event(db,p,req)
+-    if not found:raise ValueError('durable_command_event_missing')
+-    return found
+-
+-
+-def reconcile(a,p,step,req,found,clock,*,advance):
+-    with store.transaction(a) as db:
+-        _,s=store.get(db,p['plan_id']);allsteps=contract.steps(p);index=next(i for i,x in enumerate(allsteps) if x['step_id']==step['step_id'])
+-        if advance and s['cursor']!=index:raise ValueError('plan_progress_conflict')
+-        # Persist the command event, not the simulation's latest last_attempt.
+-        row=db.execute('SELECT event FROM paper_plan_commands WHERE plan_id=? AND step_id=?',(p['plan_id'],step['step_id'])).fetchone()
+-        if row[0] and json.loads(row[0])!=found:raise ValueError('reconciled_event_changed')
+-        db.execute('UPDATE paper_plan_commands SET event=? WHERE plan_id=? AND step_id=?',(canonical(found),p['plan_id'],step['step_id']))
+-        observed=clock();receipt={'step_id':step['step_id'],'cycle_id':step['cycle_id'],'attempt':step['attempt'],
+-             'request_hash':identity(req),'event':found,'observed_at':observed}
+-        if advance:s['results'][step['step_id']]=receipt;s['cursor']+=1
+-        s['last_attempt']=dict(state=found['state'],reason=found['reason'],step_id=step['step_id'],as_of=step['as_of'],observed_at=observed)
+-        if found['state'] in BAD:s['last_issue']=s['results'].get(step['step_id'],receipt)
+-        row=db.execute('SELECT payload FROM paper_simulations WHERE id=?',(p['evaluation_id'],)).fetchone();sim=json.loads(row[0]) if row else {}
+-        s['open_orders']=sum(1 for o in sim.get('orders',[]) if o['status'] in OPEN and o['remaining']>0)
+-        cycle=step['cycle_id'];s['current_cycle']=cycle
+-        if advance and (s['cursor']==len(allsteps) or allsteps[s['cursor']]['cycle_id']!=cycle):
+-            group=[s['results'][x['step_id']] for x in allsteps if x['cycle_id']==cycle]
+-            if cycle!='$declaration' and not s['open_orders'] and all(x['event']['state'] not in BAD for x in group):
+-                s['last_normal_cycle']={'cycle_id':cycle,'virtual_at':step['as_of'],'observed_at':observed,
+-                    'simulation_revision':sim.get('revision'),'metrics':(sim.get('last_valid_result'))}
+-        s['state']='running';s['observed_at']=observed;store.save(db,p,s)
+-
+-
+-def finish(a,p,clock,state=None,reason=None):
+-    with store.transaction(a) as db:
+-        _,s=store.get(db,p['plan_id']);complete=s['cursor']==len(contract.steps(p))
+-        s['state']=state or (('partial' if s['open_orders'] or any(x['event']['state'] in BAD for x in s['results'].values()) else 'completed') if complete else 'waiting_cycle')
+-        if not reason and s['last_attempt'] and s['last_attempt']['state']=='running':
+-            reason='no_pending_commands' if complete else 'awaiting_planned_time'
+-        if reason:s['last_attempt']={'state':s['state'],'reason':reason,'observed_at':clock(),'as_of':s['through']}
+-        s['observed_at']=clock();store.save(db,p,s)
+-
+-
+-def intervention(a,p,request,clock):
+-    value=request['observation'];allowed={'id','kind','started_at','ended_at','cost','currency','evidence_ref'}
+-    if set(value)-allowed or not value.get('id') or value.get('kind') not in ('inspection','input_supplied','manual_resume'):raise ValueError('intervention_contract')
+-    observed=dict(value,observed_at=clock());observed['seconds']=None
+-    if value.get('started_at') or value.get('ended_at'):
+-        seconds=(instant(value['ended_at'])-instant(value['started_at'])).total_seconds()
+-        if seconds<0 or instant(value['ended_at'])>instant(observed['observed_at']) or not value.get('evidence_ref'):raise ValueError('intervention_evidence')
+-        observed['seconds']=seconds
+-    if value.get('cost') is not None:
+-        if decimal(value['cost'])<0 or value.get('currency')!=p['declaration']['currency'] or not value.get('evidence_ref'):raise ValueError('intervention_cost')
+-        observed['cost']=money(value['cost'])
+-    with store.transaction(a) as db:
+-        _,s=store.get(db,p['plan_id']);row=db.execute('SELECT payload FROM paper_plan_interventions WHERE plan_id=? AND id=?',(p['plan_id'],value['id'])).fetchone()
+-        if row:
+-            if json.loads(row[0])['input']!=value:raise ValueError('intervention_identity_conflict')
+-            return
+-        if len(s['interventions'])>=100:raise ValueError('intervention_limit')
+-        db.execute('INSERT INTO paper_plan_interventions VALUES(?,?,?)',(p['plan_id'],value['id'],canonical({'input':value,'observed':observed})))
+-        s['interventions'].append(observed);s['observed_at']=clock();store.save(db,p,s)
+-
+-
+-def run(a,r,request,*,isolated=False,checkpoint=None,clock=utcnow):
+-    if not isolated or request.get('mode')!='paper' or request.get('synthetic') is not True:raise ValueError('isolated_paper_plan_only')
+-    if request.get('schema')!='pt.paper_repeat.v1' or len(canonical(request))>200000:raise ValueError('repeat_request_contract')
+-    action=request.get('action');check=checkpoint or (lambda *_:None)
+-    fields={'register':{'plan'},'advance':{'plan_id','through','inputs'},'reconcile':{'plan_id','step_id'},'intervention':{'plan_id','observation'}}
+-    if action not in fields or set(request)-({'schema','mode','synthetic','action'}|fields[action]):raise ValueError('repeat_request_fields')
+-    if action=='register':return register(a,r,request['plan'],clock)
+-    with store.transaction(a) as db:p,s=store.get(db,request['plan_id'])
+-    with store.lease(a,p['evaluation_id']):
+-        if action=='intervention':intervention(a,p,request,clock);return publish(a,r,p['plan_id'])
+-        if action not in ('advance','reconcile'):raise ValueError('repeat_action')
+-        inputs=request.get('inputs',{})
+-        with store.transaction(a) as db:
+-            p,s=store.get(db,p['plan_id']);check_inputs(db,p,inputs)
+-            through=request.get('through',s['through']);instant(through)
+-            if not instant(p['declaration']['declared_at'])<=instant(through)<=instant(p['declaration']['end_at']):raise ValueError('repeat_time_range')
+-            if instant(through)<instant(s['through']):raise ValueError('repeat_time_regression')
+-            if s['invocations']>=200:raise ValueError('repeat_invocation_limit')
+-            recovery=action=='reconcile' or s['state'] in ('running','interrupted')
+-            s['invocations']+=1;s['recoveries']+=int(recovery);s['state']='running';s['through']=through;s['observed_at']=clock()
+-            s['last_attempt']={'state':'running','reason':'recovery' if recovery else 'explicit_invocation','observed_at':s['observed_at'],'as_of':through}
+-            store.save(db,p,s)
+-        try:
+-            publish(a,r,p['plan_id'])
+-            if action=='reconcile':
+-                step=next((x for x in contract.steps(p) if x['step_id']==request['step_id']),None)
+-                if not step:raise ValueError('plan_step_missing')
+-                with store.transaction(a) as db:
+-                    row=db.execute('SELECT request FROM paper_plan_commands WHERE plan_id=? AND step_id=?',(p['plan_id'],step['step_id'])).fetchone()
+-                    _,s=store.get(db,p['plan_id'])
+-                    if not row or step['step_id'] not in s['results']:raise ValueError('step_not_reconciled_use_advance')
+-                    req=json.loads(row[0])
+-                prepare(a,p,step,{},clock) # Recheck frozen binding, never use latest.
+-                found=execute(a,r,p,step,req,check);reconcile(a,p,step,req,found,clock,advance=False)
+-            else:
+-                while True:
+-                    with store.transaction(a) as db:_,s=store.get(db,p['plan_id'])
+-                    steps=contract.steps(p)
+-                    if s['cursor']==len(steps) or instant(steps[s['cursor']]['as_of'])>instant(through):break
+-                    step=steps[s['cursor']]
+-                    try:req=prepare(a,p,step,inputs,clock)
+-                    except ValueError as exc:
+-                        finish(a,p,clock,'waiting_input' if str(exc)=='input_waiting' else 'input_rejected',str(exc))
+-                        return publish(a,r,p['plan_id'])
+-                    check('after_command_prepare')
+-                    found=execute(a,r,p,step,req,check)
+-                    check('before_progress_commit')
+-                    reconcile(a,p,step,req,found,clock,advance=True)
+-                    check('after_progress_commit')
+-            finish(a,p,clock)
+-            return publish(a,r,p['plan_id'])
+-        except Exception:
+-            finish(a,p,clock,'interrupted','command_or_publication_interrupted')
+-            try:publish(a,r,p['plan_id'])
+-            except sqlite3.Error:pass
+-            raise
+--- a/terminal/paper_simulation.py
++++ b/terminal/paper_simulation.py
+@@ -147,8 +147,6 @@
+     if len(json.dumps(request))>200000:raise ValueError('simulation_input_limit')
+     key=request['evaluation_id'];mark=checkpoint or (lambda *_:None)
+     with store.transaction(a) as db:
+-        from .paper_run_store import authorize
+-        authorize(db,key,request)
+         repeated=store.repeated(db,key,request);s=store.state(db,key)
+         if repeated:
+             doc=store.latest(db,key)
+--- a/terminal/publication.py
++++ b/terminal/publication.py
+@@ -107,7 +107,7 @@
+     if table not in ("performance", "operations", "history"):
+         raise ValueError("not_a_projection")
+     with closing(sqlite3.connect(path)) as db, db:
+-        if document.get('kind') in ('paper_simulation','paper_repeat'):
++        if document.get('kind')=='paper_simulation':
+             db.execute('BEGIN IMMEDIATE')
+             old=db.execute(f'SELECT payload FROM {table} WHERE id=?',(key,)).fetchone()
+             if old:
+--- a/terminal/service.py
++++ b/terminal/service.py
+@@ -20,8 +20,6 @@
+     paper_store.initialize(analysis_db)
+     from .paper_order_store import initialize as initialize_simulations
+     initialize_simulations(analysis_db)
+-    from .paper_run_store import initialize as initialize_plans
+-    initialize_plans(analysis_db)
+     selected=policy or load_policy()
+     publication.initialize(read_db, selected["version"],identity(selected))
+ 
+@@ -92,9 +90,3 @@
+     if Path(analysis_db).resolve()==Path(read_db).resolve():raise ValueError('analysis_and_query_database_must_differ')
+     from .paper_simulation import run
+     return run(analysis_db,read_db,request,isolated=isolated,checkpoint=checkpoint)
+-
+-
+-def repeat_paper(analysis_db,read_db,request,*,isolated=False,checkpoint=None):
+-    if Path(analysis_db).resolve()==Path(read_db).resolve():raise ValueError('analysis_and_query_database_must_differ')
+-    from .paper_runner import run
+-    return run(analysis_db,read_db,request,isolated=isolated,checkpoint=checkpoint)
+--- a/tests_terminal/browser_paper_repeat.mjs
++++ /dev/null
+@@ -1,38 +0,0 @@
+-// Operator-only geometry of freshly exported actual renderer HTML. No install/bypass.
+-import {spawn} from 'node:child_process';import fs from 'node:fs/promises';import path from 'node:path';import assert from 'node:assert/strict';
+-if(!process.env.EVIDENCE_CHROME||!process.env.PT_PAPER_REPEAT_FIXTURE||!process.argv[2])throw Error('Existing permitted EVIDENCE_CHROME, fresh PT_PAPER_REPEAT_FIXTURE and output path required');
+-const out=path.resolve(process.argv[2]);await fs.mkdir(out,{recursive:true});const profile=await fs.mkdtemp(path.join(out,'profile-'));
+-const child=spawn(process.env.EVIDENCE_CHROME,['--headless=new','--remote-debugging-pipe','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-component-update','--disable-sync','--disable-extensions','--disable-breakpad','--disable-crash-reporter','--disable-features=MediaRouter,OptimizationHints','--host-resolver-rules=MAP * ~NOTFOUND','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe','pipe','pipe']});
+-let next=0,buffer='',session,stderr='';const pending=new Map(),checks=[],geometry=[];
+-function rejectAll(e){for(const x of pending.values()){clearTimeout(x.timer);x.reject(e);}pending.clear();}
+-child.on('error',rejectAll);child.stdio[3].on('error',rejectAll);child.stderr.on('data',b=>stderr+=b.toString());child.on('exit',(c,s)=>rejectAll(Error(`Browser exit ${c}/${s}`)));
+-function send(method,params={},sid=session){return new Promise((resolve,reject)=>{const id=++next,timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout '+method));},10000);pending.set(id,{resolve,reject,timer});child.stdio[3].write(JSON.stringify({id,method,params,...(sid?{sessionId:sid}:{})})+'\0');});}
+-child.stdio[4].on('data',b=>{buffer+=b.toString();let i;while((i=buffer.indexOf('\0'))>=0){const raw=buffer.slice(0,i);buffer=buffer.slice(i+1);if(!raw)continue;const msg=JSON.parse(raw),p=pending.get(msg.id);if(p){pending.delete(msg.id);clearTimeout(p.timer);msg.error?p.reject(Error(JSON.stringify(msg.error))):p.resolve(msg.result);}}});
+-async function page(fn,...args){const r=await send('Runtime.evaluate',{expression:`(${fn.toString()})(${args.map(a=>JSON.stringify(a)).join(',')})`,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
+-async function check(name,fn){try{await fn();checks.push({name,status:'passed'});}catch(e){checks.push({name,status:'failed',reason:e.message});}}
+-try{
+- const target=await send('Target.createTarget',{url:'about:blank'},null);session=(await send('Target.attachToTarget',{targetId:target.targetId,flatten:true},null)).sessionId;
+- await send('Page.enable');await send('Network.enable');await send('Network.setBlockedURLs',{urls:['http://*','https://*']});
+- const frame=(await send('Page.getFrameTree')).frameTree.frame.id;
+- for(const [width,height,scale] of [[1440,900,1],[390,844,1],[640,400,2]]){
+-  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:scale,mobile:width===390});
+-  for(const name of ['full','waiting','blocked','interrupted']){
+-   await check(`${width}-${name}`,async()=>{
+-    const html=await fs.readFile(path.join(process.env.PT_PAPER_REPEAT_FIXTURE,name+'.html'),'utf8');await send('Page.setDocumentContent',{frameId:frame,html});
+-    await page(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+-    const g=await page(()=>{const visible=e=>e.checkVisibility()&&e.getBoundingClientRect().width>0;return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,heading:document.querySelector('#screen h1')?.innerText,small:[...document.querySelectorAll('p,li,dt,dd,summary,span,a')].filter(e=>visible(e)&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<13).length,targets:[...document.querySelectorAll('summary')].filter(visible).map(e=>e.getBoundingClientRect().height)};});geometry.push({name,width,...g});
+-    assert.equal(g.heading,'모의운용 성과');assert.ok(g.scrollWidth<=width+1,JSON.stringify(g));assert.equal(g.small,0);assert.ok(g.targets.every(h=>h>=44));
+-    assert.ok(await page(()=>{const s=document.querySelector('[data-paper-repeat] summary');s.focus();return document.activeElement===s;}));
+-    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+-    assert.ok(await page(()=>document.querySelector('[data-paper-repeat] details').open));
+-    assert.ok(await page(()=>document.documentElement.scrollWidth<=innerWidth+1));
+-    const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(path.join(out,`${width}-${name}.png`),Buffer.from(shot.data,'base64'));
+-   });
+-  }
+- }
+-}catch(e){checks.push({name:'browser_environment',status:'blocked',reason:e.message});}
+-finally{
+- try{await send('Browser.close',{},null);}catch{}if(child.exitCode===null)child.kill();
+- const report={status:checks.length&&checks.every(x=>x.status==='passed')?'passed':'not_passed',checks,geometry,stderr,synthetic_only:true,production_verified:false,note:'Actual exported renderer HTML; HTTP/API separately tested. 640px at scale2 is a zoom proxy; native200% and visual overlap review remain operator checks.'};
+- await fs.writeFile(path.join(out,'browser-report.json'),JSON.stringify(report,null,2));process.exitCode=report.status==='passed'?0:1;
+-}
+--- a/tests_terminal/build_paper_repeat_fixture.py
++++ /dev/null
+@@ -1,34 +0,0 @@
+-"""Fresh offline P2-A actual projections; never operating records."""
+-import argparse,json
+-from pathlib import Path
+-from unittest.mock import patch
+-from tests_terminal.paper_repeat_fixture import RepeatFixture,at
+-
+-
+-def build(folder):
+-    folder=Path(folder);folder.mkdir(parents=True,exist_ok=False)
+-    f=RepeatFixture(folder/'full');f.repeat('register');f.repeat(through=at(9));cid=f.source(10,100)
+-    partial=f.repeat(through=at(10),inputs={'d1':cid})
+-    for day,price in ((11,110),(12,108)):
+-        cid=f.source(day,price);f.repeat(through=at(day),inputs={'d'+str(day-9):cid})
+-    full=f.run_summary()
+-    (folder/'plan.example.json').write_text(json.dumps(f.repeat_requests[0],ensure_ascii=False,indent=2)+'\n')
+-    (folder/'requests.json').write_text(json.dumps(f.repeat_requests,ensure_ascii=False,indent=2)+'\n')
+-    w=RepeatFixture(folder/'waiting');w.repeat('register');waiting=w.repeat(through=at(10))
+-    b=RepeatFixture(folder/'blocked');b.repeat('register');b.repeat(through=at(9))
+-    for day,price in ((10,100),(11,110)):
+-        cid=b.source(day,price);b.repeat(through=at(day),inputs={'d'+str(day-9):cid})
+-    cid=b.source(12,108,limited=True);blocked=b.repeat(through=at(12),inputs={'d3':cid})
+-    x=RepeatFixture(folder/'recovery');x.repeat('register')
+-    def crash(name):
+-        if name=='before_progress_commit':raise RuntimeError('synthetic interruption')
+-    try:x.repeat(through=at(9),checkpoint=crash)
+-    except RuntimeError:pass
+-    interrupted=x.run_summary();recovered=x.repeat(through=at(9))
+-    data={'synthetic_only':True,'full':full,'simulation':f.current(),'partial':partial,'waiting':waiting,'blocked':blocked,'interrupted':interrupted,'recovered':recovered}
+-    (folder/'paper-repeat.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+-    print('Fresh P2-A source -> plan/commands/events/recovery -> read projection fixture generated offline')
+-
+-if __name__=='__main__':
+-    parser=argparse.ArgumentParser();parser.add_argument('folder')
+-    with patch('urllib.request.urlopen',side_effect=AssertionError('offline only')):build(parser.parse_args().folder)
+--- a/tests_terminal/paper_repeat_fixture.py
++++ /dev/null
+@@ -1,40 +0,0 @@
+-"""Actual synthetic acquisition/publication + P1 commands composed as a plan."""
+-import copy
+-from terminal import service,query
+-from tests_terminal.paper_simulation_fixture import SimulationFixture,NOW
+-
+-def at(day):return f'2026-09-{day:02}T08:10:00+00:00'
+-def slot(name,day,missing='wait'):
+-    return {'slot_id':name,'available_from':at(day),'available_until':at(day),'on_missing':missing}
+-def step(name,day,op,**extra):
+-    return dict(step_id=name,cycle_id='D'+str(day-9),as_of=at(day),operation=op,attempt=1,**extra)
+-
+-
+-class RepeatFixture(SimulationFixture):
+-    def __init__(self,root):
+-        super().__init__(root);d=copy.deepcopy(self.declaration);d['max_fill_shares']=4
+-        self.plan={'schema':'pt.paper_plan.v1','mode':'paper','synthetic':True,'plan_id':'synthetic-plan',
+-           'evaluation_id':d['evaluation_id'],'decision_id':self.decision['decision_id'],'declaration':d,'end_rule':'no_open_orders',
+-           'input_slots':[slot('d1',10),slot('d2',11),slot('d3',12)],
+-           'steps':[step('buy',9,'order',side='buy',quantity=10),
+-             step('buy-fill',10,'fill',order_step='buy',input_slot='d1'),step('cancel',10,'cancel',order_step='buy'),
+-             step('mark1',10,'mark',input_slot='d1',valuation_slot='2026-09-10T06:30:00+00:00'),
+-             step('sell',10,'order',side='sell',quantity=2),step('sell-fill',11,'fill',order_step='sell',input_slot='d2'),
+-             step('mark2',11,'mark',input_slot='d2',valuation_slot='2026-09-11T06:30:00+00:00'),
+-             step('mark3',12,'mark',input_slot='d3',valuation_slot='2026-09-12T06:30:00+00:00')]}
+-        self.repeat_requests=[]
+-
+-    def repeat(self,action='advance',checkpoint=None,**extra):
+-        req=dict(schema='pt.paper_repeat.v1',mode='paper',synthetic=True,action=action,**extra)
+-        if action=='register':req['plan']=copy.deepcopy(self.plan)
+-        else:req['plan_id']=self.plan['plan_id']
+-        self.repeat_requests.append(req)
+-        return service.repeat_paper(self.a,self.r,req,isolated=True,checkpoint=checkpoint)
+-
+-    def run_summary(self):return next(x for x in query.documents(self.r,'performance') if x.get('kind')=='paper_repeat')
+-
+-    def repeat_all(self):
+-        self.repeat('register');self.repeat(through=at(9))
+-        for day,price in ((10,100),(11,110),(12,108)):
+-            cid=self.source(day,price);self.repeat(through=at(day),inputs={'d'+str(day-9):cid})
+-        return self.current()
+--- a/tests_terminal/test_paper_repeat.py
++++ /dev/null
+@@ -1,297 +0,0 @@
+-import copy,json,sqlite3,unittest
+-from contextlib import closing
+-from unittest.mock import patch
+-from terminal import service,paper_plan,query,paper_run_store
+-from tests_terminal.paper_repeat_fixture import RepeatFixture,slot,step,at
+-from tests_terminal.support import temporary
+-
+-
+-class PaperRepeat(unittest.TestCase):
+-    def setUp(self):
+-        self.tmp=temporary();self.addCleanup(self.tmp.cleanup);self.f=RepeatFixture(self.tmp.name)
+-        network=patch('urllib.request.urlopen',side_effect=AssertionError('offline only'));network.start();self.addCleanup(network.stop)
+-
+-    def rows(self,table):
+-        with closing(sqlite3.connect(self.f.a)) as db:return db.execute('SELECT * FROM '+table).fetchall()
+-
+-    def test_A1_future_ids_not_needed_binding_fixed_and_immutable(self):
+-        f=self.f;doc=f.repeat('register');self.assertEqual(doc['cursor'],0);self.assertFalse(self.rows('paper_plan_bindings'))
+-        waiting=f.repeat(through=at(10));self.assertEqual(waiting['state'],'waiting_input');self.assertEqual(waiting['cursor'],2)
+-        self.assertEqual(waiting['current_cycle'],'D1')
+-        cid=f.source(10,100);f.repeat(through=at(10),inputs={'d1':cid})
+-        binding=self.rows('paper_plan_bindings');self.assertEqual(binding[0][2],cid)
+-        other=f.source(10,101,'new-candidate')
+-        with self.assertRaisesRegex(ValueError,'input_binding_conflict'):f.repeat(through=at(10),inputs={'d1':other})
+-        self.assertEqual(binding,self.rows('paper_plan_bindings'))
+-        f.plan['declaration']['fee_buy']='1'
+-        with self.assertRaisesRegex(ValueError,'plan_ownership_or_identity_conflict'):f.repeat('register')
+-
+-    def test_A2_ownership_live_direct_command_and_budget(self):
+-        f=self.f;req={'schema':'pt.paper_repeat.v1','mode':'live','synthetic':True,'action':'register','plan':f.plan}
+-        with self.assertRaisesRegex(ValueError,'isolated_paper_plan_only'):service.repeat_paper(f.a,f.r,req,isolated=True)
+-        f.repeat('register');f.plan['plan_id']='other'
+-        with self.assertRaisesRegex(ValueError,'ownership'):f.repeat('register')
+-        with self.assertRaisesRegex(ValueError,'evaluation_owned_by_plan'):f.declare()
+-        p=copy.deepcopy(f.plan);p['steps']=[step('hold'+str(i),9,'hold') for i in range(300)]
+-        with self.assertRaisesRegex(ValueError,'command_budget'):paper_plan.validate(p)
+-        p=copy.deepcopy(f.plan);p['declaration']['max_orders']=1
+-        with self.assertRaisesRegex(ValueError,'command_budget'):paper_plan.validate(p)
+-
+-    def test_A2_plan_cannot_adopt_existing_evaluation_or_future_id_fields(self):
+-        f=self.f;f.declare()
+-        with self.assertRaisesRegex(ValueError,'existing_evaluation'):f.repeat('register')
+-        p=copy.deepcopy(f.plan);p['input_slots'][0]['candidate_id']='known-future'
+-        with self.assertRaisesRegex(ValueError,'input_slot_contract'):paper_plan.validate(p)
+-        p=copy.deepcopy(f.plan);p['steps'][0]['step_id']='$declare'
+-        with self.assertRaisesRegex(ValueError,'plan_step_contract'):paper_plan.validate(p)
+-
+-    def test_B1_independent_repeated_accounting_and_same_cycle_replay(self):
+-        f=self.f;doc=f.repeat_all();m=doc['metrics']
+-        expected={'cash':'1817.000000','quantity':2,'cost_basis':'201.000000','realized_pnl':'18.000000','unrealized_pnl':'15.000000',
+-          'equity':'2033.000000','total_pnl':'33.000000','net_return_pct':'1.650000','fees':'3.000000','reserved':'0.000000','fill_count':2,'benchmark_return_pct':'-10.000000'}
+-        for k,v in expected.items():self.assertEqual(m[k],v,k)
+-        self.assertEqual(m['max_drawdown_pct'],'0.196367')
+-        before=self.rows('paper_simulation_events');outbox=self.rows('paper_simulation_outbox')
+-        summary=f.repeat(through=at(12));self.assertEqual(summary['state'],'completed');self.assertEqual(summary['cursor'],9)
+-        self.assertEqual(summary['last_attempt']['state'],'completed');self.assertEqual(summary['last_attempt']['reason'],'no_pending_commands')
+-        self.assertEqual(before,self.rows('paper_simulation_events'));self.assertEqual(outbox,self.rows('paper_simulation_outbox'))
+-        self.assertEqual(summary['last_normal_cycle']['cycle_id'],'D3');self.assertEqual(summary['open_orders'],0)
+-
+-    def test_B2_interruptions_recover_in_new_runner_without_duplicate_effects(self):
+-        for checkpoint in ('after_command_prepare','after_intent_commit','after_fill_commit','after_publication_commit','before_progress_commit','after_progress_commit'):
+-            with self.subTest(checkpoint=checkpoint),temporary() as root:
+-                f=RepeatFixture(root);f.repeat('register')
+-                if checkpoint=='after_fill_commit':f.repeat(through=at(9))
+-                cid=f.source(10,100);tripped=[]
+-                def fail(name):
+-                    if name==checkpoint and not tripped:tripped.append(name);raise RuntimeError(name)
+-                with self.assertRaises(RuntimeError):f.repeat(through=at(10),inputs={'d1':cid},checkpoint=fail)
+-                self.assertEqual(f.run_summary()['state'],'interrupted')
+-                # Fresh call reconstructs state from DB; no runner object survives.
+-                req=f.repeat_requests[-1];result=service.repeat_paper(f.a,f.r,req,isolated=True)
+-                self.assertEqual(result['recovery_attempts'],1)
+-                for day,price in ((11,110),(12,108)):
+-                    cid=f.source(day,price);f.repeat(through=at(day),inputs={'d'+str(day-9):cid})
+-                self.assertEqual(f.current()['metrics']['total_pnl'],'33.000000');self.assertEqual(f.current()['metrics']['fill_count'],2)
+-                with closing(sqlite3.connect(f.a)) as db:self.assertEqual(db.execute('SELECT count(*) FROM paper_simulation_events').fetchone()[0],9)
+-
+-    def test_B2_concurrent_execution_lock_and_stale_progress_cas(self):
+-        import threading
+-        from concurrent.futures import ThreadPoolExecutor
+-        f=self.f;f.repeat('register');started=threading.Event();release=threading.Event()
+-        def pause(name):
+-            if name=='after_command_prepare':started.set();release.wait(5)
+-        with ThreadPoolExecutor(max_workers=2) as pool:
+-            first=pool.submit(f.repeat,through=at(9),checkpoint=pause);self.assertTrue(started.wait(5))
+-            try:
+-                with self.assertRaisesRegex(ValueError,'plan_busy'):f.repeat(through=at(9))
+-            finally:release.set()
+-            first.result()
+-        self.assertEqual(len(self.rows('paper_simulation_events')),2)
+-        with paper_run_store.transaction(f.a) as db:
+-            p,s=paper_run_store.get(db,f.plan['plan_id']);stale=copy.deepcopy(s);paper_run_store.save(db,p,s)
+-            with self.assertRaisesRegex(ValueError,'progress_conflict'):paper_run_store.save(db,p,stale)
+-
+-    def test_B3_failure_hold_old_replay_uses_original_event_not_latest_doc(self):
+-        f=self.f;f.plan['input_slots']=[slot('missing',10,'record_failure')]
+-        f.plan['steps']=[step('bad',10,'mark',input_slot='missing'),step('hold',10,'hold')]
+-        f.repeat('register');summary=f.repeat(through=at(10));self.assertEqual(summary['state'],'partial')
+-        self.assertEqual(f.current()['last_attempt']['state'],'hold')
+-        with closing(sqlite3.connect(f.a)) as db:req=json.loads(db.execute("SELECT request FROM paper_plan_commands WHERE step_id='bad'").fetchone()[0])
+-        latest=service.simulate_paper(f.a,f.r,req,isolated=True);self.assertEqual(latest['last_attempt']['state'],'hold')
+-        result=f.repeat('reconcile',step_id='bad')
+-        self.assertEqual(result['last_attempt']['state'],'blocked');self.assertEqual(result['last_issue']['event']['reason'],'price_input_missing')
+-        self.assertEqual(result['cursor'],3);self.assertEqual(len(self.rows('paper_simulation_events')),3)
+-        cid=f.source(10,100)
+-        with self.assertRaisesRegex(ValueError,'binding_conflict'):f.repeat(through=at(10),inputs={'missing':cid})
+-
+-    def test_B3_finite_new_input_retry_retains_failure(self):
+-        f=self.f;f.plan['input_slots']=[slot('missing',10,'record_failure'),slot('later',11)]
+-        f.plan['steps']=[step('bad',10,'mark',input_slot='missing'),step('hold',10,'hold'),
+-          dict(step('retry',11,'mark',input_slot='later'),attempt=2,retry_of='bad')]
+-        f.repeat('register');f.repeat(through=at(10));cid=f.source(11,110)
+-        doc=f.repeat(through=at(11),inputs={'later':cid})
+-        events={x['step_id']:x['event'] for x in doc['recent_steps']}
+-        self.assertEqual(events['bad']['state'],'blocked');self.assertEqual(events['retry']['state'],'completed')
+-        self.assertNotEqual(events['bad']['command_id'],events['retry']['command_id']);self.assertEqual(doc['state'],'partial')
+-
+-    def test_B3_future_binding_and_modified_bound_input_rejected(self):
+-        f=self.f;f.repeat('register');cid=f.source(11,110)
+-        result=f.repeat(through=at(10),inputs={'d1':cid});self.assertEqual(result['last_attempt']['reason'],'input_not_available_at_step')
+-        self.assertEqual(self.rows('paper_plan_bindings'),[])
+-        cid=f.source(10,100,'correct-day');f.repeat(through=at(10),inputs={'d1':cid})
+-        with closing(sqlite3.connect(f.a)) as db,db:
+-            c=json.loads(db.execute('SELECT payload FROM candidates WHERE id=?',(cid,)).fetchone()[0]);c['evaluated_at']=at(11)
+-            db.execute('UPDATE candidates SET payload=? WHERE id=?',(json.dumps(c),cid))
+-        with self.assertRaisesRegex(ValueError,'bound_input_modified'):f.repeat('reconcile',step_id='buy-fill')
+-        self.assertEqual(f.current()['metrics']['fill_count'],1)
+-
+-    def test_C1_interventions_unknown_time_cost_and_idempotent_observation(self):
+-        f=self.f;summary=f.repeat('register');self.assertEqual(summary['interventions']['recorded_count'],0)
+-        self.assertIsNone(summary['interventions']['seconds']);self.assertIsNone(summary['interventions']['cost'])
+-        observation={'id':'inspection1','kind':'inspection'};f.repeat('intervention',observation=observation)
+-        summary=f.repeat('intervention',observation=observation);self.assertEqual(summary['interventions']['recorded_count'],1)
+-        self.assertIsNone(summary['interventions']['seconds'])
+-        with self.assertRaisesRegex(ValueError,'intervention_identity_conflict'):f.repeat('intervention',observation=dict(observation,kind='manual_resume'))
+-        before=self.rows('paper_plan_interventions');query.documents(f.r,'performance');self.assertEqual(before,self.rows('paper_plan_interventions'))
+-
+-    def test_B2_real_process_exit_releases_stable_lock_and_recovers(self):
+-        import os,subprocess,sys
+-        f=self.f;f.repeat('register');f.repeat(through=at(9));cid=f.source(10,100)
+-        req={'schema':'pt.paper_repeat.v1','mode':'paper','synthetic':True,'action':'advance','plan_id':f.plan['plan_id'],'through':at(10),'inputs':{'d1':cid}}
+-        path=f.root/'request.json';path.write_text(json.dumps(req))
+-        code="import os,sys,json; from terminal import service\ndef stop(name):\n if name=='after_fill_commit':os._exit(77)\nservice.repeat_paper(sys.argv[1],sys.argv[2],json.load(open(sys.argv[3])),isolated=True,checkpoint=stop)"
+-        run=subprocess.run([sys.executable,'-B','-c',code,str(f.a),str(f.r),str(path)],env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1'),capture_output=True,timeout=20)
+-        self.assertEqual(run.returncode,77,run.stderr.decode())
+-        lock=next(f.a.parent.glob('paper-plan-*.lock'));inode=lock.stat().st_ino
+-        self.assertEqual(f.run_summary()['state'],'running')
+-        result=service.repeat_paper(f.a,f.r,req,isolated=True)
+-        self.assertEqual(result['recovery_attempts'],1);self.assertEqual(lock.stat().st_ino,inode)
+-        self.assertEqual(f.current()['metrics']['cash'],'1598.000000');self.assertEqual(f.current()['metrics']['fill_count'],1)
+-        self.assertEqual(len(self.rows('paper_simulation_events')),6)
+-
+-    def test_B3_rate_limit_and_price_correction_preserve_last_normal_cycle(self):
+-        for kind in ('rate_limit','correction'):
+-            with self.subTest(kind=kind),temporary() as root:
+-                f=RepeatFixture(root);f.repeat('register');f.repeat(through=at(9))
+-                for day,price in ((10,100),(11,110)):
+-                    cid=f.source(day,price);f.repeat(through=at(day),inputs={'d'+str(day-9):cid})
+-                before=f.run_summary()['last_normal_cycle'];self.assertEqual(before['metrics']['equity'],'2037.000000')
+-                def correct(data):data['chart']['result'][0]['indicators']['quote'][0]['close'][-2]=111
+-                cid=f.source(12,108,limited=kind=='rate_limit',transform=correct if kind=='correction' else None)
+-                result=f.repeat(through=at(12),inputs={'d3':cid})
+-                self.assertEqual(result['last_issue']['event']['reason'],'provider_rate_limited' if kind=='rate_limit' else 'used_price_corrected')
+-                self.assertEqual(result['last_normal_cycle'],before);self.assertIsNone(f.current()['metrics']['equity'])
+-                self.assertEqual(f.current()['last_valid_result']['equity'],'2037.000000')
+-
+-    def test_B3_old_input_and_unfinished_bar_never_become_current_fill(self):
+-        for kind in ('old','unfinished'):
+-            with self.subTest(kind=kind),temporary() as root:
+-                f=RepeatFixture(root)
+-                if kind=='old':
+-                    f.plan['steps']=[step('late-mark',14,'mark',input_slot='old')]
+-                    f.plan['input_slots']=[dict(slot('old',9),available_until=at(14))]
+-                    f.repeat('register');result=f.repeat(through=at(14),inputs={'old':f.initial})
+-                    self.assertEqual(result['last_issue']['event']['state'],'blocked')
+-                    self.assertEqual(result['last_issue']['event']['reason'],'calendar_out_of_coverage')
+-                else:
+-                    f.repeat('register');f.repeat(through=at(9))
+-                    def future(data):
+-                        from terminal.domain import instant
+-                        data['chart']['result'][0]['timestamp'][-1]=int(instant('2026-09-10T23:00:00Z').timestamp())
+-                    cid=f.source(10,100,transform=future);result=f.repeat(through=at(10),inputs={'d1':cid})
+-                    self.assertEqual(result['last_issue']['event']['state'],'blocked')
+-                    self.assertEqual(result['recent_steps'][2]['event']['reason'],'not_latest_completed_session')
+-                self.assertEqual(f.current()['metrics']['fill_count'],0)
+-
+-    def test_B3_price_expiry_within_same_session_is_not_unknown_or_zero(self):
+-        from tests_terminal.test_autonomy import setup_policy
+-        def short_policy():
+-            p,m,response=setup_policy();p['price_contracts']['yahoo_chart']['max_age_seconds']=7200
+-            return p,m,response
+-        # Fix the policy before DB initialization/publication, not afterward.
+-        with temporary() as root,patch('tests_terminal.paper_simulation_fixture.setup_policy',side_effect=short_policy):
+-            f=RepeatFixture(root);late='2026-09-10T10:00:00+00:00'
+-            f.plan['input_slots']=[dict(slot('d1',10),available_until=late)]
+-            f.plan['steps']=[dict(step('mark',10,'mark',input_slot='d1'),as_of=late)]
+-            f.repeat('register');cid=f.source(10,100);result=f.repeat(through=late,inputs={'d1':cid})
+-            self.assertEqual(result['last_issue']['event']['reason'],'expired');self.assertIsNone(f.current()['metrics']['total_pnl'])
+-
+-    def test_B3_expired_order_and_stopped_risk_not_round_success(self):
+-        f=self.f;f.plan['declaration']['order_ttl_seconds']=60
+-        f.plan['steps']=[step('buy',9,'order',side='buy',quantity=10),step('fill',10,'fill',input_slot='d1',order_step='buy')]
+-        f.repeat('register');f.repeat(through=at(9));cid=f.source(10,100);result=f.repeat(through=at(10),inputs={'d1':cid})
+-        self.assertEqual(result['state'],'partial');self.assertEqual(result['last_issue']['event']['state'],'expired');self.assertEqual(result['open_orders'],0)
+-        with temporary() as root:
+-            other=RepeatFixture(root);other.plan['steps']=[step('stop',9,'stop'),step('buy',9,'order',side='buy',quantity=1),step('hold',9,'hold')]
+-            other.repeat('register');result=other.repeat(through=at(9))
+-            self.assertEqual(result['last_issue']['event']['reason'],'risk_increase_stopped');self.assertEqual(other.current()['orders'],[])
+-
+-    def test_B3_successful_attempt_does_not_execute_planned_retry(self):
+-        f=self.f;f.plan['input_slots']=[slot('d1',10),slot('d2',11)]
+-        f.plan['steps']=[step('mark',10,'mark',input_slot='d1'),dict(step('retry',11,'mark',input_slot='d2'),attempt=2,retry_of='mark')]
+-        f.repeat('register');cid=f.source(10,100);f.repeat(through=at(10),inputs={'d1':cid})
+-        result=f.repeat(through=at(11)) # Successful prior attempt needs no new input.
+-        self.assertEqual(result['recent_steps'][-1]['event']['state'],'skipped')
+-        self.assertEqual(len(self.rows('paper_simulation_events')),2)
+-
+-    def test_B2_failed_publication_after_durable_event_does_not_advance_progress(self):
+-        f=self.f;f.repeat('register')
+-        from terminal import publication
+-        original=publication.publish_document
+-        def fail(path,table,key,doc):
+-            if doc.get('kind')=='paper_simulation':raise ValueError('synthetic_publication_failure')
+-            return original(path,table,key,doc)
+-        with patch.object(publication,'publish_document',side_effect=fail):
+-            with self.assertRaisesRegex(ValueError,'synthetic_publication_failure'):f.repeat(through=at(9))
+-        self.assertEqual(f.run_summary()['cursor'],0);self.assertEqual(len(self.rows('paper_simulation_events')),1)
+-        result=f.repeat(through=at(9));self.assertEqual(result['cursor'],2);self.assertEqual(len(self.rows('paper_simulation_events')),2)
+-
+-    def test_C1_observed_zero_values_are_distinct_from_missing_and_bounded(self):
+-        f=self.f;f.repeat('register')
+-        observation={'id':'zero','kind':'inspection','started_at':'2026-01-01T00:00:00Z','ended_at':'2026-01-01T00:00:00Z','cost':'0','currency':'KRW','evidence_ref':'synthetic:observed-zero'}
+-        result=f.repeat('intervention',observation=observation)
+-        self.assertEqual(result['interventions']['seconds'],0);self.assertEqual(result['interventions']['cost'],'0.000000')
+-        bad=dict(observation,id='negative',cost='-1')
+-        with self.assertRaisesRegex(ValueError,'intervention_cost'):f.repeat('intervention',observation=bad)
+-
+-    def test_C1_actual_http_pure_query_during_analysis_write_and_cli(self):
+-        import io
+-        from contextlib import redirect_stdout
+-        from fastapi.testclient import TestClient
+-        from terminal import cli
+-        from terminal.auth import Auth
+-        from terminal.web import create_app
+-        f=self.f;f.repeat('register');path=f.root/'repeat.json'
+-        path.write_text(json.dumps({'schema':'pt.paper_repeat.v1','mode':'paper','synthetic':True,'action':'advance','plan_id':f.plan['plan_id'],'through':at(9)}))
+-        with redirect_stdout(io.StringIO()):self.assertEqual(cli.main(['--root',str(f.root),'paper-repeat','--isolated','--input',str(path)]),0)
+-        auth=Auth('synthetic-secret-for-p2a-readonly',users={'viewer':{'active':True,'roles':['viewer']}})
+-        app=create_app(f.r,auth=auth,secure_cookie=False);before=f.r.read_bytes();events=self.rows('paper_simulation_events')
+-        with TestClient(app) as client,closing(sqlite3.connect(f.a)) as db:
+-            client.cookies.set('pt_session',auth.token({'username':'viewer','roles':['viewer'],'source':'local'}));db.execute('BEGIN IMMEDIATE')
+-            with patch('subprocess.Popen',side_effect=AssertionError('query cannot execute')):
+-                result=client.get('/api/performance');self.assertEqual(result.status_code,200)
+-                self.assertTrue(any(x.get('kind')=='paper_repeat' for x in result.json()['items']))
+-                self.assertEqual(client.get('/assets/paper-repeat.js').status_code,200)
+-            db.rollback()
+-        self.assertEqual(before,f.r.read_bytes());self.assertEqual(events,self.rows('paper_simulation_events'))
+-
+-    def test_C1_older_repeat_projection_cannot_replace_progress(self):
+-        from terminal import publication
+-        f=self.f;before=f.repeat('register');after=f.repeat(through=at(9))
+-        publication.publish_document(f.r,'performance',before['id'],before)
+-        self.assertEqual(f.run_summary(),after)
+-        with self.assertRaisesRegex(ValueError,'projection_conflict'):
+-            publication.publish_document(f.r,'performance',after['id'],dict(after,cursor=0))
+-
+-    def test_C2_dependencies_do_not_schedule_or_execute_from_query(self):
+-        import ast
+-        from pathlib import Path
+-        root=Path(__file__).resolve().parents[1]/'terminal'
+-        tree=ast.parse((root/'paper_plan.py').read_text())
+-        names={n.module for n in ast.walk(tree) if isinstance(n,ast.ImportFrom)}
+-        self.assertEqual(names,{'domain','paper_risk'})
+-        for name in ('query.py','web.py'):
+-            self.assertNotIn('paper_runner',(root/name).read_text());self.assertNotIn('repeat_paper',(root/name).read_text())
+-        tree=ast.parse((root/'service.py').read_text());cycle=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='cycle')
+-        self.assertNotIn('repeat_paper',ast.unparse(cycle));self.assertNotIn('paper_runner',ast.unparse(cycle))
+-
+-    def test_A1_recovery_keeps_first_bound_candidate_when_newer_input_exists(self):
+-        f=self.f;f.repeat('register');f.repeat(through=at(9));original=f.source(10,100)
+-        def stop(name):
+-            if name=='after_command_prepare':raise RuntimeError('bound_before_use')
+-        with self.assertRaises(RuntimeError):f.repeat(through=at(10),inputs={'d1':original},checkpoint=stop)
+-        newer=f.source(10,150,'new-after-interruption');self.assertNotEqual(original,newer)
+-        f.repeat(through=at(10))
+-        self.assertEqual(f.current()['orders'][0]['fills'][0]['price'],'100.000000')
+-        self.assertEqual(self.rows('paper_plan_bindings')[0][2],original)
+-
+-    def test_B2_persisted_plan_and_event_hash_tampering_rejected(self):
+-        f=self.f;f.repeat('register');f.repeat(through=at(9))
+-        with closing(sqlite3.connect(f.a)) as db,db:
+-            db.execute("UPDATE paper_simulation_events SET request_hash='tampered' WHERE command_id=?",(paper_plan.command_id(f.plan,'buy'),))
+-        with self.assertRaisesRegex(ValueError,'plan_event_hash_conflict'):f.repeat('reconcile',step_id='buy')
+-        self.assertEqual(f.run_summary()['cursor'],2);self.assertEqual(f.current()['metrics']['fill_count'],0)
+-        with closing(sqlite3.connect(f.a)) as db,db:
+-            changed=copy.deepcopy(f.plan);changed['declaration']['fee_buy']='0';db.execute('UPDATE paper_plans SET plan=?',(json.dumps(changed),))
+-        with self.assertRaisesRegex(ValueError,'plan_integrity'):f.repeat(through=at(10))
+--- a/tests_terminal/test_paper_repeat_ui.mjs
++++ /dev/null
+@@ -1,40 +0,0 @@
+-import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
+-import {performance} from '../terminal/assets/views.js';
+-const folder=process.env.PT_PAPER_REPEAT_FIXTURE;
+-if(!folder)throw Error('Generate a fresh PT_PAPER_REPEAT_FIXTURE first');
+-const f=JSON.parse(fs.readFileSync(path.join(folder,'paper-repeat.json'),'utf8'));
+-const render=p=>performance({items:[p]});
+-test('C1 actual repeat and simulation projections retain independent accounting',()=>{
+- const html=performance({items:[f.full,f.simulation]});
+- for(const text of ['합성 반복 실행','실제 예약 운용 아님','계획 처리 완료','최근 정상 회차: D3','모의 주문·잔고 평가','1,817','2,033','1.65%'])assert.ok(html.includes(text),text);
+- assert.equal(f.simulation.metrics.total_pnl,'33.000000');assert.equal(f.full.open_orders,0);
+-});
+-test('C1 partial command processing is not terminal order completion',()=>{
+- const html=render(f.partial);assert.equal(f.partial.open_orders,1);assert.match(html,/아직 남은 모의 주문/);assert.match(html,/정상 완료로 기록된 회차가 아직 없어/);
+- assert.ok(!html.includes('계획 처리 완료'));
+-});
+-test('C1 waiting and price limit retain different explanations and last normal time',()=>{
+- assert.match(render(f.waiting),/가격 입력 대기/);assert.match(render(f.blocked),/시세 공급자 호출 제한으로 대기 중/);
+- assert.equal(f.waiting.current_cycle,'D1');assert.match(render(f.waiting),/D1 \/ 2 \/ 9/);
+- assert.equal(f.blocked.last_normal_cycle.cycle_id,'D2');assert.equal(f.blocked.last_issue.event.reason,'provider_rate_limited');
+- assert.match(render(f.blocked),/이후 정상 명령으로 지우지 않아/);
+-});
+-test('C1 recorded zero interventions is not zero observed management cost',()=>{
+- const html=render(f.full);assert.match(html,/<dt>기록된 개입<\/dt><dd>0건<\/dd>/);
+- assert.match(html,/<dt>관측된 개입 시간<\/dt><dd>미관측<\/dd>/);assert.match(html,/<dt>관측된 개입 비용<\/dt><dd>미관측<\/dd>/);
+- assert.match(html,/가상 실행 범위/);assert.match(html,/실제 마지막 상태 관측/);
+-});
+-test('B2/C1 interrupted and recovered observations are distinct and readonly',()=>{
+- assert.match(render(f.interrupted),/중단 · 복구 확인 필요/);assert.equal(f.recovered.recovery_attempts,1);
+- assert.match(render(f.recovered),/<dt>실행 요청 \/ 복구 시도<\/dt><dd>2 \/ 1<\/dd>/);
+- assert.doesNotMatch(render(f.full),/<form|<button|onclick=/);
+- const evil=structuredClone(f.full);evil.plan_id='<script>bad()</script>';assert.ok(!render(evil).includes('<script>bad()'));
+-});
+-test('C2 export actual renderer HTML with existing tokens for operator geometry',()=>{
+- const css=fs.readFileSync(new URL('../terminal/assets/tokens.css',import.meta.url),'utf8');
+- for(const name of ['full','partial','waiting','blocked','interrupted','recovered']){
+-  const html=performance({items:name==='full'?[f.full,f.simulation]:[f[name]]});
+-  fs.writeFileSync(path.join(folder,name+'.html'),'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P2-A 합성 검사</title><style>'+css+'</style><body><main id="screen">'+html+'</main></body></html>');
+- }
+- assert.equal(fs.readdirSync(folder).filter(x=>x.endsWith('.html')).length,6);
+-});

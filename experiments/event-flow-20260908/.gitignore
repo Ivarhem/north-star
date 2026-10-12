@@ -1,0 +1,4 @@
+app/.test-*/
+app/qa/chrome-profile/
+app/data/.import.lock
+app/data/*.tmp

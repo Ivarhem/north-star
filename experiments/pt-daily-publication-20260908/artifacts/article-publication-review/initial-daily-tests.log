@@ -1,0 +1,75 @@
+test_article_correction_preserves_original_version (test_daily_publication.DailyPublicationTests.test_article_correction_preserves_original_version) ... ok
+test_contract_or_calendar_change_invalidates_relevant_cached_decision (test_daily_publication.DailyPublicationTests.test_contract_or_calendar_change_invalidates_relevant_cached_decision) ... FAIL
+test_daily_bar_date_precision_is_valid_for_daily_use (test_daily_publication.DailyPublicationTests.test_daily_bar_date_precision_is_valid_for_daily_use) ... ok
+test_daily_bar_does_not_become_realtime_quote (test_daily_publication.DailyPublicationTests.test_daily_bar_does_not_become_realtime_quote) ... ok
+test_fixed_input_decisions_auth_and_phase1_state_contracts_are_preserved (test_daily_publication.DailyPublicationTests.test_fixed_input_decisions_auth_and_phase1_state_contracts_are_preserved) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+test_future_or_conflicting_source_time_is_not_repaired_silently (test_daily_publication.DailyPublicationTests.test_future_or_conflicting_source_time_is_not_repaired_silently) ... ok
+test_interrupted_publication_is_atomic_and_retry_is_idempotent (test_daily_publication.DailyPublicationTests.test_interrupted_publication_is_atomic_and_retry_is_idempotent) ... ok
+test_intraday_source_time_is_required (test_daily_publication.DailyPublicationTests.test_intraday_source_time_is_required) ... ok
+test_missing_calendar_or_market_stays_unknown (test_daily_publication.DailyPublicationTests.test_missing_calendar_or_market_stays_unknown) ... ok
+test_new_collection_does_not_refresh_old_source (test_daily_publication.DailyPublicationTests.test_new_collection_does_not_refresh_old_source) ... ok
+test_normal_zero_recommendations_differs_from_failure_empty_array (test_daily_publication.DailyPublicationTests.test_normal_zero_recommendations_differs_from_failure_empty_array) ... ok
+test_old_article_remains_background_evidence (test_daily_publication.DailyPublicationTests.test_old_article_remains_background_evidence) ... ok
+test_optional_label_does_not_override_actual_required_dependency (test_daily_publication.DailyPublicationTests.test_optional_label_does_not_override_actual_required_dependency) ... ok
+test_overlapping_attempts_preserve_writer_ownership_and_newer_valid_result (test_daily_publication.DailyPublicationTests.test_overlapping_attempts_preserve_writer_ownership_and_newer_valid_result) ... ok
+test_partial_scopes_keep_their_actual_generation_and_source_time (test_daily_publication.DailyPublicationTests.test_partial_scopes_keep_their_actual_generation_and_source_time) ... /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10bb68d60>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10bb3c130>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_post_publication_research_failure_preserves_published_result (test_daily_publication.DailyPublicationTests.test_post_publication_research_failure_preserves_published_result) ... ok
+test_proven_optional_research_no_longer_delays_core_publication (test_daily_publication.DailyPublicationTests.test_proven_optional_research_no_longer_delays_core_publication) ... ok
+test_required_gate_failure_preserves_previous_valid_generation (test_daily_publication.DailyPublicationTests.test_required_gate_failure_preserves_previous_valid_generation) ... ok
+test_resource_measurement_and_natural_run_claims_are_evidence_scoped (test_daily_publication.DailyPublicationTests.test_resource_measurement_and_natural_run_claims_are_evidence_scoped) ... ok
+test_session_close_handles_dst_and_short_session_metadata (test_daily_publication.DailyPublicationTests.test_session_close_handles_dst_and_short_session_metadata) ... ok
+test_unchanged_content_new_session_rechecks_freshness (test_daily_publication.DailyPublicationTests.test_unchanged_content_new_session_rechecks_freshness) ... ok
+test_unchanged_input_reuses_analysis (test_daily_publication.DailyPublicationTests.test_unchanged_input_reuses_analysis) ... ok
+test_us_session_is_not_korean_local_date (test_daily_publication.DailyPublicationTests.test_us_session_is_not_korean_local_date) ... ok
+test_weekend_and_synthetic_holiday_follow_explicit_calendar (test_daily_publication.DailyPublicationTests.test_weekend_and_synthetic_holiday_follow_explicit_calendar) ... FAIL
+test_calendar_coverage_timezone_and_session_conflicts_fail_closed (test_daily_publication_edges.EdgeTests.test_calendar_coverage_timezone_and_session_conflicts_fail_closed) ... ok
+test_current_policy_recheck_never_rewrites_stored_details (test_daily_publication_edges.EdgeTests.test_current_policy_recheck_never_rewrites_stored_details) ... ok
+test_empty_without_success_contract_and_failed_guard_never_zero (test_daily_publication_edges.EdgeTests.test_empty_without_success_contract_and_failed_guard_never_zero) ... ok
+test_other_scope_change_preserves_recommendation_publication_time (test_daily_publication_edges.EdgeTests.test_other_scope_change_preserves_recommendation_publication_time) ... ok
+test_provider_collection_and_wrapper_recheck_do_not_reanalyze (test_daily_publication_edges.EdgeTests.test_provider_collection_and_wrapper_recheck_do_not_reanalyze) ... ok
+test_unverified_eligible_record_does_not_escape_through_gainer_packet (test_daily_publication_edges.EdgeTests.test_unverified_eligible_record_does_not_escape_through_gainer_packet) ... ok
+
+======================================================================
+FAIL: test_contract_or_calendar_change_invalidates_relevant_cached_decision (test_daily_publication.DailyPublicationTests.test_contract_or_calendar_change_invalidates_relevant_cached_decision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_daily_publication.py", line 168, in test_contract_or_calendar_change_invalidates_relevant_cached_decision
+    self.assertEqual(self.view(snapshot_id=initial['id'])['snapshot']['records'],initial['records'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'ac[38 chars]', 'analysis_completed_at': '2026-09-08T12:00:[20690 chars]000}] != [{'ac[38 chars]', 'action': 'watch', 'analysis_completed_at':[20690 chars]ue}}]
+
+First differing element 0:
+{'acc[37 chars]', 'analysis_completed_at': '2026-09-08T12:00:[4598 chars]rue}}
+{'acc[37 chars]', 'action': 'watch', 'analysis_completed_at':[6680 chars]None}
+
+Diff is 55062 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_weekend_and_synthetic_holiday_follow_explicit_calendar (test_daily_publication.DailyPublicationTests.test_weekend_and_synthetic_holiday_follow_explicit_calendar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests/test_daily_publication.py", line 65, in test_weekend_and_synthetic_holiday_follow_explicit_calendar
+    self.assertEqual(e.temporal_policy(), {})  # No test calendar installed.
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'contracts': {'article': {'version': 'dai[101 chars]00}}} != {}
++ {}
+- {'contracts': {'article': {'max_age_seconds': 86400,
+-                            'source_ref': 'docs/article_publication_policy.md',
+-                            'version': 'daily-news-editorial-24h-v1'}}}
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.974s
+
+FAILED (failures=2)

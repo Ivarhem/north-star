@@ -1,0 +1,428 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,7 +1,6 @@
+ # Paper Trader Guide
+ 
+ ## Product requirements first
+-- CR014 current: follow docs/kis-research-levels.md and GOAL_BRIEF.md. Only explicit KIS adjusted policy plus exact same-response verification can calculate research levels; corporate-action coverage stays unknown. Route research_price_plan→immutable analysis_store binding→components.priceSummary; tests test_kis_research_levels and fresh build_kis_research_fixture/test_kis_research_ui. Keep original-price hold, Yahoo rules, first binding, no selection/order use and operator-only activation. Historical CR012 unconditional KIS hold is superseded only by this narrow versioned comparison contract.
+ - CR013 review-01 is current: UR01 alphanumeric KR authority, UR02 explicit master risk flags, UR03 sticky provider stop before claim and genuine attempt cursor, UR04 bounded registry/run official-name mapping with independent analysis recheck. See docs/universe-restoration.md#review-01. Preserve unknown/zero, source/session, policy version+active hash, no quote/order authority expansion. Use supplied operator samples only, never probe actual APIs/cache. Existing140 candidate and126 deployed baseline are separate diff bases.
+ 
+ - Current owner scope is CR013 / PT-002·003·008·010: restore official registry discovery and bounded dynamic screening, per GOAL_BRIEF.md. The old fixed12 restriction is superseded only for explicit validated universe mode. Read docs/universe-restoration.md; preserve prior PRD evidence and every independent qualification/time/429/readonly/cache/order boundary. New operations/credentials/network access is not authorized to Native.
+--- a/README.md
++++ b/README.md
+@@ -1,7 +1,3 @@
+-# CR014 — 검증된 동일응답 수정종가 연구 목표·손절
+-
+-현재 좁은 작업은 [KIS 연구가격 계약·정책 delta·격리 명령](docs/kis-research-levels.md)이다. 기본 원주가 정책은 그대로이며 동일 응답의 검증된 수정종가에만20종가/2R 연구계획을 별도 버전으로 계산한다. 기업행사 전체 반영은 여전히 미확인이고 선정·주문·실적에 사용하지 않는다. 로컬 합성 검증과 실제 운영 숫자 게시를 구분한다. 이전 증거는 아래에 보존한다.
+-
+ # CR013 calendar correction — 명시된 휴장 세션 보완
+ 
+ 현재 좁은 후속은 [닫힌 세션 계약과 실행 명령](docs/calendar-corrections.md)이다. XKRX 두 휴장일의 검토 근거를 정책 예외와 생성 증거로 보존한다. `python -B -m unittest tests_terminal.test_calendar_corrections -v`는 합성100봉으로 엄격한 누락 검사를 검증한다. 실제 시세/운영/Chrome은 호출하지 않는다. 새 정책 버전·조회DB set-policy는 operator 인계 절차이며 제품 기본 정책을 자동 변경하지 않는다.
+--- a/docs/PRD.md
++++ b/docs/PRD.md
+@@ -1,8 +1,6 @@
+ # paper-trader 투자 에이전트 PRD
+ 
+ 버전: 0.1 / 기준일: 2026-09-09 / 제품 책임자: 사용자 / 실행 책임자: 동일 Native Goal
+-
+-CR014 / 2026-09-16 / PT-002·003·007·010: operator 관측 KR20/US47 추천의 모든 목표/손절은 원주가·기업행사 미확인으로 unavailable이었다. [동일응답 수정종가 연구계약](kis-research-levels.md)은 명시 kis_adjusted_close 정책과 기존 KIS provenance 검증에 한해서 새 버전 연구계획을 허용한다. 기존20완료종가/2R·최초기록 이후 경계·원주가 보류·Yahoo·과거 계획·선정/주문 비사용은 보존한다. 수용은 KR/US 실제 생산경로 합성 통합·숫자/한계 renderer·100봉의 마지막20·원주가 캐시/위조 거절·불변 저장·readonly/auth다. 기본정책과 운영은 미변경; 실제 수정주가 회차/숫자 게시/Chrome/수익성은 로컬 완료와 별개다. 모듈 변경은 research_price_plan과 components, 기존 parser/자격/회계는 유지한다.
+ 
+ CR013 calendar correction / 2026-09-15 / PT-002·003·008·010: 100일봉 수집에서 드러난 XKRX 06-03·07-17 휴장 누락을 [닫힌 세션 예외](calendar-corrections.md)로 보완한다. 수용 기준은 검토한 날짜만 요청기간 선정 전에 제거, 패키지 원본/보정 근거/hash 분리, 저장·캐시의 정확한 정책 identity, 다른 누락 거절, 빈 선언의 기존 동작 및 과거 기록 불변이다. 기존 review-01 146파일과 operator Python39/Node7/config37 증거는 보존한다. 새 합성 검사는 실제 provider 성공·전체 발굴 복구·배포·투자 수익 입증이 아니다. 운영 선택 정책을 제품 기본 정책으로 바꾸지 않는다.
+ 
+--- a/docs/kis-research-levels.md
++++ /dev/null
+@@ -1,38 +0,0 @@
+-# CR014 — 동일 응답의 수정종가 연구 비교
+-
+-2026-09-16 / PT-002·003·007·010. 이전의 모든 KIS 연구가격 보류를 **정책이 명시한 수정주가 + 동일 응답의 독립 검증**에 한해서 대체한다. 원주가와 불명확한 근거는 계속 미산정이며 과거 후보/계획을 수정하지 않는다.
+-
+-## 근거와 좁은 의미
+-
+-Operator가 확인한 [KIS 국내 공식 예제](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/domestic_stock/inquire_daily_itemchartprice/inquire_daily_itemchartprice.py)의 `FID_ORG_ADJ_PRC=0`, [해외 공식 검사 예제](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/overseas_stock/dailyprice/chk_dailyprice.py)의 `MODP=1`은 수정주가 요청 방식이다. 이것만으로 기업행사 전체 반영·배당·조정 알고리즘·지연 또는 최근 종가와 거래가능 가격의 일치를 입증하지 않는다. Native는 공식 API를 호출하지 않았으며 제공된 operator 계약을 구현했다.
+-
+-`research-close-low20-2r-kis-adjusted-v1` 계획은 `kis-provider-adjusted-same-response-v1` 비교 계약을 포함한다. 기존 `research-close-low20-2r-v1`의 식/정밀도는 같다: 최근20완료 종가의 P=마지막, S=최소, R=P−S>0, T=P+2R, six_decimals_half_up. 새로운 계획 버전은 비교 허용 근거가 달라졌음을 나타내며 Yahoo 및 원주가 계획 버전은 바꾸지 않는다. 선정/위험/주문/체결/자동성과는 이 필드를 읽지 않는다.
+-
+-원본 `corporate_action_comparability=unknown`은 그대로다. raw flag00/0/N 또는 사건 목록 없음으로 안전을 추론하지 않는다. 비교 계약은 오직 하나의 검증된 공급자 응답 안에서 수정종가를 비교한다는 뜻이다. 원시 응답을 Yahoo처럼 변환하거나 다른 응답/시점의 봉을 합치지 않는다.
+-
+-## 생산·검증·저장 경계
+-
+-기존 KIS acquisition/parser→producer→독립 qualification→analysis 흐름은 유지한다. 연구계획도 `kis_prices.verify_source`로 원래 request/body/hash/정규화/종목·시장·동적registry·요청모드·완료 세션을 재검증한다. 정책과 source가 모두 kis_adjusted_close이어야 하며 원시 `comparison_incompatible`는 거절한다. 변경된 본문/모드·혼합가격·누락/미래 세션·20개 미만·P=S·표시반올림 관계 붕괴는 숫자로 보정하지 않는다.100봉은 정규화된 동일 응답의 마지막20봉만 사용한다.
+-
+-계획의 comparison에는 버전, provider_adjusted_same_response, 정규화 버전, 원래 요청 hash·모드, 원본문 sha256·응답 hash, source/raw hash,20봉 window hash와 한계를 저장한다. 기존 JSON 안에 저장하므로 DDL은 없다. 최초 generated_at와 future_evaluation.not_before_at 바인딩은 그대로다. 가격 기준일 뒤이면서 최초 기록시각보다 **엄격히 늦게** 마감한20세션만 향후 관찰 대상이며 평가엔진은 이번에 구현하지 않는다.
+-
+-이전 version:record_id 바인딩/세대는 불변이다. 새로운 버전의 계획은 별도 키로 추가할 수 있지만 이전 unavailable 계획을 계산값으로 다시 쓰지 않는다. 새 정책 활성화 이후 신규 source/basis에 연결해 계산하며 과거 출처를 재표기하지 않는다. 기존 캐시는 kis_prices 재검증의 정책 basis/원래 요청 일치가 필요하므로 원주가 캐시를 수정주가로 재사용하지 못한다.
+-
+-## 운영 선택은 별도
+-
+-기본 정책·예제 원주가를 자동 변경하지 않는다. 제안하는 운영 delta는 정확히 다음2필드다(실제 기존 파일은 Native가 열거나 수정하지 않음):
+-
+-```json
+-[
+-  {"op":"replace","path":"/version","value":"operator-terminal-universe-20260916-adjusted-research-v1"},
+-  {"op":"replace","path":"/price_contracts/kis_daily/price_basis","value":"kis_adjusted_close"}
+-]
+-```
+-
+-별도 비교 활성화 boolean은 필요하지 않다. 명시된 basis와 새계획 version이 계약이다. Operator는 기존운영 버전/identity(20260915-v2 / 24d72fb99739f8acab886d2035676c312d60b326e4e4c560b87d82c4015ddff1)를 먼저 대조하고 이2필드 외 뉴스·달력예외·risk·예산/시세전용권한을 보존한다. 선택한 새 파일과 readDB의 `set-policy`를 같은 버전/hash로 활성화한다. 새 job·provider·예약은 없다. 롤백은 이전 소스와 이전 운영정책/set-policy를 함께 되돌리고 과거/새 계획 및 DB를 삭제하지 않는다.
+-
+-## 표시·검증·한계
+-
+-현재 카드/목록/상세와 1/2/3폭을 유지한다. 분석가격·기준일·연구 목표/손절·통화를 표시하고 KIS 수정종가 기준을 설명한다. 상세는 전체 기업행사 미확인·배당/조정/지연/체결가격 한계를 설명한다. 미산정 항목도 라벨·원인을 유지한다. 기업가치 예측이나 주문가격, 수익성 입증으로 표현하지 않는다.
+-
+-제품 root: `python -B -m unittest tests_terminal.test_kis_research_levels.KISResearchLevels -v`. 새 fixture: `python -B -m tests_terminal.build_kis_research_fixture ../artifacts/<새격리폴더>`; 이어 `PT_KIS_RESEARCH_FIXTURE=../artifacts/<새격리폴더> node --test tests_terminal/test_kis_research_ui.mjs`. 관련 CR010/원주가 검사와 정확결과는 최종 OPERATOR/validation-results에 있다. Node actual renderer는 실Chrome 시각수용이 아니다. 실제 수정주가 응답·배포·숫자 게시·성과 확인은 operator 미완료 항목이다.
+--- a/docs/research-price-plan.md
++++ b/docs/research-price-plan.md
+@@ -43,6 +43,3 @@
+ `auto_performance.verified_points`와 `paper_store`의 완료시각·원본/정정·중복보존을 재사용할 수 있지만 현재 첫 후속관측은 연구계획20세션 평가가 아니다. 후속 단계는 첫 plan/publication을 고정하고20완료종가 수집순서독립/부족·미성숙/정정·기업행사·목표/손절/미충족을 검사해야 한다. 이후 P1 모의체결·비용·현금/포지션 결과를 별도 원장 의미로 연결한다. 실제 계좌 수익과 구분한다. 새 평가엔진·예약은 이번에 만들지 않았다.
+ 
+ [검사](../tests_terminal/test_research_price_plan.py) · [actual renderer 검사](../tests_terminal/test_research_plan_ui.mjs) · [binding-01 고정 인계](../../artifacts/recommendation-alignment-20260910-01/review/binding-01/OPERATOR.md). Chrome/운영429해제·실추천·배포·투자성과는 operator 별도 확인이며 합성 성공으로 대체하지 않는다.
+-# CR014 보완 / 2026-09-16
+-
+-아래 CR010 산식/불변 최초기록 계약은 유지한다. [KIS 동일응답 수정종가 계약](kis-research-levels.md)에 한해 `research-close-low20-2r-kis-adjusted-v1`을 별도 바인딩한다. 원주가 미산정·기업행사 coverage unknown·기존 Yahoo 규칙·선정/주문 비사용은 그대로다. 공식 요청모드는 수정주가 요청이라는 의미만 확인하며 배당/전체기업행사/체결가능가격을 보증하지 않는다. 과거 버전의 unavailable 계획/세대는 변경하지 않는다.
+--- a/docs/task-specs/2026-09-16-kis-research-levels.md
++++ /dev/null
+@@ -1,9 +0,0 @@
+-# CR014 / PT-002·003·007·010
+-
+-Goal: restore research-only P/S/T for explicit KIS adjusted close policy, from one independently verified response. Preserve original-price hold, unknown corporate-action coverage, original CR010 formula, six-decimal rounding, first binding and all source/selection/order/readonly boundaries.
+-
+-Implementation: research_price_plan owns a versioned same-response comparison contract and invokes existing kis_prices verification. UI only explains that basis/limitation. No parser, default policy, acquisition job or trading logic change. Exact proposed operator delta: a new top-level version and price_contracts.kis_daily.price_basis=kis_adjusted_close; activate matching readDB policy explicitly.
+-
+-Acceptance: synthetic KR/US collect→qualification→analysis→store→publish→query→actual renderer; P125/S100/T175; latest20 of100; original/forged/mixed/body/session/rounding/incompatible failures; immutable old plans and replay; same-input decisions unchanged; authenticated GET no writes/calculation. Existing binding/Yahoo tests reused only where relevant. No Chrome or external request.
+-
+-Rollback: freeze source-only manifest/archive and exact149 forward/reverse roundtrip. Operator owns Ubuntu QA, separate new policy activation, deployment and bounded quote-only observation. Retain old plan versions/generations and DBs; never rewrite history. Local success is not observed numeric production levels or profitability.
+--- a/terminal/assets/components.js
++++ b/terminal/assets/components.js
+@@ -24,7 +24,7 @@
+ export const safeLink = url => {try {const u=new URL(url); return ['https:','http:'].includes(u.protocol)?`<a href="${escape(u.href)}" target="_blank" rel="noopener noreferrer">원문 열기</a>`:'원문 주소 미제공';}catch{return '원문 주소 미제공';}};
+ const priceValue = value => typeof value==='number'&&Number.isFinite(value)&&value>0 ? (value<0.000001?String(value):number(value)) : '미확인';
+ const priceAmount = (value,currency,unit='') => `<span class="price-value">${escape(priceValue(value))}</span> <span class="price-unit">${escape(currency||'통화 미확인')}${unit==='price_per_share'?' / 주':''}</span>`;
+-Object.assign(reasons,{strategy_price_levels_undefined:'산출 근거 미설정',research_price_basis_unverified:'연구 가격 기준 미확인',research_history_insufficient:'완료 종가 20거래일 미만',research_calendar_history_insufficient:'20거래일 달력 근거 부족',research_expected_session_missing:'기대 거래일 종가 누락',research_session_missing:'거래일 근거 누락',research_duplicate_or_reversed_days:'중복 또는 역순 거래일',research_session_incomplete_or_future:'미완성 또는 미래 거래일 포함',research_price_basis_conflict:'종가의 통화·가격 기준 불일치',research_adjusted_response_unverified:'동일 응답의 수정종가 근거 미확인',research_corporate_action_unverified:'기업행위·종가 비교 가능 여부 미확인',research_corporate_action_incomparable:'기업행사로 종가 비교 보류',research_zero_risk_distance:'종가 저점과 분석가격이 같아 미산정',research_rounding_relation_invalid:'표시 정밀도에서 가격 관계가 성립하지 않아 미산정',research_collection_after_analysis:'분석 이후 수집한 가격',research_input_malformed:'연구 가격 입력 형식 미확인',research_precision_unknown:'가격 원본 정밀도 미확인',daily_close_source_required:'완료 일봉 원본 필요',research_history_limit:'연구 가격 입력 범위 초과',future_analysis:'분석 기준시각 모순'});
++Object.assign(reasons,{strategy_price_levels_undefined:'산출 근거 미설정',research_price_basis_unverified:'연구 가격 기준 미확인',research_history_insufficient:'완료 종가 20거래일 미만',research_calendar_history_insufficient:'20거래일 달력 근거 부족',research_expected_session_missing:'기대 거래일 종가 누락',research_session_missing:'거래일 근거 누락',research_duplicate_or_reversed_days:'중복 또는 역순 거래일',research_session_incomplete_or_future:'미완성 또는 미래 거래일 포함',research_price_basis_conflict:'종가의 통화·가격 기준 불일치',research_corporate_action_unverified:'기업행위·종가 비교 가능 여부 미확인',research_corporate_action_incomparable:'기업행사로 종가 비교 보류',research_zero_risk_distance:'종가 저점과 분석가격이 같아 미산정',research_rounding_relation_invalid:'표시 정밀도에서 가격 관계가 성립하지 않아 미산정',research_collection_after_analysis:'분석 이후 수집한 가격',research_input_malformed:'연구 가격 입력 형식 미확인',research_precision_unknown:'가격 원본 정밀도 미확인',daily_close_source_required:'완료 일봉 원본 필요',research_history_limit:'연구 가격 입력 범위 초과',future_analysis:'분석 기준시각 모순'});
+ function researchDetails(plan){
+   if(!plan)return '';
+   const future=plan.future_evaluation;
+@@ -32,7 +32,7 @@
+   const observation=bound
+     ? '가격 기준 거래일보다 뒤이며, 최초 기록 시각보다 엄격히 나중에 마감되는 거래일만 처음 20개 관찰해. 최초 기록 시각과 같은 시각에 마감된 거래일도 제외해.'
+     : '이 과거 계획에는 최초 기록 이후의 관찰 시작 경계가 미기록되어 있어. 기존 가격은 보존하지만 당시 이미 끝난 거래일을 사전 성과로 소급 평가할 수 없어.';
+-  return `<details><summary>연구 시나리오 계산 근거와 이후 관찰 기준</summary><p>20일과 손익비 2:1은 초기 연구 정책 선택값이야. 최적성·수익성이 검증된 값이 아니고 기업가치 목표·상승 예측·실주문 가격도 아니야.</p><dl>${plan.comparison?.version==='kis-provider-adjusted-same-response-v1'?'<dt>비교 기준</dt><dd>KIS 동일 응답의 수정종가 · 기업행사 전체 반영 여부는 미확인</dd><dt>비교 한계</dt><dd>배당 처리·조정 방식과 지연·현재 거래 가능한 가격과의 일치는 확인되지 않았어.</dd>':''}<dt>입력 거래일</dt><dd>${escape(plan.input_trading_day_start||'미확인')} ~ ${escape(plan.input_trading_day_end||'미확인')} · ${escape(plan.input_count??'미확인')}개</dd><dt>계산</dt><dd>S = 최근20완료 종가 최솟값, R = P − S, T = P + 2R</dd><dt>원래 P / S / R / T</dt><dd>${escape(plan.exact?['P','S','R','T'].map(k=>plan.exact[k]).join(' / '):'미산정')}</dd><dt>처음 기록 시각</dt><dd>${escape(plan.generated_at||'미기록')}</dd><dt>관찰 시작 하한</dt><dd>${escape(bound?future.not_before_at:'미기록')}</dd><dt>연구 정책</dt><dd>${escape(plan.version)}</dd><dt>가격 계약</dt><dd>${escape(plan.price_contract_version||'미확인')}</dd><dt>입력 스냅숏 해시</dt><dd class="mono">${escape(plan.input_snapshot_hash||'미확인')}</dd><dt>거래일 근거</dt><dd>${escape(plan.calendar_source_ref||'미확인')} · ${escape(plan.calendar_version||'미확인')}</dd></dl><p>${observation} 완료 종가가 목표 이상 또는 손절 이하인지 비교하는 기준이며, 수집 시각을 마감 시각으로 대신하지 않아. 장중 도달·체결 손익과 달라. 이후 결과 비교 기능은 아직 구현되지 않았어.</p></details>`;
++  return `<details><summary>연구 시나리오 계산 근거와 이후 관찰 기준</summary><p>20일과 손익비 2:1은 초기 연구 정책 선택값이야. 최적성·수익성이 검증된 값이 아니고 기업가치 목표·상승 예측·실주문 가격도 아니야.</p><dl><dt>입력 거래일</dt><dd>${escape(plan.input_trading_day_start||'미확인')} ~ ${escape(plan.input_trading_day_end||'미확인')} · ${escape(plan.input_count??'미확인')}개</dd><dt>계산</dt><dd>S = 최근20완료 종가 최솟값, R = P − S, T = P + 2R</dd><dt>원래 P / S / R / T</dt><dd>${escape(plan.exact?['P','S','R','T'].map(k=>plan.exact[k]).join(' / '):'미산정')}</dd><dt>처음 기록 시각</dt><dd>${escape(plan.generated_at||'미기록')}</dd><dt>관찰 시작 하한</dt><dd>${escape(bound?future.not_before_at:'미기록')}</dd><dt>연구 정책</dt><dd>${escape(plan.version)}</dd><dt>가격 계약</dt><dd>${escape(plan.price_contract_version||'미확인')}</dd><dt>입력 스냅숏 해시</dt><dd class="mono">${escape(plan.input_snapshot_hash||'미확인')}</dd><dt>거래일 근거</dt><dd>${escape(plan.calendar_source_ref||'미확인')} · ${escape(plan.calendar_version||'미확인')}</dd></dl><p>${observation} 완료 종가가 목표 이상 또는 손절 이하인지 비교하는 기준이며, 수집 시각을 마감 시각으로 대신하지 않아. 장중 도달·체결 손익과 달라. 이후 결과 비교 기능은 아직 구현되지 않았어.</p></details>`;
+ }
+ export function priceSummary(record, detailed=false) {
+   if(record.scope!=='recommendations')return '';
+@@ -42,7 +42,7 @@
+   const reference=day?`${day} 거래일`:p?.precision==='timestamp'?time(p.provider_at):'기준일 미확인';
+   const amount=observed?priceAmount(p.analysis_price,p.currency,p.unit):'미확인';
+   const unavailable=p?reason(p.levels_reason):'당시 산출 기록 없음',planned=p?.levels_state==='calculated';
+-  const fields=`<div class="price-reference"><p class="subtle">${escape(p?.name||'종목명 미제공')} · ${escape(record.symbol||'종목코드 미확인')}</p><dl class="price-fields"><div class="price-cell"><dt>분석가격</dt><dd>${amount}</dd></div><div class="price-cell"><dt>가격 기준일</dt><dd>${escape(reference)}</dd></div><div class="price-cell"><dt>연구 목표가</dt><dd>${planned?priceAmount(p.target_price,p.currency):escape(unavailable)}</dd></div><div class="price-cell"><dt>연구 손절가</dt><dd>${planned?priceAmount(p.stop_price,p.currency):escape(unavailable)}</dd></div></dl>${p?.price_basis==='kis_adjusted_close'?'<p class="subtle">KIS 수정종가 기준</p>':''}${planned?'<p class="subtle research-plan-label">20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오</p>':''}</div>`;
++  const fields=`<div class="price-reference"><p class="subtle">${escape(p?.name||'종목명 미제공')} · ${escape(record.symbol||'종목코드 미확인')}</p><dl class="price-fields"><div class="price-cell"><dt>분석가격</dt><dd>${amount}</dd></div><div class="price-cell"><dt>가격 기준일</dt><dd>${escape(reference)}</dd></div><div class="price-cell"><dt>연구 목표가</dt><dd>${planned?priceAmount(p.target_price,p.currency):escape(unavailable)}</dd></div><div class="price-cell"><dt>연구 손절가</dt><dd>${planned?priceAmount(p.stop_price,p.currency):escape(unavailable)}</dd></div></dl>${planned?'<p class="subtle research-plan-label">20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오</p>':''}</div>`;
+   if(!detailed)return fields;
+   return `<section class="panel"><h2>분석에 사용한 가격</h2>${fields}<p>분석 당시의 관측 가격이야. 현재 시세나 실제 체결가격이 아니야. 연구 목표·손절은 추천 선정이나 주문에 사용하지 않아.</p><p>분석 완료 ${escape(time(p?.analysis_completed_at||record.analysis_completed_at))}</p>${researchDetails(record.research_price_plan)}${p?`<details><summary>가격 출처·정밀도·산출 기록</summary><dl><dt>가격 출처</dt><dd>${escape(p.source_ref||'미확인')} ${safeLink(p.source_ref)}</dd><dt>원래 가격 값</dt><dd>${escape(p.analysis_price??'미확인')}</dd><dt>가격 정밀도</dt><dd>${escape({date:'날짜',timestamp:'시각'}[p.precision]||'미확인')}</dd><dt>공급자 원래 시각</dt><dd>${escape(p.provider_at||'미제공')}</dd><dt>일봉 마감 시각</dt><dd>${escape(p.session_close_at||'미제공')}</dd><dt>수집 시각</dt><dd>${escape(p.collected_at||'미확인')}</dd><dt>정확한 분석 완료 시각</dt><dd>${escape(p.analysis_completed_at||'미확인')}</dd><dt>가격 기준</dt><dd>${escape(p.price_basis||'조정 여부 미확인')}</dd><dt>분석 규칙</dt><dd>${escape(p.strategy_version||'미확인')}</dd><dt>원본 해시</dt><dd class="mono">${escape(p.raw_hash||'미확인')}</dd></dl></details>`:''}</section>`;
+ }
+--- a/terminal/research_price_plan.py
++++ b/terminal/research_price_plan.py
+@@ -12,10 +12,6 @@
+         'observation_sessions':20,'observation_basis':'completed_close',
+         'target_comparison':'>=','stop_comparison':'<=',
+         'rounding':'six_decimals_half_up','purpose':'research_not_execution'}
+-KIS_VERSION = 'research-close-low20-2r-kis-adjusted-v1'
+-KIS_COMPARISON = 'kis-provider-adjusted-same-response-v1'
+-KIS_LIMITATION = ('Provider-adjusted closes from one verified response only. Corporate-action coverage, '
+-                  'dividend treatment, adjustment algorithm/delay and tradable-price equivalence remain unknown.')
+ 
+ 
+ def build(record, policy, as_of):
+@@ -35,9 +31,6 @@
+         prices=[s for s in record['sources'] if s.get('kind') in ('daily_bar','intraday_price')]
+         if len(prices)!=1 or prices[0]['kind']!='daily_bar':return unavailable('daily_close_source_required')
+         s=prices[0];raw=s['raw'];contract=policy.get('price_contracts',{}).get(s.get('provider'),{})
+-        if s.get('provider')=='kis_daily' and s.get('price_basis')=='kis_adjusted_close':
+-            rule=dict(RULE,version=KIS_VERSION,comparison_contract=KIS_COMPARISON)
+-            result.update(version=KIS_VERSION,policy=rule,policy_hash=identity(rule))
+         result.update(source_id=s['source_id'],raw_hash=s.get('raw_hash'),source_ref=s['source_ref'],
+             provider=s.get('provider'),symbol=s.get('symbol'),market=s.get('market'),exchange=s.get('exchange'),
+             timezone=s.get('timezone'),currency=s.get('currency'),unit=s.get('unit'),price_basis=s.get('price_basis'),
+@@ -85,35 +78,16 @@
+             return unavailable('research_duplicate_or_reversed_days')
+         if days[-20:]!=result['expected_trading_days'] or days[-1]!=s['trading_day']:
+             return unavailable('research_expected_session_missing')
+-        if raw.get('comparison_incompatible'):
++        # A known split inside the window makes close-basis comparability uncertain.
++        if s.get('provider')=='kis_daily':
++            # Retaining provider action fields does not prove complete coverage or
++            # code semantics. No fabricated empty Yahoo splits or research levels.
++            return unavailable('research_corporate_action_unverified')
++        data=raw.get('provider_response',{}).get('chart',{}).get('result',[{}])[0]
++        splits=data.get('events',{}).get('splits',{})
++        start=instant(by_day[days[-20:][0]].get('open') or rows[-20]['at']).timestamp()
++        if raw.get('comparison_incompatible') or any(start<=float(e.get('date',key))<=cutoff.timestamp() for key,e in splits.items()):
+             return unavailable('research_corporate_action_incomparable')
+-        if s.get('provider')=='kis_daily':
+-            if s.get('price_basis')!='kis_adjusted_close':
+-                return unavailable('research_corporate_action_unverified')
+-            from . import kis_prices
+-            # Replays exact request/body/normalization, including mode, ownership,
+-            # completed sessions and dynamic registry authority. No action flag
+-            # or absence of events is interpreted as full comparability.
+-            if not raw.get('request',{}).get('request_at') or not kis_prices.verify_source(s,policy):
+-                return unavailable('research_adjusted_response_unverified')
+-            req=raw['request']
+-            mode='FID_ORG_ADJ_PRC' if s['market']=='KR' else 'MODP'
+-            expected='0' if s['market']=='KR' else '1'
+-            if req['params'].get(mode)!=expected:
+-                return unavailable('research_adjusted_response_unverified')
+-            result['comparison']={'version':KIS_COMPARISON,'basis':'provider_adjusted_same_response',
+-                'normalization_version':kis_prices.VERSION,'request_hash':identity(req),
+-                'body_sha256':raw['provider_body_sha256'],'response_hash':raw['provider_response_hash'],
+-                'request_mode':{mode:expected},'source_id':s['source_id'],'raw_hash':s['raw_hash'],
+-                'window_hash':identity(rows[-20:]),'corporate_action_comparability':'unknown',
+-                'limitation':KIS_LIMITATION}
+-        else:
+-            # Yahoo's existing known split protection is unchanged.
+-            data=raw.get('provider_response',{}).get('chart',{}).get('result',[{}])[0]
+-            splits=data.get('events',{}).get('splits',{})
+-            start=instant(by_day[days[-20:][0]].get('open') or rows[-20]['at']).timestamp()
+-            if any(start<=float(e.get('date',key))<=cutoff.timestamp() for key,e in splits.items()):
+-                return unavailable('research_corporate_action_incomparable')
+         with localcontext() as ctx:
+             ctx.prec=340
+             p=values[-1];low=min(values[-20:]);risk=p-low;target=p+2*risk
+--- a/tests_terminal/build_kis_research_fixture.py
++++ /dev/null
+@@ -1,20 +0,0 @@
+-"""Fresh synthetic acquisition→stored publication fixture; no market calls."""
+-import json,sys
+-from pathlib import Path
+-from terminal import query
+-from tests_terminal.test_kis_prices import KISPrices,NOW
+-from tests_terminal.test_kis_research_levels import adjusted
+-
+-def main():
+-    out=Path(sys.argv[1]).resolve();workspace=Path(__file__).resolve().parents[2]
+-    if not out.is_relative_to(workspace/'artifacts'):raise ValueError('fixture_output_must_be_workspace_artifact')
+-    out.mkdir(parents=True,exist_ok=False)
+-    t=KISPrices();t.setUp()
+-    try:
+-        t.publish(t.collect());original=query.overview(t.r,NOW)
+-        adjusted(t);t.publish(t.collect(run='adjusted'))
+-        current=query.overview(t.r,NOW)
+-        details=[query.evidence(t.r,r['record_id'],NOW) for r in current['scopes']['recommendations']['records']]
+-        (out/'fixture.json').write_text(json.dumps(dict(synthetic=True,as_of=NOW,original=original,current=current,details=details),ensure_ascii=False,indent=2)+'\n')
+-    finally:t.doCleanups()
+-if __name__=='__main__':main()
+--- a/tests_terminal/test_kis_prices.py
++++ b/tests_terminal/test_kis_prices.py
+@@ -158,10 +158,7 @@
+         b=self.collect(run='adjusted');self.publish(b)
+         rec=query.scope(self.r,'recommendations',NOW)['records'][0]
+         self.assertEqual(rec['price_reference']['price_basis'],'kis_adjusted_close')
+-        self.assertEqual(rec['price_reference']['target_price'],175)
+-        self.assertEqual(rec['price_reference']['stop_price'],100)
+-        self.assertEqual(rec['research_price_plan']['comparison']['basis'],'provider_adjusted_same_response')
+-        self.assertEqual(rec['sources'][0]['raw']['corporate_action_comparability'],'unknown')
++        self.assertIsNone(rec['price_reference']['target_price'])
+ 
+     def test_forged_normalization_not_a_pass_boolean(self):
+         b=self.collect();price=next(s for s in b['sources'] if s.get('provider')=='kis_daily')
+--- a/tests_terminal/test_kis_research_levels.py
++++ /dev/null
+@@ -1,163 +0,0 @@
+-"""CR014 synthetic-only actual KIS acquisition and persisted research plan tests."""
+-import copy,json,unittest
+-from unittest.mock import patch
+-from terminal import analysis_store,publication,query,service
+-from terminal.analysis import analyze
+-from terminal.ingestion import normalize
+-from terminal.producer import produce
+-from terminal.domain import identity
+-from terminal.session_calendar import evaluation_policy
+-from terminal.research_price_plan import build,KIS_VERSION,KIS_COMPARISON
+-from tests_terminal import test_kis_prices as kis_tests, test_universe as universe_tests
+-from tests_terminal.test_kis_prices import NOW,response
+-
+-
+-def adjusted(test):
+-    test.p['version']='synthetic-kis-adjusted-research-v1'
+-    test.p['price_contracts']['kis_daily']['price_basis']='kis_adjusted_close'
+-    publication.set_policy(test.r,test.p['version'],identity(test.p))
+-
+-
+-class KISResearchLevels(unittest.TestCase):
+-    def setUp(self):
+-        self.t=kis_tests.KISPrices();self.t.setUp();self.addCleanup(self.t.doCleanups)
+-        adjusted(self.t)
+-
+-    def records(self):
+-        bundle=self.t.collect();self.t.publish(bundle)
+-        return query.scope(self.t.r,'recommendations',NOW)['records'],bundle
+-
+-    def projected(self):
+-        raw=normalize(produce(self.t.collect()))
+-        records=analyze(raw,self.t.p,NOW,calendar_verified=True)[0]['records']
+-        policy=evaluation_policy(self.t.p,raw['calendar_evidence'],raw['run_id'],NOW,True)
+-        return records,policy,raw
+-
+-    def test_kr_us_pipeline_numeric_reloaded_binding_and_readonly_http(self):
+-        from fastapi.testclient import TestClient
+-        from terminal.auth import Auth
+-        from terminal.web import create_app
+-        records,bundle=self.records();self.assertEqual(len(records),2)
+-        for r in records:
+-            p=r['research_price_plan'];s=r['sources'][0]
+-            self.assertEqual(r['assessment']['state'],'eligible')
+-            self.assertEqual((p['P'],p['S'],p['T']),(125,100,175))
+-            self.assertEqual(p['version'],KIS_VERSION)
+-            self.assertEqual(p['comparison']['version'],KIS_COMPARISON)
+-            self.assertEqual(p['comparison']['body_sha256'],s['raw']['provider_body_sha256'])
+-            self.assertEqual(s['raw']['corporate_action_comparability'],'unknown')
+-            self.assertEqual(p['future_evaluation']['not_before_at'],p['generated_at'])
+-            self.assertEqual(p['plan_id'],identity({k:v for k,v in p.items() if k!='plan_id'}))
+-            self.assertEqual(query.evidence(self.t.r,r['record_id'],NOW)['research_price_plan'],p)
+-        before=query.scope(self.t.r,'recommendations',NOW)
+-        replay=self.t.publish(bundle);self.assertTrue(all(r['reused'] for r in replay['receipts']))
+-        self.assertEqual(before['records'],query.scope(self.t.r,'recommendations',NOW)['records'])
+-        cid=replay['receipts'][0]['candidate_id']
+-        saved={r['record_id']:r['research_price_plan'] for r in analysis_store.candidate(self.t.a,cid)['records']}
+-        self.assertEqual(saved,{r['record_id']:r['research_price_plan'] for r in records})
+-        auth=Auth('synthetic-research-secret-long-enough',users={'reader':{'active':True,'roles':['viewer']}})
+-        before=[p.read_bytes() for p in (self.t.a,self.t.r)]
+-        with TestClient(create_app(self.t.r,auth=auth,secure_cookie=False)) as client:
+-            self.assertEqual(client.get('/api/overview').status_code,401)
+-            client.cookies.set('pt_session',auth.token({'username':'reader','roles':['viewer'],'source':'local'}))
+-            with patch('terminal.research_price_plan.build',side_effect=AssertionError('GET calculation')),patch('terminal.acquisition.collect',side_effect=AssertionError('GET collection')):
+-                got=client.get('/api/evidence/'+records[0]['record_id'])
+-                self.assertEqual(got.status_code,200)
+-                self.assertEqual(got.json()['research_price_plan'],records[0]['research_price_plan'])
+-        self.assertEqual(before,[p.read_bytes() for p in (self.t.a,self.t.r)])
+-
+-    def test_original_old_plans_unchanged_when_adjusted_policy_activated(self):
+-        old=kis_tests.KISPrices();old.setUp();self.addCleanup(old.doCleanups)
+-        result=old.publish(old.collect());cid=result['receipts'][0]['candidate_id']
+-        saved=analysis_store.candidate(old.a,cid)
+-        for r in saved['records']:
+-            self.assertEqual(r['research_price_plan']['reason'],'research_corporate_action_unverified')
+-        adjusted(old);old.publish(old.collect(run='adjusted'))
+-        self.assertEqual(analysis_store.candidate(old.a,cid),saved)
+-        self.assertTrue(all(r['price_reference']['target_price']==175 for r in query.scope(old.r,'recommendations',NOW)['records']))
+-
+-    def test_same_input_qualification_and_candidates_unchanged_except_display_plan(self):
+-        _,_,raw=self.projected()
+-        new=analyze(raw,self.t.p,NOW,calendar_verified=True)
+-        original_build=build
+-        def held(record,policy,at):
+-            p=original_build(record,policy,at)
+-            return dict(p,state='unavailable',reason='research_corporate_action_unverified',P=None,S=None,R=None,T=None)
+-        with patch('terminal.analysis.research_plan',side_effect=held):
+-            held_result=analyze(raw,self.t.p,NOW,calendar_verified=True)
+-        def selection(candidates):
+-            out=copy.deepcopy(candidates)
+-            for c in out:
+-                c.pop('candidate_id',None)
+-                for r in c['records']+c['excluded']:
+-                    r.pop('research_price_plan',None);r.pop('price_reference',None)
+-            return out
+-        self.assertEqual(selection(new),selection(held_result))
+-
+-    def test_forged_modes_body_source_mixed_and_incompatible_rejected(self):
+-        records,p,_=self.projected()
+-        for record in records:
+-            for kind in ('mode','body','source','mixed','incompatible','hash','claimed_actions','missing_request_time'):
+-                r=copy.deepcopy(record);s=r['sources'][0];raw=s['raw']
+-                if kind=='mode':raw['request']['params']['FID_ORG_ADJ_PRC' if s['market']=='KR' else 'MODP']='1' if s['market']=='KR' else '0'
+-                if kind=='body':raw['provider_body_text']=raw['provider_body_text'].replace('125','126')
+-                if kind=='source':s['symbol']='FORGED'
+-                if kind=='mixed':raw['observations'][0]['price_basis']='kis_original_close'
+-                if kind=='incompatible':raw['comparison_incompatible']=True
+-                if kind=='claimed_actions':raw['corporate_action_comparability']='verified'
+-                if kind=='missing_request_time':raw['request'].pop('request_at')
+-                s['raw_hash']='forged' if kind=='hash' else identity(raw)
+-                with self.subTest(market=s['market'],kind=kind):
+-                    plan=build(r,p,NOW)
+-                    self.assertEqual(plan['state'],'unavailable',plan)
+-                    self.assertIsNone(plan['T']);self.assertIsNone(plan['S'])
+-
+-    def test_same_response_flat_and_rounding_rejected_without_correcting_prices(self):
+-        for value,reason in [('flat','research_zero_risk_distance'),('tiny','research_rounding_relation_invalid')]:
+-            docs={}
+-            for symbol in ('005930.KS','NVDA'):
+-                d=response(symbol);key='stck_clpr' if symbol.endswith('.KS') else 'clos'
+-                for i,row in enumerate(d['output2']):row[key]=str(125 if value=='flat' else 1+(20-i)*.000000001)
+-                docs[symbol]=d
+-            raw=normalize(produce(self.t.collect(docs,run=value)))
+-            rows=analyze(raw,self.t.p,NOW,calendar_verified=True)[0]
+-            records=rows['records']+rows['excluded'];self.assertEqual(len(records),2)
+-            for record in records:
+-                self.assertEqual(record['research_price_plan']['reason'],reason)
+-
+-    def test_adjusted_incomplete_missing_duplicate_and_mixed_response_never_publishes(self):
+-        for kind in ('short','future','gap','duplicate','mixed'):
+-            docs={}
+-            for symbol in ('005930.KS','NVDA'):
+-                d=response(symbol);rows=d['output2'];key='stck_bsop_date' if symbol.endswith('.KS') else 'xymd'
+-                if kind=='short':rows.pop()
+-                if kind=='future':rows[0][key]='20260910'
+-                if kind=='gap':rows[-1][key]='20260820'
+-                if kind=='duplicate':rows[1]=copy.deepcopy(rows[0])
+-                if kind=='mixed':rows[1]['price_basis']='kis_original_close'
+-                docs[symbol]=d
+-            bundle=self.t.collect(docs,run=kind);self.t.publish(bundle)
+-            group=query.scope(self.t.r,'recommendations',NOW)
+-            with self.subTest(kind=kind):
+-                self.assertEqual(group['records'],[])
+-                self.assertIsNone(group['current'])
+-                self.assertEqual(bundle['scopes']['recommendations'],'failed')
+-
+-    def test_universe_latest_twenty_of_hundred_and_old_original_cache_rejected(self):
+-        t=universe_tests.UniverseCycle();t.setUp();self.addCleanup(t.doCleanups)
+-        t.publish(t.collect());count=len(t.calls)
+-        adjusted(t)
+-        bundle=t.collect('adjusted-new-policy')
+-        self.assertEqual(len(t.calls),2*count)
+-        self.assertEqual(sum(c['cache_reused'] for c in bundle['universe_evidence']['markets'].values()),0)
+-        t.publish(bundle)
+-        rows=query.scope(t.r,'recommendations',t.at)['records'];self.assertEqual(len(rows),17)
+-        for r in rows:
+-            p=r['research_price_plan'];s=r['sources'][0]
+-            self.assertEqual(len(s['raw']['history_observations']),100)
+-            self.assertEqual((p['P'],p['S'],p['T']),(149.5,140,168.5))
+-            self.assertEqual(p['input_count'],20)
+-            self.assertEqual(p['input_window_hash'],identity(s['raw']['history_observations'][-20:]))
+-
+-
+-if __name__=='__main__':unittest.main()
+--- a/tests_terminal/test_kis_research_ui.mjs
++++ /dev/null
+@@ -1,32 +0,0 @@
+-import {test} from 'node:test';
+-import assert from 'node:assert/strict';
+-import fs from 'node:fs';
+-import path from 'node:path';
+-import {overview,browse,detail} from '../terminal/assets/views.js';
+-const root=process.env.PT_KIS_RESEARCH_FIXTURE;
+-if(!root)throw Error('Generate build_kis_research_fixture in a NEW isolated folder');
+-const f=JSON.parse(fs.readFileSync(path.join(root,'fixture.json'),'utf8'));
+-const text=s=>s.replace(/<[^>]*>/g,'');
+-test('KR/US actual projected plans render numeric research values and adjusted basis in all three views',()=>{
+- assert.equal(f.synthetic,true);assert.equal(f.details.length,2);
+- for(const r of f.details){
+-  const p=r.research_price_plan;
+-  assert.deepEqual([p.P,p.S,p.T],[125,100,175]);
+-  for(const html of [overview(f.current),browse(f.current,{scope:'recommendations'}),detail(r)]){
+-   for(const x of [r.symbol,'분석가격','125 '+r.price_reference.currency,'연구 목표가','175 '+r.price_reference.currency,'연구 손절가','100 '+r.price_reference.currency,'2026-09-09 거래일','KIS 수정종가 기준','손익비 2:1 연구 시나리오'])assert.ok(text(html).includes(x),x);
+-  }
+- }
+-});
+-test('detail retains unknown coverage, first binding, source hash and research-only limitations',()=>{
+- for(const r of f.details){
+-  const html=text(detail(r));
+-  for(const x of ['기업행사 전체 반영 여부는 미확인','배당 처리·조정 방식과 지연','실주문 가격도 아니야','추천 선정이나 주문에 사용하지 않아','엄격히 나중에 마감',r.research_price_plan.generated_at,r.price_reference.raw_hash])assert.ok(html.includes(x),x);
+- }
+-});
+-test('original price plans keep unavailable labels and never borrow adjusted levels',()=>{
+- const html=text(overview(f.original));
+- assert.ok(html.includes('연구 목표가'));assert.ok(html.includes('연구 손절가'));
+- assert.ok(html.includes('기업행위·종가 비교 가능 여부 미확인'));
+- assert.ok(!html.includes('175 KRW'));assert.ok(!html.includes('175 USD'));
+- for(const r of f.original.scopes.recommendations.records)assert.equal(r.price_reference.target_price,null);
+-});

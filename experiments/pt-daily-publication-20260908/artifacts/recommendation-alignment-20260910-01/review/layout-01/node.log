@@ -1,0 +1,31 @@
+✔ actual acquired published price is visible in overview list and detail with unavailable levels (71.397208ms)
+✔ expiry and failed-latest preserve original prices; confirmed zero does not show old prices (40.692708ms)
+✔ legacy missing projection never guesses a price from an unrelated source or title (1.325167ms)
+✔ date-only retains date and tiny positive prices do not display as zero (1.821791ms)
+✔ source name escapes markup and readonly renderer never requests a quote (1.785042ms)
+✔ UI01 rate limit is waiting not a completed zero; no fabricated recovery time (64.270584ms)
+✔ UI01 zero unknown blocked current and expired are distinct (28.07325ms)
+✔ UI01 current count uses record validity not old eligible_count (52.909416ms)
+✔ UI02 full width recommendation then two status tiles and separate populated content (4.5885ms)
+✔ UI02 compact excerpt omits full warnings and counterevidence only on overview (6.357167ms)
+✔ UI02 recommendation summary has one reason and article-first CTA with detail disclosure (9.510959ms)
+✔ UI02 each populated scope has its own full-width bounded content; empty scope none (40.128416ms)
+✔ UI02 clamps are overview-only and full source text is preserved for detail (3.694167ms)
+✔ UI02 layout fixtures preserve actual 0/1/2/3 previews per populated scope and links (19.535125ms)
+✔ UI03 group expiry cannot erase 183 individually current articles (6.136084ms)
+✔ UI03 all expired and unknown are not promoted; genuine mentions only (1.236542ms)
+✔ UI02 twenty at a time keeps every record reachable and preserves filter return (846.918333ms)
+✔ UI02 filter zero is not analysis zero and list preserves all evidence (3.059583ms)
+✔ UI04 actual rendered HTML snapshots for every state and filtered list (42.230583ms)
+✔ actual published P/S/T and research meaning in overview list and detail (82.302209ms)
+✔ historical plan without bound observation cutoff is not silently upgraded in display (4.073375ms)
+✔ past keeps original levels; insufficient history differs from normal zero and 429 (37.116875ms)
+✔ filter/detail return and bounded overview remain available (10.794834ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1864.421833

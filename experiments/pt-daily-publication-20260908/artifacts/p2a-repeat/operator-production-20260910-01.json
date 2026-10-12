@@ -1,0 +1,179 @@
+{
+  "authorization": "owner requested production deployment, then retry on 2026-09-10",
+  "scope": "P1/P2-A code and UI deployment with current daily publication preserved",
+  "receipt": {
+    "at": "2026-09-10T00:08:08.966979+00:00",
+    "state": "deployed",
+    "release": "/service/services/paper_trader_releases/terminal-20260910-p2a-reviewed-01",
+    "previous_release": "/service/services/paper_trader_releases/terminal-20260909-m5-reviewed-05",
+    "source_manifest": "4b383b838b960ca138abf92a8ba482bc75d862bf53287f7ea4fe7c37e810b28e",
+    "existing_analysis_tables_preserved": 19,
+    "read_tables_preserved": 10,
+    "new_empty_tables": [
+      "paper_plan_bindings",
+      "paper_plan_commands",
+      "paper_plan_interventions",
+      "paper_plans",
+      "paper_simulation_events",
+      "paper_simulation_outbox",
+      "paper_simulations"
+    ],
+    "ubuntu_tests_passed": 94,
+    "private_http": [
+      {
+        "path": "/health",
+        "status": 200,
+        "sha256": "40e750e83c6b654bdaa83dfb8a1912e4ffc6ab3e7573800e3874fff88f53fc6b"
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "sha256": "e8bc3e5057336424a9b58b1ccac47433ee537a03c700e674a62d2bf48c572161"
+      },
+      {
+        "path": "/api/overview",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/auth/me",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/performance",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/operations",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/assets/app.js",
+        "status": 200,
+        "sha256": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4"
+      },
+      {
+        "path": "/assets/views.js",
+        "status": 200,
+        "sha256": "1fc49a6547a29f800c8ddbfe630e52b0bde246f04dd32a01fb16875a1c014ed5"
+      },
+      {
+        "path": "/assets/components.js",
+        "status": 200,
+        "sha256": "f8f908f6030ef02f92747c121f36bdcd55affac9d391e1c32582fe8e822273d5"
+      },
+      {
+        "path": "/assets/tokens.css",
+        "status": 200,
+        "sha256": "429d3499998e7aab62c26418b23554942a0e9ed4cd3eedc149b30eeb5baded5c"
+      },
+      {
+        "path": "/assets/paper-simulation.js",
+        "status": 200,
+        "sha256": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3"
+      },
+      {
+        "path": "/assets/paper-repeat.js",
+        "status": 200,
+        "sha256": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41"
+      }
+    ],
+    "public_https": [
+      {
+        "path": "/health",
+        "status": 200,
+        "sha256": "40e750e83c6b654bdaa83dfb8a1912e4ffc6ab3e7573800e3874fff88f53fc6b"
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "sha256": "e8bc3e5057336424a9b58b1ccac47433ee537a03c700e674a62d2bf48c572161"
+      },
+      {
+        "path": "/api/overview",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/auth/me",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/performance",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/operations",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/assets/app.js",
+        "status": 200,
+        "sha256": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4"
+      },
+      {
+        "path": "/assets/views.js",
+        "status": 200,
+        "sha256": "1fc49a6547a29f800c8ddbfe630e52b0bde246f04dd32a01fb16875a1c014ed5"
+      },
+      {
+        "path": "/assets/components.js",
+        "status": 200,
+        "sha256": "f8f908f6030ef02f92747c121f36bdcd55affac9d391e1c32582fe8e822273d5"
+      },
+      {
+        "path": "/assets/tokens.css",
+        "status": 200,
+        "sha256": "429d3499998e7aab62c26418b23554942a0e9ed4cd3eedc149b30eeb5baded5c"
+      },
+      {
+        "path": "/assets/paper-simulation.js",
+        "status": 200,
+        "sha256": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3"
+      },
+      {
+        "path": "/assets/paper-repeat.js",
+        "status": 200,
+        "sha256": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41"
+      }
+    ],
+    "invariants_preserved": true,
+    "new_repeat_schedule": false,
+    "real_trading": false,
+    "timer": {
+      "NextElapseUSecRealtime": "Thu 2026-09-10 17:10:00 KST",
+      "ActiveState": "active"
+    },
+    "web": {
+      "MainPID": "875774",
+      "WorkingDirectory": "/service/services/paper_trader_releases/terminal-20260910-p2a-reviewed-01",
+      "ActiveState": "active"
+    },
+    "daily_cycle": {
+      "WorkingDirectory": "/service/services/paper_trader_releases/terminal-20260910-p2a-reviewed-01",
+      "ActiveState": "inactive"
+    }
+  },
+  "followup": {
+    "at": "2026-09-10T00:08:56.553086+00:00",
+    "web": {
+      "MainPID": "875774",
+      "NRestarts": "0",
+      "WorkingDirectory": "/service/services/paper_trader_releases/terminal-20260910-p2a-reviewed-01",
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "new_error_entries": 0,
+    "performance_documents": 1,
+    "new_repeat_plans": 0,
+    "production_synthetic_fixture_loaded": false
+  },
+  "new_repeat_schedule": false,
+  "real_trading": false
+}

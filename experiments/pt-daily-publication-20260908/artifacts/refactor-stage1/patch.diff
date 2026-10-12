@@ -1,0 +1,952 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -329,9 +329,41 @@
+ `tools/agents/strategy_generator_agent.py` enumerates strategy candidates. The recommendation auditor now includes baseline range logics plus a generated `range_grid_v1` parameter grid across target caps, stop caps, target multipliers, and score thresholds. The simulation validation worker consumes all generated logic names by default, skips completed combinations, and the lifecycle evaluator promotes/demotes strategies from accumulated results.
+ 
+ 
+-## Unified 15-minute research pipeline
+-
+-The production research loop is driven by:
++## Research execution during maintenance
++
++Research scheduling is paused for the approved staged refactor. Do not run or
++reactivate production batches from these instructions. The compatible shell
++entry delegates to `tools.agents.lib.research_execution`; direct pipeline
++`main()` and the private shell worker validate the same maintenance policy and
++inherited lock lease. `configs/research_execution.json` explicitly says paused;
++missing/invalid policy never means enabled. Only the operator may later change
++this policy after all agreed migration/integration checks.
++
++The manager owns the existing `/tmp/paper_trader_pipeline_${USER}.lock` inode,
++whole-run timeout, child/descendant cleanup and execution-only receipts under
++`state/research_execution/`. It does not register an old publication as a new
++success. Analysis, stage identity, gates, data contracts and publication remain
++in the existing pipeline. Cron args live in `scripts/research_org_worker.sh`.
++Do not call that private worker or delete lock files to bypass admission.
++
++Offline lifecycle tests (synthetic children, no research/API/model calls):
++
++```sh
++PYTHONPATH=.:tests python -m unittest -v test_research_execution
++# In the already-authorized operator QA environment, use actual OS metadata:
++PT_TEST_REAL_PROCESS_METADATA=1 PYTHONPATH=.:tests python -m unittest -v test_research_execution
++```
++
++The default test mode supplies synthetic PID metadata because the Native worker
++sandbox forbids `ps`; it still creates/terminates actual synthetic child and
++separate-session grandchild processes. This is not production OS attribution
++verification. Actual metadata mode must pass separately on Ubuntu Python3.12.
++No installs or sandbox bypass are required/authorized. Stage2 migration and
++schedule reactivation are not part of this change.
++
++## Historical unified research pipeline entry
++
++The legacy scheduled entry (currently paused by the operator) is:
+ 
+ ```bash
+ scripts/run_research_org_cron.sh
+diff --git a/configs/research_execution.json b/configs/research_execution.json
+new file mode 100644
+--- /dev/null
++++ b/configs/research_execution.json
+@@ -0,0 +1,6 @@
++{
++  "schema": "paper_trader.research_execution.v1",
++  "state": "paused",
++  "reason": "운영 배치 중지 상태에서 합의된 모듈 이관·통합 검증을 진행한다. 자동 재활성화하지 않는다.",
++  "operator_reference": "REFACTOR_MAINTENANCE_EVIDENCE:2026-09-09T03:23:38.848426+00:00"
++}
+diff --git a/scripts/research_org_worker.sh b/scripts/research_org_worker.sh
+new file mode 100644
+--- /dev/null
++++ b/scripts/research_org_worker.sh
+@@ -0,0 +1,134 @@
++#!/usr/bin/env bash
++# Private compatibility worker. Only the inherited live manager lease admits it.
++set -euo pipefail
++cd "$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
++PYTHON=.venv/bin/python
++[ -x "$PYTHON" ] || PYTHON=python3
++"$PYTHON" -m tools.agents.lib.research_execution --verify-worker || exit $?
++STATUS=/tmp/research_pipeline_status.json
++LATEST=/tmp/research_pipeline_latest.json
++PIPELINE_OUT=/tmp/research_pipeline_cron_${USER:-clawd}.out
++PIPELINE_ERR=/tmp/research_pipeline_cron_${USER:-clawd}.err
++LOG_PREFIX="$PAPER_TRADER_WRAPPER_STARTED_AT"
++STATE_LATEST=state/latest
++TASK_STATE=scripts/agent_task_state.py
++PIPELINE_TIMEOUT_SECONDS="${PAPER_TRADER_PIPELINE_TIMEOUT_SECONDS:-1800}"
++mkdir -p "$STATE_LATEST"
++
++continuity_evidence_ref() {
++  python3 - <<'CONTINUITY_REF_PY'
++import json
++from pathlib import Path
++try:
++    packet=json.loads(Path('/tmp/context_goal_latest.json').read_text(encoding='utf-8'))
++    archive=((packet.get('continuity') or {}).get('evidence_archive') or [])
++    ref=next((str(row.get('ref')) for row in archive if isinstance(row,dict) and row.get('retrievable') is True and row.get('ref')), '')
++except Exception:
++    ref=''
++print(ref or '/tmp/research_pipeline_latest.json')
++CONTINUITY_REF_PY
++}
++
++persist_latest_outputs() {
++  mkdir -p "$STATE_LATEST"
++  python3 - <<'FREEZE_GUARD_PY'
++import json, pathlib, shutil
++from datetime import datetime
++from zoneinfo import ZoneInfo
++root=pathlib.Path('/service/services/paper_trader')
++state=root/'state/latest/paper_fund_price_replay_latest.json'
++tmp=pathlib.Path('/tmp/paper_fund_price_replay_latest.json')
++latest=pathlib.Path('/tmp/research_pipeline_latest.json')
++now=datetime.now(ZoneInfo('Asia/Seoul'))
++try:
++    packet=json.loads(latest.read_text(encoding='utf-8'))
++except Exception:
++    packet={}
++skipped={s.get('agent'):s for s in packet.get('skipped_agents') or [] if isinstance(s,dict)}
++freeze='paper_fund_price_replay' in skipped and 'intraday_fund_league_freeze' in str(skipped.get('paper_fund_price_replay',{}).get('reason') or '')
++if now.hour < 20 and freeze and state.exists():
++    # During the intraday freeze, state/latest is the published D-3Y league.
++    # Restore /tmp before cron mirrors latest files so ad-hoc/test replays cannot
++    # accidentally become the official fund league snapshot.
++    shutil.copy2(state, tmp)
++FREEZE_GUARD_PY
++  latest_files=(
++    /tmp/research_pipeline_status.json
++    /tmp/research_pipeline_latest.json
++    /tmp/strategy_novelty_pruner_latest.json
++    /tmp/recommendation_audit_latest.json
++    /tmp/recommendations_latest.json
++    /tmp/active_strategy_balancer_latest.json
++    /tmp/strategy_candidates_latest.json
++    /tmp/paper_fund_price_replay_latest.json
++    /tmp/investment_committee_latest.json
++    /tmp/stock_research_latest.json
++    /tmp/org_improvement_guardian_latest.json
++    /tmp/research_experiment_ledger_latest.json
++    /tmp/stock_research_near_miss_quarantine_latest.json
++    /tmp/stock_research_peer_basket_latest.json
++    /tmp/next_trade_issue_context_status.json
++    /tmp/next_trade_issue_context_latest.json
++    /tmp/agent_task_state_latest.json
++  )
++  for f in \
++    "${latest_files[@]}"; do
++    [ -f "$f" ] && cp -f "$f" "$STATE_LATEST/$(basename "$f")" || true
++  done
++  python3 scripts/sync_latest_artifacts.py "${latest_files[@]}" >/dev/null || true
++  return 0
++}
++
++evidence_before="$(continuity_evidence_ref)"
++python3 "$TASK_STATE" start --task-id paper-trader-research-pipeline --owner worker:research_pipeline --kind cron --scope "hourly research pipeline" --files "scripts/run_research_org_cron.sh,tools/agents/research_pipeline_agent.py,configs/research_pipeline.yaml" --checks "research_pipeline_status,paper_trader_contract_check" --expected-metric "required_pipeline_failures" --expected-relation "required_pipeline_failures equals 0 and compact status is ok" --falsifier "any required stage fails or compact status is not ok" --evidence-refs "$evidence_before,/tmp/research_pipeline_status.json" --summary "started hourly research pipeline foreground worker" >/dev/null || true
++
++# Match the service runtime environment for broker-backed read-only data providers.
++# These variables enable KIS market context only; trading remains disabled.
++set -a
++[ -f .env ] && . ./.env || true
++[ -f .secrets/kis.env ] && . ./.secrets/kis.env || true
++set +a
++export KIS_ENABLE_READONLY="${KIS_ENABLE_READONLY:-true}"
++export KIS_ENABLE_TRADING="false"
++
++export PAPER_TRADER_WRAPPER_STARTED_AT="$LOG_PREFIX"
++set +e
++.venv/bin/python tools/agents/research_pipeline_agent.py \
++  --batch-size 300 \
++  --max-batch-size 900 \
++  --random-cutoffs 12 \
++  --seed 42 \
++  --skip-data-refresh \
++  > "$PIPELINE_OUT" 2>"$PIPELINE_ERR"
++rc=$?
++set -e
++if [ "$rc" -ne 0 ]; then
++  echo "$LOG_PREFIX pipeline contract issue rc=$rc"
++  task_summary="pipeline failed rc=$rc"
++  if [ "$rc" -eq 124 ]; then
++    task_summary="pipeline timed out after ${PIPELINE_TIMEOUT_SECONDS}s"
++  fi
++  python3 "$TASK_STATE" fail --task-id paper-trader-research-pipeline --owner worker:research_pipeline --kind cron --scope "hourly research pipeline" --summary "$task_summary" --detail "$(tail -c 2000 "$PIPELINE_ERR" 2>/dev/null || true)" --returncode "$rc" >/dev/null || true
++  cat "$PIPELINE_ERR" || true
++  .venv/bin/python scripts/pipeline_status.py --status "$STATUS" --latest "$LATEST" --started-at "$LOG_PREFIX" --returncode "$rc" --error-file "$PIPELINE_ERR" --mirror /tmp/research_pipeline_status_latest.json --mirror static/research_pipeline_status_latest.json
++  persist_latest_outputs
++  exit $rc
++fi
++
++.venv/bin/python scripts/pipeline_status.py --status "$STATUS" --latest "$LATEST" --started-at "$LOG_PREFIX" --returncode "$rc" --error-file "$PIPELINE_ERR" --mirror /tmp/research_pipeline_status_latest.json --mirror static/research_pipeline_status_latest.json
++
++pipeline_task_status=$(python3 - <<PY
++import json, pathlib
++try:
++    print(json.loads(pathlib.Path("$STATUS").read_text()).get("status") or "unknown")
++except Exception:
++    print("unknown")
++PY
++)
++evidence_after="$(continuity_evidence_ref)"
++if [ "$pipeline_task_status" = "ok" ]; then
++  python3 "$TASK_STATE" complete --task-id paper-trader-research-pipeline --owner worker:research_pipeline --kind cron --scope "hourly research pipeline" --summary "pipeline verification completed with compact status ok" --comparison "matched" --evidence-refs "$evidence_after,/tmp/research_pipeline_status.json" --returncode "$rc" >/dev/null || true
++else
++  python3 "$TASK_STATE" fail --task-id paper-trader-research-pipeline --owner worker:research_pipeline --kind cron --scope "hourly research pipeline" --summary "pipeline verification needs attention: $pipeline_task_status" --comparison "contradicted" --evidence-refs "$evidence_after,/tmp/research_pipeline_status.json" --returncode "$rc" >/dev/null || true
++fi
++persist_latest_outputs
+diff --git a/scripts/run_research_org_cron.sh b/scripts/run_research_org_cron.sh
+--- a/scripts/run_research_org_cron.sh
++++ b/scripts/run_research_org_cron.sh
+@@ -1,172 +1,8 @@
+ #!/usr/bin/env bash
++# Compatible cron/manual/Mac remote entry. Arguments and --skip-data-refresh
++# defaults live in research_org_worker.sh; ownership lives in research_execution.
+ set -euo pipefail
+-cd /service/services/paper_trader
+-
+-STATUS=/tmp/research_pipeline_status.json
+-LATEST=/tmp/research_pipeline_latest.json
+-LOCK=/tmp/paper_trader_pipeline_${USER:-clawd}.lock
+-PIPELINE_OUT=/tmp/research_pipeline_cron_${USER:-clawd}.out
+-PIPELINE_ERR=/tmp/research_pipeline_cron_${USER:-clawd}.err
+-LOG_PREFIX="$(date -Is)"
+-STATE_LATEST=state/latest
+-TASK_STATE=scripts/agent_task_state.py
+-PAUSE_GUARD=scripts/batch_pause_guard.py
+-RUN_MODE="${1:-}"
+-BACKGROUND_PIPELINE="${PAPER_TRADER_PIPELINE_BACKGROUND:-1}"
+-PIPELINE_TIMEOUT_SECONDS="${PAPER_TRADER_PIPELINE_TIMEOUT_SECONDS:-1800}"
+-BACKGROUND_OUT=/tmp/research_pipeline_background_${USER:-clawd}.out
+-BACKGROUND_ERR=/tmp/research_pipeline_background_${USER:-clawd}.err
+-if [ "$RUN_MODE" = "--foreground" ]; then
+-  BACKGROUND_PIPELINE=0
+-fi
+-mkdir -p "$STATE_LATEST"
+-
+-continuity_evidence_ref() {
+-  python3 - <<'CONTINUITY_REF_PY'
+-import json
+-from pathlib import Path
+-try:
+-    packet=json.loads(Path('/tmp/context_goal_latest.json').read_text(encoding='utf-8'))
+-    archive=((packet.get('continuity') or {}).get('evidence_archive') or [])
+-    ref=next((str(row.get('ref')) for row in archive if isinstance(row,dict) and row.get('retrievable') is True and row.get('ref')), '')
+-except Exception:
+-    ref=''
+-print(ref or '/tmp/research_pipeline_latest.json')
+-CONTINUITY_REF_PY
+-}
+-
+-persist_latest_outputs() {
+-  mkdir -p "$STATE_LATEST"
+-  python3 - <<'FREEZE_GUARD_PY'
+-import json, pathlib, shutil
+-from datetime import datetime
+-from zoneinfo import ZoneInfo
+-root=pathlib.Path('/service/services/paper_trader')
+-state=root/'state/latest/paper_fund_price_replay_latest.json'
+-tmp=pathlib.Path('/tmp/paper_fund_price_replay_latest.json')
+-latest=pathlib.Path('/tmp/research_pipeline_latest.json')
+-now=datetime.now(ZoneInfo('Asia/Seoul'))
+-try:
+-    packet=json.loads(latest.read_text(encoding='utf-8'))
+-except Exception:
+-    packet={}
+-skipped={s.get('agent'):s for s in packet.get('skipped_agents') or [] if isinstance(s,dict)}
+-freeze='paper_fund_price_replay' in skipped and 'intraday_fund_league_freeze' in str(skipped.get('paper_fund_price_replay',{}).get('reason') or '')
+-if now.hour < 20 and freeze and state.exists():
+-    # During the intraday freeze, state/latest is the published D-3Y league.
+-    # Restore /tmp before cron mirrors latest files so ad-hoc/test replays cannot
+-    # accidentally become the official fund league snapshot.
+-    shutil.copy2(state, tmp)
+-FREEZE_GUARD_PY
+-  latest_files=(
+-    /tmp/research_pipeline_status.json
+-    /tmp/research_pipeline_latest.json
+-    /tmp/strategy_novelty_pruner_latest.json
+-    /tmp/recommendation_audit_latest.json
+-    /tmp/recommendations_latest.json
+-    /tmp/active_strategy_balancer_latest.json
+-    /tmp/strategy_candidates_latest.json
+-    /tmp/paper_fund_price_replay_latest.json
+-    /tmp/investment_committee_latest.json
+-    /tmp/stock_research_latest.json
+-    /tmp/org_improvement_guardian_latest.json
+-    /tmp/research_experiment_ledger_latest.json
+-    /tmp/stock_research_near_miss_quarantine_latest.json
+-    /tmp/stock_research_peer_basket_latest.json
+-    /tmp/next_trade_issue_context_status.json
+-    /tmp/next_trade_issue_context_latest.json
+-    /tmp/agent_task_state_latest.json
+-  )
+-  for f in \
+-    "${latest_files[@]}"; do
+-    [ -f "$f" ] && cp -f "$f" "$STATE_LATEST/$(basename "$f")" || true
+-  done
+-  python3 scripts/sync_latest_artifacts.py "${latest_files[@]}" >/dev/null || true
+-  return 0
+-}
+-
+-if ! python3 "$PAUSE_GUARD" check --task-id paper-trader-research-pipeline --owner cron:research_pipeline --skip-status "$STATUS" >/dev/null; then
+-  echo "$LOG_PREFIX skip research pipeline: source edit pause active"
+-  persist_latest_outputs
+-  exit 0
+-fi
+-
+-load=$(cut -d" " -f1 /proc/loadavg)
+-if awk "BEGIN {exit !($load > 4.0)}"; then
+-  echo "$LOG_PREFIX skip high load=$load"
+-  python3 "$TASK_STATE" skip --task-id paper-trader-research-pipeline --owner cron:research_pipeline --kind cron --scope "hourly research pipeline" --summary "skipped high load=$load" >/dev/null || true
+-  .venv/bin/python scripts/pipeline_status.py --status "$STATUS" --latest "$LATEST" --started-at "$LOG_PREFIX" --returncode 0 --skip-reason "load > 4.0" --mirror /tmp/research_pipeline_status_latest.json --mirror static/research_pipeline_status_latest.json
+-  persist_latest_outputs
+-  exit 0
+-fi
+-
+-if [ "$BACKGROUND_PIPELINE" = "1" ]; then
+-  evidence_before="$(continuity_evidence_ref)"
+-  python3 "$TASK_STATE" start --task-id paper-trader-research-pipeline --owner cron:research_pipeline --kind cron --scope "hourly research pipeline" --files "scripts/run_research_org_cron.sh,tools/agents/research_pipeline_agent.py,configs/research_pipeline.yaml" --checks "research_pipeline_status,paper_trader_contract_check" --expected-metric "required_pipeline_failures" --expected-relation "required_pipeline_failures equals 0 and compact status is ok" --falsifier "any required stage fails or compact status is not ok" --evidence-refs "$evidence_before,/tmp/research_pipeline_status.json" --summary "delegated hourly research pipeline to background worker" >/dev/null || true
+-  nohup "$0" --foreground >"$BACKGROUND_OUT" 2>"$BACKGROUND_ERR" &
+-  echo "$LOG_PREFIX delegated research pipeline pid=$!"
+-  persist_latest_outputs
+-  exit 0
+-fi
+-
+-evidence_before="$(continuity_evidence_ref)"
+-python3 "$TASK_STATE" start --task-id paper-trader-research-pipeline --owner worker:research_pipeline --kind cron --scope "hourly research pipeline" --files "scripts/run_research_org_cron.sh,tools/agents/research_pipeline_agent.py,configs/research_pipeline.yaml" --checks "research_pipeline_status,paper_trader_contract_check" --expected-metric "required_pipeline_failures" --expected-relation "required_pipeline_failures equals 0 and compact status is ok" --falsifier "any required stage fails or compact status is not ok" --evidence-refs "$evidence_before,/tmp/research_pipeline_status.json" --summary "started hourly research pipeline foreground worker" >/dev/null || true
+-
+-# Match the service runtime environment for broker-backed read-only data providers.
+-# These variables enable KIS market context only; trading remains disabled.
+-set -a
+-[ -f .env ] && . ./.env || true
+-[ -f .secrets/kis.env ] && . ./.secrets/kis.env || true
+-set +a
+-export KIS_ENABLE_READONLY="${KIS_ENABLE_READONLY:-true}"
+-export KIS_ENABLE_TRADING="false"
+-
+-export PAPER_TRADER_WRAPPER_STARTED_AT="$LOG_PREFIX"
+-set +e
+-timeout "${PIPELINE_TIMEOUT_SECONDS}s" flock -n -E 75 "$LOCK" \
+-  .venv/bin/python tools/agents/research_pipeline_agent.py \
+-  --batch-size 300 \
+-  --max-batch-size 900 \
+-  --random-cutoffs 12 \
+-  --seed 42 \
+-  --skip-data-refresh \
+-  > "$PIPELINE_OUT" 2>"$PIPELINE_ERR"
+-rc=$?
+-set -e
+-if [ "$rc" -eq 75 ]; then
+-  echo "$LOG_PREFIX skip pipeline already running"
+-  python3 "$TASK_STATE" skip --task-id paper-trader-research-pipeline --owner worker:research_pipeline --kind cron --scope "hourly research pipeline" --summary "skipped: pipeline already running" --returncode "$rc" >/dev/null || true
+-  .venv/bin/python scripts/pipeline_status.py --status "$STATUS" --latest "$LATEST" --started-at "$LOG_PREFIX" --returncode 0 --skip-reason "pipeline already running" --mirror /tmp/research_pipeline_status_latest.json --mirror static/research_pipeline_status_latest.json
+-  persist_latest_outputs
+-  exit 0
+-fi
+-if [ "$rc" -ne 0 ]; then
+-  echo "$LOG_PREFIX pipeline contract issue rc=$rc"
+-  task_summary="pipeline failed rc=$rc"
+-  if [ "$rc" -eq 124 ]; then
+-    task_summary="pipeline timed out after ${PIPELINE_TIMEOUT_SECONDS}s"
+-  fi
+-  python3 "$TASK_STATE" fail --task-id paper-trader-research-pipeline --owner worker:research_pipeline --kind cron --scope "hourly research pipeline" --summary "$task_summary" --detail "$(tail -c 2000 "$PIPELINE_ERR" 2>/dev/null || true)" --returncode "$rc" >/dev/null || true
+-  cat "$PIPELINE_ERR" || true
+-  .venv/bin/python scripts/pipeline_status.py --status "$STATUS" --latest "$LATEST" --started-at "$LOG_PREFIX" --returncode "$rc" --error-file "$PIPELINE_ERR" --mirror /tmp/research_pipeline_status_latest.json --mirror static/research_pipeline_status_latest.json
+-  persist_latest_outputs
+-  exit $rc
+-fi
+-
+-.venv/bin/python scripts/pipeline_status.py --status "$STATUS" --latest "$LATEST" --started-at "$LOG_PREFIX" --returncode "$rc" --error-file "$PIPELINE_ERR" --mirror /tmp/research_pipeline_status_latest.json --mirror static/research_pipeline_status_latest.json
+-
+-pipeline_task_status=$(python3 - <<PY
+-import json, pathlib
+-try:
+-    print(json.loads(pathlib.Path("$STATUS").read_text()).get("status") or "unknown")
+-except Exception:
+-    print("unknown")
+-PY
+-)
+-evidence_after="$(continuity_evidence_ref)"
+-if [ "$pipeline_task_status" = "ok" ]; then
+-  python3 "$TASK_STATE" complete --task-id paper-trader-research-pipeline --owner worker:research_pipeline --kind cron --scope "hourly research pipeline" --summary "pipeline verification completed with compact status ok" --comparison "matched" --evidence-refs "$evidence_after,/tmp/research_pipeline_status.json" --returncode "$rc" >/dev/null || true
+-else
+-  python3 "$TASK_STATE" fail --task-id paper-trader-research-pipeline --owner worker:research_pipeline --kind cron --scope "hourly research pipeline" --summary "pipeline verification needs attention: $pipeline_task_status" --comparison "contradicted" --evidence-refs "$evidence_after,/tmp/research_pipeline_status.json" --returncode "$rc" >/dev/null || true
+-fi
+-persist_latest_outputs
++cd "$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
++PYTHON=.venv/bin/python
++[ -x "$PYTHON" ] || PYTHON=python3
++exec "$PYTHON" -m tools.agents.lib.research_execution --wrapper "$@"
+diff --git a/tests/test_research_execution.py b/tests/test_research_execution.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_research_execution.py
+@@ -0,0 +1,222 @@
++"""Offline supervision of real synthetic processes; never run research stages.
++
++Default local mode supplies ONLY synthetic process metadata because worker ps
++is sandbox-blocked. PT_TEST_REAL_PROCESS_METADATA=1 uses the real OS reader;
++operator must run that variant in the already-authorized QA environment.
++"""
++import fcntl
++import ast
++import json
++import os
++from pathlib import Path
++import signal
++import shutil
++import subprocess
++import sys
++import tempfile
++import time
++import unittest
++from unittest.mock import patch
++from tools.agents.lib import research_execution as m
++
++ROOT=Path(__file__).resolve().parents[1]
++REAL=os.environ.get('PT_TEST_REAL_PROCESS_METADATA')=='1'
++POLICY={'schema':'paper_trader.research_execution.v1','state':'enabled','reason':'synthetic fixture only','operator_reference':'synthetic-test'}
++
++# Writes only the fixture's known PID set. No enumeration workaround or host
++# process metadata access; REAL mode below uses production inventory unmodified.
++METADATA='''
++def synthetic_inventory():
++    result={os.getpid():(os.getppid(),'synthetic-owner','S')}
++    for p in root.glob('pid-*.json'):
++        row=json.loads(p.read_text())
++        try: os.kill(row['pid'],0)
++        except ProcessLookupError: continue
++        result[row['pid']]=(row['ppid'],'synthetic-child','S')
++    return result
++'''
++CHILD='''
++import json,os,pathlib,signal,subprocess,sys,time
++root=pathlib.Path(sys.argv[1]); mode=sys.argv[2]
++def announce():
++    p=root/('pid-'+str(os.getpid())+'.json');t=p.with_suffix('.tmp')
++    t.write_text(json.dumps({'pid':os.getpid(),'ppid':os.getppid(),'sid':os.getsid(0)}));t.replace(p)
++announce()
++if mode=='tree':
++    grand=subprocess.Popen([sys.executable,'-c',sys.argv[3],str(root),'grand'],start_new_session=True)
++    def end(signum,frame):
++        try: grand.wait(timeout=2)
++        except subprocess.TimeoutExpired: grand.kill();grand.wait()
++        raise SystemExit(128+signum)
++    signal.signal(signal.SIGTERM,end);signal.signal(signal.SIGINT,end)
++    while not (root/'grand-ready').exists(): time.sleep(.01)
++    (root/'ready').touch()
++    time.sleep(20)
++elif mode=='grand':
++    (root/'grand-ready').touch();time.sleep(20);(root/'escaped-write').touch()
++else:
++    report={'batch_execution_id':os.environ['PT_RESEARCH_EXECUTION_ID'],'pipeline_run_id':'synthetic-cycle',
++            'status':mode,'recommendations':[],'argv':sys.argv[3:],'env':os.environ.get('PAPER_TRADER_INCLUDE_HEAVY_RETESTS')}
++    (root/'report.json').write_text(json.dumps(report))
++    sys.exit(3 if mode=='failed' else 0)
++'''
++
++class ResearchExecutionTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
++        self.root=Path(self.tmp.name);(self.root/'configs').mkdir()
++        self.policy=self.root/'configs/research_execution.json'
++        self.policy.write_text(json.dumps(POLICY));self.lock=self.root/'pipeline.lock'
++    def status(self): return m.read_json(self.root/'state/research_execution/status.json')
++    def inventory(self):
++        result={os.getpid():(os.getppid(),'synthetic-owner','S')}
++        for p in self.root.glob('pid-*.json'):
++            row=json.loads(p.read_text())
++            try: os.kill(row['pid'],0)
++            except ProcessLookupError: continue
++            result[row['pid']]=(row['ppid'],'synthetic-child','S')
++        return result
++    def run_child(self,mode='ok',**kwargs):
++        with patch.object(m,'inventory',m.inventory if REAL else self.inventory):
++            return m.supervise(self.root,[sys.executable,'-c',CHILD,str(self.root),mode,'--fixture-argument'],
++                               lock=self.lock,report_path=self.root/'report.json',grace=.15,**kwargs)
++    def test_paused_missing_malformed_unknown_policy_never_starts_child(self):
++        for data,reason in [(dict(POLICY,state='paused'),'maintenance_paused'),({},'policy_unknown'),({'state':'enabled'},'policy_unknown'),(dict(POLICY,operator_reference=1),'policy_unknown'),(dict(POLICY,reason=[]),'policy_unknown')]:
++            self.policy.write_text(json.dumps(data))
++            with patch.object(m.subprocess,'Popen',side_effect=AssertionError('must not spawn')):
++                self.assertIn(m.supervise(self.root,['forbidden'],lock=self.lock),(75,78))
++            decision=self.status()['last_entry_decision']
++            self.assertEqual(decision['reason'],reason);self.assertFalse(decision['execution_started'])
++        self.policy.unlink()
++        self.assertEqual(m.maintenance(self.root),'policy_unknown')
++        self.policy.write_text('broken json');self.assertEqual(m.maintenance(self.root),'policy_unknown')
++    def test_existing_legacy_lock_is_preserved_and_no_child(self):
++        with self.lock.open('a+') as old:
++            old.write('legacy-owner');old.flush();inode=self.lock.stat().st_ino
++            fcntl.flock(old,fcntl.LOCK_EX|fcntl.LOCK_NB)
++            with patch.object(m.subprocess,'Popen',side_effect=AssertionError('must not spawn')):
++                self.assertEqual(m.supervise(self.root,['forbidden'],lock=self.lock),75)
++            self.assertEqual(self.lock.read_text(),'legacy-owner');self.assertEqual(self.lock.stat().st_ino,inode)
++    def test_zero_partial_failure_identity_and_last_completed_preservation(self):
++        with patch.dict(os.environ,{'PAPER_TRADER_INCLUDE_HEAVY_RETESTS':'1'}): self.assertEqual(self.run_child(),0)
++        good=self.status()['last_completed_execution'];report=m.read_json(self.root/'report.json')
++        self.assertEqual(report['recommendations'],[]);self.assertEqual(report['argv'],['--fixture-argument']);self.assertEqual(report['env'],'1')
++        self.assertEqual(self.run_child('partial'),0)
++        self.assertEqual(self.status()['last_attempt']['state'],'partial')
++        self.assertEqual(self.run_child('failed'),3)
++        self.assertEqual(self.status()['last_attempt']['state'],'failed')
++        self.assertEqual(self.status()['last_completed_execution'],good)
++    def test_old_report_is_not_new_success(self):
++        self.run_child();old=(self.root/'report.json').read_bytes()
++        with patch.object(m,'inventory',m.inventory if REAL else self.inventory):
++            self.assertEqual(m.supervise(self.root,[sys.executable,'-c','pass'],lock=self.lock,report_path=self.root/'report.json'),1)
++        self.assertEqual(self.status()['last_attempt']['state'],'unknown');self.assertEqual((self.root/'report.json').read_bytes(),old)
++    def test_process_inventory_failure_is_closed_before_child(self):
++        with patch.object(m,'inventory',side_effect=PermissionError('synthetic sandbox denial')):
++            self.assertEqual(m.supervise(self.root,['forbidden'],lock=self.lock),1)
++        self.assertFalse(self.status()['last_entry_decision']['execution_started'])
++        with self.lock.open('a') as f: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
++    def test_source_edit_pause_and_invalid_timeout(self):
++        (self.root/'state').mkdir();(self.root/'state/batch_pause_guard.json').write_text('{"active":true,"expires_at":"2000-01-01T00:00:00Z"}')
++        self.assertEqual(m.maintenance(self.root),'source_edit_paused')
++        (self.root/'state/batch_pause_guard.json').write_text('{}')
++        self.assertEqual(m.maintenance(self.root),'source_pause_unknown')
++        (self.root/'state/batch_pause_guard.json').unlink()
++        for timeout in (None,0,-1,float('nan')):
++            self.assertEqual(m.supervise(self.root,['forbidden'],lock=self.lock,timeout=timeout),78)
++    def tree(self,signum=None):
++        self.run_child();good=self.status()['last_completed_execution']
++        code='import os,json,pathlib,sys\nfrom tools.agents.lib import research_execution as m\nroot=pathlib.Path(sys.argv[1])\n'+METADATA
++        if not REAL: code+='m.inventory=synthetic_inventory\n'
++        code+="raise SystemExit(m.supervise(root,[sys.executable,'-c',sys.argv[2],str(root),'tree',sys.argv[2]],lock=root/'pipeline.lock',timeout=float(sys.argv[3]),report_path=root/'report.json',grace=.3))"
++        process=subprocess.Popen([sys.executable,'-c',code,str(self.root),CHILD,'15' if signum else '1.5'],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
++        try:
++            deadline=time.monotonic()+5
++            while not (self.root/'ready').exists():
++                if process.poll() is not None or time.monotonic()>deadline: self.fail('tree startup failed: '+process.communicate(timeout=1)[1].decode())
++                time.sleep(.02)
++            time.sleep(.1)  # fixture handshake permits observation of both sessions
++            if signum: process.send_signal(signum)
++            _,err=process.communicate(timeout=8)
++            self.assertEqual(process.returncode,128+signum if signum else 124,err.decode())
++            attempt=self.status()['last_attempt']
++            self.assertEqual(attempt['state'],'interrupted' if signum else 'timeout')
++            self.assertTrue(attempt['cleanup_verified']);self.assertTrue(attempt['lock_released'])
++            for p in self.root.glob('pid-*.json'):
++                with self.assertRaises(ProcessLookupError): os.kill(json.loads(p.read_text())['pid'],0)
++            self.assertFalse((self.root/'escaped-write').exists())
++            self.assertEqual(self.status()['last_completed_execution'],good)
++            inode=self.lock.stat().st_ino
++            self.assertEqual(self.run_child(),0);self.assertEqual(self.lock.stat().st_ino,inode)
++        finally:
++            if process.poll() is None: process.kill();process.communicate()
++    def test_sigterm_cleans_separate_session_grandchild_then_reentry(self): self.tree(signal.SIGTERM)
++    def test_sigint_cleans_separate_session_grandchild_then_reentry(self): self.tree(signal.SIGINT)
++    def test_total_timeout_cleans_separate_session_grandchild_then_reentry(self): self.tree()
++    def test_real_main_and_wrapper_cannot_bypass_pause(self):
++        from tools.agents import research_pipeline_agent as pipeline
++        self.policy.write_text(json.dumps(dict(POLICY,state='paused')))
++        with patch.object(pipeline,'ROOT',self.root),patch.object(pipeline,'_run_pipeline',side_effect=AssertionError('analysis must not start')):
++            self.assertEqual(pipeline.main(),75)
++        with patch.object(m,'ROOT',self.root),patch.object(sys,'argv',['manager','--wrapper','--foreground']):
++            self.assertEqual(m.main(),75)
++        with patch.object(m,'ROOT',self.root),patch.object(sys,'argv',['manager','--wrapper']):
++            self.assertEqual(m.main(),75)  # background path is also refused before fork
++        with patch.dict(os.environ,{'PT_RESEARCH_LEASE_FD':'999999','PT_RESEARCH_EXECUTION_ID':'spoof'}):
++            self.assertFalse(m.inherited_lease(self.root))
++    def test_actual_shell_shim_and_private_worker_refuse_unowned_start(self):
++        for name in ['scripts/run_research_org_cron.sh','scripts/research_org_worker.sh','tools/agents/lib/research_execution.py']:
++            target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,target)
++        self.policy.write_text(json.dumps(dict(POLICY,state='paused')))
++        for name,args,code in [('run_research_org_cron.sh',[],75),('run_research_org_cron.sh',['--foreground'],75),('research_org_worker.sh',[],78)]:
++            run=subprocess.run(['bash',str(self.root/'scripts'/name),*args],cwd=self.root,capture_output=True,text=True,timeout=5)
++            self.assertEqual(run.returncode,code,run.stderr)
++        self.assertFalse((self.root/'report.json').exists())
++    def test_lock_busy_and_policy_skip_do_not_overwrite_previous_attempt(self):
++        self.run_child('partial');before=self.status()['last_attempt']
++        with self.lock.open('a') as handle:
++            fcntl.flock(handle,fcntl.LOCK_EX)
++            self.assertEqual(m.supervise(self.root,['forbidden'],lock=self.lock),75)
++        self.policy.write_text(json.dumps(dict(POLICY,state='paused')))
++        self.assertEqual(m.supervise(self.root,['forbidden'],lock=self.lock),75)
++        self.assertEqual(self.status()['last_attempt'],before)
++    def test_live_inherited_descriptor_admits_only_the_owned_execution(self):
++        script="import os,json,pathlib\nfrom tools.agents.lib import research_execution as m\nroot=pathlib.Path("+repr(str(self.root))+")\nm.lock_path=lambda:root/'pipeline.lock'\n"
++        if not REAL:
++            script+="m.inventory=lambda:{os.getpid():(os.getppid(),'synthetic-child','S'),os.getppid():(0,'synthetic-owner','S')}\n"
++        script+="assert m.inherited_lease(root)\nexecution=os.environ['PT_RESEARCH_EXECUTION_ID']\nos.environ['PT_RESEARCH_EXECUTION_ID']='forged'\nassert not m.inherited_lease(root)\n(root/'report.json').write_text(json.dumps({'batch_execution_id':execution,'status':'ok'}))\n"
++        with patch.object(m,'inventory',m.inventory if REAL else self.inventory):
++            self.assertEqual(m.supervise(self.root,[sys.executable,'-c',script],lock=self.lock,report_path=self.root/'report.json'),0)
++    def test_background_delegation_retains_lock_until_child_completion(self):
++        self.assertEqual(self.run_child(background=True),0)
++        delegated=self.status()['last_entry_decision'];self.assertEqual(delegated['state'],'delegated')
++        pid,status=os.waitpid(delegated['worker_pid'],0)
++        self.assertEqual(os.waitstatus_to_exitcode(status),0)
++        self.assertEqual(self.status()['last_attempt']['state'],'completed')
++        with self.lock.open('a') as handle: fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
++    def test_diagnostic_follows_real_shim_and_missing_manager_is_not_guarded(self):
++        from tools.diagnostics.paper_trader_contract_check import wrapper_has_pause_guard
++        source=ROOT/'scripts/run_research_org_cron.sh'
++        self.assertTrue(wrapper_has_pause_guard(source,source.read_text()))
++        target=self.root/'scripts/run_research_org_cron.sh';target.parent.mkdir()
++        target.write_text(source.read_text())
++        self.assertFalse(wrapper_has_pause_guard(target,target.read_text()))
++    def test_direct_script_propagates_admission_returncode(self):
++        tree=ast.parse((ROOT/'tools/agents/research_pipeline_agent.py').read_text())
++        footer=tree.body[-1]
++        with self.assertRaises(SystemExit) as raised:
++            exec(compile(ast.Module(body=[footer],type_ignores=[]),'<actual CLI footer>','exec'),{'__name__':'__main__','main':lambda:75})
++        self.assertEqual(raised.exception.code,75)
++    def test_relative_result_path_is_resolved_from_child_working_root(self):
++        with patch.object(m,'inventory',m.inventory if REAL else self.inventory):
++            self.assertEqual(m.supervise(self.root,[sys.executable,'-c',CHILD,str(self.root),'ok'],lock=self.lock,report_path='report.json'),0)
++        self.assertEqual(self.status()['last_attempt']['semantic_status'],'ok')
++    def test_inventory_timeout_reaps_its_metadata_probe(self):
++        with patch.object(m.subprocess,'Popen') as spawn:
++            process=spawn.return_value
++            process.communicate.side_effect=[subprocess.TimeoutExpired('ps',3),('',None)]
++            with self.assertRaises(subprocess.TimeoutExpired): m.inventory()
++            process.kill.assert_called_once()
++            self.assertEqual(process.communicate.call_count,2)
++
++if __name__=='__main__': unittest.main()
+diff --git a/tests/test_writer_receipts.py b/tests/test_writer_receipts.py
+--- a/tests/test_writer_receipts.py
++++ b/tests/test_writer_receipts.py
+@@ -141,7 +141,11 @@
+         # Existing independent wrapper locks remain untouched; no nested receipt
+         # acquisition encloses subprocess/network calls.
+         self.assertIn('flock -n "$LOCK" bash -c',wrapper)
+-        self.assertIn('--skip-data-refresh',(ROOT/'scripts/run_research_org_cron.sh').read_text())
++        shim=(ROOT/'scripts/run_research_org_cron.sh').read_text()
++        worker=(ROOT/'scripts/research_org_worker.sh').read_text()
++        self.assertIn('research_execution --wrapper "$@"',shim)
++        self.assertIn('  --skip-data-refresh \\',worker)
++        self.assertIn('research_execution --verify-worker',worker)
+ 
+     def test_timeout_stops_owned_child_session_and_records_actual_timeout(self):
+         child="import time;time.sleep(4)"
+diff --git a/tools/agents/lib/research_execution.py b/tools/agents/lib/research_execution.py
+new file mode 100644
+--- /dev/null
++++ b/tools/agents/lib/research_execution.py
+@@ -0,0 +1,259 @@
++"""Research entry supervision only; analysis and publication remain in the pipeline.
++
++POSIX flock uses the existing cron lock inode. Linux subreaping also owns
++orphaned descendants; process identity checks cover separate child sessions.
++No network, credentials, publication writes, or schedule management here.
++"""
++import ctypes
++import fcntl
++import json
++import math
++import os
++from pathlib import Path
++import signal
++import subprocess
++import sys
++import time
++from datetime import datetime, timezone
++from uuid import uuid4
++
++ROOT = Path(__file__).resolve().parents[3]
++FD_ENV = 'PT_RESEARCH_LEASE_FD'
++
++def now(): return datetime.now(timezone.utc).isoformat()
++
++def read_json(path):
++    try:
++        data = json.loads(Path(path).read_text())
++        return data if isinstance(data, dict) else {}
++    except (OSError, ValueError): return {}
++
++def maintenance(root):
++    data = read_json(Path(root)/'configs/research_execution.json')
++    if data.get('schema') != 'paper_trader.research_execution.v1' or not isinstance(data.get('reason'),str) or not data['reason'].strip():
++        return 'policy_unknown'
++    if data.get('state') == 'paused': return 'maintenance_paused'
++    if data.get('state') != 'enabled' or not isinstance(data.get('operator_reference'),str) or not data['operator_reference'].strip(): return 'policy_unknown'
++    # Preserve the older short source-edit pause as an additional gate. Its
++    # missing/expired state cannot enable the independent maintenance policy.
++    legacy = Path(root)/'state/batch_pause_guard.json'
++    if legacy.exists():
++        pause = read_json(legacy)
++        if type(pause.get('active')) is not bool: return 'source_pause_unknown'
++        if pause['active']: return 'source_edit_paused'
++    return None
++
++def lock_path():
++    return Path('/tmp')/('paper_trader_pipeline_'+os.environ.get('USER','clawd')+'.lock')
++
++def inventory():
++    # Metadata only: never process command lines or environments.
++    p = subprocess.Popen(['ps','-axo','pid=,ppid=,lstart=,stat='],stdout=subprocess.PIPE,text=True)
++    try: stdout,_ = p.communicate(timeout=3)
++    except BaseException:
++        p.kill();p.communicate();raise
++    if p.returncode: raise RuntimeError('process_inventory_unavailable')
++    result={}
++    for line in stdout.splitlines():
++        fields=line.split()
++        if len(fields)==8:
++            pid,ppid=int(fields[0]),int(fields[1])
++            if pid != p.pid: result[pid]=(ppid,' '.join(fields[2:7]),fields[7])
++    if os.getpid() not in result: raise RuntimeError('process_inventory_incomplete')
++    return result
++
++def atomic(path, data):
++    path.parent.mkdir(parents=True,exist_ok=True)
++    temp=path.with_name(path.name+'.'+uuid4().hex+'.tmp')
++    with temp.open('w') as f:
++        json.dump(data,f,ensure_ascii=False);f.write('\n');f.flush();os.fsync(f.fileno())
++    os.replace(temp,path)
++
++def record(root, receipt):
++    directory=Path(root)/'state/research_execution'
++    directory.mkdir(parents=True,exist_ok=True)
++    with (directory/'status.lock').open('a') as handle:
++        fcntl.flock(handle,fcntl.LOCK_EX)
++        atomic(directory/'attempts'/(receipt['execution_id']+'.json'),receipt)
++        state=read_json(directory/'status.json')
++        old=state.get('last_attempt') or {}
++        # A skip does not overwrite running, failed, or partial execution.
++        if receipt['execution_started'] and receipt['started_at'] >= old.get('started_at',''):
++            state['last_attempt']=receipt
++        else: state['last_entry_decision']=receipt
++        if receipt['state']=='completed' and receipt.get('semantic_status')=='ok':
++            previous=state.get('last_completed_execution') or {}
++            if receipt['started_at'] >= previous.get('started_at',''): state['last_completed_execution']=receipt
++        atomic(directory/'status.json',state)
++
++def inherited_lease(root):
++    """Validate real inherited lock ownership and live ancestor, not an env flag."""
++    try:
++        fd=int(os.environ[FD_ENV]);st=os.fstat(fd)
++        path=lock_path();target=path.stat()
++        if (st.st_dev,st.st_ino)!=(target.st_dev,target.st_ino): return False
++        data=json.loads(os.pread(fd,8192,0))
++        if data.get('root')!=str(Path(root).resolve()) or data.get('execution_id')!=os.environ.get('PT_RESEARCH_EXECUTION_ID'): return False
++        rows=inventory();pid=os.getppid();ancestors=set()
++        while pid in rows and pid not in ancestors:
++            ancestors.add(pid);pid=rows[pid][0]
++        owner=data['owner_pid']
++        if owner not in ancestors or rows[owner][1]!=data['owner_start']: return False
++        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)  # same inherited open description
++        return maintenance(root) is None
++    except (OSError, ValueError, KeyError, RuntimeError): return False
++
++def subreaper():
++    if sys.platform!='linux': return False
++    libc=ctypes.CDLL(None,use_errno=True)
++    if libc.prctl(36,1,0,0,0)!=0: raise OSError(ctypes.get_errno(),'subreaper unavailable')
++    return True
++
++def supervise(root, command, *, timeout=1800, lock=None, report_path=None, background=False, grace=2.0, shed_load=False):
++    root=Path(root).resolve();lock=Path(lock) if lock else lock_path()
++    if report_path and not Path(report_path).is_absolute(): report_path=root/report_path
++    receipt={'schema':'paper_trader.research_execution.v1','execution_id':uuid4().hex,
++             'started_at':now(),'execution_started':False,'state':'not_executed',
++             'semantic_status':None,'process_returncode':None,'lock_released':True}
++    def decline(reason,code):
++        receipt.update(reason=reason,completed_at=now(),returncode=code)
++        record(root,receipt);return code
++    reason=maintenance(root)
++    if reason: return decline(reason,75 if reason.endswith('paused') else 78)
++    if type(timeout) not in (int,float) or not math.isfinite(timeout) or timeout<=0:
++        return decline('timeout_policy_unknown',78)
++    if shed_load:
++        try:
++            if os.getloadavg()[0]>4.0: return decline('high_load',75)
++        except OSError: return decline('load_unknown',78)
++    prior=read_json(root/'state/research_execution/status.json').get('last_attempt') or {}
++    if prior.get('state')=='cleanup_incomplete': return decline('prior_cleanup_unverified',78)
++    lock.parent.mkdir(parents=True,exist_ok=True)
++    handle=lock.open('a+')
++    try: fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
++    except BlockingIOError:
++        handle.close();return decline('already_running',75)
++    # Do not move ownership to another inode or unlink the lock at any point.
++    reason=maintenance(root)
++    if reason:
++        handle.close();return decline(reason,75 if reason.endswith('paused') else 78)
++    prior=read_json(root/'state/research_execution/status.json').get('last_attempt') or {}
++    if prior.get('state')=='cleanup_incomplete':
++        handle.close();return decline('prior_cleanup_unverified',78)
++    if background:
++        pid=os.fork()
++        if pid:
++            handle.close()  # never LOCK_UN the shared description held by worker
++            receipt.update(state='delegated',worker_pid=pid,completed_at=now(),lock_released=False)
++            record(root,receipt);return 0
++        os.setsid()
++        for number,suffix in [(0,'in'),(1,'out'),(2,'err')]:
++            path=Path('/dev/null') if number==0 else root/'logs'/('research_pipeline_background.'+suffix)
++            path.parent.mkdir(parents=True,exist_ok=True)
++            with path.open('r' if number==0 else 'a') as stream: os.dup2(stream.fileno(),number)
++    requested=[];handlers={};child=None;tracked={};cleanup_ok=False;reaping=False
++    def stop(signum,frame):
++        if not requested: requested.append(signum)
++    def discover():
++        if child: child.poll()  # reap our direct child before testing descendants
++        rows=inventory()
++        if child and child.pid in rows: tracked.setdefault(child.pid,rows[child.pid][1])
++        changed=True
++        while changed:
++            changed=False
++            for pid,(parent,identity,state) in rows.items():
++                owned_parent=parent in tracked and parent in rows and rows[parent][1]==tracked[parent]
++                if pid!=os.getpid() and (owned_parent or (reaping and parent==os.getpid())) and pid not in tracked:
++                    tracked[pid]=identity;changed=True
++        return {pid:row for pid,row in rows.items() if tracked.get(pid)==row[1] and not row[2].startswith('Z')}
++    def send_owned(rows,signum):
++        for pid in rows:
++            try: os.kill(pid,signum)
++            except ProcessLookupError: pass
++    try:
++        for s in (signal.SIGTERM,signal.SIGINT): handlers[s]=signal.signal(s,stop)
++        rows=inventory();reaping=subreaper()
++        identity={'root':str(root),'owner_pid':os.getpid(),'owner_start':rows[os.getpid()][1],
++                  'execution_id':receipt['execution_id']}
++        handle.seek(0);handle.truncate();handle.write(json.dumps(identity));handle.flush()
++        env=dict(os.environ,PT_RESEARCH_LEASE_FD=str(handle.fileno()),
++                 PT_RESEARCH_EXECUTION_ID=receipt['execution_id'],PAPER_TRADER_WRAPPER_STARTED_AT=receipt['started_at'])
++        child=subprocess.Popen(command,cwd=root,env=env,pass_fds=(handle.fileno(),),start_new_session=True)
++        receipt.update(execution_started=True,state='running',pid=child.pid,lock_released=False)
++        record(root,receipt);deadline=time.monotonic()+timeout
++        while child.poll() is None and not requested and time.monotonic()<deadline:
++            discover();time.sleep(.025)
++        timed_out=child.poll() is None and not requested
++        if requested or timed_out:
++            receipt.update(state='interrupted' if requested else 'timeout',signal=requested[0] if requested else None)
++        else: receipt['state']='completed' if child.returncode==0 else 'failed'
++        # Stop descendants even if the root already returned or they created a
++        # new session. Freeze observed forks, then TERM, then bounded KILL.
++        alive=discover()
++        if alive:
++            send_owned(alive,signal.SIGSTOP);alive=discover()
++            send_owned(alive,signal.SIGTERM);send_owned(alive,signal.SIGCONT)
++        end=time.monotonic()+grace
++        while discover() and time.monotonic()<end: time.sleep(.025)
++        end=time.monotonic()+3
++        while (alive:=discover()) and time.monotonic()<end:
++            send_owned(alive,signal.SIGKILL);time.sleep(.025)
++        cleanup_ok=not discover()
++        if child.poll() is None and cleanup_ok: child.wait(timeout=1)
++        if reaping:
++            while True:
++                try:
++                    pid,_=os.waitpid(-1,os.WNOHANG)
++                    if pid==0: break
++                except ChildProcessError: break
++        receipt['process_returncode']=child.returncode
++        report=read_json(report_path) if report_path else {}
++        if report.get('batch_execution_id')==receipt['execution_id']:
++            receipt.update(pipeline_run_id=report.get('pipeline_run_id'),semantic_status=report.get('status'))
++            if receipt['state']=='completed' and report.get('status') not in ('ok',): receipt['state']='partial' if report.get('status') in ('partial','degraded','watch') else 'failed' if report.get('status')=='failed' else 'unknown'
++        elif receipt['state']=='completed': receipt['state']='unknown'
++    except Exception as exc:
++        receipt.update(state='cleanup_incomplete' if child else 'failed',reason=type(exc).__name__)
++        if child:
++            try:
++                if child.poll() is None: os.killpg(child.pid,signal.SIGKILL)
++                send_owned(discover(),signal.SIGKILL);child.wait(timeout=3);cleanup_ok=not discover()
++            except Exception: cleanup_ok=False
++    finally:
++        if child and not cleanup_ok:
++            receipt.update(state='cleanup_incomplete',cleanup_verified=False,completed_at=None)
++            record(root,receipt)  # quarantine before releasing ownership
++        for signum,handler in handlers.items(): signal.signal(signum,handler)
++        fcntl.flock(handle,fcntl.LOCK_UN);handle.close()
++    receipt.update(lock_released=True,cleanup_verified=cleanup_ok,completed_at=now(),owned_pids=sorted(tracked))
++    if child and not cleanup_ok: receipt['state']='cleanup_incomplete'
++    elif requested: receipt['state']='interrupted'
++    rc=124 if receipt['state']=='timeout' else 128+requested[0] if requested else (child.returncode if child and child.returncode is not None else 1)
++    if receipt['state'] in ('failed','unknown','cleanup_incomplete') and rc==0: rc=1
++    receipt['returncode']=rc;record(root,receipt)
++    if background: os._exit(rc if rc>=0 else 128-rc)
++    return rc
++
++def pipeline_main(root, callback):
++    if inherited_lease(root): return callback()
++    try: timeout=float(os.environ.get('PAPER_TRADER_PIPELINE_TIMEOUT_SECONDS','1800'))
++    except ValueError: timeout=None
++    report_path=next((v.split('=',1)[1] for v in sys.argv if v.startswith('--output=')),None)
++    report_path=report_path or next((sys.argv[i+1] for i,v in enumerate(sys.argv[:-1]) if v=='--output'),'/tmp/research_pipeline_latest.json')
++    return supervise(root,[sys.executable,str(Path(root)/'tools/agents/research_pipeline_agent.py'),*sys.argv[1:]],
++                     timeout=timeout,report_path=report_path)
++
++def main():
++    if sys.argv[1:]==['--verify-worker']:
++        return 0 if inherited_lease(ROOT) else 78
++    if sys.argv[1:2]!=['--wrapper']: return 64
++    args=sys.argv[2:]
++    if args not in ([],['--foreground']): return 64
++    try: timeout=float(os.environ.get('PAPER_TRADER_PIPELINE_TIMEOUT_SECONDS','1800'))
++    except ValueError: timeout=None
++    # Apply maintenance BEFORE load shedding/delegation/credential loading.
++    return supervise(ROOT,['bash',str(ROOT/'scripts/research_org_worker.sh')],timeout=timeout,
++                     background=not args and os.environ.get('PAPER_TRADER_PIPELINE_BACKGROUND','1')=='1',
++                     report_path='/tmp/research_pipeline_latest.json',shed_load=True)
++
++if __name__=='__main__': raise SystemExit(main())
+diff --git a/tools/agents/research_pipeline_agent.py b/tools/agents/research_pipeline_agent.py
+--- a/tools/agents/research_pipeline_agent.py
++++ b/tools/agents/research_pipeline_agent.py
+@@ -642,6 +642,11 @@
+ 
+ 
+ def main():
++    from tools.agents.lib.research_execution import pipeline_main
++    return pipeline_main(ROOT, _run_pipeline)
++
++
++def _run_pipeline():
+     ap=argparse.ArgumentParser(description='Unified state-based research pipeline agent')
+     ap.add_argument('--batch-size',type=int,default=500)
+     ap.add_argument('--max-batch-size',type=int,default=1500)
+@@ -1089,7 +1094,7 @@
+         },
+     }
+     trade_counts={k:sum(1 for r in (recs.get('items') or []) if r.get('recommendation_bucket')==k) for k in ('approved','watch','rejected')}
+-    report={'run_at':utc_now(),'mode':'state_based_research_pipeline','status':status,'summary':summary,'before':before,'after':after,'selected_batch_size':batch,'pipeline_run_id':cycle_started_at.isoformat(),'stage_manifest':{s['agent']:s.get('stage_metadata') for s in steps},'skipped_agents':[{'agent':s.get('agent'),'execution_policy':s.get('execution_policy'),'reason':s.get('skip_reason')} for s in skipped_steps],'validation_first_control':{'coverage_pct':pre_gen_coverage_pct,'validation_first_mode':validation_first_mode,'recent_repeat_count':recent_repeat_count,'repeat_suppression_mode':repeat_suppression_mode,'strategy_expansion_burst':expansion_burst,'strategy_generator_cmd':strategy_generator_cmd,'selected_strategy_validation_batch':batch,'selected_discovery_validation_batch':discovery_validation_batch if 'discovery_validation_batch' in locals() else None,'current_recommendation_capacity':current_validation_capacity_control},'data_refresh_mode':'external_latest' if args.skip_data_refresh else 'inline_bulk_refresh','pipeline_config':{'path':str(ROOT / 'configs' / 'research_pipeline.yaml'),'schema':config.get('schema'),'read_error':config.get('_read_error'),'org_profile':org_profile},'active_logics_for_recommendation':active,'freshness_summary':freshness_summary,'runtime_writer_summary':runtime_writer_summary,'market_context_summary':{'run_at':market_context.get('run_at'),'summary':market_context.get('summary'),'next_actions':market_context.get('next_actions')},'next_trade_issue_context_summary':{'run_at':next_trade_issue_context.get('run_at'),'by_action':next_trade_issue_context.get('by_action'),'summary':next_trade_issue_context.get('summary')},'market_shock_summary':{'run_at':market_shock.get('run_at'),'summary':market_shock.get('summary'),'top_surges':[x.get('symbol') for x in (market_shock.get('top_surges') or [])[:5]],'top_crashes':[x.get('symbol') for x in (market_shock.get('top_crashes') or [])[:5]],'active_themes':[x.get('theme') for x in (market_shock.get('theme_spillovers') or []) if x.get('activation')=='active']},'investor_flow_seed_summary':{'run_at':investor_flow_seed.get('run_at'),'summary':investor_flow_seed.get('summary'),'top_symbols':[x.get('symbol') for x in (investor_flow_seed.get('top_symbols') or [])[:10]]},'short_horizon_profit_summary': {'run_at': short_horizon_profit.get('run_at'), 'item_count': short_horizon_profit.get('item_count'), 'horizons': short_horizon_profit.get('horizons'), 'logic_count': len(short_horizon_profit.get('by_logic') or {}), 'warnings': short_horizon_profit.get('warnings'), 'top_profiles': {k: {'samples': v.get('samples'), 'target_minus_2_pct_points_hit_pct': v.get('target_minus_2_pct_points_hit_pct'), 'adjusted_target_profile': v.get('adjusted_target_profile')} for k, v in list((short_horizon_profit.get('by_logic') or {}).items())[:6]}, 'by_horizon_summary': {hk: {lk: {'samples': lv.get('samples'), 'target_minus_2_pct_points_hit_pct': lv.get('target_minus_2_pct_points_hit_pct'), 'target_hit_pct': lv.get('target_hit_pct'), 'adjusted_target_profile': lv.get('adjusted_target_profile')} for lk, lv in list(((hv or {}).get('by_logic') or {}).items())[:6]} for hk, hv in (short_horizon_profit.get('by_horizon') or {}).items()}},
++    report={'batch_execution_id':os.getenv('PT_RESEARCH_EXECUTION_ID'),'run_at':utc_now(),'mode':'state_based_research_pipeline','status':status,'summary':summary,'before':before,'after':after,'selected_batch_size':batch,'pipeline_run_id':cycle_started_at.isoformat(),'stage_manifest':{s['agent']:s.get('stage_metadata') for s in steps},'skipped_agents':[{'agent':s.get('agent'),'execution_policy':s.get('execution_policy'),'reason':s.get('skip_reason')} for s in skipped_steps],'validation_first_control':{'coverage_pct':pre_gen_coverage_pct,'validation_first_mode':validation_first_mode,'recent_repeat_count':recent_repeat_count,'repeat_suppression_mode':repeat_suppression_mode,'strategy_expansion_burst':expansion_burst,'strategy_generator_cmd':strategy_generator_cmd,'selected_strategy_validation_batch':batch,'selected_discovery_validation_batch':discovery_validation_batch if 'discovery_validation_batch' in locals() else None,'current_recommendation_capacity':current_validation_capacity_control},'data_refresh_mode':'external_latest' if args.skip_data_refresh else 'inline_bulk_refresh','pipeline_config':{'path':str(ROOT / 'configs' / 'research_pipeline.yaml'),'schema':config.get('schema'),'read_error':config.get('_read_error'),'org_profile':org_profile},'active_logics_for_recommendation':active,'freshness_summary':freshness_summary,'runtime_writer_summary':runtime_writer_summary,'market_context_summary':{'run_at':market_context.get('run_at'),'summary':market_context.get('summary'),'next_actions':market_context.get('next_actions')},'next_trade_issue_context_summary':{'run_at':next_trade_issue_context.get('run_at'),'by_action':next_trade_issue_context.get('by_action'),'summary':next_trade_issue_context.get('summary')},'market_shock_summary':{'run_at':market_shock.get('run_at'),'summary':market_shock.get('summary'),'top_surges':[x.get('symbol') for x in (market_shock.get('top_surges') or [])[:5]],'top_crashes':[x.get('symbol') for x in (market_shock.get('top_crashes') or [])[:5]],'active_themes':[x.get('theme') for x in (market_shock.get('theme_spillovers') or []) if x.get('activation')=='active']},'investor_flow_seed_summary':{'run_at':investor_flow_seed.get('run_at'),'summary':investor_flow_seed.get('summary'),'top_symbols':[x.get('symbol') for x in (investor_flow_seed.get('top_symbols') or [])[:10]]},'short_horizon_profit_summary': {'run_at': short_horizon_profit.get('run_at'), 'item_count': short_horizon_profit.get('item_count'), 'horizons': short_horizon_profit.get('horizons'), 'logic_count': len(short_horizon_profit.get('by_logic') or {}), 'warnings': short_horizon_profit.get('warnings'), 'top_profiles': {k: {'samples': v.get('samples'), 'target_minus_2_pct_points_hit_pct': v.get('target_minus_2_pct_points_hit_pct'), 'adjusted_target_profile': v.get('adjusted_target_profile')} for k, v in list((short_horizon_profit.get('by_logic') or {}).items())[:6]}, 'by_horizon_summary': {hk: {lk: {'samples': lv.get('samples'), 'target_minus_2_pct_points_hit_pct': lv.get('target_minus_2_pct_points_hit_pct'), 'target_hit_pct': lv.get('target_hit_pct'), 'adjusted_target_profile': lv.get('adjusted_target_profile')} for lk, lv in list(((hv or {}).get('by_logic') or {}).items())[:6]} for hk, hv in (short_horizon_profit.get('by_horizon') or {}).items()}},
+         'volatility_harvest_retest_summary': {'run_at': volatility_harvest_retest.get('run_at'), 'sample_count': volatility_harvest_retest.get('sample_count'), 'best_policy': volatility_harvest_retest.get('best_policy'), 'summaries': volatility_harvest_retest.get('summaries'), 'deltas': volatility_harvest_retest.get('deltas'), 'warnings': volatility_harvest_retest.get('warnings')},
+         'supply_close_strength_summary':{'run_at':supply_close.get('run_at'),'summary':supply_close.get('summary'),'top_symbols':[x.get('symbol') for x in (supply_close.get('items') or [])[:5]],'warnings':supply_close.get('warnings')},'theme_spillover_summary':{'run_at':theme_spillover.get('run_at'),'summary':theme_spillover.get('summary'),'promising_themes':[x.get('theme') for x in (theme_spillover.get('items') or []) if x.get('verdict')=='promising_research_candidate']},'strategy_context_router_summary':{'run_at':strategy_router.get('run_at'),'regime_context':strategy_router.get('regime_context'),'summary':strategy_router.get('summary')},'exit_policy_retest_summary':{'run_at':exit_policy_retest.get('run_at'),'best_logic':exit_policy_retest.get('best_logic'),'summary':exit_policy_retest.get('summary'),'baseline':exit_policy_retest.get('baseline'),'top_results':[{'policy':x.get('policy'),'verdict':x.get('verdict'),'delta':x.get('delta_vs_baseline'),'quality_score':((x.get('summary') or {}).get('quality_score')),'expected_excess_value_pct':((x.get('summary') or {}).get('expected_excess_value_pct')),'p10_excess_return_pct':((x.get('summary') or {}).get('p10_excess_return_pct'))} for x in (exit_policy_retest.get('results') or [])[:4]]},'market_route_retest_summary':{'run_at':market_route_retest.get('run_at'),'best_logic':market_route_retest.get('best_logic'),'summary':market_route_retest.get('summary'),'top_results':[{'market':x.get('market'),'policy':x.get('policy'),'verdict':x.get('verdict'),'blockers':x.get('blockers'),'delta':x.get('delta_vs_market_baseline'),'quality_score':((x.get('summary') or {}).get('quality_score')),'avg_excess_return_pct':((x.get('summary') or {}).get('avg_excess_return_pct')),'expected_excess_value_pct':((x.get('summary') or {}).get('expected_excess_value_pct')),'p10_excess_return_pct':((x.get('summary') or {}).get('p10_excess_return_pct'))} for x in (market_route_retest.get('results') or [])[:4]]},'market_route_audit_summary':{'run_at':market_route_audit.get('run_at'),'best_logic':market_route_audit.get('best_logic'),'summary':market_route_audit.get('summary'),'global_audit':market_route_audit.get('global_audit'),'market_quality':{m:{'sample_count':v.get('sample_count'),'quality_score':v.get('quality_score'),'quality_grade':v.get('quality_grade'),'avg_excess_return_pct':v.get('avg_excess_return_pct'),'expected_excess_value_pct':v.get('expected_excess_value_pct'),'p10_excess_return_pct':v.get('p10_excess_return_pct'),'quality_flags':v.get('quality_flags')} for m,v in (market_route_audit.get('market_quality') or {}).items()},'watch_candidates':market_route_audit.get('watch_candidates')},'kr_entry_signal_scout_summary':{'run_at':kr_entry_signal_scout.get('run_at'),'summary':kr_entry_signal_scout.get('summary'),'top_results':[{'logic':x.get('logic'),'family':x.get('family'),'verdict':x.get('verdict'),'avg_excess_return_pct':((x.get('summary') or {}).get('avg_excess_return_pct')),'expected_excess_value_pct':((x.get('summary') or {}).get('expected_excess_value_pct')),'p10_excess_return_pct':((x.get('summary') or {}).get('p10_excess_return_pct')),'quality_score':((x.get('summary') or {}).get('quality_score')),'quality_flags':((x.get('summary') or {}).get('quality_flags'))} for x in (kr_entry_signal_scout.get('results') or [])[:4]]},'kr_multi_evidence_signal_scout_summary':{'run_at':kr_multi_evidence_signal_scout.get('run_at'),'summary':kr_multi_evidence_signal_scout.get('summary'),'input_summary':kr_multi_evidence_signal_scout.get('input_summary'),'top_items':[{'symbol':x.get('symbol'),'score':x.get('score'),'verdict':x.get('verdict'),'blockers':x.get('blockers'),'evidence':x.get('evidence'),'outcome_preview':x.get('outcome_preview')} for x in (kr_multi_evidence_signal_scout.get('items') or [])[:5]]},'relative_excess_gate_retest_summary':{'run_at':relative_excess_gate_retest.get('run_at'),'summary':relative_excess_gate_retest.get('summary'),'top_results':[{'policy':x.get('policy'),'verdict':x.get('verdict'),'delta':x.get('delta_vs_baseline'),'sample_count':((x.get('summary') or {}).get('sample_count')),'avg_excess_return_pct':((x.get('summary') or {}).get('avg_excess_return_pct')),'expected_excess_value_pct':((x.get('summary') or {}).get('expected_excess_value_pct')),'p10_excess_return_pct':((x.get('summary') or {}).get('p10_excess_return_pct')),'quality_score':((x.get('summary') or {}).get('quality_score'))} for x in (relative_excess_gate_retest.get('results') or [])[:4]]},'audit_tail_quarantine_scout_summary':{'run_at':audit_tail_quarantine_scout.get('run_at'),'summary':audit_tail_quarantine_scout.get('summary'),'baseline':audit_tail_quarantine_scout.get('baseline'),'top_periods':audit_tail_quarantine_scout.get('period_candidates'),'top_symbols':audit_tail_quarantine_scout.get('symbol_candidates'),'experiments':audit_tail_quarantine_scout.get('experiments')},'positive_cohort_scout_summary':{'run_at':positive_cohort_scout.get('run_at'),'summary':positive_cohort_scout.get('summary'),'baseline':positive_cohort_scout.get('baseline'),'top_candidates':positive_cohort_scout.get('candidates')},'experiment_escalation_summary':{'run_at':experiment_escalation.get('run_at'),'summary':experiment_escalation.get('summary'),'audit_context':experiment_escalation.get('audit_context'),'remaining_blockers':experiment_escalation.get('remaining_blockers'),'escalation_level':experiment_escalation.get('escalation_level'),'reason':experiment_escalation.get('reason'),'forbidden_repeats':experiment_escalation.get('forbidden_repeats'),'bold_experiments':experiment_escalation.get('bold_experiments')},'kr_bold_experiment_retest_summary':{'run_at':kr_bold_experiment_retest.get('run_at'),'summary':kr_bold_experiment_retest.get('summary'),'proposal_id':kr_bold_experiment_retest.get('proposal_id'),'best_logic':kr_bold_experiment_retest.get('best_logic'),'baseline':kr_bold_experiment_retest.get('baseline'),'top_results':kr_bold_experiment_retest.get('results')},'kr_multi_evidence_entry_retest_summary':{'run_at':kr_multi_evidence_entry_retest.get('run_at'),'summary':kr_multi_evidence_entry_retest.get('summary'),'lookahead_policy':kr_multi_evidence_entry_retest.get('lookahead_policy'),'top_results':kr_multi_evidence_entry_retest.get('results')},'direct_supply_repetition_retest_summary':{'run_at':direct_supply_repetition_retest.get('run_at'),'summary':direct_supply_repetition_retest.get('summary'),'lookahead_policy':direct_supply_repetition_retest.get('lookahead_policy'),'top_results':direct_supply_repetition_retest.get('results')},'us_route_eligibility_summary':{'run_at':us_route_eligibility.get('run_at'),'summary':us_route_eligibility.get('summary'),'verdict':us_route_eligibility.get('verdict'),'blockers':us_route_eligibility.get('blockers'),'cautions':us_route_eligibility.get('cautions'),'us_quality':us_route_eligibility.get('us_quality'),'kr_quality':us_route_eligibility.get('kr_quality')},'us_relative_strength_pullback_retest_summary':{'run_at':us_relative_strength_pullback_retest.get('run_at'),'summary':us_relative_strength_pullback_retest.get('summary'),'proposal_id':us_relative_strength_pullback_retest.get('proposal_id'),'baseline':us_relative_strength_pullback_retest.get('baseline'),'top_results':us_relative_strength_pullback_retest.get('results')},'tail_first_segmented_retest_summary':{'run_at':tail_first_segmented_retest.get('run_at'),'summary':tail_first_segmented_retest.get('summary'),'market_summary':tail_first_segmented_retest.get('market_summary'),'top_results':tail_first_segmented_retest.get('results')},'recommendations_summary':{'run_at':recs.get('run_at'),'active_strategy_count':recs.get('active_strategy_count'),'market_counts':recs.get('market_counts'),'item_count':len(recs.get('items',[]) or []),'trade_eligible_count':sum(1 for r in (recs.get('items') or []) if r.get('trade_eligible')),'bucket_counts':trade_counts},'internal_signal_board_summary':signal_board.get('summary'),'shadow_recommendations_summary':{'run_at':shadow_recs.get('run_at'),'item_count':len(shadow_recs.get('items',[]) or []),'candidate_count':shadow_recs.get('candidate_count'),'market_counts':shadow_recs.get('market_counts')},'discovery_validation_summary':{'run_at':discovery_validation.get('run_at'),'processed_combinations':discovery_validation.get('processed_combinations'),'saved':discovery_validation.get('saved'),'processed_by_logic':discovery_validation.get('processed_by_logic')},'integrity_summary':{'run_at':integrity.get('run_at'),'status':integrity.get('status'),'summary':integrity.get('summary'),'problem_count':len(integrity.get('problems') or []),'warning_count':len(integrity.get('warnings') or [])},'current_recommendation_validation_summary':{'run_at':current_validation.get('run_at'),'symbols':current_validation.get('symbols'),'logics':current_validation.get('logics'),'processed_combinations':((current_validation.get('worker') or {}).get('processed_combinations')),'saved':((current_validation.get('worker') or {}).get('saved')),'status':(current_validation.get('contract') or {}).get('status')},'outcome_summary':{'run_at':outcomes.get('run_at'),'updated_rows':outcomes.get('updated_rows'),'status_counts':outcomes.get('status_counts'),'summary':outcomes.get('summary')},'strategy_context_outcome_summary':{'run_at':strategy_context_ledger.get('run_at'),'summary':strategy_context_ledger.get('summary'),'warnings':strategy_context_ledger.get('warnings')},'paper_fund_league_summary':{'run_at':paper_funds.get('run_at'),'run_count':paper_funds.get('run_count'),'fund_count':paper_funds.get('fund_count'),'summary':paper_funds.get('summary'),'retired_this_run':paper_funds.get('retired_this_run')},'paper_fund_historical_replay_summary':{'run_at':paper_fund_replay.get('run_at'),'actual_run_count':paper_fund_replay.get('actual_run_count'),'fund_count':paper_fund_replay.get('fund_count'),'summary':paper_fund_replay.get('summary'),'warnings':paper_fund_replay.get('warnings')},'paper_fund_price_replay_summary':{'run_at':paper_fund_price_replay.get('run_at'),'trading_days':paper_fund_price_replay.get('trading_days'),'fund_count':paper_fund_price_replay.get('fund_count'),'summary':paper_fund_price_replay.get('summary'),'warnings':paper_fund_price_replay.get('warnings')},'fund_org_summary':{'registry':fund_registry.get('summary'),'performance':fund_eval.get('summary'),'risk':fund_risk.get('summary'),'consensus':fund_consensus.get('summary'),'recommendation_consensus':fund_recommendation_consensus.get('summary'),'specialist_consensus':read_json('/tmp/fund_specialist_consensus_latest.json').get('summary'),'committee_fund_universe':committee_fund_universe.get('summary'),'health_regime':fund_health_regime.get('summary'),'market_context':recommendation_market_context.get('summary'),'common_universe':{'item_count':common_universe.get('item_count'),'market_counts':common_universe.get('market_counts'),'run_at':common_universe.get('run_at')}},'recommendation_funnel_summary':{'run_at':funnel.get('run_at'),'role':funnel.get('role'),'summary_text':funnel.get('summary_text'),'summary':funnel.get('summary'),'stages':funnel.get('stages')},'org_improvement_summary':{'evaluator_run_at':org_eval.get('run_at'),'evaluator_verdict':org_eval.get('verdict'),'health_score':org_eval.get('health_score'),'finding_count':len(org_eval.get('findings') or []),'guardian_run_at':org_guardian.get('run_at'),'guardian_summary':org_guardian.get('summary'),'architecture_run_at':org_architecture.get('run_at'),'architecture_summary':org_architecture.get('summary'),'architecture_action_count':((org_architecture.get('summary') or {}).get('action_count')),'architecture_watch_count':((org_architecture.get('summary') or {}).get('watch_count')),'architecture_reviews':[{'kind':x.get('kind'),'severity':x.get('severity'),'title':x.get('title'),'recommendation':x.get('recommendation'),'evidence':x.get('evidence')} for x in (org_architecture.get('reviews') or [])[:5]],'patch_proposal_count':len(org_guardian.get('patch_proposals') or []),'patch_proposals':[{'area':x.get('area'),'title':x.get('title'),'risk':x.get('risk'),'evidence':x.get('evidence')} for x in (org_guardian.get('patch_proposals') or [])[:5]]},'calibration_summary':{'run_at':calibration.get('run_at'),'role':calibration.get('role'),'summary_text':calibration.get('summary_text'),'sample_count':calibration.get('sample_count'),'findings':calibration.get('findings'),'summary':calibration.get('summary')},'supply_weight_evaluation_summary':{'run_at':supply_weight_eval.get('run_at'),'horizon_days':supply_weight_eval.get('horizon_days'),'rows_scanned':supply_weight_eval.get('rows_scanned'),'proposal_count':len(supply_weight_eval.get('weight_adjustment_proposals') or []),'warnings':supply_weight_eval.get('warnings'),'summary':supply_weight_eval.get('summary')},'investor_flow_outcome_evaluation_summary':{'run_at':investor_flow_outcome_eval.get('run_at'),'horizon_days':investor_flow_outcome_eval.get('horizon_days'),'rows_scanned':investor_flow_outcome_eval.get('rows_scanned'),'proposal_count':len(investor_flow_outcome_eval.get('weight_adjustment_proposals') or []),'warnings':investor_flow_outcome_eval.get('warnings'),'summary':investor_flow_outcome_eval.get('summary')},'target_return_adjustment_evaluation_summary':{'run_at':target_return_eval.get('run_at'),'horizon_days':target_return_eval.get('horizon_days'),'rows_scanned':target_return_eval.get('rows_scanned'),'proposal_count':len(target_return_eval.get('target_adjustment_proposals') or []),'warnings':target_return_eval.get('warnings'),'summary':target_return_eval.get('summary')},'validation_summary':{'run_at':audit.get('run_at'),'cutoff_meta':audit.get('cutoff_meta'),'latest_cutoff':audit.get('latest_cutoff'),'items_total_filtered':audit.get('items_total_filtered'),'items_total_audited':audit.get('items_total_audited'),'items_total_candidate_buy_zone':audit.get('items_total_candidate_buy_zone'),'items_preview_filter':audit.get('items_preview_filter'),'action_counts':audit.get('action_counts'),'preview_count':len(audit.get('items',[]) or []),'best_logic':(audit.get('summary') or {}).get('best_logic'),'best':(audit.get('summary') or {}).get('best')},'steps':steps,'warnings':list(dict.fromkeys(w for s in steps for w in s.get('warnings',[]))),'next_actions':next_actions}
+     report['recommendations_summary'].update({
+@@ -1185,4 +1190,4 @@
+     if required_failures: sys.exit(1)
+ 
+ 
+-if __name__=='__main__': main()
++if __name__=='__main__': raise SystemExit(main())
+diff --git a/tools/diagnostics/paper_trader_contract_check.py b/tools/diagnostics/paper_trader_contract_check.py
+--- a/tools/diagnostics/paper_trader_contract_check.py
++++ b/tools/diagnostics/paper_trader_contract_check.py
+@@ -37,6 +37,22 @@
+ 
+ def status(ok: bool, name: str, detail: str) -> dict:
+     return {"ok": ok, "name": name, "detail": detail}
++
++def wrapper_has_pause_guard(wrapper: Path, text: str) -> bool:
++    if wrapper.name != 'run_research_org_cron.sh':
++        return 'batch_pause_guard.py' in text and '--skip-status' in text
++    root=wrapper.resolve().parents[1]
++    try:
++        manager=(root/'tools/agents/lib/research_execution.py').read_text()
++        worker=(root/'scripts/research_org_worker.sh').read_text()
++    except OSError: return False
++    return all((
++        'research_execution --wrapper "$@"' in text,
++        'research_execution --verify-worker' in worker,
++        'reason=maintenance(root)' in manager,
++        "'configs/research_execution.json'" in manager,
++        "'state/batch_pause_guard.json'" in manager,
++    ))
+ 
+ def main() -> int:
+     data = {name: load(path) for name, path in CHECKS}
+@@ -145,7 +161,7 @@
+         except Exception as exc:
+             checks.append(status(False, f"{wrapper.name}_readable", str(exc)))
+             continue
+-        has_guard = "batch_pause_guard.py" in text and "--skip-status" in text
++        has_guard = wrapper_has_pause_guard(wrapper,text)
+         checks.append(status(
+             has_guard,
+             f"{wrapper.name}_uses_source_edit_pause_guard",

@@ -1,0 +1,44 @@
+{
+  "source_evidence_sha256": "7c2a1c037c7ab7d2e14b3b9254adc3db50509bee22aa87b16ce9b4aa55e5f734",
+  "observed_at": "2026-09-15T08:20:58.335059+00:00",
+  "contract": "Operator-selected observed D + master realtime identity rule; exact response validation required on every request. Not all-symbol API proof or official guaranteed prefix specification.",
+  "samples": [
+    {
+      "market": "KR",
+      "exchange": "KOSPI",
+      "symbol": "0120G0",
+      "identity_key": "stck_shrn_iscd",
+      "identity": "0120G0",
+      "quote_route": "/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice"
+    },
+    {
+      "market": "US",
+      "exchange": "NAS",
+      "symbol": "COST",
+      "identity_key": "rsym",
+      "identity": "DNASCOST",
+      "quote_route": "/uapi/overseas-price/v1/quotations/dailyprice"
+    },
+    {
+      "market": "US",
+      "exchange": "NYS",
+      "symbol": "KO",
+      "identity_key": "rsym",
+      "identity": "DNYSKO",
+      "quote_route": "/uapi/overseas-price/v1/quotations/dailyprice"
+    },
+    {
+      "market": "US",
+      "exchange": "AMS",
+      "symbol": "BTG",
+      "identity_key": "rsym",
+      "identity": "DAMSBTG",
+      "quote_route": "/uapi/overseas-price/v1/quotations/dailyprice"
+    }
+  ],
+  "limitations": [
+    "Four quote GETs only; tokenPOST/account/order/retry/cache-write0.",
+    "US newest row can be incomplete; request period/calendar close plus3600 grace remain mandatory.",
+    "XASE calendar validation remains operator pending."
+  ]
+}

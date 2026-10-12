@@ -1,0 +1,16 @@
+✔ KR daily publication renders ten cards, basis, daily selection and ranking limitations (14.405084ms)
+✔ same-cohort comparison discloses selected and nonselected waiting observations (2.125917ms)
+✔ CR015 actual app restores normalized return URL position and open card without writing data (13.0585ms)
+✔ CR015 collapsed card prioritizes identity prices date facts and risk; details retain full facts (11.378125ms)
+✔ CR015 missing and expired states remain visible and cannot borrow prices or invent names (0.175541ms)
+✔ CR015 source text is escaped in collapsed and expanded output (0.297666ms)
+✔ CR015 name market validity filters select the same records in cards and comparison table (0.941333ms)
+✔ CR015 pagination retains comparison filters and sorting; filter empty is not analysis zero (2.437125ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.561417

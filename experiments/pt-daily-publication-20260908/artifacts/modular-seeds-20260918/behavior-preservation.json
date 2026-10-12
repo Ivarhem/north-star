@@ -1,0 +1,16 @@
+{
+  "unchanged_function_bodies": [
+    "paper_policy_valid",
+    "observation_basis",
+    "make_decisions",
+    "calculate",
+    "verified_points",
+    "advance"
+  ],
+  "changed_existing_files": [
+    "terminal/auto_performance.py",
+    "terminal/selection_observations.py",
+    "AGENTS.md",
+    "docs/PRD.md"
+  ]
+}

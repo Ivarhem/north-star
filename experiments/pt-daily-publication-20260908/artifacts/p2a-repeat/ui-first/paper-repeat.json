@@ -1,0 +1,983 @@
+{
+  "synthetic_only": true,
+  "full": {
+    "current_cycle": "D3",
+    "cursor": 9,
+    "evaluation_id": "synthetic-eval",
+    "id": "paper-repeat:synthetic-plan",
+    "interventions": {
+      "cost": null,
+      "currency": "KRW",
+      "recorded_count": 0,
+      "scope": "explicit_observations_only",
+      "seconds": null
+    },
+    "invocations": 4,
+    "kind": "paper_repeat",
+    "label": "합성 반복 모의 실행",
+    "last_attempt": {
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "observed_at": "2026-09-09T12:59:49.838243+00:00",
+      "reason": "paper_mark_recorded",
+      "state": "completed",
+      "step_id": "mark3"
+    },
+    "last_issue": null,
+    "last_normal_cycle": {
+      "cycle_id": "D3",
+      "metrics": {
+        "as_of": "2026-09-12T08:10:00+00:00",
+        "available_cash": "1817.000000",
+        "benchmark_definition": "same_asset_buy_hold_before_fees",
+        "benchmark_return_pct": "-10.000000",
+        "cash": "1817.000000",
+        "cost_basis": "201.000000",
+        "currency": "KRW",
+        "deposits": "0.000000",
+        "drawdown_reason": null,
+        "equity": "2033.000000",
+        "fees": "3.000000",
+        "fill_count": 2,
+        "filled_order_count": 2,
+        "mark_at": "2026-09-12T06:30:00+00:00",
+        "max_drawdown_pct": "0.196367",
+        "missing_valuation_slots": [],
+        "net_return_pct": "1.650000",
+        "quantity": 2,
+        "realized_pnl": "18.000000",
+        "reserved": "0.000000",
+        "return_reason": null,
+        "start_at": "2026-09-09T08:10:00+00:00",
+        "total_pnl": "33.000000",
+        "unrealized_pnl": "15.000000",
+        "valuation_reason": null
+      },
+      "observed_at": "2026-09-09T12:59:49.838243+00:00",
+      "simulation_revision": 9,
+      "virtual_at": "2026-09-12T08:10:00+00:00"
+    },
+    "last_observed_at": "2026-09-09T12:59:49.848902+00:00",
+    "mode": "paper",
+    "open_orders": 0,
+    "plan_hash": "3ee547e8da818355366d6e4bf80bb9db52ff11d02426724add8227fb3ba890b0",
+    "plan_id": "synthetic-plan",
+    "recent_steps": [
+      {
+        "attempt": 1,
+        "cycle_id": "$declaration",
+        "event": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "command_id": "f0279584b9f7e59c45c3d70b173d6c903158e002d853c81c35bd29adaa11c390",
+          "reason": "declaration_pinned",
+          "state": "completed"
+        },
+        "observed_at": "2026-09-09T12:59:49.144111+00:00",
+        "request_hash": "82cf2d98bf598695c5b8e80959cf47cbae578701a437b5936504e9ad73e460db",
+        "step_id": "$declare"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D0",
+        "event": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "command_id": "7401ec2e94ab7a225d2f2a5d1875bd348d755d6e78906f033c1447d4cb459c08",
+          "intent_id": "141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f",
+          "reason": "paper_intent_recorded",
+          "state": "open"
+        },
+        "observed_at": "2026-09-09T12:59:49.178345+00:00",
+        "request_hash": "866bfad4ea9a5f85f61e36c50caff990c66099276b51c871d84029de0517b0ba",
+        "step_id": "buy"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "2fed3d5c6a93261b0f5f6ecf4b9cdc164fcee0c587e47a1725ff5323a46bb67b",
+          "intent_id": "141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f",
+          "reason": "simulated_fill",
+          "state": "partial"
+        },
+        "observed_at": "2026-09-09T12:59:49.394587+00:00",
+        "request_hash": "71f2272dac6be9c7d9d83e4fb63338b9ca7b3b9b8862c76e1174e05982f43a2d",
+        "step_id": "buy-fill"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "efeaf8da2217dbc6a94ca3f0f80e008f2edf9d31e85607428d587602331ead0f",
+          "reason": "unfilled_reservation_released",
+          "state": "cancelled"
+        },
+        "observed_at": "2026-09-09T12:59:49.420756+00:00",
+        "request_hash": "8417f1be157270831ff936721cb6a675a2bbd4801e5b75e03667ed01ddeed8b9",
+        "step_id": "cancel"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "fc22c6e1e2132f6e849ccd307fe2a9127d423252ec248141e968ea8d1fecd1ce",
+          "reason": "paper_mark_recorded",
+          "state": "completed"
+        },
+        "observed_at": "2026-09-09T12:59:49.444482+00:00",
+        "request_hash": "ace1d8aea9814d15880981bfc1f9fdd91d0d038a1149b28d566235a0b51b3266",
+        "step_id": "mark1"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D2",
+        "event": {
+          "as_of": "2026-09-11T08:10:00+00:00",
+          "command_id": "6180709c1a54e5873eecdc9762601e2df6c28cf86d9da4e2fa3e846a0a4232d1",
+          "reason": "paper_mark_recorded",
+          "state": "completed"
+        },
+        "observed_at": "2026-09-09T12:59:49.634548+00:00",
+        "request_hash": "383421a52f6a014dce7c001bebaf0af2a2978dbdd94614cbb51125229c54e78c",
+        "step_id": "mark2"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D3",
+        "event": {
+          "as_of": "2026-09-12T08:10:00+00:00",
+          "command_id": "e73dfb925274b963679c45785754c40698a51ba3363c7a57a6dd2695fb2f829f",
+          "reason": "paper_mark_recorded",
+          "state": "completed"
+        },
+        "observed_at": "2026-09-09T12:59:49.838243+00:00",
+        "request_hash": "aac096ee4aee294925d86a9625a8f556719040e5707204140cede99dd3476dce",
+        "step_id": "mark3"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "fc35b6a5b5c3722b97da7091432d84c479568f7a4e7ca8bd29bcfcb74cd5241f",
+          "intent_id": "b0d63df7bc9622600f9f9299c701e2812030fe89c29b095aef9e1cffbd624bf8",
+          "reason": "paper_intent_recorded",
+          "state": "open"
+        },
+        "observed_at": "2026-09-09T12:59:49.464588+00:00",
+        "request_hash": "35482e91eac488d7b63994323e4e6f8e3c24ae8a6ff67b030219056797a5e57f",
+        "step_id": "sell"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D2",
+        "event": {
+          "as_of": "2026-09-11T08:10:00+00:00",
+          "command_id": "67b560ef66a2379c973dd7caebde88d2cb19cdf451f942b03a29e21891d9a6e0",
+          "intent_id": "b0d63df7bc9622600f9f9299c701e2812030fe89c29b095aef9e1cffbd624bf8",
+          "reason": "simulated_fill",
+          "state": "filled"
+        },
+        "observed_at": "2026-09-09T12:59:49.594101+00:00",
+        "request_hash": "0982be696103ddd900c557dae311b9c082663590fd1f7c6bfb22eb419de3933c",
+        "step_id": "sell-fill"
+      }
+    ],
+    "recovery_attempts": 0,
+    "revision": 18,
+    "rows": [],
+    "state": "completed",
+    "summary": "사전에 정한 합성 계획의 처리 기록 · 실제 반복 운용이나 수익성 검증 아님",
+    "synthetic": true,
+    "total_commands": 9,
+    "virtual_through": "2026-09-12T08:10:00+00:00"
+  },
+  "simulation": {
+    "anchor": {
+      "asset": "772153e88a879b77e6f40c8b180f7fa5aa3421493c0ea8faec84cc205917b4b0",
+      "basis": {
+        "contract_version": "synthetic-price-v1",
+        "currency": "KRW",
+        "market": "KR",
+        "price_basis": "yahoo_chart_close",
+        "provider": "yahoo_chart",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "symbol": "SYNTH",
+        "unit": "price_per_share"
+      },
+      "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+      "calendar_evidence_hash": "bb7c6a266736925764b27b9631464011085c48a5c7604056f38dea98b31dc9b3",
+      "currency": "KRW",
+      "decided_at": "2026-09-09T08:10:00+00:00",
+      "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+      "entry_ended_at": "2026-09-09T06:30:00+00:00",
+      "entry_known_at": "2026-09-09T08:10:00+00:00",
+      "entry_point": {
+        "ended_at": "2026-09-09T06:30:00+00:00",
+        "price": 120,
+        "split_events": {}
+      },
+      "entry_price": 120,
+      "entry_trading_day": "2026-09-09",
+      "evidence": {
+        "collected_at": "2026-09-09T08:10:00+00:00",
+        "counterevidence": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어."
+          }
+        ],
+        "facts": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "직전 관측 대비 8.11%, 최근 5회 평균 108.00."
+          }
+        ],
+        "source_at": "2026-09-09T06:30:00+00:00",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "title": "SYNTH · 기술 근거"
+      },
+      "input_hash": "7b5115e72dff9d6eeb53a67bfd349f1e1befc5bec19ff088002e963784db1445",
+      "market": "KR",
+      "paper_policy": {
+        "entry_assumption": "last_confirmed_close_reference",
+        "round_trip_cost_bps": 20,
+        "source_ref": "synthetic:paper-policy",
+        "version": "synthetic-paper-v1"
+      },
+      "paper_policy_hash": "0d2e99d5ee03afe3460dda0d27fb8ffa8bd67d986866837de45228db9da3168e",
+      "policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453",
+      "policy_version": "synthetic-eod-v1",
+      "price_contract": {
+        "allowed_source_prefixes": [
+          "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?"
+        ],
+        "confirmation_grace_seconds": 3600,
+        "instruments": {
+          "SYNTH": {
+            "currency": "KRW",
+            "exchange": "XKRX",
+            "market": "KR",
+            "timezone": "Asia/Seoul"
+          }
+        },
+        "max_age_seconds": 345600,
+        "max_provider_delay_seconds": 900,
+        "price_basis": "yahoo_chart_close",
+        "source_ref": "synthetic:reviewed-response-contract",
+        "unit": "price_per_share",
+        "usage": "eod_research",
+        "version": "synthetic-price-v1"
+      },
+      "provider_at": "2026-09-09T00:00:00+00:00",
+      "publication_committed_at": "2026-09-09T08:10:00+00:00",
+      "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+      "qualification": "eligible",
+      "raw_hash": "ddd2505d842ea28de6cef04c2e06aac05325ab6b2414247740a8755f5b947331",
+      "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+      "source_id": "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351",
+      "stored_at": "2026-09-09T12:59:48.981296+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "valid_until": "2026-09-10T07:30:00+00:00"
+    },
+    "declaration": {
+      "benchmark": "same_asset_buy_hold_before_fees",
+      "cost_method": "weighted_average_including_buy_fees",
+      "cost_version": "synthetic-cost-v1",
+      "currency": "KRW",
+      "declared_at": "2026-09-09T08:10:00+00:00",
+      "end_at": "2026-09-14T08:10:00+00:00",
+      "evaluation_id": "synthetic-eval",
+      "exit_rule": "explicit_reduce_only",
+      "fee_buy": "2",
+      "fee_sell": "1",
+      "fill_version": "synthetic-eod-fill-v1",
+      "initial_cash": "2000",
+      "market": "KR",
+      "max_exposure": "2500",
+      "max_fill_shares": 4,
+      "max_loss": "500",
+      "max_orders": 20,
+      "max_position_shares": 20,
+      "mode": "paper",
+      "order_ttl_seconds": 400000,
+      "research_policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453",
+      "rounding": "six_decimals_half_up",
+      "slippage_bps": "0",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "synthetic": true,
+      "transfer_policy": "synthetic_deposits_only",
+      "valuation_times": [
+        "2026-09-10T06:30:00+00:00",
+        "2026-09-11T06:30:00+00:00",
+        "2026-09-12T06:30:00+00:00"
+      ],
+      "volume_fraction": "0.01"
+    },
+    "evaluation_id": "synthetic-eval",
+    "id": "paper-simulation:synthetic-eval",
+    "kind": "paper_simulation",
+    "label": "격리 모의 주문·잔고 평가",
+    "last_attempt": {
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "command_id": "e73dfb925274b963679c45785754c40698a51ba3363c7a57a6dd2695fb2f829f",
+      "reason": "paper_mark_recorded",
+      "state": "completed"
+    },
+    "last_valid_result": {
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "available_cash": "1817.000000",
+      "benchmark_definition": "same_asset_buy_hold_before_fees",
+      "benchmark_return_pct": "-10.000000",
+      "cash": "1817.000000",
+      "cost_basis": "201.000000",
+      "currency": "KRW",
+      "deposits": "0.000000",
+      "drawdown_reason": null,
+      "equity": "2033.000000",
+      "fees": "3.000000",
+      "fill_count": 2,
+      "filled_order_count": 2,
+      "mark_at": "2026-09-12T06:30:00+00:00",
+      "max_drawdown_pct": "0.196367",
+      "missing_valuation_slots": [],
+      "net_return_pct": "1.650000",
+      "quantity": 2,
+      "realized_pnl": "18.000000",
+      "reserved": "0.000000",
+      "return_reason": null,
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "total_pnl": "33.000000",
+      "unrealized_pnl": "15.000000",
+      "valuation_reason": null
+    },
+    "limitation": "완료 봉을 참고한 가정 체결이며 실제 유동성·체결을 보증하지 않아. 평가 시점 누락은 낙폭 0이 아니야.",
+    "metrics": {
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "available_cash": "1817.000000",
+      "benchmark_definition": "same_asset_buy_hold_before_fees",
+      "benchmark_return_pct": "-10.000000",
+      "cash": "1817.000000",
+      "cost_basis": "201.000000",
+      "currency": "KRW",
+      "deposits": "0.000000",
+      "drawdown_reason": null,
+      "equity": "2033.000000",
+      "fees": "3.000000",
+      "fill_count": 2,
+      "filled_order_count": 2,
+      "mark_at": "2026-09-12T06:30:00+00:00",
+      "max_drawdown_pct": "0.196367",
+      "missing_valuation_slots": [],
+      "net_return_pct": "1.650000",
+      "quantity": 2,
+      "realized_pnl": "18.000000",
+      "reserved": "0.000000",
+      "return_reason": null,
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "total_pnl": "33.000000",
+      "unrealized_pnl": "15.000000",
+      "valuation_reason": null
+    },
+    "mode": "paper",
+    "orders": [
+      {
+        "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+        "expires_at": "2026-09-13T23:16:40+00:00",
+        "fills": [
+          {
+            "assumption": "subsequent_completed_close_reference_not_actual_execution",
+            "ended_at": "2026-09-10T06:30:00+00:00",
+            "fee": "2.000000",
+            "fill_id": "808dda3f192d79aa2318d23f8cdacc78687f00438ef7338db6ad6dc054247831",
+            "intent_id": "141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f",
+            "known_at": "2026-09-10T08:10:00+00:00",
+            "price": "100.000000",
+            "quantity": 4,
+            "recorded_as_of": "2026-09-10T08:10:00+00:00",
+            "side": "buy",
+            "source_evidence": {
+              "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+              "calendar_evidence_hash": "9468a3cd7db9e3195a7d3877e42c8556f464d99e7f218099a42fa9193778ed48",
+              "id": "b8e5654448864fdcbacf9edad0e8b72a17fb94f0863a0979828ea465f6bfeb45",
+              "provider_at": "2026-09-10T00:00:00+00:00",
+              "raw_hash": "019f1be3c6bba746b930220241db74d95c16f0e7bcbb28fe0af631aa1e1be1b0",
+              "source_id": "e564ba0e59ed5b467839972d2a67237ea7bf1623ffdc6c22b23bb23ee6ef0b96",
+              "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo"
+            }
+          }
+        ],
+        "intent_at": "2026-09-09T08:10:00+00:00",
+        "intent_id": "141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f",
+        "last_reason": "simulated_fill",
+        "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+        "quantity": 10,
+        "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+        "reference_price": "120.000000",
+        "remaining": 6,
+        "risk_receipt": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "declaration_hash": "5158adf41bc5941304135c602cb05be55a3b1bd7d4f7f32b52fc1a40a2885fed",
+          "reasons": [],
+          "state": "pass"
+        },
+        "side": "buy",
+        "status": "cancelled"
+      },
+      {
+        "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+        "expires_at": "2026-09-14T08:10:00+00:00",
+        "fills": [
+          {
+            "assumption": "subsequent_completed_close_reference_not_actual_execution",
+            "ended_at": "2026-09-11T06:30:00+00:00",
+            "fee": "1.000000",
+            "fill_id": "878549ff560fb15366930d581f62cb373596d0c172fda45248510fb1d4da8688",
+            "intent_id": "b0d63df7bc9622600f9f9299c701e2812030fe89c29b095aef9e1cffbd624bf8",
+            "known_at": "2026-09-11T08:10:00+00:00",
+            "price": "110.000000",
+            "quantity": 2,
+            "recorded_as_of": "2026-09-11T08:10:00+00:00",
+            "side": "sell",
+            "source_evidence": {
+              "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+              "calendar_evidence_hash": "471acd67d9d9caef874e8ea9fe89c9145ad059fff076004528af2b27ce287040",
+              "id": "9e58d32e706977d32ec0a66c7099144c9f6590697774887d07cc4e9c639d89d1",
+              "provider_at": "2026-09-11T00:00:00+00:00",
+              "raw_hash": "384396e93d856bccfd63a985df95cb78136ed57784bf0a268ae6a2328c06577e",
+              "source_id": "35d3bae5c2b438774987aec2973c8310bf85fe1f5343eecc9b356f7e9427b7d6",
+              "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo"
+            }
+          }
+        ],
+        "intent_at": "2026-09-10T08:10:00+00:00",
+        "intent_id": "b0d63df7bc9622600f9f9299c701e2812030fe89c29b095aef9e1cffbd624bf8",
+        "last_reason": "simulated_fill",
+        "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+        "quantity": 2,
+        "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+        "reference_price": "100.000000",
+        "remaining": 0,
+        "risk_receipt": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "declaration_hash": "5158adf41bc5941304135c602cb05be55a3b1bd7d4f7f32b52fc1a40a2885fed",
+          "reasons": [],
+          "state": "pass"
+        },
+        "side": "sell",
+        "status": "filled"
+      }
+    ],
+    "revision": 9,
+    "rows": [],
+    "state": "completed",
+    "summary": "합성 격리 모의 체결 · 실제 체결/투자 수익 아님",
+    "synthetic": true,
+    "transfers": []
+  },
+  "partial": {
+    "id": "paper-repeat:synthetic-plan",
+    "kind": "paper_repeat",
+    "mode": "paper",
+    "synthetic": true,
+    "plan_id": "synthetic-plan",
+    "evaluation_id": "synthetic-eval",
+    "plan_hash": "3ee547e8da818355366d6e4bf80bb9db52ff11d02426724add8227fb3ba890b0",
+    "revision": 11,
+    "state": "waiting_cycle",
+    "cursor": 6,
+    "total_commands": 9,
+    "current_cycle": "D1",
+    "last_attempt": {
+      "as_of": "2026-09-10T08:10:00+00:00",
+      "observed_at": "2026-09-09T12:59:49.464588+00:00",
+      "reason": "paper_intent_recorded",
+      "state": "open",
+      "step_id": "sell"
+    },
+    "last_normal_cycle": null,
+    "last_issue": null,
+    "open_orders": 1,
+    "invocations": 2,
+    "recovery_attempts": 0,
+    "last_observed_at": "2026-09-09T12:59:49.470687+00:00",
+    "virtual_through": "2026-09-10T08:10:00+00:00",
+    "recent_steps": [
+      {
+        "attempt": 1,
+        "cycle_id": "$declaration",
+        "event": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "command_id": "f0279584b9f7e59c45c3d70b173d6c903158e002d853c81c35bd29adaa11c390",
+          "reason": "declaration_pinned",
+          "state": "completed"
+        },
+        "observed_at": "2026-09-09T12:59:49.144111+00:00",
+        "request_hash": "82cf2d98bf598695c5b8e80959cf47cbae578701a437b5936504e9ad73e460db",
+        "step_id": "$declare"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D0",
+        "event": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "command_id": "7401ec2e94ab7a225d2f2a5d1875bd348d755d6e78906f033c1447d4cb459c08",
+          "intent_id": "141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f",
+          "reason": "paper_intent_recorded",
+          "state": "open"
+        },
+        "observed_at": "2026-09-09T12:59:49.178345+00:00",
+        "request_hash": "866bfad4ea9a5f85f61e36c50caff990c66099276b51c871d84029de0517b0ba",
+        "step_id": "buy"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "2fed3d5c6a93261b0f5f6ecf4b9cdc164fcee0c587e47a1725ff5323a46bb67b",
+          "intent_id": "141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f",
+          "reason": "simulated_fill",
+          "state": "partial"
+        },
+        "observed_at": "2026-09-09T12:59:49.394587+00:00",
+        "request_hash": "71f2272dac6be9c7d9d83e4fb63338b9ca7b3b9b8862c76e1174e05982f43a2d",
+        "step_id": "buy-fill"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "efeaf8da2217dbc6a94ca3f0f80e008f2edf9d31e85607428d587602331ead0f",
+          "reason": "unfilled_reservation_released",
+          "state": "cancelled"
+        },
+        "observed_at": "2026-09-09T12:59:49.420756+00:00",
+        "request_hash": "8417f1be157270831ff936721cb6a675a2bbd4801e5b75e03667ed01ddeed8b9",
+        "step_id": "cancel"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "fc22c6e1e2132f6e849ccd307fe2a9127d423252ec248141e968ea8d1fecd1ce",
+          "reason": "paper_mark_recorded",
+          "state": "completed"
+        },
+        "observed_at": "2026-09-09T12:59:49.444482+00:00",
+        "request_hash": "ace1d8aea9814d15880981bfc1f9fdd91d0d038a1149b28d566235a0b51b3266",
+        "step_id": "mark1"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "fc35b6a5b5c3722b97da7091432d84c479568f7a4e7ca8bd29bcfcb74cd5241f",
+          "intent_id": "b0d63df7bc9622600f9f9299c701e2812030fe89c29b095aef9e1cffbd624bf8",
+          "reason": "paper_intent_recorded",
+          "state": "open"
+        },
+        "observed_at": "2026-09-09T12:59:49.464588+00:00",
+        "request_hash": "35482e91eac488d7b63994323e4e6f8e3c24ae8a6ff67b030219056797a5e57f",
+        "step_id": "sell"
+      }
+    ],
+    "interventions": {
+      "recorded_count": 0,
+      "seconds": null,
+      "cost": null,
+      "currency": "KRW",
+      "scope": "explicit_observations_only"
+    },
+    "label": "합성 반복 모의 실행",
+    "rows": [],
+    "summary": "사전에 정한 합성 계획의 처리 기록 · 실제 반복 운용이나 수익성 검증 아님"
+  },
+  "waiting": {
+    "id": "paper-repeat:synthetic-plan",
+    "kind": "paper_repeat",
+    "mode": "paper",
+    "synthetic": true,
+    "plan_id": "synthetic-plan",
+    "evaluation_id": "synthetic-eval",
+    "plan_hash": "3ee547e8da818355366d6e4bf80bb9db52ff11d02426724add8227fb3ba890b0",
+    "revision": 5,
+    "state": "waiting_input",
+    "cursor": 2,
+    "total_commands": 9,
+    "current_cycle": "D0",
+    "last_attempt": {
+      "as_of": "2026-09-10T08:10:00+00:00",
+      "observed_at": "2026-09-09T12:59:50.119837+00:00",
+      "reason": "input_waiting",
+      "state": "waiting_input"
+    },
+    "last_normal_cycle": null,
+    "last_issue": null,
+    "open_orders": 1,
+    "invocations": 1,
+    "recovery_attempts": 0,
+    "last_observed_at": "2026-09-09T12:59:50.119851+00:00",
+    "virtual_through": "2026-09-10T08:10:00+00:00",
+    "recent_steps": [
+      {
+        "attempt": 1,
+        "cycle_id": "$declaration",
+        "event": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "command_id": "f0279584b9f7e59c45c3d70b173d6c903158e002d853c81c35bd29adaa11c390",
+          "reason": "declaration_pinned",
+          "state": "completed"
+        },
+        "observed_at": "2026-09-09T12:59:50.083057+00:00",
+        "request_hash": "82cf2d98bf598695c5b8e80959cf47cbae578701a437b5936504e9ad73e460db",
+        "step_id": "$declare"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D0",
+        "event": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "command_id": "7401ec2e94ab7a225d2f2a5d1875bd348d755d6e78906f033c1447d4cb459c08",
+          "intent_id": "141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f",
+          "reason": "paper_intent_recorded",
+          "state": "open"
+        },
+        "observed_at": "2026-09-09T12:59:50.109613+00:00",
+        "request_hash": "866bfad4ea9a5f85f61e36c50caff990c66099276b51c871d84029de0517b0ba",
+        "step_id": "buy"
+      }
+    ],
+    "interventions": {
+      "recorded_count": 0,
+      "seconds": null,
+      "cost": null,
+      "currency": "KRW",
+      "scope": "explicit_observations_only"
+    },
+    "label": "합성 반복 모의 실행",
+    "rows": [],
+    "summary": "사전에 정한 합성 계획의 처리 기록 · 실제 반복 운용이나 수익성 검증 아님"
+  },
+  "blocked": {
+    "id": "paper-repeat:synthetic-plan",
+    "kind": "paper_repeat",
+    "mode": "paper",
+    "synthetic": true,
+    "plan_id": "synthetic-plan",
+    "evaluation_id": "synthetic-eval",
+    "plan_hash": "3ee547e8da818355366d6e4bf80bb9db52ff11d02426724add8227fb3ba890b0",
+    "revision": 18,
+    "state": "partial",
+    "cursor": 9,
+    "total_commands": 9,
+    "current_cycle": "D3",
+    "last_attempt": {
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "observed_at": "2026-09-09T12:59:51.010447+00:00",
+      "reason": "provider_rate_limited",
+      "state": "blocked",
+      "step_id": "mark3"
+    },
+    "last_normal_cycle": {
+      "cycle_id": "D2",
+      "metrics": {
+        "as_of": "2026-09-11T08:10:00+00:00",
+        "available_cash": "1817.000000",
+        "benchmark_definition": "same_asset_buy_hold_before_fees",
+        "benchmark_return_pct": "-8.333333",
+        "cash": "1817.000000",
+        "cost_basis": "201.000000",
+        "currency": "KRW",
+        "deposits": "0.000000",
+        "drawdown_reason": null,
+        "equity": "2037.000000",
+        "fees": "3.000000",
+        "fill_count": 2,
+        "filled_order_count": 2,
+        "mark_at": "2026-09-11T06:30:00+00:00",
+        "max_drawdown_pct": "0.100000",
+        "missing_valuation_slots": [],
+        "net_return_pct": "1.850000",
+        "quantity": 2,
+        "realized_pnl": "18.000000",
+        "reserved": "0.000000",
+        "return_reason": null,
+        "start_at": "2026-09-09T08:10:00+00:00",
+        "total_pnl": "37.000000",
+        "unrealized_pnl": "19.000000",
+        "valuation_reason": null
+      },
+      "observed_at": "2026-09-09T12:59:50.871210+00:00",
+      "simulation_revision": 8,
+      "virtual_at": "2026-09-11T08:10:00+00:00"
+    },
+    "last_issue": {
+      "attempt": 1,
+      "cycle_id": "D3",
+      "event": {
+        "as_of": "2026-09-12T08:10:00+00:00",
+        "command_id": "e73dfb925274b963679c45785754c40698a51ba3363c7a57a6dd2695fb2f829f",
+        "reason": "provider_rate_limited",
+        "state": "blocked"
+      },
+      "observed_at": "2026-09-09T12:59:51.010447+00:00",
+      "request_hash": "f8ca5e1ce3385cf028a4c70bf29ed20cf14ce13d97574c43d1ed9f5b577b2a45",
+      "step_id": "mark3"
+    },
+    "open_orders": 0,
+    "invocations": 4,
+    "recovery_attempts": 0,
+    "last_observed_at": "2026-09-09T12:59:51.020083+00:00",
+    "virtual_through": "2026-09-12T08:10:00+00:00",
+    "recent_steps": [
+      {
+        "attempt": 1,
+        "cycle_id": "$declaration",
+        "event": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "command_id": "f0279584b9f7e59c45c3d70b173d6c903158e002d853c81c35bd29adaa11c390",
+          "reason": "declaration_pinned",
+          "state": "completed"
+        },
+        "observed_at": "2026-09-09T12:59:50.333473+00:00",
+        "request_hash": "82cf2d98bf598695c5b8e80959cf47cbae578701a437b5936504e9ad73e460db",
+        "step_id": "$declare"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D0",
+        "event": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "command_id": "7401ec2e94ab7a225d2f2a5d1875bd348d755d6e78906f033c1447d4cb459c08",
+          "intent_id": "141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f",
+          "reason": "paper_intent_recorded",
+          "state": "open"
+        },
+        "observed_at": "2026-09-09T12:59:50.376265+00:00",
+        "request_hash": "866bfad4ea9a5f85f61e36c50caff990c66099276b51c871d84029de0517b0ba",
+        "step_id": "buy"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "2fed3d5c6a93261b0f5f6ecf4b9cdc164fcee0c587e47a1725ff5323a46bb67b",
+          "intent_id": "141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f",
+          "reason": "simulated_fill",
+          "state": "partial"
+        },
+        "observed_at": "2026-09-09T12:59:50.531187+00:00",
+        "request_hash": "71f2272dac6be9c7d9d83e4fb63338b9ca7b3b9b8862c76e1174e05982f43a2d",
+        "step_id": "buy-fill"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "efeaf8da2217dbc6a94ca3f0f80e008f2edf9d31e85607428d587602331ead0f",
+          "reason": "unfilled_reservation_released",
+          "state": "cancelled"
+        },
+        "observed_at": "2026-09-09T12:59:50.561050+00:00",
+        "request_hash": "8417f1be157270831ff936721cb6a675a2bbd4801e5b75e03667ed01ddeed8b9",
+        "step_id": "cancel"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "fc22c6e1e2132f6e849ccd307fe2a9127d423252ec248141e968ea8d1fecd1ce",
+          "reason": "paper_mark_recorded",
+          "state": "completed"
+        },
+        "observed_at": "2026-09-09T12:59:50.617159+00:00",
+        "request_hash": "ace1d8aea9814d15880981bfc1f9fdd91d0d038a1149b28d566235a0b51b3266",
+        "step_id": "mark1"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D2",
+        "event": {
+          "as_of": "2026-09-11T08:10:00+00:00",
+          "command_id": "6180709c1a54e5873eecdc9762601e2df6c28cf86d9da4e2fa3e846a0a4232d1",
+          "reason": "paper_mark_recorded",
+          "state": "completed"
+        },
+        "observed_at": "2026-09-09T12:59:50.871210+00:00",
+        "request_hash": "383421a52f6a014dce7c001bebaf0af2a2978dbdd94614cbb51125229c54e78c",
+        "step_id": "mark2"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D3",
+        "event": {
+          "as_of": "2026-09-12T08:10:00+00:00",
+          "command_id": "e73dfb925274b963679c45785754c40698a51ba3363c7a57a6dd2695fb2f829f",
+          "reason": "provider_rate_limited",
+          "state": "blocked"
+        },
+        "observed_at": "2026-09-09T12:59:51.010447+00:00",
+        "request_hash": "f8ca5e1ce3385cf028a4c70bf29ed20cf14ce13d97574c43d1ed9f5b577b2a45",
+        "step_id": "mark3"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D1",
+        "event": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "command_id": "fc35b6a5b5c3722b97da7091432d84c479568f7a4e7ca8bd29bcfcb74cd5241f",
+          "intent_id": "b0d63df7bc9622600f9f9299c701e2812030fe89c29b095aef9e1cffbd624bf8",
+          "reason": "paper_intent_recorded",
+          "state": "open"
+        },
+        "observed_at": "2026-09-09T12:59:50.666101+00:00",
+        "request_hash": "35482e91eac488d7b63994323e4e6f8e3c24ae8a6ff67b030219056797a5e57f",
+        "step_id": "sell"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D2",
+        "event": {
+          "as_of": "2026-09-11T08:10:00+00:00",
+          "command_id": "67b560ef66a2379c973dd7caebde88d2cb19cdf451f942b03a29e21891d9a6e0",
+          "intent_id": "b0d63df7bc9622600f9f9299c701e2812030fe89c29b095aef9e1cffbd624bf8",
+          "reason": "simulated_fill",
+          "state": "filled"
+        },
+        "observed_at": "2026-09-09T12:59:50.840762+00:00",
+        "request_hash": "0982be696103ddd900c557dae311b9c082663590fd1f7c6bfb22eb419de3933c",
+        "step_id": "sell-fill"
+      }
+    ],
+    "interventions": {
+      "recorded_count": 0,
+      "seconds": null,
+      "cost": null,
+      "currency": "KRW",
+      "scope": "explicit_observations_only"
+    },
+    "label": "합성 반복 모의 실행",
+    "rows": [],
+    "summary": "사전에 정한 합성 계획의 처리 기록 · 실제 반복 운용이나 수익성 검증 아님"
+  },
+  "interrupted": {
+    "current_cycle": null,
+    "cursor": 0,
+    "evaluation_id": "synthetic-eval",
+    "id": "paper-repeat:synthetic-plan",
+    "interventions": {
+      "cost": null,
+      "currency": "KRW",
+      "recorded_count": 0,
+      "scope": "explicit_observations_only",
+      "seconds": null
+    },
+    "invocations": 1,
+    "kind": "paper_repeat",
+    "label": "합성 반복 모의 실행",
+    "last_attempt": {
+      "as_of": "2026-09-09T08:10:00+00:00",
+      "observed_at": "2026-09-09T12:59:51.350783+00:00",
+      "reason": "command_or_publication_interrupted",
+      "state": "interrupted"
+    },
+    "last_issue": null,
+    "last_normal_cycle": null,
+    "last_observed_at": "2026-09-09T12:59:51.350800+00:00",
+    "mode": "paper",
+    "open_orders": 0,
+    "plan_hash": "3ee547e8da818355366d6e4bf80bb9db52ff11d02426724add8227fb3ba890b0",
+    "plan_id": "synthetic-plan",
+    "recent_steps": [],
+    "recovery_attempts": 0,
+    "revision": 3,
+    "rows": [],
+    "state": "interrupted",
+    "summary": "사전에 정한 합성 계획의 처리 기록 · 실제 반복 운용이나 수익성 검증 아님",
+    "synthetic": true,
+    "total_commands": 9,
+    "virtual_through": "2026-09-09T08:10:00+00:00"
+  },
+  "recovered": {
+    "id": "paper-repeat:synthetic-plan",
+    "kind": "paper_repeat",
+    "mode": "paper",
+    "synthetic": true,
+    "plan_id": "synthetic-plan",
+    "evaluation_id": "synthetic-eval",
+    "plan_hash": "3ee547e8da818355366d6e4bf80bb9db52ff11d02426724add8227fb3ba890b0",
+    "revision": 7,
+    "state": "waiting_cycle",
+    "cursor": 2,
+    "total_commands": 9,
+    "current_cycle": "D0",
+    "last_attempt": {
+      "as_of": "2026-09-09T08:10:00+00:00",
+      "observed_at": "2026-09-09T12:59:51.422253+00:00",
+      "reason": "paper_intent_recorded",
+      "state": "open",
+      "step_id": "buy"
+    },
+    "last_normal_cycle": null,
+    "last_issue": null,
+    "open_orders": 1,
+    "invocations": 2,
+    "recovery_attempts": 1,
+    "last_observed_at": "2026-09-09T12:59:51.430257+00:00",
+    "virtual_through": "2026-09-09T08:10:00+00:00",
+    "recent_steps": [
+      {
+        "attempt": 1,
+        "cycle_id": "$declaration",
+        "event": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "command_id": "f0279584b9f7e59c45c3d70b173d6c903158e002d853c81c35bd29adaa11c390",
+          "reason": "declaration_pinned",
+          "state": "completed"
+        },
+        "observed_at": "2026-09-09T12:59:51.394144+00:00",
+        "request_hash": "82cf2d98bf598695c5b8e80959cf47cbae578701a437b5936504e9ad73e460db",
+        "step_id": "$declare"
+      },
+      {
+        "attempt": 1,
+        "cycle_id": "D0",
+        "event": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "command_id": "7401ec2e94ab7a225d2f2a5d1875bd348d755d6e78906f033c1447d4cb459c08",
+          "intent_id": "141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f",
+          "reason": "paper_intent_recorded",
+          "state": "open"
+        },
+        "observed_at": "2026-09-09T12:59:51.422253+00:00",
+        "request_hash": "866bfad4ea9a5f85f61e36c50caff990c66099276b51c871d84029de0517b0ba",
+        "step_id": "buy"
+      }
+    ],
+    "interventions": {
+      "recorded_count": 0,
+      "seconds": null,
+      "cost": null,
+      "currency": "KRW",
+      "scope": "explicit_observations_only"
+    },
+    "label": "합성 반복 모의 실행",
+    "rows": [],
+    "summary": "사전에 정한 합성 계획의 처리 기록 · 실제 반복 운용이나 수익성 검증 아님"
+  }
+}

@@ -1,0 +1,21 @@
+✔ actual overview uses three scopes and explicit synthetic limitation (34.876666ms)
+✔ article default projection cannot present unknown price as fact (1.057584ms)
+✔ positive technical source retains facts and contrary evidence (0.688625ms)
+✔ detail retains all source times hypotheses and contrary evidence (1.405833ms)
+✔ confirmed zero is not filter empty or unavailable (2.881291ms)
+✔ expired records visibly remain historical (1.929958ms)
+✔ failed attempt cannot erase original published identity (2.074292ms)
+✔ related return preserves scope and search in URL (0.748334ms)
+✔ operations separate process and semantic state (0.383958ms)
+✔ paper return and absent value have distinct displays (1.194ms)
+✔ untrusted source text and URLs cannot inject scripts (0.870292ms)
+✔ times readable in Korean KST and missing means unknown (0.389084ms)
+✔ export actual view HTML for operator visual inspection (4.639084ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.126833

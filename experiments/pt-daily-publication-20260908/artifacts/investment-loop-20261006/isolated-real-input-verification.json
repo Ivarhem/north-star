@@ -1,0 +1,10 @@
+{
+  "first_outcome": "advanced",
+  "second_outcome": "already_processed_day",
+  "state_unchanged_on_duplicate": true,
+  "session_count": 1,
+  "fund_count": 6,
+  "paper_intents": 14,
+  "fills": 0,
+  "real_trading": false
+}

@@ -1,0 +1,10 @@
+{
+  "version": "kr-daily-selection-v1",
+  "markets": [
+    "KR"
+  ],
+  "timezone": "Asia/Seoul",
+  "daily_limit": 10,
+  "rank": "return_20_desc_symbol_asc",
+  "source_ref": "docs/task-specs/2026-09-18-kr-daily-selection.md"
+}

@@ -1,0 +1,82 @@
+"""Pure evidence projection; no HTTP, database, subprocess, or acquisition."""
+from datetime import timedelta
+from .domain import SCHEMA, SCOPES, identity, instant
+from .policy import source_validity, eligibility, validate
+
+
+def analyze(envelope, policy, as_of):
+    validate(policy)
+    if instant(as_of) < instant(envelope["completed_at"]):
+        raise ValueError("analysis_in_future")
+    sources = {s["source_id"]: s for s in envelope["sources"]}
+    validity = {key: source_validity(s, policy, as_of) for key, s in sources.items()}
+    content = {k: envelope.get(k) for k in ("sources", "records", "strategy_version")}
+    analysis_id = identity({"content": content, "policy": policy})
+    groups = {scope: {"records": [], "excluded": []} for scope in SCOPES}
+    for raw in envelope["records"]:
+        linked = raw["source_ids"]
+        articles = [s for s in linked if sources[s].get("kind") == "article"]
+        prices = [s for s in linked if sources[s].get("kind") in ("daily_bar", "intraday_price")]
+        scope = raw["scope"]
+        required = articles if scope == "issues" else prices + articles
+        reasons = eligibility(envelope, raw)
+        if not required:
+            reasons.append("article_evidence_missing" if scope == "issues" else "price_evidence_missing")
+        reasons += [validity[s]["reason"] for s in required if validity[s]["state"] != "fresh"]
+        price_ok = bool(prices) and all(validity[s]["state"] == "fresh" for s in prices)
+        verified, unverified = [], []
+        for claim in raw.get("facts", []):
+            (verified if all(validity[s]["state"] == "fresh" for s in claim["source_ids"]) else unverified).append(claim)
+        def safe_claims(group):
+            return [c for c in raw.get(group, []) if all(validity[s]["state"] == "fresh" for s in c["source_ids"])]
+        item = {"schema": SCHEMA, "record_id": raw["record_id"], "scope": scope,
+                "title": raw.get("title", "자료 제목 없음"), "symbol": raw.get("symbol"),
+                "market": raw.get("market"), "run_id": envelope["run_id"],
+                "stage_execution_id": raw.get("stage_execution_id"), "analysis_id": analysis_id,
+                "analysis_started_at": envelope["started_at"], "analysis_completed_at": envelope["completed_at"],
+                "facts": verified, "unverified": unverified,
+                "hypotheses": safe_claims("hypotheses"), "counterevidence": safe_claims("counterevidence"),
+                "events": [dict(c, relationship="hypothesis") for c in safe_claims("events")],
+                "sources": [dict(sources[s], validity=validity[s]) for s in linked],
+                "price_state": "verified" if price_ok else "confirmation_needed",
+                "qualification": "eligible" if not reasons and scope == "recommendations" else "explanation_only",
+                "valid_until": min((validity[s]["valid_until"] for s in required if validity[s]["valid_until"]), default=None),
+                "policy_version": policy["version"], "decision": raw.get("decision"),
+                "reasons": sorted(set(reasons))}
+        if not item["stage_execution_id"]:
+            item["reasons"].append("stage_identity_missing")
+        groups[scope]["excluded" if item["reasons"] else "records"].append(item)
+    candidates = []
+    for scope, group in groups.items():
+        input_state = envelope.get("scopes", {}).get(scope, "unknown")
+        records, excluded = group["records"], group["excluded"]
+        state = "published" if records else "zero" if input_state == "complete" and not excluded else "excluded" if excluded else "unavailable"
+        if scope == "recommendations" and state == "zero":
+            gate_reasons = eligibility(envelope, {"scope": scope, "decision": "recommend", "trade_eligible": True})
+            if gate_reasons:
+                state = "unavailable"
+        if input_state not in ("complete", "partial"):
+            excluded += records
+            records = []
+            state = "failed" if input_state == "failed" else "unavailable"
+        elif records and (excluded or input_state == "partial"):
+            state = "partial"
+        candidate = {"schema": SCHEMA, "analysis_id": analysis_id, "run_id": envelope["run_id"],
+                     "scope": scope, "analysis_started_at": envelope["started_at"],
+                     "analysis_completed_at": envelope["completed_at"], "evaluated_at": as_of,
+                     "input_hash": identity(content), "policy_version": policy["version"],
+                     "policy_hash": identity(policy), "input_state": input_state, "state": state,
+                     "records": records, "excluded": excluded,
+                     "valid_until": min((r["valid_until"] for r in records), default=None if state != "zero" else
+                                        (instant(envelope["completed_at"]) + timedelta(seconds=policy["article_max_age_seconds"])).isoformat()),
+                     "synthetic": envelope.get("synthetic") is True}
+        # Re-evaluation time alone never creates a new candidate/history.
+        def stable(value):
+            if isinstance(value, dict):
+                return {k: stable(v) for k, v in value.items() if k not in ("evaluated_at", "as_of")}
+            if isinstance(value, list):
+                return [stable(v) for v in value]
+            return value
+        candidate["candidate_id"] = identity(stable(candidate))
+        candidates.append(candidate)
+    return candidates

@@ -1,0 +1,22 @@
+{
+  "review_id": "event_flow_review_20260908_01",
+  "captured_at": "2026-09-08T05:21:01.481Z",
+  "protected_files_sha256": {
+    "evidence-seeds.json": "797a63018483839e1b69c800ef59163fbd9fd9c19221cc4a75a1c1bb2d546109",
+    "app/packets/reviewed-update.json": "58eef93f39ee6204b1bdaa6ea19e3e78b7313e31ea1cc7c11def1be3d1f9666b",
+    "app/qa/browser-report.json": "4e8ebf3a80713d97b17a1b66abfa15bc34593a44e5cf59ee5b500556fe5b0811",
+    "app/data/receipts/0ba4f69f-83f1-4a8a-968b-cfa71fb2217d.json": "400da589b0dc2d2fee563b66c2dffd18bc75a6520d4c16dfed4e86aedf992262",
+    "app/data/receipts/26fc13cb-78aa-4938-9564-f298e6c18fcb.json": "3469cf2c210f0c47be05d903ebbc128399817e6e156dd580db9a7b9daf3edba3",
+    "app/data/receipts/52f14df8-fa96-48c2-bef6-370be2ddcabe.json": "501a086b312bedd8fa2b6b48f660684f5a0074d896ee13a06da8a9fd95809b6a",
+    "app/data/receipts/8ee01088-6a1d-4018-972c-92fcd0c75479.json": "b1c0a818e0e9fef76134f43b3dbedf10ab3f4dc0d507c80be64e56f666c713d5",
+    "app/data/receipts/fc5a864e-055a-412f-beac-8a00b1d5977e.json": "8ffdf32df7bf0573dfe0ca765359b857c0b960a14dfd8de22ff45ced1c951877"
+  },
+  "accepted_snapshot_digests": [
+    "5cdfaff7b50b0216fb939a709a97943323e88eba2015ab697466566a994b9c49",
+    "280dac032142172d6db167b2a48c855aeb4bacd93f39bba6978ddd006dd9bc83"
+  ],
+  "accepted_snapshot_sha256": [
+    "9e09f13de9f5d7c19bcb59c7c13d4f20359ec33faf6c677c7ab3a7b89937f2d3",
+    "a718fb4e428a87db10f1741b89c956942fe007f87cdd85a8412c21fd2048da01"
+  ]
+}

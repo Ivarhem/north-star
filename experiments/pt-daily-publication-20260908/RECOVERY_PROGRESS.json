@@ -1,0 +1,75 @@
+{
+  "phase": "implementation_complete",
+  "updated_at": "2026-09-09T00:26:43.894253+00:00",
+  "review": "pt_recovery_generated_fixture_alignment_20260909_01",
+  "summary": "재생성 fixture 정합성 보완 완료. runtime 불변, 테스트1개 강화. 새 smoke/ui/article/org 생성 후 Node47/47 한 번 통과. 누적290기준37개 변경·후보298개 patch 검증. 최종 operator 동결/배포/자연 관측 대기.",
+  "completed": [
+    "실제 기본 config -> 생산 파일 -> 재조회 -> core/CLI -> subset 조회 -> 실제 renderer 연결",
+    "각 기록의 모든 기사 판정; 미확인/만료/미래/가격전용/상충 제외, 부분 이력 보존",
+    "가격 독립 검증과 미확인 수치/가설 분리; 조회 중 가격·기사 만료 재검증",
+    "정상0·전부제외·정책미확인 분리, 원자성/멱등성/last-good/원래 identity 유지",
+    "추천/급등주 필수 보호 및 이전 writer 구현 불변",
+    "기준290/후보298 누적37개 patch 적용·역적용 hash 검증",
+    "Q02 stale Node expectation replaced by explicit positive/negative assertions; all fixtures regenerated and Node47 passed once"
+  ],
+  "validation": {
+    "node_fresh_passed": 47,
+    "node_fresh_failed": 0,
+    "node_runs": 1,
+    "runtime_source_unchanged": true,
+    "prior_q02": "publication9/writer10/article8/HTTP10/browser31 통과; Node46/47 신규1불일치를 이번에 수정",
+    "known_111_failure": "Q02 기준/후보 정확히 동일1실패; 이번 재실행 없음",
+    "broad_python_browser_rerun": false,
+    "patch_apply_reverse": "passed"
+  },
+  "remaining_problems": [
+    "실제 운영 거래 calendar/기본 가격 age 계약 부재; 미확인 가격은 제한 유지",
+    "Q02 검사·browser31 통과 증거 보존; 최종 manifest 동결 확인/시각 검토/배포는 operator 대기",
+    "자연 회차의 비어 있지 않은 현재 유효 기사 subset 미관측",
+    "운영 writer receipt 권한/성능·context 실제 시간초과 개선 및 지속 last-good 미관측"
+  ],
+  "operations": {
+    "independent_qa": "Q02 evidence preserved; final operator seal and visual review pending",
+    "recovery_deployment": "not_performed",
+    "recovery_natural_run": "not_observed",
+    "economic_success": "not_claimed",
+    "release_ready": false
+  },
+  "previous_review": {
+    "review": "pt_recovery_writer_guard_fix_20260909_01",
+    "phase": "implementation_complete",
+    "cumulative_changed_files": 28,
+    "candidate_source_files": 294,
+    "delta_from_prior_qa": 13,
+    "release_ready": false,
+    "remaining": [
+      "독립QA/브라우저 재검증",
+      "복구배포·자연실행 관측"
+    ],
+    "artifact_refs": [
+      "artifacts/writer-guard-review/IMPLEMENTATION.md",
+      "artifacts/writer-guard-review/results.json",
+      "artifacts/writer-guard-review/OPERATOR.md",
+      "artifacts/writer-guard-review/delta-manifest.json"
+    ]
+  },
+  "previous_review_evidence": "artifacts/generated-fixture-review/before/RECOVERY_PROGRESS.json",
+  "next_modularization": "운영 회차 검증 후 API경계3b -> research loop -> 추천/저장 분리; 현재 미착수",
+  "artifact_refs": [
+    "RECOVERY_IMPLEMENTATION_REPORT.md",
+    "RECOVERY_CHANGED_FILES.json",
+    "artifacts/recovery.patch",
+    "artifacts/recovery/validation-results.json",
+    "artifacts/generated-fixture-review/IMPLEMENTATION.md",
+    "artifacts/generated-fixture-review/OPERATOR.md",
+    "artifacts/generated-fixture-review/delta-manifest.json"
+  ],
+  "current_review": {
+    "product_source_delta": [
+      "tests/test_investment_evidence_ui.mjs"
+    ],
+    "other_source_hashes_unchanged": 297,
+    "cumulative_changed_files": 37,
+    "candidate_files": 298
+  }
+}

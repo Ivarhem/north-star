@@ -1,0 +1,93 @@
+[
+  {
+    "seed": "source",
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "-B",
+      "-m",
+      "unittest",
+      "tests_terminal.test_kis_prices",
+      "tests_terminal.test_prices",
+      "tests_terminal.test_provider_throttle"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 1.684,
+    "log": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/modular-seeds-20260918/source.log",
+    "output": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 1.575s\n\nOK\n"
+  },
+  {
+    "seed": "research",
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "-B",
+      "-m",
+      "unittest",
+      "tests_terminal.test_research_price_plan",
+      "tests_terminal.test_kis_research_levels"
+    ],
+    "exit_code": 1,
+    "duration_seconds": 2.577,
+    "log": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/modular-seeds-20260918/research.log",
+    "output": "(most recent call last):\n  File \"/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_kis_research_levels.py\", line 37, in test_kr_us_pipeline_numeric_reloaded_binding_and_readonly_http\n    from fastapi.testclient import TestClient\nModuleNotFoundError: No module named 'fastapi'\n\n----------------------------------------------------------------------\nRan 17 tests in 2.460s\n\nFAILED (errors=2)\n"
+  },
+  {
+    "seed": "recommendation_publication",
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "-B",
+      "-m",
+      "unittest",
+      "tests_terminal.test_daily_selection",
+      "tests_terminal.test_publication"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 7.181,
+    "log": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/modular-seeds-20260918/recommendation_publication.log",
+    "output": ".......................\n----------------------------------------------------------------------\nRan 23 tests in 7.062s\n\nOK\n"
+  },
+  {
+    "seed": "observation",
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "-B",
+      "-m",
+      "unittest",
+      "tests_terminal.test_observation_units",
+      "tests_terminal.test_autonomy"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 1.752,
+    "log": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/modular-seeds-20260918/observation.log",
+    "output": "...........................\n----------------------------------------------------------------------\nRan 27 tests in 1.649s\n\nOK\n"
+  },
+  {
+    "seed": "simulation",
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "-B",
+      "-m",
+      "unittest",
+      "tests_terminal.test_paper_simulation",
+      "tests_terminal.test_paper_rounding"
+    ],
+    "exit_code": 1,
+    "duration_seconds": 2.696,
+    "log": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/modular-seeds-20260918/simulation.log",
+    "output": "aceback (most recent call last):\n  File \"/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_simulation.py\", line 134, in test_S6_explicit_cli_and_actual_readonly_http_projection\n    from fastapi.testclient import TestClient\nModuleNotFoundError: No module named 'fastapi'\n\n----------------------------------------------------------------------\nRan 31 tests in 2.583s\n\nFAILED (errors=1)\n"
+  },
+  {
+    "seed": "repeat",
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "-B",
+      "-m",
+      "unittest",
+      "tests_terminal.test_paper_repeat",
+      "tests_terminal.test_paper_command_guard"
+    ],
+    "exit_code": 1,
+    "duration_seconds": 4.92,
+    "log": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/modular-seeds-20260918/repeat.log",
+    "output": "aceback (most recent call last):\n  File \"/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_repeat.py\", line 241, in test_C1_actual_http_pure_query_during_analysis_write_and_cli\n    from fastapi.testclient import TestClient\nModuleNotFoundError: No module named 'fastapi'\n\n----------------------------------------------------------------------\nRan 28 tests in 4.814s\n\nFAILED (errors=1)\n"
+  }
+]

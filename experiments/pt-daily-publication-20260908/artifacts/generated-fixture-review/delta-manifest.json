@@ -1,0 +1,32 @@
+{
+  "baseline": "Q02 source manifest; one test only",
+  "operator_receipt_manifest_sha256": "18fe411f0505474d52766017d7c659f59c03c0012f627798fb76db39b23a7b45",
+  "observed_q02_manifest_sha256": "44da6e4cd46580e861546cf058a37f12c6fe05e4a9e3f32aa9a7538ed99d3ed9",
+  "manifest_hash_note": "Receipt reports 18fe411f…; local Q02 manifest bytes are 44da6e4c…. Q02 actual298 source hashes equal the pre-edit workspace manifest. Cause of metadata hash discrepancy not inferred; operator should verify final seal.",
+  "q02_evidence_sha256": {
+    "RECOVERY_CHANGED_FILES.json": "44da6e4cd46580e861546cf058a37f12c6fe05e4a9e3f32aa9a7538ed99d3ed9",
+    "artifacts/operator-node-ui.log": "69c997722dd080648cadd570650a6ec99ef2e15a1dd41e29eabc3ae6e9a6fe4b",
+    "artifacts/operator-qa-result.json": "d34f7fb16b69ee27ee1f2728b58c98cdb808b87f66102edcd131d0d947b9ea6b",
+    "artifacts/operator-browser/browser-report.json": "e95a32d09cf5b3a852ff9d6b1004b02c3052ed90776f57fb47f363294cf9c7c5"
+  },
+  "candidate_manifest_sha256": "9461dc40317063cca80d5d79dfc4be7dae8df408281812d991e399e1243341bc",
+  "application_files": [
+    {
+      "path": "tests/test_investment_evidence_ui.mjs",
+      "before_sha256": "7eee64b4d1e05bb69c5f63a8f9879926c208223e555cad8fe560932911984845",
+      "after_sha256": "7ac2e52a72ee0c9db3df7b2b40ea696033538f272c5759898dc2cbad069fb741"
+    }
+  ],
+  "other_source_files_unchanged": 297,
+  "runtime_changed": false,
+  "prior_files_sha256": {
+    "RECOVERY_IMPLEMENTATION_REPORT.md": "72d81d05b19c90c9a022f497492e5921906dcd60dfa7e10326f80fe37bd4ae79",
+    "RECOVERY_PROGRESS.json": "aa4ad3afd8a1134cfeeb5b87b7028c59df46c336c8aa5e1c4f205b03501bfd37",
+    "RECOVERY_CHANGED_FILES.json": "44da6e4cd46580e861546cf058a37f12c6fe05e4a9e3f32aa9a7538ed99d3ed9",
+    "README.md": "c44421a7a2c31c7aba793db2f25d1bede74823342bb88ed17129287b842aae04",
+    "artifacts/recovery.patch": "bcee4bd1248e39864bc601604e5a290fdd37206815fa89aa85bd1b3baa579663",
+    "artifacts/recovery/validation-results.json": "5f561e8073b71e71d29b9095a60f37b7c5e17ba2c3741a330dc7185d5801c1d2",
+    "artifacts/recovery/package-verification.json": "da0d9d4d14e82599aa1b66ffe1cbe6a8f6b2c26e4eb7ff2c713c2a43046797e7",
+    "artifacts/recovery/OPERATOR.md": "eb3250c483dca2130a44cbc3b30cc04e41f449f4bdd66a006c276a0eca3d4436"
+  }
+}

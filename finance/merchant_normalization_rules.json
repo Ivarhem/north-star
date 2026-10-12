@@ -1,0 +1,66 @@
+[
+  {
+    "canonical": "Apple",
+    "patterns": ["Apple*"]
+  },
+  {
+    "canonical": "Google Play",
+    "patterns": ["구글플레이*", "Google Play*"]
+  },
+  {
+    "canonical": "Claude / Anthropic",
+    "patterns": ["CLAUDE.AI SUBSCRIPTION*", "ANTHROPIC*"]
+  },
+  {
+    "canonical": "Coupang",
+    "patterns": ["쿠팡 쿠페이*", "쿠팡 업그레이드*"]
+  },
+  {
+    "canonical": "Coupang Eats",
+    "patterns": ["쿠팡이츠*"]
+  },
+  {
+    "canonical": "Baemin",
+    "patterns": ["배민페이머니*", "우아한형제들*"]
+  },
+  {
+    "canonical": "GS The Fresh",
+    "patterns": ["지에스더프레시강남영동점*", "지에스 더프레시 강남영동점*"]
+  },
+  {
+    "canonical": "GS25",
+    "patterns": ["GS25*", "지에스25*", "gs25*"]
+  },
+  {
+    "canonical": "CU",
+    "patterns": ["씨유 CU*"]
+  },
+  {
+    "canonical": "Seven Eleven",
+    "patterns": ["세븐일레븐*"]
+  },
+  {
+    "canonical": "Starbucks",
+    "patterns": ["스타벅스코리아*"]
+  },
+  {
+    "canonical": "T-money",
+    "patterns": ["티머니*", "주식회사 티머니*"]
+  },
+  {
+    "canonical": "KT",
+    "patterns": ["KT통신요금 자동납부*"]
+  },
+  {
+    "canonical": "Korea City Gas",
+    "patterns": ["코원에너지서비스*"]
+  },
+  {
+    "canonical": "Lotte Capital",
+    "patterns": ["롯데캐피탈*"]
+  },
+  {
+    "canonical": "Loan principal/interest",
+    "patterns": ["원리금*", "대출*", "이자*", "대출이자*"]
+  }
+]

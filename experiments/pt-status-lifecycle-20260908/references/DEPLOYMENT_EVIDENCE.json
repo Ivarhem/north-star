@@ -1,0 +1,215 @@
+{
+  "at": "2026-09-08T09:35:27.643310+00:00",
+  "deployment": {
+    "state": "deployed",
+    "at": "2026-09-08T09:31:42.375404+00:00",
+    "backup": "/service/services/paper_trader/backups/investment-evidence-20260908/release-reviewed-01/pre-deploy-backup",
+    "application_files": 17,
+    "prior_main_pid": "1596",
+    "python312_syntax": "passed",
+    "health": 200,
+    "main_pid": "178199",
+    "hashes_match": true,
+    "finished_at": "2026-09-08T09:31:43.631468+00:00"
+  },
+  "live_analysis": {
+    "at": "2026-09-08T09:32:27.315627+00:00",
+    "runs": [
+      {
+        "run": 1,
+        "exit_code": 1,
+        "seconds": 0.2,
+        "before_counts": {},
+        "after_counts": {
+          "snapshots": 1,
+          "attempts": 1,
+          "revisions": 229,
+          "corrections": 0,
+          "provenance": 24,
+          "original_rationales": 12
+        },
+        "summary": {
+          "state": "partial",
+          "processing_state": "updated",
+          "current_usable": false,
+          "snapshot_id": "9a7688e9948a8147cd6f2e1c6223615ac8edac87bc1fa82a67a0d477a600883a",
+          "top_level_keys": [
+            "attempted_at",
+            "coverage",
+            "current_usable",
+            "metrics",
+            "processing_state",
+            "schema",
+            "snapshot_id",
+            "state"
+          ],
+          "metrics": {
+            "changed_analyses": 0,
+            "model_calls": 0,
+            "model_tokens": 0,
+            "new_analyses": 229,
+            "processing_seconds": 0.135777,
+            "reused_analyses": 0,
+            "unique_new_sources": 52
+          }
+        }
+      },
+      {
+        "run": 2,
+        "exit_code": 1,
+        "seconds": 0.12,
+        "before_counts": {
+          "snapshots": 1,
+          "attempts": 1,
+          "revisions": 229,
+          "corrections": 0,
+          "provenance": 24,
+          "original_rationales": 12
+        },
+        "after_counts": {
+          "snapshots": 1,
+          "attempts": 2,
+          "revisions": 229,
+          "corrections": 0,
+          "provenance": 24,
+          "original_rationales": 12
+        },
+        "summary": {
+          "state": "partial",
+          "processing_state": "checked_no_change",
+          "current_usable": false,
+          "snapshot_id": "9a7688e9948a8147cd6f2e1c6223615ac8edac87bc1fa82a67a0d477a600883a",
+          "top_level_keys": [
+            "attempted_at",
+            "coverage",
+            "current_usable",
+            "metrics",
+            "processing_state",
+            "schema",
+            "snapshot_id",
+            "state"
+          ],
+          "metrics": {
+            "changed_analyses": 0,
+            "model_calls": 0,
+            "model_tokens": 0,
+            "new_analyses": 0,
+            "processing_seconds": 0.069144,
+            "reused_analyses": 229,
+            "unique_new_sources": 0
+          }
+        }
+      }
+    ],
+    "natural_scheduled_run_observed": false
+  },
+  "http": {
+    "at": "2026-09-08T09:32:48.725198+00:00",
+    "checks": [
+      {
+        "path": "/paper-trader/health",
+        "status": 200,
+        "login_redirect": false
+      },
+      {
+        "path": "/paper-trader/monitor",
+        "status": 303,
+        "login_redirect": true
+      },
+      {
+        "path": "/paper-trader/api/investment-evidence",
+        "status": 401,
+        "login_redirect": false
+      },
+      {
+        "path": "/paper-trader/api/investment-evidence/history",
+        "status": 401,
+        "login_redirect": false
+      },
+      {
+        "path": "/paper-trader/static/investment-evidence.js",
+        "status": 200,
+        "login_redirect": false
+      }
+    ]
+  },
+  "coverage_summary": {
+    "gainers": {
+      "state": "available",
+      "current_usable": true,
+      "records": 141,
+      "source_error_count": 0,
+      "inputs": {
+        "gainers": {
+          "count": 141,
+          "producer_as_of": "2026-09-08T09:12:16.462879+00:00",
+          "producer_state": "fresh",
+          "current_usable": true,
+          "observation_states": {
+            "fresh": 141
+          }
+        }
+      }
+    },
+    "issues": {
+      "state": "partial",
+      "current_usable": false,
+      "records": 24,
+      "source_error_count": 0,
+      "inputs": {
+        "issues": {
+          "count": 12,
+          "producer_as_of": "2026-09-08T09:19:21.497862+00:00",
+          "producer_state": "fresh",
+          "current_usable": false,
+          "observation_states": {
+            "stale": 56,
+            "unknown_time": 25
+          }
+        },
+        "news": {
+          "count": 12,
+          "producer_as_of": "2026-09-08T09:20:32.090219+00:00",
+          "producer_state": "fresh",
+          "current_usable": false,
+          "observation_states": {
+            "stale": 43,
+            "unknown_time": 21
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "state": "partial",
+      "current_usable": false,
+      "records": 12,
+      "source_error_count": 0,
+      "inputs": {
+        "recommendations": {
+          "count": 12,
+          "producer_as_of": "2026-09-08T09:30:44.541807+00:00",
+          "producer_state": "fresh",
+          "current_usable": false,
+          "observation_states": {
+            "unknown_time": 24
+          }
+        }
+      }
+    }
+  },
+  "latest_snapshot": {
+    "id": "9a7688e9948a8147cd6f2e1c6223615ac8edac87bc1fa82a67a0d477a600883a",
+    "records": 177,
+    "by_scope": {
+      "issues": 24,
+      "recommendations": 12,
+      "gainers": 141
+    },
+    "sources": 52
+  },
+  "final_file_hashes_match": true,
+  "service": "active",
+  "next_scheduled_call_kst": "2026-09-08T20:05:00+09:00",
+  "natural_scheduled_run_observed": false,
+  "authenticated_browser_session_checked": false
+}

@@ -1,0 +1,15 @@
+test_delayed_first_binding_strict_future_boundary_and_retry (binding_probe.ResearchPlan.test_delayed_first_binding_strict_future_boundary_and_retry) ... ERROR
+
+======================================================================
+ERROR: test_delayed_first_binding_strict_future_boundary_and_retry (binding_probe.ResearchPlan.test_delayed_first_binding_strict_future_boundary_and_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_research_price_plan.py", line 100, in test_delayed_first_binding_strict_future_boundary_and_retry
+    self.assertEqual(future['not_before_at'],first)
+                     ~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'not_before_at'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.198s
+
+FAILED (errors=1)

@@ -1,0 +1,9 @@
+{
+  "status": "not_verified",
+  "started_at": "2026-09-08T04:12:53.665Z",
+  "elapsed_ms": 140,
+  "checks": [],
+  "error": " Chrome exited: null / SIGABRT",
+  "browser_stderr": " Chrome exited: null / SIGABRT",
+  "limitation": "격리 환경에서 Chrome 실행 실패. 실제 렌더링·390px 화면·키보드 브라우저 검증은 미확인."
+}

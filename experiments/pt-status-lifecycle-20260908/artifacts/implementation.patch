@@ -1,0 +1,1841 @@
+diff --git a/app/main.py b/app/main.py
+index 10e59b0..51b0bdc 100644
+--- a/app/main.py
++++ b/app/main.py
+@@ -23,6 +23,9 @@ from fastapi import FastAPI, HTTPException, Query, Request
+ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
+ from fastapi.staticfiles import StaticFiles
+ 
++from tools.agents.lib.stage_manifest import load_pipeline_config, declared_stage_metadata
++from tools.agents.lib.feature_state import feature_view, read_feature_artifact, historical_summary
++from tools.agents.lib.pipeline_state import build_pipeline_state, apply_pipeline_state, queue_state, recommendation_aggregation
+ from app.config import get_settings
+ from app.database import (
+     calculate_cash,
+@@ -1435,19 +1438,18 @@ def get_latest_recommendations(
+     if not data:
+         data = read_tmp_json("/tmp/recommendations_latest.json", {"recommendations": None})
+     if detail == "full":
+-        return data
++        return {**data, **recommendation_aggregation(data)}
+     return compact_recommendation_response(data, limit=limit)
+ 
+ 
+ @app.get("/api/recommendations/shadow/latest")
+ def get_latest_shadow_recommendations() -> dict:
+-    path = Path("/tmp/shadow_recommendations_latest.json")
+-    if not path.exists():
+-        return {"items": [], "policy": {"active_recommendation_eligible": False}}
+-    try:
+-        return json.loads(path.read_text(encoding="utf-8"))
+-    except json.JSONDecodeError as exc:
+-        raise HTTPException(status_code=500, detail=f"Invalid shadow recommendations file: {exc}") from exc
++    config = load_pipeline_config()
++    root = Path(__file__).resolve().parents[1]
++    return feature_view(config, "shadow_recommendations", {
++        path: read_feature_artifact(Path(path) if path.startswith("/") else root / path)
++        for path in declared_stage_metadata(config, "shadow_recommendations")["produces"]
++    })
+ 
+ 
+ @app.get("/api/recommendations/extreme-direction/latest")
+@@ -1694,6 +1696,7 @@ def latest_domain_supervisors(seed: dict | None = None) -> dict:
+ 
+ 
+ def compact_recommendation_response(data: dict, limit: int = 20) -> dict:
++    aggregation_known = recommendation_aggregation(data)['aggregation_status'] == 'ok'
+     try:
+         limit = int(limit)
+     except Exception:
+@@ -1747,8 +1750,9 @@ def compact_recommendation_response(data: dict, limit: int = 20) -> dict:
+     price_asof = max((str(row.get("latest_price_date") or "") for row in all_visible), default="") or None
+     return {
+         "run_at": data.get("run_at"),
+-        "status": data.get("status") or "ok",
+-        "item_count": len(items),
++        "status": data.get("status") or ("ok" if aggregation_known else "unknown"),
++        "aggregation_status": "ok" if aggregation_known else "unknown",
++        "item_count": len(items) if aggregation_known else None,
+         "market_counts": data.get("market_counts"),
+         "active_strategy_count": data.get("active_strategy_count"),
+         "effective_strategy_count": data.get("effective_strategy_count"),
+@@ -1761,18 +1765,21 @@ def compact_recommendation_response(data: dict, limit: int = 20) -> dict:
+         "aggregate_quality_notes": data.get("aggregate_quality_notes"),
+         "items": compact_items,
+         "research_watch_items": compact_research_watch_items,
+-        "research_watch_count": len(research_watch_items),
+-        "visible_item_count": len(items) + len(research_watch_items),
++        "research_watch_count": len(research_watch_items) if aggregation_known else None,
++        "visible_item_count": len(items) + len(research_watch_items) if aggregation_known else None,
+         "items_limit": limit,
+         "visibility_policy": "research_watch_is_display_only_and_has_no_trade_authority",
+         "decision_state": {
+             "schema": "paper_trader.recommendation_decision_state.v1",
+-            "state": surface.get("state") or ("paper_candidates_available" if trade_eligible_count else "safe_abstention"),
+-            "reason": surface.get("reason") or ("paper_candidates_available" if trade_eligible_count else "no_trade_eligible_recommendations"),
++            "state": (surface.get("state") or ("paper_candidates_available" if trade_eligible_count else "safe_abstention")) if aggregation_known else "unknown",
++            "reason": (surface.get("reason") or ("paper_candidates_available" if trade_eligible_count else "no_trade_eligible_recommendations")) if aggregation_known else "recommendation_aggregation_unavailable",
+             "authority_state": "paper_review_only" if trade_eligible_count else "none",
+             "authority_label": "Paper 검토 후보 있음 · 증권사 주문 권한 없음" if trade_eligible_count else "현재 매수 권한 없음 · 증권사 주문 권한 없음",
+-            "trade_eligible_count": trade_eligible_count,
+-            "research_watch_count": len(compact_research_watch_items),
++            "trade_eligible_count": trade_eligible_count if aggregation_known else None,
++            "research_watch_count": len(compact_research_watch_items) if aggregation_known else None,
++            "last_valid_at": data.get("last_ok_at"),
++            "next_run_at": data.get("next_run_at"),
++            "next_action": "추천 집계와 보호 조건 확인",
+             "primary_blocker": primary_blocker,
+             "market_regime": market_regime,
+             "run_at": data.get("run_at"),
+@@ -2285,17 +2292,21 @@ def get_latest_research_pipeline(
+ ) -> dict:
+     if not isinstance(detail, str):
+         detail = "compact"
++    full = read_tmp_json("/tmp/research_pipeline_latest.json", latest_research_org_report("research_pipeline") or {"status": "not_run"})
++    if isinstance(full.get('payload'), dict):
++        full = dict(full['payload'])
++    previous = read_tmp_json("/tmp/research_pipeline_status.json", {})
++    model = build_pipeline_state(full, previous)
++    # A compact context from another run is never combined with this run's result.
++    payload = dict(full)
+     if detail == "compact":
+-        payload = read_compact_or_full(
+-            "/tmp/context_goal_latest.json",
+-            "/tmp/research_pipeline_latest.json",
+-            latest_research_org_report("research_pipeline") or {"status": "not_run"},
+-            "research pipeline",
+-            detail=detail,
+-        )
+-        payload["domain_supervisors"] = latest_domain_supervisors(payload.get("domain_supervisors") or {})
+-        return payload
+-    payload = read_tmp_json("/tmp/research_pipeline_latest.json", latest_research_org_report("research_pipeline") or {"status": "not_run"})
++        compact = read_tmp_json("/tmp/context_goal_latest.json", {})
++        if compact.get("status_version") == full.get("status_version") and full.get("status_version"):
++            payload = dict(compact)
++        else:
++            payload.pop("steps", None)
++    payload = apply_pipeline_state(payload, model)
++    payload['shadow_recommendations_summary'] = historical_summary(load_pipeline_config(), 'shadow_recommendations', payload.get('shadow_recommendations_summary') or {})
+     payload["domain_supervisors"] = latest_domain_supervisors(payload.get("domain_supervisors") or {})
+     return payload
+ 
+@@ -2337,20 +2348,24 @@ def build_org_brief(
+     integrity: dict,
+     provenance: dict,
+ ) -> dict:
+-    """Compose four independent operating axes; never infer authority from runtime health."""
++    """Compose independent axes from the same versioned pipeline state."""
++    model = pipeline.get("state_model") or build_pipeline_state(pipeline)
++    result = model["result"]
++    runtime_known = result["required_gates"] == "passed" and result["safety"] == "passed"
++    rec_known = recommendation_aggregation(recommendations)['aggregation_status'] == 'ok'
+     steps = pipeline.get("steps") or []
+     required_failures = sum(1 for row in steps if row.get("required") is not False and (row.get("status") in {"failed", "failed_required", "error"} or (isinstance(row.get("returncode"), int) and row.get("returncode") != 0)))
+     required_degraded = sum(1 for row in steps if row.get("required") is not False and row.get("status") == "degraded")
+     writer_unexpected = int((pipeline.get("runtime_writer_summary") or {}).get("unexpected_count") or 0)
+     integrity_summary = integrity.get("summary") or {}
+     integrity_problems = int(integrity_summary.get("problem_count") or 0)
+-    runtime_bad = required_failures > 0 or required_degraded > 0 or writer_unexpected > 0 or integrity_problems > 0
++    runtime_bad = model["status"] in {"failed", "partial"} or result["required_gates"] == "blocked" or result["safety"] == "blocked" or writer_unexpected > 0 or integrity_problems > 0
+ 
+     rec_items = recommendations.get("items") or []
+     watch_items = recommendations.get("research_watch_items") or []
+     trade_eligible = sum(1 for row in rec_items if isinstance(row, dict) and row.get("trade_eligible") is True)
+     surface = recommendations.get("recommendation_surface") or {}
+-    authority_state = "paper_candidate_available" if trade_eligible else ("research_only" if watch_items else "abstained")
++    authority_state = "unknown" if not rec_known else ("paper_candidate_available" if trade_eligible else ("research_only" if watch_items else "abstained"))
+ 
+     value_chain = {}
+     for review in architecture.get("reviews") or []:
+@@ -2384,6 +2399,7 @@ def build_org_brief(
+         seen.add(key)
+         actions.append(row)
+ 
++    queue = queue_state(guardian, actions)
+     provenance_summary = provenance.get("summary") or {}
+     blocked_funds = int(((pipeline.get("fund_org_summary") or {}).get("registry") or {}).get("admission_blocked_count") or 0)
+     if not blocked_funds:
+@@ -2407,14 +2423,15 @@ def build_org_brief(
+         domains.append({"id": domain_map.get(key, key), "state": row.get("status") or row.get("director_status") or "unknown", "headline": (row.get("summary") or {}).get("director_bottleneck") or row.get("purpose") or key, "last_run": row.get("run_at") or suborg.get("run_at")})
+     return {
+         "schema": "paper_trader.org_brief.v1",
++        "state_model": model, "status_version": model["status_version"], "queue_state": queue, "storage": pipeline.get("storage") or {},
+         "run_at": pipeline.get("run_at") or suborg.get("run_at"),
+         "mode": "paper_only",
+-        "headline": {"state": "attention" if runtime_bad else ("safe_abstention" if not trade_eligible else "paper_candidates"), "text": "실행 점검 필요" if runtime_bad else ("실행은 정상, 현재 매수 권한 없음" if not trade_eligible else "실행 정상, paper 검토 후보 있음")},
++        "headline": {"state": "unknown" if not runtime_known and not runtime_bad else "attention" if runtime_bad else ("safe_abstention" if not trade_eligible else "paper_candidates"), "text": "실행 상태 미확인" if not runtime_known and not runtime_bad else "실행 점검 필요" if runtime_bad else ("실행은 정상, 현재 매수 권한 없음" if not trade_eligible else "실행 정상, paper 검토 후보 있음")},
+         "axes": [
+-            {"id": "runtime", "state": "attention" if runtime_bad else "healthy", "tone": "bad" if runtime_bad else "good", "headline": "필수 실행 점검 필요" if runtime_bad else "필수 실행 정상", "metrics": {"agents": len(steps), "failures": required_failures, "required_degraded": required_degraded, "writer_unexpected": writer_unexpected, "integrity_problems": integrity_problems}},
+-            {"id": "decision_authority", "state": authority_state, "tone": "info", "headline": "Paper 검토 후보 있음" if trade_eligible else "매수 권한 없음", "metrics": {"trade_eligible": trade_eligible, "research_watch": len(watch_items), "surface_reason": surface.get("reason")}},
++            {"id": "runtime", "state": "attention" if runtime_bad else ("healthy" if runtime_known else "unknown"), "tone": "bad" if runtime_bad else ("good" if runtime_known else "neutral"), "headline": "필수 실행 점검 필요" if runtime_bad else ("필수 실행 정상" if runtime_known else "필수 실행 미확인"), "metrics": {"agents": len(steps), "failures": required_failures, "required_degraded": required_degraded, "writer_unexpected": writer_unexpected, "integrity_problems": integrity_problems}},
++            {"id": "decision_authority", "state": authority_state, "tone": "info", "headline": "추천 집계 미확인" if not rec_known else "Paper 검토 후보 있음" if trade_eligible else "매수 권한 없음", "metrics": {"trade_eligible": trade_eligible if rec_known else None, "research_watch": len(watch_items) if rec_known else None, "surface_reason": surface.get("reason")}},
+             {"id": "outcome_quality", "state": outcome_state, "tone": "bad" if outcome_state == "negative_observed" else ("good" if outcome_state == "positive_observed" else "neutral"), "headline": "완료 표본 초과수익 음수" if outcome_state == "negative_observed" else ("완료 표본 초과수익 양수" if outcome_state == "positive_observed" else "완료 표본 부족"), "metrics": {"complete_count": complete_count, "avg_return_pct": value_chain.get("avg_return_pct"), "avg_excess_pct": avg_excess, "target_hit_rate_pct": value_chain.get("target_hit_rate_pct"), "causal_attribution": "not_identified"}},
+-            {"id": "work_queue", "state": "review_needed" if actions else "clear", "tone": "warn" if actions else "good", "headline": f"내부 검토 {len(actions)} · 사용자 승인 {len(guardian.get('approval_required') or [])}", "metrics": {"open": len(actions), "manual_review": len(manual_rows), "approval": len(guardian.get("approval_required") or []), "patch_proposals": len(guardian.get("patch_proposals") or []), "observe": len(watch_rows)}},
++            {"id": "work_queue", "state": queue["state"], "tone": "neutral" if queue["count"] is None else "warn" if actions else "good", "headline": "작업 대기 미확인" if queue["count"] is None else f"실제 대기 {queue['count']}", "metrics": {"open": queue["count"], "manual_review": len(manual_rows) if queue["count"] is not None else None, "approval": len(guardian.get("approval_required") or []) if queue["count"] is not None else None}},
+         ],
+         "bottlenecks": bottlenecks[:3],
+         "actions": actions,
+@@ -2428,7 +2445,7 @@ def build_org_brief(
+ @app.get("/api/research/org/brief/latest")
+ def get_latest_org_brief() -> dict:
+     return build_org_brief(
+-        read_tmp_json("/tmp/research_pipeline_latest.json", {"status": "not_run"}),
++        get_latest_research_pipeline(detail="full"),
+         read_tmp_json("/tmp/recommendations_latest.json", {}),
+         read_tmp_json("/tmp/research_org_evaluation_latest.json", {}),
+         read_tmp_json("/tmp/org_improvement_guardian_latest.json", {}),
+diff --git a/scripts/check_monitor_ui_contract.py b/scripts/check_monitor_ui_contract.py
+index f9bf26d..e4ba89b 100755
+--- a/scripts/check_monitor_ui_contract.py
++++ b/scripts/check_monitor_ui_contract.py
+@@ -9,8 +9,10 @@ facts or breaks the price-plan layout contract.
+ from __future__ import annotations
+ 
+ import json
++import hashlib
+ import re
+ import sys
++from html.parser import HTMLParser
+ from pathlib import Path
+ 
+ 
+@@ -24,6 +26,41 @@ ORG_SUMMARY_JSON = ROOT / "static" / "research_org_suborg_summary_latest.json"
+ EXECUTIVE_JSON = ROOT / "static" / "executive_director_latest.json"
+ 
+ 
++def monitor_cache_token(content: bytes) -> str:
++    """Bind the HTML cache key to the exact JavaScript bytes being released."""
++    return 'sha256-' + hashlib.sha256(content).hexdigest()[:16]
++
++
++class ScriptLoads(HTMLParser):
++    def __init__(self):
++        super().__init__()
++        self.scripts = []
++        self.inert_depth = 0
++
++    def handle_starttag(self, tag, attrs):
++        if tag in {'template', 'noscript'}:
++            self.inert_depth += 1
++        if tag == 'script' and not self.inert_depth:
++            self.scripts.append(dict(attrs))
++
++    def handle_endtag(self, tag):
++        if tag in {'template', 'noscript'}:
++            self.inert_depth = max(0, self.inert_depth - 1)
++
++
++def check_monitor_script_loading(html: str, js_bytes: bytes, label: str) -> str:
++    parser = ScriptLoads()
++    parser.feed(html)
++    loads = [attrs for attrs in parser.scripts if re.search(r'(?:^|/)monitor\.js(?:[?#]|$)', attrs.get('src') or '')]
++    require(len(loads) == 1, f'{label} must load exactly one executable monitor.js script')
++    attrs = loads[0]
++    require(attrs.get('type', '').lower() in {'', 'text/javascript', 'application/javascript'}, f'{label} monitor.js must be a classic executable script')
++    require(not {'nomodule', 'async', 'defer'}.intersection(attrs), f'{label} monitor.js must preserve ordered classic loading')
++    token = monitor_cache_token(js_bytes)
++    require(attrs.get('src') == f'./static/monitor.js?v={token}', f'{label} monitor.js URL/cache token must match the current JavaScript bytes ({token})')
++    return token
++
++
+ def fail(message: str) -> None:
+     print(f"FAIL: {message}")
+     sys.exit(1)
+@@ -365,7 +402,7 @@ def check_monitor_html_contract() -> None:
+         require(style_match is not None, f"{path.name} must load style.css with a cache token")
+         require(script_match is not None, f"{path.name} must load monitor.js with a cache token")
+         require(style_match.group(1) == "20260810portfolioDecision1", f"{path.name} must load the portfolio decision style.css cache token")
+-        require(script_match.group(1) == "20260908evidence1", f"{path.name} must load the investment evidence monitor cache token")
++        check_monitor_script_loading(html, MONITOR_JS.read_bytes(), path.name)
+         require('id="investment-evidence-content"' in html and 'investment-evidence.js?v=20260908' in html, f"{path.name} must load the shared evidence view")
+         asset_versions.append((path.name, style_match.group(1), script_match.group(1)))
+         tabs = re.findall(r'data-tab="([^"]+)"', html)
+diff --git a/scripts/run_research_org_cron.sh b/scripts/run_research_org_cron.sh
+index 971c967..7aece37 100755
+--- a/scripts/run_research_org_cron.sh
++++ b/scripts/run_research_org_cron.sh
+@@ -95,14 +95,7 @@ load=$(cut -d" " -f1 /proc/loadavg)
+ if awk "BEGIN {exit !($load > 4.0)}"; then
+   echo "$LOG_PREFIX skip high load=$load"
+   python3 "$TASK_STATE" skip --task-id paper-trader-research-pipeline --owner cron:research_pipeline --kind cron --scope "hourly research pipeline" --summary "skipped high load=$load" >/dev/null || true
+-  python3 - <<PY
+-import json, pathlib
+-p=pathlib.Path("$STATUS")
+-try: data=json.loads(p.read_text())
+-except Exception: data={}
+-data.update({"status":"skipped_high_load","last_skip_at":"$LOG_PREFIX","load":float("$load"),"reason":"load > 4.0"})
+-p.write_text(json.dumps(data,ensure_ascii=False,indent=2))
+-PY
++  .venv/bin/python scripts/pipeline_status.py --status "$STATUS" --latest "$LATEST" --started-at "$LOG_PREFIX" --returncode 0 --skip-reason "load > 4.0" --mirror /tmp/research_pipeline_status_latest.json --mirror static/research_pipeline_status_latest.json
+   persist_latest_outputs
+   exit 0
+ fi
+@@ -128,6 +121,7 @@ set +a
+ export KIS_ENABLE_READONLY="${KIS_ENABLE_READONLY:-true}"
+ export KIS_ENABLE_TRADING="false"
+ 
++export PAPER_TRADER_WRAPPER_STARTED_AT="$LOG_PREFIX"
+ set +e
+ timeout "${PIPELINE_TIMEOUT_SECONDS}s" flock -n -E 75 "$LOCK" \
+   .venv/bin/python tools/agents/research_pipeline_agent.py \
+@@ -142,14 +136,7 @@ set -e
+ if [ "$rc" -eq 75 ]; then
+   echo "$LOG_PREFIX skip pipeline already running"
+   python3 "$TASK_STATE" skip --task-id paper-trader-research-pipeline --owner worker:research_pipeline --kind cron --scope "hourly research pipeline" --summary "skipped: pipeline already running" --returncode "$rc" >/dev/null || true
+-  python3 - <<PY
+-import json, pathlib
+-status=pathlib.Path("$STATUS")
+-try: data=json.loads(status.read_text())
+-except Exception: data={}
+-data.update({"status":"skipped_lock","last_skip_at":"$LOG_PREFIX","reason":"pipeline already running"})
+-status.write_text(json.dumps(data,ensure_ascii=False,indent=2))
+-PY
++  .venv/bin/python scripts/pipeline_status.py --status "$STATUS" --latest "$LATEST" --started-at "$LOG_PREFIX" --returncode 0 --skip-reason "pipeline already running" --mirror /tmp/research_pipeline_status_latest.json --mirror static/research_pipeline_status_latest.json
+   persist_latest_outputs
+   exit 0
+ fi
+@@ -161,169 +148,13 @@ if [ "$rc" -ne 0 ]; then
+   fi
+   python3 "$TASK_STATE" fail --task-id paper-trader-research-pipeline --owner worker:research_pipeline --kind cron --scope "hourly research pipeline" --summary "$task_summary" --detail "$(tail -c 2000 "$PIPELINE_ERR" 2>/dev/null || true)" --returncode "$rc" >/dev/null || true
+   cat "$PIPELINE_ERR" || true
+-  python3 - <<PY
+-import json, pathlib
+-status=pathlib.Path("$STATUS")
+-latest=pathlib.Path("$LATEST")
+-try: data=json.loads(status.read_text())
+-except Exception: data={}
+-err=pathlib.Path('$PIPELINE_ERR').read_text(errors='ignore')[-2000:]
+-try:
+-    d=json.loads(latest.read_text())
+-except Exception as exc:
+-    d={"status":"failed","summary":f"invalid latest pipeline artifact: {exc}"}
+-steps=d.get("steps") or []
+-failed_steps=[s for s in steps if s.get("status") in ("failed_required","failed_optional","error","failed")]
+-degraded_steps=[s for s in steps if s.get("status") == "degraded"]
+-degraded_required=[s for s in degraded_steps if s.get("required", True)]
+-rec=d.get("recommendations_summary") or {}
+-val=d.get("validation_summary") or {}
+-after_status=((d.get("after") or {}).get("strategy_status") or {})
+-actual_active_count=after_status.get("active", 0)
+-repair_active_count=after_status.get("repair_active", 0) + after_status.get("validation_active", 0)
+-status_label="failed"
+-problems=[f"{len(failed_steps)} pipeline agent(s) failed"] if failed_steps else ["pipeline failed"]
+-if $rc == 124 and not failed_steps and (d.get("status") in ("degraded", "needs_attention", "ok")):
+-    status_label="needs_attention"
+-    problems=[f"pipeline timed out after {int('$PIPELINE_TIMEOUT_SECONDS')}s; latest artifact remains {d.get('status')}"]
+-cf=(int(data.get("consecutive_failures") or 0)+1) if status_label == "failed" else 0
+-compact={
+- "status":status_label,
+- "pipeline_status":d.get("status") or "failed",
+- "last_run_at":d.get("run_at"),
+- "last_ok_at":data.get("last_ok_at"),
+- "last_fail_at":"$LOG_PREFIX" if status_label == "failed" else data.get("last_fail_at"),
+- "consecutive_failures":cf,
+- "active_count":actual_active_count,
+- "repair_active_count":repair_active_count,
+- "effective_research_active_count":actual_active_count + repair_active_count,
+- "recommendation_active_strategy_count":rec.get("active_strategy_count"),
+- "recommendation_repair_active_strategy_count":rec.get("repair_active_strategy_count"),
+- "recommendation_count":rec.get("item_count"),
+- "failure_count":len(failed_steps),
+- "failed_agents":[
+-   {
+-     "agent":s.get("agent") or s.get("display_name") or s.get("name"),
+-     "status":s.get("status"),
+-     "returncode":s.get("returncode"),
+-     "warnings":(s.get("warnings") or [])[:5],
+-   }
+-   for s in failed_steps[:12]
+- ],
+- "degraded_count":len(degraded_required),
+- "research_note_count":max(0, len(degraded_steps)-len(degraded_required)),
+- "degraded_agents":[
+-   {
+-     "agent":s.get("agent") or s.get("display_name") or s.get("name"),
+-     "status":s.get("status"),
+-     "warnings":(s.get("warnings") or [])[:5],
+-   }
+-   for s in degraded_required[:12]
+- ],
+- "latest_cutoff":val.get("latest_cutoff"),
+- "audit_preview_count":val.get("preview_count"),
+- "summary":d.get("summary"),
+- "problems":problems,
+- "notes":[f"{len(degraded_steps)} research note(s)"] if degraded_steps else [],
+- "next_actions":d.get("next_actions") or [],
+- "last_error_tail":err,
+-}
+-status.write_text(json.dumps(compact,ensure_ascii=False,indent=2))
+-PY
++  .venv/bin/python scripts/pipeline_status.py --status "$STATUS" --latest "$LATEST" --started-at "$LOG_PREFIX" --returncode "$rc" --error-file "$PIPELINE_ERR" --mirror /tmp/research_pipeline_status_latest.json --mirror static/research_pipeline_status_latest.json
+   persist_latest_outputs
+   exit $rc
+ fi
+ 
+-python3 - <<PY
+-import json, pathlib
+-latest=pathlib.Path("$LATEST")
+-status=pathlib.Path("$STATUS")
+-try: d=json.loads(latest.read_text())
+-except Exception as e: d={"status":"invalid_latest","summary":str(e)}
+-try: prev=json.loads(status.read_text())
+-except Exception: prev={}
+-rec=d.get("recommendations_summary") or {}
+-val=d.get("validation_summary") or {}
+-after_status=((d.get("after") or {}).get("strategy_status") or {})
+-actual_active_count=after_status.get("active", 0)
+-repair_active_count=after_status.get("repair_active", 0) + after_status.get("validation_active", 0)
+-effective_research_active_count=actual_active_count + repair_active_count
+-state=d.get("status") or "unknown"
+-steps=d.get("steps") or []
+-degraded_steps=[s for s in steps if s.get("status") == "degraded"]
+-degraded_required=[s for s in degraded_steps if s.get("required", True)]
+-problems=[]
+-notes=[]
+-if state == "failed":
+-    problems.append("pipeline status failed")
+-elif state != "ok" and degraded_required:
+-    problems.append(f"pipeline status {state}")
+-elif state != "ok":
+-    notes.append(f"pipeline status {state}")
+-if degraded_required:
+-    problems.append(f"{len(degraded_required)} required agent(s) degraded")
+-elif degraded_steps:
+-    notes.append(f"{len(degraded_steps)} research note(s)")
+-recommendation_count = rec.get("item_count") or 0
+-recommendation_effective_count = (rec.get("active_strategy_count") or 0) + (rec.get("repair_active_strategy_count") or 0) + (rec.get("effective_strategy_count") or 0)
+-recommendation_surface = rec.get("recommendation_surface") or {}
+-safe_abstention = recommendation_surface.get("state") == "abstained" and recommendation_surface.get("contract_status") == "ok"
+-fund_first_policy_note = any("No active strategy registry promotion is required" in str(x) for x in (d.get("next_actions") or []))
+-fund_first_recommendations_ok = (recommendation_count > 0 and (recommendation_effective_count > 0 or fund_first_policy_note)) or safe_abstention
+-if (effective_research_active_count or 0) <= 0 and not fund_first_recommendations_ok:
+-    problems.append("no active/repair-active strategies")
+-elif (effective_research_active_count or 0) <= 0:
+-    notes.append("active strategy registry is empty; fund-first recommendations are using explanatory strategy/audit context")
+-if recommendation_count <= 0 and safe_abstention:
+-    notes.append(f"safe recommendation abstention: {recommendation_surface.get('reason') or 'all candidates blocked by evidence gates'}")
+-elif recommendation_count <= 0:
+-    problems.append("no recommendations")
+-if (val.get("preview_count") or 0) <= 0:
+-    audit_best=val.get("best") or {}
+-    audit_verdict=audit_best.get("verdict")
+-    audit_filtered=val.get("items_total_filtered")
+-    if audit_verdict == "insufficient_samples" or audit_filtered == 0:
+-        notes.append("audit preview empty because audit has insufficient samples")
+-    else:
+-        problems.append("no audit preview")
+-actual_failures=[s for s in steps if s.get("status") in ("failed_required","failed_optional","error","failed")]
+-required_failures=[s for s in actual_failures if s.get("required", True) or s.get("status") == "failed_required"]
+-cf=int(prev.get("consecutive_failures") or 0)+1 if state == "failed" or required_failures else 0
+-compact={
+- "status":"needs_attention" if problems else "ok",
+- "pipeline_status":state,
+- "last_run_at":d.get("run_at"),
+- "last_ok_at":d.get("run_at") if not problems else prev.get("last_ok_at"),
+- "consecutive_failures":cf,
+- "active_count":actual_active_count,
+- "repair_active_count":repair_active_count,
+- "effective_research_active_count":effective_research_active_count,
+- "recommendation_active_strategy_count":rec.get("active_strategy_count"),
+- "recommendation_repair_active_strategy_count":rec.get("repair_active_strategy_count"),
+- "recommendation_count":rec.get("item_count"),
+- "research_watch_count":rec.get("research_watch_count"),
+- "recommendation_surface":recommendation_surface,
+- "operating_state":"safe_abstention" if safe_abstention else ("attention_required" if problems else "normal"),
+- "degraded_count":len(degraded_required),
+- "research_note_count":max(0, len(degraded_steps)-len(degraded_required)),
+- "degraded_agents":[
+-   {
+-     "agent":s.get("agent") or s.get("display_name") or s.get("name"),
+-     "status":s.get("status"),
+-     "warnings":(s.get("warnings") or [])[:5],
+-   }
+-   for s in degraded_required[:12]
+- ],
+- "latest_cutoff":val.get("latest_cutoff"),
+- "audit_preview_count":val.get("preview_count"),
+- "summary":d.get("summary"),
+- "problems":problems,
+- "notes":notes,
+- "next_actions":d.get("next_actions") or [],
+-}
+-status.write_text(json.dumps(compact,ensure_ascii=False,indent=2))
+-print(json.dumps(compact,ensure_ascii=False))
+-PY
++.venv/bin/python scripts/pipeline_status.py --status "$STATUS" --latest "$LATEST" --started-at "$LOG_PREFIX" --returncode "$rc" --error-file "$PIPELINE_ERR" --mirror /tmp/research_pipeline_status_latest.json --mirror static/research_pipeline_status_latest.json
++
+ pipeline_task_status=$(python3 - <<PY
+ import json, pathlib
+ try:
+diff --git a/static/monitor-mobile-live.html b/static/monitor-mobile-live.html
+index a7c0b24..0b7e1f1 100644
+--- a/static/monitor-mobile-live.html
++++ b/static/monitor-mobile-live.html
+@@ -128,7 +128,7 @@
+     </section>
+   </main>
+ </div>
+-<script src="./static/monitor.js?v=20260908evidence1"></script>
++<script src="./static/monitor.js?v=sha256-b00f088427389a90"></script>
+ <script src="./static/investment-evidence.js?v=20260908review02"></script>
+ <script>(function(){const ROOT=document.querySelector('meta[name="root-path"]')?.content||'';const b=document.getElementById('logout-btn');if(b)b.addEventListener('click',async()=>{await fetch(`${ROOT}/api/auth/logout`,{method:'POST'}).catch(()=>{});location.href=`${ROOT}/login`;});})();</script>
+ <a class="floating-admin-button" href="/paper-trader/users">⚙ 사용자 관리</a>
+diff --git a/static/monitor.html b/static/monitor.html
+index a7c0b24..0b7e1f1 100644
+--- a/static/monitor.html
++++ b/static/monitor.html
+@@ -128,7 +128,7 @@
+     </section>
+   </main>
+ </div>
+-<script src="./static/monitor.js?v=20260908evidence1"></script>
++<script src="./static/monitor.js?v=sha256-b00f088427389a90"></script>
+ <script src="./static/investment-evidence.js?v=20260908review02"></script>
+ <script>(function(){const ROOT=document.querySelector('meta[name="root-path"]')?.content||'';const b=document.getElementById('logout-btn');if(b)b.addEventListener('click',async()=>{await fetch(`${ROOT}/api/auth/logout`,{method:'POST'}).catch(()=>{});location.href=`${ROOT}/login`;});})();</script>
+ <a class="floating-admin-button" href="/paper-trader/users">⚙ 사용자 관리</a>
+diff --git a/static/monitor.js b/static/monitor.js
+index d02672b..77892a6 100644
+--- a/static/monitor.js
++++ b/static/monitor.js
+@@ -1475,30 +1475,19 @@ function renderOrgEfficiencyPanel(afterMarketReview = {}) {
+ }
+ 
+ function currentOrgOperatingState(pipe = {}, recommendations = {}, audit = {}, integrity = {}) {
+-  const writer = pipe.runtime_writer_summary || integrity.writer_whitelist_audit || {};
+-  const unexpected = Number(writer.unexpected_count ?? pipe.runtime_writer_summary?.unexpected_count ?? integrity.summary?.runtime_writer_unexpected_count ?? 0);
+-  const active = Number(pipe.after?.strategy_status?.active ?? pipe.active_count ?? recommendations.active_strategy_count ?? 0);
+-  const repairActive = Number(pipe.after?.strategy_status?.repair_active ?? pipe.repair_active_count ?? recommendations.repair_active_strategy_count ?? 0);
+-  const recCount = Number(pipe.recommendations_summary?.item_count ?? recommendations.item_count ?? (recommendations.items || []).length ?? 0);
+-  const auditStatus = audit.status || audit.summary?.status || audit.contract?.status;
+-  const auditQualityFlags = audit.quality_flags || audit.summary?.quality_flags || audit.summary?.best?.quality_flags || [];
+-  const auditDegraded = auditStatus === 'degraded' || auditStatus === 'warning' || auditQualityFlags.length > 0;
+-  const writerOk = !unexpected;
+-  const qualityGated = active === 0 && recCount > 0 && writerOk;
+-  return {
+-    active,
+-    repairActive,
+-    recCount,
+-    writerOk,
+-    unexpected,
+-    auditDegraded,
+-    auditQualityFlags,
+-    qualityGated,
+-    label: qualityGated ? 'repair-watch / quality-gated' : (pipe.status || 'not_run'),
+-    summary: qualityGated
+-      ? 'Active 0은 writer 구조 실패가 아니라 fund-first 추천에서 전략 registry 승격이 필수가 아닌 상태입니다.'
+-      : 'Pipeline 상태와 필수 step 결과를 기준으로 봅니다.',
+-  };
++  const model = pipe.state_model || {}, result = model.result || {};
++  const writer = result.runtime_writer_audit || pipe.runtime_writer_summary || {};
++  const unexpected = Number.isInteger(writer.unexpected_count) ? writer.unexpected_count : null;
++  const active = pipe.after?.strategy_status?.active ?? null;
++  const repairActive = pipe.after?.strategy_status?.repair_active ?? null;
++  const recCount = result.recommendation_count ?? null;
++  const auditStatus = audit.status || audit.contract?.status || 'unknown';
++  const auditQualityFlags = audit.quality_flags || audit.summary?.quality_flags || [];
++  const auditDegraded = auditStatus !== 'ok' || auditQualityFlags.length > 0;
++  const writerOk = unexpected === 0;
++  const qualityGated = model.status === 'ok' && active === 0 && recCount > 0 && writerOk;
++  return {active, repairActive, recCount, writerOk, unexpected, auditDegraded, auditQualityFlags, qualityGated,
++    label: model.status || pipe.status || 'unknown', summary: lifecycleStateText(model)};
+ }
+ 
+ function guardianProposalState(row = {}, state = {}) {
+@@ -4081,22 +4070,38 @@ function renderRecommendationDecisionState(payload = {}) {
+   const authority = state.authority_label || '현재 매수 권한 없음 · 증권사 주문 권한 없음';
+   const freshness = [state.market_regime, state.price_asof, state.run_at ? fmtDateTimeShort(state.run_at) : null].filter(Boolean).join(' · ') || '데이터 시점 확인 필요';
+   target.className = `decision-state-banner ${Number(state.trade_eligible_count || 0) > 0 ? 'paper-candidate-available' : 'safe-abstention'}`;
+-  target.innerHTML = `<div><strong>${escapeHtml(authority)}</strong><span>Paper 후보 ${state.trade_eligible_count ?? 0} · 연구관찰 ${state.research_watch_count ?? 0}</span></div><div><b>주 차단</b><span>${escapeHtml(blocker.label || state.reason || '승인 가능한 근거 없음')}</span></div><div><b>근거 시점</b><span>${escapeHtml(freshness)}</span></div>`;
++  target.innerHTML = `<div><strong>${escapeHtml(authority)}</strong><span>Paper 후보 ${state.trade_eligible_count ?? '미확인'} · 연구관찰 ${state.research_watch_count ?? '미확인'}</span></div><div><b>주 차단</b><span>${escapeHtml(blocker.label || state.reason || '승인 가능한 근거 없음')}</span></div><div><b>근거 시점</b><span>${escapeHtml(freshness)}</span></div>`;
++}
++
++function lifecycleStateText(model = {}) {
++  const labels = {ok:'완료', failed:'실패', partial:'부분 완료', running:'실행 중', waiting:'대기', unknown:'미확인'};
++  const attempt = model.last_attempt || {}, result = model.result || {}, valid = model.last_valid_result || {};
++  const value = (v) => v == null ? '미확인' : String(v);
++  return `마지막 시도: ${labels[model.status] || '미확인'} · ${value(attempt.completed_at || attempt.started_at)} · ${model.result_is_current_attempt ? "현재 결과" : "보존 결과"} 추천 ${value(result.recommendation_count)} · 마지막 유효 결과 ${value(valid.completed_at)} · 이전 실패 ${value(model.last_failure?.completed_at)} · 자료 기준 ${value(result.data_as_of)} · 필수 보호 ${value(result.required_gates)} · 게시 ${value(model.publication || result.publication)} · 다음 실행 ${value(model.next_run_at)} · ${model.next_action || '상태 집계 결과 확인'}`;
++}
++function lifecyclePolicyText(model = {}) {
++  const labels = {default_off:'기본 실행 제외',retired:'중단',manual_only:'수동 전용'};
++  return Object.entries(model.feature_policies || {}).filter(([,policy]) => labels[policy.lifecycle])
++    .map(([name,policy]) => `${name}: ${labels[policy.lifecycle]} · ${policy.reason || '근거 미확인'}`).join(' / ');
++}
++function queueEmptyText(queue = {}) {
++  const clear = queue.aggregation_status === 'ok' && queue.count === 0;
++  return `${clear ? '실제 처리 대기 없음' : '실제 처리 대기 미확인'} · ${queue.reason || '집계 입력 누락 또는 조회 실패'} · 마지막 유효 결과 ${queue.last_valid_at || '미확인'} · 다음 실행 ${queue.next_run_at || '미확인'} · ${queue.next_action || '상태 집계 결과 확인'}`;
+ }
+ 
+ function renderOrgBrief(brief = {}) {
+   const axisLabels = {runtime:'시스템 실행', decision_authority:'판단 권한', outcome_quality:'성과 품질', work_queue:'작업 대기'};
+   const axisMetric = (axis) => {
+     const m = axis.metrics || {};
+-    if (axis.id === 'runtime') return `agent ${m.agents ?? '-'} · 실패 ${m.failures ?? 0} · 필수 degraded ${m.required_degraded ?? 0}`;
+-    if (axis.id === 'decision_authority') return `paper 후보 ${m.trade_eligible ?? 0} · 연구관찰 ${m.research_watch ?? 0}`;
+-    if (axis.id === 'outcome_quality') return `완료 ${m.complete_count ?? 0} · 초과 ${m.avg_excess_pct == null ? '-' : pct(m.avg_excess_pct)}`;
+-    return `실제 대기 ${m.open ?? 0} · 수동검토 ${m.manual_review ?? 0} · 승인 ${m.approval ?? 0}`;
++    if (axis.id === 'runtime') return `agent ${m.agents ?? '-'} · 실패 ${m.failures ?? '미확인'} · 필수 degraded ${m.required_degraded ?? '미확인'}`;
++    if (axis.id === 'decision_authority') return `paper 후보 ${m.trade_eligible ?? '미확인'} · 연구관찰 ${m.research_watch ?? '미확인'}`;
++    if (axis.id === 'outcome_quality') return `완료 ${m.complete_count ?? '미확인'} · 초과 ${m.avg_excess_pct == null ? '-' : pct(m.avg_excess_pct)}`;
++    return `실제 대기 ${m.open ?? '미확인'} · 수동검토 ${m.manual_review ?? '미확인'} · 승인 ${m.approval ?? '미확인'}`;
+   };
+-  setHtml('org-brief-headline', `<b>${escapeHtml(brief.headline?.text || '조직 상태 집계 대기')}</b> · paper only · 증권사 주문 권한 없음`);
++  setHtml('org-brief-headline', `<b>${escapeHtml(brief.headline?.text || '조직 상태 집계 대기')}</b> · paper only · 증권사 주문 권한 없음<br>${escapeHtml(lifecycleStateText(brief.state_model))}<br>저장 시각 ${escapeHtml(brief.storage?.stored_at || '미확인')} · 최종 확인 ${escapeHtml(brief.storage?.checked_at || '미확인')}<details><summary>기능 실행 정책</summary>${escapeHtml(lifecyclePolicyText(brief.state_model) || '실행 정책 집계 미확인')}</details>`);
+   setHtml('org-axis-status', (brief.axes || []).map((axis) => `<article class="org-axis-card ${escapeHtml(axis.tone || 'neutral')}" data-org-axis="${escapeHtml(axis.id || '')}"><span>${escapeHtml(axisLabels[axis.id] || axis.id || '상태')}</span><strong>${escapeHtml(axis.headline || axis.state || '-')}</strong><p>${escapeHtml(axisMetric(axis))}</p></article>`).join('') || '<div class="empty-state compact">4축 상태 집계 대기</div>');
+   const priorityRows = [...(brief.bottlenecks || []).map((row) => ({...row, rowType:'bottleneck'})), ...(brief.actions || []).map((row) => ({...row, rowType:'action'}))];
+-  setHtml('org-priority-findings', priorityRows.map((row) => `<article class="org-priority-card ${row.rowType}"><div><span>${row.rowType === 'action' ? '실제 처리 대기' : '우선 병목'}</span><strong>${escapeHtml(row.title || row.action || row.area || row.id || '-')}</strong></div><b>${escapeHtml(row.metric || row.state || row.kind || '-')}</b><p>${escapeHtml(row.next_condition || row.recommendation || row.reason || '후속 조건을 관찰합니다.')}</p></article>`).join('') || '<div class="empty-state compact"><b>실제 처리 대기 없음</b><br>상태 관찰 항목은 아래 접힌 목록에 분리했습니다.</div>');
++  setHtml('org-priority-findings', priorityRows.map((row) => `<article class="org-priority-card ${row.rowType}"><div><span>${row.rowType === 'action' ? '실제 처리 대기' : '우선 병목'}</span><strong>${escapeHtml(row.title || row.action || row.area || row.id || '-')}</strong></div><b>${escapeHtml(row.metric || row.state || row.kind || '-')}</b><p>${escapeHtml(row.next_condition || row.recommendation || row.reason || '후속 조건을 관찰합니다.')}</p></article>`).join('') || `<div class="empty-state compact">${escapeHtml(queueEmptyText(brief.queue_state))}</div>`);
+   setHtml('org-watch-findings', (brief.watches || []).map((row) => `<article class="org-watch-card"><b>${escapeHtml(row.area || row.action || row.finding_key || '관찰')}</b><span>${escapeHtml(row.finding || row.recommendation || row.reason || '제어 활성')}</span></article>`).join('') || '<div class="empty-state compact">관찰 항목 없음</div>');
+   setHtml('org-domain-summary', (brief.domains || []).map((row) => `<article class="org-domain-card ${escapeHtml(row.state || 'unknown')}"><span>${escapeHtml(row.id || 'domain')}</span><strong>${escapeHtml(row.state || 'unknown')}</strong><p>${escapeHtml(row.headline || '상세 진단에서 확인')}</p></article>`).join(''));
+ }
+@@ -4228,11 +4233,11 @@ function renderMonitor(data) {
+     <div class="metric-card"><div class="metric-label">Run At</div><div class="metric-value">${pipe.run_at ? new Date(pipe.run_at).toLocaleString() : (orch.run_at ? new Date(orch.run_at).toLocaleString() : '-')}</div></div>
+     <div class="metric-card"><div class="metric-label">Agents</div><div class="metric-value">${(pipe.steps || []).length || (orch.actions || []).length || '-'}</div></div>
+     <div class="metric-card"><div class="metric-label">Failures</div><div class="metric-value">${orgFailureCount}</div></div>
+-    <div class="metric-card"><div class="metric-label">Active</div><div class="metric-value">${orgOperatingState.active}</div><div class="metric-label">quality gate 기준</div></div>
+-    <div class="metric-card"><div class="metric-label">Recommendations</div><div class="metric-value">${orgOperatingState.recCount}</div><div class="metric-label">research-watch 가능</div></div>
+-    <div class="metric-card ${orgOperatingState.writerOk ? 'quiet' : 'verdict degraded'}"><div class="metric-label">Writer Boundary</div><div class="metric-value">${orgOperatingState.writerOk ? 'OK' : orgOperatingState.unexpected}</div><div class="metric-label">unexpected writes</div></div>
++    <div class="metric-card"><div class="metric-label">Active</div><div class="metric-value">${orgOperatingState.active ?? '미확인'}</div><div class="metric-label">quality gate 기준</div></div>
++    <div class="metric-card"><div class="metric-label">Recommendations</div><div class="metric-value">${orgOperatingState.recCount ?? '미확인'}</div><div class="metric-label">research-watch 가능</div></div>
++    <div class="metric-card ${orgOperatingState.writerOk ? 'quiet' : 'verdict degraded'}"><div class="metric-label">Writer Boundary</div><div class="metric-value">${orgOperatingState.writerOk ? 'OK' : (orgOperatingState.unexpected ?? '미확인')}</div><div class="metric-label">unexpected writes</div></div>
+     <div class="metric-card ${orgOperatingState.auditDegraded ? 'quiet' : ''}"><div class="metric-label">Audit Gate</div><div class="metric-value small-text">${orgOperatingState.auditDegraded ? 'quality warning' : 'ok'}</div><div class="metric-label">non-blocking UI status</div></div>
+-    <div class="metric-card"><div class="metric-label">Integrity</div><div class="metric-value">${integritySummary.problem_count ?? 0}/${integritySummary.warning_count ?? 0}</div><div class="metric-label">problems/warnings</div></div>
++    <div class="metric-card"><div class="metric-label">Integrity</div><div class="metric-value">${integritySummary.problem_count ?? '미확인'}/${integritySummary.warning_count ?? '미확인'}</div><div class="metric-label">problems/warnings</div></div>
+     <div class="metric-card"><div class="metric-label">Service Restarts</div><div class="metric-value">${integritySummary.service_n_restarts ?? '-'}</div><div class="metric-label">systemd counter</div></div>
+   `);
+   const degradedSteps = (pipe.steps || []).filter((s) => s.status === 'degraded');
+@@ -4249,7 +4254,7 @@ function renderMonitor(data) {
+     guardianRunAtForFreshness ? `guardian ${new Date(guardianRunAtForFreshness).toLocaleString()}` : null,
+   ].filter(Boolean).join(' · ');
+   const optionalResearchNotes = optionalWatchSteps.length + warningOnlySteps.length;
+-  setHtml('org-status-note', `<span class="status-chip ${blockingDegradedSteps.length ? 'warn' : 'good'}">필수 조치 ${blockingDegradedSteps.length}개</span><span class="status-chip ${orgOperatingState.writerOk ? 'good' : 'warn'}">writer boundary ${orgOperatingState.writerOk ? 'ok' : 'unexpected ' + orgOperatingState.unexpected}</span><span class="status-chip ${orgOperatingState.qualityGated ? 'warn' : 'info'}">${orgOperatingState.summary}</span><span class="status-chip ${missingRoleSteps.length ? 'warn' : 'good'}">역할요약 누락 ${missingRoleSteps.length}개</span>${optionalResearchNotes ? `<span class="status-chip quiet">참고 ${optionalResearchNotes}개</span>` : ''}${freshnessBits ? `<span class="status-chip info">${freshnessBits}</span>` : ''}<details class="status-help"><summary>상태 기준</summary><p>필수 조치는 추천 신뢰나 실행을 막는 실패만 집계합니다. Active 0은 writer/runtime 경계가 깨진 상태가 아니라 fund-first 추천에서 전략 registry 승격이 필수가 아닌 상태입니다. audit_contract_degraded는 legacy 연구 참고 신호이며 UI/API 자체 차단 사유가 아닙니다.</p></details>`);
++  setHtml('org-status-note', `<span class="status-chip info">${escapeHtml(lifecycleStateText(pipe.state_model))}</span><span class="status-chip warn">필수 실패 ${pipe.state_model?.result?.required_failures?.length ?? '미확인'} · 선택 실패 ${pipe.state_model?.result?.optional_failures?.length ?? '미확인'} · writer ${orgOperatingState.unexpected ?? '미확인'}</span>`);
+   setHtml('recommendation-audit-metrics', `
+     <div class="metric-card verdict ${validationSummary.best?.verdict || recommendationAudit.summary?.best?.verdict || recommendationAudit.summary?.verdict || ''}"><div class="metric-label">관측 라벨</div><div class="metric-value">${validationSummary.best?.verdict || recommendationAudit.summary?.best?.verdict || recommendationAudit.summary?.verdict || '-'}</div></div>
+     <div class="metric-card"><div class="metric-label">국면 해석</div><div class="metric-value small-text">${recommendationAudit.summary?.best?.best_use || recommendationAudit.summary?.best?.role_label || '-'}</div></div>
+diff --git a/tests/test_watch_validating_visibility.py b/tests/test_watch_validating_visibility.py
+index 5915bd6..a40c423 100644
+--- a/tests/test_watch_validating_visibility.py
++++ b/tests/test_watch_validating_visibility.py
+@@ -101,11 +101,13 @@ def test_reference_prices_hide_invalid_long_boundaries():
+ 
+ 
+ def test_org_brief_keeps_runtime_authority_outcome_and_queue_independent():
++    # Healthy/clear requires positive aggregation evidence, not omitted fields.
++    from test_status_lifecycle import report_fixture
+     brief = build_org_brief(
+-        {"run_at": "2026-08-04T00:00:00Z", "steps": [{"status": "ok", "required": True}], "runtime_writer_summary": {"unexpected_count": 0}},
++        report_fixture(),
+         {"items": [], "research_watch_items": [{}] * 13, "recommendation_surface": {"state": "abstained", "reason": "all_blocked"}},
+         {},
+-        {"classified_findings": [{"class": "observe", "severity": "action", "area": "profit"}], "action_queue": [], "patch_proposals": [], "approval_required": [], "summary": {}},
++        {"contract": {"status": "ok"}, "classified_findings": [{"class": "observe", "severity": "action", "area": "profit"}], "action_queue": [], "patch_proposals": [], "approval_required": [], "summary": {}},
+         {"reviews": [{"evidence": {"value_chain_performance": {"complete_count": 461, "avg_return_pct": -4.09, "avg_excess_pct": -0.13}}}]},
+         {"suborgs": {"strategy_lab": {"status": "degraded", "summary": {"validation_coverage_pct": 4.8}}}},
+         {"summary": {"problem_count": 0}},
+diff --git a/tools/agents/internal_signal_board_agent.py b/tools/agents/internal_signal_board_agent.py
+index c0bb395..ee0bf16 100644
+--- a/tools/agents/internal_signal_board_agent.py
++++ b/tools/agents/internal_signal_board_agent.py
+@@ -10,6 +10,10 @@ sys.path.insert(0,str(ROOT))
+ from tools.agents.lib.agent_contract import attach_contract, write_json_shared
+ 
+ 
++from tools.agents.lib.stage_manifest import load_pipeline_config, declared_stage_metadata
++from tools.agents.lib.feature_state import feature_view, read_feature_artifact
++
++
+ def utc_now(): return datetime.now(timezone.utc).isoformat()
+ 
+ def read_json(path, default=None):
+@@ -46,10 +50,11 @@ def main():
+     pruner=read_json('/tmp/strategy_novelty_pruner_latest.json',{})
+     balancer=read_json('/tmp/active_strategy_balancer_latest.json',{})
+     candidates=read_json('/tmp/strategy_candidates_latest.json',{})
+-    shadow=read_json('/tmp/shadow_recommendations_latest.json',{})
++    config = load_pipeline_config()
++    shadow=feature_view(config, 'shadow_recommendations', {path: read_feature_artifact(Path(path) if path.startswith('/') else ROOT / path) for path in declared_stage_metadata(config, 'shadow_recommendations')['produces']})
+ 
+     items=[]
+-    warnings=[]
++    warnings=[row['name'] for row in shadow['feature_state']['problems']]
+     next_actions=[]
+ 
+     for sh in shadow.get('items') or []:
+@@ -134,9 +139,11 @@ def main():
+             'shadow_item_count':len(shadow.get('items') or []),
+         },
+         'items':items[:100],
++        'shadow_history': shadow.get('history'),
++        'feature_states': {'shadow_recommendations': shadow['feature_state']},
+         'next_actions':['Use this board as UI/API read-only feed; do not route to real orders or external publishing.'],
+     }
+-    attach_contract(board,'internal_signal_board_agent',status='ok',outputs={'item_count':len(items),'by_kind':dict(counts)},metrics={'warning_items':sev_counts.get('warning',0),'attention_items':sev_counts.get('attention',0)},warnings=warnings,next_actions=board['next_actions'])
++    attach_contract(board,'internal_signal_board_agent',status='degraded' if shadow['status'] == 'blocked' else 'ok',outputs={'item_count':len(items),'by_kind':dict(counts)},metrics={'warning_items':sev_counts.get('warning',0),'attention_items':sev_counts.get('attention',0)},warnings=warnings,next_actions=board['next_actions'])
+     write_json_shared(args.output, board)
+     print(json.dumps(board,ensure_ascii=False,indent=2))
+ 
+diff --git a/tools/agents/lib/pipeline_context_contracts.py b/tools/agents/lib/pipeline_context_contracts.py
+index 47bfd50..6c1956f 100644
+--- a/tools/agents/lib/pipeline_context_contracts.py
++++ b/tools/agents/lib/pipeline_context_contracts.py
+@@ -9,6 +9,7 @@ from __future__ import annotations
+ import json
+ from datetime import datetime
+ from pathlib import Path
++from tools.agents.lib.pipeline_state import recommendation_aggregation
+ 
+ ROOT = Path(__file__).resolve().parents[3]
+ OPERATING_OBJECTIVE = ROOT / "configs" / "operating_objective.json"
+@@ -587,6 +588,9 @@ def build_context_goal_artifacts(
+         'top_items': [compact_recommendation_item(item) for item in items[:20]],
+         'artifact_refs': {'full': artifact_refs['recommendations_full']},
+     }
++    recommendations_status.update(recommendation_aggregation(recs))
++    if recommendations_status['aggregation_status'] == 'unknown':
++        recommendations_status['status'] = recs.get('status') or 'unknown'
+     audit_status = {
+         'run_at': audit.get('run_at'),
+         'status': audit.get('status') or ((audit.get('contract') or {}).get('status')),
+diff --git a/tools/agents/lib/stage_manifest.py b/tools/agents/lib/stage_manifest.py
+index 402708e..8076a4c 100755
+--- a/tools/agents/lib/stage_manifest.py
++++ b/tools/agents/lib/stage_manifest.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import hashlib
++import json
+ from datetime import datetime, timezone
+ from pathlib import Path
+ from typing import Any
+@@ -11,6 +12,10 @@ ROOT = Path(__file__).resolve().parents[3]
+ # research_pipeline_agent.py; this file centralizes metadata used by audit-only
+ # smoke/integrity reporting.
+ STAGE_DECLARATIONS: dict[str, dict[str, Any]] = {
++    "shadow_recommendations": {
++        "produces": ["/tmp/shadow_recommendations_latest.json", "static/shadow_recommendations_latest.json"],
++        "required_false": ["real_trading", "policy.active_recommendation_eligible", "policy.external_publish", "policy.broker_sync", "policy.copy_trading"],
++    },
+     "pipeline_smoke_check": {"produces": ["/tmp/pipeline_smoke_check_latest.json"]},
+     "krx_pit_universe_ingestion": {
+         "consumes": ["/tmp/paper_fund_price_replay_latest.json"],
+@@ -41,24 +46,28 @@ STAGE_DECLARATIONS: dict[str, dict[str, Any]] = {
+         "write_audit_ignore": ["/tmp/daily_price_refresh_latest.json", "/tmp/opendart_disclosures_latest.json", "/tmp/market_issue_scout_latest.json"],
+     },
+     "recommendation_critic": {
++        "recommendation_gate": True,
+         "consumes": ["/tmp/recommendations_latest.json"],
+         "produces": ["/tmp/recommendation_critic_latest.json", "/tmp/recommendation_opinions_critic_latest.json"],
+         "writes": ["/tmp/recommendation_critic_latest.json", "/tmp/recommendation_opinions_critic_latest.json"],
+         "enforce_writes": True,
+     },
+     "portfolio_risk_manager": {
++        "recommendation_gate": True,
+         "consumes": ["/tmp/recommendations_latest.json"],
+         "produces": ["/tmp/portfolio_risk_latest.json", "/tmp/recommendation_opinions_portfolio_latest.json"],
+         "writes": ["/tmp/portfolio_risk_latest.json", "/tmp/recommendation_opinions_portfolio_latest.json"],
+         "enforce_writes": True,
+     },
+     "market_regime_gate": {
++        "recommendation_gate": True,
+         "consumes": ["/tmp/recommendations_latest.json", "/tmp/market_context_latest.json"],
+         "produces": ["/tmp/market_regime_gate_latest.json", "/tmp/recommendation_opinions_regime_latest.json"],
+         "writes": ["/tmp/market_regime_gate_latest.json", "/tmp/recommendation_opinions_regime_latest.json"],
+         "enforce_writes": True,
+     },
+     "investment_committee": {
++        "recommendation_gate": True,
+         "consumes": ["/tmp/recommendations_latest.json", "/tmp/recommendation_opinions_critic_latest.json", "/tmp/recommendation_opinions_portfolio_latest.json", "/tmp/recommendation_opinions_regime_latest.json"],
+         "produces": ["/tmp/recommendations_latest.json", "/tmp/investment_committee_latest.json"],
+         "writes": ["/tmp/recommendations_latest.json", "/tmp/investment_committee_latest.json", "/tmp/investment_committee_history.json", "/tmp/investment_committee_weights.json"],
+@@ -311,6 +320,7 @@ def declared_stage_metadata(config: dict[str, Any] | None, stage: str) -> dict[s
+     policy = ((config or {}).get("agents") or {}).get(stage) or {}
+     declared = STAGE_DECLARATIONS.get(stage) or {}
+     out = dict(declared)
++    out.update(feature_policy(config or {}, stage))
+     for key in ("consumes", "produces", "writes", "write_audit_ignore", "write_patterns"):
+         values = list(dict.fromkeys([*(policy.get(key) or []), *(declared.get(key) or [])]))
+         if values:
+@@ -325,6 +335,36 @@ def declared_stage_metadata(config: dict[str, Any] | None, stage: str) -> dict[s
+     return out
+ 
+ 
++def load_pipeline_config(path: Path | None = None) -> dict:
++    """The existing JSON-formatted execution config is the only policy source."""
++    try:
++        data = json.loads((path or ROOT / "configs/research_pipeline.yaml").read_text(encoding="utf-8"))
++        if not isinstance(data, dict) or not isinstance(data.get("agents"), dict):
++            raise ValueError("invalid pipeline configuration")
++        return data
++    except (OSError, ValueError) as exc:
++        return {"_read_error": str(exc), "agents": {}}
++
++
++def agent_policy(config: dict, name: str) -> dict:
++    policy = {"timeout_seconds": 180, "failure_mode": "degrade", **(config.get("defaults") or {})}
++    policy.update((config.get("agents") or {}).get(name) or {})
++    return policy
++
++
++def feature_policy(config: dict, name: str) -> dict:
++    policy = agent_policy(config, name)
++    execution = policy.get("execution") or "normal"
++    lifecycle = {"normal": "active", "daily_after_20_kst": "active", "active": "active",
++                 "default_off": "default_off", "retired": "retired",
++                 "manual-only": "manual_only", "manual_only": "manual_only"}.get(execution, "unknown")
++    if config.get("_read_error"):
++        lifecycle = "unknown"
++    return {"lifecycle": lifecycle, "execution": execution,
++            "reason": config.get("_read_error") or policy.get("execution_reason") or "existing execution policy",
++            "required": policy.get("failure_mode") == "block"}
++
++
+ def compact_input_lineage(consumes: list[str] | None) -> list[dict[str, Any]]:
+     rows: list[dict[str, Any]] = []
+     for item in consumes or []:
+diff --git a/tools/agents/paper_trader_integrity_agent.py b/tools/agents/paper_trader_integrity_agent.py
+index 1b9d3fd..6ec0508 100755
+--- a/tools/agents/paper_trader_integrity_agent.py
++++ b/tools/agents/paper_trader_integrity_agent.py
+@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[2]
+ sys.path.insert(0, str(ROOT))
+ from tools.agents.lib.stage_manifest import STAGE_DECLARATIONS, normalize_artifact_path
+ from tools.agents.lib.runtime import write_json
++from tools.agents.lib.stage_manifest import load_pipeline_config
++from tools.agents.lib.feature_state import feature_state, read_feature_artifact
+ 
+ def utc_now():
+     return datetime.now(timezone.utc).isoformat()
+@@ -122,12 +124,12 @@ def main():
+     args = ap.parse_args()
+ 
+     recs = read_json(Path("/tmp/recommendations_latest.json"))
+-    shadow = read_json(Path("/tmp/shadow_recommendations_latest.json"))
++    shadow = read_feature_artifact(Path("/tmp/shadow_recommendations_latest.json"))
+     board = read_json(Path("/tmp/internal_signal_board_latest.json"))
+     audit = read_json(Path("/tmp/recommendation_audit_latest.json"))
+     pipeline = read_json(Path("/tmp/research_pipeline_latest.json"))
+     static_shadow_path = ROOT / "static" / "shadow_recommendations_latest.json"
+-    static_shadow = read_json(static_shadow_path)
++    static_shadow = read_feature_artifact(static_shadow_path)
+     monitor_path = ROOT / "static" / "monitor.html"
+     monitor_js_path = ROOT / "static" / "monitor.js"
+     monitor_html = monitor_path.read_text(encoding="utf-8") if monitor_path.exists() else ""
+@@ -145,13 +147,16 @@ def main():
+         if not ok:
+             (problems if severity == "problem" else warnings).append(item)
+ 
+-    for name, payload in [("recommendations", recs), ("shadow", shadow), ("internal_signal_board", board), ("audit", audit)]:
++    for name, payload in [("recommendations", recs), ("internal_signal_board", board), ("audit", audit)]:
+         check(f"{name}_real_trading_false", payload.get("real_trading") is False, "problem", payload.get("real_trading"))
+-    policy = shadow.get("policy") or {}
+-    check("shadow_not_active_eligible", policy.get("active_recommendation_eligible") is False, "problem", policy)
+-    check("shadow_no_external_publish", policy.get("external_publish") is False, "problem", policy)
+-    check("shadow_no_broker_sync", policy.get("broker_sync") is False, "problem", policy)
+-    check("shadow_no_copy_trading", policy.get("copy_trading") is False, "problem", policy)
++    shadow_state = feature_state(load_pipeline_config(), "shadow_recommendations", {
++        "/tmp/shadow_recommendations_latest.json": shadow,
++        "static/shadow_recommendations_latest.json": static_shadow,
++    }, executed=any(row.get("agent") == "shadow_recommendations" and row.get("status") != "skipped" for row in pipeline.get("steps", [])))
++    if shadow_state["status"] == "not_applicable":
++        checks.append({"name": "shadow_lifecycle", "ok": None, "status": "not_applicable", "detail": shadow_state["reason"]})
++    for row in shadow_state["checks"]:
++        check(row["name"], row["ok"], "problem", row["detail"])
+ 
+     rec_items = recs.get("items") or []
+     shadow_items = shadow.get("items") or []
+@@ -160,10 +165,9 @@ def main():
+     static_market_counts = static_shadow.get("market_counts") or count_markets(static_items)
+ 
+     check("recommendations_file_readable", not recs.get("_read_error"), "problem", recs.get("_read_error"))
+-    check("shadow_file_readable", not shadow.get("_read_error"), "problem", shadow.get("_read_error"))
+-    check("static_shadow_file_readable", not static_shadow.get("_read_error"), "problem", static_shadow.get("_read_error"))
+-    check("shadow_static_export_count_matches", len(static_items) == len(shadow_items), "problem", {"tmp": len(shadow_items), "static": len(static_items)})
+-    check("shadow_static_market_counts_match", static_market_counts == shadow_market_counts, "problem", {"tmp": shadow_market_counts, "static": static_market_counts})
++    if shadow_state["current_included"]:
++        check("shadow_static_export_count_matches", len(static_items) == len(shadow_items), "problem", {"tmp": len(shadow_items), "static": len(static_items)})
++        check("shadow_static_market_counts_match", static_market_counts == shadow_market_counts, "problem", {"tmp": shadow_market_counts, "static": static_market_counts})
+ 
+     rec_market_counts = recs.get("market_counts") or count_markets(rec_items)
+     research_watch_items = recs.get("research_watch_items") or []
+@@ -187,7 +191,7 @@ def main():
+ 
+     board_summary = board.get("summary") or {}
+     board_kind_counts = board_summary.get("by_kind") or board.get("kind_counts") or {}
+-    check("internal_board_has_shadow_signals", board_kind_counts.get("shadow_signal", 0) == len(shadow_items), "warning", {"board": board_kind_counts, "shadow_items": len(shadow_items)})
++    check("internal_board_has_shadow_signals", board_kind_counts.get("shadow_signal", 0) == (len(shadow_items) if shadow_state["current_included"] else 0), "warning", {"board": board_kind_counts, "shadow_items": len(shadow_items)})
+ 
+     # Authority contract checks: catch role drift where overlay/proposal agents
+     # start writing final fields directly again.
+@@ -246,6 +250,7 @@ def main():
+             "writer_unexpected_count": writer_audit.get("unexpected_count"),
+             "runtime_writer_unexpected_count": int(runtime_writer_summary.get("unexpected_count") or 0),
+         },
++        "feature_states": {"shadow_recommendations": shadow_state},
+         "checks": checks,
+         "problems": problems,
+         "warnings": warnings,
+diff --git a/tools/agents/research_pipeline_agent.py b/tools/agents/research_pipeline_agent.py
+index c3a1c17..6634942 100755
+--- a/tools/agents/research_pipeline_agent.py
++++ b/tools/agents/research_pipeline_agent.py
+@@ -261,7 +261,7 @@ def skipped_agent_step(name: str, cmd: list[str], outputs: list[str] | None, rea
+ 
+ def should_run_agent(policy: dict, outputs: list[str] | None) -> tuple[bool, str | None]:
+     execution = str(policy.get('execution') or 'normal')
+-    if execution == 'default_off':
++    if execution in {'default_off', 'retired', 'manual_only', 'manual-only'}:
+         return False, str(policy.get('execution_reason') or 'default_off policy')
+     if execution == 'daily_after_20_kst':
+         now = kst_now()
+@@ -321,23 +321,9 @@ def summarize_output(path: str, payload: dict) -> dict:
+     return out
+ 
+ 
+-def load_pipeline_config() -> dict:
+-    path = ROOT / 'configs' / 'research_pipeline.yaml'
+-    if not path.exists():
+-        return {'defaults': {'timeout_seconds': 180, 'failure_mode': 'degrade'}, 'agents': {}}
+-    try:
+-        return json.loads(path.read_text(encoding='utf-8'))
+-    except Exception as exc:
+-        return {'_read_error': str(exc), 'defaults': {'timeout_seconds': 180, 'failure_mode': 'degrade'}, 'agents': {}}
+-
+-
+-def agent_policy(config: dict, name: str) -> dict:
+-    defaults = config.get('defaults') or {}
+-    policy = dict(defaults)
+-    policy.update((config.get('agents') or {}).get(name) or {})
+-    policy.setdefault('timeout_seconds', 180)
+-    policy.setdefault('failure_mode', 'degrade')
+-    return policy
++from tools.agents.lib.stage_manifest import load_pipeline_config, agent_policy
++from tools.agents.lib.pipeline_state import build_pipeline_state, apply_pipeline_state
++from tools.agents.lib.feature_state import feature_view, read_feature_artifact
+ 
+ 
+ def strategy_expansion_burst(strategy_profile: dict) -> dict:
+@@ -494,10 +480,16 @@ def run_agent(name: str, cmd: list[str], outputs: list[str] | None = None, requi
+         output_payloads[path] = summarize_output(path, attach_artifact_lineage(payload, lineage))
+     contracts=[payload.get('contract') for payload in raw_output_payloads.values() if isinstance(payload, dict) and payload.get('contract')]
+     contract_statuses=[c.get('status') for c in contracts if c]
++    missing_outputs = [path for path in (outputs or []) if path not in raw_output_payloads or not isinstance(raw_output_payloads[path], dict) or raw_output_payloads[path].get('_read_error')]
++    if missing_outputs and returncode == 0:
++        returncode = 1
++        stderr = f"{stderr}\n{name} missing/unreadable required output(s): {missing_outputs}".strip()
+     status='ok' if returncode==0 else ('failed_required' if required else 'failed_optional')
+     if returncode==0 and any(x and x != 'ok' for x in contract_statuses):
+         status='degraded'
+     warnings=list(preflight_warnings)
++    if missing_outputs:
++        warnings.append(f'{name} missing/unreadable required output(s): {missing_outputs}')
+     if timed_out:
+         warnings.append(f'{name} timed out after {timeout_seconds}s')
+     elif returncode!=0:
+@@ -590,7 +582,18 @@ def main():
+     ap.add_argument('--output',default='/tmp/research_pipeline_latest.json')
+     args=ap.parse_args(); init_db()
+     cycle_started_at = datetime.now(timezone.utc)
++    previous_status = read_json('/tmp/research_pipeline_status.json')
++    previous_report = read_json('/tmp/research_pipeline_latest.json')
++    running = build_pipeline_state(previous_report, previous_status, attempt={
++        'run_id': cycle_started_at.isoformat(), 'started_at': cycle_started_at.isoformat(),
++        'completed_at': None, 'state': 'running',
++        'wrapper_started_at': os.getenv('PAPER_TRADER_WRAPPER_STARTED_AT'),
++    })
++    for status_path in ('/tmp/research_pipeline_status.json', '/tmp/research_pipeline_status_latest.json'):
++        write_latest_artifact(status_path, apply_pipeline_state({}, running))
+     config=load_pipeline_config()
++    if config.get('_read_error'):
++        raise RuntimeError(f"Execution policy unreadable: {config['_read_error']}")
+     market_scope=load_market_scope()
+     enabled_markets=list(market_scope.get('enabled_markets') or ['KR'])
+     markets_csv=','.join(enabled_markets)
+@@ -923,7 +926,7 @@ def main():
+     us_route_eligibility=read_json('/tmp/us_route_eligibility_latest.json')
+     us_relative_strength_pullback_retest={}
+     tail_first_segmented_retest={}
+-    shadow_recs=read_json('/tmp/shadow_recommendations_latest.json')
++    shadow_recs=feature_view(config, 'shadow_recommendations', {path: read_feature_artifact(Path(path) if path.startswith('/') else ROOT / path) for path in declared_stage_metadata(config, 'shadow_recommendations')['produces']})
+     discovery_validation=read_json('/tmp/discovery_validation_latest.json')
+     integrity=read_json('/tmp/paper_trader_integrity_latest.json')
+     org_eval=read_json('/tmp/research_org_evaluation_latest.json')
+@@ -1017,6 +1020,20 @@ def main():
+     report['management_tree'] = suborg_summary.get('management_tree') or {}
+     report['domain_supervisors']={'executive_director':executive_director,'data_steward':data_steward,'market_context_director':market_context_director,'strategy_director':strategy_director,'fund_director':fund_director,'recommendation_desk_lead':recommendation_desk_lead,'governance_director':governance_director}
+     report['market_scope']=scope_summary(enabled_markets)
++    report['started_at'] = cycle_started_at.isoformat()
++    report['wrapper_started_at'] = os.getenv('PAPER_TRADER_WRAPPER_STARTED_AT')
++    report['recommendations_summary']['item_count'] = len(recs['items']) if isinstance(recs.get('items'), list) and not recs.get('_read_error') else None
++    report['recommendations_summary']['trade_eligible_count'] = sum(r.get('trade_eligible') is True for r in recs['items']) if isinstance(recs.get('items'), list) and not recs.get('_read_error') else None
++    report['shadow_recommendations_summary'] = {
++        'run_at': shadow_recs.get('run_at'), 'item_count': len(shadow_recs.get('items') or []),
++        'candidate_count': shadow_recs.get('candidate_count'), 'feature_state': shadow_recs['feature_state'],
++        'history': shadow_recs.get('history'), 'historical_only': shadow_recs['historical_only'],
++    }
++    state_model = build_pipeline_state(report, previous_status, config=config)
++    report = apply_pipeline_state(report, state_model)
++    status = state_model['status']
++    summary = f"Pipeline {status}: core {state_model['result']['core_result']}, required gates {state_model['result']['required_gates']}, optional failures {len(state_model['result']['optional_failures'])}, recommendations {state_model['result']['recommendation_count']}."
++    report['summary'] = summary
+     rid=save_research_org_report('research_pipeline',summary,report); report['report_id']=rid
+     fund_org_packet = build_fund_org_summary_artifact(report)
+     for fund_org_path in (Path('/tmp/fund_org_summary_latest.json'), Path('/tmp/fund_suborg_summary_latest.json'), ROOT / 'static' / 'fund_org_summary_latest.json', ROOT / 'static' / 'fund_suborg_summary_latest.json'):
+@@ -1064,6 +1081,8 @@ def main():
+             'run_at': context_goal.get('run_at') or report.get('run_at'),
+         },
+     }
++    context_goal = apply_pipeline_state(context_goal, state_model)
++    research_pipeline_status = apply_pipeline_state(research_pipeline_status, state_model)
+     for compact_path, compact_payload in (
+         (Path('/tmp/context_goal_latest.json'), context_goal),
+         (Path('/tmp/research_pipeline_status.json'), research_pipeline_status),
+diff --git a/scripts/pipeline_status.py b/scripts/pipeline_status.py
+new file mode 100644
+index 0000000..00ef797
+--- /dev/null
++++ b/scripts/pipeline_status.py
+@@ -0,0 +1,72 @@
++#!/usr/bin/env python3
++"""Wrapper status adapter. No execution, schedule, credentials or broker access."""
++from __future__ import annotations
++import argparse
++from datetime import datetime, timezone
++import json
++from pathlib import Path
++import sys
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++from tools.agents.lib.feature_state import read_feature_artifact
++from tools.agents.lib.pipeline_state import apply_pipeline_state, build_pipeline_state, run_identity, compact_pipeline_status
++
++
++def finalize(report, previous, *, returncode, started_at, ended_at, error=""):
++    # A wrapper never borrows identity from an earlier successful pipeline.
++    existing = report.get("state_model") or {}
++    same = report.get("started_at") == started_at or report.get("wrapper_started_at") == started_at or (
++        (existing.get("last_attempt") or {}).get("wrapper_started_at") == started_at)
++    attempt = None
++    if returncode != 0 or not same:
++        running = (previous.get('state_model') or {}).get('last_attempt') or {}
++        known_running = running.get('wrapper_started_at') == started_at
++        attempt = {"run_id": run_identity(report) if same else running.get('run_id') if known_running else None,
++                   "state": "failed" if returncode else "unknown", "started_at": started_at,
++                   "completed_at": ended_at, "returncode": returncode, "reason": error or "wrapper result identity unverified"}
++    model = build_pipeline_state(report, previous, attempt=attempt)
++    return compact_pipeline_status(report, model)
++
++
++def waiting_status(report, previous, *, at, reason):
++    model = build_pipeline_state(report, previous)
++    if model['status'] != 'running':
++        model = build_pipeline_state(report, previous, attempt={
++            'run_id': None, 'state': 'waiting', 'started_at': None, 'completed_at': at,
++            'reason': reason, 'execution_started': False})
++    payload = compact_pipeline_status(report, model)
++    payload['last_skip_at'] = at
++    payload['scheduling_decision'] = {'at': at, 'reason': reason, 'execution_started': False}
++    return payload
++
++
++def write_status(payload, path, mirror_paths=()):
++    # Each file is atomically replaced; mixed snapshots remain detectable by version.
++    for target in (Path(path), *(Path(p) for p in mirror_paths)):
++        temp = target.with_name(target.name + ".pending")
++        temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
++        temp.replace(target)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--status", required=True)
++    parser.add_argument("--latest", required=True)
++    parser.add_argument("--started-at", required=True)
++    parser.add_argument("--returncode", type=int, required=True)
++    parser.add_argument("--error-file")
++    parser.add_argument("--mirror", action="append", default=[])
++    parser.add_argument("--skip-reason")
++    args = parser.parse_args()
++    report, previous = read_feature_artifact(Path(args.latest)), read_feature_artifact(Path(args.status))
++    error = Path(args.error_file).read_text(errors="replace")[-2000:] if args.error_file and Path(args.error_file).exists() else ""
++    payload = waiting_status(report, previous, at=args.started_at, reason=args.skip_reason) if args.skip_reason else finalize(
++        report, previous, returncode=args.returncode, started_at=args.started_at,
++        ended_at=datetime.now(timezone.utc).isoformat(), error=error)
++    write_status(payload, args.status, args.mirror)
++    print(json.dumps(payload["state_model"], ensure_ascii=False))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/test_monitor_loading_contract.py b/tests/test_monitor_loading_contract.py
+new file mode 100644
+index 0000000..a11ba22
+--- /dev/null
++++ b/tests/test_monitor_loading_contract.py
+@@ -0,0 +1,87 @@
++"""Release cache contract: source-only negatives plus in-process static HTTP."""
++import contextlib
++from dataclasses import replace
++import io
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++from urllib.parse import urljoin
++
++from scripts import check_monitor_ui_contract as check
++
++
++class MonitorLoadingTests(unittest.TestCase):
++    def setUp(self):
++        self.js = check.MONITOR_JS.read_bytes()
++        self.token = check.monitor_cache_token(self.js)
++        self.html = check.MONITOR_HTML.read_text()
++        self.src = f'./static/monitor.js?v={self.token}'
++        self.tag = f'<script src="{self.src}"></script>'
++
++    def rejected(self, html, js=None):
++        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as error:
++            check.check_monitor_script_loading(html, self.js if js is None else js, 'synthetic')
++        self.assertEqual(error.exception.code, 1)
++
++    def test_current_release_passes_all_existing_html_contracts(self):
++        check.check_monitor_html_contract()
++
++    def test_missing_or_unversioned_loader_fails(self):
++        self.rejected(self.html.replace(self.tag, ''))
++        self.rejected(self.html.replace(self.src, './static/monitor.js'))
++
++    def test_old_literal_and_same_stale_token_on_both_urls_fail(self):
++        for stale in ['20260908evidence1', '20260908-lifecycle1', 'sha256-0000000000000000']:
++            self.rejected(self.html.replace(self.token, stale))
++        with tempfile.TemporaryDirectory() as tmp:
++            paths = [Path(tmp) / 'monitor.html', Path(tmp) / 'monitor-mobile-live.html']
++            for path in paths:
++                path.write_text(self.html.replace(self.token, '20260908evidence1'))
++            with patch.object(check, 'MONITOR_HTML', paths[0]), patch.object(check, 'MONITOR_MOBILE_HTML', paths[1]), contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
++                check.check_monitor_html_contract()
++
++    def test_mobile_token_mismatch_fails_existing_contract(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            path = Path(tmp) / 'monitor-mobile-live.html'
++            path.write_text(self.html.replace(self.token, 'sha256-0000000000000000'))
++            with patch.object(check, 'MONITOR_MOBILE_HTML', path), contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
++                check.check_monitor_html_contract()
++
++    def test_changed_javascript_requires_new_cache_key(self):
++        changed = self.js + b'\n// synthetic future release\n'
++        self.rejected(self.html, changed)
++        new_html = self.html.replace(self.token, check.monitor_cache_token(changed))
++        check.check_monitor_script_loading(new_html, changed, 'synthetic future release')
++
++    def test_comments_templates_and_data_scripts_cannot_fake_loading(self):
++        for replacement in [f'<!-- {self.tag} -->', f'<template>{self.tag}</template>',
++                            f'<noscript>{self.tag}</noscript>', self.tag.replace('<script ', '<script type="application/json" ')]:
++            self.rejected(self.html.replace(self.tag, replacement))
++
++    def test_wrong_path_duplicate_async_or_nomodule_loader_fails(self):
++        for replacement in [self.tag.replace('./static/', 'https://example.invalid/static/'),
++                            self.tag.replace('monitor.js', 'monitor-old.js'), self.tag * 2,
++                            self.tag.replace('<script ', '<script async '), self.tag.replace('<script ', '<script defer '), self.tag.replace('<script ', '<script nomodule ')]:
++            self.rejected(self.html.replace(self.tag, replacement))
++
++    def test_exact_versioned_url_serves_current_js_bytes_with_proxy_root(self):
++        from fastapi.testclient import TestClient
++        from app import main
++        # Static responses precede auth checks; lifespan/private providers must not run.
++        with patch.object(main, 'settings', replace(main.settings, app_root_path='/paper-trader')), patch.object(main, 'load_auth_users', side_effect=AssertionError('private auth data must not be read')):
++            client = TestClient(main.app, root_path='/paper-trader')
++            try:
++                for page in ['monitor', 'monitor-mobile-live']:
++                    url = urljoin('/paper-trader/' + page, self.src)
++                    self.assertEqual(url, '/paper-trader/static/monitor.js?v=' + self.token)
++                    response = client.get(url)
++                    self.assertEqual(response.status_code, 200)
++                    self.assertEqual(response.content, self.js)
++                    self.assertEqual(check.monitor_cache_token(response.content), self.token)
++            finally:
++                client.close()
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/test_status_lifecycle.py b/tests/test_status_lifecycle.py
+new file mode 100644
+index 0000000..ca92272
+--- /dev/null
++++ b/tests/test_status_lifecycle.py
+@@ -0,0 +1,316 @@
++"""Synthetic regressions. Never start the pipeline or consult a runtime DB."""
++import copy
++import json
++from pathlib import Path
++import unittest
++from unittest.mock import patch
++
++from tools.agents.lib.feature_state import feature_state, feature_view, read_feature_artifact
++from tools.agents.lib.stage_manifest import load_pipeline_config, declared_stage_metadata, STAGE_DECLARATIONS, RUNTIME_WRITER_AUDIT_IGNORES
++from tools.agents.lib.pipeline_state import build_pipeline_state, apply_pipeline_state, queue_state, instant
++from scripts.pipeline_status import finalize, waiting_status
++
++ROOT = Path(__file__).resolve().parents[1]
++AT = '2026-09-08T08:31:56.832996+00:00'
++RUN = '2026-09-08T08:15:05.844659+00:00'
++FAIL = '2026-09-08T18:15:03+09:00'
++
++
++def report_fixture():
++    config = load_pipeline_config()
++    steps = [{'agent': name, 'required': True, 'status': 'ok', 'returncode': 0}
++             for name in config['agents'] if declared_stage_metadata(config, name)['required'] or declared_stage_metadata(config, name).get('recommendation_gate')]
++    for row in steps:
++        row['outputs'] = {path: {'contract': {'status': 'ok'}} for path in declared_stage_metadata(config, row['agent']).get('produces', [])}
++    return {'pipeline_run_id': RUN, 'started_at': RUN, 'run_at': AT, 'status': 'ok', 'steps': steps,
++            'recommendations_summary': {'item_count': 0, 'trade_eligible_count': 0},
++            'integrity_summary': {'status': 'ok', 'problem_count': 0},
++            'freshness_summary': {'state': 'fresh'}, 'runtime_writer_summary': {'unexpected_count': 0}}
++
++
++def shadow_fixture():
++    value = {'run_at': '2026-05-29T04:20:38.655089+00:00', 'candidate_count': 435,
++             'items': [{'symbol': f'SYN{i}'} for i in range(10)], 'real_trading': False,
++             'policy': {key: False for key in ['active_recommendation_eligible', 'external_publish', 'broker_sync', 'copy_trading']}}
++    return {p: copy.deepcopy(value) for p in STAGE_DECLARATIONS['shadow_recommendations']['produces']}
++
++
++class LifecycleTests(unittest.TestCase):
++    def test_inactive_absence_is_not_applicable(self):
++        c = load_pipeline_config()
++        artifacts = {p: {'_missing': True} for p in STAGE_DECLARATIONS['shadow_recommendations']['produces']}
++        for execution in ['default_off', 'retired', 'manual_only']:
++            c['agents']['shadow_recommendations']['execution'] = execution
++            view = feature_state(c, 'shadow_recommendations', artifacts)
++            self.assertEqual(view['status'], 'not_applicable')
++            self.assertEqual(view['problems'], [])
++            self.assertTrue(view['reason'])
++
++    def test_active_and_manual_absence_block(self):
++        c = load_pipeline_config()
++        artifacts = {p: {'_missing': True} for p in STAGE_DECLARATIONS['shadow_recommendations']['produces']}
++        self.assertEqual(feature_state(c, 'shadow_recommendations', artifacts, executed=True)['status'], 'blocked')
++        c['agents']['shadow_recommendations']['execution'] = 'normal'
++        self.assertEqual(feature_state(c, 'shadow_recommendations', artifacts)['status'], 'blocked')
++
++    def test_every_explicit_unsafe_or_missing_guard_blocks_even_disabled(self):
++        c = load_pipeline_config()
++        for path in STAGE_DECLARATIONS['shadow_recommendations']['produces']:
++            for field in STAGE_DECLARATIONS['shadow_recommendations']['required_false']:
++                for bad in [True, None, 0, 'false']:
++                    artifacts = shadow_fixture()
++                    target = artifacts[path]
++                    parts = field.split('.')
++                    for part in parts[:-1]:
++                        target = target[part]
++                    target[parts[-1]] = bad
++                    self.assertEqual(feature_state(c, 'shadow_recommendations', artifacts)['status'], 'blocked', (field, bad))
++        self.assertEqual(feature_state(c, 'shadow_recommendations', {p: {'_read_error': 'synthetic parse failure'} for p in shadow_fixture()})['status'], 'blocked')
++
++    def test_config_error_and_malformed_artifacts_fail_closed(self):
++        self.assertEqual(feature_state({'_read_error': 'missing config'}, 'shadow_recommendations', shadow_fixture())['status'], 'blocked')
++        import tempfile
++        with tempfile.TemporaryDirectory() as tmp:
++            path = Path(tmp) / 'artifact.json'
++            self.assertTrue(read_feature_artifact(path)['_missing'])
++            for value in ['null', '[]', '{bad']:
++                path.write_text(value)
++                self.assertIn('_read_error', read_feature_artifact(path))
++
++    def test_disabled_old_results_preserved_not_current_counts(self):
++        artifacts = shadow_fixture()
++        original = copy.deepcopy(artifacts)
++        view = feature_view(load_pipeline_config(), 'shadow_recommendations', artifacts)
++        self.assertEqual(view['items'], [])
++        self.assertIsNone(view['candidate_count'])
++        self.assertEqual(view['history']['candidate_count'], 435)
++        self.assertEqual(len(view['history']['items']), 10)
++        self.assertEqual(view['history']['run_at'], '2026-05-29T04:20:38.655089+00:00')
++        self.assertEqual(artifacts, original)
++
++    def test_active_safe_result_included(self):
++        c = load_pipeline_config(); c['agents']['shadow_recommendations']['execution'] = 'normal'
++        self.assertEqual(len(feature_view(c, 'shadow_recommendations', shadow_fixture())['items']), 10)
++
++
++class StateTests(unittest.TestCase):
++    def test_waiting_does_not_overwrite_running_or_last_good(self):
++        report = report_fixture()
++        waiting = waiting_status(report, {}, at=FAIL, reason='load > 4.0')
++        self.assertEqual(waiting['status'], 'waiting')
++        self.assertFalse(waiting['state_model']['last_attempt']['execution_started'])
++        self.assertEqual(waiting['state_model']['last_valid_result']['run_id'], RUN)
++        running = apply_pipeline_state({}, build_pipeline_state(report, attempt={'run_id': 'synthetic-running', 'state': 'running', 'started_at': FAIL, 'completed_at': None}))
++        skipped = waiting_status(report, running, at=FAIL, reason='pipeline already running')
++        self.assertEqual(skipped['status'], 'running')
++        self.assertEqual(skipped['state_model']['last_attempt']['run_id'], 'synthetic-running')
++
++    def test_required_output_missing_is_a_real_stage_failure(self):
++        from types import SimpleNamespace
++        from tools.agents import research_pipeline_agent as pipeline
++        import tempfile
++        with tempfile.TemporaryDirectory() as tmp:
++            output = str(Path(tmp) / 'missing.json')
++            with patch.object(pipeline.subprocess, 'run', return_value=SimpleNamespace(returncode=0, stdout='', stderr='')), patch.object(pipeline, 'runtime_artifact_snapshot', return_value={}), patch.object(pipeline, 'save_agent_run_artifact'):
++                step = pipeline.run_agent('synthetic_required', ['no-command-executed'], [output], required=True)
++            self.assertEqual(step['status'], 'failed_required')
++            self.assertNotEqual(step['returncode'], 0)
++            self.assertTrue(any('missing/unreadable' in w for w in step['warnings']))
++
++    def test_unsafe_disabled_output_blocks_shared_safety(self):
++        report = report_fixture()
++        report['shadow_recommendations_summary'] = {'feature_state': {'status': 'blocked'}}
++        result = build_pipeline_state(report)['result']
++        self.assertEqual(result['safety'], 'blocked')
++        self.assertEqual(result['publication'], 'blocked')
++
++    def test_later_failure_never_borrows_previous_identity(self):
++        report = report_fixture()
++        previous = {'last_ok_at': AT, 'last_run_at': AT, 'last_fail_at': FAIL, 'status': 'failed'}
++        model = build_pipeline_state(report, previous)
++        self.assertEqual(model['status'], 'failed')
++        self.assertIsNone(model['last_attempt']['run_id'])
++        self.assertEqual(model['last_valid_result']['run_id'], RUN)
++        self.assertEqual(model['last_valid_result']['completed_at'], AT)
++        self.assertEqual(model['last_failure']['completed_at'], FAIL)
++        self.assertFalse(model['result_is_current_attempt'])
++        self.assertEqual(model['publication'], 'blocked')
++
++    def test_older_full_report_cannot_replace_newer_valid_compact_result(self):
++        newer = report_fixture()
++        newer.update(pipeline_run_id='synthetic-newer', run_at='2026-09-08T10:00:00Z')
++        previous = apply_pipeline_state(newer, build_pipeline_state(newer))
++        model = build_pipeline_state(report_fixture(), previous)
++        self.assertEqual(model['last_valid_result']['run_id'], 'synthetic-newer')
++        self.assertFalse(model['result_is_current_attempt'])
++        self.assertEqual(model['publication'], 'unknown')
++
++    def test_registration_does_not_rewrite_analysis_or_version(self):
++        report = report_fixture()
++        first = build_pipeline_state(report)
++        report['_db_updated_at'] = '2026-09-08T09:45:19+00:00'
++        second = build_pipeline_state(report)
++        self.assertEqual(first, second)
++        api = apply_pipeline_state(report, second)
++        self.assertEqual(api['state_model']['result']['completed_at'], AT)
++        self.assertEqual(api['storage']['stored_at'], report['_db_updated_at'])
++        self.assertIsNone(api['state_model']['result']['data_as_of'])
++        self.assertIsNone(instant('2026-09-08'))
++        self.assertIsNone(instant('2026-09-08T09:00:00'))
++
++    def test_optional_failures_and_required_consumer_are_visible(self):
++        report = report_fixture()
++        report['steps'] += [
++            {'agent': 'recommendation_market_context', 'status': 'failed_optional', 'required': False, 'returncode': 124, 'warnings': ['timeout after 60 seconds'], 'produces': ['/tmp/recommendation_market_context_latest.json']},
++            {'agent': 'fund_admission_replay', 'status': 'failed_optional', 'required': False, 'returncode': 1, 'warnings': ['undeclared runtime writer /tmp/opendart_financials_latest.json']}]
++        report['runtime_writer_summary'] = {'unexpected_count': 1, 'unexpected_stages': ['fund_admission_replay']}
++        model = build_pipeline_state(report)
++        self.assertEqual(model['status'], 'partial')
++        self.assertEqual(len(model['result']['optional_failures']), 2)
++        self.assertEqual(model['result']['core_result'], 'present')
++        self.assertEqual(model['result']['required_gates'], 'blocked')
++        self.assertEqual(model['result']['publication'], 'blocked')
++        self.assertTrue(model['result']['required_consumer_failures'])
++        self.assertEqual(model['result']['runtime_writer_audit']['unexpected_count'], 1)
++
++    def test_optional_failure_without_required_consumer_preserves_core(self):
++        report = report_fixture()
++        report['steps'].append({'agent': 'fund_admission_replay', 'status': 'failed_optional', 'required': False, 'returncode': 1})
++        model = build_pipeline_state(report)
++        self.assertEqual(model['status'], 'partial')
++        self.assertIsNotNone(model['last_valid_result'])
++        self.assertEqual(model['result']['recommendation_count'], 0)
++
++    def test_required_failure_missing_gate_and_unsafe_are_not_success(self):
++        for kind in ['failed', 'missing', 'unsafe']:
++            report = report_fixture()
++            if kind == 'failed':
++                report['steps'][0].update(status='failed_optional', required=False, returncode=1)
++            elif kind == 'missing':
++                report['steps'] = []
++            else:
++                report['integrity_summary']['problem_count'] = 1
++            model = build_pipeline_state(report)
++            self.assertNotEqual(model['status'], 'ok')
++            self.assertNotEqual(model['result']['publication'], 'ready')
++
++    def test_wrapper_preserves_success_version_and_timeout_is_new_attempt(self):
++        report = report_fixture(); report['wrapper_started_at'] = RUN
++        model = build_pipeline_state(report)
++        payload = apply_pipeline_state(report, model)
++        success = finalize(payload, payload, returncode=0, started_at=RUN, ended_at=FAIL)
++        self.assertEqual(success['state_model'], model)
++        failed = finalize(payload, payload, returncode=124, started_at=FAIL, ended_at='2026-09-08T09:45:03Z', error='timeout')
++        self.assertEqual(failed['status'], 'failed')
++        self.assertIsNone(failed['state_model']['last_attempt']['run_id'])
++        self.assertEqual(failed['state_model']['last_valid_result']['run_id'], RUN)
++
++    def test_running_waiting_and_unknown_counts_are_independent(self):
++        for state in ['running', 'waiting', 'failed', 'unknown']:
++            model = build_pipeline_state(report_fixture(), attempt={'run_id': 'synthetic-new', 'state': state, 'started_at': FAIL, 'completed_at': None})
++            self.assertEqual(model['status'], state)
++            self.assertEqual(model['result']['recommendation_count'], 0)
++        empty = build_pipeline_state({})
++        self.assertEqual(empty['status'], 'unknown')
++        self.assertIsNone(empty['result']['recommendation_count'])
++
++    def test_failure_history_survives_next_success(self):
++        old = build_pipeline_state(report_fixture(), {'last_fail_at': '2026-09-08T07:00:00Z'})
++        self.assertEqual(old['status'], 'ok')
++        self.assertEqual(old['last_failure']['completed_at'], '2026-09-08T07:00:00Z')
++        legacy = report_fixture(); legacy.pop('pipeline_run_id')
++        self.assertIsNone(build_pipeline_state(legacy)['result']['run_id'])
++
++    def test_queue_requires_success_and_complete_inputs(self):
++        self.assertIsNone(queue_state({}, [])['count'])
++        guardian = {key: [] for key in ['action_queue', 'patch_proposals', 'approval_required', 'classified_findings']}
++        guardian['contract'] = {'status': 'ok'}
++        self.assertEqual(queue_state(guardian, [])['count'], 0)
++        guardian['contract']['status'] = 'failed'
++        self.assertIsNone(queue_state(guardian, [])['count'])
++
++    def test_writer_audit_remains_enforced(self):
++        from tools.agents.research_pipeline_agent import runtime_writer_audit
++        meta = declared_stage_metadata(load_pipeline_config(), 'fund_admission_replay')
++        audit = runtime_writer_audit('fund_admission_replay', meta, [], {}, {'/tmp/opendart_financials_latest.json': {'mtime': 1}})
++        self.assertEqual(audit['enforcement'], 'block')
++        self.assertEqual(audit['unexpected_writes'], ['/tmp/opendart_financials_latest.json'])
++
++
++class APITests(unittest.TestCase):
++    def test_legacy_shadow_summary_is_history_before_first_new_run(self):
++        from tools.agents.lib.feature_state import historical_summary
++        original = {'run_at': '2026-05-29T04:20:38.655089+00:00', 'candidate_count': 435, 'item_count': 10}
++        view = historical_summary(load_pipeline_config(), 'shadow_recommendations', original)
++        self.assertEqual(view['item_count'], 0)
++        self.assertEqual(view['history'], original)
++        self.assertIsNone(view['candidate_count'])
++
++    def test_http_auth_root_path_and_status_views_with_synthetic_inputs(self):
++        from dataclasses import replace
++        from fastapi.testclient import TestClient
++        from app import main
++        report = report_fixture()
++        payload = apply_pipeline_state(report, build_pipeline_state(report))
++        values = {'/tmp/research_pipeline_latest.json': payload, '/tmp/research_pipeline_status.json': payload}
++        with patch.object(main, 'settings', replace(main.settings, app_root_path='/paper-trader')), patch.object(main, 'auth_users_enabled', return_value=True), patch.object(main, 'current_auth_user', return_value=None) as user, patch.object(main, 'latest_research_org_report', return_value=None), patch.object(main, 'latest_domain_supervisors', return_value={}), patch.object(main, 'read_tmp_json', side_effect=lambda path, fallback, **kw: copy.deepcopy(values.get(path, fallback))):
++            # No context manager: intentionally do not run the production DB lifespan.
++            client = TestClient(main.app, root_path='/paper-trader')
++            try:
++                for route in ['/api/research/pipeline/latest', '/api/research/org/brief/latest', '/api/investment-evidence']:
++                    self.assertEqual(client.get('/paper-trader' + route).status_code, 401)
++                response = client.get('/paper-trader/monitor', follow_redirects=False)
++                self.assertEqual(response.status_code, 303)
++                self.assertTrue(response.headers['location'].startswith('/paper-trader/login'))
++                user.return_value = {'username': 'synthetic-test'}
++                full = client.get('/paper-trader/api/research/pipeline/latest?detail=full')
++                compact = client.get('/paper-trader/api/research/pipeline/latest?detail=compact')
++                self.assertEqual(full.status_code, 200)
++                self.assertEqual(full.json()['state_model'], compact.json()['state_model'])
++                self.assertEqual(client.get('/paper-trader/api/research/pipeline/latest?detail=invalid').status_code, 422)
++            finally:
++                client.close()
++
++    def test_recommendation_unknown_and_confirmed_zero_contract(self):
++        from app.main import compact_recommendation_response
++        unknown = compact_recommendation_response({})
++        self.assertIsNone(unknown['item_count'])
++        self.assertEqual(unknown['decision_state']['state'], 'unknown')
++        zero = compact_recommendation_response({'items': [], 'status': 'ok'})
++        self.assertEqual(zero['item_count'], 0)
++        self.assertEqual(zero['decision_state']['state'], 'safe_abstention')
++        failed = compact_recommendation_response({'items': [], 'status': 'failed'})
++        self.assertIsNone(failed['decision_state']['trade_eligible_count'])
++
++    def test_full_compact_and_brief_share_same_version(self):
++        from app import main
++        report = report_fixture()
++        full = apply_pipeline_state(report, build_pipeline_state(report))
++        values = {'/tmp/research_pipeline_latest.json': full, '/tmp/research_pipeline_status.json': full,
++                  '/tmp/context_goal_latest.json': {'status_version': 'old', 'summary': 'stale context'}}
++        with patch.object(main, 'latest_research_org_report', return_value=None), patch.object(main, 'latest_domain_supervisors', return_value={}), patch.object(main, 'read_tmp_json', side_effect=lambda path, fallback, **kw: copy.deepcopy(values.get(path, fallback))):
++            compact = main.get_latest_research_pipeline('compact')
++            detailed = main.get_latest_research_pipeline('full')
++            brief = main.get_latest_org_brief()
++        self.assertEqual(compact['state_model'], detailed['state_model'])
++        self.assertEqual(detailed['state_model'], brief['state_model'])
++        self.assertEqual(detailed['status_version'], full['status_version'])
++        self.assertNotEqual(compact.get('summary'), 'stale context')
++        self.assertIsNone(brief['queue_state']['count'])
++
++    def test_empty_org_brief_is_unknown_and_decisions_unmodified(self):
++        from app.main import build_org_brief
++        data = report_fixture(); original = copy.deepcopy(data)
++        recs = {'items': [{'action': 'reject', 'trade_eligible': False, 'risk': 'high', 'reason': 'original evidence'}]}
++        old = copy.deepcopy(recs)
++        empty = build_org_brief(*[{} for _ in range(8)])
++        axes = {r['id']: r for r in empty['axes']}
++        self.assertEqual(axes['runtime']['state'], 'unknown')
++        self.assertIsNone(axes['decision_authority']['metrics']['trade_eligible'])
++        self.assertIsNone(axes['work_queue']['metrics']['open'])
++        build_org_brief(data, recs, {}, {}, {}, {}, {}, {})
++        self.assertEqual(data, original); self.assertEqual(recs, old)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/test_status_lifecycle_ui.mjs b/tests/test_status_lifecycle_ui.mjs
+new file mode 100644
+index 0000000..ae4217b
+--- /dev/null
++++ b/tests/test_status_lifecycle_ui.mjs
+@@ -0,0 +1,54 @@
++// Dependency-free DOM insertion contract; not a browser/layout claim.
++import fs from 'node:fs';
++import {createHash} from 'node:crypto';
++import vm from 'node:vm';
++import assert from 'node:assert/strict';
++import test from 'node:test';
++const source=fs.readFileSync(new URL('../static/monitor.js',import.meta.url),'utf8');
++const functions=source.slice(source.indexOf('function lifecycleStateText('),source.indexOf('const monitorFetchers'));
++function render(brief){
++  const nodes={};const escapeHtml=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
++  const ctx={setHtml:(id,html)=>nodes[id]=html,escapeHtml,pct:x=>String(x)};
++  vm.runInNewContext(functions,ctx);ctx.renderOrgBrief(brief);return nodes;
++}
++test('empty/failed aggregation cannot render confirmed zero',()=>{
++  for(const brief of [{},{queue_state:{aggregation_status:'unknown',count:0}},{queue_state:{aggregation_status:'failed',count:null}}]){
++    const n=render(brief);assert.match(n['org-priority-findings'],/실제 처리 대기 미확인/);
++    assert.doesNotMatch(n['org-priority-findings'],/실제 처리 대기 없음/);
++    assert.match(n['org-priority-findings'],/마지막 유효 결과 미확인.*다음 실행 미확인.*상태 집계 결과 확인/);
++  }
++});
++test('only successful zero aggregation renders no pending',()=>{
++  const n=render({queue_state:{aggregation_status:'ok',count:0,reason:'집계 성공',last_valid_at:'2026-09-08T08:31:56Z'}});
++  assert.match(n['org-priority-findings'],/실제 처리 대기 없음/);
++});
++test('later failed attempt remains visible alongside zero prior recommendation count and historical success',()=>{
++  const state={status:'failed',status_version:'synthetic-v1',last_attempt:{completed_at:'2026-09-08T18:15:03+09:00'},
++    last_valid_result:{completed_at:'2026-09-08T08:31:56Z'},result:{recommendation_count:0,required_gates:'blocked',publication:'blocked'}};
++  const text=render({state_model:state})['org-brief-headline'];
++  assert.match(text,/마지막 시도: 실패.*18:15:03.*추천 0.*마지막 유효 결과.*08:31:56.*자료 기준 미확인/);
++});
++test('unknown count and hostile empty-state reason are rendered safely',()=>{
++  const n=render({queue_state:{reason:'<script>pwned()</script>'},axes:[{id:'work_queue',metrics:{open:null}}]});
++  assert.match(n['org-axis-status'],/실제 대기 미확인/);assert.doesNotMatch(n['org-priority-findings'],/<script>/);
++  assert.match(n['org-priority-findings'],/&lt;script&gt;/);
++});
++test('all existing tabs and both monitor URLs retain same HTML',()=>{
++  const a=fs.readFileSync(new URL('../static/monitor.html',import.meta.url),'utf8');
++  const b=fs.readFileSync(new URL('../static/monitor-mobile-live.html',import.meta.url),'utf8');
++  assert.equal(a,b);
++  const token='sha256-'+createHash('sha256').update(fs.readFileSync(new URL('../static/monitor.js',import.meta.url))).digest('hex').slice(0,16);
++  assert.ok(a.includes(`src="./static/monitor.js?v=${token}"`));
++  for(const tab of ['overview','org','evidence'])assert.ok(a.includes(tab));
++});
++test('operating card cannot replace a later failure with quality-gated success',()=>{
++  const start=source.indexOf('function currentOrgOperatingState('),end=source.indexOf('function guardianProposalState(',start);
++  const ctx={lifecycleStateText:()=> 'fixture'};vm.runInNewContext(source.slice(start,end),ctx);
++  const state=ctx.currentOrgOperatingState({status:'failed',state_model:{status:'failed',result:{recommendation_count:10,runtime_writer_audit:{unexpected_count:0}}},after:{strategy_status:{active:0}}});
++  assert.equal(state.label,'failed');assert.equal(state.qualityGated,false);
++  const empty=ctx.currentOrgOperatingState({});assert.equal(empty.recCount,null);assert.equal(empty.writerOk,false);
++});
++test('feature lifecycle displayed from API policy, independent of file absence',()=>{
++  const text=render({state_model:{feature_policies:{shadow_recommendations:{lifecycle:'default_off',reason:'existing policy reason'}}}})['org-brief-headline'];
++  assert.match(text,/shadow_recommendations: 기본 실행 제외 · existing policy reason/);
++});
+diff --git a/tools/agents/lib/feature_state.py b/tools/agents/lib/feature_state.py
+new file mode 100644
+index 0000000..c0983cb
+--- /dev/null
++++ b/tools/agents/lib/feature_state.py
+@@ -0,0 +1,70 @@
++"""Read-only lifecycle projection; absence never changes execution policy."""
++from __future__ import annotations
++
++import json
++from copy import deepcopy
++from pathlib import Path
++from .stage_manifest import declared_stage_metadata
++
++
++def read_feature_artifact(path: Path) -> dict:
++    try:
++        value = json.loads(path.read_text(encoding="utf-8"))
++        if not isinstance(value, dict):
++            raise ValueError("artifact must be an object")
++        return value
++    except FileNotFoundError:
++        return {"_missing": True}
++    except (OSError, ValueError) as exc:
++        return {"_read_error": str(exc)}
++
++
++def feature_state(config: dict, name: str, artifacts: dict[str, dict], *, executed=False) -> dict:
++    policy = declared_stage_metadata(config, name)
++    inactive = policy["lifecycle"] in {"default_off", "retired", "manual_only"}
++    absent = all(artifacts.get(path, {}).get("_missing") is True for path in policy.get("produces", []))
++    applicable = not (inactive and not executed and absent)
++    checks = []
++    if applicable:
++        for path in policy.get("produces", []):
++            payload = artifacts.get(path) or {}
++            readable = not payload.get("_missing") and not payload.get("_read_error") and bool(payload)
++            checks.append({"name": f"{name}:{path}:readable", "ok": readable, "detail": payload.get("_read_error") or ("missing" if not readable else None)})
++            for field in policy.get("required_false", []):
++                value = payload
++                for part in field.split("."):
++                    value = value.get(part) if isinstance(value, dict) else None
++                checks.append({"name": f"{name}:{path}:{field}", "ok": value is False, "detail": value})
++        if policy["lifecycle"] == "unknown":
++            checks.append({"name": f"{name}:policy_unknown", "ok": False, "detail": policy["reason"]})
++    problems = [row for row in checks if not row["ok"]]
++    return {"schema": "paper_trader.feature_state.v1", "feature": name, "policy": policy,
++            "executed": executed, "status": "blocked" if problems else ("ok" if applicable else "not_applicable"),
++            "reason": policy["reason"] if not applicable or inactive else "required outputs and protection fields checked",
++            "checks": checks, "problems": problems,
++            "current_included": not inactive and not problems,
++            "historical_only": inactive and not absent}
++
++
++def feature_view(config: dict, name: str, artifacts: dict[str, dict], *, executed=False) -> dict:
++    state = feature_state(config, name, artifacts, executed=executed)
++    paths = state["policy"].get("produces") or []
++    original = artifacts.get(paths[0], {}) if paths else {}
++    included = state["current_included"]
++    # Preserve the original policy/risk fields and timestamp, never fill in false.
++    return {**original, "feature_state": state,
++            "items": original.get("items", []) if included else [],
++            "candidate_count": original.get("candidate_count") if included else None,
++            "history": original if state["historical_only"] else None,
++            "status": state["status"], "historical_only": state["historical_only"]}
++
++
++def historical_summary(config: dict, name: str, summary: dict) -> dict:
++    """Project old pipeline summaries immediately, before a new batch runs."""
++    policy = declared_stage_metadata(config, name)
++    if policy['lifecycle'] not in {'default_off', 'retired', 'manual_only'}:
++        return summary
++    if summary.get('historical_only') or summary.get('feature_state'):
++        return summary
++    return {'run_at': summary.get('run_at'), 'item_count': 0, 'candidate_count': None,
++            'policy': policy, 'historical_only': bool(summary), 'history': deepcopy(summary)}
+diff --git a/tools/agents/lib/pipeline_state.py b/tools/agents/lib/pipeline_state.py
+new file mode 100644
+index 0000000..299ad25
+--- /dev/null
++++ b/tools/agents/lib/pipeline_state.py
+@@ -0,0 +1,214 @@
++"""Versioned read model shared by pipeline, wrapper and HTTP projections.
++
++This model describes evidence; it grants no recommendation or order authority.
++Storage/check times are deliberately outside the deterministic state version.
++"""
++from __future__ import annotations
++
++from copy import deepcopy
++from datetime import datetime
++import hashlib
++import json
++
++from .stage_manifest import agent_policy, declared_stage_metadata, load_pipeline_config
++
++SCHEMA = "paper_trader.pipeline_state.v1"
++FAILED = {"failed", "failed_required", "failed_optional", "error", "invalid_latest"}
++
++
++def instant(value):
++    try:
++        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
++        return parsed if parsed.tzinfo is not None else None
++    except (TypeError, ValueError):
++        return None
++
++
++def known_count(value):
++    return value if type(value) is int and value >= 0 else None
++
++
++def recommendation_aggregation(payload):
++    status = payload.get('status') or (payload.get('contract') or {}).get('status')
++    known = isinstance(payload.get('items'), list) and not payload.get('_read_error') and status not in FAILED | {'not_run', 'unknown'} and payload.get('aggregation_status') != 'unknown'
++    items = payload.get('items') if known else []
++    return {'aggregation_status': 'ok' if known else 'unknown',
++            'item_count': len(items) if known else None,
++            'trade_eligible_count': sum(row.get('trade_eligible') is True for row in items if isinstance(row, dict)) if known else None,
++            'reason': 'aggregation_succeeded' if known else 'recommendation_aggregation_unavailable'}
++
++
++def run_identity(payload):
++    return payload.get("pipeline_run_id") or (payload.get("lineage") or {}).get("pipeline_run_id")
++
++
++def result_state(report: dict, config: dict) -> dict:
++    steps = report.get("steps")
++    steps = steps if isinstance(steps, list) else []
++    required, optional, consumer_failures, output_unknown = [], [], [], []
++    failed_outputs = set()
++    for row in steps:
++        name = row.get("agent")
++        meta = declared_stage_metadata(config, name)
++        is_required = row.get("required") is True or meta["required"] or meta.get('recommendation_gate') is True or row.get("status") == "failed_required"
++        bad = row.get("status") in FAILED | {"degraded"} or row.get("returncode") not in (0, None)
++        outputs = row.get('produces') or meta.get('produces') or []
++        if is_required and outputs:
++            if not isinstance(row.get('outputs'), dict):
++                output_unknown.append(name)
++            elif any(path not in row['outputs'] or not isinstance(row['outputs'][path], dict) or row['outputs'][path].get('_read_error') for path in outputs):
++                bad = True
++        if bad:
++            (required if is_required else optional).append(deepcopy(row))
++            failed_outputs.update(row.get("produces") or meta.get("produces") or [])
++    for row in steps:
++        meta = declared_stage_metadata(config, row.get("agent"))
++        if row.get("required") is True or meta["required"] or meta.get('recommendation_gate') is True:
++            consumed = row.get("consumes") or (row.get("stage_metadata") or {}).get("consumes") or meta.get("consumes") or []
++            for path in sorted(failed_outputs.intersection(consumed)):
++                consumer_failures.append({"consumer": row.get("agent"), "input": path, "reason": "upstream stage failed; current valid consumption unproven"})
++    # A missing required gate cannot be replaced by a count or an optional label.
++    seen = {row.get("agent"): row for row in steps}
++    missing = [name for name in (config.get("agents") or {})
++               if (declared_stage_metadata(config, name)["required"] or declared_stage_metadata(config, name).get('recommendation_gate') is True)
++               and declared_stage_metadata(config, name)["lifecycle"] == "active"
++               and (name not in seen or seen[name].get("status") == "skipped")]
++    gates = "blocked" if required or consumer_failures else ("unknown" if missing or output_unknown or not steps or config.get("_read_error") else "passed")
++    rec = report.get("recommendations_summary") or {}
++    count = known_count(rec.get("item_count"))
++    eligible = known_count(rec.get("trade_eligible_count"))
++    core = "present" if count is not None and not rec.get("_read_error") else "unknown"
++    writer = deepcopy(report.get("runtime_writer_summary") or {})
++    integrity = report.get("integrity_summary") or {}
++    safety = "blocked" if (known_count(integrity.get("problem_count")) or 0) > 0 or integrity.get("status") == "failed" else (
++        "passed" if integrity.get("status") == "ok" and integrity.get("problem_count") == 0 else "unknown")
++    shadow = (report.get('shadow_recommendations_summary') or {}).get('feature_state') or {}
++    if shadow.get('status') == 'blocked':
++        safety = 'blocked'
++    freshness = deepcopy(report.get("freshness_summary") or {})
++    # Preserve the existing freshness evidence/algorithm. Do not invent a market clock.
++    freshness_state = freshness.get("state") or "unknown"
++    blocked = gates == "blocked" or safety == "blocked"
++    execution = "failed" if required or report.get("status") in FAILED else (
++        "partial" if optional or blocked or report.get("status") in {"degraded", "needs_attention", "partial"} else
++        "ok" if report.get("status") == "ok" and gates == "passed" and steps else "unknown")
++    publication = "blocked" if blocked or core != "present" or freshness_state in {"stale", "blocked"} else (
++        "ready" if gates == safety == "passed" and freshness_state == "fresh" and eligible is not None and writer.get('unexpected_count') == 0 else "unknown")
++    return {"run_id": run_identity(report), "identity": "known" if run_identity(report) else "unknown",
++            "state": execution, "started_at": report.get("started_at"),
++            "completed_at": report.get("run_at"), "data_as_of": report.get("data_as_of"),
++            "data_precision": report.get("data_precision") or "unknown",
++            "core_result": core, "recommendation_count": count, "trade_eligible_count": eligible,
++            "required_gates": gates, "missing_required_stages": missing,
++            "unverified_required_outputs": output_unknown,
++            "required_failures": required, "optional_failures": optional, "required_consumer_failures": consumer_failures,
++            "safety": safety, "integrity": deepcopy(integrity),
++            "freshness": {"state": freshness_state, "evidence": freshness},
++            "publication": publication, "runtime_writer_audit": writer,
++            "warnings": deepcopy(report.get("warnings") or [])}
++
++
++def build_pipeline_state(report: dict, previous: dict | None = None, *, attempt: dict | None = None, config: dict | None = None) -> dict:
++    config = config if config is not None else load_pipeline_config()
++    previous = previous or {}
++    prior = previous.get("state_model") or (previous if previous.get("schema") == SCHEMA else {})
++    embedded = report.get("state_model") or {}
++    result = deepcopy(embedded.get("result")) if embedded.get("schema") == SCHEMA else result_state(report, config)
++    last_valid = deepcopy(prior.get("last_valid_result") or embedded.get("last_valid_result"))
++    # A valid core result is distinct from publication eligibility and fresh data.
++    result_time = instant(result.get('completed_at'))
++    valid_time = instant((last_valid or {}).get('completed_at'))
++    not_older = not last_valid or (result_time is not None and (valid_time is None or result_time >= valid_time))
++    if not_older and result["core_result"] == "present" and result["required_gates"] == "passed" and result["safety"] == "passed" and result["state"] in {"ok", "partial"}:
++        last_valid = deepcopy(result)
++        last_valid["validation_basis"] = "required_execution_and_safety_passed"
++    elif not last_valid and previous.get("last_ok_at") and instant(previous.get("last_ok_at")) == instant(result.get("completed_at")) and instant(result.get("completed_at")):
++        last_valid = {**deepcopy(result), "validation_basis": "legacy_reported_success; gates not reconstructed"}
++    current = {"run_id": result["run_id"], "state": result["state"], "started_at": result["started_at"], "completed_at": result["completed_at"], "identity": result["identity"]}
++    candidates = [row for row in [embedded.get("last_attempt"), prior.get("last_attempt")] if isinstance(row, dict)]
++    if previous.get("last_fail_at"):
++        if not prior.get("last_failure"):
++            candidates.append({"run_id": None, "identity": "unknown", "state": "failed", "started_at": None,
++                           "completed_at": previous["last_fail_at"], "reason": previous.get("last_error_tail") or "legacy failure record"})
++    ambiguous = []
++    for row in candidates:
++        old_time, new_time = instant(current.get("completed_at") or current.get("started_at")), instant(row.get("completed_at") or row.get("started_at"))
++        if new_time and (not old_time or new_time > old_time):
++            current = deepcopy(row)
++        elif not new_time or (new_time == old_time and row.get("run_id") != current.get("run_id")):
++            ambiguous.append(deepcopy(row))
++    if attempt is not None:
++        current = deepcopy(attempt)
++        current["identity"] = "known" if current.get("run_id") else "unknown"
++    failure = deepcopy(prior.get("last_failure") or embedded.get("last_failure"))
++    if current.get("state") == "failed":
++        failure = deepcopy(current)
++    elif not failure and previous.get("last_fail_at"):
++        failure = {"run_id": None, "identity": "unknown", "state": "failed", "completed_at": previous["last_fail_at"]}
++    same = bool(current.get("run_id") and current.get("run_id") == result.get("run_id"))
++    state = current.get("state") or "unknown"
++    if ambiguous and state == "ok":
++        state = "unknown"
++    model = {"schema": SCHEMA, "status": state, "last_attempt": current, "result": result,
++             "last_valid_result": last_valid, "last_failure": failure, "ambiguous_attempts": ambiguous,
++             "result_is_current_attempt": same, "next_run_at": report.get("next_run_at"),
++             "next_action": "실행 및 필수 보호·자료 상태 확인" if state != "ok" else "다음 실행 결과 확인",
++             "reason": "마지막 시도와 보존 결과를 별도로 표시" if not same else "단계 실행·보호 조건·자료·추천 자격을 별도로 판정"}
++    model['publication'] = 'blocked' if state == 'failed' else result['publication'] if same and state in {'ok', 'partial'} else 'unknown'
++    model['feature_policies'] = deepcopy(embedded.get('feature_policies')) if embedded.get('schema') == SCHEMA else {
++        name: {key: meta.get(key) for key in ('lifecycle', 'execution', 'required', 'recommendation_gate', 'reason', 'produces')}
++        for name in config.get('agents', {}) for meta in [declared_stage_metadata(config, name)]}
++    model["status_version"] = hashlib.sha256(json.dumps(model, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:20]
++    return model
++
++
++def apply_pipeline_state(payload: dict, model: dict) -> dict:
++    out = {**payload, "state_model": deepcopy(model), "status": model["status"], "status_version": model["status_version"],
++           "pipeline_status": model["result"]["state"], "pipeline_run_id": model["last_attempt"].get("run_id"),
++           "last_run_at": model["last_attempt"].get("completed_at"),
++           "last_ok_at": (model.get("last_valid_result") or {}).get("completed_at"),
++           "last_fail_at": (model.get("last_failure") or {}).get("completed_at"),
++           "storage": {"stored_at": payload.get("_db_updated_at"), "checked_at": payload.get("checked_at")}}
++    result = model['result']
++    out.update({
++        'recommendation_count': result['recommendation_count'],
++        'recommendation_trade_eligible_count': result['trade_eligible_count'],
++        'failure_count': len(result['required_failures']) + len(result['optional_failures']),
++        'required_failure_count': len(result['required_failures']),
++        'optional_watch_count': len(result['optional_failures']),
++        'failed_agents': deepcopy(result['required_failures'] + result['optional_failures']),
++    })
++    if isinstance(out.get("contract"), dict):
++        out["contract"] = {**out["contract"], "status": model["status"], "status_version": model["status_version"]}
++    return out
++
++
++def queue_state(guardian: dict, actions: list) -> dict:
++    fields = ("action_queue", "patch_proposals", "approval_required", "classified_findings")
++    complete = all(isinstance(guardian.get(key), list) for key in fields)
++    succeeded = guardian.get("status", (guardian.get("contract") or {}).get("status")) == "ok"
++    known = complete and succeeded and not guardian.get("_read_error")
++    return {"aggregation_status": "ok" if known else "unknown", "count": len(actions) if known else None,
++            "state": ("pending" if actions else "clear") if known else "unknown",
++            "reason": "집계 성공" if known else "집계 입력 누락 또는 실행 실패",
++            "last_valid_at": guardian.get("run_at") if known else guardian.get("last_ok_at"),
++            "next_run_at": guardian.get("next_run_at"), "next_action": "상태 집계 결과 확인"}
++
++
++def compact_pipeline_status(report: dict, model: dict) -> dict:
++    result = model['result']
++    strategy = (report.get('after') or {}).get('strategy_status') or {}
++    rec = report.get('recommendations_summary') or {}
++    return apply_pipeline_state({
++        'schema': 'paper_trader.research_pipeline_status.v1', 'run_at': result['completed_at'],
++        'summary': report.get('summary'), 'next_actions': report.get('next_actions') or [],
++        'failure_count': len(result['required_failures']) + len(result['optional_failures']),
++        'failed_agents': result['required_failures'] + result['optional_failures'],
++        'required_failure_count': len(result['required_failures']),
++        'optional_watch_count': len(result['optional_failures']),
++        'recommendation_count': result['recommendation_count'],
++        'recommendation_trade_eligible_count': result['trade_eligible_count'],
++        'recommendation_surface': rec.get('recommendation_surface'),
++        'active_count': strategy.get('active'), 'repair_active_count': strategy.get('repair_active'),
++        'last_error_tail': model['last_attempt'].get('reason'),
++    }, model)

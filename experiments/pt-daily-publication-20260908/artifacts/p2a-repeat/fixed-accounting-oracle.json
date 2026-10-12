@@ -1,0 +1,162 @@
+{
+  "status": "passed",
+  "comparisons": [
+    {
+      "step": "buy-fill",
+      "metric": "cash",
+      "expected": "1598",
+      "actual": "1598.000000"
+    },
+    {
+      "step": "buy-fill",
+      "metric": "quantity",
+      "expected": "4",
+      "actual": 4
+    },
+    {
+      "step": "buy-fill",
+      "metric": "cost_basis",
+      "expected": "402",
+      "actual": "402.000000"
+    },
+    {
+      "step": "buy-fill",
+      "metric": "equity",
+      "expected": "1998",
+      "actual": "1998.000000"
+    },
+    {
+      "step": "buy-fill",
+      "metric": "fees",
+      "expected": "2",
+      "actual": "2.000000"
+    },
+    {
+      "step": "sell-fill",
+      "metric": "cash",
+      "expected": "1817",
+      "actual": "1817.000000"
+    },
+    {
+      "step": "sell-fill",
+      "metric": "quantity",
+      "expected": "2",
+      "actual": 2
+    },
+    {
+      "step": "sell-fill",
+      "metric": "cost_basis",
+      "expected": "201",
+      "actual": "201.000000"
+    },
+    {
+      "step": "sell-fill",
+      "metric": "realized_pnl",
+      "expected": "18",
+      "actual": "18.000000"
+    },
+    {
+      "step": "sell-fill",
+      "metric": "equity",
+      "expected": "2037",
+      "actual": "2037.000000"
+    },
+    {
+      "step": "sell-fill",
+      "metric": "fees",
+      "expected": "3",
+      "actual": "3.000000"
+    },
+    {
+      "step": "mark3",
+      "metric": "cash",
+      "expected": "1817",
+      "actual": "1817.000000"
+    },
+    {
+      "step": "mark3",
+      "metric": "quantity",
+      "expected": "2",
+      "actual": 2
+    },
+    {
+      "step": "mark3",
+      "metric": "cost_basis",
+      "expected": "201",
+      "actual": "201.000000"
+    },
+    {
+      "step": "mark3",
+      "metric": "realized_pnl",
+      "expected": "18",
+      "actual": "18.000000"
+    },
+    {
+      "step": "mark3",
+      "metric": "unrealized_pnl",
+      "expected": "15",
+      "actual": "15.000000"
+    },
+    {
+      "step": "mark3",
+      "metric": "equity",
+      "expected": "2033",
+      "actual": "2033.000000"
+    },
+    {
+      "step": "mark3",
+      "metric": "total_pnl",
+      "expected": "33",
+      "actual": "33.000000"
+    },
+    {
+      "step": "mark3",
+      "metric": "net_return_pct",
+      "expected": "1.65",
+      "actual": "1.650000"
+    },
+    {
+      "step": "mark3",
+      "metric": "fees",
+      "expected": "3",
+      "actual": "3.000000"
+    },
+    {
+      "step": "mark3",
+      "metric": "reserved",
+      "expected": "0",
+      "actual": "0.000000"
+    },
+    {
+      "step": "mark3",
+      "metric": "fill_count",
+      "expected": "2",
+      "actual": 2
+    },
+    {
+      "step": "mark3",
+      "metric": "benchmark_return_pct",
+      "expected": "-10",
+      "actual": "-10.000000"
+    },
+    {
+      "step": "mark3",
+      "metric": "max_drawdown_pct",
+      "expected": "0.196367",
+      "actual": "0.196367"
+    }
+  ],
+  "comparison_count": 24,
+  "published_query_equals_final_fixture": true,
+  "rows": {
+    "paper_plans": 1,
+    "paper_plan_bindings": 3,
+    "paper_plan_commands": 9,
+    "paper_simulation_events": 9,
+    "paper_simulation_outbox": 9
+  },
+  "analysis_bytes": 630784,
+  "read_bytes": 221184,
+  "synthetic_only": true,
+  "production_or_profitability_verified": false
+}

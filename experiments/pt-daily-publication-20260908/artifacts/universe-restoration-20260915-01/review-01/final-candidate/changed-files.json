@@ -1,0 +1,417 @@
+{
+  "baseline_manifest_sha256": {
+    "deployed": "a733ea5719220d5becaa739f3f3b1a33febb31c4bebe974a3ec3267b66943782",
+    "previous": "55970ee9a50a7f0b37088f1a885b1f7a1fe0b9ed15a1da9a3e97975e5b86c288"
+  },
+  "deployed_126_changes": [
+    {
+      "baseline_sha256": "43fc7a0beb47e74b45f2112ac9adf1522136e7f0f07cb0ecd84ec9c637d707d5",
+      "bytes": 8243,
+      "implemented_sha256": "cd40ac0d59c06caeb0f3bea1e17f4cd143f807db71fc083898fbb5674a0553ca",
+      "operation": "modify",
+      "path": "AGENTS.md"
+    },
+    {
+      "baseline_sha256": "c52ba6a59546851d241edda79987b8e3e4392a9057361e6eaf1eb0f8792e47c7",
+      "bytes": 32154,
+      "implemented_sha256": "1e3dddf3644b6b9fa83e2daf28cd5043cc9859882aa3f003ebc680f0dc7ba060",
+      "operation": "modify",
+      "path": "README.md"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 93,
+      "implemented_sha256": "98910d167d0c8af8704857385a4b44b954a88c10ffdcc1b052437cc3de5ddd34",
+      "operation": "add",
+      "path": "configs/universe-acquisition.example.json"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 4020,
+      "implemented_sha256": "4e9e5bb51fa7dd68654fc6d290066d74884e1c02858d712c9d2e5a1057d93eb2",
+      "operation": "add",
+      "path": "configs/universe-eod.example.json"
+    },
+    {
+      "baseline_sha256": "9d7f8e7acaee3829f5ea54948a7410cfb81166760505de8e27972c4ce44e480c",
+      "bytes": 66697,
+      "implemented_sha256": "d10a4953242c4393e0649b7bed4099936537b6a55766aab46b28ac126ee975e5",
+      "operation": "modify",
+      "path": "docs/PRD.md"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 1033,
+      "implemented_sha256": "b358e2b85b5aee5e8f46797e174b94276f212ad9a11240e85d37653b85fa4b32",
+      "operation": "add",
+      "path": "docs/task-specs/2026-09-15-universe-restoration.md"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 816,
+      "implemented_sha256": "de3557f3cc18fd65841e18de7597b6ad14722d408ffe48d6a11f2ff735dee6ee",
+      "operation": "add",
+      "path": "docs/task-specs/2026-09-15-universe-review.md"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 1506,
+      "implemented_sha256": "8e630c2157c60768a61a7250aa9b9b7089749857b90302cae0f4813830395d52",
+      "operation": "add",
+      "path": "docs/universe-identity-observations.json"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 13980,
+      "implemented_sha256": "71c5a5dc69782c3904d432a333e4b270ca510148f291b24886aba83455c53572",
+      "operation": "add",
+      "path": "docs/universe-restoration.md"
+    },
+    {
+      "baseline_sha256": "839abd4f452bea7124fe4b8c7788e67fbf0796cce3c18c69c0af09b0bdefacb6",
+      "bytes": 11515,
+      "implemented_sha256": "cf10553ece676db9ddbf4b45f1512072b8bd394d14c17b5634c4fde1b390b3f6",
+      "operation": "modify",
+      "path": "terminal/acquisition.py"
+    },
+    {
+      "baseline_sha256": "bcbc1fe707075ddd095372ce9e2cc065b7070fc81395408246ddb35fe11b718d",
+      "bytes": 8792,
+      "implemented_sha256": "1286b3768780070c839e7f73ab5d82208754e8cd845bd5ad9a7a6ce1b03ad200",
+      "operation": "modify",
+      "path": "terminal/analysis.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 5254,
+      "implemented_sha256": "19413b9e1b6922cdcfc98ba067cafa958b8ed0bd6d14b2d8db820da6609d24a5",
+      "operation": "add",
+      "path": "terminal/assets/universe.js"
+    },
+    {
+      "baseline_sha256": "1f8e6ef61db6a39a21bd814b7ec3726cf39383251bd58fe29afb5ff750b9ff98",
+      "bytes": 14839,
+      "implemented_sha256": "623da7a95390ffca8fd1462efa73cfcf768592cb7a12fdf135107439858c337a",
+      "operation": "modify",
+      "path": "terminal/assets/views.js"
+    },
+    {
+      "baseline_sha256": "f23ceedbe432027d3ac3ccc9ae6a00a9d2c3798542bc14ee6243fa267396493b",
+      "bytes": 6981,
+      "implemented_sha256": "ef93cbd1479e7d05e98da1c44459e0fa0379ae5878c03cede2d5e9339d18410e",
+      "operation": "modify",
+      "path": "terminal/cli.py"
+    },
+    {
+      "baseline_sha256": "0b74090e7ef2d4a9cb26b3745a76200c1c8744676199f359018f783d176ce15f",
+      "bytes": 11654,
+      "implemented_sha256": "c383fa8de71e55f60a45446710a688b964f34c9799cea30b16ed93d039358349",
+      "operation": "modify",
+      "path": "terminal/kis_prices.py"
+    },
+    {
+      "baseline_sha256": "0f296b4ea49a69eb65ee6c2fc3cc6c41a126455aa935cafd3a9d05d9e39db270",
+      "bytes": 12035,
+      "implemented_sha256": "ac1f95d85ea51afffee384f0da65402d21c841177d3a098c463fd656573015a6",
+      "operation": "modify",
+      "path": "terminal/kis_transport.py"
+    },
+    {
+      "baseline_sha256": "732d6174a5e6321afe9ae0006c8bb4cba7b82a18d6d8d7e862c347683afa00c0",
+      "bytes": 4719,
+      "implemented_sha256": "8c2a760aed3412e8bb0c723b0c6ccdf723a414fb240745ac98f1c58bf9877564",
+      "operation": "modify",
+      "path": "terminal/news_entities.py"
+    },
+    {
+      "baseline_sha256": "58a9268ddb30ec394aa2a2d272ac6f6779b9d765be743ed4fd237ecd83d2fc0c",
+      "bytes": 7945,
+      "implemented_sha256": "9c351d998bff21bc772dce76ab620e7a17d44876504ab96f3d7c99e4fbac46b6",
+      "operation": "modify",
+      "path": "terminal/policy.py"
+    },
+    {
+      "baseline_sha256": "c7c5dbf0f10f98e8127498a44aa14bb3929e089421242025002ba5d3613c93c6",
+      "bytes": 3069,
+      "implemented_sha256": "6fee2897bdc7a21352f45b070d169b89c96cf85f851b68342b2f0a2082624a33",
+      "operation": "modify",
+      "path": "terminal/price_reference.py"
+    },
+    {
+      "baseline_sha256": "bf0268ffd9d245b97f2810cd448f71089473333121d0eee8edd0b34704d36696",
+      "bytes": 7461,
+      "implemented_sha256": "d70a18be0ae6564d45578b61df864ef4bfb51ed0feff13bb72cd74a1fb6dc011",
+      "operation": "modify",
+      "path": "terminal/producer.py"
+    },
+    {
+      "baseline_sha256": "0b2b5761b7e1ad39e4455b183c979ba514be5dd241668e475da36420fc97f46f",
+      "bytes": 6147,
+      "implemented_sha256": "9994ad0a6ae71360f37ce5588476ff940963b7cea776c413945f07942827a5fb",
+      "operation": "modify",
+      "path": "terminal/service.py"
+    },
+    {
+      "baseline_sha256": "dfc284844e1636eca16994b017ab1f3c11de073f065c4c8a3d649f09aaa79643",
+      "bytes": 5441,
+      "implemented_sha256": "d069802c7770ddc17b0d73680c62b0421f3b7dda177dc7d06743581fd7010e6d",
+      "operation": "modify",
+      "path": "terminal/session_calendar.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 15489,
+      "implemented_sha256": "c7abddb8b278cdafc76f800bb3b85d6b3c3dbec51b10832b170de85f196596b2",
+      "operation": "add",
+      "path": "terminal/universe_cycle.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 4968,
+      "implemented_sha256": "5567d968d71e7f5382d82c7264825a369a5710b1126f5c41d8e4c50bf2637d7c",
+      "operation": "add",
+      "path": "terminal/universe_fields.json"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 10795,
+      "implemented_sha256": "52f1d0178ae881223249ab602ff712e27952a8254dc5014b32c8c68bd7d08d84",
+      "operation": "add",
+      "path": "terminal/universe_master.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 2669,
+      "implemented_sha256": "b66182227d256f1d39803f320e00538e1f4164c8b2707ec9c24040a08bf6f6f7",
+      "operation": "add",
+      "path": "terminal/universe_names.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 3986,
+      "implemented_sha256": "d67bedb33dc972fe50f1407cac9d9ee0c5ffd3a1add9959dab9efd6c87293df0",
+      "operation": "add",
+      "path": "terminal/universe_screen.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 8191,
+      "implemented_sha256": "5d2f8dead513b22ff3567d6c75138af7f7a306d64cfff2dd17db483af639f5fa",
+      "operation": "add",
+      "path": "terminal/universe_store.py"
+    },
+    {
+      "baseline_sha256": "412be3d4fb1dcd1848bcd881d63a5638abfa4ccb560ff1be82efe2d4c1834f72",
+      "bytes": 38980,
+      "implemented_sha256": "9f39e8fe5547ed4e3b14d47215607e601a9e66b917dcd2635f4420680118c4b8",
+      "operation": "modify",
+      "path": "tests_terminal/browser.mjs"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 2849,
+      "implemented_sha256": "a66b1c2809f76383b71f452658fabf4770677929ac711db3eb185d197a325c2c",
+      "operation": "add",
+      "path": "tests_terminal/build_universe_fixture.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 1496,
+      "implemented_sha256": "336265f9dcdf21807642d6c385a9acfc2d2c0bf3d48a6605ed3d7f76cf759e16",
+      "operation": "add",
+      "path": "tests_terminal/build_universe_review_fixture.py"
+    },
+    {
+      "baseline_sha256": "6bffc343dea62c19f241dff271e0fcb0be680d6ff6601166fe168f818296957a",
+      "bytes": 15163,
+      "implemented_sha256": "470d4871b271fa012e82f1d40fd943605869969e13b3095e94195fb2250d0414",
+      "operation": "modify",
+      "path": "tests_terminal/test_news_link.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 18924,
+      "implemented_sha256": "acc8a383fb9e94295439f352307fb6cdd0d44612a9e723f701ec5922ef41bcb0",
+      "operation": "add",
+      "path": "tests_terminal/test_universe.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 10563,
+      "implemented_sha256": "c3186b74d2dcc75f36457e7cc4a91c93783383c626aaf4cdf6c31d80d24cdf6e",
+      "operation": "add",
+      "path": "tests_terminal/test_universe_review.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 1584,
+      "implemented_sha256": "0de5cc39a4f509c0daa473b3f35f60d440cbe06bdc770ac549eef561979f214c",
+      "operation": "add",
+      "path": "tests_terminal/test_universe_review_ui.mjs"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 3721,
+      "implemented_sha256": "d27b71fd420352afbb1d9e998b2dad01d5fa1b659667185064f8438b8f3c9c53",
+      "operation": "add",
+      "path": "tests_terminal/test_universe_ui.mjs"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 4452,
+      "implemented_sha256": "a3854b06b2c4cb5e709e5f7969f988d938a561c9c25e985729c58a09e3b214cb",
+      "operation": "add",
+      "path": "tests_terminal/universe_fixture.py"
+    }
+  ],
+  "previous_candidate_changes": [
+    {
+      "baseline_sha256": "6079a50f0d2d85594a8e5a47661566ffb70e997df6600bfa15a155789250e776",
+      "bytes": 8243,
+      "implemented_sha256": "cd40ac0d59c06caeb0f3bea1e17f4cd143f807db71fc083898fbb5674a0553ca",
+      "operation": "modify",
+      "path": "AGENTS.md"
+    },
+    {
+      "baseline_sha256": "4daabc9de77bbe4d06264e6c5a8f43172590ae2aedd5b5d15042ebf450c50948",
+      "bytes": 32154,
+      "implemented_sha256": "1e3dddf3644b6b9fa83e2daf28cd5043cc9859882aa3f003ebc680f0dc7ba060",
+      "operation": "modify",
+      "path": "README.md"
+    },
+    {
+      "baseline_sha256": "c51609980855debe560fdcc2f4ac2cb82d34b2ab02dd029f7c189d1a1fc125d7",
+      "bytes": 4020,
+      "implemented_sha256": "4e9e5bb51fa7dd68654fc6d290066d74884e1c02858d712c9d2e5a1057d93eb2",
+      "operation": "modify",
+      "path": "configs/universe-eod.example.json"
+    },
+    {
+      "baseline_sha256": "920a3eb8d7a31b827cfb84c6b1bc1a8f82443d24ebed4a94742c771dca16b958",
+      "bytes": 66697,
+      "implemented_sha256": "d10a4953242c4393e0649b7bed4099936537b6a55766aab46b28ac126ee975e5",
+      "operation": "modify",
+      "path": "docs/PRD.md"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 816,
+      "implemented_sha256": "de3557f3cc18fd65841e18de7597b6ad14722d408ffe48d6a11f2ff735dee6ee",
+      "operation": "add",
+      "path": "docs/task-specs/2026-09-15-universe-review.md"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 1506,
+      "implemented_sha256": "8e630c2157c60768a61a7250aa9b9b7089749857b90302cae0f4813830395d52",
+      "operation": "add",
+      "path": "docs/universe-identity-observations.json"
+    },
+    {
+      "baseline_sha256": "10fcd83f3d00f3627d423f14a279fd813ed6cc71c127c5e15c4b9b34f3cdc548",
+      "bytes": 13980,
+      "implemented_sha256": "71c5a5dc69782c3904d432a333e4b270ca510148f291b24886aba83455c53572",
+      "operation": "modify",
+      "path": "docs/universe-restoration.md"
+    },
+    {
+      "baseline_sha256": "a9c0e9fea53522fd8aa85381c9186c75d3580afd32c6dc7dfda71e769f661f2f",
+      "bytes": 11515,
+      "implemented_sha256": "cf10553ece676db9ddbf4b45f1512072b8bd394d14c17b5634c4fde1b390b3f6",
+      "operation": "modify",
+      "path": "terminal/acquisition.py"
+    },
+    {
+      "baseline_sha256": "4060b86313990974b725236801fa9aee442d2f9f30469f0d39bb8365c58bfeb5",
+      "bytes": 8792,
+      "implemented_sha256": "1286b3768780070c839e7f73ab5d82208754e8cd845bd5ad9a7a6ce1b03ad200",
+      "operation": "modify",
+      "path": "terminal/analysis.py"
+    },
+    {
+      "baseline_sha256": "82e5f5dc936055567e0011b4b0482f02ac627655e89f50deb7afd48150733c01",
+      "bytes": 5254,
+      "implemented_sha256": "19413b9e1b6922cdcfc98ba067cafa958b8ed0bd6d14b2d8db820da6609d24a5",
+      "operation": "modify",
+      "path": "terminal/assets/universe.js"
+    },
+    {
+      "baseline_sha256": "732d6174a5e6321afe9ae0006c8bb4cba7b82a18d6d8d7e862c347683afa00c0",
+      "bytes": 4719,
+      "implemented_sha256": "8c2a760aed3412e8bb0c723b0c6ccdf723a414fb240745ac98f1c58bf9877564",
+      "operation": "modify",
+      "path": "terminal/news_entities.py"
+    },
+    {
+      "baseline_sha256": "05267a76ed4209ef366666b84d300894f5fb226f582196864a67a31ee0a58c5a",
+      "bytes": 15489,
+      "implemented_sha256": "c7abddb8b278cdafc76f800bb3b85d6b3c3dbec51b10832b170de85f196596b2",
+      "operation": "modify",
+      "path": "terminal/universe_cycle.py"
+    },
+    {
+      "baseline_sha256": "e3289cc9fd30e0f15a2a4187b1d15a32a5aa9a22290a2f888aa9213191a08f66",
+      "bytes": 10795,
+      "implemented_sha256": "52f1d0178ae881223249ab602ff712e27952a8254dc5014b32c8c68bd7d08d84",
+      "operation": "modify",
+      "path": "terminal/universe_master.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 2669,
+      "implemented_sha256": "b66182227d256f1d39803f320e00538e1f4164c8b2707ec9c24040a08bf6f6f7",
+      "operation": "add",
+      "path": "terminal/universe_names.py"
+    },
+    {
+      "baseline_sha256": "9eff93d238ca273a69e884b8eaca0c2eb41ed74ab2e6a894468b18c4049c673c",
+      "bytes": 8191,
+      "implemented_sha256": "5d2f8dead513b22ff3567d6c75138af7f7a306d64cfff2dd17db483af639f5fa",
+      "operation": "modify",
+      "path": "terminal/universe_store.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 1496,
+      "implemented_sha256": "336265f9dcdf21807642d6c385a9acfc2d2c0bf3d48a6605ed3d7f76cf759e16",
+      "operation": "add",
+      "path": "tests_terminal/build_universe_review_fixture.py"
+    },
+    {
+      "baseline_sha256": "6bffc343dea62c19f241dff271e0fcb0be680d6ff6601166fe168f818296957a",
+      "bytes": 15163,
+      "implemented_sha256": "470d4871b271fa012e82f1d40fd943605869969e13b3095e94195fb2250d0414",
+      "operation": "modify",
+      "path": "tests_terminal/test_news_link.py"
+    },
+    {
+      "baseline_sha256": "6db56f573b2fdcfe9aa8e2fd3f5d756e8a786c6c5aad554b33f15e93c564ea9b",
+      "bytes": 18924,
+      "implemented_sha256": "acc8a383fb9e94295439f352307fb6cdd0d44612a9e723f701ec5922ef41bcb0",
+      "operation": "modify",
+      "path": "tests_terminal/test_universe.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 10563,
+      "implemented_sha256": "c3186b74d2dcc75f36457e7cc4a91c93783383c626aaf4cdf6c31d80d24cdf6e",
+      "operation": "add",
+      "path": "tests_terminal/test_universe_review.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 1584,
+      "implemented_sha256": "0de5cc39a4f509c0daa473b3f35f60d440cbe06bdc770ac549eef561979f214c",
+      "operation": "add",
+      "path": "tests_terminal/test_universe_review_ui.mjs"
+    },
+    {
+      "baseline_sha256": "9b3de62890bca75aebeb22eb198eb2aed90dc9399e2a9487c51e20b8ad82cb53",
+      "bytes": 4452,
+      "implemented_sha256": "a3854b06b2c4cb5e709e5f7969f988d938a561c9c25e985729c58a09e3b214cb",
+      "operation": "modify",
+      "path": "tests_terminal/universe_fixture.py"
+    }
+  ],
+  "source_count": 146
+}

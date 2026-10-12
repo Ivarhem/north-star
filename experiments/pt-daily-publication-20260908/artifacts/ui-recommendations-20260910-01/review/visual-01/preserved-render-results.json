@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "checks": [
+    "full-card:recommendations",
+    "detail:recommendations",
+    "full-card:issues",
+    "detail:issues",
+    "full-card:gainers",
+    "detail:gainers",
+    "browse:rate_limited",
+    "browse:normal_zero",
+    "browse:valid",
+    "browse:previous",
+    "browse:all_expired",
+    "browse:unknown",
+    "browse:blocked",
+    "performance",
+    "operations",
+    "history"
+  ],
+  "comparison": "exact HTML strings from same fresh synthetic query fixture",
+  "actual_browser": false
+}

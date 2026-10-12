@@ -1,0 +1,73 @@
+{
+  "scope": "Named selection/risk/order/P2A/observation/read modules only; AST evidence plus manual trace, not proof of all possible dynamic behavior",
+  "modules": {
+    "producer": {
+      "sha256": "d70a18be0ae6564d45578b61df864ef4bfb51ed0feff13bb72cd74a1fb6dc011",
+      "research_field_hits": []
+    },
+    "qualification": {
+      "sha256": "c43ca453523a72ca98f54a7280ea76b70628ebc84b7d976cd494434ebfef0107",
+      "research_field_hits": []
+    },
+    "policy": {
+      "sha256": "bcc5e5b2be97456f85c06db8170cd75c8cd52c34cd11622b99a7f751178ddc0e",
+      "research_field_hits": []
+    },
+    "recommendation_selection": {
+      "sha256": "9db68193035b0d7db75be3fb6fbe2f0234eb971517bab8d08805edbf32c00a9e",
+      "research_field_hits": []
+    },
+    "observation_model": {
+      "sha256": "084b552f646523ab6fc06168353fcf301ea36e5fe6020abfb01c6b1e31e94a26",
+      "research_field_hits": []
+    },
+    "observation_sources": {
+      "sha256": "bce820b4618b0de2f5b989534eec885813acab9df49cb0c1f8e626e8541ce8f8",
+      "research_field_hits": []
+    },
+    "selection_observations": {
+      "sha256": "cda3b95ddae2226c2a2f738041e9067782bf48d89c4437b3e5940c4f7059067c",
+      "research_field_hits": []
+    },
+    "auto_performance": {
+      "sha256": "4f697129d677ef27843cf0b9babd7de3384e3270ec2348d2defae8d896ebe96e",
+      "research_field_hits": []
+    },
+    "paper_risk": {
+      "sha256": "e84f1f40a64378f9c2f007daf67822e52427cdef738aee4490ad8d5b76944402",
+      "research_field_hits": []
+    },
+    "paper_execution": {
+      "sha256": "e19d5e79f5c475c49852f83e1a2bfc65eb158005bb55500de24b56a5e207849e",
+      "research_field_hits": []
+    },
+    "paper_portfolio": {
+      "sha256": "6406a6267534075b21117392e29cad9b8bb03fe90c6298d592429b23db12e459",
+      "research_field_hits": []
+    },
+    "paper_simulation": {
+      "sha256": "aad20d4c5f37c4703712891a5c5477636ad4515556ed7246bd92996aef4dc8f5",
+      "research_field_hits": []
+    },
+    "paper_plan": {
+      "sha256": "be46d424c0e4bf1f2ba1df77d2e706d4f68b2ec2d2963625ca2820c0e163df5a",
+      "research_field_hits": []
+    },
+    "paper_runner": {
+      "sha256": "bd8da09423e25388159b175641fa0a675fcc2f98a413e1d222d9b0449c3738a9",
+      "research_field_hits": []
+    },
+    "paper_run_store": {
+      "sha256": "419c728197bc3c1604bac05e6292744ddee5437b73de30f668c8cc2dde927084",
+      "research_field_hits": []
+    },
+    "query": {
+      "sha256": "447221f2594a42747e135fdaaeb76d6f1345e6e5c2316bcb98be993ef5154c4e",
+      "research_field_hits": []
+    },
+    "web": {
+      "sha256": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058",
+      "research_field_hits": []
+    }
+  }
+}

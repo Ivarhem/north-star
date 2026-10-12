@@ -1,0 +1,132 @@
+{
+  "source_baseline": "SOURCE_BASELINE.json",
+  "application_root": "paper-trader",
+  "application_files": [
+    {
+      "path": "app/main.py",
+      "operation": "modify",
+      "baseline_sha256": "3436047b48deb2f8d29fa849d109683c967ea93bfbc38ff165808e03647a6592",
+      "implemented_sha256": "22d49de5e65125712814549d63074ef0533f82e92fb82b2f6f46d70359ba92ed",
+      "bytes": 121599
+    },
+    {
+      "path": "scripts/check_monitor_ui_contract.py",
+      "operation": "modify",
+      "baseline_sha256": "05afba30a9f8c305336eabefff85aa498aac678164ff6746810ac26d08d0a6f1",
+      "implemented_sha256": "7228f3dc0eef4ad8cd834ddcbc91918476f659305dd5a1f834d67c9dc637796c",
+      "bytes": 50146
+    },
+    {
+      "path": "scripts/pipeline_status.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "36a54d8d7a51b35c4ae1fc3b6497729e41008738aca99bf330852b10be15391e",
+      "bytes": 3649
+    },
+    {
+      "path": "scripts/run_research_org_cron.sh",
+      "operation": "modify",
+      "baseline_sha256": "523305666de47f6a1ef622a432cfb22fe180f4ebb6f6fc8a10b661aef710d098",
+      "implemented_sha256": "375864bfaa444efa7b9a8444775805c56bae9481ac7665e019d3a4568ee1a3e7",
+      "bytes": 9392
+    },
+    {
+      "path": "static/monitor-mobile-live.html",
+      "operation": "modify",
+      "baseline_sha256": "0f191861a5becb7d693317984ce2c452a79b3ef0ca1a43f7cac7e39d7fe094de",
+      "implemented_sha256": "2e59f3fc0e6537a4aa02782df7ae23a2b69aaa7759c0e7cfe2539093b9a9eea2",
+      "bytes": 19098
+    },
+    {
+      "path": "static/monitor.html",
+      "operation": "modify",
+      "baseline_sha256": "0f191861a5becb7d693317984ce2c452a79b3ef0ca1a43f7cac7e39d7fe094de",
+      "implemented_sha256": "2e59f3fc0e6537a4aa02782df7ae23a2b69aaa7759c0e7cfe2539093b9a9eea2",
+      "bytes": 19098
+    },
+    {
+      "path": "static/monitor.js",
+      "operation": "modify",
+      "baseline_sha256": "48d09cc31c605ed18f22f73dbe091a0bcbb76afedb418cdcf83454fd989a8f84",
+      "implemented_sha256": "b00f088427389a90e2e7f30c21601fe285127d383046f3009a901172e193e4bc",
+      "bytes": 352129
+    },
+    {
+      "path": "tests/test_monitor_loading_contract.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "97a9b8c179824319830358738623f194c948be3fb93df140f645d07169606ac0",
+      "bytes": 4772
+    },
+    {
+      "path": "tests/test_status_lifecycle.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "a3e4f6f0d606239a1745c739bd0174a3abfecbfc8f17cb8b0467304473903fce",
+      "bytes": 19819
+    },
+    {
+      "path": "tests/test_status_lifecycle_ui.mjs",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "108a464054d7d3261438b788171a35c081f39b937a65e2c88679e38ae9e80651",
+      "bytes": 4133
+    },
+    {
+      "path": "tests/test_watch_validating_visibility.py",
+      "operation": "modify",
+      "baseline_sha256": "81c510a446a98839cfd7b18b665bf8346d5d6de152705904ddcf2ba94a3b1e5f",
+      "implemented_sha256": "d558ca275c6def511c774832e91c83f1e745ed7fe923b25a6ca77f39c111745f",
+      "bytes": 8665
+    },
+    {
+      "path": "tools/agents/internal_signal_board_agent.py",
+      "operation": "modify",
+      "baseline_sha256": "3240cbbd63e2fc16e7f18eacd22a53b763b3cf31561a492bafb0e11d1f3f1d4d",
+      "implemented_sha256": "9e9d2b6afe58b24d51ca5bee1980975ed080e2ffdef783efdb0409e38baacd13",
+      "bytes": 7700
+    },
+    {
+      "path": "tools/agents/lib/feature_state.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "f5220f0910c00868768ad72fdae09c061212ce937dc88b0b2411a27136d8738b",
+      "bytes": 3771
+    },
+    {
+      "path": "tools/agents/lib/pipeline_context_contracts.py",
+      "operation": "modify",
+      "baseline_sha256": "dc0944a262945af3e2940a5b97240e4b343e93690656015282296818fb70d121",
+      "implemented_sha256": "c78a22d9631829fa927a434c5efc0f11efbbed0d7119a07f0bc93485765b5564",
+      "bytes": 53575
+    },
+    {
+      "path": "tools/agents/lib/pipeline_state.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "406b819c01456301d3a5193b136dc24d699368847cb1771d88e9a4a33ddf748e",
+      "bytes": 14470
+    },
+    {
+      "path": "tools/agents/lib/stage_manifest.py",
+      "operation": "modify",
+      "baseline_sha256": "256cc0e1a5fb6340d55b228e38f71f18458f98988bd27f3d7befb42974cbe048",
+      "implemented_sha256": "1c4fe9061c2ee05e2afd370fdfce966a85f3b133a02435d450f62265c784749b",
+      "bytes": 23153
+    },
+    {
+      "path": "tools/agents/paper_trader_integrity_agent.py",
+      "operation": "modify",
+      "baseline_sha256": "d9c202bd1d112b49c669aeb847ce5830a0f26745e22c6fafe8402f4a1744cbd5",
+      "implemented_sha256": "7cb4ccc4b2fbb5191022e3032d2c6a34e026de45206c2045a83b520584334cd9",
+      "bytes": 15438
+    },
+    {
+      "path": "tools/agents/research_pipeline_agent.py",
+      "operation": "modify",
+      "baseline_sha256": "c5b29486f6f7d4d097386e067c1a8562e7b1ef3eb65397c5742ac9bfcb94201d",
+      "implemented_sha256": "deb6ad108c2b3222c3b1c0c09c28ebcc810de1b95f415337bad2fd2c263b0fa6",
+      "bytes": 103858
+    }
+  ]
+}

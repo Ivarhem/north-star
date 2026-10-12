@@ -1,0 +1,117 @@
+{
+  "units": {
+    "paper-trader-terminal-cycle.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "c6694568b323468c9319f417d1dddbb9",
+      "ExecMainStartTimestamp": "Tue 2026-10-06 23:27:59 KST",
+      "ExecMainExitTimestamp": "Tue 2026-10-06 23:31:32 KST",
+      "ExecMainStatus": "0"
+    },
+    "paper-trader-paper-league.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "841ebcb0f46a4c9bb2c2aa5332c946e6",
+      "ExecMainStartTimestamp": "Tue 2026-10-06 23:31:32 KST",
+      "ExecMainExitTimestamp": "Tue 2026-10-06 23:31:38 KST",
+      "ExecMainStatus": "0"
+    }
+  },
+  "execution": {
+    "execution_id": "04ef466b8e3146d39980ed8ad48c47c3",
+    "state": "partial",
+    "semantic_status": "partial",
+    "process_returncode": 0,
+    "started_at": "2026-10-06T14:27:59.933065+00:00",
+    "completed_at": "2026-10-06T14:31:32.068035+00:00"
+  },
+  "run_id": "04ef466b8e3146d39980ed8ad48c47c3",
+  "fund_priority": {
+    "requested_symbols": [
+      "030530.KQ",
+      "032580.KQ",
+      "038870.KQ",
+      "123010.KQ",
+      "138080.KQ",
+      "163730.KQ",
+      "172670.KQ"
+    ],
+    "selected_symbols": [
+      "030530.KQ",
+      "032580.KQ",
+      "038870.KQ",
+      "123010.KQ",
+      "138080.KQ",
+      "163730.KQ",
+      "172670.KQ"
+    ]
+  },
+  "source_count_by_kind": {
+    "article": 296,
+    "daily_bar": 200
+  },
+  "collection_errors": [],
+  "candidate_state": "partial",
+  "candidate_universe_coverage": {
+    "as_of": "2026-10-06T14:29:49.009316+00:00",
+    "full_latest_analysis": false,
+    "full_latest_price_coverage": false,
+    "markets": {
+      "KR": {
+        "analyzable": 200,
+        "cache_reused": 104,
+        "deferred": 0,
+        "discovered": 4403,
+        "failed": 0,
+        "final_recommendations": 68,
+        "identity_unavailable": 0,
+        "latest_valid_price_coverage": 296,
+        "listing_excluded_reasons": {
+          "halted_or_unknown": 126,
+          "liquidation_listed": 7,
+          "management_listed": 185,
+          "not_domestic_stock_ST": 1684,
+          "preferred_or_class_unknown": 114,
+          "provider_symbol_unsupported": 459,
+          "spac_or_unknown": 71
+        },
+        "network_requested": 96,
+        "planned": 200,
+        "qualification_blocked": 87,
+        "qualification_hold": 45,
+        "request_outcome_unknown": 0,
+        "request_reasons": {},
+        "scope_excluded": 132,
+        "scope_reasons": [
+          "liquidity_below_policy",
+          "price_risk_limit",
+          "recommendation_not_eligible",
+          "selection_nonpositive_trend"
+        ],
+        "scope_records": 68,
+        "screen_candidates": 168,
+        "source_days": [
+          "2026-10-06"
+        ],
+        "success": 96,
+        "supported": 2345,
+        "unprocessed_latest": 2049,
+        "unprocessed_this_run": 2145
+      }
+    },
+    "registry_attempt": {
+      "at": "2026-10-06T14:28:07.383270+00:00",
+      "error": null,
+      "registry_id": "7ec27dba4897318474edcd103359fe590a54eb1cc018112a593e3c60ba142872",
+      "run_id": "04ef466b8e3146d39980ed8ad48c47c3",
+      "state": "complete"
+    },
+    "registry_id": "7ec27dba4897318474edcd103359fe590a54eb1cc018112a593e3c60ba142872",
+    "registry_retrieved_at": "2026-10-06T14:28:06.452698+00:00",
+    "run_id": "04ef466b8e3146d39980ed8ad48c47c3",
+    "scope": "recommendations",
+    "version": "universe-coverage-v1"
+  },
+  "league_session_count": 1,
+  "league_trial_state": "observing",
+  "last_failure": null,
+  "real_trading": false
+}

@@ -1,0 +1,1265 @@
+{
+  "synthetic_only": true,
+  "full": {
+    "id": "paper-simulation:synthetic-eval",
+    "kind": "paper_simulation",
+    "mode": "paper",
+    "synthetic": true,
+    "label": "격리 모의 주문·잔고 평가",
+    "revision": 8,
+    "state": "completed",
+    "summary": "합성 격리 모의 체결 · 실제 체결/투자 수익 아님",
+    "evaluation_id": "synthetic-eval",
+    "declaration": {
+      "benchmark": "same_asset_buy_hold_before_fees",
+      "cost_method": "weighted_average_including_buy_fees",
+      "cost_version": "synthetic-cost-v1",
+      "currency": "KRW",
+      "declared_at": "2026-09-09T08:10:00+00:00",
+      "end_at": "2026-09-14T08:10:00+00:00",
+      "evaluation_id": "synthetic-eval",
+      "exit_rule": "explicit_reduce_only",
+      "fee_buy": "2",
+      "fee_sell": "1",
+      "fill_version": "synthetic-eod-fill-v1",
+      "initial_cash": "2000",
+      "market": "KR",
+      "max_exposure": "2500",
+      "max_fill_shares": 10,
+      "max_loss": "500",
+      "max_orders": 20,
+      "max_position_shares": 20,
+      "mode": "paper",
+      "order_ttl_seconds": 400000,
+      "rounding": "six_decimals_half_up",
+      "slippage_bps": "0",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "synthetic": true,
+      "transfer_policy": "synthetic_deposits_only",
+      "valuation_times": [
+        "2026-09-10T06:30:00+00:00",
+        "2026-09-11T06:30:00+00:00",
+        "2026-09-12T06:30:00+00:00"
+      ],
+      "volume_fraction": "0.01",
+      "research_policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453"
+    },
+    "anchor": {
+      "asset": "772153e88a879b77e6f40c8b180f7fa5aa3421493c0ea8faec84cc205917b4b0",
+      "basis": {
+        "contract_version": "synthetic-price-v1",
+        "currency": "KRW",
+        "market": "KR",
+        "price_basis": "yahoo_chart_close",
+        "provider": "yahoo_chart",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "symbol": "SYNTH",
+        "unit": "price_per_share"
+      },
+      "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+      "calendar_evidence_hash": "bb7c6a266736925764b27b9631464011085c48a5c7604056f38dea98b31dc9b3",
+      "currency": "KRW",
+      "decided_at": "2026-09-09T08:10:00+00:00",
+      "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+      "entry_ended_at": "2026-09-09T06:30:00+00:00",
+      "entry_known_at": "2026-09-09T08:10:00+00:00",
+      "entry_point": {
+        "ended_at": "2026-09-09T06:30:00+00:00",
+        "price": 120,
+        "split_events": {}
+      },
+      "entry_price": 120,
+      "entry_trading_day": "2026-09-09",
+      "evidence": {
+        "collected_at": "2026-09-09T08:10:00+00:00",
+        "counterevidence": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어."
+          }
+        ],
+        "facts": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "직전 관측 대비 8.11%, 최근 5회 평균 108.00."
+          }
+        ],
+        "source_at": "2026-09-09T06:30:00+00:00",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "title": "SYNTH · 기술 근거"
+      },
+      "input_hash": "7b5115e72dff9d6eeb53a67bfd349f1e1befc5bec19ff088002e963784db1445",
+      "market": "KR",
+      "paper_policy": {
+        "entry_assumption": "last_confirmed_close_reference",
+        "round_trip_cost_bps": 20,
+        "source_ref": "synthetic:paper-policy",
+        "version": "synthetic-paper-v1"
+      },
+      "paper_policy_hash": "0d2e99d5ee03afe3460dda0d27fb8ffa8bd67d986866837de45228db9da3168e",
+      "policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453",
+      "policy_version": "synthetic-eod-v1",
+      "price_contract": {
+        "allowed_source_prefixes": [
+          "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?"
+        ],
+        "confirmation_grace_seconds": 3600,
+        "instruments": {
+          "SYNTH": {
+            "currency": "KRW",
+            "exchange": "XKRX",
+            "market": "KR",
+            "timezone": "Asia/Seoul"
+          }
+        },
+        "max_age_seconds": 345600,
+        "max_provider_delay_seconds": 900,
+        "price_basis": "yahoo_chart_close",
+        "source_ref": "synthetic:reviewed-response-contract",
+        "unit": "price_per_share",
+        "usage": "eod_research",
+        "version": "synthetic-price-v1"
+      },
+      "provider_at": "2026-09-09T00:00:00+00:00",
+      "publication_committed_at": "2026-09-09T08:10:00+00:00",
+      "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+      "qualification": "eligible",
+      "raw_hash": "ddd2505d842ea28de6cef04c2e06aac05325ab6b2414247740a8755f5b947331",
+      "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+      "source_id": "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351",
+      "stored_at": "2026-09-09T11:57:44.424019+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "valid_until": "2026-09-10T07:30:00+00:00"
+    },
+    "metrics": {
+      "cash": "1437.000000",
+      "reserved": "0.000000",
+      "available_cash": "1437.000000",
+      "quantity": 6,
+      "cost_basis": "601.200000",
+      "realized_pnl": "38.200000",
+      "unrealized_pnl": "46.800000",
+      "equity": "2085.000000",
+      "total_pnl": "85.000000",
+      "net_return_pct": "4.250000",
+      "max_drawdown_pct": "0.572246",
+      "benchmark_return_pct": "-10.000000",
+      "fees": "3.000000",
+      "deposits": "0.000000",
+      "filled_order_count": 2,
+      "fill_count": 2,
+      "currency": "KRW",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "mark_at": "2026-09-12T06:30:00+00:00",
+      "missing_valuation_slots": [],
+      "return_reason": null,
+      "valuation_reason": null,
+      "drawdown_reason": null,
+      "benchmark_definition": "same_asset_buy_hold_before_fees"
+    },
+    "last_attempt": {
+      "state": "completed",
+      "reason": "paper_mark_recorded",
+      "command_id": "command-8",
+      "as_of": "2026-09-12T08:10:00+00:00"
+    },
+    "last_valid_result": {
+      "cash": "1437.000000",
+      "reserved": "0.000000",
+      "available_cash": "1437.000000",
+      "quantity": 6,
+      "cost_basis": "601.200000",
+      "realized_pnl": "38.200000",
+      "unrealized_pnl": "46.800000",
+      "equity": "2085.000000",
+      "total_pnl": "85.000000",
+      "net_return_pct": "4.250000",
+      "max_drawdown_pct": "0.572246",
+      "benchmark_return_pct": "-10.000000",
+      "fees": "3.000000",
+      "deposits": "0.000000",
+      "filled_order_count": 2,
+      "fill_count": 2,
+      "currency": "KRW",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "mark_at": "2026-09-12T06:30:00+00:00",
+      "missing_valuation_slots": [],
+      "return_reason": null,
+      "valuation_reason": null,
+      "drawdown_reason": null,
+      "benchmark_definition": "same_asset_buy_hold_before_fees"
+    },
+    "orders": [
+      {
+        "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+        "expires_at": "2026-09-13T23:16:40+00:00",
+        "fills": [
+          {
+            "assumption": "subsequent_completed_close_reference_not_actual_execution",
+            "ended_at": "2026-09-10T06:30:00+00:00",
+            "fee": "2.000000",
+            "fill_id": "f1e7015ec160f08f6fc7bde04b66f3608863334a6517d7d2264c0783d31a6fae",
+            "intent_id": "9f37713dea22c347837c9b00960f788fe4062382eec3e865795049466e75f46f",
+            "known_at": "2026-09-10T08:10:00+00:00",
+            "price": "100.000000",
+            "quantity": 10,
+            "recorded_as_of": "2026-09-10T08:10:00+00:00",
+            "side": "buy",
+            "source_evidence": {
+              "id": "b8e5654448864fdcbacf9edad0e8b72a17fb94f0863a0979828ea465f6bfeb45",
+              "source_id": "e564ba0e59ed5b467839972d2a67237ea7bf1623ffdc6c22b23bb23ee6ef0b96",
+              "raw_hash": "019f1be3c6bba746b930220241db74d95c16f0e7bcbb28fe0af631aa1e1be1b0",
+              "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+              "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+              "calendar_evidence_hash": "9468a3cd7db9e3195a7d3877e42c8556f464d99e7f218099a42fa9193778ed48",
+              "provider_at": "2026-09-10T00:00:00+00:00"
+            }
+          }
+        ],
+        "intent_at": "2026-09-09T08:10:00+00:00",
+        "intent_id": "9f37713dea22c347837c9b00960f788fe4062382eec3e865795049466e75f46f",
+        "last_reason": "simulated_fill",
+        "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+        "quantity": 10,
+        "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+        "reference_price": "120.000000",
+        "remaining": 0,
+        "risk_receipt": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "declaration_hash": "cacff3d39e8b3dbf0938981d656e0de76029ba3da4fd2e69bbf825a942a780fd",
+          "reasons": [],
+          "state": "pass"
+        },
+        "side": "buy",
+        "status": "filled"
+      },
+      {
+        "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+        "expires_at": "2026-09-14T08:10:00+00:00",
+        "fills": [
+          {
+            "assumption": "subsequent_completed_close_reference_not_actual_execution",
+            "ended_at": "2026-09-11T06:30:00+00:00",
+            "fee": "1.000000",
+            "fill_id": "453131b64701de2fd38cb4077081245e07f8f2ab91b000e45a94d5cca4fbbcc2",
+            "intent_id": "ce3d098b93582f658a3a2ad618c778155b6850a8df4b0fd39e163af42634dcd7",
+            "known_at": "2026-09-11T08:10:00+00:00",
+            "price": "110.000000",
+            "quantity": 4,
+            "recorded_as_of": "2026-09-11T08:10:00+00:00",
+            "side": "sell",
+            "source_evidence": {
+              "id": "9e58d32e706977d32ec0a66c7099144c9f6590697774887d07cc4e9c639d89d1",
+              "source_id": "35d3bae5c2b438774987aec2973c8310bf85fe1f5343eecc9b356f7e9427b7d6",
+              "raw_hash": "384396e93d856bccfd63a985df95cb78136ed57784bf0a268ae6a2328c06577e",
+              "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+              "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+              "calendar_evidence_hash": "471acd67d9d9caef874e8ea9fe89c9145ad059fff076004528af2b27ce287040",
+              "provider_at": "2026-09-11T00:00:00+00:00"
+            }
+          }
+        ],
+        "intent_at": "2026-09-10T08:10:00+00:00",
+        "intent_id": "ce3d098b93582f658a3a2ad618c778155b6850a8df4b0fd39e163af42634dcd7",
+        "last_reason": "simulated_fill",
+        "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+        "quantity": 4,
+        "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+        "reference_price": "100.000000",
+        "remaining": 0,
+        "risk_receipt": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "declaration_hash": "cacff3d39e8b3dbf0938981d656e0de76029ba3da4fd2e69bbf825a942a780fd",
+          "reasons": [],
+          "state": "pass"
+        },
+        "side": "sell",
+        "status": "filled"
+      }
+    ],
+    "transfers": [],
+    "rows": [],
+    "limitation": "완료 봉을 참고한 가정 체결이며 실제 유동성·체결을 보증하지 않아. 평가 시점 누락은 낙폭 0이 아니야."
+  },
+  "blocked": {
+    "id": "paper-simulation:synthetic-eval",
+    "kind": "paper_simulation",
+    "mode": "paper",
+    "synthetic": true,
+    "label": "격리 모의 주문·잔고 평가",
+    "revision": 9,
+    "state": "partial",
+    "summary": "합성 격리 모의 체결 · 실제 체결/투자 수익 아님",
+    "evaluation_id": "synthetic-eval",
+    "declaration": {
+      "benchmark": "same_asset_buy_hold_before_fees",
+      "cost_method": "weighted_average_including_buy_fees",
+      "cost_version": "synthetic-cost-v1",
+      "currency": "KRW",
+      "declared_at": "2026-09-09T08:10:00+00:00",
+      "end_at": "2026-09-14T08:10:00+00:00",
+      "evaluation_id": "synthetic-eval",
+      "exit_rule": "explicit_reduce_only",
+      "fee_buy": "2",
+      "fee_sell": "1",
+      "fill_version": "synthetic-eod-fill-v1",
+      "initial_cash": "2000",
+      "market": "KR",
+      "max_exposure": "2500",
+      "max_fill_shares": 10,
+      "max_loss": "500",
+      "max_orders": 20,
+      "max_position_shares": 20,
+      "mode": "paper",
+      "order_ttl_seconds": 400000,
+      "rounding": "six_decimals_half_up",
+      "slippage_bps": "0",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "synthetic": true,
+      "transfer_policy": "synthetic_deposits_only",
+      "valuation_times": [
+        "2026-09-10T06:30:00+00:00",
+        "2026-09-11T06:30:00+00:00",
+        "2026-09-12T06:30:00+00:00"
+      ],
+      "volume_fraction": "0.01",
+      "research_policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453"
+    },
+    "anchor": {
+      "asset": "772153e88a879b77e6f40c8b180f7fa5aa3421493c0ea8faec84cc205917b4b0",
+      "basis": {
+        "contract_version": "synthetic-price-v1",
+        "currency": "KRW",
+        "market": "KR",
+        "price_basis": "yahoo_chart_close",
+        "provider": "yahoo_chart",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "symbol": "SYNTH",
+        "unit": "price_per_share"
+      },
+      "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+      "calendar_evidence_hash": "bb7c6a266736925764b27b9631464011085c48a5c7604056f38dea98b31dc9b3",
+      "currency": "KRW",
+      "decided_at": "2026-09-09T08:10:00+00:00",
+      "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+      "entry_ended_at": "2026-09-09T06:30:00+00:00",
+      "entry_known_at": "2026-09-09T08:10:00+00:00",
+      "entry_point": {
+        "ended_at": "2026-09-09T06:30:00+00:00",
+        "price": 120,
+        "split_events": {}
+      },
+      "entry_price": 120,
+      "entry_trading_day": "2026-09-09",
+      "evidence": {
+        "collected_at": "2026-09-09T08:10:00+00:00",
+        "counterevidence": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어."
+          }
+        ],
+        "facts": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "직전 관측 대비 8.11%, 최근 5회 평균 108.00."
+          }
+        ],
+        "source_at": "2026-09-09T06:30:00+00:00",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "title": "SYNTH · 기술 근거"
+      },
+      "input_hash": "7b5115e72dff9d6eeb53a67bfd349f1e1befc5bec19ff088002e963784db1445",
+      "market": "KR",
+      "paper_policy": {
+        "entry_assumption": "last_confirmed_close_reference",
+        "round_trip_cost_bps": 20,
+        "source_ref": "synthetic:paper-policy",
+        "version": "synthetic-paper-v1"
+      },
+      "paper_policy_hash": "0d2e99d5ee03afe3460dda0d27fb8ffa8bd67d986866837de45228db9da3168e",
+      "policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453",
+      "policy_version": "synthetic-eod-v1",
+      "price_contract": {
+        "allowed_source_prefixes": [
+          "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?"
+        ],
+        "confirmation_grace_seconds": 3600,
+        "instruments": {
+          "SYNTH": {
+            "currency": "KRW",
+            "exchange": "XKRX",
+            "market": "KR",
+            "timezone": "Asia/Seoul"
+          }
+        },
+        "max_age_seconds": 345600,
+        "max_provider_delay_seconds": 900,
+        "price_basis": "yahoo_chart_close",
+        "source_ref": "synthetic:reviewed-response-contract",
+        "unit": "price_per_share",
+        "usage": "eod_research",
+        "version": "synthetic-price-v1"
+      },
+      "provider_at": "2026-09-09T00:00:00+00:00",
+      "publication_committed_at": "2026-09-09T08:10:00+00:00",
+      "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+      "qualification": "eligible",
+      "raw_hash": "ddd2505d842ea28de6cef04c2e06aac05325ab6b2414247740a8755f5b947331",
+      "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+      "source_id": "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351",
+      "stored_at": "2026-09-09T11:57:44.424019+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "valid_until": "2026-09-10T07:30:00+00:00"
+    },
+    "metrics": {
+      "cash": "1437.000000",
+      "reserved": "0.000000",
+      "available_cash": "1437.000000",
+      "quantity": 6,
+      "cost_basis": "601.200000",
+      "realized_pnl": "38.200000",
+      "unrealized_pnl": null,
+      "equity": null,
+      "total_pnl": null,
+      "net_return_pct": null,
+      "max_drawdown_pct": null,
+      "benchmark_return_pct": null,
+      "fees": "3.000000",
+      "deposits": "0.000000",
+      "filled_order_count": 2,
+      "fill_count": 2,
+      "currency": "KRW",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "mark_at": "2026-09-12T06:30:00+00:00",
+      "missing_valuation_slots": [],
+      "return_reason": null,
+      "valuation_reason": null,
+      "drawdown_reason": null,
+      "benchmark_definition": "same_asset_buy_hold_before_fees"
+    },
+    "last_attempt": {
+      "state": "blocked",
+      "reason": "price_input_missing",
+      "command_id": "command-9",
+      "as_of": "2026-09-12T08:10:00+00:00"
+    },
+    "last_valid_result": {
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "available_cash": "1437.000000",
+      "benchmark_definition": "same_asset_buy_hold_before_fees",
+      "benchmark_return_pct": "-10.000000",
+      "cash": "1437.000000",
+      "cost_basis": "601.200000",
+      "currency": "KRW",
+      "deposits": "0.000000",
+      "drawdown_reason": null,
+      "equity": "2085.000000",
+      "fees": "3.000000",
+      "fill_count": 2,
+      "filled_order_count": 2,
+      "mark_at": "2026-09-12T06:30:00+00:00",
+      "max_drawdown_pct": "0.572246",
+      "missing_valuation_slots": [],
+      "net_return_pct": "4.250000",
+      "quantity": 6,
+      "realized_pnl": "38.200000",
+      "reserved": "0.000000",
+      "return_reason": null,
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "total_pnl": "85.000000",
+      "unrealized_pnl": "46.800000",
+      "valuation_reason": null
+    },
+    "orders": [
+      {
+        "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+        "expires_at": "2026-09-13T23:16:40+00:00",
+        "fills": [
+          {
+            "assumption": "subsequent_completed_close_reference_not_actual_execution",
+            "ended_at": "2026-09-10T06:30:00+00:00",
+            "fee": "2.000000",
+            "fill_id": "f1e7015ec160f08f6fc7bde04b66f3608863334a6517d7d2264c0783d31a6fae",
+            "intent_id": "9f37713dea22c347837c9b00960f788fe4062382eec3e865795049466e75f46f",
+            "known_at": "2026-09-10T08:10:00+00:00",
+            "price": "100.000000",
+            "quantity": 10,
+            "recorded_as_of": "2026-09-10T08:10:00+00:00",
+            "side": "buy",
+            "source_evidence": {
+              "id": "b8e5654448864fdcbacf9edad0e8b72a17fb94f0863a0979828ea465f6bfeb45",
+              "source_id": "e564ba0e59ed5b467839972d2a67237ea7bf1623ffdc6c22b23bb23ee6ef0b96",
+              "raw_hash": "019f1be3c6bba746b930220241db74d95c16f0e7bcbb28fe0af631aa1e1be1b0",
+              "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+              "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+              "calendar_evidence_hash": "9468a3cd7db9e3195a7d3877e42c8556f464d99e7f218099a42fa9193778ed48",
+              "provider_at": "2026-09-10T00:00:00+00:00"
+            }
+          }
+        ],
+        "intent_at": "2026-09-09T08:10:00+00:00",
+        "intent_id": "9f37713dea22c347837c9b00960f788fe4062382eec3e865795049466e75f46f",
+        "last_reason": "simulated_fill",
+        "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+        "quantity": 10,
+        "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+        "reference_price": "120.000000",
+        "remaining": 0,
+        "risk_receipt": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "declaration_hash": "cacff3d39e8b3dbf0938981d656e0de76029ba3da4fd2e69bbf825a942a780fd",
+          "reasons": [],
+          "state": "pass"
+        },
+        "side": "buy",
+        "status": "filled"
+      },
+      {
+        "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+        "expires_at": "2026-09-14T08:10:00+00:00",
+        "fills": [
+          {
+            "assumption": "subsequent_completed_close_reference_not_actual_execution",
+            "ended_at": "2026-09-11T06:30:00+00:00",
+            "fee": "1.000000",
+            "fill_id": "453131b64701de2fd38cb4077081245e07f8f2ab91b000e45a94d5cca4fbbcc2",
+            "intent_id": "ce3d098b93582f658a3a2ad618c778155b6850a8df4b0fd39e163af42634dcd7",
+            "known_at": "2026-09-11T08:10:00+00:00",
+            "price": "110.000000",
+            "quantity": 4,
+            "recorded_as_of": "2026-09-11T08:10:00+00:00",
+            "side": "sell",
+            "source_evidence": {
+              "id": "9e58d32e706977d32ec0a66c7099144c9f6590697774887d07cc4e9c639d89d1",
+              "source_id": "35d3bae5c2b438774987aec2973c8310bf85fe1f5343eecc9b356f7e9427b7d6",
+              "raw_hash": "384396e93d856bccfd63a985df95cb78136ed57784bf0a268ae6a2328c06577e",
+              "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+              "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+              "calendar_evidence_hash": "471acd67d9d9caef874e8ea9fe89c9145ad059fff076004528af2b27ce287040",
+              "provider_at": "2026-09-11T00:00:00+00:00"
+            }
+          }
+        ],
+        "intent_at": "2026-09-10T08:10:00+00:00",
+        "intent_id": "ce3d098b93582f658a3a2ad618c778155b6850a8df4b0fd39e163af42634dcd7",
+        "last_reason": "simulated_fill",
+        "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+        "quantity": 4,
+        "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+        "reference_price": "100.000000",
+        "remaining": 0,
+        "risk_receipt": {
+          "as_of": "2026-09-10T08:10:00+00:00",
+          "declaration_hash": "cacff3d39e8b3dbf0938981d656e0de76029ba3da4fd2e69bbf825a942a780fd",
+          "reasons": [],
+          "state": "pass"
+        },
+        "side": "sell",
+        "status": "filled"
+      }
+    ],
+    "transfers": [],
+    "rows": [],
+    "limitation": "완료 봉을 참고한 가정 체결이며 실제 유동성·체결을 보증하지 않아. 평가 시점 누락은 낙폭 0이 아니야."
+  },
+  "partial": {
+    "id": "paper-simulation:synthetic-eval",
+    "kind": "paper_simulation",
+    "mode": "paper",
+    "synthetic": true,
+    "label": "격리 모의 주문·잔고 평가",
+    "revision": 3,
+    "state": "partial",
+    "summary": "합성 격리 모의 체결 · 실제 체결/투자 수익 아님",
+    "evaluation_id": "synthetic-eval",
+    "declaration": {
+      "benchmark": "same_asset_buy_hold_before_fees",
+      "cost_method": "weighted_average_including_buy_fees",
+      "cost_version": "synthetic-cost-v1",
+      "currency": "KRW",
+      "declared_at": "2026-09-09T08:10:00+00:00",
+      "end_at": "2026-09-14T08:10:00+00:00",
+      "evaluation_id": "synthetic-eval",
+      "exit_rule": "explicit_reduce_only",
+      "fee_buy": "2",
+      "fee_sell": "1",
+      "fill_version": "synthetic-eod-fill-v1",
+      "initial_cash": "2000",
+      "market": "KR",
+      "max_exposure": "2500",
+      "max_fill_shares": 4,
+      "max_loss": "500",
+      "max_orders": 20,
+      "max_position_shares": 20,
+      "mode": "paper",
+      "order_ttl_seconds": 400000,
+      "rounding": "six_decimals_half_up",
+      "slippage_bps": "0",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "synthetic": true,
+      "transfer_policy": "synthetic_deposits_only",
+      "valuation_times": [
+        "2026-09-10T06:30:00+00:00",
+        "2026-09-11T06:30:00+00:00",
+        "2026-09-12T06:30:00+00:00"
+      ],
+      "volume_fraction": "0.01",
+      "research_policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453"
+    },
+    "anchor": {
+      "asset": "772153e88a879b77e6f40c8b180f7fa5aa3421493c0ea8faec84cc205917b4b0",
+      "basis": {
+        "contract_version": "synthetic-price-v1",
+        "currency": "KRW",
+        "market": "KR",
+        "price_basis": "yahoo_chart_close",
+        "provider": "yahoo_chart",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "symbol": "SYNTH",
+        "unit": "price_per_share"
+      },
+      "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+      "calendar_evidence_hash": "bb7c6a266736925764b27b9631464011085c48a5c7604056f38dea98b31dc9b3",
+      "currency": "KRW",
+      "decided_at": "2026-09-09T08:10:00+00:00",
+      "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+      "entry_ended_at": "2026-09-09T06:30:00+00:00",
+      "entry_known_at": "2026-09-09T08:10:00+00:00",
+      "entry_point": {
+        "ended_at": "2026-09-09T06:30:00+00:00",
+        "price": 120,
+        "split_events": {}
+      },
+      "entry_price": 120,
+      "entry_trading_day": "2026-09-09",
+      "evidence": {
+        "collected_at": "2026-09-09T08:10:00+00:00",
+        "counterevidence": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어."
+          }
+        ],
+        "facts": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "직전 관측 대비 8.11%, 최근 5회 평균 108.00."
+          }
+        ],
+        "source_at": "2026-09-09T06:30:00+00:00",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "title": "SYNTH · 기술 근거"
+      },
+      "input_hash": "7b5115e72dff9d6eeb53a67bfd349f1e1befc5bec19ff088002e963784db1445",
+      "market": "KR",
+      "paper_policy": {
+        "entry_assumption": "last_confirmed_close_reference",
+        "round_trip_cost_bps": 20,
+        "source_ref": "synthetic:paper-policy",
+        "version": "synthetic-paper-v1"
+      },
+      "paper_policy_hash": "0d2e99d5ee03afe3460dda0d27fb8ffa8bd67d986866837de45228db9da3168e",
+      "policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453",
+      "policy_version": "synthetic-eod-v1",
+      "price_contract": {
+        "allowed_source_prefixes": [
+          "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?"
+        ],
+        "confirmation_grace_seconds": 3600,
+        "instruments": {
+          "SYNTH": {
+            "currency": "KRW",
+            "exchange": "XKRX",
+            "market": "KR",
+            "timezone": "Asia/Seoul"
+          }
+        },
+        "max_age_seconds": 345600,
+        "max_provider_delay_seconds": 900,
+        "price_basis": "yahoo_chart_close",
+        "source_ref": "synthetic:reviewed-response-contract",
+        "unit": "price_per_share",
+        "usage": "eod_research",
+        "version": "synthetic-price-v1"
+      },
+      "provider_at": "2026-09-09T00:00:00+00:00",
+      "publication_committed_at": "2026-09-09T08:10:00+00:00",
+      "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+      "qualification": "eligible",
+      "raw_hash": "ddd2505d842ea28de6cef04c2e06aac05325ab6b2414247740a8755f5b947331",
+      "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+      "source_id": "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351",
+      "stored_at": "2026-09-09T11:57:45.180935+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "valid_until": "2026-09-10T07:30:00+00:00"
+    },
+    "metrics": {
+      "cash": "1598.000000",
+      "reserved": "722.000000",
+      "available_cash": "876.000000",
+      "quantity": 4,
+      "cost_basis": "402.000000",
+      "realized_pnl": "0.000000",
+      "unrealized_pnl": "-2.000000",
+      "equity": "1998.000000",
+      "total_pnl": "-2.000000",
+      "net_return_pct": "-0.100000",
+      "max_drawdown_pct": null,
+      "benchmark_return_pct": "-16.666667",
+      "fees": "2.000000",
+      "deposits": "0.000000",
+      "filled_order_count": 1,
+      "fill_count": 1,
+      "currency": "KRW",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "as_of": "2026-09-10T08:10:00+00:00",
+      "mark_at": "2026-09-10T06:30:00+00:00",
+      "missing_valuation_slots": [
+        "2026-09-10T06:30:00+00:00"
+      ],
+      "return_reason": null,
+      "valuation_reason": null,
+      "drawdown_reason": "valuation_gaps_or_no_samples",
+      "benchmark_definition": "same_asset_buy_hold_before_fees"
+    },
+    "last_attempt": {
+      "state": "partial",
+      "reason": "simulated_fill",
+      "intent_id": "9f37713dea22c347837c9b00960f788fe4062382eec3e865795049466e75f46f",
+      "command_id": "command-3",
+      "as_of": "2026-09-10T08:10:00+00:00"
+    },
+    "last_valid_result": {
+      "cash": "1598.000000",
+      "reserved": "722.000000",
+      "available_cash": "876.000000",
+      "quantity": 4,
+      "cost_basis": "402.000000",
+      "realized_pnl": "0.000000",
+      "unrealized_pnl": "-2.000000",
+      "equity": "1998.000000",
+      "total_pnl": "-2.000000",
+      "net_return_pct": "-0.100000",
+      "max_drawdown_pct": null,
+      "benchmark_return_pct": "-16.666667",
+      "fees": "2.000000",
+      "deposits": "0.000000",
+      "filled_order_count": 1,
+      "fill_count": 1,
+      "currency": "KRW",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "as_of": "2026-09-10T08:10:00+00:00",
+      "mark_at": "2026-09-10T06:30:00+00:00",
+      "missing_valuation_slots": [
+        "2026-09-10T06:30:00+00:00"
+      ],
+      "return_reason": null,
+      "valuation_reason": null,
+      "drawdown_reason": "valuation_gaps_or_no_samples",
+      "benchmark_definition": "same_asset_buy_hold_before_fees"
+    },
+    "orders": [
+      {
+        "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+        "expires_at": "2026-09-13T23:16:40+00:00",
+        "fills": [
+          {
+            "intent_id": "9f37713dea22c347837c9b00960f788fe4062382eec3e865795049466e75f46f",
+            "side": "buy",
+            "quantity": 4,
+            "price": "100.000000",
+            "fee": "2.000000",
+            "ended_at": "2026-09-10T06:30:00+00:00",
+            "known_at": "2026-09-10T08:10:00+00:00",
+            "recorded_as_of": "2026-09-10T08:10:00+00:00",
+            "assumption": "subsequent_completed_close_reference_not_actual_execution",
+            "fill_id": "18d771e6e49377d236c0f18c8c3993f81baac967182e43ef171a00722f93bec3",
+            "source_evidence": {
+              "id": "b8e5654448864fdcbacf9edad0e8b72a17fb94f0863a0979828ea465f6bfeb45",
+              "source_id": "e564ba0e59ed5b467839972d2a67237ea7bf1623ffdc6c22b23bb23ee6ef0b96",
+              "raw_hash": "019f1be3c6bba746b930220241db74d95c16f0e7bcbb28fe0af631aa1e1be1b0",
+              "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+              "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+              "calendar_evidence_hash": "9468a3cd7db9e3195a7d3877e42c8556f464d99e7f218099a42fa9193778ed48",
+              "provider_at": "2026-09-10T00:00:00+00:00"
+            }
+          }
+        ],
+        "intent_at": "2026-09-09T08:10:00+00:00",
+        "intent_id": "9f37713dea22c347837c9b00960f788fe4062382eec3e865795049466e75f46f",
+        "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+        "quantity": 10,
+        "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+        "reference_price": "120.000000",
+        "remaining": 6,
+        "risk_receipt": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "declaration_hash": "5158adf41bc5941304135c602cb05be55a3b1bd7d4f7f32b52fc1a40a2885fed",
+          "reasons": [],
+          "state": "pass"
+        },
+        "side": "buy",
+        "status": "partial",
+        "last_reason": "simulated_fill"
+      }
+    ],
+    "transfers": [],
+    "rows": [],
+    "limitation": "완료 봉을 참고한 가정 체결이며 실제 유동성·체결을 보증하지 않아. 평가 시점 누락은 낙폭 0이 아니야."
+  },
+  "gaps": {
+    "id": "paper-simulation:synthetic-eval",
+    "kind": "paper_simulation",
+    "mode": "paper",
+    "synthetic": true,
+    "label": "격리 모의 주문·잔고 평가",
+    "revision": 4,
+    "state": "partial",
+    "summary": "합성 격리 모의 체결 · 실제 체결/투자 수익 아님",
+    "evaluation_id": "synthetic-eval",
+    "declaration": {
+      "benchmark": "same_asset_buy_hold_before_fees",
+      "cost_method": "weighted_average_including_buy_fees",
+      "cost_version": "synthetic-cost-v1",
+      "currency": "KRW",
+      "declared_at": "2026-09-09T08:10:00+00:00",
+      "end_at": "2026-09-14T08:10:00+00:00",
+      "evaluation_id": "synthetic-eval",
+      "exit_rule": "explicit_reduce_only",
+      "fee_buy": "2",
+      "fee_sell": "1",
+      "fill_version": "synthetic-eod-fill-v1",
+      "initial_cash": "2000",
+      "market": "KR",
+      "max_exposure": "2500",
+      "max_fill_shares": 10,
+      "max_loss": "500",
+      "max_orders": 20,
+      "max_position_shares": 20,
+      "mode": "paper",
+      "order_ttl_seconds": 400000,
+      "rounding": "six_decimals_half_up",
+      "slippage_bps": "0",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "synthetic": true,
+      "transfer_policy": "synthetic_deposits_only",
+      "valuation_times": [
+        "2026-09-10T06:30:00+00:00",
+        "2026-09-11T06:30:00+00:00",
+        "2026-09-12T06:30:00+00:00"
+      ],
+      "volume_fraction": "0.01",
+      "research_policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453"
+    },
+    "anchor": {
+      "asset": "772153e88a879b77e6f40c8b180f7fa5aa3421493c0ea8faec84cc205917b4b0",
+      "basis": {
+        "contract_version": "synthetic-price-v1",
+        "currency": "KRW",
+        "market": "KR",
+        "price_basis": "yahoo_chart_close",
+        "provider": "yahoo_chart",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "symbol": "SYNTH",
+        "unit": "price_per_share"
+      },
+      "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+      "calendar_evidence_hash": "bb7c6a266736925764b27b9631464011085c48a5c7604056f38dea98b31dc9b3",
+      "currency": "KRW",
+      "decided_at": "2026-09-09T08:10:00+00:00",
+      "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+      "entry_ended_at": "2026-09-09T06:30:00+00:00",
+      "entry_known_at": "2026-09-09T08:10:00+00:00",
+      "entry_point": {
+        "ended_at": "2026-09-09T06:30:00+00:00",
+        "price": 120,
+        "split_events": {}
+      },
+      "entry_price": 120,
+      "entry_trading_day": "2026-09-09",
+      "evidence": {
+        "collected_at": "2026-09-09T08:10:00+00:00",
+        "counterevidence": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어."
+          }
+        ],
+        "facts": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "직전 관측 대비 8.11%, 최근 5회 평균 108.00."
+          }
+        ],
+        "source_at": "2026-09-09T06:30:00+00:00",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "title": "SYNTH · 기술 근거"
+      },
+      "input_hash": "7b5115e72dff9d6eeb53a67bfd349f1e1befc5bec19ff088002e963784db1445",
+      "market": "KR",
+      "paper_policy": {
+        "entry_assumption": "last_confirmed_close_reference",
+        "round_trip_cost_bps": 20,
+        "source_ref": "synthetic:paper-policy",
+        "version": "synthetic-paper-v1"
+      },
+      "paper_policy_hash": "0d2e99d5ee03afe3460dda0d27fb8ffa8bd67d986866837de45228db9da3168e",
+      "policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453",
+      "policy_version": "synthetic-eod-v1",
+      "price_contract": {
+        "allowed_source_prefixes": [
+          "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?"
+        ],
+        "confirmation_grace_seconds": 3600,
+        "instruments": {
+          "SYNTH": {
+            "currency": "KRW",
+            "exchange": "XKRX",
+            "market": "KR",
+            "timezone": "Asia/Seoul"
+          }
+        },
+        "max_age_seconds": 345600,
+        "max_provider_delay_seconds": 900,
+        "price_basis": "yahoo_chart_close",
+        "source_ref": "synthetic:reviewed-response-contract",
+        "unit": "price_per_share",
+        "usage": "eod_research",
+        "version": "synthetic-price-v1"
+      },
+      "provider_at": "2026-09-09T00:00:00+00:00",
+      "publication_committed_at": "2026-09-09T08:10:00+00:00",
+      "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+      "qualification": "eligible",
+      "raw_hash": "ddd2505d842ea28de6cef04c2e06aac05325ab6b2414247740a8755f5b947331",
+      "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+      "source_id": "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351",
+      "stored_at": "2026-09-09T11:57:45.441047+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "valid_until": "2026-09-10T07:30:00+00:00"
+    },
+    "metrics": {
+      "cash": "998.000000",
+      "reserved": "0.000000",
+      "available_cash": "998.000000",
+      "quantity": 10,
+      "cost_basis": "1002.000000",
+      "realized_pnl": "0.000000",
+      "unrealized_pnl": "78.000000",
+      "equity": "2078.000000",
+      "total_pnl": "78.000000",
+      "net_return_pct": "3.900000",
+      "max_drawdown_pct": null,
+      "benchmark_return_pct": "-10.000000",
+      "fees": "2.000000",
+      "deposits": "0.000000",
+      "filled_order_count": 1,
+      "fill_count": 1,
+      "currency": "KRW",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "mark_at": "2026-09-12T06:30:00+00:00",
+      "missing_valuation_slots": [
+        "2026-09-10T06:30:00+00:00",
+        "2026-09-11T06:30:00+00:00"
+      ],
+      "return_reason": null,
+      "valuation_reason": null,
+      "drawdown_reason": "valuation_gaps_or_no_samples",
+      "benchmark_definition": "same_asset_buy_hold_before_fees"
+    },
+    "last_attempt": {
+      "state": "completed",
+      "reason": "paper_mark_recorded",
+      "command_id": "command-4",
+      "as_of": "2026-09-12T08:10:00+00:00"
+    },
+    "last_valid_result": {
+      "cash": "998.000000",
+      "reserved": "0.000000",
+      "available_cash": "998.000000",
+      "quantity": 10,
+      "cost_basis": "1002.000000",
+      "realized_pnl": "0.000000",
+      "unrealized_pnl": "78.000000",
+      "equity": "2078.000000",
+      "total_pnl": "78.000000",
+      "net_return_pct": "3.900000",
+      "max_drawdown_pct": null,
+      "benchmark_return_pct": "-10.000000",
+      "fees": "2.000000",
+      "deposits": "0.000000",
+      "filled_order_count": 1,
+      "fill_count": 1,
+      "currency": "KRW",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "mark_at": "2026-09-12T06:30:00+00:00",
+      "missing_valuation_slots": [
+        "2026-09-10T06:30:00+00:00",
+        "2026-09-11T06:30:00+00:00"
+      ],
+      "return_reason": null,
+      "valuation_reason": null,
+      "drawdown_reason": "valuation_gaps_or_no_samples",
+      "benchmark_definition": "same_asset_buy_hold_before_fees"
+    },
+    "orders": [
+      {
+        "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+        "expires_at": "2026-09-13T23:16:40+00:00",
+        "fills": [
+          {
+            "assumption": "subsequent_completed_close_reference_not_actual_execution",
+            "ended_at": "2026-09-10T06:30:00+00:00",
+            "fee": "2.000000",
+            "fill_id": "f1e7015ec160f08f6fc7bde04b66f3608863334a6517d7d2264c0783d31a6fae",
+            "intent_id": "9f37713dea22c347837c9b00960f788fe4062382eec3e865795049466e75f46f",
+            "known_at": "2026-09-10T08:10:00+00:00",
+            "price": "100.000000",
+            "quantity": 10,
+            "recorded_as_of": "2026-09-10T08:10:00+00:00",
+            "side": "buy",
+            "source_evidence": {
+              "id": "b8e5654448864fdcbacf9edad0e8b72a17fb94f0863a0979828ea465f6bfeb45",
+              "source_id": "e564ba0e59ed5b467839972d2a67237ea7bf1623ffdc6c22b23bb23ee6ef0b96",
+              "raw_hash": "019f1be3c6bba746b930220241db74d95c16f0e7bcbb28fe0af631aa1e1be1b0",
+              "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+              "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+              "calendar_evidence_hash": "9468a3cd7db9e3195a7d3877e42c8556f464d99e7f218099a42fa9193778ed48",
+              "provider_at": "2026-09-10T00:00:00+00:00"
+            }
+          }
+        ],
+        "intent_at": "2026-09-09T08:10:00+00:00",
+        "intent_id": "9f37713dea22c347837c9b00960f788fe4062382eec3e865795049466e75f46f",
+        "last_reason": "simulated_fill",
+        "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+        "quantity": 10,
+        "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+        "reference_price": "120.000000",
+        "remaining": 0,
+        "risk_receipt": {
+          "as_of": "2026-09-09T08:10:00+00:00",
+          "declaration_hash": "cacff3d39e8b3dbf0938981d656e0de76029ba3da4fd2e69bbf825a942a780fd",
+          "reasons": [],
+          "state": "pass"
+        },
+        "side": "buy",
+        "status": "filled"
+      }
+    ],
+    "transfers": [],
+    "rows": [],
+    "limitation": "완료 봉을 참고한 가정 체결이며 실제 유동성·체결을 보증하지 않아. 평가 시점 누락은 낙폭 0이 아니야."
+  },
+  "hold": {
+    "id": "paper-simulation:synthetic-eval",
+    "kind": "paper_simulation",
+    "mode": "paper",
+    "synthetic": true,
+    "label": "격리 모의 주문·잔고 평가",
+    "revision": 2,
+    "state": "partial",
+    "summary": "합성 격리 모의 체결 · 실제 체결/투자 수익 아님",
+    "evaluation_id": "synthetic-eval",
+    "declaration": {
+      "benchmark": "same_asset_buy_hold_before_fees",
+      "cost_method": "weighted_average_including_buy_fees",
+      "cost_version": "synthetic-cost-v1",
+      "currency": "KRW",
+      "declared_at": "2026-09-09T08:10:00+00:00",
+      "end_at": "2026-09-14T08:10:00+00:00",
+      "evaluation_id": "synthetic-eval",
+      "exit_rule": "explicit_reduce_only",
+      "fee_buy": "2",
+      "fee_sell": "1",
+      "fill_version": "synthetic-eod-fill-v1",
+      "initial_cash": "2000",
+      "market": "KR",
+      "max_exposure": "2500",
+      "max_fill_shares": 10,
+      "max_loss": "500",
+      "max_orders": 20,
+      "max_position_shares": 20,
+      "mode": "paper",
+      "order_ttl_seconds": 400000,
+      "rounding": "six_decimals_half_up",
+      "slippage_bps": "0",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "synthetic": true,
+      "transfer_policy": "synthetic_deposits_only",
+      "valuation_times": [
+        "2026-09-10T06:30:00+00:00",
+        "2026-09-11T06:30:00+00:00",
+        "2026-09-12T06:30:00+00:00"
+      ],
+      "volume_fraction": "0.01",
+      "research_policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453"
+    },
+    "anchor": {
+      "asset": "772153e88a879b77e6f40c8b180f7fa5aa3421493c0ea8faec84cc205917b4b0",
+      "basis": {
+        "contract_version": "synthetic-price-v1",
+        "currency": "KRW",
+        "market": "KR",
+        "price_basis": "yahoo_chart_close",
+        "provider": "yahoo_chart",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "symbol": "SYNTH",
+        "unit": "price_per_share"
+      },
+      "basis_hash": "5eefde0a1e996785df4b6127c05e3fc081fe46237c4e9ea84f5da5d47c7f3518",
+      "calendar_evidence_hash": "bb7c6a266736925764b27b9631464011085c48a5c7604056f38dea98b31dc9b3",
+      "currency": "KRW",
+      "decided_at": "2026-09-09T08:10:00+00:00",
+      "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd",
+      "entry_ended_at": "2026-09-09T06:30:00+00:00",
+      "entry_known_at": "2026-09-09T08:10:00+00:00",
+      "entry_point": {
+        "ended_at": "2026-09-09T06:30:00+00:00",
+        "price": 120,
+        "split_events": {}
+      },
+      "entry_price": 120,
+      "entry_trading_day": "2026-09-09",
+      "evidence": {
+        "collected_at": "2026-09-09T08:10:00+00:00",
+        "counterevidence": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어."
+          }
+        ],
+        "facts": [
+          {
+            "source_ids": [
+              "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351"
+            ],
+            "text": "직전 관측 대비 8.11%, 최근 5회 평균 108.00."
+          }
+        ],
+        "source_at": "2026-09-09T06:30:00+00:00",
+        "source_ref": "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?interval=1d&range=1mo",
+        "title": "SYNTH · 기술 근거"
+      },
+      "input_hash": "7b5115e72dff9d6eeb53a67bfd349f1e1befc5bec19ff088002e963784db1445",
+      "market": "KR",
+      "paper_policy": {
+        "entry_assumption": "last_confirmed_close_reference",
+        "round_trip_cost_bps": 20,
+        "source_ref": "synthetic:paper-policy",
+        "version": "synthetic-paper-v1"
+      },
+      "paper_policy_hash": "0d2e99d5ee03afe3460dda0d27fb8ffa8bd67d986866837de45228db9da3168e",
+      "policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453",
+      "policy_version": "synthetic-eod-v1",
+      "price_contract": {
+        "allowed_source_prefixes": [
+          "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?"
+        ],
+        "confirmation_grace_seconds": 3600,
+        "instruments": {
+          "SYNTH": {
+            "currency": "KRW",
+            "exchange": "XKRX",
+            "market": "KR",
+            "timezone": "Asia/Seoul"
+          }
+        },
+        "max_age_seconds": 345600,
+        "max_provider_delay_seconds": 900,
+        "price_basis": "yahoo_chart_close",
+        "source_ref": "synthetic:reviewed-response-contract",
+        "unit": "price_per_share",
+        "usage": "eod_research",
+        "version": "synthetic-price-v1"
+      },
+      "provider_at": "2026-09-09T00:00:00+00:00",
+      "publication_committed_at": "2026-09-09T08:10:00+00:00",
+      "publication_id": "43dafc253384f8e1569174a70c543d4a8ae1039783547771d1dd5848d7c23c5c",
+      "qualification": "eligible",
+      "raw_hash": "ddd2505d842ea28de6cef04c2e06aac05325ab6b2414247740a8755f5b947331",
+      "record_id": "recommendation-df083697090835eb75d21bbfa9a9d9e55bc37743da728bd84c7f6d0f3f2e55fd",
+      "source_id": "f4c69162903521663dca617953d1181e1786215c247429b7854cbdc6c9bdb351",
+      "stored_at": "2026-09-09T11:57:45.924232+00:00",
+      "strategy_version": "transparent-trend-2",
+      "symbol": "SYNTH",
+      "valid_until": "2026-09-10T07:30:00+00:00"
+    },
+    "metrics": {
+      "cash": "2000.000000",
+      "reserved": "0.000000",
+      "available_cash": "2000.000000",
+      "quantity": 0,
+      "cost_basis": "0.000000",
+      "realized_pnl": "0.000000",
+      "unrealized_pnl": null,
+      "equity": null,
+      "total_pnl": null,
+      "net_return_pct": null,
+      "max_drawdown_pct": null,
+      "benchmark_return_pct": null,
+      "fees": "0.000000",
+      "deposits": "0.000000",
+      "filled_order_count": 0,
+      "fill_count": 0,
+      "currency": "KRW",
+      "start_at": "2026-09-09T08:10:00+00:00",
+      "as_of": "2026-09-09T08:10:00+00:00",
+      "mark_at": null,
+      "missing_valuation_slots": [],
+      "return_reason": null,
+      "valuation_reason": "current_price_unverified",
+      "drawdown_reason": "valuation_gaps_or_no_samples",
+      "benchmark_definition": "same_asset_buy_hold_before_fees"
+    },
+    "last_attempt": {
+      "state": "hold",
+      "reason": "normal_hold_no_order",
+      "command_id": "command-2",
+      "as_of": "2026-09-09T08:10:00+00:00"
+    },
+    "last_valid_result": null,
+    "orders": [],
+    "transfers": [],
+    "rows": [],
+    "limitation": "완료 봉을 참고한 가정 체결이며 실제 유동성·체결을 보증하지 않아. 평가 시점 누락은 낙폭 0이 아니야."
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "slice": "M3-terminal-product",
+  "at": "2026-09-09T04:44:43.087030+00:00",
+  "tests": "새 producer fixture에서 actual renderer Node13 통과, 한국어/시점/반대근거/실패/만료 검증. 실제 브라우저는 제한 유지; offline CDP harness 문법 통과, operator 실행 필요"
+}

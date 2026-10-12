@@ -1,0 +1,2882 @@
+{
+  "method": "AST ordered add calls plus declared inputs and direct literal reads; dynamic/library reads require manual review below",
+  "boundary": "after profit_improvement_monitor; before strategy_director",
+  "stages": [
+    {
+      "stage": "pipeline_smoke_check",
+      "line": 623,
+      "agent_source": "tools/agents/pipeline_smoke_check.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/pipeline_smoke_check_latest.json"
+      ],
+      "writes": [
+        "/tmp/pipeline_smoke_check_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": true,
+      "consumers": []
+    },
+    {
+      "stage": "universe_discovery",
+      "line": 625,
+      "agent_source": "tools/agents/universe_discovery_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/universe_discovery_latest.json"
+      ],
+      "writes": [
+        "/tmp/universe_discovery_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "recommendation_funnel"
+      ]
+    },
+    {
+      "stage": "investor_flow_seed",
+      "line": 626,
+      "agent_source": "tools/agents/investor_flow_seed_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/investor_flow_seed_latest.json"
+      ],
+      "writes": [
+        "/tmp/investor_flow_seed_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "kis_flow_context",
+        "fund_health_regime",
+        "kr_multi_evidence_signal_scout"
+      ]
+    },
+    {
+      "stage": "market_mover_seed",
+      "line": 628,
+      "agent_source": "tools/agents/market_mover_seed_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/market_mover_seed_latest.json"
+      ],
+      "writes": [
+        "/tmp/market_mover_seed_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "alpha_fast_lane",
+        "research_hypothesis"
+      ]
+    },
+    {
+      "stage": "daily_price_refresh",
+      "line": 629,
+      "agent_source": "tools/agents/daily_price_refresh_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/daily_price_refresh_latest.json"
+      ],
+      "writes": [
+        "/tmp/daily_price_refresh_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "kis_quote_reference",
+        "recommendation_funnel",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "smbs_fx_import",
+      "line": 630,
+      "agent_source": "tools/agents/smbs_fx_import_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/smbs_fx_import_latest.json"
+      ],
+      "writes": [
+        "/tmp/smbs_fx_import_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "kis_quote_reference",
+      "line": 631,
+      "agent_source": "tools/agents/kis_quote_reference_agent.py",
+      "required_inputs": [
+        "/tmp/daily_price_refresh_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "outputs": [
+        "/tmp/kis_quote_reference_latest.json"
+      ],
+      "writes": [
+        "/tmp/kis_quote_reference_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "kis_risk_context",
+        "kis_recommendation_enrichment",
+        "kis_recommendation_enrichment_post_committee"
+      ]
+    },
+    {
+      "stage": "kis_flow_context",
+      "line": 632,
+      "agent_source": "tools/agents/kis_flow_context_agent.py",
+      "required_inputs": [
+        "/tmp/investor_flow_seed_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/kis_flow_context_latest.json"
+      ],
+      "writes": [
+        "/tmp/kis_flow_context_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "kis_recommendation_enrichment",
+        "kis_recommendation_enrichment_post_committee"
+      ]
+    },
+    {
+      "stage": "kis_sellside_opinion",
+      "line": 633,
+      "agent_source": "tools/agents/kis_sellside_opinion_agent.py",
+      "required_inputs": [
+        "/tmp/fund_recommendation_consensus_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/kis_sellside_opinion_latest.json"
+      ],
+      "writes": [
+        "/tmp/kis_sellside_opinion_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "kis_recommendation_enrichment",
+        "kis_recommendation_enrichment_post_committee"
+      ]
+    },
+    {
+      "stage": "kis_risk_context",
+      "line": 634,
+      "agent_source": "tools/agents/kis_risk_context_agent.py",
+      "required_inputs": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/kis_quote_reference_latest.json"
+      ],
+      "outputs": [
+        "/tmp/kis_risk_context_latest.json"
+      ],
+      "writes": [
+        "/tmp/kis_risk_context_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "kis_recommendation_enrichment",
+        "kis_recommendation_enrichment_post_committee"
+      ]
+    },
+    {
+      "stage": "opendart_disclosures",
+      "line": 635,
+      "agent_source": "tools/agents/opendart_disclosure_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/opendart_disclosures_latest.json"
+      ],
+      "writes": [
+        "/tmp/opendart_disclosures_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "sec_edgar_disclosures",
+      "line": 637,
+      "agent_source": "tools/agents/sec_edgar_disclosure_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/sec_edgar_disclosures_latest.json"
+      ],
+      "writes": [
+        "/tmp/sec_edgar_disclosures_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "disclosure_impact",
+      "line": 638,
+      "agent_source": "tools/agents/disclosure_impact_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/disclosure_impact_latest.json"
+      ],
+      "writes": [
+        "/tmp/disclosure_impact_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "recommendation_agent_after_disclosure",
+        "org_evaluator"
+      ]
+    },
+    {
+      "stage": "universe_curator",
+      "line": 639,
+      "agent_source": "tools/agents/universe_curator.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/universe_curator_latest.json"
+      ],
+      "writes": [
+        "/tmp/universe_curator_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "recommendation_funnel"
+      ]
+    },
+    {
+      "stage": "opendart_financials",
+      "line": 641,
+      "agent_source": "tools/agents/opendart_financial_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/opendart_financials_latest.json"
+      ],
+      "writes": [
+        "/tmp/opendart_financials_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "data_quality",
+      "line": 642,
+      "agent_source": "tools/agents/data_quality_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/data_quality_latest.json"
+      ],
+      "writes": [
+        "/tmp/data_quality_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": true,
+      "consumers": [
+        "recommendation_funnel",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "strategy_generator",
+      "line": 682,
+      "agent_source": null,
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/strategy_candidates_latest.json"
+      ],
+      "writes": [
+        "/tmp/strategy_candidates_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_registry",
+        "internal_signal_board"
+      ]
+    },
+    {
+      "stage": "capacity_planner",
+      "line": 683,
+      "agent_source": "tools/agents/validation_capacity_planner.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/validation_capacity_planner_latest.json"
+      ],
+      "writes": [
+        "/tmp/validation_capacity_planner_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "simulation_validation_worker",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "simulation_validation_worker",
+      "line": 693,
+      "agent_source": "tools/agents/simulation_validation_worker.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/common_universe_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/strategy_success_optimizer_latest.json",
+        "/tmp/validation_capacity_planner_latest.json"
+      ],
+      "outputs": [
+        "/tmp/simulation_validation_latest.json"
+      ],
+      "writes": [
+        "/tmp/simulation_validation_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "discovery_validation",
+      "line": 697,
+      "agent_source": "tools/agents/discovery_validation_worker.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/discovery_validation_latest.json"
+      ],
+      "writes": [
+        "/tmp/discovery_validation_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "strategy_novelty_pruner",
+      "line": 699,
+      "agent_source": "tools/agents/strategy_novelty_pruner.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/strategy_novelty_pruner_latest.json"
+      ],
+      "writes": [
+        "/tmp/strategy_novelty_pruner_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "internal_signal_board"
+      ]
+    },
+    {
+      "stage": "strategy_lifecycle",
+      "line": 700,
+      "agent_source": "tools/agents/strategy_lifecycle_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/strategy_lifecycle_latest.json"
+      ],
+      "writes": [
+        "/tmp/strategy_lifecycle_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": true,
+      "consumers": [
+        "fund_eligible_strategy_pool",
+        "multiple_testing_guard",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "active_strategy_balancer",
+      "line": 701,
+      "agent_source": "tools/agents/active_strategy_balancer_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/active_strategy_balancer_latest.json"
+      ],
+      "writes": [
+        "/tmp/active_strategy_balancer_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "internal_signal_board",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "strategy_tail_risk_filter",
+      "line": 702,
+      "agent_source": "tools/agents/strategy_tail_risk_filter_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/strategy_tail_risk_filter_latest.json"
+      ],
+      "writes": [
+        "/tmp/strategy_tail_risk_filter_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "strategy_success_optimizer",
+      "line": 703,
+      "agent_source": "tools/agents/strategy_success_optimizer_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/strategy_success_optimizer_latest.json"
+      ],
+      "writes": [
+        "/tmp/strategy_success_optimizer_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "simulation_validation_worker",
+        "org_improvement_guardian",
+        "org_architecture_review",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "market_context",
+      "line": 714,
+      "agent_source": "tools/agents/market_context_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/market_context_latest.json"
+      ],
+      "writes": [
+        "/tmp/market_context_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "strategy_context_router",
+        "fund_recommendation_consensus",
+        "recommendation_market_context",
+        "market_regime_gate",
+        "internal_signal_board",
+        "kr_multi_evidence_signal_scout",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "market_shock_mover_scout",
+      "line": 715,
+      "agent_source": "tools/agents/market_shock_mover_scout_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/market_shock_mover_scout_latest.json"
+      ],
+      "writes": [
+        "/tmp/market_shock_mover_scout_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "research_hypothesis"
+      ]
+    },
+    {
+      "stage": "supply_close_strength_scout",
+      "line": 716,
+      "agent_source": "tools/agents/supply_close_strength_scout_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/supply_close_strength_scout_latest.json"
+      ],
+      "writes": [
+        "/tmp/supply_close_strength_scout_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "kr_multi_evidence_signal_scout"
+      ]
+    },
+    {
+      "stage": "theme_spillover_backtest",
+      "line": 717,
+      "agent_source": "tools/agents/theme_spillover_backtest_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/theme_spillover_backtest_latest.json"
+      ],
+      "writes": [
+        "/tmp/theme_spillover_backtest_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "market_issue_scout",
+      "line": 718,
+      "agent_source": "tools/agents/market_issue_scout_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/market_issue_scout_latest.json"
+      ],
+      "writes": [
+        "/tmp/market_issue_scout_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "market_issue_narrative",
+        "event_thesis",
+        "next_trade_issue_context",
+        "market_regime_gate",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "market_news_issue_scout",
+      "line": 719,
+      "agent_source": "tools/agents/market_news_issue_scout_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/market_news_issue_scout_latest.json"
+      ],
+      "writes": [
+        "/tmp/market_news_issue_scout_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "market_issue_narrative",
+        "event_thesis",
+        "next_trade_issue_context",
+        "market_regime_gate",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "market_issue_narrative",
+      "line": 720,
+      "agent_source": "tools/agents/market_issue_narrative_agent.py",
+      "required_inputs": [
+        "/tmp/market_issue_scout_latest.json",
+        "/tmp/market_news_issue_scout_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/market_issue_narrative_latest.json",
+        "/tmp/market_issue_scout_latest.json"
+      ],
+      "writes": [
+        "/tmp/market_issue_narrative_latest.json",
+        "/tmp/market_issue_scout_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "event_thesis",
+        "next_trade_issue_context",
+        "market_regime_gate",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "prediction_market_signal",
+      "line": 721,
+      "agent_source": "tools/agents/prediction_market_signal_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/prediction_market_signal_latest.json"
+      ],
+      "writes": [
+        "/tmp/prediction_market_signal_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "event_thesis"
+      ]
+    },
+    {
+      "stage": "event_thesis",
+      "line": 722,
+      "agent_source": "tools/agents/event_thesis_agent.py",
+      "required_inputs": [
+        "/tmp/prediction_market_signal_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/market_issue_narrative_latest.json",
+        "/tmp/market_issue_scout_latest.json",
+        "/tmp/market_news_issue_scout_latest.json",
+        "/tmp/prediction_market_signal_latest.json"
+      ],
+      "outputs": [
+        "/tmp/event_thesis_latest.json"
+      ],
+      "writes": [
+        "/tmp/event_thesis_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "next_trade_issue_context"
+      ]
+    },
+    {
+      "stage": "next_trade_issue_context",
+      "line": 723,
+      "agent_source": "tools/agents/next_trade_issue_context_agent.py",
+      "required_inputs": [
+        "/tmp/event_thesis_latest.json",
+        "/tmp/market_issue_narrative_latest.json",
+        "/tmp/market_issue_scout_latest.json",
+        "/tmp/market_news_issue_scout_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/market_issue_scout_latest.json",
+        "/tmp/market_news_issue_scout_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "outputs": [
+        "/tmp/next_trade_issue_context_latest.json"
+      ],
+      "writes": [
+        "/tmp/next_trade_issue_context_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "recommendation_market_context"
+      ]
+    },
+    {
+      "stage": "market_context_director",
+      "line": 724,
+      "agent_source": "tools/agents/market_context_director_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/market_context_director_latest.json"
+      ],
+      "writes": [
+        "/tmp/market_context_director_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "short_horizon_profit_profile",
+      "line": 725,
+      "agent_source": "tools/agents/short_horizon_profit_profile_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/short_horizon_profit_profile_latest.json"
+      ],
+      "writes": [
+        "/tmp/short_horizon_profit_profile_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "volatility_harvest_retest",
+      "line": 726,
+      "agent_source": "tools/agents/volatility_harvest_retest_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/volatility_harvest_retest_latest.json"
+      ],
+      "writes": [
+        "/tmp/volatility_harvest_retest_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "strategy_context_router",
+      "line": 727,
+      "agent_source": "tools/agents/strategy_context_router_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/market_context_latest.json",
+        "/tmp/recommendation_audit_latest.json",
+        "/tmp/regime_segmentation_latest.json"
+      ],
+      "outputs": [
+        "/tmp/strategy_context_router_latest.json"
+      ],
+      "writes": [
+        "/tmp/strategy_context_router_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "recommendation_agent",
+        "recommendation_agent_after_disclosure"
+      ]
+    },
+    {
+      "stage": "common_universe",
+      "line": 731,
+      "agent_source": "tools/agents/common_universe_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/common_universe_latest.json"
+      ],
+      "writes": [
+        "/tmp/common_universe_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "simulation_validation_worker",
+        "fund_universe_provenance",
+        "recommendation_market_context",
+        "recommendation_agent",
+        "recommendation_agent_after_disclosure",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "krx_pit_universe_ingestion",
+      "line": 732,
+      "agent_source": "tools/agents/krx_pit_universe_ingestion_agent.py",
+      "required_inputs": [
+        "/tmp/paper_fund_price_replay_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/krx_pit_universe_ingestion_latest.json"
+      ],
+      "writes": [
+        "/tmp/krx_pit_universe_ingestion_latest.json"
+      ],
+      "lifecycle": "unknown",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_admission_replay"
+      ]
+    },
+    {
+      "stage": "fund_universe_provenance",
+      "line": 733,
+      "agent_source": "tools/agents/fund_universe_provenance_agent.py",
+      "required_inputs": [
+        "/tmp/common_universe_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/fund_universe_provenance_latest.json"
+      ],
+      "writes": [
+        "/tmp/fund_universe_provenance_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "paper_fund_price_replay",
+        "org_improvement_guardian"
+      ]
+    },
+    {
+      "stage": "data_steward",
+      "line": 734,
+      "agent_source": "tools/agents/data_steward_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "outputs": [
+        "/tmp/data_steward_latest.json"
+      ],
+      "writes": [
+        "/tmp/data_steward_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "research_org_orchestrator",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "paper_fund_simulator",
+      "line": 735,
+      "agent_source": "tools/agents/paper_fund_simulator_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "outputs": [
+        "/tmp/paper_fund_simulator_latest.json"
+      ],
+      "writes": [
+        "/tmp/paper_fund_simulator_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_admission_replay",
+        "fund_registry",
+        "fund_consensus",
+        "fund_recommendation_consensus"
+      ]
+    },
+    {
+      "stage": "paper_fund_historical_replay",
+      "line": 736,
+      "agent_source": "tools/agents/paper_fund_historical_replay_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/paper_fund_historical_replay_latest.json"
+      ],
+      "writes": [
+        "/tmp/paper_fund_historical_replay_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_admission_replay",
+        "fund_registry"
+      ]
+    },
+    {
+      "stage": "paper_fund_price_replay",
+      "line": 749,
+      "agent_source": null,
+      "required_inputs": [
+        "/tmp/fund_universe_provenance_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [],
+      "writes": [],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "paper_fund_price_replay_admission_backfill",
+      "line": 750,
+      "agent_source": null,
+      "required_inputs": [
+        "/tmp/paper_fund_price_replay_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [],
+      "writes": [],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "fund_admission_replay",
+      "line": 757,
+      "agent_source": "tools/agents/fund_admission_replay_agent.py",
+      "required_inputs": [
+        "/tmp/paper_fund_historical_replay_latest.json",
+        "/tmp/paper_fund_price_replay_latest.json",
+        "/tmp/paper_fund_simulator_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/krx_pit_universe_ingestion_latest.json"
+      ],
+      "outputs": [
+        "/tmp/fund_admission_replay_latest.json"
+      ],
+      "writes": [
+        "/tmp/fund_admission_replay_latest.json",
+        "static/fund_admission_replay_latest.json",
+        "state/latest/fund_admission_replay_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_registry",
+        "org_improvement_guardian"
+      ]
+    },
+    {
+      "stage": "fund_registry",
+      "line": 758,
+      "agent_source": "tools/agents/fund_registry_agent.py",
+      "required_inputs": [
+        "/tmp/fund_admission_replay_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/fund_admission_replay_latest.json",
+        "/tmp/paper_fund_historical_replay_latest.json",
+        "/tmp/paper_fund_price_replay_latest.json",
+        "/tmp/paper_fund_simulator_latest.json",
+        "/tmp/strategy_candidates_latest.json"
+      ],
+      "outputs": [
+        "/tmp/fund_registry_latest.json"
+      ],
+      "writes": [
+        "/tmp/fund_registry_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_performance_evaluator",
+        "fund_recommendation_consensus",
+        "fund_specialist_consensus",
+        "org_evaluator",
+        "org_improvement_guardian",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "fund_performance_evaluator",
+      "line": 759,
+      "agent_source": "tools/agents/fund_performance_evaluator_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/fund_registry_latest.json",
+        "/tmp/fund_trade_history_latest.json",
+        "/tmp/paper_fund_price_replay_latest.json"
+      ],
+      "outputs": [
+        "/tmp/fund_performance_evaluator_latest.json"
+      ],
+      "writes": [
+        "/tmp/fund_performance_evaluator_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_eligible_strategy_pool",
+        "fund_risk_guardian",
+        "fund_health_regime",
+        "fund_consensus",
+        "fund_recommendation_consensus",
+        "fund_specialist_consensus",
+        "committee_fund_universe",
+        "org_evaluator",
+        "org_improvement_guardian",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "fund_eligible_strategy_pool",
+      "line": 760,
+      "agent_source": "tools/agents/fund_eligible_strategy_pool_agent.py",
+      "required_inputs": [
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/strategy_lifecycle_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/fund_performance_evaluator_latest.json"
+      ],
+      "outputs": [
+        "/tmp/fund_eligible_strategy_pool_latest.json"
+      ],
+      "writes": [
+        "/tmp/fund_eligible_strategy_pool_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_recommendation_consensus"
+      ]
+    },
+    {
+      "stage": "fund_risk_guardian",
+      "line": 761,
+      "agent_source": "tools/agents/fund_risk_guardian_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_trade_history_latest.json"
+      ],
+      "outputs": [
+        "/tmp/fund_risk_guardian_latest.json"
+      ],
+      "writes": [
+        "/tmp/fund_risk_guardian_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_consensus",
+        "fund_recommendation_consensus",
+        "org_evaluator",
+        "org_improvement_guardian",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "fund_health_regime",
+      "line": 762,
+      "agent_source": "tools/agents/fund_health_regime_agent.py",
+      "required_inputs": [
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_recommendation_consensus_latest.json",
+        "/tmp/investor_flow_seed_latest.json",
+        "/tmp/recommendation_market_context_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_recommendation_consensus_latest.json",
+        "/tmp/investor_flow_seed_latest.json",
+        "/tmp/recommendation_market_context_latest.json"
+      ],
+      "outputs": [
+        "/tmp/fund_health_regime_latest.json"
+      ],
+      "writes": [
+        "/tmp/fund_health_regime_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_consensus",
+        "fund_recommendation_consensus"
+      ]
+    },
+    {
+      "stage": "fund_consensus",
+      "line": 763,
+      "agent_source": "tools/agents/fund_consensus_agent.py",
+      "required_inputs": [
+        "/tmp/fund_health_regime_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/fund_health_regime_latest.json",
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_risk_guardian_latest.json",
+        "/tmp/paper_fund_price_replay_latest.json",
+        "/tmp/paper_fund_simulator_latest.json"
+      ],
+      "outputs": [
+        "/tmp/fund_consensus_latest.json"
+      ],
+      "writes": [
+        "/tmp/fund_consensus_latest.json",
+        "state/latest/fund_consensus_latest.json",
+        "static/fund_consensus_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "recommendation_agent",
+        "recommendation_agent_after_disclosure",
+        "current_recommendation_validation",
+        "kr_multi_evidence_signal_scout",
+        "org_evaluator",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "fund_recommendation_consensus",
+      "line": 764,
+      "agent_source": "tools/agents/fund_recommendation_consensus_agent.py",
+      "required_inputs": [
+        "/tmp/fund_eligible_strategy_pool_latest.json",
+        "/tmp/fund_health_regime_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/fund_eligible_strategy_pool_latest.json",
+        "/tmp/fund_health_regime_latest.json",
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_registry_latest.json",
+        "/tmp/fund_risk_guardian_latest.json",
+        "/tmp/market_context_latest.json",
+        "/tmp/paper_fund_price_replay_latest.json",
+        "/tmp/paper_fund_simulator_latest.json",
+        "/tmp/recommendation_market_context_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/strategy_context_outcome_ledger_latest.json",
+        "fund_recommendation_consensus_latest"
+      ],
+      "outputs": [
+        "/tmp/fund_recommendation_consensus_latest.json"
+      ],
+      "writes": [
+        "/tmp/fund_recommendation_consensus_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "kis_sellside_opinion",
+        "fund_health_regime",
+        "fund_specialist_consensus",
+        "committee_fund_universe",
+        "recommendation_market_context",
+        "alpha_fast_lane",
+        "recommendation_desk_lead",
+        "org_improvement_guardian"
+      ]
+    },
+    {
+      "stage": "fund_specialist_consensus",
+      "line": 765,
+      "agent_source": "tools/agents/fund_specialist_consensus_agent.py",
+      "required_inputs": [
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_recommendation_consensus_latest.json",
+        "/tmp/fund_registry_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_recommendation_consensus_latest.json",
+        "/tmp/fund_registry_latest.json"
+      ],
+      "outputs": [
+        "/tmp/fund_specialist_consensus_latest.json"
+      ],
+      "writes": [
+        "/tmp/fund_specialist_consensus_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "committee_fund_universe",
+      "line": 766,
+      "agent_source": "tools/agents/committee_fund_universe_agent.py",
+      "required_inputs": [
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_recommendation_consensus_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_recommendation_consensus_latest.json"
+      ],
+      "outputs": [
+        "/tmp/committee_fund_universe_latest.json"
+      ],
+      "writes": [
+        "/tmp/committee_fund_universe_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "recommendation_agent"
+      ]
+    },
+    {
+      "stage": "fund_director",
+      "line": 767,
+      "agent_source": "tools/agents/fund_director_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/fund_director_latest.json"
+      ],
+      "writes": [
+        "/tmp/fund_director_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "research_org_orchestrator",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "recommendation_market_context",
+      "line": 768,
+      "agent_source": "tools/agents/recommendation_market_context_agent.py",
+      "required_inputs": [
+        "/tmp/common_universe_latest.json",
+        "/tmp/market_context_latest.json",
+        "/tmp/next_trade_issue_context_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/common_universe_latest.json",
+        "/tmp/fund_recommendation_consensus_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "outputs": [
+        "/tmp/recommendation_market_context_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendation_market_context_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_health_regime",
+        "fund_recommendation_consensus",
+        "recommendation_agent",
+        "recommendation_agent_after_disclosure",
+        "kr_multi_evidence_signal_scout"
+      ]
+    },
+    {
+      "stage": "recommendation_agent",
+      "line": 769,
+      "agent_source": "tools/agents/recommendation_agent.py",
+      "required_inputs": [
+        "/tmp/committee_fund_universe_latest.json",
+        "/tmp/common_universe_latest.json",
+        "/tmp/fund_consensus_latest.json",
+        "/tmp/recommendation_market_context_latest.json",
+        "/tmp/strategy_context_router_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/kr_recommendation_audit_repair_latest.json",
+        "/tmp/recommendation_audit_latest.json",
+        "kr_recommendation_audit_repair_latest",
+        "recommendation_audit_latest"
+      ],
+      "outputs": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendations_latest.json",
+        "static/recommendations_latest.json",
+        "/tmp/recommendations_status_latest.json",
+        "static/recommendations_status_latest.json",
+        "/tmp/momentum_scout_latest.json",
+        "static/momentum_scout_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": true,
+      "consumers": [
+        "kis_quote_reference",
+        "kis_flow_context",
+        "kis_sellside_opinion",
+        "kis_risk_context",
+        "simulation_validation_worker",
+        "next_trade_issue_context",
+        "data_steward",
+        "paper_fund_simulator",
+        "fund_recommendation_consensus",
+        "recommendation_market_context",
+        "disclosure_impact_recommendations",
+        "kis_recommendation_enrichment",
+        "recommendation_critic",
+        "portfolio_risk_manager",
+        "market_regime_gate",
+        "investment_committee",
+        "kis_recommendation_enrichment_post_committee",
+        "internal_signal_board",
+        "alpha_fast_lane",
+        "current_recommendation_validation",
+        "recommendation_outcome_tracker",
+        "recommendation_funnel",
+        "selective_admission_gate",
+        "recommendation_horizon_router",
+        "extreme_direction_score",
+        "profit_improvement_monitor",
+        "org_evaluator",
+        "research_hypothesis",
+        "research_experiment_ledger",
+        "org_improvement_guardian",
+        "research_org_orchestrator",
+        "org_architecture_review",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "disclosure_impact_recommendations",
+      "line": 770,
+      "agent_source": "tools/agents/disclosure_impact_agent.py",
+      "required_inputs": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/disclosure_impact_latest.json"
+      ],
+      "writes": [
+        "/tmp/disclosure_impact_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "recommendation_agent_after_disclosure",
+        "org_evaluator"
+      ]
+    },
+    {
+      "stage": "recommendation_agent_after_disclosure",
+      "line": 771,
+      "agent_source": "tools/agents/recommendation_agent.py",
+      "required_inputs": [
+        "/tmp/common_universe_latest.json",
+        "/tmp/disclosure_impact_latest.json",
+        "/tmp/fund_consensus_latest.json",
+        "/tmp/recommendation_market_context_latest.json",
+        "/tmp/strategy_context_router_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/kr_recommendation_audit_repair_latest.json",
+        "/tmp/recommendation_audit_latest.json",
+        "kr_recommendation_audit_repair_latest",
+        "recommendation_audit_latest"
+      ],
+      "outputs": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendations_latest.json",
+        "static/recommendations_latest.json",
+        "/tmp/recommendations_status_latest.json",
+        "static/recommendations_status_latest.json",
+        "/tmp/momentum_scout_latest.json",
+        "static/momentum_scout_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": true,
+      "consumers": [
+        "kis_quote_reference",
+        "kis_flow_context",
+        "kis_sellside_opinion",
+        "kis_risk_context",
+        "simulation_validation_worker",
+        "next_trade_issue_context",
+        "data_steward",
+        "paper_fund_simulator",
+        "fund_recommendation_consensus",
+        "recommendation_market_context",
+        "disclosure_impact_recommendations",
+        "kis_recommendation_enrichment",
+        "recommendation_critic",
+        "portfolio_risk_manager",
+        "market_regime_gate",
+        "investment_committee",
+        "kis_recommendation_enrichment_post_committee",
+        "internal_signal_board",
+        "alpha_fast_lane",
+        "current_recommendation_validation",
+        "recommendation_outcome_tracker",
+        "recommendation_funnel",
+        "selective_admission_gate",
+        "recommendation_horizon_router",
+        "extreme_direction_score",
+        "profit_improvement_monitor",
+        "org_evaluator",
+        "research_hypothesis",
+        "research_experiment_ledger",
+        "org_improvement_guardian",
+        "research_org_orchestrator",
+        "org_architecture_review",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "kis_recommendation_enrichment",
+      "line": 772,
+      "agent_source": "tools/agents/kis_recommendation_enrichment_agent.py",
+      "required_inputs": [
+        "/tmp/kis_flow_context_latest.json",
+        "/tmp/kis_quote_reference_latest.json",
+        "/tmp/kis_risk_context_latest.json",
+        "/tmp/kis_sellside_opinion_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/kis_recommendation_enrichment_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "writes": [
+        "/tmp/kis_recommendation_enrichment_latest.json",
+        "/tmp/recommendations_latest.json",
+        "static/recommendations_latest.json",
+        "/tmp/recommendations_status_latest.json",
+        "static/recommendations_status_latest.json",
+        "/tmp/kis_quote_reference_latest.json",
+        "/tmp/kis_flow_context_latest.json",
+        "/tmp/kis_sellside_opinion_latest.json",
+        "/tmp/kis_risk_context_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "kis_quote_reference",
+        "kis_flow_context",
+        "kis_sellside_opinion",
+        "kis_risk_context",
+        "simulation_validation_worker",
+        "next_trade_issue_context",
+        "data_steward",
+        "paper_fund_simulator",
+        "fund_recommendation_consensus",
+        "recommendation_market_context",
+        "disclosure_impact_recommendations",
+        "recommendation_critic",
+        "portfolio_risk_manager",
+        "market_regime_gate",
+        "investment_committee",
+        "kis_recommendation_enrichment_post_committee",
+        "internal_signal_board",
+        "alpha_fast_lane",
+        "current_recommendation_validation",
+        "recommendation_outcome_tracker",
+        "recommendation_funnel",
+        "selective_admission_gate",
+        "recommendation_horizon_router",
+        "extreme_direction_score",
+        "profit_improvement_monitor",
+        "org_evaluator",
+        "research_hypothesis",
+        "research_experiment_ledger",
+        "org_improvement_guardian",
+        "research_org_orchestrator",
+        "org_architecture_review",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "recommendation_critic",
+      "line": 773,
+      "agent_source": "tools/agents/recommendation_critic_agent.py",
+      "required_inputs": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "outputs": [
+        "/tmp/recommendation_critic_latest.json",
+        "/tmp/recommendation_opinions_critic_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendation_critic_latest.json",
+        "/tmp/recommendation_opinions_critic_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": true,
+      "consumers": [
+        "investment_committee",
+        "recommendation_funnel",
+        "org_evaluator"
+      ]
+    },
+    {
+      "stage": "portfolio_risk_manager",
+      "line": 774,
+      "agent_source": "tools/agents/portfolio_risk_manager_agent.py",
+      "required_inputs": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "outputs": [
+        "/tmp/portfolio_risk_latest.json",
+        "/tmp/recommendation_opinions_portfolio_latest.json"
+      ],
+      "writes": [
+        "/tmp/portfolio_risk_latest.json",
+        "/tmp/recommendation_opinions_portfolio_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": true,
+      "consumers": [
+        "investment_committee"
+      ]
+    },
+    {
+      "stage": "market_regime_gate",
+      "line": 775,
+      "agent_source": "tools/agents/market_regime_gate_agent.py",
+      "required_inputs": [
+        "/tmp/market_context_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/market_issue_scout_latest.json",
+        "/tmp/market_news_issue_scout_latest.json",
+        "/tmp/recommendation_audit_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "outputs": [
+        "/tmp/market_regime_gate_latest.json",
+        "/tmp/recommendation_opinions_regime_latest.json"
+      ],
+      "writes": [
+        "/tmp/market_regime_gate_latest.json",
+        "/tmp/recommendation_opinions_regime_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": true,
+      "consumers": [
+        "investment_committee",
+        "recommendation_desk_lead",
+        "org_evaluator",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "investment_committee",
+      "line": 776,
+      "agent_source": "tools/agents/investment_committee_agent.py",
+      "required_inputs": [
+        "/tmp/recommendation_opinions_critic_latest.json",
+        "/tmp/recommendation_opinions_portfolio_latest.json",
+        "/tmp/recommendation_opinions_regime_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/recommendation_audit_latest.json"
+      ],
+      "outputs": [
+        "/tmp/recommendations_latest.json",
+        "/tmp/investment_committee_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendations_latest.json",
+        "/tmp/investment_committee_latest.json",
+        "/tmp/investment_committee_history.json",
+        "/tmp/investment_committee_weights.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": true,
+      "consumers": [
+        "kis_quote_reference",
+        "kis_flow_context",
+        "kis_sellside_opinion",
+        "kis_risk_context",
+        "simulation_validation_worker",
+        "next_trade_issue_context",
+        "data_steward",
+        "paper_fund_simulator",
+        "fund_recommendation_consensus",
+        "recommendation_market_context",
+        "disclosure_impact_recommendations",
+        "kis_recommendation_enrichment",
+        "recommendation_critic",
+        "portfolio_risk_manager",
+        "market_regime_gate",
+        "kis_recommendation_enrichment_post_committee",
+        "internal_signal_board",
+        "alpha_fast_lane",
+        "current_recommendation_validation",
+        "recommendation_outcome_tracker",
+        "recommendation_funnel",
+        "selective_admission_gate",
+        "recommendation_horizon_router",
+        "extreme_direction_score",
+        "profit_improvement_monitor",
+        "org_evaluator",
+        "research_hypothesis",
+        "research_experiment_ledger",
+        "org_improvement_guardian",
+        "research_org_orchestrator",
+        "org_architecture_review",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "kis_recommendation_enrichment_post_committee",
+      "line": 777,
+      "agent_source": "tools/agents/kis_recommendation_enrichment_agent.py",
+      "required_inputs": [
+        "/tmp/investment_committee_latest.json",
+        "/tmp/kis_flow_context_latest.json",
+        "/tmp/kis_quote_reference_latest.json",
+        "/tmp/kis_risk_context_latest.json",
+        "/tmp/kis_sellside_opinion_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/kis_recommendation_enrichment_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "writes": [
+        "/tmp/kis_recommendation_enrichment_latest.json",
+        "/tmp/recommendations_latest.json",
+        "static/recommendations_latest.json",
+        "/tmp/recommendations_status_latest.json",
+        "static/recommendations_status_latest.json",
+        "/tmp/kis_quote_reference_latest.json",
+        "/tmp/kis_flow_context_latest.json",
+        "/tmp/kis_sellside_opinion_latest.json",
+        "/tmp/kis_risk_context_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "kis_quote_reference",
+        "kis_flow_context",
+        "kis_sellside_opinion",
+        "kis_risk_context",
+        "simulation_validation_worker",
+        "next_trade_issue_context",
+        "data_steward",
+        "paper_fund_simulator",
+        "fund_recommendation_consensus",
+        "recommendation_market_context",
+        "disclosure_impact_recommendations",
+        "kis_recommendation_enrichment",
+        "recommendation_critic",
+        "portfolio_risk_manager",
+        "market_regime_gate",
+        "investment_committee",
+        "internal_signal_board",
+        "alpha_fast_lane",
+        "current_recommendation_validation",
+        "recommendation_outcome_tracker",
+        "recommendation_funnel",
+        "selective_admission_gate",
+        "recommendation_horizon_router",
+        "extreme_direction_score",
+        "profit_improvement_monitor",
+        "org_evaluator",
+        "research_hypothesis",
+        "research_experiment_ledger",
+        "org_improvement_guardian",
+        "research_org_orchestrator",
+        "org_architecture_review",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "oversold_recovery",
+      "line": 778,
+      "agent_source": "tools/agents/oversold_recovery_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/oversold_recovery_latest.json"
+      ],
+      "writes": [
+        "/tmp/oversold_recovery_latest.json"
+      ],
+      "lifecycle": "default_off",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "shadow_recommendations",
+      "line": 779,
+      "agent_source": "tools/agents/shadow_recommendation_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/shadow_recommendations_latest.json"
+      ],
+      "writes": [
+        "/tmp/shadow_recommendations_latest.json"
+      ],
+      "lifecycle": "default_off",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "internal_signal_board",
+      "line": 780,
+      "agent_source": "tools/agents/internal_signal_board_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/active_strategy_balancer_latest.json",
+        "/tmp/market_context_latest.json",
+        "/tmp/recommendation_audit_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/strategy_candidates_latest.json",
+        "/tmp/strategy_novelty_pruner_latest.json"
+      ],
+      "outputs": [
+        "/tmp/internal_signal_board_latest.json"
+      ],
+      "writes": [
+        "/tmp/internal_signal_board_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "paper_trader_integrity",
+      "line": 781,
+      "agent_source": "tools/agents/paper_trader_integrity_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/paper_trader_integrity_latest.json"
+      ],
+      "writes": [
+        "/tmp/paper_trader_integrity_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "org_evaluator",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "alpha_fast_lane",
+      "line": 782,
+      "agent_source": "tools/agents/alpha_fast_lane_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/fund_recommendation_consensus_latest.json",
+        "/tmp/market_mover_seed_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "outputs": [
+        "/tmp/alpha_fast_lane_latest.json"
+      ],
+      "writes": [
+        "/tmp/alpha_fast_lane_latest.json"
+      ],
+      "lifecycle": "default_off",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "current_recommendation_validation",
+      "line": 826,
+      "agent_source": null,
+      "required_inputs": [
+        "/tmp/fund_consensus_latest.json",
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/current_recommendation_validation_latest.json"
+      ],
+      "writes": [
+        "/tmp/current_recommendation_validation_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "org_evaluator",
+        "org_improvement_guardian",
+        "org_architecture_review"
+      ]
+    },
+    {
+      "stage": "committee_performance_ledger",
+      "line": 827,
+      "agent_source": "tools/agents/committee_performance_ledger_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/committee_performance_ledger_latest.json"
+      ],
+      "writes": [
+        "/tmp/committee_performance_ledger_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "agent_ablation_evaluator"
+      ]
+    },
+    {
+      "stage": "agent_ablation_evaluator",
+      "line": 828,
+      "agent_source": "tools/agents/agent_ablation_evaluator_agent.py",
+      "required_inputs": [
+        "/tmp/committee_performance_ledger_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/agent_ablation_evaluation_latest.json"
+      ],
+      "writes": [
+        "/tmp/agent_ablation_evaluation_latest.json",
+        "state/latest/agent_ablation_evaluation_latest.json",
+        "static/agent_ablation_evaluation_latest.json",
+        "state/measurement/agent_ablation_observations.jsonl"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "profit_improvement_monitor"
+      ]
+    },
+    {
+      "stage": "recommendation_outcome_tracker",
+      "line": 829,
+      "agent_source": "tools/agents/recommendation_outcome_tracker_agent.py",
+      "required_inputs": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/recommendation_outcomes_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendation_outcomes_latest.json",
+        "/tmp/aftermarket_calibration_policy_latest.json",
+        "state/latest/aftermarket_calibration_policy_latest.json",
+        "static/aftermarket_calibration_policy_latest.json",
+        "/tmp/recommendation_aftermarket_review_latest.json",
+        "static/recommendation_aftermarket_review_latest.json",
+        "/tmp/recommendation_aftermarket_review_last_ready.json",
+        "state/latest/recommendation_aftermarket_review_last_ready.json",
+        "static/recommendation_aftermarket_review_last_ready.json",
+        "static/recommendation_daily_outcomes.json",
+        "static/recommendation_evaluation_outcomes.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "recommendation_score_calibrator",
+        "recommendation_horizon_router",
+        "multiple_testing_guard",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "strategy_context_outcome_ledger",
+      "line": 830,
+      "agent_source": "tools/agents/strategy_context_outcome_ledger_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/strategy_context_outcome_ledger_latest.json"
+      ],
+      "writes": [
+        "/tmp/strategy_context_outcome_ledger_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "fund_recommendation_consensus",
+        "selective_admission_gate",
+        "org_evaluator"
+      ]
+    },
+    {
+      "stage": "recommendation_funnel",
+      "line": 831,
+      "agent_source": "tools/agents/recommendation_funnel_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/daily_price_refresh_latest.json",
+        "/tmp/data_quality_latest.json",
+        "/tmp/investment_committee_latest.json",
+        "/tmp/recommendation_critic_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/universe_curator_latest.json",
+        "/tmp/universe_discovery_latest.json",
+        "/tmp/universe_scout_latest.json"
+      ],
+      "outputs": [
+        "/tmp/recommendation_funnel_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendation_funnel_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "org_evaluator",
+        "org_architecture_review",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "recommendation_calibration",
+      "line": 832,
+      "agent_source": "tools/agents/recommendation_calibration_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/recommendation_calibration_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendation_calibration_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "research_org_orchestrator",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "recommendation_score_calibrator",
+      "line": 833,
+      "agent_source": "tools/agents/recommendation_score_calibrator_agent.py",
+      "required_inputs": [
+        "/tmp/recommendation_outcomes_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/recommendation_score_calibrator_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendation_score_calibrator_latest.json",
+        "state/latest/recommendation_score_calibrator_latest.json",
+        "static/recommendation_score_calibrator_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "selective_admission_gate",
+        "profit_improvement_monitor"
+      ]
+    },
+    {
+      "stage": "selective_admission_gate",
+      "line": 834,
+      "agent_source": "tools/agents/selective_admission_gate_agent.py",
+      "required_inputs": [
+        "/tmp/recommendation_score_calibrator_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/strategy_context_outcome_ledger_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/selective_admission_gate_latest.json"
+      ],
+      "writes": [
+        "/tmp/selective_admission_gate_latest.json",
+        "state/latest/selective_admission_gate_latest.json",
+        "static/selective_admission_gate_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "recommendation_horizon_router",
+        "profit_improvement_monitor"
+      ]
+    },
+    {
+      "stage": "recommendation_horizon_router",
+      "line": 835,
+      "agent_source": "tools/agents/recommendation_horizon_router_agent.py",
+      "required_inputs": [
+        "/tmp/recommendation_outcomes_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/selective_admission_gate_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/recommendations_latest.json",
+        "/tmp/selective_admission_gate_latest.json"
+      ],
+      "outputs": [
+        "/tmp/recommendation_horizon_router_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendation_horizon_router_latest.json",
+        "state/latest/recommendation_horizon_router_latest.json",
+        "static/recommendation_horizon_router_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "profit_improvement_monitor"
+      ]
+    },
+    {
+      "stage": "extreme_direction_score",
+      "line": 836,
+      "agent_source": "tools/agents/extreme_direction_score_agent.py",
+      "required_inputs": [
+        "/tmp/recommendations_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/extreme_direction_score_latest.json"
+      ],
+      "writes": [
+        "/tmp/extreme_direction_score_latest.json",
+        "state/latest/extreme_direction_score_latest.json",
+        "static/extreme_direction_score_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "supply_weight_evaluator",
+      "line": 837,
+      "agent_source": "tools/agents/supply_weight_evaluator_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/supply_weight_evaluator_latest.json"
+      ],
+      "writes": [
+        "/tmp/supply_weight_evaluator_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "investor_flow_outcome_evaluator",
+      "line": 838,
+      "agent_source": "tools/agents/investor_flow_outcome_evaluator_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/investor_flow_outcome_evaluator_latest.json"
+      ],
+      "writes": [
+        "/tmp/investor_flow_outcome_evaluator_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "target_return_adjustment_evaluator",
+      "line": 839,
+      "agent_source": "tools/agents/target_return_adjustment_evaluator_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/target_return_adjustment_evaluator_latest.json"
+      ],
+      "writes": [
+        "/tmp/target_return_adjustment_evaluator_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "org_evaluator"
+      ]
+    },
+    {
+      "stage": "recommendation_desk_lead",
+      "line": 840,
+      "agent_source": "tools/agents/recommendation_desk_lead_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/fund_recommendation_consensus_latest.json",
+        "/tmp/market_regime_gate_latest.json"
+      ],
+      "outputs": [
+        "/tmp/recommendation_desk_lead_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendation_desk_lead_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "research_org_orchestrator",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "recommendation_audit",
+      "line": 842,
+      "agent_source": "tools/agents/recommendation_auditor.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/recommendation_audit_latest.json"
+      ],
+      "writes": [
+        "/tmp/recommendation_audit_latest.json",
+        "/tmp/recommendation_audit_full_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "strategy_context_router",
+        "recommendation_agent",
+        "recommendation_agent_after_disclosure",
+        "market_regime_gate",
+        "investment_committee",
+        "internal_signal_board",
+        "kr_recommendation_audit_repair",
+        "outcome_attribution",
+        "experiment_escalation",
+        "us_route_eligibility",
+        "research_hypothesis",
+        "experiment_spec_compiler",
+        "org_improvement_guardian",
+        "org_architecture_review",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "kr_recommendation_audit_repair",
+      "line": 843,
+      "agent_source": "tools/agents/kr_recommendation_audit_repair_agent.py",
+      "required_inputs": [
+        "/tmp/recommendation_audit_full_latest.json",
+        "/tmp/recommendation_audit_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/kr_recommendation_audit_repair_latest.json"
+      ],
+      "writes": [
+        "/tmp/kr_recommendation_audit_repair_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "recommendation_agent",
+        "recommendation_agent_after_disclosure",
+        "org_improvement_guardian"
+      ]
+    },
+    {
+      "stage": "outcome_attribution",
+      "line": 844,
+      "agent_source": "tools/agents/outcome_attribution_agent.py",
+      "required_inputs": [
+        "/tmp/recommendation_audit_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/recommendation_audit_latest.json"
+      ],
+      "writes": [
+        "/tmp/outcome_attribution_latest.json",
+        "/tmp/recommendation_audit_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "strategy_context_router",
+        "recommendation_agent",
+        "recommendation_agent_after_disclosure",
+        "market_regime_gate",
+        "investment_committee",
+        "internal_signal_board",
+        "kr_recommendation_audit_repair",
+        "experiment_escalation",
+        "us_route_eligibility",
+        "research_hypothesis",
+        "experiment_spec_compiler",
+        "org_improvement_guardian",
+        "org_architecture_review",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "exit_policy_optimizer",
+      "line": 845,
+      "agent_source": "tools/agents/exit_policy_optimizer_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/exit_policy_optimizer_latest.json"
+      ],
+      "writes": [
+        "/tmp/exit_policy_optimizer_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "research_hypothesis"
+      ]
+    },
+    {
+      "stage": "market_route_audit",
+      "line": 846,
+      "agent_source": "tools/agents/market_route_audit_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/market_route_audit_latest.json"
+      ],
+      "writes": [
+        "/tmp/market_route_audit_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "us_route_eligibility",
+        "experiment_spec_compiler"
+      ]
+    },
+    {
+      "stage": "kr_entry_signal_scout",
+      "line": 847,
+      "agent_source": "tools/agents/kr_entry_signal_scout_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/kr_entry_signal_scout_latest.json"
+      ],
+      "writes": [
+        "/tmp/kr_entry_signal_scout_latest.json"
+      ],
+      "lifecycle": "default_off",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "kr_multi_evidence_signal_scout",
+      "line": 848,
+      "agent_source": "tools/agents/kr_multi_evidence_signal_scout_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/fund_consensus_latest.json",
+        "/tmp/investor_flow_seed_latest.json",
+        "/tmp/market_context_latest.json",
+        "/tmp/recommendation_market_context_latest.json",
+        "/tmp/supply_close_strength_scout_latest.json"
+      ],
+      "outputs": [
+        "/tmp/kr_multi_evidence_signal_scout_latest.json"
+      ],
+      "writes": [
+        "/tmp/kr_multi_evidence_signal_scout_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "audit_tail_quarantine_scout",
+      "line": 849,
+      "agent_source": "tools/agents/audit_tail_quarantine_scout_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/audit_tail_quarantine_scout_latest.json"
+      ],
+      "writes": [
+        "/tmp/audit_tail_quarantine_scout_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "experiment_spec_compiler",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "positive_cohort_scout",
+      "line": 850,
+      "agent_source": "tools/agents/positive_cohort_scout_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/positive_cohort_scout_latest.json"
+      ],
+      "writes": [
+        "/tmp/positive_cohort_scout_latest.json"
+      ],
+      "lifecycle": "default_off",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "experiment_spec_compiler",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "experiment_escalation",
+      "line": 851,
+      "agent_source": "tools/agents/experiment_escalation_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/recommendation_audit_latest.json"
+      ],
+      "outputs": [
+        "/tmp/experiment_escalation_latest.json"
+      ],
+      "writes": [
+        "/tmp/experiment_escalation_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "experiment_spec_compiler",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "us_route_eligibility",
+      "line": 853,
+      "agent_source": "tools/agents/us_route_eligibility_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/market_route_audit_latest.json",
+        "/tmp/market_route_retest_latest.json",
+        "/tmp/recommendation_audit_full_latest.json",
+        "/tmp/recommendation_audit_latest.json"
+      ],
+      "outputs": [
+        "/tmp/us_route_eligibility_latest.json"
+      ],
+      "writes": [
+        "/tmp/us_route_eligibility_latest.json"
+      ],
+      "lifecycle": "default_off",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "multiple_testing_guard",
+      "line": 855,
+      "agent_source": "tools/agents/multiple_testing_guard_agent.py",
+      "required_inputs": [
+        "/tmp/recommendation_outcomes_latest.json",
+        "/tmp/strategy_lifecycle_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/multiple_testing_guard_latest.json"
+      ],
+      "writes": [
+        "/tmp/multiple_testing_guard_latest.json",
+        "state/latest/multiple_testing_guard_latest.json",
+        "static/multiple_testing_guard_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "profit_improvement_monitor",
+        "strategy_director"
+      ]
+    },
+    {
+      "stage": "profit_improvement_monitor",
+      "line": 856,
+      "agent_source": "tools/agents/profit_improvement_monitor_agent.py",
+      "required_inputs": [
+        "/tmp/agent_ablation_evaluation_latest.json",
+        "/tmp/multiple_testing_guard_latest.json",
+        "/tmp/recommendation_horizon_router_latest.json",
+        "/tmp/recommendation_score_calibrator_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/selective_admission_gate_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/profit_improvement_monitor_latest.json"
+      ],
+      "writes": [
+        "/tmp/profit_improvement_monitor_latest.json",
+        "state/latest/profit_improvement_monitor_latest.json",
+        "static/profit_improvement_monitor_latest.json",
+        "state/measurement/profit_improvement_shadow_decisions.jsonl"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "research_hypothesis",
+        "experiment_spec_compiler"
+      ]
+    },
+    {
+      "stage": "strategy_director",
+      "line": 867,
+      "agent_source": "tools/agents/strategy_director_agent.py",
+      "required_inputs": [
+        "/tmp/multiple_testing_guard_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/strategy_director_latest.json"
+      ],
+      "writes": [
+        "/tmp/strategy_director_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "experiment_spec_compiler",
+        "research_org_orchestrator",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "org_evaluator",
+      "line": 868,
+      "agent_source": "tools/agents/org_evaluator_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/current_recommendation_validation_latest.json",
+        "/tmp/disclosure_impact_latest.json",
+        "/tmp/fund_consensus_latest.json",
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_registry_latest.json",
+        "/tmp/fund_risk_guardian_latest.json",
+        "/tmp/investment_committee_latest.json",
+        "/tmp/market_regime_gate_latest.json",
+        "/tmp/paper_fund_price_replay_latest.json",
+        "/tmp/paper_trader_integrity_latest.json",
+        "/tmp/recommendation_aftermarket_review_latest.json",
+        "/tmp/recommendation_critic_latest.json",
+        "/tmp/recommendation_funnel_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/research_evidence_judge_latest.json",
+        "/tmp/research_experiment_ledger_latest.json",
+        "/tmp/research_experiment_plan_latest.json",
+        "/tmp/research_experiment_results_latest.json",
+        "/tmp/research_hypotheses_latest.json",
+        "/tmp/research_pipeline_latest.json",
+        "/tmp/stock_research_org_latest.json",
+        "/tmp/strategy_context_outcome_ledger_latest.json",
+        "/tmp/target_return_adjustment_evaluator_latest.json"
+      ],
+      "outputs": [
+        "/tmp/research_org_evaluation_latest.json"
+      ],
+      "writes": [
+        "/tmp/research_org_evaluation_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "org_improvement_guardian",
+        "research_org_orchestrator",
+        "suborg_summary",
+        "executive_director"
+      ]
+    },
+    {
+      "stage": "research_hypothesis",
+      "line": 869,
+      "agent_source": "tools/agents/research_hypothesis_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/exit_policy_optimizer_latest.json",
+        "/tmp/market_mover_seed_latest.json",
+        "/tmp/market_shock_mover_scout_latest.json",
+        "/tmp/profit_improvement_monitor_latest.json",
+        "/tmp/recommendation_audit_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/research_org_orchestrator_latest.json"
+      ],
+      "outputs": [
+        "/tmp/research_hypotheses_latest.json"
+      ],
+      "writes": [
+        "/tmp/research_hypotheses_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "org_evaluator",
+        "research_experiment_ledger",
+        "research_org_orchestrator"
+      ]
+    },
+    {
+      "stage": "experiment_spec_compiler",
+      "line": 870,
+      "agent_source": "tools/agents/experiment_spec_compiler_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/audit_tail_quarantine_scout_latest.json",
+        "/tmp/experiment_escalation_latest.json",
+        "/tmp/market_route_audit_latest.json",
+        "/tmp/positive_cohort_scout_latest.json",
+        "/tmp/profit_improvement_monitor_latest.json",
+        "/tmp/recommendation_audit_latest.json",
+        "/tmp/research_queue_latest.json",
+        "/tmp/strategy_director_latest.json"
+      ],
+      "outputs": [
+        "/tmp/research_experiment_specs_latest.json"
+      ],
+      "writes": [
+        "/tmp/research_experiment_specs_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "experiment_planner",
+      "line": 871,
+      "agent_source": "tools/agents/experiment_planner_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/research_experiment_plan_latest.json"
+      ],
+      "writes": [
+        "/tmp/research_experiment_plan_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "org_evaluator",
+        "experiment_runner",
+        "research_experiment_ledger",
+        "org_improvement_guardian",
+        "research_org_orchestrator",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "experiment_runner",
+      "line": 872,
+      "agent_source": "tools/agents/experiment_runner_agent.py",
+      "required_inputs": [
+        "/tmp/research_experiment_plan_latest.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/research_experiment_results_latest.json"
+      ],
+      "writes": [
+        "/tmp/research_experiment_results_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "org_evaluator",
+        "evidence_judge",
+        "research_experiment_ledger",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "evidence_judge",
+      "line": 873,
+      "agent_source": "tools/agents/evidence_judge_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/research_experiment_results_latest.json"
+      ],
+      "outputs": [
+        "/tmp/research_evidence_judge_latest.json"
+      ],
+      "writes": [
+        "/tmp/research_evidence_judge_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "org_evaluator",
+        "research_experiment_ledger",
+        "org_improvement_guardian",
+        "research_org_orchestrator"
+      ]
+    },
+    {
+      "stage": "research_experiment_ledger",
+      "line": 874,
+      "agent_source": "tools/agents/research_experiment_ledger_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/recommendations_latest.json",
+        "/tmp/research_evidence_judge_latest.json",
+        "/tmp/research_experiment_plan_latest.json",
+        "/tmp/research_experiment_results_latest.json",
+        "/tmp/research_hypotheses_latest.json"
+      ],
+      "outputs": [
+        "/tmp/research_experiment_ledger_latest.json"
+      ],
+      "writes": [
+        "/tmp/research_experiment_ledger_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "org_evaluator",
+        "org_improvement_guardian",
+        "research_org_orchestrator"
+      ]
+    },
+    {
+      "stage": "org_improvement_guardian",
+      "line": 875,
+      "agent_source": "tools/agents/org_improvement_guardian_agent.py",
+      "required_inputs": [
+        "/tmp/research_evidence_judge_latest.json",
+        "/tmp/research_experiment_ledger_latest.json",
+        "/tmp/research_org_evaluation_latest.json"
+      ],
+      "literal_reads": [
+        "/tmp/current_recommendation_validation_latest.json",
+        "/tmp/fund_admission_replay_latest.json",
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_recommendation_consensus_latest.json",
+        "/tmp/fund_registry_latest.json",
+        "/tmp/fund_risk_guardian_latest.json",
+        "/tmp/fund_universe_provenance_latest.json",
+        "/tmp/investment_committee_latest.json",
+        "/tmp/kr_recommendation_audit_repair_latest.json",
+        "/tmp/paper_fund_price_replay_latest.json",
+        "/tmp/recommendation_audit_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/research_evidence_judge_latest.json",
+        "/tmp/research_experiment_plan_latest.json",
+        "/tmp/research_org_evaluation_latest.json",
+        "/tmp/research_pipeline_latest.json",
+        "/tmp/stop_timeout_quarantine_retest_latest.json",
+        "/tmp/strategy_success_optimizer_latest.json"
+      ],
+      "outputs": [
+        "/tmp/org_improvement_guardian_latest.json",
+        "/tmp/org_improvement_ledger_latest.json"
+      ],
+      "writes": [
+        "/tmp/org_improvement_guardian_latest.json",
+        "/tmp/org_improvement_ledger_latest.json",
+        "/tmp/org_improvement_action_queue_latest.json",
+        "/tmp/org_improvement_guardian_patch_proposals.json",
+        "/tmp/org_improvement_guardian_history.json",
+        "state/improvement/org_improvement_ledger.json",
+        "state/latest/org_improvement_ledger_latest.json",
+        "static/org_improvement_ledger_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "improvement_executor",
+        "research_org_orchestrator",
+        "org_architecture_review",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "improvement_executor",
+      "line": 876,
+      "agent_source": "tools/agents/improvement_executor_agent.py",
+      "required_inputs": [
+        "/tmp/org_improvement_ledger_latest.json",
+        "state/improvement/org_improvement_ledger.json",
+        "state/improvement/receipts/*.json"
+      ],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/improvement_executor_latest.json"
+      ],
+      "writes": [
+        "/tmp/improvement_executor_latest.json",
+        "state/latest/improvement_executor_latest.json",
+        "static/improvement_executor_latest.json",
+        "/tmp/org_improvement_ledger_latest.json",
+        "state/latest/org_improvement_ledger_latest.json",
+        "static/org_improvement_ledger_latest.json",
+        "state/improvement/org_improvement_ledger.json",
+        "state/improvement/executor_events.jsonl"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    },
+    {
+      "stage": "research_org_orchestrator",
+      "line": 877,
+      "agent_source": "tools/agents/research_org_orchestrator.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/data_steward_latest.json",
+        "/tmp/fund_director_latest.json",
+        "/tmp/governance_director_latest.json",
+        "/tmp/org_improvement_ledger_latest.json",
+        "/tmp/recommendation_calibration_latest.json",
+        "/tmp/recommendation_desk_lead_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/research_evidence_judge_latest.json",
+        "/tmp/research_experiment_ledger_latest.json",
+        "/tmp/research_experiment_plan_latest.json",
+        "/tmp/research_hypotheses_latest.json",
+        "/tmp/research_org_evaluation_latest.json",
+        "/tmp/strategy_director_latest.json"
+      ],
+      "outputs": [
+        "/tmp/research_org_orchestrator_latest.json"
+      ],
+      "writes": [
+        "/tmp/research_org_orchestrator_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "research_hypothesis",
+        "org_architecture_review"
+      ]
+    },
+    {
+      "stage": "org_architecture_review",
+      "line": 878,
+      "agent_source": "tools/agents/org_architecture_review_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/current_recommendation_validation_latest.json",
+        "/tmp/org_improvement_guardian_latest.json",
+        "/tmp/recommendation_aftermarket_review_latest.json",
+        "/tmp/recommendation_audit_latest.json",
+        "/tmp/recommendation_funnel_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/research_org_orchestrator_latest.json",
+        "/tmp/research_pipeline_latest.json",
+        "/tmp/strategy_success_optimizer_latest.json"
+      ],
+      "outputs": [
+        "/tmp/org_architecture_review_latest.json"
+      ],
+      "writes": [
+        "/tmp/org_architecture_review_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "suborg_summary",
+        "executive_director"
+      ]
+    },
+    {
+      "stage": "governance_director",
+      "line": 879,
+      "agent_source": "tools/agents/governance_director_agent.py",
+      "required_inputs": [],
+      "literal_reads": [],
+      "outputs": [
+        "/tmp/governance_director_latest.json"
+      ],
+      "writes": [
+        "/tmp/governance_director_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "research_org_orchestrator",
+        "suborg_summary"
+      ]
+    },
+    {
+      "stage": "suborg_summary",
+      "line": 880,
+      "agent_source": "tools/agents/suborg_summary_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/active_strategy_balancer_latest.json",
+        "/tmp/audit_tail_quarantine_scout_latest.json",
+        "/tmp/common_universe_latest.json",
+        "/tmp/daily_price_refresh_latest.json",
+        "/tmp/data_quality_latest.json",
+        "/tmp/data_steward_latest.json",
+        "/tmp/experiment_escalation_latest.json",
+        "/tmp/fund_consensus_latest.json",
+        "/tmp/fund_director_latest.json",
+        "/tmp/fund_org_summary_latest.json",
+        "/tmp/fund_performance_evaluator_latest.json",
+        "/tmp/fund_registry_latest.json",
+        "/tmp/fund_risk_guardian_latest.json",
+        "/tmp/governance_director_latest.json",
+        "/tmp/investment_committee_latest.json",
+        "/tmp/market_context_director_latest.json",
+        "/tmp/market_context_latest.json",
+        "/tmp/market_issue_scout_latest.json",
+        "/tmp/market_news_issue_scout_latest.json",
+        "/tmp/market_regime_gate_latest.json",
+        "/tmp/opendart_disclosures_latest.json",
+        "/tmp/org_architecture_review_latest.json",
+        "/tmp/org_improvement_guardian_latest.json",
+        "/tmp/paper_trader_integrity_latest.json",
+        "/tmp/positive_cohort_scout_latest.json",
+        "/tmp/recommendation_aftermarket_review_latest.json",
+        "/tmp/recommendation_audit_latest.json",
+        "/tmp/recommendation_calibration_latest.json",
+        "/tmp/recommendation_desk_lead_latest.json",
+        "/tmp/recommendation_funnel_latest.json",
+        "/tmp/recommendation_outcomes_latest.json",
+        "/tmp/recommendations_latest.json",
+        "/tmp/research_experiment_plan_latest.json",
+        "/tmp/research_experiment_results_latest.json",
+        "/tmp/research_org_evaluation_latest.json",
+        "/tmp/sec_edgar_disclosures_latest.json",
+        "/tmp/strategy_director_latest.json",
+        "/tmp/strategy_lifecycle_latest.json",
+        "/tmp/strategy_success_optimizer_latest.json",
+        "/tmp/validation_capacity_planner_latest.json"
+      ],
+      "outputs": [
+        "/tmp/research_org_suborg_summary_latest.json",
+        "/tmp/research_queue_latest.json"
+      ],
+      "writes": [
+        "/tmp/data_suborg_summary_latest.json",
+        "/tmp/strategy_suborg_summary_latest.json",
+        "/tmp/market_suborg_summary_latest.json",
+        "/tmp/fund_suborg_summary_latest.json",
+        "/tmp/recommendation_suborg_summary_latest.json",
+        "/tmp/governance_suborg_summary_latest.json",
+        "/tmp/research_org_suborg_summary_latest.json",
+        "/tmp/research_queue_latest.json",
+        "static/data_suborg_summary_latest.json",
+        "static/strategy_suborg_summary_latest.json",
+        "static/market_suborg_summary_latest.json",
+        "static/fund_suborg_summary_latest.json",
+        "static/recommendation_suborg_summary_latest.json",
+        "static/governance_suborg_summary_latest.json",
+        "static/research_org_suborg_summary_latest.json",
+        "static/research_queue_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": [
+        "experiment_spec_compiler",
+        "executive_director"
+      ]
+    },
+    {
+      "stage": "executive_director",
+      "line": 881,
+      "agent_source": "tools/agents/executive_director_agent.py",
+      "required_inputs": [],
+      "literal_reads": [
+        "/tmp/org_architecture_review_latest.json",
+        "/tmp/research_org_evaluation_latest.json",
+        "/tmp/research_queue_latest.json"
+      ],
+      "outputs": [
+        "/tmp/executive_director_latest.json"
+      ],
+      "writes": [
+        "/tmp/executive_director_latest.json"
+      ],
+      "lifecycle": "active",
+      "recommendation_or_required_gate": false,
+      "consumers": []
+    }
+  ]
+}

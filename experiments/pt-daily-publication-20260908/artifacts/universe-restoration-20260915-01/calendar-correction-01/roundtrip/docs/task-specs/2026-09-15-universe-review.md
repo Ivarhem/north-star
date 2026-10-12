@@ -1,0 +1,2 @@
+# CR013 review-01 작업 계약
+GOAL_BRIEF.md / UNIVERSE_RESTORATION_REVIEW_TASK_SPEC.md의 UR01~04가 범위다. 영숫자6자·risk Y/N/unknown·sticky 실패후 실제미시도 순환·동적공식명칭/기존별칭을 구현하고 관련검사한다. 기존140/운영126 기준과 초기로그를 보존한다. 실제원문 oracle2604/56과 모든플래그분포, 합성alpha→게시/readonly, 위험제외,1GET실패후나머지미시도/복구,신규KR/US/수동별칭 쌍방향연결/위조거절/이름한도 및renderer가 수용이다. operator의4GET는관측표본이며 Native 외부호출이 아니다. 실제시세/credentials/서비스/예약/Chrome/계좌/주문은실행하지않는다. 정책version/hash 동시전환·역패치와 metadata보존 인계 후 같은 Native Goal만complete한다.

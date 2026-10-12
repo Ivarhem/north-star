@@ -1,0 +1,19 @@
+{
+  "at": "2026-09-09T11:38:58.103677+00:00",
+  "completed": "P1-A",
+  "source_hashes": {
+    "terminal/paper_risk.py": "ba2b5699a56335e26b51d1890d9b96886bd1bfed8dd1f6e5ede8b4185f4559a9",
+    "terminal/paper_execution.py": "b56f35503636729c25dc6275aed260accd19771b38622af8a147cb0f53823120",
+    "terminal/paper_order_store.py": "611a4217ff546d08b46fa9abb85c15766931ade9f9b4f127ef2d5c8524f7e04e",
+    "terminal/paper_portfolio.py": "c0326695ceab5a7d6c4bebaa0b96606bc13b258af6000b45305e6c265cad9fe2",
+    "terminal/paper_simulation.py": "ef0bcb1b794b5e376276c9b7a6e2dea5aa2d9f63c5b887c738172a06c39fab44",
+    "terminal/service.py": "30332ecd5ff20c591621eae8eae5d85d45e34847b8a40914a6112980d4f0284d",
+    "terminal/publication.py": "f249b0175284592d847af74f3830943fed53cb24861df4dc112fa2b276ee5a11",
+    "terminal/cli.py": "a27fe278cc8542372403cf27110ab3524296333952389a681727a185928348da",
+    "tests_terminal/test_paper_simulation.py": "3c7c030abc0576d19deb24546b29371de06b9c3f147927bde4fe16e0f90703fd",
+    "tests_terminal/paper_simulation_fixture.py": "fb4397177558f1d0d603a345392d0067449cbb80add60e65387308e1cbb5302c"
+  },
+  "validation": "second-tests.log",
+  "cases": "S1/S2/S3/S4 relevant cases passed within17; accounting/recovery preliminary also passed",
+  "not_deployed": true
+}

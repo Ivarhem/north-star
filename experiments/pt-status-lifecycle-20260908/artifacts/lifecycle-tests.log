@@ -1,0 +1,36 @@
+test_empty_org_brief_is_unknown_and_decisions_unmodified (test_status_lifecycle.APITests.test_empty_org_brief_is_unknown_and_decisions_unmodified) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+test_full_compact_and_brief_share_same_version (test_status_lifecycle.APITests.test_full_compact_and_brief_share_same_version) ... ok
+test_http_auth_root_path_and_status_views_with_synthetic_inputs (test_status_lifecycle.APITests.test_http_auth_root_path_and_status_views_with_synthetic_inputs) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+ok
+test_legacy_shadow_summary_is_history_before_first_new_run (test_status_lifecycle.APITests.test_legacy_shadow_summary_is_history_before_first_new_run) ... ok
+test_recommendation_unknown_and_confirmed_zero_contract (test_status_lifecycle.APITests.test_recommendation_unknown_and_confirmed_zero_contract) ... ok
+test_active_and_manual_absence_block (test_status_lifecycle.LifecycleTests.test_active_and_manual_absence_block) ... ok
+test_active_safe_result_included (test_status_lifecycle.LifecycleTests.test_active_safe_result_included) ... ok
+test_config_error_and_malformed_artifacts_fail_closed (test_status_lifecycle.LifecycleTests.test_config_error_and_malformed_artifacts_fail_closed) ... ok
+test_disabled_old_results_preserved_not_current_counts (test_status_lifecycle.LifecycleTests.test_disabled_old_results_preserved_not_current_counts) ... ok
+test_every_explicit_unsafe_or_missing_guard_blocks_even_disabled (test_status_lifecycle.LifecycleTests.test_every_explicit_unsafe_or_missing_guard_blocks_even_disabled) ... ok
+test_inactive_absence_is_not_applicable (test_status_lifecycle.LifecycleTests.test_inactive_absence_is_not_applicable) ... ok
+test_failure_history_survives_next_success (test_status_lifecycle.StateTests.test_failure_history_survives_next_success) ... ok
+test_later_failure_never_borrows_previous_identity (test_status_lifecycle.StateTests.test_later_failure_never_borrows_previous_identity) ... ok
+test_older_full_report_cannot_replace_newer_valid_compact_result (test_status_lifecycle.StateTests.test_older_full_report_cannot_replace_newer_valid_compact_result) ... ok
+test_optional_failure_without_required_consumer_preserves_core (test_status_lifecycle.StateTests.test_optional_failure_without_required_consumer_preserves_core) ... ok
+test_optional_failures_and_required_consumer_are_visible (test_status_lifecycle.StateTests.test_optional_failures_and_required_consumer_are_visible) ... ok
+test_queue_requires_success_and_complete_inputs (test_status_lifecycle.StateTests.test_queue_requires_success_and_complete_inputs) ... ok
+test_registration_does_not_rewrite_analysis_or_version (test_status_lifecycle.StateTests.test_registration_does_not_rewrite_analysis_or_version) ... ok
+test_required_failure_missing_gate_and_unsafe_are_not_success (test_status_lifecycle.StateTests.test_required_failure_missing_gate_and_unsafe_are_not_success) ... ok
+test_required_output_missing_is_a_real_stage_failure (test_status_lifecycle.StateTests.test_required_output_missing_is_a_real_stage_failure) ... ok
+test_running_waiting_and_unknown_counts_are_independent (test_status_lifecycle.StateTests.test_running_waiting_and_unknown_counts_are_independent) ... ok
+test_unsafe_disabled_output_blocks_shared_safety (test_status_lifecycle.StateTests.test_unsafe_disabled_output_blocks_shared_safety) ... ok
+test_waiting_does_not_overwrite_running_or_last_good (test_status_lifecycle.StateTests.test_waiting_does_not_overwrite_running_or_last_good) ... ok
+test_wrapper_preserves_success_version_and_timeout_is_new_attempt (test_status_lifecycle.StateTests.test_wrapper_preserves_success_version_and_timeout_is_new_attempt) ... ok
+test_writer_audit_remains_enforced (test_status_lifecycle.StateTests.test_writer_audit_remains_enforced) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.468s
+
+OK

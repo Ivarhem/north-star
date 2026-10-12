@@ -1,0 +1,189 @@
+{
+  "recorded_at": "2026-09-09T07:09:06.971210+00:00",
+  "scope": "M5 F4 autonomy",
+  "status": "local_implementation_passed",
+  "python": {
+    "runtime": "3.14.7",
+    "initial_affected_passed": 64,
+    "initial_log": "affected-python.log",
+    "final_autonomy_passed": 21,
+    "final_log": "f4-final-03.log",
+    "strengthened_query_boundary_passed": 1,
+    "boundary_log": "query-boundary-final.log",
+    "distinct_current_contracts": 66,
+    "note": "Segmented validation with overlap, not 86 unique tests or one final66 run",
+    "cases": [
+      {
+        "name": "test_missing_delay_eod_positive_intraday_rejected_and_original_times",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_shipped_operator_examples_load_both_markets_with_mock_calendars",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_provider_1500_never_overrides_1530_or_grace",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_calendar_missing_tampered_future_and_identity_only_block_prices",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_stale_out_of_range_collection_contradiction_and_hash_forgery",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_automatic_first_wait_next_completion_and_reexecution",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_all_three_commit_interruptions_recover_in_next_cycle",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_missing_cost_zero_and_failed_latest_preserve_previous_result",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_cost_fixed_and_revision_holds_with_last_valid_result",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_no_manual_verified_flag_in_production",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_valid_current_recommendation_does_not_hide_revision_block_in_performance_summary",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_normal_zero_is_not_missing_data_or_waiting",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_first_observation_uses_bar_end_not_ingestion_order_and_keeps_history",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_future_unfinished_or_already_known_bars_never_mature_and_entry_collection_checked",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_calendar_self_rehashed_forgery_is_not_a_registered_receipt",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_actual_cli_automatically_produces_paper_without_observe_command",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_bounded_review_and_query_projection",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_calendar_supported_nontrading_end_date_is_not_last_session_expiry",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_alias_version_and_timezone_identity_fail_closed",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      },
+      {
+        "name": "test_basis_change_holds_previous_performance_and_same_bar_conflict_is_not_picked",
+        "status": "passed",
+        "evidence": "f4-final-03.log"
+      }
+    ]
+  },
+  "node": {
+    "runtime": "24.15.0",
+    "passed": 26,
+    "failed": 0,
+    "log": "node-fixed-candidate.log",
+    "base_fixture": "base-ui-final/fixture.json",
+    "automatic_fixture": "automatic-ui-final/autonomy.json",
+    "automatic_fixture_sha256": "3e390cd1eb0fdf1bdc64b1ce6a9be5d50454b772bd5e78b58f85271c220e8cc6",
+    "actual_renderer_html_count": 4
+  },
+  "browser": {
+    "worker_executed": false,
+    "syntax": "passed",
+    "operator_affected_cases": 9,
+    "reason": "Existing worker sandbox restriction; no retry/install/bypass",
+    "command": "OPERATOR.md"
+  },
+  "sdk": {
+    "worker_installed_or_executed": false,
+    "operator_reported_version": "4.13.2",
+    "worker_verification": "mock schedule only",
+    "operator_probe": "probe_calendar.py"
+  },
+  "release": {
+    "forward_60_match": true,
+    "rollback_exact51_match": true,
+    "bundle_60_match": true,
+    "prior51_unchanged": true,
+    "current_workspace_matches_fixed_candidate": true,
+    "protected_files_unchanged": {
+      "configs/terminal-jobs.json": "4260dcdbe6117a5e2cb1e769e9e4cfbbd0f46d2dac0182bf2d55f287356d7d1b",
+      "configs/terminal-policy.json": "5b283d588d3513f92bac326f75b5b4d98e284e0caed2022cf341aff95b10daee",
+      "terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+      "terminal/auth.py": "93a425018b916c5ebcc80e151f14aab4f6e1577cc0afb2f35a2fcd572a7454df",
+      "terminal/assets/tokens.css": "429d3499998e7aab62c26418b23554942a0e9ed4cd3eedc149b30eeb5baded5c",
+      "terminal/archive.py": "60236d66f1299cb8338d20b59ed764d38f27585a8d94886480bbd904b773cc8b",
+      "terminal/migration.py": "921638f1d09c6b99ca56a933482729e2a420700e1e02f886203d7d1bf0accaf8",
+      "terminal/publication.py": "40c04d773353ba150745fbe527d872016fd413b44da3a7e0ec05f7aaba515dd7",
+      "terminal/web.py": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058",
+      "start.sh": "b0c260c99eae18b3a27e8e52304555c8791ec54182b5caaa777217a96717e475"
+    }
+  },
+  "candidate_manifest_sha256": "e36aaab1df4c578cf4e0e4d8ff39b86c1f3032707fb468348834eb745a60efb5",
+  "source_bundle_sha256": "6b1b6315c6f9bf5eaaaba4540861e22a81443b80fb797deee2cd80e36d8ff2b7",
+  "resource_results": "resource-results.json",
+  "preserved_failure_logs": [
+    "initial-tests.log",
+    "affected-node.log",
+    "f4-final.log"
+  ],
+  "final_failures": 0,
+  "network_calls": 0,
+  "model_calls": 0,
+  "production_db_accessed": false,
+  "production_deployed": false,
+  "schedules_enabled": false,
+  "operational_limits": [
+    "Ubuntu Python3.12 affected-boundary QA",
+    "actual Chrome EOD/performance9 cases",
+    "exchange_calendars4.13.2 installed schedule probe",
+    "actual quote/news contracts and readonly archive connection",
+    "Caddy/auth/UI cutover by operator",
+    "limited real cycle and subsequent completed-bar performance",
+    "schedule activation by operator after integration",
+    "long-term resource/user demand/economic outcomes unverified"
+  ]
+}

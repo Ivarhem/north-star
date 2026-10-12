@@ -1,0 +1,6 @@
+patching file README.md
+patching file 'docs/PRD.md'
+patching file 'docs/paper-repeat.md'
+patching file 'terminal/paper_run_store.py'
+patching file 'terminal/paper_runner.py'
+patching file 'tests_terminal/test_paper_command_guard.py'

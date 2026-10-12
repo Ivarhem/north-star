@@ -1,0 +1,9 @@
+patching file README.md
+patching file 'docs/provider-throttle.md'
+patching file 'terminal/acquisition.py'
+patching file 'terminal/analysis_store.py'
+patching file 'terminal/assets/components.js'
+patching file 'terminal/assets/views.js'
+patching file 'terminal/auto_performance.py'
+patching file 'terminal/provider_throttle.py'
+patching file 'tests_terminal/test_provider_throttle.py'

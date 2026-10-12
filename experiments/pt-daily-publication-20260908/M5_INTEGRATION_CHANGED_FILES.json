@@ -1,0 +1,305 @@
+{
+  "created_at": "2026-09-09T06:34:39.326688+00:00",
+  "baseline_count": 43,
+  "candidate_count": 51,
+  "baseline_manifest_sha256": "a00f59b816acb52644a39e9c038da156c9ba67d459c1145b3f3d01a5ed23a644",
+  "candidate_manifest_sha256": "8a9fa1fe7e6e977282167fa58b6add261b8556bdf6cb5b7608e4369793ba22dd",
+  "source_bundle_sha256": "90e1648c9701c3f46cfd3468b556d0741eb779f81ef7939725a3f19efc9ae29d",
+  "application_files": [
+    {
+      "path": "README.md",
+      "operation": "modify",
+      "baseline_sha256": "c654d7d308f5a0a687a53c74233ac5437fd12ff943575c75ad86e16520556524",
+      "implemented_sha256": "9dd2a7e254dcad06039b2a03b3466caa94cb2dfac4c710a9b92693a603f3b7bf",
+      "bytes": 8745
+    },
+    {
+      "path": "configs/terminal-policy.json",
+      "operation": "modify",
+      "baseline_sha256": "c611208460c273749f5e59296cd251d2497d5c294402585353afa91abd69efb7",
+      "implemented_sha256": "5b283d588d3513f92bac326f75b5b4d98e284e0caed2022cf341aff95b10daee",
+      "bytes": 427
+    },
+    {
+      "path": "docs/m5-input-contracts.md",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "74cd903c6f82fec4e4fad18d92bf133edc628648a4b0f2a5075eb9849b38ca5b",
+      "bytes": 8281
+    },
+    {
+      "path": "docs/terminal-policy.md",
+      "operation": "modify",
+      "baseline_sha256": "190adf3c6639c8044709c7bfa28bd7ce5ea4bbc3451c7d99169c9800169d06fe",
+      "implemented_sha256": "97b9042e56c08a6d54181b7d6984fc9504b7ad16db3bcab2e80d027557c1ab6a",
+      "bytes": 1798
+    },
+    {
+      "path": "terminal/acquisition.py",
+      "operation": "modify",
+      "baseline_sha256": "8ca2def0c1fe08517555c6720a7b63d60d40f8d7dea873c7e1d053ef2a0b80fe",
+      "implemented_sha256": "bf18fe8b244e1fa8bdf9f5d12d9f8da19748e5dfd213a1c4e05374707278f779",
+      "bytes": 7052
+    },
+    {
+      "path": "terminal/analysis.py",
+      "operation": "modify",
+      "baseline_sha256": "225dc600b61d7e6f36a5fab8da814bb817141c1001d69505f9fa27a1e7b52cff",
+      "implemented_sha256": "1e35c91a32d759a9e963fcf1b60c5a578d7bf873af706f865f040884b91b7d40",
+      "bytes": 6227
+    },
+    {
+      "path": "terminal/archive.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "60236d66f1299cb8338d20b59ed764d38f27585a8d94886480bbd904b773cc8b",
+      "bytes": 6645
+    },
+    {
+      "path": "terminal/assets/app.js",
+      "operation": "modify",
+      "baseline_sha256": "2a5e9f35b5acd273318ee239f2834436fdfabc8a1d40886c4a67e9317e166f2a",
+      "implemented_sha256": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4",
+      "bytes": 2680
+    },
+    {
+      "path": "terminal/assets/components.js",
+      "operation": "modify",
+      "baseline_sha256": "06b5ec00de9d2671cc47b99b97c3ae94b23b3528e70780debe155c4d29968649",
+      "implemented_sha256": "21287a943feb0d1500677705627c49dd32c40682305915ed8912c8d11fad3140",
+      "bytes": 7795
+    },
+    {
+      "path": "terminal/assets/views.js",
+      "operation": "modify",
+      "baseline_sha256": "577047844a0bc8abcdad4badbebaa383f0530f6d041add761e5982906587572a",
+      "implemented_sha256": "6f7e06773ce985386ab37ee6b7f2e9bbf964b73f765cc449536e4170255313d6",
+      "bytes": 10770
+    },
+    {
+      "path": "terminal/cli.py",
+      "operation": "modify",
+      "baseline_sha256": "4ebfde696ed668a6d519cbd81fc928359ff03b667b99db046f4103f50fad6baa",
+      "implemented_sha256": "eaf447ee6c6806a5ca55e9c294f98b6e2fd3ad94049692732ff4688d9de05790",
+      "bytes": 5385
+    },
+    {
+      "path": "terminal/domain.py",
+      "operation": "modify",
+      "baseline_sha256": "4c090b9a5d8ddc0c6f1d63292b5cbb410249357bb407423bb7e2ceee64e2f3aa",
+      "implemented_sha256": "0a67cf4e309cc9e90773c4d7f8040d20433e5406d99570968c055ac3bb4c9b59",
+      "bytes": 2635
+    },
+    {
+      "path": "terminal/events.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "30b29819b53abd17700269ccd6318ed59ef335c055e720d03eabe5d2b842db64",
+      "bytes": 4139
+    },
+    {
+      "path": "terminal/ingestion.py",
+      "operation": "modify",
+      "baseline_sha256": "baa0f8eca76f999ab6aa05a083004464a8c910944575de6fe9ba20c003af11ab",
+      "implemented_sha256": "34ced396b9ef5bb97bd10e002ba17170bd5ed8d27fb9587c505eed0931138cf2",
+      "bytes": 2435
+    },
+    {
+      "path": "terminal/migration.py",
+      "operation": "modify",
+      "baseline_sha256": "c9942188493f326ee1586d0320f5a2194a8141b433971c7580e1473aac9aaf5a",
+      "implemented_sha256": "921638f1d09c6b99ca56a933482729e2a420700e1e02f886203d7d1bf0accaf8",
+      "bytes": 2127
+    },
+    {
+      "path": "terminal/policy.py",
+      "operation": "modify",
+      "baseline_sha256": "8fc0e578d68b4e77c9c8be1d4ab7b1f77317483adcdd057ebc05a9f79d6c7ac6",
+      "implemented_sha256": "6176b30d3da87afa9b0d5acfdb757f342c4a31a11c58595a7f39b15d057f8e90",
+      "bytes": 6019
+    },
+    {
+      "path": "terminal/prices.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "8b8176903de190b79adca55df60b2804f858a906ce5d4c3ada184be83301a8cd",
+      "bytes": 4394
+    },
+    {
+      "path": "terminal/producer.py",
+      "operation": "modify",
+      "baseline_sha256": "1e8fd1bee73bea8b290464674b3bd29bda82d2863083b2a8f7d53623ecc1f0c1",
+      "implemented_sha256": "82e9b69079dfea7fbbb6a4437906e18a76d1f033d3af3243da2a53eea0cf5cad",
+      "bytes": 6394
+    },
+    {
+      "path": "terminal/publication.py",
+      "operation": "modify",
+      "baseline_sha256": "ad8af5edaa36b247334e44a9d81bb14bff03ccd40ac7d43cd388fc937034ad46",
+      "implemented_sha256": "40c04d773353ba150745fbe527d872016fd413b44da3a7e0ec05f7aaba515dd7",
+      "bytes": 5723
+    },
+    {
+      "path": "terminal/qualification.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "b52f1b6f01beb6bb1adc403734bcd780c002a71c8c0466046c662aaf5eaf712c",
+      "bytes": 7603
+    },
+    {
+      "path": "terminal/web.py",
+      "operation": "modify",
+      "baseline_sha256": "b5428458858e45ae6244c741958087df93e76cbbc4c5b4303551fa19e9345a4a",
+      "implemented_sha256": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058",
+      "bytes": 5437
+    },
+    {
+      "path": "tests_terminal/browser.mjs",
+      "operation": "modify",
+      "baseline_sha256": "96e7a7a1199dbfa84f479f9fca6e2c73b2ec9c6f3c41e752fed7384c22de4d43",
+      "implemented_sha256": "0367ac0ae7cf84f523655791bd182740a5e3f4c702a43d7f994b44495dd05570",
+      "bytes": 11254
+    },
+    {
+      "path": "tests_terminal/build_fixture.py",
+      "operation": "modify",
+      "baseline_sha256": "a9885372427451036d13f0809735440f3034802caeffd3b4c10ed094f9d12af2",
+      "implemented_sha256": "dbe59dd9be89f78547af77bb58e83e27ffd84b432e6f6ffa296bf25074dee398",
+      "bytes": 5173
+    },
+    {
+      "path": "tests_terminal/fixtures.py",
+      "operation": "modify",
+      "baseline_sha256": "92505f9b5b1df6c1bd03bb29f3750c84b2f75d5a3839af677248c9216cea1248",
+      "implemented_sha256": "ac3ea4565f1dab1c8d0c7270726a570a72b0f7cbd3c7d98ee7e59177621dbf68",
+      "bytes": 3851
+    },
+    {
+      "path": "tests_terminal/test_archive.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "4910dc72c61b2694b0a1b3767487c7b6dedf63273f4319cc43f6d3d644da45e2",
+      "bytes": 5905
+    },
+    {
+      "path": "tests_terminal/test_boundaries.py",
+      "operation": "modify",
+      "baseline_sha256": "ad2c35b8230c643b65c4d8b0e07925e2a7dfe9c99567d52dbc3e18d4d1118b9b",
+      "implemented_sha256": "5b9b04c0a8e85eb847e4d7f64cedb2017687125e10a7ab56c6cb36af38907bbb",
+      "bytes": 7500
+    },
+    {
+      "path": "tests_terminal/test_events.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "d6893b649668d4d4ad45afffd66614f4ac0d4ea8e4ad103ba4c6dc49f720b0c5",
+      "bytes": 5039
+    },
+    {
+      "path": "tests_terminal/test_prices.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "2ebb6c3f02d7383f8ccc87ea02dfe9a8f079794a4cb3a1a22fc6c4114e49f2a3",
+      "bytes": 8730
+    },
+    {
+      "path": "tests_terminal/test_product.py",
+      "operation": "modify",
+      "baseline_sha256": "2f95443cdcc854fb57c6829c9ee4e4b3c9340ef7331734cf3279fc51a2cd46d3",
+      "implemented_sha256": "e712a80d2db0024bca501b4b1a3bc1f856264a544aa5c09066787d3a18b8d209",
+      "bytes": 9035
+    },
+    {
+      "path": "tests_terminal/test_publication.py",
+      "operation": "modify",
+      "baseline_sha256": "6b01db63e4367fc343026618e14160a2c0826656ded8e23dcca8906da1033d52",
+      "implemented_sha256": "0b87096b8a146be06c720b9468b4130c7b23eaafd278ec8f89d2fe4a8f0cf9a3",
+      "bytes": 9225
+    },
+    {
+      "path": "tests_terminal/test_ui.mjs",
+      "operation": "modify",
+      "baseline_sha256": "ef6233164fe390f5de24526c57eebbae712fcb13f81c0f9697e6ba73de34565e",
+      "implemented_sha256": "cb0934ca4c3b992d3531b9385e77d97c03ac5997925533696eba59299bc3ab86",
+      "bytes": 7479
+    }
+  ],
+  "whole_candidate_source_manifest": {
+    ".gitignore": "b688c3cdbc17b94e87c3934c6c9a6d5e061ad7017b40665d4c493a7978ed3492",
+    "AGENTS.md": "a85a1a72d7ecc6f0f2dbfe3232098461292c4778040ab91fe6f25cfe9eff623b",
+    "README.md": "9dd2a7e254dcad06039b2a03b3466caa94cb2dfac4c710a9b92693a603f3b7bf",
+    "configs/terminal-jobs.json": "4260dcdbe6117a5e2cb1e769e9e4cfbbd0f46d2dac0182bf2d55f287356d7d1b",
+    "configs/terminal-policy.json": "5b283d588d3513f92bac326f75b5b4d98e284e0caed2022cf341aff95b10daee",
+    "docs/m5-input-contracts.md": "74cd903c6f82fec4e4fad18d92bf133edc628648a4b0f2a5075eb9849b38ca5b",
+    "docs/terminal-policy.md": "97b9042e56c08a6d54181b7d6984fc9504b7ad16db3bcab2e80d027557c1ab6a",
+    "requirements.txt": "5a2f62d5705ebb00d2cd99ef2b25ff251e9bc16527d439ceef4f7eb51ec23ee2",
+    "start.sh": "b0c260c99eae18b3a27e8e52304555c8791ec54182b5caaa777217a96717e475",
+    "terminal/__init__.py": "710c614134c4163385a2d3049eda5d0a290fce02cf7a6b9812302928ce55510f",
+    "terminal/acquisition.py": "bf18fe8b244e1fa8bdf9f5d12d9f8da19748e5dfd213a1c4e05374707278f779",
+    "terminal/analysis.py": "1e35c91a32d759a9e963fcf1b60c5a578d7bf873af706f865f040884b91b7d40",
+    "terminal/analysis_store.py": "2e9bd8e1a3c069d8d22d3e9376742c473ecc7d0a4562f571b929c80d1215e3b2",
+    "terminal/archive.py": "60236d66f1299cb8338d20b59ed764d38f27585a8d94886480bbd904b773cc8b",
+    "terminal/assets/app.js": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4",
+    "terminal/assets/components.js": "21287a943feb0d1500677705627c49dd32c40682305915ed8912c8d11fad3140",
+    "terminal/assets/index.html": "6eac71ea184148e4f22ac2fc65fe8fc58bf48169aa87133aee3edb1d24e42d51",
+    "terminal/assets/package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+    "terminal/assets/tokens.css": "429d3499998e7aab62c26418b23554942a0e9ed4cd3eedc149b30eeb5baded5c",
+    "terminal/assets/views.js": "6f7e06773ce985386ab37ee6b7f2e9bbf964b73f765cc449536e4170255313d6",
+    "terminal/auth.py": "93a425018b916c5ebcc80e151f14aab4f6e1577cc0afb2f35a2fcd572a7454df",
+    "terminal/cli.py": "eaf447ee6c6806a5ca55e9c294f98b6e2fd3ad94049692732ff4688d9de05790",
+    "terminal/domain.py": "0a67cf4e309cc9e90773c4d7f8040d20433e5406d99570968c055ac3bb4c9b59",
+    "terminal/events.py": "30b29819b53abd17700269ccd6318ed59ef335c055e720d03eabe5d2b842db64",
+    "terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+    "terminal/ingestion.py": "34ced396b9ef5bb97bd10e002ba17170bd5ed8d27fb9587c505eed0931138cf2",
+    "terminal/migration.py": "921638f1d09c6b99ca56a933482729e2a420700e1e02f886203d7d1bf0accaf8",
+    "terminal/performance.py": "40603ba0293f1adebaba0612baf0228119962ae536bf60941e621757679cea9e",
+    "terminal/policy.py": "6176b30d3da87afa9b0d5acfdb757f342c4a31a11c58595a7f39b15d057f8e90",
+    "terminal/prices.py": "8b8176903de190b79adca55df60b2804f858a906ce5d4c3ada184be83301a8cd",
+    "terminal/producer.py": "82e9b69079dfea7fbbb6a4437906e18a76d1f033d3af3243da2a53eea0cf5cad",
+    "terminal/publication.py": "40c04d773353ba150745fbe527d872016fd413b44da3a7e0ec05f7aaba515dd7",
+    "terminal/qualification.py": "b52f1b6f01beb6bb1adc403734bcd780c002a71c8c0466046c662aaf5eaf712c",
+    "terminal/query.py": "4f2c1afe9462cdaac58fd404da83ccd51eb67ba56b3f9ad9a2321c24e57ac992",
+    "terminal/service.py": "157ddee2250fc738e73699a2ffeedaa43fb4b8396f23a2e7f31119c4f11ec68a",
+    "terminal/web.py": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058",
+    "tests_terminal/__init__.py": "6288707985cbbb6a692f6f12f597ff4ce9b0e30e1809f5a032e578ae0ff6673e",
+    "tests_terminal/benchmark.py": "abf37a3e0c9b20d794cbdbd25ef5c31bd644a46393953f2acdf985efff26e399",
+    "tests_terminal/browser.mjs": "0367ac0ae7cf84f523655791bd182740a5e3f4c702a43d7f994b44495dd05570",
+    "tests_terminal/build_fixture.py": "dbe59dd9be89f78547af77bb58e83e27ffd84b432e6f6ffa296bf25074dee398",
+    "tests_terminal/fixtures.py": "ac3ea4565f1dab1c8d0c7270726a570a72b0f7cbd3c7d98ee7e59177621dbf68",
+    "tests_terminal/support.py": "75be65a2c6a09404cbcdbc8ef25ec5fb47f39f5ad6369b057082fb01ba062092",
+    "tests_terminal/test_acquisition.py": "942a7c3b4d9d8386352cb562504f98ea651229149f9fe9fc27143f9310a93005",
+    "tests_terminal/test_archive.py": "4910dc72c61b2694b0a1b3767487c7b6dedf63273f4319cc43f6d3d644da45e2",
+    "tests_terminal/test_boundaries.py": "5b9b04c0a8e85eb847e4d7f64cedb2017687125e10a7ab56c6cb36af38907bbb",
+    "tests_terminal/test_events.py": "d6893b649668d4d4ad45afffd66614f4ac0d4ea8e4ad103ba4c6dc49f720b0c5",
+    "tests_terminal/test_execution.py": "e7f67fff3d6d28d5045db826d6b8cb4723c107d57e5c110bf22b6b1af81ee288",
+    "tests_terminal/test_prices.py": "2ebb6c3f02d7383f8ccc87ea02dfe9a8f079794a4cb3a1a22fc6c4114e49f2a3",
+    "tests_terminal/test_product.py": "e712a80d2db0024bca501b4b1a3bc1f856264a544aa5c09066787d3a18b8d209",
+    "tests_terminal/test_publication.py": "0b87096b8a146be06c720b9468b4130c7b23eaafd278ec8f89d2fe4a8f0cf9a3",
+    "tests_terminal/test_ui.mjs": "cb0934ca4c3b992d3531b9385e77d97c03ac5997925533696eba59299bc3ab86"
+  },
+  "unchanged_files": {
+    ".gitignore": "b688c3cdbc17b94e87c3934c6c9a6d5e061ad7017b40665d4c493a7978ed3492",
+    "AGENTS.md": "a85a1a72d7ecc6f0f2dbfe3232098461292c4778040ab91fe6f25cfe9eff623b",
+    "configs/terminal-jobs.json": "4260dcdbe6117a5e2cb1e769e9e4cfbbd0f46d2dac0182bf2d55f287356d7d1b",
+    "requirements.txt": "5a2f62d5705ebb00d2cd99ef2b25ff251e9bc16527d439ceef4f7eb51ec23ee2",
+    "start.sh": "b0c260c99eae18b3a27e8e52304555c8791ec54182b5caaa777217a96717e475",
+    "terminal/__init__.py": "710c614134c4163385a2d3049eda5d0a290fce02cf7a6b9812302928ce55510f",
+    "terminal/analysis_store.py": "2e9bd8e1a3c069d8d22d3e9376742c473ecc7d0a4562f571b929c80d1215e3b2",
+    "terminal/assets/index.html": "6eac71ea184148e4f22ac2fc65fe8fc58bf48169aa87133aee3edb1d24e42d51",
+    "terminal/assets/package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+    "terminal/assets/tokens.css": "429d3499998e7aab62c26418b23554942a0e9ed4cd3eedc149b30eeb5baded5c",
+    "terminal/auth.py": "93a425018b916c5ebcc80e151f14aab4f6e1577cc0afb2f35a2fcd572a7454df",
+    "terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+    "terminal/performance.py": "40603ba0293f1adebaba0612baf0228119962ae536bf60941e621757679cea9e",
+    "terminal/query.py": "4f2c1afe9462cdaac58fd404da83ccd51eb67ba56b3f9ad9a2321c24e57ac992",
+    "terminal/service.py": "157ddee2250fc738e73699a2ffeedaa43fb4b8396f23a2e7f31119c4f11ec68a",
+    "tests_terminal/__init__.py": "6288707985cbbb6a692f6f12f597ff4ce9b0e30e1809f5a032e578ae0ff6673e",
+    "tests_terminal/benchmark.py": "abf37a3e0c9b20d794cbdbd25ef5c31bd644a46393953f2acdf985efff26e399",
+    "tests_terminal/support.py": "75be65a2c6a09404cbcdbc8ef25ec5fb47f39f5ad6369b057082fb01ba062092",
+    "tests_terminal/test_acquisition.py": "942a7c3b4d9d8386352cb562504f98ea651229149f9fe9fc27143f9310a93005",
+    "tests_terminal/test_execution.py": "e7f67fff3d6d28d5045db826d6b8cb4723c107d57e5c110bf22b6b1af81ee288"
+  },
+  "prior43_and_M4_checkpoint_unchanged": true,
+  "production_deployed": false,
+  "schedules_enabled": false
+}

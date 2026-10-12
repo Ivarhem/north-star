@@ -1,0 +1,15 @@
+{
+  "synthetic_only": true,
+  "same_query_fixture": true,
+  "overview_cards": {
+    "before": 300,
+    "after": 3
+  },
+  "initial_browse_cards": {
+    "before": 300,
+    "after": 20
+  },
+  "all_records_retained": 300,
+  "policy_changed": false,
+  "browser_geometry_observed": false
+}

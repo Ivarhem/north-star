@@ -1,0 +1,6 @@
+{
+  "schema": "paper_trader.research_execution.v1",
+  "state": "paused",
+  "reason": "운영 배치 중지 상태에서 합의된 모듈 이관·통합 검증을 진행한다. 자동 재활성화하지 않는다.",
+  "operator_reference": "REFACTOR_MAINTENANCE_EVIDENCE:2026-09-09T03:23:38.848426+00:00"
+}

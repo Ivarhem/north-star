@@ -1,0 +1,13 @@
+✔ real projection wider than KR4 US8 displays counts, denominators and unchanged preview cap (68.4835ms)
+✔ scope failure and previous generation explicitly differ; zero remains zero (27.151291ms)
+✔ actual detailed sources preserve prices name dates, discovery nulls and contrary evidence (46.387084ms)
+✔ browse still applies scope/search and original detail return path (9.686416ms)
+✔ missing coverage is silent, unknown counts are not zero, provider errors do not leak (19.852542ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 539.26225

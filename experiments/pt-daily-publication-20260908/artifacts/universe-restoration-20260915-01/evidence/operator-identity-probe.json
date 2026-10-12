@@ -1,0 +1,124 @@
+{
+  "schema": "pt.universe_identity_probe.v1",
+  "started_at": "2026-09-15T08:20:55.241796+00:00",
+  "state": "completed",
+  "targets": [
+    [
+      "KR",
+      "KOSPI",
+      "0120G0"
+    ],
+    [
+      "US",
+      "NAS",
+      "COST"
+    ],
+    [
+      "US",
+      "NYS",
+      "KO"
+    ],
+    [
+      "US",
+      "AMS",
+      "BTG"
+    ]
+  ],
+  "quote_get_attempts": 4,
+  "token_post": 0,
+  "account_calls": 0,
+  "order_calls": 0,
+  "retries": 0,
+  "token_writes": 0,
+  "results": [
+    {
+      "market": "KR",
+      "exchange": "KOSPI",
+      "symbol": "0120G0",
+      "identity_key": "stck_shrn_iscd",
+      "identity": "0120G0",
+      "identity_match": true,
+      "rows": 100,
+      "unique_dates": 100,
+      "date_min": "2026-04-21",
+      "date_max": "2026-09-15",
+      "quote_route": "/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice",
+      "actual_request": {
+        "FID_COND_MRKT_DIV_CODE": "J",
+        "FID_INPUT_ISCD": "0120G0",
+        "FID_INPUT_DATE_1": "20260319",
+        "FID_INPUT_DATE_2": "20260915",
+        "FID_PERIOD_DIV_CODE": "D",
+        "FID_ORG_ADJ_PRC": "1"
+      }
+    },
+    {
+      "market": "US",
+      "exchange": "NAS",
+      "symbol": "COST",
+      "identity_key": "rsym",
+      "identity": "DNASCOST",
+      "identity_match": true,
+      "rows": 100,
+      "unique_dates": 100,
+      "date_min": "2026-04-23",
+      "date_max": "2026-09-15",
+      "quote_route": "/uapi/overseas-price/v1/quotations/dailyprice",
+      "actual_request": {
+        "AUTH": "",
+        "EXCD": "NAS",
+        "SYMB": "COST",
+        "GUBN": "0",
+        "BYMD": "20260915",
+        "MODP": "0"
+      }
+    },
+    {
+      "market": "US",
+      "exchange": "NYS",
+      "symbol": "KO",
+      "identity_key": "rsym",
+      "identity": "DNYSKO",
+      "identity_match": true,
+      "rows": 100,
+      "unique_dates": 100,
+      "date_min": "2026-04-23",
+      "date_max": "2026-09-15",
+      "quote_route": "/uapi/overseas-price/v1/quotations/dailyprice",
+      "actual_request": {
+        "AUTH": "",
+        "EXCD": "NYS",
+        "SYMB": "KO",
+        "GUBN": "0",
+        "BYMD": "20260915",
+        "MODP": "0"
+      }
+    },
+    {
+      "market": "US",
+      "exchange": "AMS",
+      "symbol": "BTG",
+      "identity_key": "rsym",
+      "identity": "DAMSBTG",
+      "identity_match": true,
+      "rows": 100,
+      "unique_dates": 100,
+      "date_min": "2026-04-23",
+      "date_max": "2026-09-15",
+      "quote_route": "/uapi/overseas-price/v1/quotations/dailyprice",
+      "actual_request": {
+        "AUTH": "",
+        "EXCD": "AMS",
+        "SYMB": "BTG",
+        "GUBN": "0",
+        "BYMD": "20260915",
+        "MODP": "0"
+      }
+    }
+  ],
+  "source_sha256": "9573f623ff0e73393126611a5719e6f116de0fc10de4034263b9b19b601b5251",
+  "credential_reader_sha256": "c6bef453a60d612837b5709ab3e4fa4398c4452d96b51766969a9800e4414716",
+  "no_response_bodies_saved": true,
+  "current_target": null,
+  "completed_at": "2026-09-15T08:20:58.335059+00:00"
+}

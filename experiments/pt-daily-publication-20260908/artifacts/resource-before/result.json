@@ -1,0 +1,89 @@
+{
+  "input_hash": "870db0d5bfed12f7d735487cb94f9914713f1332888d1321935b3c3af556a7f3",
+  "start_to_core_publish_ms": 120016.73745806329,
+  "total_run_ms": 120077.90662511252,
+  "engine_wall_ms": 77.90662511251867,
+  "core_engine_wall_ms": 16.737458063289523,
+  "stage_durations": [
+    {
+      "id": "synthetic_nonessential_research",
+      "duration_ms": 120000,
+      "clock": "fixture"
+    },
+    {
+      "id": "analysis",
+      "duration_ms": 16.731458017602563,
+      "clock": "monotonic"
+    },
+    {
+      "id": "reuse_check_1",
+      "duration_ms": 6.052958080545068,
+      "clock": "monotonic"
+    },
+    {
+      "id": "reuse_check_2",
+      "duration_ms": 5.296916933730245,
+      "clock": "monotonic"
+    },
+    {
+      "id": "reuse_check_3",
+      "duration_ms": 7.033166941255331,
+      "clock": "monotonic"
+    },
+    {
+      "id": "reuse_check_4",
+      "duration_ms": 5.545624997466803,
+      "clock": "monotonic"
+    },
+    {
+      "id": "reuse_check_5",
+      "duration_ms": 9.723542025312781,
+      "clock": "monotonic"
+    },
+    {
+      "id": "reuse_check_6",
+      "duration_ms": 8.60033300705254,
+      "clock": "monotonic"
+    },
+    {
+      "id": "reuse_check_7",
+      "duration_ms": 8.074166951701045,
+      "clock": "monotonic"
+    },
+    {
+      "id": "reuse_check_8",
+      "duration_ms": 10.814333101734519,
+      "clock": "monotonic"
+    }
+  ],
+  "reused_detail_count": 48,
+  "additional_model_calls": 0,
+  "additional_model_tokens": 0,
+  "inserted_rows": {
+    "snapshots": 1,
+    "revisions": 6,
+    "attempts": 9,
+    "corrections": 0,
+    "provenance": 2,
+    "original_rationales": 1
+  },
+  "stored_byte_delta": 126976,
+  "stored_payload_bytes": {
+    "snapshots": 19770,
+    "revisions": 17411,
+    "attempts": 22911,
+    "provenance": 436,
+    "original_rationales": 1981
+  },
+  "states": [
+    "updated",
+    "checked_no_change",
+    "checked_no_change",
+    "checked_no_change",
+    "checked_no_change",
+    "checked_no_change",
+    "checked_no_change",
+    "checked_no_change",
+    "checked_no_change"
+  ]
+}

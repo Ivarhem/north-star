@@ -1,0 +1,3599 @@
+{
+  "evidence_at": "2026-09-08T22:55:03.590061+00:00",
+  "sanitized_at": "2026-09-08T22:55:59.824949+00:00",
+  "deployment_at": "2026-09-08T13:45:54.992488+00:00",
+  "input_sha256": {
+    "compact-evidence.json": "5bf81b1ed9294e3e3a3f6b12301eea63c9df86108704d95d598470394e5642a4",
+    "initial-runtime.json": "6337ca4e0c36f90c7cccb94457d6c3df52b3bb48faf413af9d376bd1050223a4",
+    "runtime-operational-sanitized.json": "7b3c4950dc15f4db092245b7d84df90fa02aa0a5f1efba471d5478afc04590a8"
+  },
+  "limits": [
+    "8000 latest run rows, capped; 99 observed names, not complete registration or scheduling inventory",
+    "Redacted/missing fields are not evidence of production null",
+    "No production API, DB, browser, SSH or account access in this audit"
+  ],
+  "sample": {
+    "rows": 8000,
+    "capped": true,
+    "newest_started_at": "2026-09-08T22:31:58.275898+00:00",
+    "oldest_started_at": "2026-09-05T11:34:08.652616+00:00"
+  },
+  "observed_names": 99,
+  "last48h_runs": 4579,
+  "latest_status_counts": {
+    "degraded": 30,
+    "ok": 69
+  },
+  "unfinished_in_sample": 0,
+  "active_batches": [],
+  "source_drift": [],
+  "health": 200,
+  "pipeline": {
+    "pipeline_run_id": "2026-09-08T22:15:06.083366+00:00",
+    "started_at": "2026-09-08T22:15:06.083366+00:00",
+    "run_at": "2026-09-08T22:32:14.757834+00:00",
+    "status": "partial",
+    "recommendation_count": 0,
+    "recommendation_trade_eligible_count": 0,
+    "optional_watch_count": 29,
+    "required_failure_count": 0,
+    "runtime_writer_summary": {
+      "enforced_stages": {
+        "count": 18,
+        "items": [
+          "[text omitted]",
+          "[text omitted]",
+          "[text omitted]",
+          "[text omitted]",
+          "[text omitted]",
+          "[text omitted]",
+          "[text omitted]",
+          "[text omitted]",
+          "[text omitted]",
+          "[text omitted]"
+        ]
+      },
+      "unexpected_count": 4,
+      "unexpected_stages": {
+        "count": 2,
+        "items": [
+          "[text omitted]",
+          "[text omitted]"
+        ]
+      }
+    }
+  },
+  "core_publication": {
+    "agent": "core_daily_publication",
+    "ended_at": "2026-09-08T22:30:39.770753+00:00",
+    "publication_state": "partial_or_retained",
+    "receipt": {
+      "attempted_at": "2026-09-08T22:30:38.990026+00:00",
+      "commit_completed_at": "2026-09-08T22:30:39.770753+00:00",
+      "coverage": {
+        "gainers": {
+          "affected_record_ids": {
+            "count": 0,
+            "items": []
+          },
+          "current_usable": false,
+          "inputs": {
+            "gainers": {
+              "type": "dict",
+              "count": 8
+            }
+          },
+          "source_errors": {
+            "count": 0,
+            "items": []
+          },
+          "state": "partial",
+          "unaffected_record_count": 156
+        },
+        "issues": {
+          "affected_record_ids": {
+            "count": 0,
+            "items": []
+          },
+          "current_usable": false,
+          "inputs": {
+            "issues": {
+              "type": "dict",
+              "count": 8
+            },
+            "news": {
+              "type": "dict",
+              "count": 8
+            }
+          },
+          "source_errors": {
+            "count": 0,
+            "items": []
+          },
+          "state": "partial",
+          "unaffected_record_count": 24
+        },
+        "recommendations": {
+          "affected_record_ids": {
+            "count": 0,
+            "items": []
+          },
+          "current_usable": false,
+          "gate_reason": "required_gates_blocked;integrity_blocked;undeclared_writer;recommendation_run_identity_unverified",
+          "inputs": {
+            "recommendations": {
+              "type": "dict",
+              "count": 8
+            }
+          },
+          "source_errors": {
+            "count": 0,
+            "items": []
+          },
+          "state": "unavailable",
+          "unaffected_record_count": 12
+        }
+      },
+      "current_usable": false,
+      "metrics": {
+        "analysis_mode": "[text omitted]",
+        "changed_analyses": 36,
+        "model_calls": 0,
+        "new_analyses": 174,
+        "processing_seconds": 0.752542,
+        "reused_analyses": 67,
+        "unique_new_sources": 4
+      },
+      "processing_state": "updated",
+      "publication_guard": {
+        "missing_required_stages": {
+          "count": 0,
+          "items": []
+        },
+        "reason": "required_gates_blocked;integrity_blocked;undeclared_writer;recommendation_run_identity_unverified",
+        "required_consumer_failures": {
+          "count": 2,
+          "items": [
+            {
+              "consumer": {
+                "type": "str",
+                "count": 20
+              },
+              "input": {
+                "type": "str",
+                "count": 46
+              },
+              "reason": {
+                "type": "str",
+                "count": 57
+              }
+            },
+            {
+              "consumer": {
+                "type": "str",
+                "count": 37
+              },
+              "input": {
+                "type": "str",
+                "count": 46
+              },
+              "reason": {
+                "type": "str",
+                "count": 57
+              }
+            }
+          ]
+        },
+        "required_failures": {
+          "count": 0,
+          "items": []
+        },
+        "run_id": "2026-09-08T22:15:06.083366+00:00",
+        "state": "blocked"
+      },
+      "run_id": "2026-09-08T22:15:06.083366+00:00",
+      "schema": "[text omitted]",
+      "scope_content_ids": {
+        "gainers": "[text omitted]",
+        "issues": "[text omitted]",
+        "recommendations": "[text omitted]"
+      },
+      "snapshot_id": "4055ec1bdc6b0da0923185d78b213b0d4ca469242aff7650e89bd6101325a02b",
+      "state": "partial",
+      "validity_policy": {},
+      "validity_policy_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "required": false,
+    "returncode": 1,
+    "run_at": "2026-09-08T22:30:38.990026+00:00",
+    "run_id": "2026-09-08T22:15:06.083366+00:00",
+    "stage_metadata": {
+      "consumes": {
+        "count": 4,
+        "items": [
+          "[text omitted]",
+          "[text omitted]",
+          "[text omitted]",
+          "[text omitted]"
+        ]
+      },
+      "execution": "[text omitted]",
+      "lifecycle": "active",
+      "writes": {
+        "count": 1,
+        "items": [
+          "[text omitted]"
+        ]
+      }
+    },
+    "started_at": "2026-09-08T22:30:38.990026+00:00",
+    "status": "failed_optional"
+  },
+  "selected_steps": [
+    {
+      "agent": "discovery_validation",
+      "status": "degraded",
+      "returncode": 0,
+      "started_at": "2026-09-08T22:17:27.522519+00:00",
+      "ended_at": "2026-09-08T22:17:35.698968+00:00",
+      "contract_statuses": {
+        "count": 1,
+        "items": [
+          "degraded"
+        ]
+      },
+      "warnings": {
+        "count": 2,
+        "items": [
+          "db scoped universe empty; using fresh market-filtered common universe fallback (500 symbols)",
+          "processed validation combinations produced no audited samples"
+        ]
+      },
+      "artifact_lineage": {
+        "/tmp/discovery_validation_latest.json": {
+          "input_summary": {
+            "count": 0,
+            "items": []
+          },
+          "pipeline_run_id": "2026-09-08T22:17:27.522519+00:00",
+          "produced_at": "2026-09-08T22:17:35.698968+00:00",
+          "run_id": "2026-09-08T22:17:27.522519+00:00",
+          "schema": "[text omitted]",
+          "stage": "[text omitted]"
+        }
+      },
+      "runtime_writer_audit": {
+        "changed_artifacts": {
+          "count": 1,
+          "items": [
+            "[text omitted]"
+          ]
+        },
+        "declared_writes": {
+          "count": 2,
+          "items": [
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "enforcement": "[text omitted]",
+        "ignored_writes": {
+          "count": 68,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "mode": "runtime_artifact_snapshot",
+        "stage": "[text omitted]",
+        "unexpected_count": 0,
+        "unexpected_writes": {
+          "count": 0,
+          "items": []
+        },
+        "write_patterns": {
+          "count": 0,
+          "items": []
+        }
+      }
+    },
+    {
+      "agent": "market_issue_narrative",
+      "status": "ok",
+      "returncode": 0,
+      "started_at": "2026-09-08T22:19:33.602847+00:00",
+      "ended_at": "2026-09-08T22:19:43.526357+00:00",
+      "contract_statuses": {
+        "count": 2,
+        "items": [
+          "ok",
+          "ok"
+        ]
+      },
+      "warnings": {
+        "count": 1,
+        "items": [
+          "market_issue_narrative wrote undeclared runtime artifacts: ['/tmp/opendart_financials_latest.json']"
+        ]
+      },
+      "artifact_lineage": {
+        "/tmp/market_issue_narrative_latest.json": {
+          "input_summary": {
+            "count": 2,
+            "items": [
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 35
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              },
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 40
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              }
+            ]
+          },
+          "pipeline_run_id": "2026-09-08T22:19:33.602847+00:00",
+          "produced_at": "2026-09-08T22:19:43.526357+00:00",
+          "run_id": "2026-09-08T22:19:33.602847+00:00",
+          "schema": "[text omitted]",
+          "stage": "[text omitted]"
+        },
+        "/tmp/market_issue_scout_latest.json": {
+          "input_summary": {
+            "count": 2,
+            "items": [
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 35
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              },
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 40
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              }
+            ]
+          },
+          "pipeline_run_id": "2026-09-08T22:19:33.602847+00:00",
+          "produced_at": "2026-09-08T22:19:43.526357+00:00",
+          "run_id": "2026-09-08T22:19:33.602847+00:00",
+          "schema": "[text omitted]",
+          "stage": "[text omitted]"
+        }
+      },
+      "runtime_writer_audit": {
+        "changed_artifacts": {
+          "count": 4,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "declared_writes": {
+          "count": 4,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "enforcement": "[text omitted]",
+        "ignored_writes": {
+          "count": 68,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "mode": "runtime_artifact_snapshot",
+        "stage": "[text omitted]",
+        "unexpected_count": 1,
+        "unexpected_writes": {
+          "count": 1,
+          "items": [
+            "[text omitted]"
+          ]
+        },
+        "write_patterns": {
+          "count": 0,
+          "items": []
+        }
+      }
+    },
+    {
+      "agent": "prediction_market_signal",
+      "status": "ok",
+      "returncode": 0,
+      "started_at": "2026-09-08T22:19:43.849850+00:00",
+      "ended_at": "2026-09-08T22:19:49.154637+00:00",
+      "contract_statuses": {
+        "count": 1,
+        "items": [
+          "ok"
+        ]
+      },
+      "warnings": {
+        "count": 3,
+        "items": [
+          "polymarket: HTTPError",
+          "metaculus: HTTPError",
+          "prediction_market_signal wrote undeclared runtime artifacts: ['/tmp/upper_limit_backfill_latest.json', 'state/latest/data_steward_latest.json', 'static/upper_limit_backfill_latest.json']"
+        ]
+      },
+      "artifact_lineage": {
+        "/tmp/prediction_market_signal_latest.json": {
+          "input_summary": {
+            "count": 0,
+            "items": []
+          },
+          "pipeline_run_id": "2026-09-08T22:19:43.849850+00:00",
+          "produced_at": "2026-09-08T22:19:49.154637+00:00",
+          "run_id": "2026-09-08T22:19:43.849850+00:00",
+          "schema": "[text omitted]",
+          "stage": "[text omitted]"
+        }
+      },
+      "runtime_writer_audit": {
+        "changed_artifacts": {
+          "count": 6,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "declared_writes": {
+          "count": 2,
+          "items": [
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "enforcement": "[text omitted]",
+        "ignored_writes": {
+          "count": 68,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "mode": "runtime_artifact_snapshot",
+        "stage": "[text omitted]",
+        "unexpected_count": 3,
+        "unexpected_writes": {
+          "count": 3,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "write_patterns": {
+          "count": 0,
+          "items": []
+        }
+      }
+    },
+    {
+      "agent": "paper_fund_historical_replay",
+      "status": "degraded",
+      "returncode": 0,
+      "started_at": "2026-09-08T22:20:40.908668+00:00",
+      "ended_at": "2026-09-08T22:22:40.312551+00:00",
+      "contract_statuses": {
+        "count": 1,
+        "items": [
+          "degraded"
+        ]
+      },
+      "warnings": {
+        "count": 1,
+        "items": [
+          "available recommendation_history is shorter than requested replay window"
+        ]
+      },
+      "artifact_lineage": {
+        "/tmp/paper_fund_historical_replay_latest.json": {
+          "input_summary": {
+            "count": 0,
+            "items": []
+          },
+          "pipeline_run_id": "2026-09-08T22:20:40.908668+00:00",
+          "produced_at": "2026-09-08T22:22:40.312551+00:00",
+          "run_id": "2026-09-08T22:20:40.908668+00:00",
+          "schema": "[text omitted]",
+          "stage": "[text omitted]"
+        }
+      },
+      "runtime_writer_audit": {
+        "changed_artifacts": {
+          "count": 8,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "declared_writes": {
+          "count": 2,
+          "items": [
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "enforcement": "[text omitted]",
+        "ignored_writes": {
+          "count": 68,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "mode": "runtime_artifact_snapshot",
+        "stage": "[text omitted]",
+        "unexpected_count": 0,
+        "unexpected_writes": {
+          "count": 0,
+          "items": []
+        },
+        "write_patterns": {
+          "count": 0,
+          "items": []
+        }
+      }
+    },
+    {
+      "agent": "recommendation_market_context",
+      "status": "failed_optional",
+      "returncode": 124,
+      "started_at": "2026-09-08T22:23:28.757941+00:00",
+      "ended_at": "2026-09-08T22:24:28.811208+00:00",
+      "contract_statuses": {
+        "count": 0,
+        "items": []
+      },
+      "warnings": {
+        "count": 3,
+        "items": [
+          "recommendation_market_context missing/unreadable required output(s): ['/tmp/recommendation_market_context_latest.json']",
+          "recommendation_market_context timed out after 60s",
+          "recommendation_market_context produced no declared output files"
+        ]
+      },
+      "artifact_lineage": {},
+      "runtime_writer_audit": {
+        "changed_artifacts": {
+          "count": 7,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "declared_writes": {
+          "count": 2,
+          "items": [
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "enforcement": "[text omitted]",
+        "ignored_writes": {
+          "count": 68,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "mode": "runtime_artifact_snapshot",
+        "stage": "[text omitted]",
+        "unexpected_count": 0,
+        "unexpected_writes": {
+          "count": 0,
+          "items": []
+        },
+        "write_patterns": {
+          "count": 0,
+          "items": []
+        }
+      }
+    },
+    {
+      "agent": "recommendation_agent",
+      "status": "ok",
+      "returncode": 0,
+      "started_at": "2026-09-08T22:24:28.817224+00:00",
+      "ended_at": "2026-09-08T22:24:40.137028+00:00",
+      "contract_statuses": {
+        "count": 1,
+        "items": [
+          "ok"
+        ]
+      },
+      "warnings": {
+        "count": 3,
+        "items": [
+          "/tmp/recommendation_market_context_latest.json input artifact is missing before step execution",
+          "repair_watch_strategy_mode: active strategies demoted by profit guard; using low-weight watch-only repair signals",
+          "no fund-primary recommendations selected; strategy fallback suppressed"
+        ]
+      },
+      "artifact_lineage": {
+        "/tmp/recommendations_latest.json": {
+          "input_summary": {
+            "count": 5,
+            "items": [
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 32
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              },
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 31
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              },
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 40
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              },
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "path": {
+                  "type": "str",
+                  "count": 46
+                }
+              },
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 40
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              }
+            ]
+          },
+          "pipeline_run_id": "2026-09-08T22:24:28.817224+00:00",
+          "produced_at": "2026-09-08T22:24:40.137028+00:00",
+          "run_id": "2026-09-08T22:24:28.817224+00:00",
+          "schema": "[text omitted]",
+          "stage": "[text omitted]"
+        }
+      },
+      "runtime_writer_audit": {
+        "changed_artifacts": {
+          "count": 6,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "declared_writes": {
+          "count": 9,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "enforcement": "[text omitted]",
+        "ignored_writes": {
+          "count": 68,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "mode": "runtime_artifact_snapshot",
+        "stage": "[text omitted]",
+        "unexpected_count": 0,
+        "unexpected_writes": {
+          "count": 0,
+          "items": []
+        },
+        "write_patterns": {
+          "count": 0,
+          "items": []
+        }
+      }
+    },
+    {
+      "agent": "recommendation_agent_after_disclosure",
+      "status": "ok",
+      "returncode": 0,
+      "started_at": "2026-09-08T22:25:09.049394+00:00",
+      "ended_at": "2026-09-08T22:25:20.781272+00:00",
+      "contract_statuses": {
+        "count": 1,
+        "items": [
+          "ok"
+        ]
+      },
+      "warnings": {
+        "count": 3,
+        "items": [
+          "/tmp/recommendation_market_context_latest.json input artifact is missing before step execution",
+          "repair_watch_strategy_mode: active strategies demoted by profit guard; using low-weight watch-only repair signals",
+          "no fund-primary recommendations selected; strategy fallback suppressed"
+        ]
+      },
+      "artifact_lineage": {
+        "/tmp/recommendations_latest.json": {
+          "input_summary": {
+            "count": 5,
+            "items": [
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 34
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              },
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 32
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              },
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 31
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              },
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "path": {
+                  "type": "str",
+                  "count": 46
+                }
+              },
+              {
+                "exists": {
+                  "type": "bool",
+                  "count": null
+                },
+                "modified_at": {
+                  "type": "str",
+                  "count": 32
+                },
+                "path": {
+                  "type": "str",
+                  "count": 40
+                },
+                "sha256_12": {
+                  "type": "str",
+                  "count": 12
+                },
+                "size_bytes": {
+                  "type": "int",
+                  "count": null
+                }
+              }
+            ]
+          },
+          "pipeline_run_id": "2026-09-08T22:25:09.049394+00:00",
+          "produced_at": "2026-09-08T22:25:20.781272+00:00",
+          "run_id": "2026-09-08T22:25:09.049394+00:00",
+          "schema": "[text omitted]",
+          "stage": "[text omitted]"
+        }
+      },
+      "runtime_writer_audit": {
+        "changed_artifacts": {
+          "count": 6,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "declared_writes": {
+          "count": 9,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "enforcement": "[text omitted]",
+        "ignored_writes": {
+          "count": 68,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "mode": "runtime_artifact_snapshot",
+        "stage": "[text omitted]",
+        "unexpected_count": 0,
+        "unexpected_writes": {
+          "count": 0,
+          "items": []
+        },
+        "write_patterns": {
+          "count": 0,
+          "items": []
+        }
+      }
+    },
+    {
+      "agent": "shadow_recommendations",
+      "status": "skipped",
+      "returncode": 0,
+      "started_at": "2026-09-08T22:15:06.083366+00:00",
+      "ended_at": "2026-09-08T22:15:06.083366+00:00",
+      "contract_statuses": {
+        "count": 0,
+        "items": []
+      },
+      "warnings": {
+        "count": 1,
+        "items": [
+          "Retired from default batch while KR fund-first recommendations are primary and shadow output remains empty."
+        ]
+      },
+      "artifact_lineage": {},
+      "runtime_writer_audit": {
+        "mode": "skipped",
+        "unexpected_count": 0
+      }
+    },
+    {
+      "agent": "paper_trader_integrity",
+      "status": "degraded",
+      "returncode": 0,
+      "started_at": "2026-09-08T22:26:02.673758+00:00",
+      "ended_at": "2026-09-08T22:26:05.026468+00:00",
+      "contract_statuses": {
+        "count": 1,
+        "items": [
+          "failed"
+        ]
+      },
+      "warnings": {
+        "count": 5,
+        "items": [
+          "audit_contract_degraded",
+          "critic_opinion_file_available",
+          "portfolio_opinion_file_available",
+          "regime_opinion_file_available",
+          "runtime_writer_snapshot_unexpected_zero"
+        ]
+      },
+      "artifact_lineage": {
+        "/tmp/paper_trader_integrity_latest.json": {
+          "input_summary": {
+            "count": 0,
+            "items": []
+          },
+          "pipeline_run_id": "2026-09-08T22:26:02.673758+00:00",
+          "produced_at": "2026-09-08T22:26:05.026468+00:00",
+          "run_id": "2026-09-08T22:26:02.673758+00:00",
+          "schema": "[text omitted]",
+          "stage": "[text omitted]"
+        }
+      },
+      "runtime_writer_audit": {
+        "changed_artifacts": {
+          "count": 1,
+          "items": [
+            "[text omitted]"
+          ]
+        },
+        "declared_writes": {
+          "count": 2,
+          "items": [
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "enforcement": "[text omitted]",
+        "ignored_writes": {
+          "count": 68,
+          "items": [
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]",
+            "[text omitted]"
+          ]
+        },
+        "mode": "runtime_artifact_snapshot",
+        "stage": "[text omitted]",
+        "unexpected_count": 0,
+        "unexpected_writes": {
+          "count": 0,
+          "items": []
+        },
+        "write_patterns": {
+          "count": 0,
+          "items": []
+        }
+      }
+    }
+  ],
+  "integrity": {
+    "run_at": "2026-09-08T22:26:03.544848+00:00",
+    "status": "failed",
+    "summary": {
+      "monitor_js_cache_version": "sha256-15ca7a51e16b39c3",
+      "pipeline_status": "partial",
+      "problem_count": 6,
+      "recommendation_market_counts": {
+        "KR": 0,
+        "US": 0
+      },
+      "runtime_writer_unexpected_count": 6,
+      "service_active_state": "active",
+      "service_n_restarts": 0,
+      "shadow_market_counts": {
+        "KR": 0,
+        "US": 0
+      },
+      "static_shadow_market_counts": {
+        "KR": 0,
+        "US": 0
+      },
+      "warning_count": 5,
+      "writer_unexpected_count": 0
+    },
+    "problems": {
+      "count": 6,
+      "items": [
+        {
+          "detail": "missing",
+          "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:readable",
+          "ok": false,
+          "severity": "problem"
+        },
+        {
+          "detail": null,
+          "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:real_trading",
+          "ok": false,
+          "severity": "problem"
+        },
+        {
+          "detail": null,
+          "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.active_recommendation_eligible",
+          "ok": false,
+          "severity": "problem"
+        },
+        {
+          "detail": null,
+          "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.external_publish",
+          "ok": false,
+          "severity": "problem"
+        },
+        {
+          "detail": null,
+          "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.broker_sync",
+          "ok": false,
+          "severity": "problem"
+        },
+        {
+          "detail": null,
+          "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.copy_trading",
+          "ok": false,
+          "severity": "problem"
+        }
+      ]
+    }
+  },
+  "governance": {
+    "run_at": "2026-09-08T22:31:33.285628+00:00",
+    "status": "ok",
+    "summary": {
+      "architecture_summary": {
+        "action_count": 0,
+        "default_off_count": 6,
+        "effectiveness_agent_count": 117,
+        "info_count": 2,
+        "low_frequency_count": 5,
+        "profit_unproven_count": 19,
+        "review_count": 2,
+        "scheduled_agent_count": 116,
+        "unclassified_agent_count": 0,
+        "value_chain_negative_count": 0,
+        "watch_count": 0
+      },
+      "experiment_escalation_summary": {
+        "bold_experiment_count": 3,
+        "escalation_level": 2,
+        "forbidden_repeat_count": 2,
+        "meaningful_count": 0,
+        "minor_or_stagnant_count": 3,
+        "remaining_blocker_count": 2
+      },
+      "experiment_plan_summary": {
+        "compiled_spec_count": 11,
+        "high_priority_count": 1,
+        "plan_count": 1,
+        "raw_plan_count": 1,
+        "suppressed_repeat_count": 18
+      },
+      "experiment_results_summary": {
+        "error_count": 0,
+        "result_count": 1,
+        "target_count": 1
+      },
+      "finding_count": 8,
+      "guardian_summary": {
+        "action_queue_count": 2,
+        "approval_required_count": 0,
+        "auto_applied_count": 0,
+        "auto_eligible_count": 0,
+        "awaiting_user_approval_count": 2,
+        "finding_count": 8,
+        "internal_review_count": 0,
+        "ledger_review_due_count": 0,
+        "ledger_state_counts": {
+          "approval_required": 2,
+          "closed": 65,
+          "observing": 1,
+          "rejected": 2,
+          "superseded": 4
+        },
+        "manual_review_count": 1,
+        "observe_count": 10,
+        "patch_proposal_count": 0
+      },
+      "health_score": 58,
+      "integrity_summary": {
+        "monitor_js_cache_version": "sha256-15ca7a51e16b39c3",
+        "pipeline_status": "partial",
+        "problem_count": 6,
+        "recommendation_market_counts": {
+          "KR": 0,
+          "US": 0
+        },
+        "runtime_writer_unexpected_count": 6,
+        "service_active_state": "active",
+        "service_n_restarts": 0,
+        "shadow_market_counts": {
+          "KR": 0,
+          "US": 0
+        },
+        "static_shadow_market_counts": {
+          "KR": 0,
+          "US": 0
+        },
+        "warning_count": 5,
+        "writer_unexpected_count": 0
+      },
+      "verdict": "[text omitted]"
+    }
+  },
+  "guardian_summary": {
+    "action_queue_count": 2,
+    "approval_required_count": 0,
+    "auto_applied_count": 0,
+    "auto_eligible_count": 0,
+    "awaiting_user_approval_count": 2,
+    "finding_count": 8,
+    "internal_review_count": 0,
+    "ledger_review_due_count": 0,
+    "ledger_state_counts": {
+      "approval_required": 2,
+      "closed": 65,
+      "observing": 1,
+      "rejected": 2,
+      "superseded": 4
+    },
+    "manual_review_count": 1,
+    "observe_count": 10,
+    "patch_proposal_count": 0
+  },
+  "ledger_summary": {
+    "approval_required_count": 2,
+    "auto_eligible_count": 0,
+    "awaiting_user_approval_count": 2,
+    "evaluating_count": 0,
+    "internal_review_count": 0,
+    "item_count": 74,
+    "observing_count": 1,
+    "proposed_count": 0,
+    "review_due_count": 0,
+    "state_counts": {
+      "approval_required": 2,
+      "closed": 65,
+      "observing": 1,
+      "rejected": 2,
+      "superseded": 4
+    }
+  },
+  "task_snapshot": {
+    "run_at": "2026-09-09T07:39:43.950145+09:00",
+    "task_count": 51,
+    "by_status": {
+      "completed": 49,
+      "failed": 1,
+      "skipped": 1
+    },
+    "active_tasks": {
+      "count": 0,
+      "items": []
+    },
+    "contract": {
+      "metrics": {
+        "active_task_count": 0,
+        "task_count": 51
+      },
+      "next_actions": {
+        "count": 0,
+        "items": []
+      },
+      "status": "ok",
+      "warnings": {
+        "count": 0,
+        "items": []
+      }
+    }
+  },
+  "agents": [
+    {
+      "agent": "active_strategy_balancer",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:17:53.123924+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:17:53.123924+00:00",
+        "ended_at": "2026-09-08T22:17:53.846641+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 13.235891
+    },
+    {
+      "agent": "agent_ablation_evaluator",
+      "sample_48h_runs": 2,
+      "sample_48h_statuses": {
+        "ok": 2
+      },
+      "sample_48h_returncodes": {
+        "0": 2
+      },
+      "latest": {
+        "run_id": "2026-09-08T11:43:25.160526+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T11:43:25.160526+00:00",
+        "ended_at": "2026-09-08T11:43:33.801874+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T11:43:25.160526+00:00",
+      "last_success_ended_at": "2026-09-08T11:43:33.801874+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 35.972997
+    },
+    {
+      "agent": "audit_tail_quarantine_scout",
+      "sample_48h_runs": 2,
+      "sample_48h_statuses": {
+        "ok": 2
+      },
+      "sample_48h_returncodes": {
+        "0": 2
+      },
+      "latest": {
+        "run_id": "2026-09-08T12:29:07.048746+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T12:29:07.048746+00:00",
+        "ended_at": "2026-09-08T12:29:27.271957+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T12:29:07.048746+00:00",
+      "last_success_ended_at": "2026-09-08T12:29:27.271957+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 21.596239
+    },
+    {
+      "agent": "capacity_planner",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:17:08.809101+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:17:08.809101+00:00",
+        "ended_at": "2026-09-08T22:17:10.827508+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:17:08.809101+00:00",
+      "last_success_ended_at": "2026-09-08T22:17:10.827508+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 12.703391
+    },
+    {
+      "agent": "committee_fund_universe",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:23:19.705876+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:23:19.705876+00:00",
+        "ended_at": "2026-09-08T22:23:22.215114+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:23:19.705876+00:00",
+      "last_success_ended_at": "2026-09-08T22:23:22.215114+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 27.770577
+    },
+    {
+      "agent": "committee_performance_ledger",
+      "sample_48h_runs": 2,
+      "sample_48h_statuses": {
+        "ok": 2
+      },
+      "sample_48h_returncodes": {
+        "0": 2
+      },
+      "latest": {
+        "run_id": "2026-09-08T11:43:19.178606+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T11:43:19.178606+00:00",
+        "ended_at": "2026-09-08T11:43:21.195081+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T11:43:19.178606+00:00",
+      "last_success_ended_at": "2026-09-08T11:43:21.195081+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 2.016475
+    },
+    {
+      "agent": "common_universe",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:20:10.794787+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:20:10.794787+00:00",
+        "ended_at": "2026-09-08T22:20:12.019445+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:20:10.794787+00:00",
+      "last_success_ended_at": "2026-09-08T22:20:12.019445+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 1.624681
+    },
+    {
+      "agent": "current_recommendation_validation",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:26:05.341460+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:26:05.341460+00:00",
+        "ended_at": "2026-09-08T22:26:14.166825+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:26:05.341460+00:00",
+      "last_success_ended_at": "2026-09-08T22:26:14.166825+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 33.756676
+    },
+    {
+      "agent": "data_quality",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:16:56.834532+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:16:56.834532+00:00",
+        "ended_at": "2026-09-08T22:17:06.480745+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:16:56.834532+00:00",
+      "last_success_ended_at": "2026-09-08T22:17:06.480745+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 15.702184
+    },
+    {
+      "agent": "data_steward",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 47,
+        "degraded": 1
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:20:27.296902+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:20:27.296902+00:00",
+        "ended_at": "2026-09-08T22:20:31.545539+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:20:27.296902+00:00",
+      "last_success_ended_at": "2026-09-08T22:20:31.545539+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 27.149281
+    },
+    {
+      "agent": "disclosure_impact",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:15:21.381013+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:15:21.381013+00:00",
+        "ended_at": "2026-09-08T22:15:25.035025+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:15:21.381013+00:00",
+      "last_success_ended_at": "2026-09-08T22:15:25.035025+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 11.442842
+    },
+    {
+      "agent": "disclosure_impact_recommendations",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:24:40.342288+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:24:40.342288+00:00",
+        "ended_at": "2026-09-08T22:25:08.885443+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:24:40.342288+00:00",
+      "last_success_ended_at": "2026-09-08T22:25:08.885443+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 47.500187
+    },
+    {
+      "agent": "discovery_validation",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 44,
+        "ok": 4
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:17:27.522519+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:17:27.522519+00:00",
+        "ended_at": "2026-09-08T22:17:35.698968+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T09:17:58.131401+00:00",
+      "last_success_ended_at": "2026-09-08T09:18:12.354690+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 24.841665
+    },
+    {
+      "agent": "event_thesis",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:19:49.316416+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:19:49.316416+00:00",
+        "ended_at": "2026-09-08T22:19:51.359933+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:19:49.316416+00:00",
+      "last_success_ended_at": "2026-09-08T22:19:51.359933+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 13.690097
+    },
+    {
+      "agent": "evidence_judge",
+      "sample_48h_runs": 39,
+      "sample_48h_statuses": {
+        "ok": 39
+      },
+      "sample_48h_returncodes": {
+        "0": 39
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:31:06.665025+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:31:06.665025+00:00",
+        "ended_at": "2026-09-08T22:31:08.795033+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:31:06.665025+00:00",
+      "last_success_ended_at": "2026-09-08T22:31:08.795033+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 11.412051
+    },
+    {
+      "agent": "executive_director",
+      "sample_48h_runs": 26,
+      "sample_48h_statuses": {
+        "degraded": 26
+      },
+      "sample_48h_returncodes": {
+        "0": 26
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:31:58.275898+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:31:58.275898+00:00",
+        "ended_at": "2026-09-08T22:32:03.103712+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 16.72231
+    },
+    {
+      "agent": "exit_policy_optimizer",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "ok": 45
+      },
+      "sample_48h_returncodes": {
+        "0": 45
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:29:04.206168+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:29:04.206168+00:00",
+        "ended_at": "2026-09-08T22:29:06.535191+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:29:04.206168+00:00",
+      "last_success_ended_at": "2026-09-08T22:29:06.535191+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 9.194192
+    },
+    {
+      "agent": "experiment_escalation",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "ok": 45
+      },
+      "sample_48h_returncodes": {
+        "0": 45
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:29:07.675463+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:29:07.675463+00:00",
+        "ended_at": "2026-09-08T22:29:08.063392+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:29:07.675463+00:00",
+      "last_success_ended_at": "2026-09-08T22:29:08.063392+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 14.912235
+    },
+    {
+      "agent": "experiment_planner",
+      "sample_48h_runs": 43,
+      "sample_48h_statuses": {
+        "ok": 43
+      },
+      "sample_48h_returncodes": {
+        "0": 43
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:30:57.078305+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:30:57.078305+00:00",
+        "ended_at": "2026-09-08T22:30:57.475348+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:30:57.078305+00:00",
+      "last_success_ended_at": "2026-09-08T22:30:57.475348+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 28.782096
+    },
+    {
+      "agent": "experiment_runner",
+      "sample_48h_runs": 39,
+      "sample_48h_statuses": {
+        "ok": 39
+      },
+      "sample_48h_returncodes": {
+        "0": 39
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:30:57.637138+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:30:57.637138+00:00",
+        "ended_at": "2026-09-08T22:31:06.502987+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:30:57.637138+00:00",
+      "last_success_ended_at": "2026-09-08T22:31:06.502987+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 48.113596
+    },
+    {
+      "agent": "experiment_spec_compiler",
+      "sample_48h_runs": 43,
+      "sample_48h_statuses": {
+        "ok": 43
+      },
+      "sample_48h_returncodes": {
+        "0": 43
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:30:53.629262+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:30:53.629262+00:00",
+        "ended_at": "2026-09-08T22:30:56.910101+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:30:53.629262+00:00",
+      "last_success_ended_at": "2026-09-08T22:30:56.910101+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 21.606044
+    },
+    {
+      "agent": "extreme_direction_score",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "degraded": 38,
+        "failed_optional": 7
+      },
+      "sample_48h_returncodes": {
+        "0": 38,
+        "1": 7
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:27:12.199036+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:27:12.199036+00:00",
+        "ended_at": "2026-09-08T22:27:21.214856+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 24.748196
+    },
+    {
+      "agent": "fund_admission_replay",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 24,
+        "ok": 20,
+        "failed_optional": 4
+      },
+      "sample_48h_returncodes": {
+        "0": 44,
+        "1": 4
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:22:40.982270+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:22:40.982270+00:00",
+        "ended_at": "2026-09-08T22:22:46.189474+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T10:21:45.119486+00:00",
+      "last_success_ended_at": "2026-09-08T10:21:50.029629+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 40.115295
+    },
+    {
+      "agent": "fund_consensus",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 45,
+        "failed_optional": 3
+      },
+      "sample_48h_returncodes": {
+        "0": 45,
+        "1": 3
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:23:04.898206+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:23:04.898206+00:00",
+        "ended_at": "2026-09-08T22:23:07.239123+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:23:04.898206+00:00",
+      "last_success_ended_at": "2026-09-08T22:23:07.239123+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 21.116494
+    },
+    {
+      "agent": "fund_director",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:23:24.115443+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:23:24.115443+00:00",
+        "ended_at": "2026-09-08T22:23:26.962053+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:23:24.115443+00:00",
+      "last_success_ended_at": "2026-09-08T22:23:26.962053+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 26.103708
+    },
+    {
+      "agent": "fund_eligible_strategy_pool",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:22:55.660898+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:22:55.660898+00:00",
+        "ended_at": "2026-09-08T22:22:59.938797+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:22:55.660898+00:00",
+      "last_success_ended_at": "2026-09-08T22:22:59.938797+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 33.691512
+    },
+    {
+      "agent": "fund_health_regime",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:23:02.562991+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:23:02.562991+00:00",
+        "ended_at": "2026-09-08T22:23:04.702272+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:23:02.562991+00:00",
+      "last_success_ended_at": "2026-09-08T22:23:04.702272+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 13.568156
+    },
+    {
+      "agent": "fund_performance_evaluator",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 24,
+        "ok": 24
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:22:51.313924+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:22:51.313924+00:00",
+        "ended_at": "2026-09-08T22:22:55.476364+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T10:21:59.009605+00:00",
+      "last_success_ended_at": "2026-09-08T10:22:03.638082+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 25.859016
+    },
+    {
+      "agent": "fund_recommendation_consensus",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 24,
+        "ok": 24
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:23:07.406681+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:23:07.406681+00:00",
+        "ended_at": "2026-09-08T22:23:14.318702+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T10:22:18.495211+00:00",
+      "last_success_ended_at": "2026-09-08T10:22:26.139445+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 29.78169
+    },
+    {
+      "agent": "fund_registry",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 24,
+        "ok": 24
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:22:46.369900+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:22:46.369900+00:00",
+        "ended_at": "2026-09-08T22:22:51.097697+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T10:21:51.929561+00:00",
+      "last_success_ended_at": "2026-09-08T10:21:57.156336+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 27.82008
+    },
+    {
+      "agent": "fund_risk_guardian",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:23:00.122037+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:23:00.122037+00:00",
+        "ended_at": "2026-09-08T22:23:02.396126+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:23:00.122037+00:00",
+      "last_success_ended_at": "2026-09-08T22:23:02.396126+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 18.107174
+    },
+    {
+      "agent": "fund_specialist_consensus",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:23:15.821532+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:23:15.821532+00:00",
+        "ended_at": "2026-09-08T22:23:19.539000+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:23:15.821532+00:00",
+      "last_success_ended_at": "2026-09-08T22:23:19.539000+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 33.142332
+    },
+    {
+      "agent": "fund_universe_provenance",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:20:24.796818+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:20:24.796818+00:00",
+        "ended_at": "2026-09-08T22:20:27.130981+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:20:24.796818+00:00",
+      "last_success_ended_at": "2026-09-08T22:20:27.130981+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 25.62074
+    },
+    {
+      "agent": "governance_director",
+      "sample_48h_runs": 26,
+      "sample_48h_statuses": {
+        "degraded": 26
+      },
+      "sample_48h_returncodes": {
+        "0": 26
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:31:30.330661+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:31:30.330661+00:00",
+        "ended_at": "2026-09-08T22:31:33.085361+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 3.688013
+    },
+    {
+      "agent": "improvement_executor",
+      "sample_48h_runs": 27,
+      "sample_48h_statuses": {
+        "ok": 26,
+        "failed_optional": 1
+      },
+      "sample_48h_returncodes": {
+        "0": 26,
+        "1": 1
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:31:18.914076+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:31:18.914076+00:00",
+        "ended_at": "2026-09-08T22:31:25.735182+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:31:18.914076+00:00",
+      "last_success_ended_at": "2026-09-08T22:31:25.735182+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 29.966035
+    },
+    {
+      "agent": "internal_signal_board",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 11,
+        "ok": 37
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:26:00.617881+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:26:00.617881+00:00",
+        "ended_at": "2026-09-08T22:26:02.508808+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T11:42:45.322167+00:00",
+      "last_success_ended_at": "2026-09-08T11:42:47.820739+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 6.834103
+    },
+    {
+      "agent": "investment_committee",
+      "sample_48h_runs": 96,
+      "sample_48h_statuses": {
+        "ok": 86,
+        "failed_optional": 10
+      },
+      "sample_48h_returncodes": {
+        "0": 86,
+        "1": 10
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:25:41.617807+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:25:41.617807+00:00",
+        "ended_at": "2026-09-08T22:25:53.101867+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:25:41.617807+00:00",
+      "last_success_ended_at": "2026-09-08T22:25:53.101867+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 61.55993
+    },
+    {
+      "agent": "investor_flow_outcome_evaluator",
+      "sample_48h_runs": 2,
+      "sample_48h_statuses": {
+        "degraded": 2
+      },
+      "sample_48h_returncodes": {
+        "0": 2
+      },
+      "latest": {
+        "run_id": "2026-09-08T12:27:44.987603+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T12:27:44.987603+00:00",
+        "ended_at": "2026-09-08T12:27:46.980183+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 1.99258
+    },
+    {
+      "agent": "investor_flow_seed",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:15:18.986943+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:15:18.986943+00:00",
+        "ended_at": "2026-09-08T22:15:21.218522+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:15:18.986943+00:00",
+      "last_success_ended_at": "2026-09-08T22:15:21.218522+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 7.043281
+    },
+    {
+      "agent": "kis_recommendation_enrichment",
+      "sample_48h_runs": 96,
+      "sample_48h_statuses": {
+        "ok": 76,
+        "failed_optional": 20
+      },
+      "sample_48h_returncodes": {
+        "0": 76,
+        "1": 20
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:25:20.988722+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:25:20.988722+00:00",
+        "ended_at": "2026-09-08T22:25:27.984136+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:25:20.988722+00:00",
+      "last_success_ended_at": "2026-09-08T22:25:27.984136+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 84.930276
+    },
+    {
+      "agent": "kis_recommendation_enrichment_post_committee",
+      "sample_48h_runs": 96,
+      "sample_48h_statuses": {
+        "ok": 84,
+        "failed_optional": 12
+      },
+      "sample_48h_returncodes": {
+        "0": 84,
+        "1": 12
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:25:53.458574+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:25:53.458574+00:00",
+        "ended_at": "2026-09-08T22:26:00.265335+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:25:53.458574+00:00",
+      "last_success_ended_at": "2026-09-08T22:26:00.265335+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 87.871235
+    },
+    {
+      "agent": "kr_multi_evidence_signal_scout",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "ok": 45
+      },
+      "sample_48h_returncodes": {
+        "0": 45
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:29:06.721436+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:29:06.721436+00:00",
+        "ended_at": "2026-09-08T22:29:07.511065+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:29:06.721436+00:00",
+      "last_success_ended_at": "2026-09-08T22:29:07.511065+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 11.955901
+    },
+    {
+      "agent": "kr_recommendation_audit_repair",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "degraded": 22,
+        "ok": 20,
+        "failed_optional": 3
+      },
+      "sample_48h_returncodes": {
+        "0": 42,
+        "1": 3
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:29:01.961377+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:29:01.961377+00:00",
+        "ended_at": "2026-09-08T22:29:03.837782+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T10:28:15.106312+00:00",
+      "last_success_ended_at": "2026-09-08T10:28:15.357881+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 6.42556
+    },
+    {
+      "agent": "krx_pit_universe_ingestion",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 34,
+        "ok": 14
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:20:12.829169+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:20:12.829169+00:00",
+        "ended_at": "2026-09-08T22:20:24.634149+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-07T23:23:20.314226+00:00",
+      "last_success_ended_at": "2026-09-07T23:23:35.886746+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 18.733272
+    },
+    {
+      "agent": "market_context",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:17:58.236316+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:17:58.236316+00:00",
+        "ended_at": "2026-09-08T22:18:01.911665+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:17:58.236316+00:00",
+      "last_success_ended_at": "2026-09-08T22:18:01.911665+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 20.770881
+    },
+    {
+      "agent": "market_context_director",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:19:58.240556+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:19:58.240556+00:00",
+        "ended_at": "2026-09-08T22:20:01.013161+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:19:58.240556+00:00",
+      "last_success_ended_at": "2026-09-08T22:20:01.013161+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 27.818683
+    },
+    {
+      "agent": "market_issue_narrative",
+      "sample_48h_runs": 96,
+      "sample_48h_statuses": {
+        "ok": 96
+      },
+      "sample_48h_returncodes": {
+        "0": 96
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:19:33.602847+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:19:33.602847+00:00",
+        "ended_at": "2026-09-08T22:19:43.526357+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:19:33.602847+00:00",
+      "last_success_ended_at": "2026-09-08T22:19:43.526357+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 20.884202
+    },
+    {
+      "agent": "market_issue_scout",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:18:17.174796+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:18:17.174796+00:00",
+        "ended_at": "2026-09-08T22:18:19.897706+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:18:17.174796+00:00",
+      "last_success_ended_at": "2026-09-08T22:18:19.897706+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 24.645181
+    },
+    {
+      "agent": "market_news_issue_scout",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:18:20.062201+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:18:20.062201+00:00",
+        "ended_at": "2026-09-08T22:19:33.438024+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:18:20.062201+00:00",
+      "last_success_ended_at": "2026-09-08T22:19:33.438024+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 82.986214
+    },
+    {
+      "agent": "market_regime_gate",
+      "sample_48h_runs": 96,
+      "sample_48h_statuses": {
+        "ok": 88,
+        "failed_optional": 8
+      },
+      "sample_48h_returncodes": {
+        "0": 88,
+        "1": 8
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:25:36.880165+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:25:36.880165+00:00",
+        "ended_at": "2026-09-08T22:25:39.763683+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:25:36.880165+00:00",
+      "last_success_ended_at": "2026-09-08T22:25:39.763683+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 26.829233
+    },
+    {
+      "agent": "market_route_audit",
+      "sample_48h_runs": 2,
+      "sample_48h_statuses": {
+        "ok": 2
+      },
+      "sample_48h_returncodes": {
+        "0": 2
+      },
+      "latest": {
+        "run_id": "2026-09-08T12:29:03.202748+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T12:29:03.202748+00:00",
+        "ended_at": "2026-09-08T12:29:03.599336+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T12:29:03.202748+00:00",
+      "last_success_ended_at": "2026-09-08T12:29:03.599336+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 0.396588
+    },
+    {
+      "agent": "market_shock_mover_scout",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:18:02.075787+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:18:02.075787+00:00",
+        "ended_at": "2026-09-08T22:18:05.531632+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:18:02.075787+00:00",
+      "last_success_ended_at": "2026-09-08T22:18:05.531632+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 11.109639
+    },
+    {
+      "agent": "multiple_testing_guard",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "degraded": 43,
+        "failed_optional": 2
+      },
+      "sample_48h_returncodes": {
+        "0": 43,
+        "1": 2
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:29:08.225348+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:29:08.225348+00:00",
+        "ended_at": "2026-09-08T22:29:09.641665+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 28.537623
+    },
+    {
+      "agent": "next_trade_issue_context",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:19:51.522614+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:19:51.522614+00:00",
+        "ended_at": "2026-09-08T22:19:56.440120+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:19:51.522614+00:00",
+      "last_success_ended_at": "2026-09-08T22:19:56.440120+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 31.263635
+    },
+    {
+      "agent": "org_architecture_review",
+      "sample_48h_runs": 27,
+      "sample_48h_statuses": {
+        "ok": 27
+      },
+      "sample_48h_returncodes": {
+        "0": 27
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:31:28.481108+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:31:28.481108+00:00",
+        "ended_at": "2026-09-08T22:31:28.636013+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:31:28.481108+00:00",
+      "last_success_ended_at": "2026-09-08T22:31:28.636013+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 0.194773
+    },
+    {
+      "agent": "org_evaluator",
+      "sample_48h_runs": 44,
+      "sample_48h_statuses": {
+        "degraded": 44
+      },
+      "sample_48h_returncodes": {
+        "0": 44
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:30:46.624714+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:30:46.624714+00:00",
+        "ended_at": "2026-09-08T22:30:50.766972+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 29.379211
+    },
+    {
+      "agent": "org_improvement_guardian",
+      "sample_48h_runs": 62,
+      "sample_48h_statuses": {
+        "degraded": 60,
+        "failed_optional": 2
+      },
+      "sample_48h_returncodes": {
+        "0": 60,
+        "1": 2
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:31:11.189620+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:31:11.189620+00:00",
+        "ended_at": "2026-09-08T22:31:18.576140+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 35.710732
+    },
+    {
+      "agent": "outcome_attribution",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "degraded": 22,
+        "ok": 23
+      },
+      "sample_48h_returncodes": {
+        "0": 45
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:29:04.006844+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:29:04.006844+00:00",
+        "ended_at": "2026-09-08T22:29:04.038089+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T10:28:17.158854+00:00",
+      "last_success_ended_at": "2026-09-08T10:28:17.204991+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 0.065398
+    },
+    {
+      "agent": "paper_fund_historical_replay",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:20:40.908668+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:20:40.908668+00:00",
+        "ended_at": "2026-09-08T22:22:40.312551+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 126.914571
+    },
+    {
+      "agent": "paper_fund_price_replay",
+      "sample_48h_runs": 3,
+      "sample_48h_statuses": {
+        "degraded": 2,
+        "ok": 1
+      },
+      "sample_48h_returncodes": {
+        "0": 3
+      },
+      "latest": {
+        "run_id": "2026-09-08T11:27:39.683585+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T11:27:39.683585+00:00",
+        "ended_at": "2026-09-08T11:31:36.032967+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-07T23:26:27.823416+00:00",
+      "last_success_ended_at": "2026-09-07T23:30:32.957531+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 245.134115
+    },
+    {
+      "agent": "paper_fund_price_replay_admission_backfill",
+      "sample_48h_runs": 3,
+      "sample_48h_statuses": {
+        "degraded": 3
+      },
+      "sample_48h_returncodes": {
+        "0": 3
+      },
+      "latest": {
+        "run_id": "2026-09-08T11:31:37.175790+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T11:31:37.175790+00:00",
+        "ended_at": "2026-09-08T11:35:32.965436+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 235.789646
+    },
+    {
+      "agent": "paper_fund_simulator",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 23,
+        "ok": 25
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:20:31.710596+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:20:31.710596+00:00",
+        "ended_at": "2026-09-08T22:20:40.744056+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T11:25:20.755566+00:00",
+      "last_success_ended_at": "2026-09-08T11:25:31.781864+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 34.843522
+    },
+    {
+      "agent": "paper_trader_integrity",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:26:02.673758+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:26:02.673758+00:00",
+        "ended_at": "2026-09-08T22:26:05.026468+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 20.518123
+    },
+    {
+      "agent": "pipeline_smoke_check",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:15:11.137170+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:15:11.137170+00:00",
+        "ended_at": "2026-09-08T22:15:15.897519+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:15:11.137170+00:00",
+      "last_success_ended_at": "2026-09-08T22:15:15.897519+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 18.802423
+    },
+    {
+      "agent": "portfolio_risk_manager",
+      "sample_48h_runs": 96,
+      "sample_48h_statuses": {
+        "ok": 92,
+        "failed_optional": 4
+      },
+      "sample_48h_returncodes": {
+        "0": 92,
+        "1": 4
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:25:32.795137+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:25:32.795137+00:00",
+        "ended_at": "2026-09-08T22:25:35.034270+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:25:32.795137+00:00",
+      "last_success_ended_at": "2026-09-08T22:25:35.034270+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 21.777544
+    },
+    {
+      "agent": "prediction_market_signal",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:19:43.849850+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:19:43.849850+00:00",
+        "ended_at": "2026-09-08T22:19:49.154637+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:19:43.849850+00:00",
+      "last_success_ended_at": "2026-09-08T22:19:49.154637+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 20.21307
+    },
+    {
+      "agent": "profit_improvement_monitor",
+      "sample_48h_runs": 44,
+      "sample_48h_statuses": {
+        "ok": 29,
+        "failed_optional": 15
+      },
+      "sample_48h_returncodes": {
+        "0": 29,
+        "1": 15
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:29:11.451630+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:29:11.451630+00:00",
+        "ended_at": "2026-09-08T22:30:38.676143+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:29:11.451630+00:00",
+      "last_success_ended_at": "2026-09-08T22:30:38.676143+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 103.862959
+    },
+    {
+      "agent": "recommendation_agent",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:24:28.817224+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:24:28.817224+00:00",
+        "ended_at": "2026-09-08T22:24:40.137028+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:24:28.817224+00:00",
+      "last_success_ended_at": "2026-09-08T22:24:40.137028+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 21.374767
+    },
+    {
+      "agent": "recommendation_agent_after_disclosure",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:25:09.049394+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:25:09.049394+00:00",
+        "ended_at": "2026-09-08T22:25:20.781272+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:25:09.049394+00:00",
+      "last_success_ended_at": "2026-09-08T22:25:20.781272+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 21.717069
+    },
+    {
+      "agent": "recommendation_audit",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "degraded": 22,
+        "ok": 23
+      },
+      "sample_48h_returncodes": {
+        "0": 45
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:28:59.145154+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:28:59.145154+00:00",
+        "ended_at": "2026-09-08T22:29:01.796674+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T10:28:12.181673+00:00",
+      "last_success_ended_at": "2026-09-08T10:28:14.934750+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 19.18683
+    },
+    {
+      "agent": "recommendation_calibration",
+      "sample_48h_runs": 46,
+      "sample_48h_statuses": {
+        "ok": 46
+      },
+      "sample_48h_returncodes": {
+        "0": 46
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:26:45.260920+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:26:45.260920+00:00",
+        "ended_at": "2026-09-08T22:26:56.595519+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:26:45.260920+00:00",
+      "last_success_ended_at": "2026-09-08T22:26:56.595519+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 12.23332
+    },
+    {
+      "agent": "recommendation_critic",
+      "sample_48h_runs": 96,
+      "sample_48h_statuses": {
+        "ok": 88,
+        "failed_optional": 8
+      },
+      "sample_48h_returncodes": {
+        "0": 88,
+        "1": 8
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:25:29.948865+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:25:29.948865+00:00",
+        "ended_at": "2026-09-08T22:25:32.480971+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:25:29.948865+00:00",
+      "last_success_ended_at": "2026-09-08T22:25:32.480971+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 28.724728
+    },
+    {
+      "agent": "recommendation_desk_lead",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "degraded": 22,
+        "ok": 23
+      },
+      "sample_48h_returncodes": {
+        "0": 45
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:28:52.348370+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:28:52.348370+00:00",
+        "ended_at": "2026-09-08T22:28:57.247230+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T10:28:06.248659+00:00",
+      "last_success_ended_at": "2026-09-08T10:28:12.017163+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 30.443509
+    },
+    {
+      "agent": "recommendation_funnel",
+      "sample_48h_runs": 46,
+      "sample_48h_statuses": {
+        "degraded": 23,
+        "ok": 23
+      },
+      "sample_48h_returncodes": {
+        "0": 46
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:26:44.994759+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:26:44.994759+00:00",
+        "ended_at": "2026-09-08T22:26:45.097119+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T10:26:03.716134+00:00",
+      "last_success_ended_at": "2026-09-08T10:26:03.837400+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 0.207193
+    },
+    {
+      "agent": "recommendation_horizon_router",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "degraded": 22,
+        "ok": 23
+      },
+      "sample_48h_returncodes": {
+        "0": 45
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:27:09.292055+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:27:09.292055+00:00",
+        "ended_at": "2026-09-08T22:27:12.034728+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T10:26:23.557829+00:00",
+      "last_success_ended_at": "2026-09-08T10:26:24.954229+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 28.446392
+    },
+    {
+      "agent": "recommendation_outcome_tracker",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 41,
+        "failed_optional": 7
+      },
+      "sample_48h_returncodes": {
+        "0": 41,
+        "1": 7
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:26:14.333005+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:26:14.333005+00:00",
+        "ended_at": "2026-09-08T22:26:43.903180+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:26:14.333005+00:00",
+      "last_success_ended_at": "2026-09-08T22:26:43.903180+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 48.991994
+    },
+    {
+      "agent": "recommendation_score_calibrator",
+      "sample_48h_runs": 46,
+      "sample_48h_statuses": {
+        "degraded": 42,
+        "failed_optional": 4
+      },
+      "sample_48h_returncodes": {
+        "0": 42,
+        "1": 4
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:26:57.694948+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:26:57.694948+00:00",
+        "ended_at": "2026-09-08T22:27:02.637109+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 38.72245
+    },
+    {
+      "agent": "research_experiment_ledger",
+      "sample_48h_runs": 39,
+      "sample_48h_statuses": {
+        "ok": 39
+      },
+      "sample_48h_returncodes": {
+        "0": 39
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:31:08.963818+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:31:08.963818+00:00",
+        "ended_at": "2026-09-08T22:31:09.393554+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:31:08.963818+00:00",
+      "last_success_ended_at": "2026-09-08T22:31:09.393554+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 12.371634
+    },
+    {
+      "agent": "research_hypothesis",
+      "sample_48h_runs": 43,
+      "sample_48h_statuses": {
+        "ok": 43
+      },
+      "sample_48h_returncodes": {
+        "0": 43
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:30:50.928531+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:30:50.928531+00:00",
+        "ended_at": "2026-09-08T22:30:53.464751+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:30:50.928531+00:00",
+      "last_success_ended_at": "2026-09-08T22:30:53.464751+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 14.964711
+    },
+    {
+      "agent": "research_org_orchestrator",
+      "sample_48h_runs": 27,
+      "sample_48h_statuses": {
+        "ok": 27
+      },
+      "sample_48h_returncodes": {
+        "0": 27
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:31:25.910003+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:31:25.910003+00:00",
+        "ended_at": "2026-09-08T22:31:28.318180+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:31:25.910003+00:00",
+      "last_success_ended_at": "2026-09-08T22:31:28.318180+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 10.268512
+    },
+    {
+      "agent": "selective_admission_gate",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "degraded": 41,
+        "failed_optional": 4
+      },
+      "sample_48h_returncodes": {
+        "0": 41,
+        "1": 4
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:27:04.431645+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:27:04.431645+00:00",
+        "ended_at": "2026-09-08T22:27:07.596395+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 18.92539
+    },
+    {
+      "agent": "short_horizon_profit_profile",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:20:02.707928+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:20:02.707928+00:00",
+        "ended_at": "2026-09-08T22:20:04.922828+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 12.45789
+    },
+    {
+      "agent": "simulation_validation_worker",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 34,
+        "degraded": 14
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:17:11.596437+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:17:11.596437+00:00",
+        "ended_at": "2026-09-08T22:17:24.920163+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:17:11.596437+00:00",
+      "last_success_ended_at": "2026-09-08T22:17:24.920163+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 26.128785
+    },
+    {
+      "agent": "strategy_context_outcome_ledger",
+      "sample_48h_runs": 47,
+      "sample_48h_statuses": {
+        "ok": 47
+      },
+      "sample_48h_returncodes": {
+        "0": 47
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:26:44.071171+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:26:44.071171+00:00",
+        "ended_at": "2026-09-08T22:26:44.830177+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:26:44.071171+00:00",
+      "last_success_ended_at": "2026-09-08T22:26:44.830177+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 20.667143
+    },
+    {
+      "agent": "strategy_context_router",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:20:07.931802+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:20:07.931802+00:00",
+        "ended_at": "2026-09-08T22:20:10.626713+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:20:07.931802+00:00",
+      "last_success_ended_at": "2026-09-08T22:20:10.626713+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 18.034213
+    },
+    {
+      "agent": "strategy_director",
+      "sample_48h_runs": 44,
+      "sample_48h_statuses": {
+        "ok": 33,
+        "degraded": 10,
+        "failed_optional": 1
+      },
+      "sample_48h_returncodes": {
+        "0": 43,
+        "124": 1
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:30:39.771695+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:30:39.771695+00:00",
+        "ended_at": "2026-09-08T22:30:46.440553+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:30:39.771695+00:00",
+      "last_success_ended_at": "2026-09-08T22:30:46.440553+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 60.027679
+    },
+    {
+      "agent": "strategy_generator",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:17:07.415772+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:17:07.415772+00:00",
+        "ended_at": "2026-09-08T22:17:08.644258+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:17:07.415772+00:00",
+      "last_success_ended_at": "2026-09-08T22:17:08.644258+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 14.402421
+    },
+    {
+      "agent": "strategy_lifecycle",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:17:39.269973+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:17:39.269973+00:00",
+        "ended_at": "2026-09-08T22:17:50.112831+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:17:39.269973+00:00",
+      "last_success_ended_at": "2026-09-08T22:17:50.112831+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 14.692152
+    },
+    {
+      "agent": "strategy_novelty_pruner",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:17:38.396987+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:17:38.396987+00:00",
+        "ended_at": "2026-09-08T22:17:39.106807+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:17:38.396987+00:00",
+      "last_success_ended_at": "2026-09-08T22:17:39.106807+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 15.944179
+    },
+    {
+      "agent": "strategy_success_optimizer",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "degraded": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:17:57.500987+00:00",
+        "status": "degraded",
+        "started_at": "2026-09-08T22:17:57.500987+00:00",
+        "ended_at": "2026-09-08T22:17:57.905974+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": null,
+      "last_success_ended_at": null,
+      "unfinished_in_sample": 0,
+      "duration_max": 0.503888
+    },
+    {
+      "agent": "strategy_tail_risk_filter",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:17:54.010809+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:17:54.010809+00:00",
+        "ended_at": "2026-09-08T22:17:57.338403+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:17:54.010809+00:00",
+      "last_success_ended_at": "2026-09-08T22:17:57.338403+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 12.658039
+    },
+    {
+      "agent": "suborg_summary",
+      "sample_48h_runs": 52,
+      "sample_48h_statuses": {
+        "ok": 38,
+        "failed_optional": 2,
+        "degraded": 12
+      },
+      "sample_48h_returncodes": {
+        "0": 50,
+        "124": 2
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:31:33.247895+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:31:33.247895+00:00",
+        "ended_at": "2026-09-08T22:31:57.956085+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:31:33.247895+00:00",
+      "last_success_ended_at": "2026-09-08T22:31:57.956085+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 120.115875
+    },
+    {
+      "agent": "supply_close_strength_scout",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:18:05.704457+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:18:05.704457+00:00",
+        "ended_at": "2026-09-08T22:18:09.814309+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:18:05.704457+00:00",
+      "last_success_ended_at": "2026-09-08T22:18:09.814309+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 13.980877
+    },
+    {
+      "agent": "supply_weight_evaluator",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "ok": 45
+      },
+      "sample_48h_returncodes": {
+        "0": 45
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:27:21.381120+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:27:21.381120+00:00",
+        "ended_at": "2026-09-08T22:27:47.634324+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:27:21.381120+00:00",
+      "last_success_ended_at": "2026-09-08T22:27:47.634324+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 44.728501
+    },
+    {
+      "agent": "target_return_adjustment_evaluator",
+      "sample_48h_runs": 45,
+      "sample_48h_statuses": {
+        "ok": 45
+      },
+      "sample_48h_returncodes": {
+        "0": 45
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:27:47.795957+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:27:47.795957+00:00",
+        "ended_at": "2026-09-08T22:28:52.180017+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:27:47.795957+00:00",
+      "last_success_ended_at": "2026-09-08T22:28:52.180017+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 75.388586
+    },
+    {
+      "agent": "theme_spillover_backtest",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:18:09.979541+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:18:09.979541+00:00",
+        "ended_at": "2026-09-08T22:18:17.011227+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:18:09.979541+00:00",
+      "last_success_ended_at": "2026-09-08T22:18:17.011227+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 21.252588
+    },
+    {
+      "agent": "universe_curator",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:15:25.200778+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:15:25.200778+00:00",
+        "ended_at": "2026-09-08T22:16:55.308625+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:15:25.200778+00:00",
+      "last_success_ended_at": "2026-09-08T22:16:55.308625+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 109.753999
+    },
+    {
+      "agent": "universe_discovery",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:15:16.077608+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:15:16.077608+00:00",
+        "ended_at": "2026-09-08T22:15:18.824985+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:15:16.077608+00:00",
+      "last_success_ended_at": "2026-09-08T22:15:18.824985+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 12.513754
+    },
+    {
+      "agent": "volatility_harvest_retest",
+      "sample_48h_runs": 48,
+      "sample_48h_statuses": {
+        "ok": 48
+      },
+      "sample_48h_returncodes": {
+        "0": 48
+      },
+      "latest": {
+        "run_id": "2026-09-08T22:20:05.113307+00:00",
+        "status": "ok",
+        "started_at": "2026-09-08T22:20:05.113307+00:00",
+        "ended_at": "2026-09-08T22:20:07.767721+00:00",
+        "returncode": 0
+      },
+      "last_success_started_at": "2026-09-08T22:20:05.113307+00:00",
+      "last_success_ended_at": "2026-09-08T22:20:07.767721+00:00",
+      "unfinished_in_sample": 0,
+      "duration_max": 13.892768
+    }
+  ],
+  "research_progress": {
+    "hypothesis_count": 10,
+    "plan_count": 1,
+    "judgment_count": 1,
+    "ledger_new_entries": 1,
+    "ledger_repeat_count": 1,
+    "ledger_deduped_repeat_count": 0,
+    "ledger_delta_count": 1,
+    "judgments": {
+      "count": 1,
+      "items": [
+        {
+          "allowed_next_step": "[text omitted]",
+          "confidence": "low",
+          "decision": "needs_more_samples",
+          "expected_impact": "[text omitted]",
+          "hypothesis_ids": {
+            "count": 1,
+            "items": [
+              "[text omitted]"
+            ]
+          },
+          "output": "[text omitted]",
+          "output_status": "degraded",
+          "proposal": {
+            "authority": "proposal_only",
+            "real_trading": false,
+            "route": "[text omitted]"
+          },
+          "real_trading": false,
+          "reason": "isolated runner metrics={'planned_total': 26063, 'processed_combinations': 240, 'audited_items': 0, 'scoped_combination_count': 49500}",
+          "requires_approval": false,
+          "risk": "low",
+          "targets": {
+            "count": 1,
+            "items": [
+              "[text omitted]"
+            ]
+          },
+          "task": "[text omitted]"
+        }
+      ]
+    }
+  }
+}

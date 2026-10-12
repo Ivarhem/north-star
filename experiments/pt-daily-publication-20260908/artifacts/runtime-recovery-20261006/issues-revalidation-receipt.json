@@ -1,0 +1,22 @@
+{
+  "operation": "issues_only_revalidation",
+  "pipeline_run_id": "20807439ac6740feae180b5b0ce3733a",
+  "batch_execution_id": "c30ac4dd5dd1472881d7e383958bd09c",
+  "status": "partial",
+  "receipt": {
+    "candidate_id": "113cb523145f791a69b05c624657ec0d35611e425b4e25ee53e4d011600fbc9a",
+    "commit_clock_version": 1,
+    "evaluated_at": "2026-10-06T13:35:37.592935+00:00",
+    "outcome": "partial",
+    "reused": false,
+    "scope": "issues",
+    "stored_at": "2026-10-06T13:35:46.600362+00:00",
+    "committed_at": "2026-10-06T13:35:46.704280+00:00",
+    "commit_observation": "post_commit"
+  },
+  "original_envelope_hash_verified": true,
+  "protected_scopes_unchanged": true,
+  "provider_calls": 0,
+  "eligible_count": 293,
+  "excluded_count": 2
+}

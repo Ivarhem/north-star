@@ -1,0 +1,54 @@
+✔ actual overview uses three scopes and explicit synthetic limitation (49.788958ms)
+✔ article default projection cannot present unknown price as fact (0.916083ms)
+✔ offline feed response reaches actual current article renderer (1.094208ms)
+✔ positive technical source retains facts and contrary evidence (0.934625ms)
+✔ detail retains all source times hypotheses and contrary evidence (2.646791ms)
+✔ confirmed zero is not filter empty or unavailable (3.374708ms)
+✔ expired records visibly remain historical (3.67875ms)
+✔ failed attempt cannot erase original published identity (2.657542ms)
+✔ no publication cannot claim a preserved previous publication (1.906ms)
+✔ related return preserves scope and search in URL (3.268916ms)
+✔ operations separate process and semantic state (0.644584ms)
+✔ paper return and absent value have distinct displays (1.476583ms)
+✔ archive history is paged and historical with common Korean formatting (11.612ms)
+✔ actual detail query connects all three scopes without asserting causation (1.97725ms)
+✔ untrusted source text and URLs cannot inject scripts (0.8275ms)
+✔ times readable in Korean KST and missing means unknown (0.378333ms)
+✔ export actual view HTML for operator visual inspection (16.01675ms)
+✔ related links carry distinct category names (1.843542ms)
+✔ rule extracted events show real subject report times and honest limitations (2.214875ms)
+✔ unconnected event cannot pretend a proven chain (2.02225ms)
+✔ history zero remains zero and null unknown without raw buy sell prose (1.722083ms)
+✖ actual automatic EOD card separates research from real time (3.664291ms)
+✔ first automatic cycle shows waiting not a zero return (0.928708ms)
+✔ following cycle shows actual computed return and pinned assumptions (1.414084ms)
+✔ revised source blocks current return and labels preserved previous result (1.341541ms)
+✔ export automatic actual renderer with source and fixed cost disclosures (10.51875ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 333.19375
+
+✖ failing tests:
+
+test at tests_terminal/test_ui.mjs:37:2
+✖ actual automatic EOD card separates research from real time (3.664291ms)
+  AssertionError [ERR_ASSERTION]: 거래 세션
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_ui.mjs:37:218)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

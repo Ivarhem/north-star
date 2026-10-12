@@ -1,0 +1,144 @@
+test_daily_bar_date_precision_is_valid_for_daily_use (test_daily_publication.DailyPublicationTests.test_daily_bar_date_precision_is_valid_for_daily_use) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK
+test_daily_bar_does_not_become_realtime_quote (test_daily_publication.DailyPublicationTests.test_daily_bar_does_not_become_realtime_quote) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK
+test_weekend_and_synthetic_holiday_follow_explicit_calendar (test_daily_publication.DailyPublicationTests.test_weekend_and_synthetic_holiday_follow_explicit_calendar) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK
+test_us_session_is_not_korean_local_date (test_daily_publication.DailyPublicationTests.test_us_session_is_not_korean_local_date) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK
+test_session_close_handles_dst_and_short_session_metadata (test_daily_publication.DailyPublicationTests.test_session_close_handles_dst_and_short_session_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK
+test_missing_calendar_or_market_stays_unknown (test_daily_publication.DailyPublicationTests.test_missing_calendar_or_market_stays_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK
+test_new_collection_does_not_refresh_old_source (test_daily_publication.DailyPublicationTests.test_new_collection_does_not_refresh_old_source) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK
+test_intraday_source_time_is_required (test_daily_publication.DailyPublicationTests.test_intraday_source_time_is_required) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.137s
+
+OK
+test_future_or_conflicting_source_time_is_not_repaired_silently (test_daily_publication.DailyPublicationTests.test_future_or_conflicting_source_time_is_not_repaired_silently) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK
+test_old_article_remains_background_evidence (test_daily_publication.DailyPublicationTests.test_old_article_remains_background_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK
+test_article_correction_preserves_original_version (test_daily_publication.DailyPublicationTests.test_article_correction_preserves_original_version) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.157s
+
+OK
+test_unchanged_input_reuses_analysis (test_daily_publication.DailyPublicationTests.test_unchanged_input_reuses_analysis) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.154s
+
+OK
+test_unchanged_content_new_session_rechecks_freshness (test_daily_publication.DailyPublicationTests.test_unchanged_content_new_session_rechecks_freshness) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.119s
+
+OK
+test_contract_or_calendar_change_invalidates_relevant_cached_decision (test_daily_publication.DailyPublicationTests.test_contract_or_calendar_change_invalidates_relevant_cached_decision) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.136s
+
+OK
+test_proven_optional_research_no_longer_delays_core_publication (test_daily_publication.DailyPublicationTests.test_proven_optional_research_no_longer_delays_core_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.083s
+
+OK
+test_optional_label_does_not_override_actual_required_dependency (test_daily_publication.DailyPublicationTests.test_optional_label_does_not_override_actual_required_dependency) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.079s
+
+OK
+test_post_publication_research_failure_preserves_published_result (test_daily_publication.DailyPublicationTests.test_post_publication_research_failure_preserves_published_result) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.079s
+
+OK
+test_required_gate_failure_preserves_previous_valid_generation (test_daily_publication.DailyPublicationTests.test_required_gate_failure_preserves_previous_valid_generation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.084s
+
+OK
+test_normal_zero_recommendations_differs_from_failure_empty_array (test_daily_publication.DailyPublicationTests.test_normal_zero_recommendations_differs_from_failure_empty_array) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.144s
+
+OK
+test_partial_scopes_keep_their_actual_generation_and_source_time (test_daily_publication.DailyPublicationTests.test_partial_scopes_keep_their_actual_generation_and_source_time) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.110s
+
+OK
+test_interrupted_publication_is_atomic_and_retry_is_idempotent (test_daily_publication.DailyPublicationTests.test_interrupted_publication_is_atomic_and_retry_is_idempotent) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.183s
+
+OK
+test_overlapping_attempts_preserve_writer_ownership_and_newer_valid_result (test_daily_publication.DailyPublicationTests.test_overlapping_attempts_preserve_writer_ownership_and_newer_valid_result) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.425s
+
+OK
+test_fixed_input_decisions_auth_and_phase1_state_contracts_are_preserved (test_daily_publication.DailyPublicationTests.test_fixed_input_decisions_auth_and_phase1_state_contracts_are_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.342s
+
+OK
+test_resource_measurement_and_natural_run_claims_are_evidence_scoped (test_daily_publication.DailyPublicationTests.test_resource_measurement_and_natural_run_claims_are_evidence_scoped) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

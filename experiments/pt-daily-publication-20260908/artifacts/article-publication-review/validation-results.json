@@ -1,0 +1,178 @@
+{
+  "schema": "paper_trader.writer_guard_review.v1",
+  "review": "pt_recovery_writer_guard_fix_20260909_01",
+  "sealed_at": "2026-09-08T23:58:18.323043+00:00",
+  "local_status": "passed",
+  "release_ready": false,
+  "python": {
+    "affected-tests-final.log": {
+      "passed": 83,
+      "sha256": "ca7d5c749d74da637633828201f350f3a3e54600588764d2d78dd0d728ea240f"
+    },
+    "writer-tests-final.log": {
+      "passed": 10,
+      "sha256": "fda925b62ecc831e5aaa8f9615c7e8b2ecca6865b2573b7300b324e33781e6c7"
+    }
+  },
+  "unique_python_tests": 84,
+  "overlap_note": "83 affected tests plus one new wrapper test; final writer10 overlaps prior writer9.",
+  "node": {
+    "passed": 21,
+    "failed": 0,
+    "log": "artifacts/writer-guard-review/ui-tests-final.log"
+  },
+  "acceptance_cases": [
+    {
+      "id": "daily_bar_date_precision_is_valid_for_daily_use",
+      "status": "passed"
+    },
+    {
+      "id": "daily_bar_does_not_become_realtime_quote",
+      "status": "passed"
+    },
+    {
+      "id": "weekend_and_synthetic_holiday_follow_explicit_calendar",
+      "status": "passed"
+    },
+    {
+      "id": "us_session_is_not_korean_local_date",
+      "status": "passed"
+    },
+    {
+      "id": "session_close_handles_dst_and_short_session_metadata",
+      "status": "passed"
+    },
+    {
+      "id": "missing_calendar_or_market_stays_unknown",
+      "status": "passed"
+    },
+    {
+      "id": "new_collection_does_not_refresh_old_source",
+      "status": "passed"
+    },
+    {
+      "id": "intraday_source_time_is_required",
+      "status": "passed"
+    },
+    {
+      "id": "future_or_conflicting_source_time_is_not_repaired_silently",
+      "status": "passed"
+    },
+    {
+      "id": "old_article_remains_background_evidence",
+      "status": "passed"
+    },
+    {
+      "id": "article_correction_preserves_original_version",
+      "status": "passed"
+    },
+    {
+      "id": "unchanged_input_reuses_analysis",
+      "status": "passed"
+    },
+    {
+      "id": "unchanged_content_new_session_rechecks_freshness",
+      "status": "passed"
+    },
+    {
+      "id": "contract_or_calendar_change_invalidates_relevant_cached_decision",
+      "status": "passed"
+    },
+    {
+      "id": "proven_optional_research_no_longer_delays_core_publication",
+      "status": "passed"
+    },
+    {
+      "id": "optional_label_does_not_override_actual_required_dependency",
+      "status": "passed"
+    },
+    {
+      "id": "post_publication_research_failure_preserves_published_result",
+      "status": "passed"
+    },
+    {
+      "id": "required_gate_failure_preserves_previous_valid_generation",
+      "status": "passed"
+    },
+    {
+      "id": "normal_zero_recommendations_differs_from_failure_empty_array",
+      "status": "passed"
+    },
+    {
+      "id": "partial_scopes_keep_their_actual_generation_and_source_time",
+      "status": "passed"
+    },
+    {
+      "id": "interrupted_publication_is_atomic_and_retry_is_idempotent",
+      "status": "passed"
+    },
+    {
+      "id": "overlapping_attempts_preserve_writer_ownership_and_newer_valid_result",
+      "status": "passed"
+    },
+    {
+      "id": "fixed_input_decisions_auth_and_phase1_state_contracts_are_preserved",
+      "status": "passed"
+    },
+    {
+      "id": "resource_measurement_and_natural_run_claims_are_evidence_scoped",
+      "status": "passed"
+    }
+  ],
+  "prior_qa": {
+    "source": "user/operator recovery-qa-01 frozen candidate",
+    "integration": 9,
+    "node": 44,
+    "http": 10,
+    "browser": 29,
+    "baseline_and_candidate_111": "same one preexisting bucket failure",
+    "rerun_broad_suite": false
+  },
+  "package": {
+    "changed_count": 28,
+    "candidate_files": 294,
+    "unchanged_baseline_count": 266,
+    "patch_apply_and_reverse": "passed",
+    "python_312_grammar": "passed",
+    "historical_reports": "unchanged",
+    "manifest_sha256": "40a011423577c33f1d0b214b852f1b0ab6ddf7fd6dce87e2e662f9194e6a3f24",
+    "patch_sha256": "30785cdc33d9dc9d07406a02e358767ea61306815902b6d90ff8a2c421234657"
+  },
+  "manifest_sha256": "40a011423577c33f1d0b214b852f1b0ab6ddf7fd6dce87e2e662f9194e6a3f24",
+  "delta_file_count": 13,
+  "resources": "artifacts/writer-guard-review/resource-comparison.json",
+  "operator_pending": [
+    "current browser29 including stronger headline assertions",
+    "Ubuntu3.12 runtime QA",
+    "recovery deployment",
+    "next natural cycle receipts and publication"
+  ],
+  "remaining_conditions": [
+    "No verified production calendar/provider age policy; no fresh promotion.",
+    "Old writer observations cannot acquire retroactive PID receipts.",
+    "Shared audit directory access and production overhead require operator verification."
+  ],
+  "earlier_failures": [
+    "HTML cache token before seal, corrected.",
+    "Duplicate kill after SIGTERM, corrected idempotently; child stop and exit143 retested."
+  ],
+  "archived_previous_reports": {
+    "RECOVERY_IMPLEMENTATION_REPORT.md": "fc0a61bb18aa616cc5edae7d1259f32f2eded0061194aa5e2db0e637f407faf9",
+    "RECOVERY_PROGRESS.json": "6f4fce2bec6cdefa9b7b809084a9a0d0e4196858c244b0fae704da13a0f18ec4",
+    "package-verification.json": "b08580a33ed9d0014ac41b37e7a36ab79d4497505dab04d3ae26a9fd8ab67e45",
+    "RECOVERY_CHANGED_FILES.json": "4ee0525bed19672b5d4c9f27ff55aa74b7f75f8173f136063664083d830dc342",
+    "validation-results.json": "f350f9ba1c8439659cb84c08ae527879271635b8ddfa9732907f87f253ae700b",
+    "recovery.patch": "9c16f19a950c3764df7e008328ffb6604aa7e7501017311acb1aa88424ea9057"
+  },
+  "final_asset_seal": {
+    "passed": 10,
+    "log": "artifacts/writer-guard-review/asset-seal-tests.log"
+  },
+  "final_log_sha256": {
+    "affected-tests-final.log": "ca7d5c749d74da637633828201f350f3a3e54600588764d2d78dd0d728ea240f",
+    "writer-tests-final.log": "fda925b62ecc831e5aaa8f9615c7e8b2ecca6865b2573b7300b324e33781e6c7",
+    "ui-tests-final.log": "5e46debcf4a47c8410925d18909c8324286ffcd86dd51e8957193f5dd0b7a3d0",
+    "asset-seal-tests.log": "1b97476c58ef5bd1c4a0628f5530b467f1598b8e88f65ee82619b72e87b829c1",
+    "ui-contract.log": "79bcaf7f050161f6dff776d70a4caa86264d89092f6112a29500738a515ed45a"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-09-10T05:55:54.003453+00:00",
+  "previous_turn": "progress: UI code, tests, fixed candidate; Chrome terminal SIGABRT",
+  "this_turn": "progress: harness stale-render race fixed and eight deterministic transition checks; new fixed candidate",
+  "same_browser_blocker_consecutive_turns": 2,
+  "live_browser_process_confirmed": false,
+  "browser_restarted": false,
+  "original_candidate_preserved": true,
+  "only_change_since_previous_candidate": [
+    "tests_terminal/browser.mjs"
+  ],
+  "remaining_requirement": "UI-04 actual Chrome1440/390px and real browser navigation/visual verification",
+  "goal_complete": false
+}

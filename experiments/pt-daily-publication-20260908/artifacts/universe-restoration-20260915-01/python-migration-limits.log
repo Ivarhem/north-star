@@ -1,0 +1,10 @@
+test_all_five_actual_files_receipt_counts_fields_and_exclusions (tests_terminal.test_universe.OfficialMaster.test_all_five_actual_files_receipt_counts_fields_and_exclusions) ... ok
+test_bad_zip_members_encoding_fields_market_duplicate_and_time (tests_terminal.test_universe.OfficialMaster.test_bad_zip_members_encoding_fields_market_duplicate_and_time) ... ok
+test_cross_market_collision_and_unknown_type_are_excluded (tests_terminal.test_universe.OfficialMaster.test_cross_market_collision_and_unknown_type_are_excluded) ... ok
+test_concurrent_lock_never_unlinked (tests_terminal.test_universe.UniverseCycle.test_concurrent_lock_never_unlinked) ... ok
+test_additive_metadata_migration_and_explicit_read_policy_activation (tests_terminal.test_universe.UniverseCycle.test_additive_metadata_migration_and_explicit_read_policy_activation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.594s
+
+OK

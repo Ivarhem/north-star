@@ -1,0 +1,151 @@
+{
+  "at": "2026-09-10T10:35:49.768575+00:00",
+  "status": "native_implementation_complete_operator_pending",
+  "node": {
+    "runtime": "24.15.0",
+    "passed": 23,
+    "recommendations": 14,
+    "research_plan": 4,
+    "price_reference": 5,
+    "log": "node.log"
+  },
+  "fixture": {
+    "fresh": true,
+    "synthetic_only": true,
+    "producer_to_query": "fixture.log",
+    "layout_packets": "0/1/2/3 query-shaped copies for renderer/browser only"
+  },
+  "css_impact": "css-impact.json",
+  "reuse": {
+    "binding01_python": {
+      "passed": 10,
+      "rerun": false,
+      "reason": "all Python/backend/config hashes identical"
+    },
+    "binding01_node": {
+      "passed": 4,
+      "rerun_with_new_fixture": true
+    },
+    "operator_previous_chrome": {
+      "passed": 30,
+      "visual_acceptance": false,
+      "evidence_origin": "user supplied review; no backup access"
+    },
+    "broad_accounting_runner_auth": "unchanged source; no broad rerun"
+  },
+  "browser": {
+    "worker_executed": false,
+    "syntax_checked": true,
+    "operator_new_candidate_pending": true,
+    "harness_cases": 38,
+    "new_geometry_cases": 8,
+    "widths": [
+      1440,
+      390
+    ],
+    "counts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "reason": "known SIGABRT; no retry/install/bypass"
+  },
+  "acceptance": {
+    "desktop_content_tracks": "implemented; actual widths pending operator",
+    "mobile_one_column": "preserved; actual geometry pending operator",
+    "no_empty_section": true,
+    "max3_and_full_list_search_return": true,
+    "research_price_labels_numbers_dates": true,
+    "binding_and_formula_unchanged": true,
+    "source_patch_rollback": true
+  },
+  "outcome_states": {
+    "native_local_implementation_complete": true,
+    "new_candidate_production_deployment_verified": false,
+    "provider429_recovered": false,
+    "actual_recommendation_generation_recovered": false,
+    "future_evaluation_implemented": false,
+    "investment_performance_verified": false
+  },
+  "fixtures": {
+    "generated/fixture.json": "1cd20901dfb30e8fe64a9ade9745bb7717196f2884daa966a1a40ed16fd2f474",
+    "ui/fixture.json": "65218eb433f5a9f6683e80bbbdbbf29ae3c53351fc6dd5ce84cfdf74ae15a756",
+    "rendered/layout-0.html": "a145e82c1f4e3d832132c85c1c953ddf259a1f0842abbe6258738dde79fa7bb6",
+    "rendered/layout-1.html": "a163d00e7fc749b013760891254232c6f2f3b9a26acc353e7a61c5787432a189",
+    "rendered/layout-2.html": "492ac48fb2fb9b1a8d4591899c0c342b02f7d623e455bce3ababdf7d8a7b91cf",
+    "rendered/layout-3.html": "bc07aca1fecec465ec9a72f3ffa41d25736a3cd57e3335de02cef925af0fbc8c",
+    "ui/rendered/all_expired.html": "7d4f2775be79df74e64c557013ee00e54fef220d9117dcc6de3d90c6b71d0aac",
+    "ui/rendered/blocked.html": "ec09ebefc562440421f04ac1a321ed71f180f5469b13281764ddc85e92184024",
+    "ui/rendered/list.html": "b99447adb8e103698dc11f2711580c08c03a125e00d72fd699c511594a175b26",
+    "ui/rendered/normal_zero.html": "2c1dd7fd4793f5f5361831342a9b0ed82c18f681934b12cdf5520ff30105cdac",
+    "ui/rendered/previous.html": "6d9e2d9878d31f7806acd77d98d34c34a2df6dcb0c9f1783e7afb015eab7445a",
+    "ui/rendered/rate_limited.html": "9fde260613ace3e8a61f0e884de3b01ed78bbab1c64e04cd9ab79e3ae306b53a",
+    "ui/rendered/search-zero.html": "060e800202b0f25f8deaeb112f135937782e7e72bb3e318a2f75f380055a1ac2",
+    "ui/rendered/unknown.html": "8cad78d8bd79b1b0d32a96db4fce30bb174b6efc43d42d289c3df0c62f054440",
+    "ui/rendered/valid.html": "4d9ca633b4bce71048917b82952465e9e3f53204b887c0a3aacbf3e28e0d91ca"
+  },
+  "release": {
+    "at": "2026-09-10T10:35:49.768575+00:00",
+    "source_count": 107,
+    "manifest_sha256": "75e13b9a9f077279949a054873ae4833bbeb577b3340962d61a84c6e614f0d9f",
+    "archive_sha256": "8fea6e76263a9ea4f4c648388de2bb31e2f34bb9c0166c4c3e61e984003d18ba",
+    "archive_exact": true,
+    "prior107_and_binding01_unchanged": true,
+    "protected_binding01_hashes": {
+      "configs/daily-acquisition.example.json": "1ba38c5ea526da8fce32aa8f961cad0511284d96c909854ca700b3712be45bf2",
+      "configs/eod-research.example.json": "0f4d7b0b1fb9f4673c0f79dea98f9f4cfbeef720c419236c69f28f474615d404",
+      "configs/news-acquisition.example.json": "f80af412c59bfc629a922fc814daae9338853f718dbc441fcb4d98aecf9cbf38",
+      "configs/news-watch.example.json": "2de58a1df4c592da03f16a03420fb20de8b4f3ba59e82c70c7a723e7f61c063f",
+      "configs/terminal-jobs.json": "4260dcdbe6117a5e2cb1e769e9e4cfbbd0f46d2dac0182bf2d55f287356d7d1b",
+      "configs/terminal-policy.json": "5b283d588d3513f92bac326f75b5b4d98e284e0caed2022cf341aff95b10daee",
+      "terminal/__init__.py": "710c614134c4163385a2d3049eda5d0a290fce02cf7a6b9812302928ce55510f",
+      "terminal/acquisition.py": "21b54e47c9e8166b000676db7a1db684fc888a45829137c99a04e73b4caed344",
+      "terminal/analysis.py": "bcbc1fe707075ddd095372ce9e2cc065b7070fc81395408246ddb35fe11b718d",
+      "terminal/analysis_store.py": "f42abc38599e9140f30fad427d9cb910a920ce6ee67728f8bd28168b853196ff",
+      "terminal/archive.py": "60236d66f1299cb8338d20b59ed764d38f27585a8d94886480bbd904b773cc8b",
+      "terminal/assets/app.js": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4",
+      "terminal/assets/index.html": "6eac71ea184148e4f22ac2fc65fe8fc58bf48169aa87133aee3edb1d24e42d51",
+      "terminal/assets/package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+      "terminal/assets/paper-repeat.js": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41",
+      "terminal/assets/paper-simulation.js": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3",
+      "terminal/assets/views.js": "04f1674820c86c1b5f3380ef902a47a840b0d856942346fb0568e71947fc1750",
+      "terminal/auth.py": "93a425018b916c5ebcc80e151f14aab4f6e1577cc0afb2f35a2fcd572a7454df",
+      "terminal/auto_performance.py": "7af06024b85ca80e49a61e6b9d6881d5da010428501e6c70d0c5fad4ec38b76e",
+      "terminal/cli.py": "f23ceedbe432027d3ac3ccc9ae6a00a9d2c3798542bc14ee6243fa267396493b",
+      "terminal/domain.py": "b5fce34704afbbdd0fdc05ceb838c8394716819f2a965a729871a72a55789303",
+      "terminal/events.py": "a10266a3cf75f50098ee58a2f59a4bf5fec280edf7f78245631b10793c6127ca",
+      "terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+      "terminal/ingestion.py": "34ced396b9ef5bb97bd10e002ba17170bd5ed8d27fb9587c505eed0931138cf2",
+      "terminal/migration.py": "921638f1d09c6b99ca56a933482729e2a420700e1e02f886203d7d1bf0accaf8",
+      "terminal/news_entities.py": "732d6174a5e6321afe9ae0006c8bb4cba7b82a18d6d8d7e862c347683afa00c0",
+      "terminal/paper_execution.py": "e19d5e79f5c475c49852f83e1a2bfc65eb158005bb55500de24b56a5e207849e",
+      "terminal/paper_order_store.py": "611a4217ff546d08b46fa9abb85c15766931ade9f9b4f127ef2d5c8524f7e04e",
+      "terminal/paper_plan.py": "be46d424c0e4bf1f2ba1df77d2e706d4f68b2ec2d2963625ca2820c0e163df5a",
+      "terminal/paper_portfolio.py": "6406a6267534075b21117392e29cad9b8bb03fe90c6298d592429b23db12e459",
+      "terminal/paper_risk.py": "e84f1f40a64378f9c2f007daf67822e52427cdef738aee4490ad8d5b76944402",
+      "terminal/paper_run_store.py": "419c728197bc3c1604bac05e6292744ddee5437b73de30f668c8cc2dde927084",
+      "terminal/paper_runner.py": "bd8da09423e25388159b175641fa0a675fcc2f98a413e1d222d9b0449c3738a9",
+      "terminal/paper_simulation.py": "aad20d4c5f37c4703712891a5c5477636ad4515556ed7246bd92996aef4dc8f5",
+      "terminal/paper_store.py": "8b7d734a1a6746114290a0c799f3ef34b0096ffcb157247227efa5df4acc39fe",
+      "terminal/performance.py": "40603ba0293f1adebaba0612baf0228119962ae536bf60941e621757679cea9e",
+      "terminal/policy.py": "58a9268ddb30ec394aa2a2d272ac6f6779b9d765be743ed4fd237ecd83d2fc0c",
+      "terminal/price_reference.py": "a62452171762d8788a447f2d916dfdab93efd3643ca45163bd979465bb69d999",
+      "terminal/prices.py": "533c00f81f0dba0b09c10520e64743355000c866ab698e91f3d80a88175f5f2f",
+      "terminal/producer.py": "1a1e4e400d4b9f621c1e7f2be6bd5bb36f4f4863c6f4006cf92174ffde6d3fb4",
+      "terminal/provider_throttle.py": "a9432ba189f1b32bebd440d9ee094b79a3e5cd50c09087d59da3dfc257581927",
+      "terminal/publication.py": "d09077e7b67e7092124e2c12eabd345054c444c4962d583bdc702ac0cd72ac60",
+      "terminal/qualification.py": "fcc09b638f47e2c0c003c721801ba8a5e537278e2d44c2d8aa3f78ead9c2cf45",
+      "terminal/query.py": "5b81bbba4961f40250a44bbe9fadb8fcad7245c27b96e73b505248c7bcddf280",
+      "terminal/research_price_plan.py": "1f8e2b8c344db4ebce9ad9fd791030ed5223d79ee505ce0352f5f09160eee87b",
+      "terminal/service.py": "0b2b5761b7e1ad39e4455b183c979ba514be5dd241668e475da36420fc97f46f",
+      "terminal/session_calendar.py": "dfc284844e1636eca16994b017ab1f3c11de073f065c4c8a3d649f09aaa79643",
+      "terminal/web.py": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058"
+    },
+    "runtime_changed": [
+      "terminal/assets/components.js",
+      "terminal/assets/tokens.css"
+    ],
+    "release_ready": false
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "phase": "implementation_complete",
+  "updated_at": "2026-09-08T23:36:40.116827+00:00",
+  "summary": "F01–F06 복구 및 실제 생성 파일→재조회→범주 게시→UI 연결 검증 완료. 보호 계약과 기존 배포·감사 증거 보존.",
+  "completed": [
+    "배포본290개 기준21개 수정·검사2개 추가, 후보292개",
+    "원본 cycle/stage identity 전달과 과거 원본 재도장 차단",
+    "안전한 default_off 혼합 보존/위험·활성 미생성 보호",
+    "승인 모집단·조직 건강·프로세스/검사/자격·한국어 상태 구분",
+    "context 동일회차 조회 재사용·예산 부분 결과, 공급자 시각 보존",
+    "narrative 실제 writer 경로 선언, allowlist 불변",
+    "최소 patch 적용·역적용 hash 검증"
+  ],
+  "validation": {
+    "unique_python_tests": 110,
+    "last_retest_passed": 58,
+    "node_passed": 44,
+    "original_acceptance_passed": 24,
+    "known_111_failure": "기준/후보 모두 test_trade_gate_never_promotes_committee_support 한 건, trade_eligible=False 유지",
+    "producer_publication_renderer": "passed_three_scopes",
+    "http_api_auth_assets": "passed",
+    "python312": "문법 검증만 완료; runtime operator 대기"
+  },
+  "remaining_problems": [
+    "No verified production trading-session calendar/provider age contract in current policy.",
+    "Prediction writer three redacted paths remain unattributed; guard retained.",
+    "Context query reduction proven offline; production timeout resolution unverified."
+  ],
+  "operations": {
+    "independent_qa": "pending_operator",
+    "recovery_deployment": "not_performed",
+    "recovery_natural_run": "not_observed",
+    "browser": "worker 기존 sandbox 제한; operator 오프라인 harness 제공",
+    "economic_success": "not_claimed"
+  },
+  "next_modularization": "운영 회차 검증 후 단계3b 경계/회귀 기준 인계만 완료, 편집 미착수",
+  "artifact_refs": [
+    "RECOVERY_IMPLEMENTATION_REPORT.md",
+    "RECOVERY_CHANGED_FILES.json",
+    "artifacts/recovery.patch",
+    "artifacts/recovery/validation-results.json",
+    "artifacts/recovery/OPERATOR.md"
+  ]
+}

@@ -1,0 +1,21 @@
+
+> event-flow-local@1.0.0 import
+> node app/scripts/import.mjs app/packets/scope-correction.json
+
+{
+  "attempt_id": "c2e2e839-619a-4d75-81e2-ec41207b6b21",
+  "started_at": "2026-09-08T05:22:49.917Z",
+  "status": "unchanged",
+  "processing_counts": {
+    "sources": 8,
+    "events": 6,
+    "edges": 4,
+    "flows": 2,
+    "changes": 0
+  },
+  "operator_review_time_ms": null,
+  "input_sha256": "3c981c599bedcfc5466bd30968d0a0c2a936ad05e8cd53214ce9bd133200f204",
+  "accepted_digest": "7055193504560118fe03e2c6921e0a1f4edc34095fce5e055531b3834d22ecb2",
+  "finished_at": "2026-09-08T05:22:49.973Z",
+  "elapsed_ms": 56.45
+}

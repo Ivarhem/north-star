@@ -1,0 +1,8 @@
+{
+  "at": "2026-09-10T06:04:31.223960+00:00",
+  "manifest_sha256": "d0ae9476d6b864b8889776324ba3e2670c7264cea85e221f54017ec8f230bc77",
+  "chrome_functional_checks_passed": 18,
+  "visual_acceptance_passed": false,
+  "finding": "UI02 full issuecards leave empty right column; compact preview and fullwidth populated sections required",
+  "production_deployed": false
+}

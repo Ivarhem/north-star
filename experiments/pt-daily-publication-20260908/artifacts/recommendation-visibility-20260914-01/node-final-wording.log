@@ -1,0 +1,28 @@
+✔ UI01 rate limit is waiting not a completed zero; no fabricated recovery time (58.835917ms)
+✔ UI01 zero unknown blocked current and expired are distinct (23.5545ms)
+✔ UI01 current count uses record validity not old eligible_count (39.90125ms)
+✔ UI02 full width recommendation then two status tiles and separate populated content (3.715833ms)
+✔ UI02 compact excerpt omits full warnings and counterevidence only on overview (5.163792ms)
+✔ UI02 recommendation summary has one reason and recommendation-first CTA (CR011 supersedes article-first) with detail disclosure (11.022791ms)
+✔ UI02 each populated scope has its own full-width bounded content; empty recommendations retain status slot (CR011) (49.987917ms)
+✔ UI02 clamps are overview-only and full source text is preserved for detail (4.020833ms)
+✔ UI02 layout fixtures preserve actual 0/1/2/3 previews per populated scope and links (26.870667ms)
+✔ UI03 group expiry cannot erase 183 individually current articles (5.757292ms)
+✔ UI03 all expired and unknown are not promoted; genuine mentions only (1.795042ms)
+✔ UI02 twenty at a time keeps every record reachable and preserves filter return (964.145084ms)
+✔ UI02 filter zero is not analysis zero and list preserves all evidence (3.198792ms)
+✔ UI04 actual rendered HTML snapshots for every state and filtered list (48.971041ms)
+✔ CR011 first 429 failure retains recommendation area before 298 articles, not a zero result (63.349292ms)
+✔ CR011 completion, original analysis, publication and unknown are distinct (7.51325ms)
+✔ CR011 retry lower bound is not a schedule or assurance; news and price remain distinct (5.457083ms)
+✔ CR011 valid 1/2/3 recommendation previews precede support tiles and preserve price/source/detail (27.07425ms)
+✔ CR011 zero unknown expired retain the recommendation slot without fabricated prices (14.791958ms)
+✔ CR011 shared rendering retains evidence, performance, operations and old schedule boundaries (6.006791ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1981.556292

@@ -1,0 +1,61 @@
+✔ UI01 rate limit is waiting not a completed zero; no fabricated recovery time (56.77425ms)
+✔ UI01 zero unknown blocked current and expired are distinct (22.423084ms)
+✔ UI01 current count uses record validity not old eligible_count (39.142541ms)
+✔ UI02 full width recommendation then two bounded supporting previews (4.277959ms)
+✔ UI03 group expiry cannot erase 183 individually current articles (5.990083ms)
+✔ UI03 all expired and unknown are not promoted; genuine mentions only (1.765792ms)
+✔ UI02 twenty at a time keeps every record reachable and preserves filter return (843.04925ms)
+✔ UI02 filter zero is not analysis zero and list preserves all evidence (4.233834ms)
+✔ UI04 actual rendered HTML snapshots for every state and filtered list (45.594333ms)
+✔ actual overview uses three scopes and explicit synthetic limitation (66.407916ms)
+✔ article default projection cannot present unknown price as fact (1.06675ms)
+✔ offline feed response reaches actual current article renderer (3.252417ms)
+✔ positive technical source retains facts and contrary evidence (0.740208ms)
+✔ detail retains all source times hypotheses and contrary evidence (2.660583ms)
+✔ confirmed zero is not filter empty or unavailable (7.607084ms)
+✔ expired records visibly remain historical (4.320584ms)
+✔ failed attempt cannot erase original published identity (4.332ms)
+✖ no publication cannot claim a preserved previous publication (7.405ms)
+✔ related return preserves scope and search in URL (2.822125ms)
+✔ operations separate process and semantic state (0.677417ms)
+✔ paper return and absent value have distinct displays (1.7725ms)
+✔ archive history is paged and historical with common Korean formatting (3.219875ms)
+✔ actual detail query connects all three scopes without asserting causation (1.319958ms)
+✔ untrusted source text and URLs cannot inject scripts (0.669792ms)
+✔ times readable in Korean KST and missing means unknown (0.491917ms)
+✔ export actual view HTML for operator visual inspection (18.058584ms)
+✔ related links carry distinct category names (1.361333ms)
+✔ rule extracted events show real subject report times and honest limitations (2.20425ms)
+✔ unconnected event cannot pretend a proven chain (1.399709ms)
+✔ history zero remains zero and null unknown without raw buy sell prose (1.849416ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 29
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1688.107625
+
+✖ failing tests:
+
+test at tests_terminal/test_ui.mjs:19:1
+✖ no publication cannot claim a preserved previous publication (7.405ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /게시 가능한 자료를 확인하지 못했어/. Input:
+  
+  '<h1>시장 개요</h1><p class="subtle">추천 판단과 현재 유효한 근거를 먼저 확인해.</p><section class="panel scope-panel recommendation-summary" data-scope="recommendations"><header class="section-heading"><h2>추천 · 검사 보류</h2><span class="badge warn">검사 보류</span></header><p>필요한 근거·자격 검사를 충족하지 못해 게시를 보류했어.</p><p class="scope-totals">현재 유효 0건 · 지난 자료 0건</p><p class="subtle">마지막 분석 09. 09. 12:59 KST</p><p class="subtle">다음 확인: 시세 확보와 자격 검사 결과. 그동안 현재 유효한 기사와 근거를 살펴볼 수 있어.</p><div class="scope-actions"><a class="action-link" href="#evidence?scope=recommendations">추천종목 전체조회 →</a><a class="action-link" href="#evidence?scope=issues">이슈·기사 근거 보기 →</a></div><details class="publication-details"><summary>분석·게시 이력과 보류 근거</summary><p>최근 시도: 정책에 따라 보류</p><p>분석 09. 09. 12:59 KST</p><p>보류 사유: 과거 가격의 거래 세션 미확인 · 가격 유효기간 근거 없음</p></details></section><div class="support-grid"><section class="panel scope-panel " data-scope="issues"><header class="section-heading"><h2>주요 이슈</h2><span class="badge good">현재 유효</span></header><p>각 항목의 원래 분석과 근거 시각을 확인해.</p><p class="scope-totals">현재 유효 1건 · 지난 자료 0건</p><p class="subtle">마지막 분석 09. 09. 12:59 KST</p><p class="subtle">합성 검증 자료 · 운영 실적 아님</p><div class="scope-actions"><a class="action-link" href="#evidence?scope=issues">주요 이슈 전체조회 →</a></div><p class="subtle">미리보기 1건 / 전체 1건 · 현재 유효 자료 우선</p><div class="preview-cards"><article class="card" data-record="issue-54e20011e02a6a04048a5a4ecad3bbde23c5bb8636b153fd2da08e8014ee192e"><header><h3>합성 공급 확대 발표</h3><span class="badge good">현재 유효</span></header><p class="subtle">시장 이슈 · 시장 미확인</p><p class="badge">기사 기반 분석</p><p class="notice">가격 반응 확인 필요</p><div class="meta"><span>분석 09. 09. 12:59 KST</span><span>원문 09. 09. 12:00 KST</span></div><ul class="facts"><li>원문 발췌: 합성기업A는 공급 확대를 발표했다.</li></ul><div class="counter"><h3>주요 반대 근거</h3><ul class="facts"><li>기사의 주장만으로 실제 가격 반응이나 실적 변화를 확정할 수 없어.</li></ul></div><a class="back" href="#evidence/issue-54e20011e02a6a04048a5a4ecad3bbde23c5bb8636b153fd2da08e8014ee192e?from=overview">근거와 사건 흐름 보기 →</a></article></div><details class="publication-details"><summary>분석·게시 이력과 보류 근거</summary><p>최근 시도: 현재 게시</p><p>분석 09. 09. 12:59 KST</p><dl><dt>원래 게시</dt><dd>09. 09. 13:00 KST</dd><dt>원래 분석</dt><dd>09. 09. 12:59 KST</dd><dt>당시 게시·제외</dt><dd>1건 · 0건 (현재 유효 건수와 별개)</dd><dt>원래 실행</dt><dd class="mono">synthetic-run-1</dd><dt>정확한 게시 시각</dt><dd class="mono">2026-09-09T04:00:00+00:00</dd></dl></details></section><section class="panel scope-panel " data-scope="gainers"><header class="section-heading"><h2>급등주</h2><span class="badge warn">검사 보류</span></header><p>필요한 근거·자격 검사를 충족하지 못해 게시를 보류했어.</p><p class="scope-totals">현재 유효 0건 · 지난 자료 0건</p><p class="subtle">마지막 분석 09. 09. 12:59 KST</p><div class="scope-actions"><a class="action-link" href="#evidence?scope=gainers">급등주 전체조회 →</a></div><details class="publication-details"><summary>분석·게시 이력과 보류 근거</summary><p>최근 시도: 정책에 따라 보류</p><p>분석 09. 09. 12:59 KST</p><p>보류 사유: 과거 가격의 거래 세션 미확인 · 가격 유효기간 근거 없음</p></details></section></div>'
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_ui.mjs:19:154)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<h1>시장 개요</h1><p class="subtle">추천 판단과 현재 유효한 근거를 먼저 확인해.</p><section class="panel scope-panel recommendation-summary" data-scope="recommendations"><header class="section-heading"><h2>추천 · 검사 보류</h2><span class="badge warn">검사 보류</span></header><p>필요한 근거·자격 검사를 충족하지 못해 게시를 보류했어.</p><p class="scope-totals">현재 유효 0건 · 지난 자료 0건</p><p class="subtle">마지막 분석 09. 09. 12:59 KST</p><p class="subtle">다음 확인: 시세 확보와 자격 검사 결과. 그동안 현재 유효한 기사와 근거를 살펴볼 수 있어.</p><div class="scope-actions"><a class="action-link" href="#evidence?scope=recommendations">추천종목 전체조회 →</a><a class="action-link" href="#evidence?scope=issues">이슈·기사 근거 보기 →</a></div><details class="publication-details"><summary>분석·게시 이력과 보류 근거</summary><p>최근 시도: 정책에 따라 보류</p><p>분석 09. 09. 12:59 KST</p><p>보류 사유: 과거 가격의 거래 세션 미확인 · 가격 유효기간 근거 없음</p></details></section><div class="support-grid"><section class="panel scope-panel " data-scope="issues"><header class="section-heading"><h2>주요 이슈</h2><span class="badge good">현재 유효</span></header><p>각 항목의 원래 분석과 근거 시각을 확인해.</p><p class="scope-totals">현재 유효 1건 · 지난 자료 0건</p><p class="subtle">마지막 분석 09. 09. 12:59 KST</p><p class="subtle">합성 검증 자료 · 운영 실적 아님</p><div class="scope-actions"><a class="action-link" href="#evidence?scope=issues">주요 이슈 전체조회 →</a></div><p class="subtle">미리보기 1건 / 전체 1건 · 현재 유효 자료 우선</p><div class="preview-cards"><article class="card" data-record="issue-54e20011e02a6a04048a5a4ecad3bbde23c5bb8636b153fd2da08e8014ee192e"><header><h3>합성 공급 확대 발표</h3><span class="badge good">현재 유효</span></header><p class="subtle">시장 이슈 · 시장 미확인</p><p class="badge">기사 기반 분석</p><p class="notice">가격 반응 확인 필요</p><div class="meta"><span>분석 09. 09. 12:59 KST</span><span>원문 09. 09. 12:00 KST</span></div><ul class="facts"><li>원문 발췌: 합성기업A는 공급 확대를 발표했다.</li></ul><div class="counter"><h3>주요 반대 근거</h3><ul class="facts"><li>기사의 주장만으로 실제 가격 반응이나 실적 변화를 확정할 수 없어.</li></ul></div><a class="back" href="#evidence/issue-54e20011e02a6a04048a5a4ecad3bbde23c5bb8636b153fd2da08e8014ee192e?from=overview">근거와 사건 흐름 보기 →</a></article></div><details class="publication-details"><summary>분석·게시 이력과 보류 근거</summary><p>최근 시도: 현재 게시</p><p>분석 09. 09. 12:59 KST</p><dl><dt>원래 게시</dt><dd>09. 09. 13:00 KST</dd><dt>원래 분석</dt><dd>09. 09. 12:59 KST</dd><dt>당시 게시·제외</dt><dd>1건 · 0건 (현재 유효 건수와 별개)</dd><dt>원래 실행</dt><dd class="mono">synthetic-run-1</dd><dt>정확한 게시 시각</dt><dd class="mono">2026-09-09T04:00:00+00:00</dd></dl></details></section><section class="panel scope-panel " data-scope="gainers"><header class="section-heading"><h2>급등주</h2><span class="badge warn">검사 보류</span></header><p>필요한 근거·자격 검사를 충족하지 못해 게시를 보류했어.</p><p class="scope-totals">현재 유효 0건 · 지난 자료 0건</p><p class="subtle">마지막 분석 09. 09. 12:59 KST</p><div class="scope-actions"><a class="action-link" href="#evidence?scope=gainers">급등주 전체조회 →</a></div><details class="publication-details"><summary>분석·게시 이력과 보류 근거</summary><p>최근 시도: 정책에 따라 보류</p><p>분석 09. 09. 12:59 KST</p><p>보류 사유: 과거 가격의 거래 세션 미확인 · 가격 유효기간 근거 없음</p></details></section></div>',
+    expected: /게시 가능한 자료를 확인하지 못했어/,
+    operator: 'match',
+    diff: 'simple'
+  }

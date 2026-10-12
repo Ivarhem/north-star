@@ -1,0 +1,17 @@
+{
+  "source_manifest_matches": true,
+  "health": {
+    "process": "alive",
+    "publication": "not_assessed"
+  },
+  "api_unauthenticated": 401,
+  "published_state": "observing",
+  "operating_arm": "paired_shadow",
+  "closure_application_pending": false,
+  "sessions": 1,
+  "funds": 6,
+  "pending_intents": 14,
+  "fills": 0,
+  "real_trading": false,
+  "next_cycle": "Wed 2026-10-07 17:10:00 KST"
+}

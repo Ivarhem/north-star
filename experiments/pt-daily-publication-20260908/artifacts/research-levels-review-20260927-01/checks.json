@@ -1,0 +1,107 @@
+{
+  "owner_request": "pt_owner_review_20260927_1790515649915",
+  "scope": "read-only bounded CR014 and P2-A safety review",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "checks": [
+    {
+      "check": "python",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "tests_terminal.test_kis_research_levels.KISResearchLevels",
+        "tests_terminal.test_research_price_plan.ResearchPlan",
+        "tests_terminal.test_kis_prices.KISPrices.test_stale_grace_future_calendar_missing_and_adjusted_basis",
+        "tests_terminal.test_kis_prices.KISPrices.test_twenty_bars_both_markets_atomic_reread_readonly_references",
+        "tests_terminal.test_paper_command_guard.CommandGuard",
+        "tests_terminal.test_paper_repeat.PaperRepeat.test_A1_future_ids_not_needed_binding_fixed_and_immutable",
+        "tests_terminal.test_paper_repeat.PaperRepeat.test_A2_ownership_live_direct_command_and_budget",
+        "tests_terminal.test_paper_repeat.PaperRepeat.test_B2_interruptions_recover_in_new_runner_without_duplicate_effects",
+        "tests_terminal.test_paper_repeat.PaperRepeat.test_B2_concurrent_execution_lock_and_stale_progress_cas",
+        "tests_terminal.test_daily_selection.DailySelection.test_rank_risk_order_duplicates_and_plan_independence",
+        "-v"
+      ],
+      "env": {},
+      "started_at": "2026-09-27T13:29:18.510134+00:00",
+      "completed_at": "2026-09-27T13:29:45.892414+00:00",
+      "exit_code": 0,
+      "log": "python.log"
+    },
+    {
+      "check": "adjusted-fixture",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "-B",
+        "-m",
+        "tests_terminal.build_kis_research_fixture",
+        "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-review-20260927-01/adjusted-fixture"
+      ],
+      "env": {},
+      "started_at": "2026-09-27T13:29:45.939016+00:00",
+      "completed_at": "2026-09-27T13:29:47.026820+00:00",
+      "exit_code": 0,
+      "log": "adjusted-fixture.log"
+    },
+    {
+      "check": "original-fixture",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "-B",
+        "-m",
+        "tests_terminal.build_kis_fixture",
+        "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-review-20260927-01/original-fixture"
+      ],
+      "env": {},
+      "started_at": "2026-09-27T13:29:47.028536+00:00",
+      "completed_at": "2026-09-27T13:29:48.298471+00:00",
+      "exit_code": 0,
+      "log": "original-fixture.log"
+    },
+    {
+      "check": "yahoo-fixture",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "-B",
+        "-m",
+        "tests_terminal.build_research_plan_fixture",
+        "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-review-20260927-01/yahoo-fixture"
+      ],
+      "env": {},
+      "started_at": "2026-09-27T13:29:48.299493+00:00",
+      "completed_at": "2026-09-27T13:29:50.345718+00:00",
+      "exit_code": 0,
+      "log": "yahoo-fixture.log"
+    },
+    {
+      "check": "renderer",
+      "command": [
+        "/Users/ivarhem/.nvm/versions/node/v24.15.0/bin/node",
+        "--test",
+        "tests_terminal/test_kis_research_ui.mjs",
+        "tests_terminal/test_kis_ui.mjs",
+        "tests_terminal/test_research_plan_ui.mjs"
+      ],
+      "env": {
+        "PT_KIS_RESEARCH_FIXTURE": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-review-20260927-01/adjusted-fixture",
+        "PT_KIS_FIXTURE": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-review-20260927-01/original-fixture",
+        "PT_TERMINAL_FIXTURE": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-review-20260927-01/yahoo-fixture"
+      },
+      "started_at": "2026-09-27T13:29:50.346465+00:00",
+      "completed_at": "2026-09-27T13:29:50.853613+00:00",
+      "exit_code": 0,
+      "log": "renderer.log"
+    }
+  ],
+  "product_edits": false,
+  "browser_executed": false,
+  "production_accessed": false,
+  "result": "review_complete_no_blocking_defect_found_in_scope",
+  "python_passed": 29,
+  "renderer_passed": 9,
+  "product_source_unchanged": true,
+  "existing_drifts_preserved": true,
+  "operator_record_is_historical": true,
+  "current_production_verified": false
+}

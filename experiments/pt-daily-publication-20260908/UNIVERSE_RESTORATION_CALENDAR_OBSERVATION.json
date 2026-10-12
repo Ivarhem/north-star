@@ -1,0 +1,57 @@
+{
+  "schema": "pt.universe_calendar_observation.v1",
+  "observed_at": "2026-09-15T08:42:37Z",
+  "runtime": "/service/services/paper_trader_releases/runtime-20260909-m5/bin/python",
+  "package_version": "4.13.2",
+  "calendar_utils_sha256": "7d12d53482fe295bd5a9b272a635df2292528b8dc19538c93649fa4ee84b40e6",
+  "mappings": [
+    {
+      "listing_market": "NAS",
+      "exchange": "NASDAQ",
+      "calendar_id": "NASDAQ",
+      "resolved_id": "XNYS"
+    },
+    {
+      "listing_market": "NYS",
+      "exchange": "XNYS",
+      "calendar_id": "XNYS",
+      "resolved_id": "XNYS"
+    },
+    {
+      "listing_market": "AMS",
+      "exchange": "XASE",
+      "calendar_id": "XASE",
+      "resolved_id": "XNYS"
+    }
+  ],
+  "timezone": "America/New_York",
+  "scope": "regular_equity_sessions_only",
+  "checked_sessions": {
+    "2026-09-15": {
+      "open": "13:30Z",
+      "close": "20:00Z"
+    },
+    "2026-11-27": {
+      "open": "14:30Z",
+      "close": "18:00Z"
+    },
+    "2026-12-24": {
+      "open": "14:30Z",
+      "close": "18:00Z"
+    }
+  },
+  "checked_closed_dates": [
+    "2026-09-07",
+    "2026-11-26",
+    "2026-12-25"
+  ],
+  "sources": [
+    "https://www.nyse.com/trade/hours-calendars",
+    "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "https://github.com/gerrymanoim/exchange_calendars"
+  ],
+  "alias_registered_by_operator": false,
+  "market_api_calls": 0,
+  "production_mutated": false,
+  "remaining": "Validate selected final policy through actual session_calendar.generate on Ubuntu; no completed-session qualification inferred from latest raw date."
+}

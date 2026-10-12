@@ -1,0 +1,14 @@
+test_commit_ack_interruption_recovers_conservatively_without_rewriting_old_receipt (tests_terminal.test_news_link.NewsLink.test_commit_ack_interruption_recovers_conservatively_without_rewriting_old_receipt) ... ok
+test_completed_close_is_prior_background_sorted_before_article_not_open_label (tests_terminal.test_news_link.NewsLink.test_completed_close_is_prior_background_sorted_before_article_not_open_label) ... ok
+test_decision_uses_commit_observation_not_evaluation_and_rejects_intervening_bar (tests_terminal.test_news_link.NewsLink.test_decision_uses_commit_observation_not_evaluation_and_rejects_intervening_bar) ... ok
+test_mapping_original_and_record_forgery_fail_closed_for_issues_only (tests_terminal.test_news_link.NewsLink.test_mapping_original_and_record_forgery_fail_closed_for_issues_only) ... ok
+test_multicompany_names_boundaries_and_ambiguous_market (tests_terminal.test_news_link.NewsLink.test_multicompany_names_boundaries_and_ambiguous_market) ... ok
+test_old_news_is_not_current_link_evidence (tests_terminal.test_news_link.NewsLink.test_old_news_is_not_current_link_evidence) ... ok
+test_real_rss_to_bidirectional_query_with_original_name_evidence (tests_terminal.test_news_link.NewsLink.test_real_rss_to_bidirectional_query_with_original_name_evidence) ... ok
+test_same_price_split_metadata_correction_blocks_but_unrelated_raw_change_does_not (tests_terminal.test_news_link.NewsLink.test_same_price_split_metadata_correction_blocks_but_unrelated_raw_change_does_not) ... ok
+test_unrelated_article_does_not_accept_supplied_symbol_or_actor (tests_terminal.test_news_link.NewsLink.test_unrelated_article_does_not_accept_supplied_symbol_or_actor) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.670s
+
+OK

@@ -1,0 +1,10 @@
+{
+  "changed_count": 37,
+  "candidate_files": 298,
+  "unchanged_baseline_count": 261,
+  "patch_apply_and_reverse": "passed",
+  "python_312_grammar": "passed",
+  "historical_reports": "unchanged",
+  "manifest_sha256": "9461dc40317063cca80d5d79dfc4be7dae8df408281812d991e399e1243341bc",
+  "patch_sha256": "8a9eb317490c60bbf47fcea1dea1f28d812410f00d33af3708b5dc61be41aa9d"
+}

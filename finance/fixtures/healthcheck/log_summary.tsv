@@ -1,0 +1,4 @@
+source	severity	count	latest
+receipt-watcher	error	3	timeout while polling sample inbox
+backup-sync	error	1	no recent snapshot marker found
+control-panel	info	12	health checks passed

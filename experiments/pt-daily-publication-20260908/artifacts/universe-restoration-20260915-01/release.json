@@ -1,0 +1,13 @@
+{
+  "baseline_manifest_sha256": "a733ea5719220d5becaa739f3f3b1a33febb31c4bebe974a3ec3267b66943782",
+  "changed_count": 29,
+  "frozen_at": "2026-09-15T08:37:57.105574+00:00",
+  "implementation_complete": true,
+  "manifest_sha256": "55970ee9a50a7f0b37088f1a885b1f7a1fe0b9ed15a1da9a3e97975e5b86c288",
+  "operator_qa_complete": false,
+  "production_deployed": false,
+  "public_evidence_sha256": "075a4303cb8478b18446acf70c322cb55300ac03b29e8ac14c86fc866d7185d1",
+  "release_ready": false,
+  "source_archive_sha256": "d062cba37da796c72b817764af29ecfaff28a58c7eba5c1a95c0e8f76554f5b6",
+  "source_count": 140
+}

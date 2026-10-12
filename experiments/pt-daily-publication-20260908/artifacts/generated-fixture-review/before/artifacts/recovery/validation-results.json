@@ -1,0 +1,229 @@
+{
+  "schema": "paper_trader.article_publication_review.v1",
+  "review": "pt_recovery_article_publication_20260909_01",
+  "sealed_at": "2026-09-09T00:17:10.056460+00:00",
+  "local_status": "passed",
+  "release_ready": false,
+  "environment": {
+    "python": "3.14.7 supplied Mac QA",
+    "node": "24.15.0 supplied",
+    "new_dependencies": false,
+    "network_model_production_calls": 0,
+    "ubuntu_python312_runtime": "pending_operator"
+  },
+  "python": {
+    "affected-tests-final.log": {
+      "passed": 102,
+      "sha256": "d337f621b1adab56eeb8aac11245a1f9e32eee5fceaedc33fc66d697db4933d5"
+    },
+    "final-boundary-tests.log": {
+      "passed": 50,
+      "sha256": "7a851b5b42028011d84e1d60e99540baa9d63e342f0b5908d9309e349657003e"
+    },
+    "article-seal-tests.log": {
+      "passed": 8,
+      "sha256": "d6b7374ca8b1b7b187eb9a11c00aa8dd07eaf14e84cbb1f3f8d6bef503c6e708"
+    }
+  },
+  "unique_python_tests": 103,
+  "overlap_note": "102 affected plus one new boundary test; 50 and 8 reruns overlap.",
+  "node": {
+    "passed": 36,
+    "failed": 0,
+    "sha256": "95b79d9ff2b259a002f226b7054c7a68596847ac1b274c91c7457592bf1de437"
+  },
+  "ui_contract": "passed",
+  "browser_harness_syntax": "passed",
+  "browser": {
+    "performed": false,
+    "reason": "Existing worker sandbox restriction preserved; no install/bypass/attempt.",
+    "operator_checks": 31,
+    "prior_operator_29": "earlier frozen recovery candidate only"
+  },
+  "acceptance_cases": [
+    {
+      "id": "daily_bar_date_precision_is_valid_for_daily_use",
+      "status": "passed"
+    },
+    {
+      "id": "daily_bar_does_not_become_realtime_quote",
+      "status": "passed"
+    },
+    {
+      "id": "weekend_and_synthetic_holiday_follow_explicit_calendar",
+      "status": "passed"
+    },
+    {
+      "id": "us_session_is_not_korean_local_date",
+      "status": "passed"
+    },
+    {
+      "id": "session_close_handles_dst_and_short_session_metadata",
+      "status": "passed"
+    },
+    {
+      "id": "missing_calendar_or_market_stays_unknown",
+      "status": "passed"
+    },
+    {
+      "id": "new_collection_does_not_refresh_old_source",
+      "status": "passed"
+    },
+    {
+      "id": "intraday_source_time_is_required",
+      "status": "passed"
+    },
+    {
+      "id": "future_or_conflicting_source_time_is_not_repaired_silently",
+      "status": "passed"
+    },
+    {
+      "id": "old_article_remains_background_evidence",
+      "status": "passed"
+    },
+    {
+      "id": "article_correction_preserves_original_version",
+      "status": "passed"
+    },
+    {
+      "id": "unchanged_input_reuses_analysis",
+      "status": "passed"
+    },
+    {
+      "id": "unchanged_content_new_session_rechecks_freshness",
+      "status": "passed"
+    },
+    {
+      "id": "contract_or_calendar_change_invalidates_relevant_cached_decision",
+      "status": "passed"
+    },
+    {
+      "id": "proven_optional_research_no_longer_delays_core_publication",
+      "status": "passed"
+    },
+    {
+      "id": "optional_label_does_not_override_actual_required_dependency",
+      "status": "passed"
+    },
+    {
+      "id": "post_publication_research_failure_preserves_published_result",
+      "status": "passed"
+    },
+    {
+      "id": "required_gate_failure_preserves_previous_valid_generation",
+      "status": "passed"
+    },
+    {
+      "id": "normal_zero_recommendations_differs_from_failure_empty_array",
+      "status": "passed"
+    },
+    {
+      "id": "partial_scopes_keep_their_actual_generation_and_source_time",
+      "status": "passed"
+    },
+    {
+      "id": "interrupted_publication_is_atomic_and_retry_is_idempotent",
+      "status": "passed"
+    },
+    {
+      "id": "overlapping_attempts_preserve_writer_ownership_and_newer_valid_result",
+      "status": "passed"
+    },
+    {
+      "id": "fixed_input_decisions_auth_and_phase1_state_contracts_are_preserved",
+      "status": "passed"
+    },
+    {
+      "id": "resource_measurement_and_natural_run_claims_are_evidence_scoped",
+      "status": "passed"
+    }
+  ],
+  "acceptance_note": "24 original meaning contracts exercised by the daily tests in current affected/boundary runs; calendars remain synthetic.",
+  "prior_qa": {
+    "source": "user/operator recovery-qa-01 frozen candidate",
+    "integration": 9,
+    "node": 44,
+    "http": 10,
+    "browser": 29,
+    "baseline_and_candidate_111": "same one preexisting bucket failure",
+    "rerun_broad_suite": false
+  },
+  "known_111_failure": {
+    "rerun_this_review": false,
+    "source": "previous operator baseline/candidate comparison",
+    "test": "test_trade_gate_never_promotes_committee_support",
+    "difference": "watch/research_watch; trade_eligible=False preserved"
+  },
+  "package": {
+    "changed_count": 36,
+    "candidate_files": 298,
+    "unchanged_baseline_count": 262,
+    "patch_apply_and_reverse": "passed",
+    "python_312_grammar": "passed",
+    "historical_reports": "unchanged",
+    "manifest_sha256": "44da6e4cd46580e861546cf058a37f12c6fe05e4a9e3f32aa9a7538ed99d3ed9",
+    "patch_sha256": "bcee4bd1248e39864bc601604e5a290fdd37206815fa89aa85bd1b3baa579663"
+  },
+  "delta_file_count": 13,
+  "resources": {
+    "measured_at": "2026-09-09T00:13:55.535227+00:00",
+    "synthetic_as_of": "2026-09-08T12:00:00+00:00",
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "config_sha256": "3d32a8ef3713333bb3f2157e32d0dc9e4d787b40d1340623fae9288ba6d58011",
+    "synthetic_only": true,
+    "stored_rows": {
+      "snapshots": 1,
+      "revisions": 9,
+      "attempts": 2,
+      "scope_publications": 1
+    },
+    "database_bytes": 200704,
+    "first_model_calls": 0,
+    "retry_model_calls": 0,
+    "retry_processing_state": "checked_no_change",
+    "retry_reused_analyses": 9,
+    "production_storage_growth": null,
+    "reason": "No production pipeline or DB accessed; local synthetic file/core/CLI interval only."
+  },
+  "synthetic_fixture_hashes": {
+    "view.json": "49cb79db5ab8e498f439fa0b66b73179cf758d898d693ce9e950977bd7496935",
+    "expired-view.json": "eecc290dc889822bed89b33921ae3f42db76b16e2d487b9ef723dafdc20495bd",
+    "history-view.json": "94ef0944ea129378bea01a27ca5e1562a3470b3aefbbc2a9327817c0bab28dba",
+    "receipts.json": "960bacffea01faa6d2b5e0d29c8952349140440d001af0519b73625086fc6dd9",
+    "build_fixture.py": "c49622eedf5ec72575af96e03644a365cda86242cd1755a74c1891dbfb13fc2b"
+  },
+  "default_policy_config_sha256": "3d32a8ef3713333bb3f2157e32d0dc9e4d787b40d1340623fae9288ba6d58011",
+  "observed_contracts": [
+    "default physical config -> producer mirror files -> reread -> core publication -> CLI reuse -> query -> actual renderer",
+    "1 admitted / 2 excluded / unknown optional prices / whole attempt partial",
+    "all used articles pass; missing/expired/future/naive/conflicting/no-article records excluded",
+    "current subset only; excluded history retained; readonly expiry; failure before pointer commit; last-good and idempotence",
+    "confirmed zero input distinct from all excluded and unknown policy; price expiry independent",
+    "recommendation protections, gainer price validity, writer receipts and HTTP/asset contracts preserved"
+  ],
+  "earlier_failed_runs_preserved": {
+    "initial-daily-tests.log": "obsolete empty default policy expectation and projection ordering; corrected",
+    "affected-analysis-tests.log": "current vs immutable history and actual 24h expiry contract assertions; exclusions still asserted",
+    "node-tests.log": "scope selection and explicit history state; actual renderer rerun36 passed"
+  },
+  "operator_pending": [
+    "Ubuntu Python3.12 runtime independent QA",
+    "actual browser31 and visual review",
+    "cumulative recovery deployment",
+    "nonempty current valid article subset in a natural cycle",
+    "writer receipt operational permissions/overhead and continued last-good observation"
+  ],
+  "remaining_conditions": [
+    "no verified exchange calendar or default quote-age policy supplied; unverified prices remain limited",
+    "article editorial policy is not provider accuracy/cause/investment/return proof",
+    "no API3b/research/repository modularization started"
+  ],
+  "archived_writer_report_hashes": {
+    "RECOVERY_IMPLEMENTATION_REPORT.md": "f9c1c2fcb38adae26654ca9b5d4d983a2d14216239b6af50a4bfdcb14d006084",
+    "RECOVERY_CHANGED_FILES.json": "40a011423577c33f1d0b214b852f1b0ab6ddf7fd6dce87e2e662f9194e6a3f24",
+    "RECOVERY_PROGRESS.json": "450a4d820942a7dc7834a5b174ca5f3ce91446672330c4884b6c0418f3503a7a",
+    "recovery.patch": "30785cdc33d9dc9d07406a02e358767ea61306815902b6d90ff8a2c421234657",
+    "validation-results.json": "c595d06d389050784588c8ec6079922431e73b6cb13d88a8b35a5a854ecbc7b3",
+    "package-verification.json": "0ba47ef0d63d84b51d1b51472d40a6b2a236f4a4bae1e0a9227296cc7d9e3932"
+  }
+}

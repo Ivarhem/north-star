@@ -1,0 +1,84 @@
+test_canonical_pipeline_report_is_mirrored_to_static (test_confirmed_issue_remediation.ConfirmedIssueRemediationTests.test_canonical_pipeline_report_is_mirrored_to_static) ... ok
+test_fund_consensus_uses_shared_static_writer (test_confirmed_issue_remediation.ConfirmedIssueRemediationTests.test_fund_consensus_uses_shared_static_writer) ... ok
+test_high_score_safety_block_is_observation_not_warning (test_confirmed_issue_remediation.ConfirmedIssueRemediationTests.test_high_score_safety_block_is_observation_not_warning) ... ok
+test_kis_child_timeout_is_reported_without_crashing_stage (test_confirmed_issue_remediation.ConfirmedIssueRemediationTests.test_kis_child_timeout_is_reported_without_crashing_stage) ... ok
+test_kis_stage_and_subprocess_timeouts_are_bounded_consistently (test_confirmed_issue_remediation.ConfirmedIssueRemediationTests.test_kis_stage_and_subprocess_timeouts_are_bounded_consistently) ... ok
+test_optional_agent_failure_does_not_increment_pipeline_failure_streak (test_confirmed_issue_remediation.ConfirmedIssueRemediationTests.test_optional_agent_failure_does_not_increment_pipeline_failure_streak) ... ok
+test_runtime_writer_declarations_cover_confirmed_paths (test_confirmed_issue_remediation.ConfirmedIssueRemediationTests.test_runtime_writer_declarations_cover_confirmed_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK
+{
+  "run_at": "2026-09-08T09:18:40.939222+00:00",
+  "mode": "fund_consensus",
+  "real_trading": false,
+  "authority": "paper_only_top_fund_consensus_overlay",
+  "summary": {
+    "top_fund_count": 0,
+    "risk_capped_fund_count": 0,
+    "validation_flagged_fund_count": 0,
+    "fund_health_regime_capped_symbol_count": 0,
+    "symbol_consensus_count": 0,
+    "top_symbols": [],
+    "top_styles": {},
+    "top_strategy_roles": []
+  },
+  "risk_guardrail_policy": "fund risk findings cap consensus weight/allocation; they do not create standalone buy/sell signals",
+  "validation_flag_policy": "extreme/smooth/concentrated paper-fund returns are validation and committee-context flags, not automatic quality or consensus penalties",
+  "fund_health_regime_policy": "fund health regime caps consensus weight only; it never relaxes buy/trade gates",
+  "strategy_role_context": {
+    "policy": "strategy_role_quality_is_context_only_no_recommendation_authority",
+    "top_strategy_roles": [],
+    "top_style_strategy_roles": [],
+    "strategy_role_count": 0,
+    "style_strategy_role_count": 0
+  },
+  "top_funds": [],
+  "symbol_consensus": [],
+  "warnings": [],
+  "next_actions": [
+    "Use symbol consensus as recommendation score overlay; use style consensus for strategy/router preference."
+  ],
+  "contract": {
+    "schema": "paper_trader.agent_contract.v1",
+    "agent": "fund_consensus_agent",
+    "status": "ok",
+    "run_at": "2026-09-08T09:18:40.939561+00:00",
+    "inputs": {},
+    "outputs": {
+      "packet_keys": [
+        "authority",
+        "fund_health_regime_policy",
+        "mode",
+        "next_actions",
+        "real_trading",
+        "risk_guardrail_policy",
+        "run_at",
+        "strategy_role_context",
+        "summary",
+        "symbol_consensus",
+        "top_funds",
+        "validation_flag_policy",
+        "warnings"
+      ],
+      "top_fund_count": 0,
+      "symbol_consensus_count": 0
+    },
+    "metrics": {
+      "top_fund_count": 0,
+      "risk_capped_fund_count": 0,
+      "validation_flagged_fund_count": 0,
+      "fund_health_regime_capped_symbol_count": 0,
+      "symbol_consensus_count": 0,
+      "top_symbols": [],
+      "top_styles": {},
+      "top_strategy_roles": []
+    },
+    "warnings": [],
+    "next_actions": [
+      "Use symbol consensus as recommendation score overlay; use style consensus for strategy/router preference."
+    ]
+  }
+}

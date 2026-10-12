@@ -1,0 +1,33 @@
+{
+  "supplied_official_examples": [
+    {
+      "source": "https://raw.githubusercontent.com/koreainvestment/open-trading-api/main/examples_llm/overseas_stock/dailyprice/dailyprice.py",
+      "name": "dailyprice.py",
+      "sha256": "50715eb04f7b7556b7656ef82492e7295e83d5842dcb64a7f78ab61919e5fcf6",
+      "matches_operator_receipt": true
+    },
+    {
+      "source": "https://raw.githubusercontent.com/koreainvestment/open-trading-api/main/examples_llm/overseas_stock/dailyprice/chk_dailyprice.py",
+      "name": "chk_dailyprice.py",
+      "sha256": "ea386811dfadb5d37314aefbbf39b541298b364ecb04ce83ac245f39906ff51c",
+      "matches_operator_receipt": true
+    },
+    {
+      "source": "https://raw.githubusercontent.com/koreainvestment/open-trading-api/main/examples_llm/domestic_stock/inquire_daily_itemchartprice/inquire_daily_itemchartprice.py",
+      "name": "inquire_daily_itemchartprice.py",
+      "sha256": "429f45248678d60a67990da1760af5965597201a3f9b790fb27a34e1fcfb2c06",
+      "matches_operator_receipt": true
+    },
+    {
+      "source": "https://raw.githubusercontent.com/koreainvestment/open-trading-api/main/examples_llm/domestic_stock/inquire_daily_itemchartprice/chk_inquire_daily_itemchartprice.py",
+      "name": "chk_inquire_daily_itemchartprice.py",
+      "sha256": "bf5f5327696ee7fb1f83e63eed8bc7750b405444c2df7b10cfba43a7e8d0a220",
+      "matches_operator_receipt": true
+    }
+  ],
+  "additional_public_doc_refs": [
+    "https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/auth/auth_token/chk_auth_token.py",
+    "https://github.com/koreainvestment/open-trading-api"
+  ],
+  "actual_provider_access": false
+}

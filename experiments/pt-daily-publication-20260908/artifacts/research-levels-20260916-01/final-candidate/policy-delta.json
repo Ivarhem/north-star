@@ -1,0 +1,12 @@
+{
+  "kind": "operator_proposal_only_not_applied",
+  "expected_prior_version": "operator-terminal-universe-20260915-v2",
+  "expected_prior_identity": "24d72fb99739f8acab886d2035676c312d60b326e4e4c560b87d82c4015ddff1",
+  "patch": [
+    {"op":"replace","path":"/version","value":"operator-terminal-universe-20260916-adjusted-research-v1"},
+    {"op":"replace","path":"/price_contracts/kis_daily/price_basis","value":"kis_adjusted_close"}
+  ],
+  "other_fields": "unchanged",
+  "additional_comparison_configuration_required": false,
+  "readonly_active_policy_update_required": true
+}

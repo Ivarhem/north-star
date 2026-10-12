@@ -1,0 +1,42 @@
+{
+  "schema": "pt.universe_operator_early_review.v1",
+  "observed_at": "2026-09-15T08:24:51+00:00",
+  "final_candidate": false,
+  "source_hashes": {
+    "terminal/universe_master.py": "c9c06963a54aa45a7b82a5fb83d693fe487d9a4591c1f76ff78d2e498fc93fd0",
+    "terminal/universe_screen.py": "73062c3e5aacbf03c8811bd580a1538523dfda6ff6a25741b3d89fda48468399"
+  },
+  "findings": [
+    {
+      "id": "UR-01",
+      "severity": "blocker",
+      "summary": "Official KR common stocks include alphanumeric six-character symbols; numeric-only parser excludes 56 identities, 25 otherwise passing current rules.",
+      "evidence": "artifacts/universe-restoration-20260915-01/evidence/official-master-oracle-report.json",
+      "required": "Support verified alphanumeric KR identity end-to-end. 0120G0 quote succeeded; preserve official mapping/provenance and reject malformed codes."
+    },
+    {
+      "id": "UR-02",
+      "severity": "blocker",
+      "summary": "Official known management/liquidation flags are dropped. Current support predicate admits 85 management-Y and 5 liquidation-Y members (overlap possible), e.g. 008290 both Y.",
+      "required": "Preserve official flags; exclude or hold known risk with independent qualification evidence. Unknown disclosure coverage must not replace known warnings."
+    },
+    {
+      "id": "UR-03",
+      "severity": "blocker",
+      "observed_source_sha256": "05267a76ed4209ef366666b84d300894f5fb226f582196864a67a31ee0a58c5a",
+      "summary": "Collector does not stop on sticky client.failed. One KIS business failure makes later fetches fail without networking, but each later symbol is claimed/inflight and sequence advances as though attempted.",
+      "required": "Distinguish actual network attempts from client-preflight failures. Stop sticky-failed provider collection and leave unattempted symbols deferred without cursor penalty; specify per-symbol business error versus provider-wide failure. Verify one real attempted failure followed by multiple unattempted symbols, resumed fairness and exact counts."
+    },
+    {
+      "id": "UR-04",
+      "severity": "blocker",
+      "summary": "Dynamic universe is not propagated into news company identity rules. acquisition/producer reuse static policy mapping and analysis independently rechecks that static mapping; validator caps company list at20. Newly analyzed companies cannot link even exact-name news. Existing registered companies are preserved.",
+      "required": "Bind a bounded, verified official-name mapping for current analysis targets to registry/run and use the same contract in acquisition/producer/independent analysis. Preserve aliases and reject ambiguous/ticker-only matches. Verify new KR/US explicit-name linkage and old linkage without new provider/LLM."
+    }
+  ],
+  "operator_identity_evidence": "UNIVERSE_RESTORATION_OPERATOR_OBSERVATION.json",
+  "notes": [
+    "Recheck final frozen sources; product writer remains active.",
+    "No product code, production data or services changed in this review."
+  ]
+}

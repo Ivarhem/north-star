@@ -1,0 +1,91 @@
+{
+  "schema": "paper_trader.refactor_stage1_validation.v1",
+  "at": "2026-09-09T03:40:38.719684+00:00",
+  "local_implementation": "complete",
+  "release_ready": false,
+  "scope": "research batch execution management only",
+  "environment": {
+    "python": "3.14.7 supplied Mac QA",
+    "processes": "actual synthetic child/grandchild; synthetic metadata provider",
+    "real_os_metadata": "blocked by sandbox; not bypassed",
+    "ubuntu_python312": "operator_pending"
+  },
+  "tests": {
+    "affected-tests.log": {
+      "passed": 56,
+      "sha256": "891a88759e7c668bc1390f0d79870f08fc53be3819ddd4041743e4e9fe564086"
+    },
+    "lifecycle-seal.log": {
+      "passed": 17,
+      "sha256": "f15df41492a3df687818cfb66110fddd751c9f92d8db1b2d2fd82959fc84cf6b"
+    },
+    "probe-cleanup-test.log": {
+      "passed": 1,
+      "sha256": "bf8af40d1cac5d4f1a0a0c136e2d4114d29c657aa1768cbcbb1e823db894835b"
+    },
+    "policy-seal-test.log": {
+      "passed": 1,
+      "sha256": "c0ec591c886c73a3196137623e0cfc4bea51da046997a9583aa8dc1bc0b3253d"
+    }
+  },
+  "unique_passed": 62,
+  "note": "56 affected plus 5 added lifecycle cases and one metadata-probe cleanup case; reruns overlap.",
+  "shell_syntax": "both shim and private worker passed bash -n",
+  "package": {
+    "apply_reverse_hashes": "passed",
+    "python312_grammar": "passed",
+    "analysis_body_except_batch_id": "identical",
+    "run_agent_and_stage_session_code": "identical"
+  },
+  "manifest_sha256": "4811773dba36a8e173fa3f642ed9b605137476f3f4349ed5c4a783a5c9c78693",
+  "baseline_files": 298,
+  "candidate_files": 302,
+  "changed_files": 9,
+  "unchanged_files": 293,
+  "preserved_evidence_hashes": {
+    "SOURCE_BASELINE.json": "b26d8d6fb03ce4476993b5659ea2bcbaa76ac2b69fdc27da9461385b6fc12cc5",
+    "RECOVERY_CHANGED_FILES.json": "9461dc40317063cca80d5d79dfc4be7dae8df408281812d991e399e1243341bc",
+    "artifacts/recovery.patch": "8a9eb317490c60bbf47fcea1dea1f28d812410f00d33af3708b5dc61be41aa9d",
+    "references/REFACTOR_DEPLOYED_BASELINE_20260909.json": "ad6cc499619f1ac25e8c02feb5ee76e993a733c2ebe036ed144b6fdd0c5d11a7",
+    "references/REFACTOR_MAINTENANCE_EVIDENCE.json": "46108c3e4635d9e96a7931851fcb53a71c43bce633a122cbba3f26c9f90956a5"
+  },
+  "blockers": [
+    {
+      "scope": "actual OS metadata/Linux subreaper independent QA",
+      "command": [
+        "ps",
+        "-axo",
+        "pid=,ppid=,lstart=,stat="
+      ],
+      "observed_error": "PermissionError: [Errno 1] Operation not permitted: 'ps'",
+      "handling": "No bypass. Default runtime fails closed before research child; local tests inject synthetic PID metadata and verify actual signaling/termination/flock.",
+      "operator_command": "PT_TEST_REAL_PROCESS_METADATA=1 PYTHONPATH=paper-trader:paper-trader/tests <existing-qa-python3.12> -m unittest -v test_research_execution"
+    }
+  ],
+  "acceptance": {
+    "all_known_research_entries": "guarded; shell/main/private worker tested; supplied Mac remote route terminates at same guard",
+    "paused_unknown_no_research_child": "passed",
+    "legacy_lock_collision_and_inode": "passed",
+    "term_int_timeout_child_grandchild_cleanup": "passed with synthetic metadata and actual OS processes",
+    "reentry_after_cleanup_and_last_success": "passed",
+    "argument_environment_semantics": "passed",
+    "analysis_stage_writer_body": "unchanged AST except additive batch_execution_id",
+    "actual_os_attribution_backend": "operator_pending"
+  },
+  "operations": {
+    "source_reference": "references/REFACTOR_MAINTENANCE_EVIDENCE.json",
+    "source_checked_at": "2026-09-09T03:23:38.848426+00:00",
+    "native_operational_reads_or_changes": false,
+    "schedules_reactivated": false,
+    "stage1_deployed": false,
+    "natural_publication_accepted": false,
+    "other_bundles_started": false,
+    "economic_success": "not_claimed"
+  },
+  "known_111_failure": "supplied deployed baseline/candidate same one test_trade_gate_never_promotes_committee_support; not rerun",
+  "resource_measurement": {
+    "production_overhead": null,
+    "reason": "No operating batch or OS metadata backend execution; isolated fixture tests only",
+    "external_model_calls": 0
+  }
+}

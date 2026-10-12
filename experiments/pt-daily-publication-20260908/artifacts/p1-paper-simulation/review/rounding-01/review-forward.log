@@ -1,0 +1,6 @@
+patching file README.md
+patching file 'docs/PRD.md'
+patching file 'docs/paper-simulation.md'
+patching file 'terminal/paper_execution.py'
+patching file 'terminal/paper_risk.py'
+patching file 'tests_terminal/test_paper_rounding.py'

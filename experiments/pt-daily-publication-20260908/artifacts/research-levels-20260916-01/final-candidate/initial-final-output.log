@@ -1,0 +1,36 @@
+ok
+test_idempotent_run_no_requests_and_conflicting_input_rejected (tests_terminal.test_universe.UniverseCycle.test_idempotent_run_no_requests_and_conflicting_input_rejected) ... ok
+test_normal_zero_and_pre_pointer_failure_are_distinct (tests_terminal.test_universe.UniverseCycle.test_normal_zero_and_pre_pointer_failure_are_distinct) ... ok
+test_rate_stop_across_cycle_preserves_previous_generation (tests_terminal.test_universe.UniverseCycle.test_rate_stop_across_cycle_preserves_previous_generation) ... ok
+test_scout_actual_history_not_fake_252_or_disclosure_zero (tests_terminal.test_universe.UniverseCycle.test_scout_actual_history_not_fake_252_or_disclosure_zero) ... ok
+test_success_cache_keeps_times_next_session_requires_new_input (tests_terminal.test_universe.UniverseCycle.test_success_cache_keeps_times_next_session_requires_new_input) ... ok
+test_time_budget_and_auth_failure_no_extra_network (tests_terminal.test_universe.UniverseCycle.test_time_budget_and_auth_failure_no_extra_network) ... ok
+test_wide_actual_path_atomic_coverage_readonly_and_names (tests_terminal.test_universe.UniverseCycle.test_wide_actual_path_atomic_coverage_readonly_and_names) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+ok
+
+======================================================================
+FAIL: test_stale_grace_future_calendar_missing_and_adjusted_basis (tests_terminal.test_kis_prices.KISPrices.test_stale_grace_future_calendar_missing_and_adjusted_basis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_kis_prices.py", line 161, in test_stale_grace_future_calendar_missing_and_adjusted_basis
+    self.assertIsNone(rec['price_reference']['target_price'])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 175.0 is not None
+
+======================================================================
+FAIL: test_kr_us_pipeline_numeric_reloaded_binding_and_readonly_http (tests_terminal.test_kis_research_levels.KISResearchLevels.test_kr_us_pipeline_numeric_reloaded_binding_and_readonly_http)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_kis_research_levels.py", line 56, in test_kr_us_pipeline_numeric_reloaded_binding_and_readonly_http
+    self.assertEqual(analysis_store.candidate(self.t.a,cid)['records'][0]['research_price_plan'],records[0]['research_price_plan'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'P':[646 chars]6': 'e71da889513d7a28122001761fb13f9d02310a035[3723 chars]-v1'} != {'P':[646 chars]6': '9d082471e45466997339f008de1a0ce181dea90bf[3611 chars]-v1'}
+Diff is 8017 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 27 tests in 64.352s
+
+FAILED (failures=2)

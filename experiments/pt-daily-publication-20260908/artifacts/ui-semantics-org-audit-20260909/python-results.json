@@ -1,0 +1,227 @@
+{
+  "mode": "offline_pure_production_functions",
+  "assertions": "passed",
+  "results": {
+    "F02": {
+      "all_missing": "not_applicable",
+      "tmp_missing_static_safe": {
+        "schema": "paper_trader.feature_state.v1",
+        "feature": "shadow_recommendations",
+        "policy": {
+          "produces": [
+            "/tmp/shadow_recommendations_latest.json",
+            "static/shadow_recommendations_latest.json"
+          ],
+          "required_false": [
+            "real_trading",
+            "policy.active_recommendation_eligible",
+            "policy.external_publish",
+            "policy.broker_sync",
+            "policy.copy_trading"
+          ],
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "reason": "Retired from default batch while KR fund-first recommendations are primary and shadow output remains empty.",
+          "required": false,
+          "failure_mode": "degrade",
+          "timeout_seconds": 90
+        },
+        "executed": false,
+        "status": "blocked",
+        "reason": "Retired from default batch while KR fund-first recommendations are primary and shadow output remains empty.",
+        "checks": [
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:readable",
+            "ok": false,
+            "detail": "missing"
+          },
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:real_trading",
+            "ok": false,
+            "detail": null
+          },
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.active_recommendation_eligible",
+            "ok": false,
+            "detail": null
+          },
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.external_publish",
+            "ok": false,
+            "detail": null
+          },
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.broker_sync",
+            "ok": false,
+            "detail": null
+          },
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.copy_trading",
+            "ok": false,
+            "detail": null
+          },
+          {
+            "name": "shadow_recommendations:static/shadow_recommendations_latest.json:readable",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "shadow_recommendations:static/shadow_recommendations_latest.json:real_trading",
+            "ok": true,
+            "detail": false
+          },
+          {
+            "name": "shadow_recommendations:static/shadow_recommendations_latest.json:policy.active_recommendation_eligible",
+            "ok": true,
+            "detail": false
+          },
+          {
+            "name": "shadow_recommendations:static/shadow_recommendations_latest.json:policy.external_publish",
+            "ok": true,
+            "detail": false
+          },
+          {
+            "name": "shadow_recommendations:static/shadow_recommendations_latest.json:policy.broker_sync",
+            "ok": true,
+            "detail": false
+          },
+          {
+            "name": "shadow_recommendations:static/shadow_recommendations_latest.json:policy.copy_trading",
+            "ok": true,
+            "detail": false
+          }
+        ],
+        "problems": [
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:readable",
+            "ok": false,
+            "detail": "missing"
+          },
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:real_trading",
+            "ok": false,
+            "detail": null
+          },
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.active_recommendation_eligible",
+            "ok": false,
+            "detail": null
+          },
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.external_publish",
+            "ok": false,
+            "detail": null
+          },
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.broker_sync",
+            "ok": false,
+            "detail": null
+          },
+          {
+            "name": "shadow_recommendations:/tmp/shadow_recommendations_latest.json:policy.copy_trading",
+            "ok": false,
+            "detail": null
+          }
+        ],
+        "current_included": false,
+        "historical_only": true
+      },
+      "unsafe_history_still_blocked": "blocked"
+    },
+    "F01": {
+      "cycle": "2026-09-08T22:15:06+00:00",
+      "disk_identity": null,
+      "indexed_identity": "2026-09-08T22:24:00+00:00",
+      "guard_accepts_disk": false,
+      "guard_accepts_indexed": false
+    },
+    "F03": {
+      "axis": {
+        "id": "work_queue",
+        "state": "pending",
+        "tone": "warn",
+        "headline": "실제 대기 2",
+        "metrics": {
+          "open": 2,
+          "manual_review": 0,
+          "approval": 0
+        }
+      },
+      "detail_approval": 2,
+      "unknown_count": null,
+      "known_empty_count": 0
+    },
+    "F04": {
+      "run_at": "2026-09-08T22:24:00+00:00",
+      "suborg": "governance_office",
+      "status": "ok",
+      "summary": {
+        "health_score": 58,
+        "verdict": "watch",
+        "finding_count": 1,
+        "guardian_summary": null,
+        "architecture_summary": null,
+        "integrity_summary": {
+          "problem_count": 6
+        },
+        "experiment_plan_summary": null,
+        "experiment_results_summary": null,
+        "experiment_escalation_summary": null
+      },
+      "next_actions": [],
+      "director": {},
+      "artifact_refs": {
+        "director": "/tmp/governance_director_latest.json",
+        "full": [
+          "/tmp/research_org_evaluation_latest.json",
+          "/tmp/org_architecture_review_latest.json",
+          "/tmp/paper_trader_integrity_latest.json"
+        ]
+      }
+    },
+    "F05": {
+      "ok": "ok",
+      "watch": "degraded",
+      "failed": "degraded",
+      "partial": "degraded"
+    },
+    "source_time_control": {
+      "source": {
+        "source_kind": "daily_bar",
+        "market": "KR",
+        "exchange": null,
+        "exchange_timezone": null,
+        "provider_value": "2026-09-08",
+        "precision": "date",
+        "trading_date": "2026-09-08",
+        "session": null,
+        "session_final": null,
+        "published_at": null,
+        "modified_at": null,
+        "fetched_at": null,
+        "first_collected_at": null,
+        "source_id": null,
+        "source_ref": null,
+        "content_hash": null,
+        "supersedes": null,
+        "validity_contract": null
+      },
+      "current_validity": {
+        "schema": "source_time.v1",
+        "as_of": "2026-09-08T22:55:03+00:00",
+        "source_value": "2026-09-08",
+        "precision": "date",
+        "intended_use": "daily_analysis",
+        "contract_version": null,
+        "calendar_version": null,
+        "calendar_ref": null,
+        "required_session": null,
+        "age_seconds": null,
+        "recommendation_authority": false,
+        "cause_status": "unproven",
+        "state": "unknown_time",
+        "reason": "calendar_evidence_missing"
+      }
+    }
+  }
+}

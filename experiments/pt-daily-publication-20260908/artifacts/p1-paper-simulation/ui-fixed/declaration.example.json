@@ -1,0 +1,102 @@
+{
+  "schema": "pt.paper_simulation.v1",
+  "synthetic": true,
+  "mode": "paper",
+  "evaluation_id": "synthetic-eval",
+  "command_id": "command-1",
+  "operation": "declare",
+  "as_of": "2026-09-09T08:10:00+00:00",
+  "declaration": {
+    "evaluation_id": "synthetic-eval",
+    "mode": "paper",
+    "synthetic": true,
+    "declared_at": "2026-09-09T08:10:00+00:00",
+    "start_at": "2026-09-09T08:10:00+00:00",
+    "end_at": "2026-09-14T08:10:00+00:00",
+    "strategy_version": "transparent-trend-2",
+    "research_policy": {
+      "version": "synthetic-eod-v1",
+      "source_ref": "docs/terminal-policy.md",
+      "article_max_age_seconds": 86400,
+      "price_contracts": {
+        "yahoo_chart": {
+          "version": "synthetic-price-v1",
+          "source_ref": "synthetic:reviewed-response-contract",
+          "unit": "price_per_share",
+          "max_age_seconds": 345600,
+          "max_provider_delay_seconds": 900,
+          "allowed_source_prefixes": [
+            "https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?"
+          ],
+          "instruments": {
+            "SYNTH": {
+              "market": "KR",
+              "exchange": "XKRX",
+              "timezone": "Asia/Seoul",
+              "currency": "KRW"
+            }
+          },
+          "usage": "eod_research",
+          "confirmation_grace_seconds": 3600,
+          "price_basis": "yahoo_chart_close"
+        }
+      },
+      "calendars": {},
+      "qualification": {
+        "version": "research-risk-v1",
+        "source_ref": "docs/terminal-policy.md#research-qualification",
+        "minimum_observations": 6,
+        "max_absolute_change_pct": 10,
+        "max_step_volatility_pct": 15,
+        "minimum_mean_volume": 10000
+      },
+      "calendar_rules": {
+        "XKRX": {
+          "provider": "exchange_calendars",
+          "package_version": "4.13.2",
+          "version": "synthetic-rule-v1",
+          "calendar_id": "XKRX",
+          "resolved_id": "XKRX",
+          "market": "KR",
+          "timezone": "Asia/Seoul",
+          "source_ref": "https://github.com/gerrymanoim/exchange_calendars",
+          "lookback_days": 40,
+          "lookahead_days": 3
+        }
+      },
+      "paper_policy": {
+        "version": "synthetic-paper-v1",
+        "source_ref": "synthetic:paper-policy",
+        "entry_assumption": "last_confirmed_close_reference",
+        "round_trip_cost_bps": 20
+      }
+    },
+    "currency": "KRW",
+    "market": "KR",
+    "symbol": "SYNTH",
+    "initial_cash": "2000",
+    "max_exposure": "2500",
+    "max_loss": "500",
+    "max_position_shares": 20,
+    "max_orders": 20,
+    "fee_buy": "2",
+    "fee_sell": "1",
+    "slippage_bps": "0",
+    "max_fill_shares": 10,
+    "volume_fraction": "0.01",
+    "order_ttl_seconds": 400000,
+    "valuation_times": [
+      "2026-09-10T06:30:00+00:00",
+      "2026-09-11T06:30:00+00:00",
+      "2026-09-12T06:30:00+00:00"
+    ],
+    "benchmark": "same_asset_buy_hold_before_fees",
+    "cost_version": "synthetic-cost-v1",
+    "fill_version": "synthetic-eod-fill-v1",
+    "cost_method": "weighted_average_including_buy_fees",
+    "rounding": "six_decimals_half_up",
+    "exit_rule": "explicit_reduce_only",
+    "transfer_policy": "synthetic_deposits_only"
+  },
+  "decision_id": "7b1dae4794f7f25dd887f66043b5461ae17c02f54e86aee5f90a2ba758b2cccd"
+}

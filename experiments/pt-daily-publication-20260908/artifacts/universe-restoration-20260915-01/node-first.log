@@ -1,0 +1,52 @@
+✖ real projection wider than KR4 US8 displays counts, denominators and unchanged preview cap (71.318541ms)
+✔ scope failure and previous generation explicitly differ; zero remains zero (29.350167ms)
+✔ actual detailed sources preserve prices name dates, discovery nulls and contrary evidence (48.857875ms)
+✖ browse still applies scope/search and original detail return path (9.925291ms)
+✔ missing coverage is silent, unknown counts are not zero, provider errors do not leak (21.143416ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 582.797875
+
+✖ failing tests:
+
+test at tests_terminal/test_universe_ui.mjs:11:1
+✖ real projection wider than KR4 US8 displays counts, denominators and unchanged preview cap (71.318541ms)
+  AssertionError [ERR_ASSERTION]: 20거래일
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_universe_ui.mjs:16:147)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests_terminal/test_universe_ui.mjs:36:1
+✖ browse still applies scope/search and original detail return path (9.925291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 11
+  
+      at TestContext.<anonymous> (file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_universe_ui.mjs:38:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 11,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

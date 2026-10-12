@@ -1,0 +1,44 @@
+test_actual_store_reread_publication_query_and_schema_unchanged (tests_terminal.test_research_price_plan.ResearchPlan.test_actual_store_reread_publication_query_and_schema_unchanged) ... ok
+test_bad_windows_no_correction_and_no_selection_change (tests_terminal.test_research_price_plan.ResearchPlan.test_bad_windows_no_correction_and_no_selection_change) ... 
+  test_bad_windows_no_correction_and_no_selection_change (tests_terminal.test_research_price_plan.ResearchPlan.test_bad_windows_no_correction_and_no_selection_change) (case='gap') ... FAIL
+test_first_binding_retry_changed_input_and_old_generation_immutable (tests_terminal.test_research_price_plan.ResearchPlan.test_first_binding_retry_changed_input_and_old_generation_immutable) ... /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x109fcac50>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a6b85e0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a6b9030>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a6b8d60>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_formula_twenty_and_twenty_one_and_scale (tests_terminal.test_research_price_plan.ResearchPlan.test_formula_twenty_and_twenty_one_and_scale) ... ok
+test_hash_collection_clock_grace_and_contract_conflicts (tests_terminal.test_research_price_plan.ResearchPlan.test_hash_collection_clock_grace_and_contract_conflicts) ... ok
+
+======================================================================
+FAIL: test_bad_windows_no_correction_and_no_selection_change (tests_terminal.test_research_price_plan.ResearchPlan.test_bad_windows_no_correction_and_no_selection_change) (case='gap')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_research_price_plan.py", line 110, in test_bad_windows_no_correction_and_no_selection_change
+    self.assertEqual(plan['state'],'unavailable',plan);self.assertEqual(plan['reason'],reason)
+                                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'session_close_conflict' != 'research_expected_session_missing'
+- session_close_conflict
++ research_expected_session_missing
+
+
+======================================================================
+FAIL: test_first_binding_retry_changed_input_and_old_generation_immutable (tests_terminal.test_research_price_plan.ResearchPlan.test_first_binding_retry_changed_input_and_old_generation_immutable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_research_price_plan.py", line 85, in test_first_binding_retry_changed_input_and_old_generation_immutable
+    self.assertEqual(query.scope(self.r,'recommendations',NOW)['records'][0]['research_price_plan']['P'],126)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 125.0 != 126
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.045s
+
+FAILED (failures=2)

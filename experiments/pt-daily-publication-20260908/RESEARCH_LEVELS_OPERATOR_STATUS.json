@@ -1,0 +1,21 @@
+{
+  "updated_at": "2026-09-16T03:36:15.459851+00:00",
+  "request_id": "pt_kis_research_levels_20260916_01",
+  "implementation": "complete",
+  "independent_validation": "passed_19_python_9_node",
+  "deployment": "complete",
+  "actual_cycle": "completed_partial_one_invalid_provider_response",
+  "actual_execution_id": "f0af5a3d69fe4005b63fa68a19524917",
+  "actual_numeric_publication_verified": true,
+  "release": "/service/services/paper_trader_releases/terminal-20260916-research-levels-01",
+  "source_manifest_sha256": "fa1a2009712085cfa9cea1304540c453645504545430c623e5b6e383dd6c7d72",
+  "operator_receipts": "/Users/ivarhem/backups/polestar-pt-daily-publication-20260908/research-levels-20260916-01/operator-receipts",
+  "browser_acceptance": "deferred_by_user",
+  "next": "No further implementation required for this request. Existing terminal daily schedule remains unchanged; browser visual acceptance remains deferred.",
+  "valid_numeric_research_plans": {
+    "KR": 17,
+    "US": 40
+  },
+  "acceptance_sha256": "4a9c33309b554970e1bdf2f9e78da006509e4a03761e968dd2f8f587d669b792",
+  "acceptance_path": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/RESEARCH_LEVELS_OPERATOR_ACCEPTANCE.json"
+}

@@ -1,0 +1,225 @@
+{
+  "deployment": {
+    "at": "2026-09-10T07:44:14.704913+00:00",
+    "state": "deployed",
+    "release": "/service/services/paper_trader_releases/terminal-20260910-ui-reviewed-01",
+    "previous_release": "/service/services/paper_trader_releases/terminal-20260910-p2a-reviewed-01",
+    "source_manifest": "d6b64e12c8a66eccd3d03703da4e9f260c2ede4d385c1c230c0afab4400be976",
+    "ui_only_changed_files": [
+      "AGENTS.md",
+      "README.md",
+      "docs/PRD.md",
+      "terminal/assets/components.js",
+      "terminal/assets/tokens.css",
+      "terminal/assets/views.js",
+      "tests_terminal/browser.mjs",
+      "tests_terminal/test_product.py",
+      "tests_terminal/test_recommendations_app.mjs",
+      "tests_terminal/test_recommendations_ui.mjs",
+      "tests_terminal/test_ui.mjs",
+      "tests_terminal/ui_recommendations_fixture.mjs"
+    ],
+    "tests_passed": 50,
+    "browser_pass": true,
+    "renderer_pass": true,
+    "auth_boundary_pass": true,
+    "private_http": [
+      {
+        "path": "/health",
+        "status": 200,
+        "sha256": "40e750e83c6b654bdaa83dfb8a1912e4ffc6ab3e7573800e3874fff88f53fc6b"
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "sha256": "e8bc3e5057336424a9b58b1ccac47433ee537a03c700e674a62d2bf48c572161"
+      },
+      {
+        "path": "/api/overview",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/auth/me",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/performance",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/operations",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/assets/app.js",
+        "status": 200,
+        "sha256": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4"
+      },
+      {
+        "path": "/assets/components.js",
+        "status": 200,
+        "sha256": "0d9c9198176c9bcf07bb6b14dbf702e9599a160741f67af522d5f899a51161f4"
+      },
+      {
+        "path": "/assets/paper-repeat.js",
+        "status": 200,
+        "sha256": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41"
+      },
+      {
+        "path": "/assets/paper-simulation.js",
+        "status": 200,
+        "sha256": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3"
+      },
+      {
+        "path": "/assets/tokens.css",
+        "status": 200,
+        "sha256": "d0f2f367ffa0a8e7ca382bbf1b6d420ccffb11fbddb4f4b0ee4af3e4c3c6369c"
+      },
+      {
+        "path": "/assets/views.js",
+        "status": 200,
+        "sha256": "c02d4e8f2d6ec8547c324288017aad63b7022fbb9733c6032803eea7cf0c5530"
+      }
+    ],
+    "public_https": [
+      {
+        "path": "/health",
+        "status": 200,
+        "sha256": "40e750e83c6b654bdaa83dfb8a1912e4ffc6ab3e7573800e3874fff88f53fc6b"
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "sha256": "e8bc3e5057336424a9b58b1ccac47433ee537a03c700e674a62d2bf48c572161"
+      },
+      {
+        "path": "/api/overview",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/auth/me",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/performance",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/api/operations",
+        "status": 401,
+        "sha256": "94f52329fae0081ae8bc88617360b2c4d80e8c0ea3d8916d3c8d526cdf81d889"
+      },
+      {
+        "path": "/assets/app.js",
+        "status": 200,
+        "sha256": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4"
+      },
+      {
+        "path": "/assets/components.js",
+        "status": 200,
+        "sha256": "0d9c9198176c9bcf07bb6b14dbf702e9599a160741f67af522d5f899a51161f4"
+      },
+      {
+        "path": "/assets/paper-repeat.js",
+        "status": 200,
+        "sha256": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41"
+      },
+      {
+        "path": "/assets/paper-simulation.js",
+        "status": 200,
+        "sha256": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3"
+      },
+      {
+        "path": "/assets/tokens.css",
+        "status": 200,
+        "sha256": "d0f2f367ffa0a8e7ca382bbf1b6d420ccffb11fbddb4f4b0ee4af3e4c3c6369c"
+      },
+      {
+        "path": "/assets/views.js",
+        "status": 200,
+        "sha256": "c02d4e8f2d6ec8547c324288017aad63b7022fbb9733c6032803eea7cf0c5530"
+      }
+    ],
+    "invariants_preserved": true,
+    "database_tables_preserved": {
+      "analysis": 26,
+      "read": 10
+    },
+    "database_writes": false,
+    "new_repeat_schedule": false,
+    "real_trading": false,
+    "timer": {
+      "NextElapseUSecRealtime": "Thu 2026-09-10 17:10:00 KST",
+      "ActiveState": "active"
+    },
+    "web": {
+      "MainPID": "1163646",
+      "WorkingDirectory": "/service/services/paper_trader_releases/terminal-20260910-ui-reviewed-01",
+      "ActiveState": "active"
+    },
+    "daily_cycle": {
+      "WorkingDirectory": "/service/services/paper_trader_releases/terminal-20260910-ui-reviewed-01",
+      "ActiveState": "inactive"
+    }
+  },
+  "postcheck": {
+    "at": "2026-09-10T07:45:02.246273+00:00",
+    "source_manifest": "d6b64e12c8a66eccd3d03703da4e9f260c2ede4d385c1c230c0afab4400be976",
+    "state": "deployed_and_verified",
+    "external_mac_https": [
+      {
+        "path": "/health",
+        "status": 200,
+        "hash_verified": false
+      },
+      {
+        "path": "/api/overview",
+        "status": 401,
+        "hash_verified": false
+      },
+      {
+        "path": "/assets/components.js",
+        "status": 200,
+        "hash_verified": true
+      },
+      {
+        "path": "/assets/views.js",
+        "status": 200,
+        "hash_verified": true
+      },
+      {
+        "path": "/assets/tokens.css",
+        "status": 200,
+        "hash_verified": true
+      }
+    ],
+    "server": {
+      "at": "2026-09-10T07:45:02.285291+00:00",
+      "web": {
+        "MainPID": "1163646",
+        "NRestarts": "0",
+        "WorkingDirectory": "/service/services/paper_trader_releases/terminal-20260910-ui-reviewed-01",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "error_entries_since_cutover": 0
+    },
+    "database_tables_preserved": {
+      "analysis": 26,
+      "read": 10
+    },
+    "timer": {
+      "NextElapseUSecRealtime": "Thu 2026-09-10 17:10:00 KST",
+      "ActiveState": "active"
+    },
+    "production_deployed": true,
+    "provider_recovery_verified": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "updated_at": "2026-09-14T01:23:26.809654+00:00",
+  "last_code_change_at": "2026-09-14T01:21:45.305448+00:00",
+  "current_step": "3: local implementation and frozen handoff complete",
+  "completed_steps": [
+    "1: recommendation visibility and attempt/publication contract",
+    "2: shared hierarchy and recommendation-first layout",
+    "3: isolated renderer/app/HTTP, source freeze and rollback"
+  ],
+  "blockers": [],
+  "test_results": {
+    "node_unique": 51,
+    "initial_wording_recheck": 20,
+    "timing_projection": 3,
+    "readonly_http": 1,
+    "contrast_pairs": 19,
+    "chrome_executed": false
+  },
+  "phase": "implementation_complete",
+  "checkpoint_path": "artifacts/recommendation-visibility-20260914-01/final-candidate/source-manifest.json",
+  "next_one": "operator Chrome/visual acceptance and approved deployment; provider recovery separate",
+  "release_ready": false,
+  "outcomes": {
+    "product_local_implementation_complete": true,
+    "actual_browser_acceptance": false,
+    "new_candidate_production_deployment_verified": false,
+    "price_provider429_recovered": false,
+    "real_recommendation_publication_recovered": false,
+    "investment_performance_verified": false
+  }
+}

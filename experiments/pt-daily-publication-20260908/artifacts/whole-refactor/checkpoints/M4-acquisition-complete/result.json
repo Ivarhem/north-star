@@ -1,0 +1,5 @@
+{
+  "slice": "M4-acquisition-complete",
+  "at": "2026-09-09T05:06:25.808550+00:00",
+  "tests": "Python48/48, 새 RSS/Atom 수집→생산→별도조회DB→UI fixture Node17/17; 모든 수집 응답은 합성, 실제 feed/브라우저/운영 미실행"
+}

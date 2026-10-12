@@ -1,0 +1,53 @@
+{
+  "schema": "pt.kis_rsym_observations.v1",
+  "operator_provided": true,
+  "native_api_calls": 0,
+  "scope": "request_market_response_identity_only_not_qualification_or_publication",
+  "mappings": {
+    "NVDA": {
+      "rsym": "DNASNVDA",
+      "provider_exchange": "NAS",
+      "observed_at": "2026-09-15T00:23:43.872871+00:00"
+    },
+    "AMD": {
+      "rsym": "DNASAMD",
+      "provider_exchange": "NAS",
+      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+    },
+    "AVGO": {
+      "rsym": "DNASAVGO",
+      "provider_exchange": "NAS",
+      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+    },
+    "MSFT": {
+      "rsym": "DNASMSFT",
+      "provider_exchange": "NAS",
+      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+    },
+    "AAPL": {
+      "rsym": "DNASAAPL",
+      "provider_exchange": "NAS",
+      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+    },
+    "GOOGL": {
+      "rsym": "DNASGOOGL",
+      "provider_exchange": "NAS",
+      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+    },
+    "META": {
+      "rsym": "DNASMETA",
+      "provider_exchange": "NAS",
+      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+    },
+    "TSLA": {
+      "rsym": "DNASTSLA",
+      "provider_exchange": "NAS",
+      "observed_at": "2026-09-15T00:33:39.262737+00:00"
+    }
+  },
+  "probe_sha256": "528e54661dc840e8bd7176b88772c0d0e0c4dec06b9c603b6f1f097fe9df6d44",
+  "rsym_receipt_sha256": "0487d215cf4e27c9ea7425a69ef6884d51c09ae95e398feda8015f92e5215541",
+  "currency_echo_present": false,
+  "provider_gets": 9,
+  "token_posts": 0
+}

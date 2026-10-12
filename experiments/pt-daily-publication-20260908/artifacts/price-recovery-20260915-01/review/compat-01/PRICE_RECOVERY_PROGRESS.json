@@ -1,0 +1,38 @@
+{
+  "updated_at": "2026-09-15T00:38:40.102258+00:00",
+  "last_code_change_at": "2026-09-15T00:36:31.840397+00:00",
+  "current_step": "C: local implementation, isolated validation and frozen operator handoff complete",
+  "completed_steps": [
+    "A: explicit KIS parser and quote-only transport",
+    "B: date/provenance/qualification/publication/read model linkage",
+    "C: related validation, source freeze and exact patch/rollback"
+  ],
+  "blockers": [],
+  "test_results": {
+    "python_unique": 46,
+    "node_unique": 53,
+    "browser_executed": false
+  },
+  "operator_pending": [
+    "KIS actual response ownership, rsym and zdiv",
+    "production quote permission/token-cache compatibility",
+    "corporate action meanings and completeness remain unknown",
+    "KIS automatic-eod date observations not admitted by existing timestamp contract",
+    "actual Chrome, deployment, latest eligible recommendation publication and investment outcomes"
+  ],
+  "outcomes": {
+    "native_implementation_complete": true,
+    "isolated_validation_complete": true,
+    "operator_python312": false,
+    "actual_kis_api_verified": false,
+    "actual_recommendation_publication_recovered": false,
+    "research_kis_levels_available": false,
+    "actual_browser_acceptance": false,
+    "this_candidate_deployed": false,
+    "yahoo429_recovered": false,
+    "investment_performance_verified": false
+  },
+  "release_ready": false,
+  "checkpoint_path": "artifacts/price-recovery-20260915-01/final-candidate/source-manifest.json",
+  "next_one": "operator response identity, actual API/Chrome and approved deployment; no Native operations"
+}

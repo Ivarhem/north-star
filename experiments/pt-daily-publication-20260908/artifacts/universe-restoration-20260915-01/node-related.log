@@ -1,0 +1,34 @@
+✔ UI04 actual app routes, form, bounded more, return and auth/read failures (203.156375ms)
+✔ UI01 rate limit is waiting not a completed zero; no fabricated recovery time (67.74ms)
+✔ UI01 zero unknown blocked current and expired are distinct (28.521083ms)
+✔ UI01 current count uses record validity not old eligible_count (47.235916ms)
+✔ UI02 full width recommendation then two status tiles and separate populated content (4.322667ms)
+✔ UI02 compact excerpt omits full warnings and counterevidence only on overview (6.563333ms)
+✔ UI02 recommendation summary has one reason and recommendation-first CTA (CR011 supersedes article-first) with detail disclosure (9.6905ms)
+✔ UI02 each populated scope has its own full-width bounded content; empty recommendations retain status slot (CR011) (54.852375ms)
+✔ UI02 clamps are overview-only and full source text is preserved for detail (4.440958ms)
+✔ UI02 layout fixtures preserve actual 0/1/2/3 previews per populated scope and links (24.924541ms)
+✔ UI03 group expiry cannot erase 183 individually current articles (6.023291ms)
+✔ UI03 all expired and unknown are not promoted; genuine mentions only (1.29675ms)
+✔ UI02 twenty at a time keeps every record reachable and preserves filter return (844.30875ms)
+✔ UI02 filter zero is not analysis zero and list preserves all evidence (3.001625ms)
+✔ UI04 actual rendered HTML snapshots for every state and filtered list (41.507958ms)
+✔ real projection wider than KR4 US8 displays counts, denominators and unchanged preview cap (95.733375ms)
+✔ scope failure and previous generation explicitly differ; zero remains zero (35.225833ms)
+✔ actual detailed sources preserve prices name dates, discovery nulls and contrary evidence (52.840125ms)
+✔ browse still applies scope/search and original detail return path (18.874291ms)
+✔ missing coverage is silent, unknown counts are not zero, provider errors do not leak (27.709458ms)
+✔ CR011 first 429 failure retains recommendation area before 298 articles, not a zero result (74.276167ms)
+✔ CR011 completion, original analysis, publication and unknown are distinct (8.852083ms)
+✔ CR011 retry lower bound is not a schedule or assurance; news and price remain distinct (6.53975ms)
+✔ CR011 valid 1/2/3 recommendation previews precede support tiles and preserve price/source/detail (33.469209ms)
+✔ CR011 zero unknown expired retain the recommendation slot without fabricated prices (17.487584ms)
+✔ CR011 shared rendering retains evidence, performance, operations and old schedule boundaries (6.808542ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2059.754833

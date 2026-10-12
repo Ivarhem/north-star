@@ -1,0 +1,130 @@
+{
+  "at": "2026-09-10T10:29:18.402449+00:00",
+  "status": "native_implementation_complete_operator_pending",
+  "python": {
+    "runtime": "3.14.7",
+    "passed": 10,
+    "log": "python.log"
+  },
+  "renderer": {
+    "runtime": "Node24.15.0",
+    "passed": 4,
+    "log": "node.log",
+    "fresh_fixture": true
+  },
+  "before": {
+    "expected_failure": true,
+    "reason": "not_before_at missing in frozen107",
+    "log": "before-reproduction.log"
+  },
+  "acceptance": {
+    "strict_future_contract": true,
+    "first_binding_hash_includes_cutoff": true,
+    "delayed_binding_and_equal_close_exclusion": true,
+    "retry_and_query_immutable": true,
+    "old_bound_contract_not_retrofitted": true,
+    "P_S_T_unchanged": true,
+    "publication_interruption_recovery": true,
+    "readonly_auth_schema_preserved": true,
+    "operator_handoff": true
+  },
+  "reuse": {
+    "prior107_python_node": "operator passed per user-provided observation; not rerun broadly",
+    "prior107_chrome": {
+      "passed": 30,
+      "source_manifest": "5b15db4f9f93d6c3802412d394130d4fa3d9426a39bb42ee9fb60a06e3949bf9",
+      "evidence_origin": "user summary; no backup access"
+    },
+    "unrelated_order_accounting_runner_policy": "source hashes unchanged; no broad regressions repeated"
+  },
+  "browser": {
+    "worker_executed": false,
+    "syntax_checked": true,
+    "reason": "known SIGABRT; no retry/install/bypass",
+    "new_candidate_operator_pending": true,
+    "harness_cases": 30
+  },
+  "outcome_states": {
+    "local_binding_fix_complete": true,
+    "real_input_recovered": false,
+    "actual_recommendation_count_last_supplied": 0,
+    "production_deployed_by_native": false,
+    "new_candidate_deployment_verified": false,
+    "future_evaluator_implemented": false,
+    "investment_performance_verified": false
+  },
+  "fixtures": {
+    "generated/fixture.json": "e3c385228aa676d5e8e509e1f21a9d9706168ec701fb13c7b3eab4b079e5c77b",
+    "ui/fixture.json": "d58642ce6ea974faed8891490f1e800b52873f59691b78f55cdd0fbc4ef52c53",
+    "rendered/current.html": "87d2a15f64df0dcaa22a1297915b87dadc3eeca7081b8b5ba5684df8d7668d40",
+    "rendered/detail.html": "3296c90d00850496276b38552ab382cf1adeee9c7d587eefd33482d4184b68f4",
+    "rendered/failed.html": "f88c00524c45c59f30254da161cb41dadd5e31bad38bf172d4b191e8bdad94a8",
+    "rendered/past.html": "986a6fe19073615277c9ee3cc6288896f75cdb25ebf13d3581249c74d3d00d8b",
+    "rendered/unavailable.html": "76927f26f6478196e2d0b9efac5a7de75255a1a227dbfe671d8e9a583eff3f98",
+    "rendered/zero.html": "e11c1a77c21fd3b2892e34a092f47bbc5f4509fb961c1bebf110f5a28bb31b72"
+  },
+  "release": {
+    "at": "2026-09-10T10:29:18.402449+00:00",
+    "source_count": 107,
+    "manifest_sha256": "ffc6fa7bda756c916e6037b31a32d27e1531ebe77f9c084db4bd8b3f8c94b010",
+    "archive_sha256": "74120d0e049f34f960dcfd2ec1e2fc7bd6b34fe08d8413522a829b80c861bb26",
+    "archive_exact": true,
+    "prior107_source_and_archive_unchanged": true,
+    "operating96_baseline_unchanged": true,
+    "protected107_source_hashes": {
+      "configs/daily-acquisition.example.json": "1ba38c5ea526da8fce32aa8f961cad0511284d96c909854ca700b3712be45bf2",
+      "configs/eod-research.example.json": "0f4d7b0b1fb9f4673c0f79dea98f9f4cfbeef720c419236c69f28f474615d404",
+      "configs/news-acquisition.example.json": "f80af412c59bfc629a922fc814daae9338853f718dbc441fcb4d98aecf9cbf38",
+      "configs/news-watch.example.json": "2de58a1df4c592da03f16a03420fb20de8b4f3ba59e82c70c7a723e7f61c063f",
+      "configs/terminal-jobs.json": "4260dcdbe6117a5e2cb1e769e9e4cfbbd0f46d2dac0182bf2d55f287356d7d1b",
+      "configs/terminal-policy.json": "5b283d588d3513f92bac326f75b5b4d98e284e0caed2022cf341aff95b10daee",
+      "terminal/__init__.py": "710c614134c4163385a2d3049eda5d0a290fce02cf7a6b9812302928ce55510f",
+      "terminal/acquisition.py": "21b54e47c9e8166b000676db7a1db684fc888a45829137c99a04e73b4caed344",
+      "terminal/analysis.py": "bcbc1fe707075ddd095372ce9e2cc065b7070fc81395408246ddb35fe11b718d",
+      "terminal/archive.py": "60236d66f1299cb8338d20b59ed764d38f27585a8d94886480bbd904b773cc8b",
+      "terminal/assets/app.js": "c3e5aa549f4233864c1cc85482ac232117500cf23113ae40a7070466b8f852e4",
+      "terminal/assets/index.html": "6eac71ea184148e4f22ac2fc65fe8fc58bf48169aa87133aee3edb1d24e42d51",
+      "terminal/assets/package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+      "terminal/assets/paper-repeat.js": "f126112e121e15cf3dd9e5393579780f2813b7aa4fb24f841b44f998fe5a7b41",
+      "terminal/assets/paper-simulation.js": "6431bd02fd294a217cf3de0346ad8e977f54f7ff752d55dc04edd1b4fb21bdd3",
+      "terminal/assets/tokens.css": "9f44cd23c6679b8dff78e9e6763354a629905a5722719b7156110028de9e56f9",
+      "terminal/assets/views.js": "04f1674820c86c1b5f3380ef902a47a840b0d856942346fb0568e71947fc1750",
+      "terminal/auth.py": "93a425018b916c5ebcc80e151f14aab4f6e1577cc0afb2f35a2fcd572a7454df",
+      "terminal/auto_performance.py": "7af06024b85ca80e49a61e6b9d6881d5da010428501e6c70d0c5fad4ec38b76e",
+      "terminal/cli.py": "f23ceedbe432027d3ac3ccc9ae6a00a9d2c3798542bc14ee6243fa267396493b",
+      "terminal/domain.py": "b5fce34704afbbdd0fdc05ceb838c8394716819f2a965a729871a72a55789303",
+      "terminal/events.py": "a10266a3cf75f50098ee58a2f59a4bf5fec280edf7f78245631b10793c6127ca",
+      "terminal/execution.py": "499563384929100cffed41defea87215f67d4f6d5a4d45e8aa8a0c467c29f440",
+      "terminal/ingestion.py": "34ced396b9ef5bb97bd10e002ba17170bd5ed8d27fb9587c505eed0931138cf2",
+      "terminal/migration.py": "921638f1d09c6b99ca56a933482729e2a420700e1e02f886203d7d1bf0accaf8",
+      "terminal/news_entities.py": "732d6174a5e6321afe9ae0006c8bb4cba7b82a18d6d8d7e862c347683afa00c0",
+      "terminal/paper_execution.py": "e19d5e79f5c475c49852f83e1a2bfc65eb158005bb55500de24b56a5e207849e",
+      "terminal/paper_order_store.py": "611a4217ff546d08b46fa9abb85c15766931ade9f9b4f127ef2d5c8524f7e04e",
+      "terminal/paper_plan.py": "be46d424c0e4bf1f2ba1df77d2e706d4f68b2ec2d2963625ca2820c0e163df5a",
+      "terminal/paper_portfolio.py": "6406a6267534075b21117392e29cad9b8bb03fe90c6298d592429b23db12e459",
+      "terminal/paper_risk.py": "e84f1f40a64378f9c2f007daf67822e52427cdef738aee4490ad8d5b76944402",
+      "terminal/paper_run_store.py": "419c728197bc3c1604bac05e6292744ddee5437b73de30f668c8cc2dde927084",
+      "terminal/paper_runner.py": "bd8da09423e25388159b175641fa0a675fcc2f98a413e1d222d9b0449c3738a9",
+      "terminal/paper_simulation.py": "aad20d4c5f37c4703712891a5c5477636ad4515556ed7246bd92996aef4dc8f5",
+      "terminal/paper_store.py": "8b7d734a1a6746114290a0c799f3ef34b0096ffcb157247227efa5df4acc39fe",
+      "terminal/performance.py": "40603ba0293f1adebaba0612baf0228119962ae536bf60941e621757679cea9e",
+      "terminal/policy.py": "58a9268ddb30ec394aa2a2d272ac6f6779b9d765be743ed4fd237ecd83d2fc0c",
+      "terminal/price_reference.py": "a62452171762d8788a447f2d916dfdab93efd3643ca45163bd979465bb69d999",
+      "terminal/prices.py": "533c00f81f0dba0b09c10520e64743355000c866ab698e91f3d80a88175f5f2f",
+      "terminal/producer.py": "1a1e4e400d4b9f621c1e7f2be6bd5bb36f4f4863c6f4006cf92174ffde6d3fb4",
+      "terminal/provider_throttle.py": "a9432ba189f1b32bebd440d9ee094b79a3e5cd50c09087d59da3dfc257581927",
+      "terminal/publication.py": "d09077e7b67e7092124e2c12eabd345054c444c4962d583bdc702ac0cd72ac60",
+      "terminal/qualification.py": "fcc09b638f47e2c0c003c721801ba8a5e537278e2d44c2d8aa3f78ead9c2cf45",
+      "terminal/query.py": "5b81bbba4961f40250a44bbe9fadb8fcad7245c27b96e73b505248c7bcddf280",
+      "terminal/service.py": "0b2b5761b7e1ad39e4455b183c979ba514be5dd241668e475da36420fc97f46f",
+      "terminal/session_calendar.py": "dfc284844e1636eca16994b017ab1f3c11de073f065c4c8a3d649f09aaa79643",
+      "terminal/web.py": "6f35f2ab44eb97d429fc0bbb576aead75cb4db860e855650bf81c179569f1058"
+    },
+    "runtime_changed": [
+      "terminal/analysis_store.py",
+      "terminal/assets/components.js",
+      "terminal/research_price_plan.py"
+    ],
+    "release_ready": false
+  }
+}

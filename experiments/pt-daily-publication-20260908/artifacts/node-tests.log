@@ -1,0 +1,32 @@
+✔ Korean technical facts, source times, counters, root-path and read-only fetch (91.956541ms)
+✔ three scopes connect and exact symbol filtering excludes substring matches (69.139042ms)
+✔ untrusted title URL correction note render as text, never HTML (20.429458ms)
+✔ failed HTTP keeps displayed results and explicit stale warning (11.816875ms)
+✔ failed stage, partial scope and not-run have distinct messages (26.644375ms)
+✔ history control requests immutable snapshot using encoded query (19.061833ms)
+✔ research-only and original vs retrospective rationale are explicitly separated (15.825834ms)
+✔ stale observations and metadata conflicts remain explicit and safe (20.464417ms)
+✔ collapsed card uses actual compact observations, Korean labels and retained contrary evidence (8.689333ms)
+✔ native labelled details retain all evidence, exact timestamps, precision and raw fields (12.622084ms)
+✔ known instants use Asia/Seoul, retain subsecond originals, and distinguish date-only and naive time (15.254334ms)
+✔ missing observations and publication limits remain visible without invented values (11.10875ms)
+✔ collapsed research badge and exclusion remain visible with every original reason in details (15.325834ms)
+✔ stale no-op last-good and three scope usability stay above disclosures (15.451708ms)
+✔ new valid zero scope hides previous recommendation cards and preserves its identity (14.625375ms)
+✔ retained category exposes original identity and limitation independently (11.601458ms)
+✔ explicit dark title and ticker colors exceed 4.5 contrast by declared CSS, not visual QA (6.9175ms)
+✔ empty/failed aggregation cannot render confirmed zero (6.673375ms)
+✔ only successful zero aggregation renders no pending (1.188125ms)
+✔ later failed attempt remains visible alongside zero prior recommendation count and historical success (3.022334ms)
+✔ unknown count and hostile empty-state reason are rendered safely (1.632041ms)
+✔ all existing tabs and both monitor URLs retain same HTML (5.854125ms)
+✔ operating card cannot replace a later failure with quality-gated success (3.031666ms)
+✔ feature lifecycle displayed from API policy, independent of file absence (2.313ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 675.998584

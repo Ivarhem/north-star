@@ -1,0 +1,28 @@
+{
+  "probe": "successful_attempt_does_not_wait_for_unused_retry_input",
+  "candidate": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/p2a-repeat/final-candidate/source",
+  "fixture": "/Users/ivarhem/backups/polestar-pt-daily-publication-20260908/p2a-implementation-20260909-01/operator-final/retry",
+  "expected": {
+    "first_attempt_state": "completed",
+    "state": "completed",
+    "cursor": 4,
+    "retry_state": "skipped",
+    "later_step_reached": true
+  },
+  "actual": {
+    "first_attempt_state": "completed",
+    "first_advance_state": "waiting_cycle",
+    "state": "completed",
+    "cursor": 4,
+    "last_attempt": {
+      "as_of": "2026-09-12T08:10:00+00:00",
+      "observed_at": "2026-09-09T13:13:00.498771+00:00",
+      "reason": "normal_hold_no_order",
+      "state": "hold",
+      "step_id": "later-hold"
+    },
+    "retry_state": "skipped",
+    "later_step_reached": true
+  },
+  "matches_expected": true
+}

@@ -1,0 +1,4 @@
+port	process	exposure	status
+8080	control-panel	local	ok
+5432	postgres	local	manual_review
+2222	sshd	public	manual_review

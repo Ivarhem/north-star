@@ -1,0 +1,6 @@
+test_inventory_timeout_reaps_its_metadata_probe (test_research_execution.ResearchExecutionTests.test_inventory_timeout_reaps_its_metadata_probe) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK

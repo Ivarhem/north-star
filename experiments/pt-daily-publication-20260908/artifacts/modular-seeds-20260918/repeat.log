@@ -1,0 +1,13 @@
+..................E.........
+======================================================================
+ERROR: test_C1_actual_http_pure_query_during_analysis_write_and_cli (tests_terminal.test_paper_repeat.PaperRepeat.test_C1_actual_http_pure_query_during_analysis_write_and_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_repeat.py", line 241, in test_C1_actual_http_pure_query_during_analysis_write_and_cli
+    from fastapi.testclient import TestClient
+ModuleNotFoundError: No module named 'fastapi'
+
+----------------------------------------------------------------------
+Ran 28 tests in 4.814s
+
+FAILED (errors=1)

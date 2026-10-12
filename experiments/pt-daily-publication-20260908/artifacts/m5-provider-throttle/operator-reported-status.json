@@ -1,0 +1,39 @@
+{
+  "evidence_basis": "owner supplied recovery request pt_whole_m5_recover_usage_20260909_02; not independently accessed by worker",
+  "release": "reviewed-05",
+  "source_count": 68,
+  "deployed": true,
+  "public_ui_active": true,
+  "daily_cycle_enabled": true,
+  "daily_cycle_time": "17:10 Asia/Seoul",
+  "cycle_local_time": "2026-09-09 18:04 Asia/Seoul",
+  "news_published_count": 300,
+  "company_link_count": 8,
+  "yahoo_429_responses": 1,
+  "remaining_price_requests_stopped": 11,
+  "lock_released": true,
+  "semantic_status": "partial",
+  "independent_tests": {
+    "total": 108,
+    "passed": 107,
+    "failed": 1,
+    "failure": "exact floating point equality in provider throttle preservation test",
+    "separate_tolerance_1e_12_and_following_assertions": "reported passed"
+  },
+  "provider_limit_resolved": null,
+  "long_term_effect_verified": false,
+  "economic_success_verified": false,
+  "followup_only": [
+    {
+      "issue": "whole issue scope expiry banner shortly after publication",
+      "code_path": "terminal/analysis.py:97 -> terminal/query.py:44",
+      "cause_status": "possible code path confirmed; runtime minimum valid_until and policy hash comparison unfinished",
+      "modified": false
+    },
+    {
+      "issue": "legacy unauthenticated pjtmgr auth/me500",
+      "cause_status": "operator-reported middleware defect; not reproduced against production",
+      "modified": false
+    }
+  ]
+}

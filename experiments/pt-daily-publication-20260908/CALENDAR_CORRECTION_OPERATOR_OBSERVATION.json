@@ -1,0 +1,22 @@
+{
+  "schema": "pt.calendar_correction_operator_observation.v1",
+  "observed_at": "2026-09-15T09:30:40.857908+00:00",
+  "diagnostic_path": "/Users/ivarhem/backups/polestar-pt-daily-publication-20260908/universe-restoration-20260915-01/calendar-correction-01/operator-date-diagnostic.json",
+  "diagnostic_sha256": "d1421a4d1f5cd941ae2a66acc2d9d8f802faf2cb04a64062b139cd78561d1976",
+  "same_original_request_window": {
+    "start": "2026-04-23",
+    "end": "2026-09-15"
+  },
+  "actual_identity_match": true,
+  "expected_rows": 100,
+  "actual_rows": 98,
+  "missing_only": [
+    "2026-06-03",
+    "2026-07-17"
+  ],
+  "extra_days": [],
+  "original_parser_error": "kis_expected_session_missing",
+  "market_gets_by_operator": 1,
+  "native_market_gets": 0,
+  "interpretation": "Exact mismatch confirmed on an original failed instrument; one sample, not every failed instrument independently proven. Original response numeric prices/body were not saved."
+}

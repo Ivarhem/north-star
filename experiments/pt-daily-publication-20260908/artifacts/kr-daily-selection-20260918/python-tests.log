@@ -1,0 +1,19 @@
+/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_autonomy.py:30: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106b41b70>
+  day+=timedelta(days=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_autonomy.py:30: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106b424d0>
+  day+=timedelta(days=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_autonomy.py:30: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106b425c0>
+  day+=timedelta(days=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+----------------------------------------------------------------------
+Ran 83 tests in 19.017s
+
+OK

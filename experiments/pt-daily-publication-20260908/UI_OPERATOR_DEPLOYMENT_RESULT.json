@@ -1,0 +1,324 @@
+{
+  "at": "2026-09-08T13:45:57.061555+00:00",
+  "accepted": true,
+  "deployment": {
+    "state": "deployed",
+    "started_at": "2026-09-08T13:45:53.497719+00:00",
+    "backup": "/service/services/paper_trader/backups/pt-daily-ui-20260908/release-reviewed-01/pre-deploy-backup",
+    "bundle_sha256": "927667017ff1044229015396537ae2e048a330c53c60c5cc941984ab29f2df0e",
+    "manifest_sha256": "db2309211a138cb8be0669163707be92c50898d2ccc061cd1a71fb510d7988a6",
+    "application_files": 22,
+    "prior_main_pid": "271148",
+    "ubuntu_qa_accepted": true,
+    "database_backup": {
+      "database": "state/investment_evidence.sqlite3",
+      "exists": true,
+      "account_rows_queried": false,
+      "automatic_database_restore": false,
+      "path": "/service/services/paper_trader/backups/pt-daily-ui-20260908/release-reviewed-01/pre-deploy-backup/investment_evidence.sqlite3",
+      "bytes": 9306112,
+      "sha256": "5f61adb81ca33d7361cba9f78ce9097561f84f15725881ada1ed508b6a5047ec"
+    },
+    "database_rows_modified_by_operator": false,
+    "cron_modified": false,
+    "service_restarted": "paper-trader.service",
+    "unchanged_baseline_files": 268,
+    "applied_at": "2026-09-08T13:45:53.670522+00:00",
+    "health": 200,
+    "main_pid": "353358",
+    "hashes_match": true,
+    "finished_at": "2026-09-08T13:45:54.992488+00:00",
+    "post_deploy_verification": "pending"
+  },
+  "ubuntu_qa_accepted": true,
+  "manifest_sha256": "db2309211a138cb8be0669163707be92c50898d2ccc061cd1a71fb510d7988a6",
+  "bundle_sha256": "927667017ff1044229015396537ae2e048a330c53c60c5cc941984ab29f2df0e",
+  "verification": {
+    "service_active": true,
+    "main_pid": "353358",
+    "hashes_match": true,
+    "changed_files": 22,
+    "unchanged_files": 268,
+    "static_assets_checked": 6,
+    "checks": [
+      {
+        "check": "local_health",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200
+      },
+      {
+        "check": "local/monitor",
+        "expected_status": 303,
+        "ok": true,
+        "status": 303
+      },
+      {
+        "check": "local/api/investment-evidence",
+        "expected_status": 401,
+        "ok": true,
+        "status": 401
+      },
+      {
+        "check": "local/static/investment-evidence.css",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/investment-evidence.css",
+        "content_type": "text/css",
+        "bytes": 3047,
+        "sha256": "f22831fd0c0475093eb9f2604a2e3e5f073e3a10dcfe07e35e788af08a12465f",
+        "mime_matches": true,
+        "content_matches": true
+      },
+      {
+        "check": "local/static/investment-evidence.js",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/investment-evidence.js",
+        "content_type": "text/javascript",
+        "bytes": 28028,
+        "sha256": "ab8a8c47130a590da1c43b0ee6c3ad4e9b8c577975bc5d01137896e63be0d409",
+        "mime_matches": true,
+        "content_matches": true
+      },
+      {
+        "check": "local/static/monitor-navigation.js",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/monitor-navigation.js",
+        "content_type": "text/javascript",
+        "bytes": 3962,
+        "sha256": "1b8646f180461d6f545a44186c6a2439b194f39fc8fa06cd8b0785e2f7c1fab0",
+        "mime_matches": true,
+        "content_matches": true
+      },
+      {
+        "check": "local/static/monitor-readability.css",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/monitor-readability.css",
+        "content_type": "text/css",
+        "bytes": 14511,
+        "sha256": "58e071e18ee93c7fedee100c7c7196b70a93dc1e4b266e38577310b34ae46a1e",
+        "mime_matches": true,
+        "content_matches": true
+      },
+      {
+        "check": "local/static/monitor.js",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/monitor.js",
+        "content_type": "text/javascript",
+        "bytes": 354628,
+        "sha256": "15ca7a51e16b39c3281f64c90b8d81485c1c20b7b88b529f6be97e258e573f34",
+        "mime_matches": true,
+        "content_matches": true
+      },
+      {
+        "check": "local/static/style.css",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/style.css",
+        "content_type": "text/css",
+        "bytes": 256507,
+        "sha256": "4252d5993f114dd617a1dd8272698175f7dcdca6bead5c7c40fa498beb677190",
+        "mime_matches": true,
+        "content_matches": true
+      },
+      {
+        "check": "proxy/monitor",
+        "expected_status": 303,
+        "ok": true,
+        "status": 303
+      },
+      {
+        "check": "proxy/api/investment-evidence",
+        "expected_status": 401,
+        "ok": true,
+        "status": 401
+      },
+      {
+        "check": "proxy/static/investment-evidence.css",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/investment-evidence.css",
+        "content_type": "text/css",
+        "bytes": 3047,
+        "sha256": "f22831fd0c0475093eb9f2604a2e3e5f073e3a10dcfe07e35e788af08a12465f",
+        "mime_matches": true,
+        "content_matches": true
+      },
+      {
+        "check": "proxy/static/investment-evidence.js",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/investment-evidence.js",
+        "content_type": "text/javascript",
+        "bytes": 28028,
+        "sha256": "ab8a8c47130a590da1c43b0ee6c3ad4e9b8c577975bc5d01137896e63be0d409",
+        "mime_matches": true,
+        "content_matches": true
+      },
+      {
+        "check": "proxy/static/monitor-navigation.js",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/monitor-navigation.js",
+        "content_type": "text/javascript",
+        "bytes": 3962,
+        "sha256": "1b8646f180461d6f545a44186c6a2439b194f39fc8fa06cd8b0785e2f7c1fab0",
+        "mime_matches": true,
+        "content_matches": true
+      },
+      {
+        "check": "proxy/static/monitor-readability.css",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/monitor-readability.css",
+        "content_type": "text/css",
+        "bytes": 14511,
+        "sha256": "58e071e18ee93c7fedee100c7c7196b70a93dc1e4b266e38577310b34ae46a1e",
+        "mime_matches": true,
+        "content_matches": true
+      },
+      {
+        "check": "proxy/static/monitor.js",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/monitor.js",
+        "content_type": "text/javascript",
+        "bytes": 354628,
+        "sha256": "15ca7a51e16b39c3281f64c90b8d81485c1c20b7b88b529f6be97e258e573f34",
+        "mime_matches": true,
+        "content_matches": true
+      },
+      {
+        "check": "proxy/static/style.css",
+        "expected_status": 200,
+        "ok": true,
+        "status": 200,
+        "path": "static/style.css",
+        "content_type": "text/css",
+        "bytes": 256507,
+        "sha256": "4252d5993f114dd617a1dd8272698175f7dcdca6bead5c7c40fa498beb677190",
+        "mime_matches": true,
+        "content_matches": true
+      }
+    ],
+    "html_asset_declarations": [
+      {
+        "document": "static/monitor.html",
+        "index": 0,
+        "path": "static/investment-evidence.css",
+        "tag": "link",
+        "rel": "stylesheet"
+      },
+      {
+        "document": "static/monitor.html",
+        "index": 1,
+        "path": "static/style.css",
+        "tag": "link",
+        "rel": "stylesheet"
+      },
+      {
+        "document": "static/monitor.html",
+        "index": 2,
+        "path": "static/monitor-readability.css",
+        "tag": "link",
+        "rel": "stylesheet"
+      },
+      {
+        "document": "static/monitor.html",
+        "index": 3,
+        "path": "static/monitor.js",
+        "tag": "script",
+        "script_type": "classic",
+        "defer": false,
+        "async": false
+      },
+      {
+        "document": "static/monitor.html",
+        "index": 4,
+        "path": "static/investment-evidence.js",
+        "tag": "script",
+        "script_type": "classic",
+        "defer": false,
+        "async": false
+      },
+      {
+        "document": "static/monitor.html",
+        "index": 5,
+        "path": "static/monitor-navigation.js",
+        "tag": "script",
+        "script_type": "classic",
+        "defer": false,
+        "async": false
+      },
+      {
+        "document": "static/monitor-mobile-live.html",
+        "index": 0,
+        "path": "static/investment-evidence.css",
+        "tag": "link",
+        "rel": "stylesheet"
+      },
+      {
+        "document": "static/monitor-mobile-live.html",
+        "index": 1,
+        "path": "static/style.css",
+        "tag": "link",
+        "rel": "stylesheet"
+      },
+      {
+        "document": "static/monitor-mobile-live.html",
+        "index": 2,
+        "path": "static/monitor-readability.css",
+        "tag": "link",
+        "rel": "stylesheet"
+      },
+      {
+        "document": "static/monitor-mobile-live.html",
+        "index": 3,
+        "path": "static/monitor.js",
+        "tag": "script",
+        "script_type": "classic",
+        "defer": false,
+        "async": false
+      },
+      {
+        "document": "static/monitor-mobile-live.html",
+        "index": 4,
+        "path": "static/investment-evidence.js",
+        "tag": "script",
+        "script_type": "classic",
+        "defer": false,
+        "async": false
+      },
+      {
+        "document": "static/monitor-mobile-live.html",
+        "index": 5,
+        "path": "static/monitor-navigation.js",
+        "tag": "script",
+        "script_type": "classic",
+        "defer": false,
+        "async": false
+      }
+    ],
+    "authenticated_runtime_ui_checked": false,
+    "actual_browser_qa": "Mac frozen candidate: 28/28 passed; production authenticated UI not opened",
+    "post_deploy_natural_pipeline_observed": false,
+    "natural_pipeline_observation_status": "Not checked by this helper; requires actual run identity and completion evidence",
+    "runtime_data_modified_by_operator": false,
+    "database_or_account_rows_queried": false
+  }
+}

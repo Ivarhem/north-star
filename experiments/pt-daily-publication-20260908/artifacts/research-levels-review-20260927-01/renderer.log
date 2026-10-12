@@ -1,0 +1,17 @@
+✔ KR/US actual projected plans render numeric research values and adjusted basis in all three views (122.112583ms)
+✔ detail retains unknown coverage, first binding, source hash and research-only limitations (3.37375ms)
+✔ original price plans keep unavailable labels and never borrow adjusted levels (9.538541ms)
+✔ KIS actual stored references render date-only original and unknown corporate actions (105.372584ms)
+✔ KIS normal zero and failure with retained prices remain distinct (19.10975ms)
+✔ actual published P/S/T and research meaning in overview list and detail (113.033042ms)
+✔ historical plan without bound observation cutoff is not silently upgraded in display (2.687791ms)
+✔ past keeps original levels; insufficient history differs from normal zero and 429 (42.427083ms)
+✔ filter/detail return and bounded overview remain available (9.065ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 379.709375

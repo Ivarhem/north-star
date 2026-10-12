@@ -1,0 +1,521 @@
+{
+  "at": "2026-09-08T13:09:02.764565+00:00",
+  "environment": {
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "node": "v24.15.0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "host": "Mac.ivarhem",
+    "account": "ivarhem",
+    "workspace": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908"
+  },
+  "measurement": "same-fixture source-byte comparison; browser timing unavailable",
+  "fixture_files": {
+    "view.json": "7bb6348595648e404b295ab3edbd023c0d6f3cf9b5faa2846d040572977df2d0",
+    "recommendations.json": "f5bf3fdf32289771c22d8441e1512e9de90bb0397455393abc5bfd9289eba1d4",
+    "outcomes.json": "c033a32a6c5fd17273daf9601eab651084a20afe057365b5eef06e02bcca78fd",
+    "inputs.json": "e999a56b2cdce0dbb51bae086b2b779a802b512434e54a078a7f878fd2742a83",
+    "worker.json": "2c8ee3bc203b00997532802de68492ce786a86a0381a5c77070d52226a73b76e"
+  },
+  "assets": [
+    {
+      "path": "static/monitor.js",
+      "before_bytes": 352129,
+      "after_bytes": 354628,
+      "before_sha256": "b00f088427389a90e2e7f30c21601fe285127d383046f3009a901172e193e4bc",
+      "after_sha256": "15ca7a51e16b39c3281f64c90b8d81485c1c20b7b88b529f6be97e258e573f34"
+    },
+    {
+      "path": "static/investment-evidence.js",
+      "before_bytes": 24976,
+      "after_bytes": 28028,
+      "before_sha256": "ae5913b8a485df8adeedd618b438e8f1cbe8264fa9ee4d8fdf9dbf015ef9adc6",
+      "after_sha256": "ab8a8c47130a590da1c43b0ee6c3ad4e9b8c577975bc5d01137896e63be0d409"
+    },
+    {
+      "path": "static/monitor-navigation.js",
+      "before_bytes": 0,
+      "after_bytes": 3962,
+      "before_sha256": null,
+      "after_sha256": "1b8646f180461d6f545a44186c6a2439b194f39fc8fa06cd8b0785e2f7c1fab0"
+    },
+    {
+      "path": "static/style.css",
+      "before_bytes": 256507,
+      "after_bytes": 256507,
+      "before_sha256": "4252d5993f114dd617a1dd8272698175f7dcdca6bead5c7c40fa498beb677190",
+      "after_sha256": "4252d5993f114dd617a1dd8272698175f7dcdca6bead5c7c40fa498beb677190"
+    },
+    {
+      "path": "static/investment-evidence.css",
+      "before_bytes": 3047,
+      "after_bytes": 3047,
+      "before_sha256": "f22831fd0c0475093eb9f2604a2e3e5f073e3a10dcfe07e35e788af08a12465f",
+      "after_sha256": "f22831fd0c0475093eb9f2604a2e3e5f073e3a10dcfe07e35e788af08a12465f"
+    },
+    {
+      "path": "static/monitor-readability.css",
+      "before_bytes": 0,
+      "after_bytes": 14511,
+      "before_sha256": null,
+      "after_sha256": "58e071e18ee93c7fedee100c7c7196b70a93dc1e4b266e38577310b34ae46a1e"
+    }
+  ],
+  "total_asset_bytes_before": 636659,
+  "total_asset_bytes_after": 660683,
+  "browser_request_count_before": null,
+  "browser_request_count_after": null,
+  "navigation_latency_before_ms": null,
+  "navigation_latency_after_ms": null,
+  "browser_cpu_or_memory": null,
+  "reason": "Chromium SIGTRAP before CDP session/render. No browser requests or performance samples collected.",
+  "scope_switch_dom_test": {
+    "scopes": 3,
+    "loaded_view_requests": 1,
+    "new_analysis_calls": 0
+  },
+  "synthetic_fixture_model_calls": 0,
+  "external_calls": 0,
+  "database_storage_ui_change": null,
+  "database_storage_basis": "Full browser journey unmeasured. UI adds no DB writer/schema changes; all app/tools/config hashes unchanged from phase2.",
+  "production_performance": null,
+  "phase2_comparison_preserved": "artifacts/resource-comparison.json",
+  "operator_prior_candidate": {
+    "report": "artifacts/ui-review-01/operator-browser-after/browser-report.json",
+    "requests": 247,
+    "baseline_requests": 113,
+    "comparable_request_benchmark": false,
+    "reason": "Baseline and candidate execute different assertions/scenarios; corrected candidate not rendered.",
+    "fixture_files": {
+      "view.json": "5cec68a010a74a9aa2f91c7e3065ad55cd19d1ef908021584b78dc6f9f70ab75",
+      "recommendations.json": "f5bf3fdf32289771c22d8441e1512e9de90bb0397455393abc5bfd9289eba1d4",
+      "outcomes.json": "c033a32a6c5fd17273daf9601eab651084a20afe057365b5eef06e02bcca78fd",
+      "inputs.json": "e999a56b2cdce0dbb51bae086b2b779a802b512434e54a078a7f878fd2742a83",
+      "worker.json": "2c8ee3bc203b00997532802de68492ce786a86a0381a5c77070d52226a73b76e"
+    },
+    "screen_geometry": {
+      "mobile-recommendations": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 4052,
+        "smallText": []
+      },
+      "mobile-issues": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 3486,
+        "smallText": []
+      },
+      "mobile-gainers": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 3548,
+        "smallText": []
+      },
+      "mobile-overview": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 2375,
+        "smallText": [
+          {
+            "text": "검증용",
+            "size": "11px"
+          },
+          {
+            "text": "한국 · 9/8/2026, 10:00:00 AM · KOSPI/KRX 종목군 별도 표시 · paper-only 검증용입니다. 실제 주문 권한은 ",
+            "size": "12.5px"
+          }
+        ]
+      },
+      "mobile-validation": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 7380,
+        "smallText": [
+          {
+            "text": "OUTCOME OBSERVATION",
+            "size": "12px"
+          },
+          {
+            "text": "paper / historical",
+            "size": "11px"
+          },
+          {
+            "text": "최신 일자 2026-09-08 · paper/historical 사후성과 10개 · 완료 10개 · 대기 0개 · 주요 blocker: trad",
+            "size": "12.5px"
+          },
+          {
+            "text": "20-DAY WINDOW",
+            "size": "12px"
+          },
+          {
+            "text": "최근 20일 (2026-09-08 ~ 2026-09-08)",
+            "size": "11px"
+          },
+          {
+            "text": "1개 평가일 · 표본 10 · 완료 10 · 대기 0. 실현수익률은 목표/손절/만료 판정가격 기준, 대비는 같은 기간 벤치마크 대비 초과수익입니",
+            "size": "12.5px"
+          },
+          {
+            "text": "20:05 KST REVIEW",
+            "size": "12px"
+          },
+          {
+            "text": "last ready",
+            "size": "11px"
+          },
+          {
+            "text": "- 기준 · 대기/프리뷰 · 07:59 고정 스냅샷 0개 · 완료 0개 · 대기 0개 · 갱신 -",
+            "size": "12.5px"
+          },
+          {
+            "text": "proposal",
+            "size": "11px"
+          },
+          {
+            "text": "VALIDATION WORKER",
+            "size": "12px"
+          },
+          {
+            "text": "3m batch",
+            "size": "11px"
+          },
+          {
+            "text": "검증 워커 unknown · 최근 실행 9/8/2026, 9:00:00 PM · 다음 예정 예정 미확인 (미확인) · batch -건 · bac",
+            "size": "12.5px"
+          },
+          {
+            "text": "audit",
+            "size": "11px"
+          },
+          {
+            "text": "funnel",
+            "size": "11px"
+          },
+          {
+            "text": "calibration",
+            "size": "11px"
+          },
+          {
+            "text": "target",
+            "size": "11px"
+          },
+          {
+            "text": "supply",
+            "size": "11px"
+          }
+        ]
+      },
+      "mobile-org": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1279,
+        "smallText": [
+          {
+            "text": "ORGANIZATION COMMAND",
+            "size": "12px"
+          },
+          {
+            "text": "paper only",
+            "size": "11px"
+          },
+          {
+            "text": "조직 상태 집계 대기 · paper only · 증권사 주문 권한 없음\n마지막 시도: 미확인 · 미확인 · 보존 결과 추천 미확인 · 마지막 유",
+            "size": "12.5px"
+          },
+          {
+            "text": "EXCEPTIONS FIRST",
+            "size": "12px"
+          }
+        ]
+      },
+      "desktop-recommendations": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 3078,
+        "smallText": []
+      },
+      "desktop-issues": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 2733,
+        "smallText": []
+      },
+      "desktop-gainers": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 2829,
+        "smallText": []
+      },
+      "desktop-overview": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 2957,
+        "smallText": [
+          {
+            "text": "PRIMARY VIEW",
+            "size": "12px"
+          },
+          {
+            "text": "검증용",
+            "size": "11px"
+          }
+        ]
+      },
+      "desktop-validation": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 3449,
+        "smallText": [
+          {
+            "text": "OUTCOME OBSERVATION",
+            "size": "12px"
+          },
+          {
+            "text": "paper / historical",
+            "size": "11px"
+          },
+          {
+            "text": "20-DAY WINDOW",
+            "size": "12px"
+          },
+          {
+            "text": "최근 20일 (2026-09-08 ~ 2026-09-08)",
+            "size": "11px"
+          },
+          {
+            "text": "20:05 KST REVIEW",
+            "size": "12px"
+          },
+          {
+            "text": "last ready",
+            "size": "11px"
+          },
+          {
+            "text": "proposal",
+            "size": "11px"
+          },
+          {
+            "text": "VALIDATION WORKER",
+            "size": "12px"
+          },
+          {
+            "text": "3m batch",
+            "size": "11px"
+          },
+          {
+            "text": "audit",
+            "size": "11px"
+          },
+          {
+            "text": "funnel",
+            "size": "11px"
+          },
+          {
+            "text": "calibration",
+            "size": "11px"
+          },
+          {
+            "text": "target",
+            "size": "11px"
+          },
+          {
+            "text": "supply",
+            "size": "11px"
+          }
+        ]
+      },
+      "desktop-org": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 1158,
+        "smallText": [
+          {
+            "text": "ORGANIZATION COMMAND",
+            "size": "12px"
+          },
+          {
+            "text": "paper only",
+            "size": "11px"
+          },
+          {
+            "text": "EXCEPTIONS FIRST",
+            "size": "12px"
+          }
+        ]
+      },
+      "narrow-recommendations": {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 4559,
+        "smallText": []
+      },
+      "narrow-issues": {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 3736,
+        "smallText": []
+      },
+      "narrow-gainers": {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 3961,
+        "smallText": []
+      },
+      "narrow-overview": {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 2537,
+        "smallText": [
+          {
+            "text": "검증용",
+            "size": "11px"
+          },
+          {
+            "text": "한국 · 9/8/2026, 10:00:00 AM · KOSPI/KRX 종목군 별도 표시 · paper-only 검증용입니다. 실제 주문 권한은 ",
+            "size": "12.5px"
+          }
+        ]
+      },
+      "narrow-validation": {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 7532,
+        "smallText": [
+          {
+            "text": "OUTCOME OBSERVATION",
+            "size": "12px"
+          },
+          {
+            "text": "paper / historical",
+            "size": "11px"
+          },
+          {
+            "text": "최신 일자 2026-09-08 · paper/historical 사후성과 10개 · 완료 10개 · 대기 0개 · 주요 blocker: trad",
+            "size": "12.5px"
+          },
+          {
+            "text": "20-DAY WINDOW",
+            "size": "12px"
+          },
+          {
+            "text": "최근 20일 (2026-09-08 ~ 2026-09-08)",
+            "size": "11px"
+          },
+          {
+            "text": "1개 평가일 · 표본 10 · 완료 10 · 대기 0. 실현수익률은 목표/손절/만료 판정가격 기준, 대비는 같은 기간 벤치마크 대비 초과수익입니",
+            "size": "12.5px"
+          },
+          {
+            "text": "20:05 KST REVIEW",
+            "size": "12px"
+          },
+          {
+            "text": "last ready",
+            "size": "11px"
+          },
+          {
+            "text": "- 기준 · 대기/프리뷰 · 07:59 고정 스냅샷 0개 · 완료 0개 · 대기 0개 · 갱신 -",
+            "size": "12.5px"
+          },
+          {
+            "text": "proposal",
+            "size": "11px"
+          },
+          {
+            "text": "VALIDATION WORKER",
+            "size": "12px"
+          },
+          {
+            "text": "3m batch",
+            "size": "11px"
+          },
+          {
+            "text": "검증 워커 unknown · 최근 실행 9/8/2026, 9:00:00 PM · 다음 예정 예정 미확인 (미확인) · batch -건 · bac",
+            "size": "12.5px"
+          },
+          {
+            "text": "audit",
+            "size": "11px"
+          },
+          {
+            "text": "funnel",
+            "size": "11px"
+          },
+          {
+            "text": "calibration",
+            "size": "11px"
+          },
+          {
+            "text": "target",
+            "size": "11px"
+          },
+          {
+            "text": "supply",
+            "size": "11px"
+          }
+        ]
+      },
+      "narrow-org": {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 1368,
+        "smallText": [
+          {
+            "text": "ORGANIZATION COMMAND",
+            "size": "12px"
+          },
+          {
+            "text": "paper only",
+            "size": "11px"
+          },
+          {
+            "text": "조직 상태 집계 대기 · paper only · 증권사 주문 권한 없음\n마지막 시도: 미확인 · 미확인 · 보존 결과 추천 미확인 · 마지막 유",
+            "size": "12.5px"
+          },
+          {
+            "text": "EXCEPTIONS FIRST",
+            "size": "12px"
+          }
+        ]
+      },
+      "contrast": [
+        {
+          "selector": ".ie-title",
+          "foreground": "rgb(238, 244, 255)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 16.066863387043455
+        },
+        {
+          "selector": ".ie-kind",
+          "foreground": "rgb(191, 219, 254)",
+          "background": "rgb(23, 37, 84)",
+          "ratio": 10.34165880551046
+        },
+        {
+          "selector": ".ie-time",
+          "foreground": "rgb(203, 213, 225)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 11.948333368856327
+        },
+        {
+          "selector": ".ie-caution",
+          "foreground": "rgb(253, 230, 138)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 14.244359786595233
+        },
+        {
+          "selector": ".ie-interpretation p",
+          "foreground": "rgb(229, 231, 235)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 14.328284912339392
+        }
+      ],
+      "zoom-200": {
+        "width": 360,
+        "scrollWidth": 360,
+        "height": 2491,
+        "smallText": []
+      }
+    }
+  }
+}

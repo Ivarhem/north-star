@@ -1,0 +1,86 @@
+{
+  "at": "2026-09-08T11:04:59.123532+00:00",
+  "workspace": "/Users/ivarhem/backups/polestar-pt-status-lifecycle-20260908/qa-final-02",
+  "goal_thread": "01a08083-69e9-7d90-b301-0e98826527bc",
+  "manifest_sha256": "a6a4f37daeb32b0c8bf801757be419197b0a2cc94268c0403381452d27a191d2",
+  "changed_files": 18,
+  "checks": [
+    {
+      "check": "smoke",
+      "exit_code": 0,
+      "seconds": 0.08,
+      "summary": []
+    },
+    {
+      "check": "python-all",
+      "exit_code": 1,
+      "seconds": 0.89,
+      "summary": [
+        "FAIL: unittest.case.FunctionTestCase (test_trade_gate_never_promotes_committee_support)",
+        "Traceback (most recent call last):",
+        "AssertionError",
+        "Ran 111 tests in 0.571s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "check": "python-status",
+      "exit_code": 0,
+      "seconds": 0.29,
+      "summary": [
+        "Ran 25 tests in 0.212s",
+        "OK"
+      ]
+    },
+    {
+      "check": "monitor-loading",
+      "exit_code": 0,
+      "seconds": 0.26,
+      "summary": [
+        "Ran 8 tests in 0.187s",
+        "OK"
+      ]
+    },
+    {
+      "check": "node-ui",
+      "exit_code": 0,
+      "seconds": 0.08,
+      "summary": []
+    },
+    {
+      "check": "monitor-contract",
+      "exit_code": 0,
+      "seconds": 0.04,
+      "summary": [
+        "OK: monitor UI contract"
+      ]
+    },
+    {
+      "check": "cron-syntax",
+      "exit_code": 0,
+      "seconds": 0.0,
+      "summary": []
+    },
+    {
+      "check": "monitor-syntax",
+      "exit_code": 0,
+      "seconds": 0.02,
+      "summary": []
+    },
+    {
+      "check": "browser-dom",
+      "exit_code": 0,
+      "seconds": 0.14,
+      "summary": []
+    },
+    {
+      "check": "browser-screen",
+      "exit_code": 0,
+      "seconds": 0.14,
+      "summary": []
+    }
+  ],
+  "known_baseline_failure_only": true,
+  "new_regressions": false,
+  "browser_rendered": true
+}

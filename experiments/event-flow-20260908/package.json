@@ -1,0 +1,13 @@
+{
+  "name": "event-flow-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test app/test/*.test.mjs",
+    "import": "node app/scripts/import.mjs",
+    "build": "node app/scripts/build.mjs",
+    "qa": "node app/scripts/browser-qa.mjs"
+  }
+}

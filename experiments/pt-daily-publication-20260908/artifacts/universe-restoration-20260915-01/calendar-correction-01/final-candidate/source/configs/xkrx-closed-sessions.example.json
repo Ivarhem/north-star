@@ -1,0 +1,18 @@
+{
+  "closed_session_exceptions": [
+    {
+      "date": "2026-06-03",
+      "state": "closed",
+      "source_ref": "https://www.samsungpop.com/ux/kor/customer/notice/notice/noticeViewContent.do?MenuSeqNo=23996",
+      "reason": "전국동시지방선거일 주식시장 휴장; 삼성증권 2026-05-28 공지, 유가증권·코스닥시장 업무규정 제5조 근거",
+      "reviewed_at": "2026-09-15T09:22:01.221986+00:00"
+    },
+    {
+      "date": "2026-07-17",
+      "state": "closed",
+      "source_ref": "https://www.samsungpop.com/ux/kor/customer/notice/notice/noticeViewContent.do?MenuSeqNo=24145",
+      "reason": "제헌절 주식시장 휴장; 삼성증권 2026-07-14 공지, 유가증권·코스닥시장 업무규정 제5조 근거",
+      "reviewed_at": "2026-09-15T09:22:01.221986+00:00"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3,8 +3,7 @@
+ ## Product requirements first
+ - Canonical requirements: [PRD v0.1](docs/PRD.md); current responsibilities and evidence: [requirement/module map](docs/PRD.md#module-map).
+ - Start a task with PRD version, requirement IDs and its acceptance boundary. P0/P1 rounding-01 evidence is preserved. Current authorized CR-010 (PT-002/003/007/010) adds the separate research-close-low20-2r-v1 scenario and immutable display record, while preserving recommendation selection, risk, source/calendar/TTL,429, paper/order/accounting and readonly/auth. Selection and orders must never consume research_price_plan. See docs/research-price-plan.md. Required recommendation/price/date/target/stop/evidence/market-context functions are intermediate verification tools for the final investment objective; deletion/hiding/semantic changes are regressions requiring impact and replacement explanation first. Existing P2-A composes finite synthetic isolated plans, first input binding, durable command reconciliation and readonly status. P2-B/P3 and operating cycle activation are excluded. Historical WHOLE/M5 briefs are evidence, not the active task queue.
+-- Current layout-01 only adapts overview preview widths to 1/2/3 actual cards and labels research target/stop prices. Preserve binding-01 and all backend/config hashes. Geometry verification is operator-only; see README.
+-- Preserved binding-01 freezes future observation boundaries at first plan storage: trading day strictly after basis day AND session close strictly after generated_at. Never retrofit bound historical plans or implement an evaluator under this fix. See docs/research-price-plan.md.
++- Current binding-01 freezes future observation boundaries at first plan storage: trading day strictly after basis day AND session close strictly after generated_at. Never retrofit bound historical plans or implement an evaluator under this fix. See docs/research-price-plan.md.
+ - Follow explicit owner scope changes; record replaced scope/reason and affected IDs. New ideas go to the next candidate; defects within the authorized requirement stay tied to that ID. Inspect only affected modules/tests unless a concrete dependency requires more.
+ - Keep criteria and prior evidence. Requirement meaning changes need a dated PRD revision with affected IDs. No repeated approval for ordinary choices within the authorized scope; live trading/new account access requires its own concrete authority.
+ - Batch execution is not order execution. Price-change observations are not fills, cash/positions or portfolio profit. Separate implementation, local tests, deployment, dated operation observations and investment results.
+--- a/README.md
++++ b/README.md
+@@ -1,10 +1,3 @@
+-# CR010 layout-01 — 실제 미리보기 수에 맞는 폭
+-
+-현재 인계는 [layout-01 검증/실행/rollback 안내](../artifacts/recommendation-alignment-20260910-01/review/layout-01/OPERATOR.md)다. 데스크톱1/2/3건을 각각 전체폭1열/동일폭2열/3열로 표시하고 모바일1열을 유지한다. 가격 표시는 ‘연구 목표가·연구 손절가’다. 기존20거래일·2R 계산과 최초기록 경계는 변경하지 않았다.
+-새 합성 fixture 생성→Node renderer→operator 기존 Chrome38case 순서를 따른다. Native는 Chrome/운영을 실행하지 않는다. 이전30기능통과는 새 시각수용이나 배포 완료가 아니며 429입력·실추천생성 복구도 별도다.
+-
+-## 이전 binding-01 인계 기록
+-
+ # CR-010 binding-01 — 최초 기록 이후 관찰
+ 
+ 현재 인계는 [binding-01 실행·검증 안내](../artifacts/recommendation-alignment-20260910-01/review/binding-01/OPERATOR.md)다. 새 연구계획은 가격 기준일 이후이고 최초 기록 시각보다 엄격히 나중에 마감되는 처음20거래일만 향후 관찰하도록 경계를 고정한다. 같은 시각 마감은 제외한다. 과거 바인딩·P/S/T·추천/주문 조건은 보존하며 이후 평가 엔진은 구현하지 않는다. 이전107 후보의 operator Chrome30 통과와 이번 후보 검증은 구분한다. 실제 입력429 복구·실추천·이번 배포·투자성과는 미확인이다.
+--- a/docs/PRD.md
++++ b/docs/PRD.md
+@@ -265,13 +265,3 @@
+ 기존 P/S/T, 공식/정책 버전, 추천조건과 출처/달력/TTL/429/주문/회계/readonly/auth는 보존한다. 이미 바인딩된 과거계획에 경계를 소급 추가하지 않는다. 상세는 신규 경계를 설명하고 예전 계약에는 경계 미기록을 명시한다. 이후20세션 평가 엔진·성과 생성은 이번 범위가 아니다.
+ 
+ 검증: 수정 전107에서 누락 재현, 수정 후 관련 Python10개(지연바인딩/재시도/과거계약/게시복구/readonly HTTP 포함) 통과. 새 fixture의 actual renderer 결과와 최종 해시는 [binding-01 검증](../../artifacts/recommendation-alignment-20260910-01/review/binding-01/validation-results.json)에 고정한다. 이전107의 독립 Python/Node·실제Chrome30 통과는 사용자 제공 operator 관측이며 이전 로컬 보고서의 Chrome 대기를 대체한다. 이번 수정본 Chrome/시각수용·운영배포는 operator가 별도 수행한다. provider429·실추천생성0·후속평가미구현·투자성과미검증은 계속 남는다.
+-
+-## CR-010 layout-01 / 2026-09-10 — 미리보기 실제 건수별 폭
+-
+-PT-003/010 시각 수용 보완이다. 이전 binding-01의 Python10/Node4 및 operator Chrome30 기능통과는 보존한다. 사용자 제공 시각 검토에서 데스크톱1건이 고정3열의 한 칸만 차지한 문제가 확인되어 시각 수용은 미통과였다.
+-overview의 각 추천/이슈/급등주 섹션은 비어 있으면 생략하고, 최대3개 실제 미리보기 수에 따라 데스크톱1건 전체폭·2건 동일폭2열·3건 동일폭3열로 표시한다. 모바일은1열이다. 높이/내부간격으로 빈 공간을 늘리지 않는다. 전체목록/검색/상세복귀·원문·근거·가격시각을 보존한다.
+-가격 항목은 ‘연구 목표가’, ‘연구 손절가’이며 기존20거래일 저점·2R 설명과 숫자·통화를 보존한다. legacy 적정가 예측 복원이 아니다. 산식·최초바인딩·선정·게시/TTL/429·DB/readonly/auth·주문/회계는 변경하지 않는다.
+-수용 검사는 fresh 합성0/1/2/3건 actual renderer와 1440/390 Chrome geometry다. 기존30기능검사에8개 실제 카드 폭/행/빈 섹션 검사를 추가한38case를 operator에게 제공한다. Native는 알려진Chrome차단을 재시도하지 않는다. 실제 시각 수용/배포와 입력429·실추천생성 복구는 별도 상태다.
+-[layout-01 결과와 명령](../../artifacts/recommendation-alignment-20260910-01/review/layout-01/OPERATOR.md).
+-
+-layout-01 로컬 검증 기록: 새 fixture의 관련 Node23개 통과(추천 UI14·연구계획4·가격표시5). Chrome harness 문법 확인 완료, 실제38case/육안수용은 operator 대기. Python/backend는 binding-01과 해시불변으로 기존 검증을 재사용한다.
+--- a/docs/task-specs/2026-09-10-research-price-plan.md
++++ b/docs/task-specs/2026-09-10-research-price-plan.md
+@@ -11,8 +11,3 @@
+ 단일 결함: 기준 거래일 이후만 지정한 관찰 정의가 최초 기록 이전 마감을 포함할 수 있다.
+ 새 최초 바인딩에 generated_at과 같은 not_before_at을 고정하고 기준일·마감 모두 엄격한 > 조건으로 처음20세션을 정의한다. 기존 계획은 수정하지 않는다. 공식/추천/평가엔진/운영 범위는 바꾸지 않는다.
+ 수용 근거: 직전107에서 누락 재현, 관련 Python10/새 fixture renderer4 통과, readonly·재시도·게시복구·과거기록 보존. 실제 Chrome은 operator에게 넘긴다. 최종 인계는 workspace artifacts/recommendation-alignment-20260910-01/review/binding-01.
+-
+-## layout-01 단일 시각 보완
+-
+-목표: 최대3개 미리보기의 실제건수1/2/3에 맞는 전체폭 균형과 연구 가격 명칭. CSS implicit equal tracks와 모바일1열만 수정하며 고정높이/빈열을 만들지 않는다. 섹션0은 생략한다.
+-검증: 실제 renderer의 건수·상태·탐색·숫자/시나리오 설명을 확인하고 Chrome1440/390에서 track 폭/동일행/우측빈열/모바일쌓임을 검사하도록 고정 인계한다. Chrome은operator몫. binding-01과 backend 해시불변·두기준patch/rollback으로 보호를 확인한다. 운영/공급자/계좌/외부호출 없음.
+--- a/terminal/assets/components.js
++++ b/terminal/assets/components.js
+@@ -40,7 +40,7 @@
+   const reference=day?`${day} 거래일`:p?.precision==='timestamp'?time(p.provider_at):'기준일 미확인';
+   const amount=observed?`${priceValue(p.analysis_price)} ${p.currency||'통화 미확인'}${p.unit==='price_per_share'?' / 주':''}`:'미확인';
+   const unavailable=p?reason(p.levels_reason):'당시 산출 기록 없음',planned=p?.levels_state==='calculated';
+-  const fields=`<div class="price-reference"><p class="subtle">${escape(p?.name||'종목명 미제공')} · ${escape(record.symbol||'종목코드 미확인')}</p><dl class="price-fields"><dt>분석가격</dt><dd>${escape(amount)}</dd><dt>가격 기준일</dt><dd>${escape(reference)}</dd><dt>연구 목표가</dt><dd>${escape(planned?priceValue(p.target_price)+' '+p.currency:unavailable)}</dd><dt>연구 손절가</dt><dd>${escape(planned?priceValue(p.stop_price)+' '+p.currency:unavailable)}</dd></dl>${planned?'<p class="subtle research-plan-label">20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오</p>':''}</div>`;
++  const fields=`<div class="price-reference"><p class="subtle">${escape(p?.name||'종목명 미제공')} · ${escape(record.symbol||'종목코드 미확인')}</p><dl class="price-fields"><dt>분석가격</dt><dd>${escape(amount)}</dd><dt>가격 기준일</dt><dd>${escape(reference)}</dd><dt>목표가</dt><dd>${escape(planned?priceValue(p.target_price)+' '+p.currency:unavailable)}</dd><dt>손절가</dt><dd>${escape(planned?priceValue(p.stop_price)+' '+p.currency:unavailable)}</dd></dl>${planned?'<p class="subtle research-plan-label">20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오</p>':''}</div>`;
+   if(!detailed)return fields;
+   return `<section class="panel"><h2>분석에 사용한 가격</h2>${fields}<p>분석 당시의 관측 가격이야. 현재 시세나 실제 체결가격이 아니야. 연구 목표·손절은 추천 선정이나 주문에 사용하지 않아.</p><p>분석 완료 ${escape(time(p?.analysis_completed_at||record.analysis_completed_at))}</p>${researchDetails(record.research_price_plan)}${p?`<details><summary>가격 출처·정밀도·산출 기록</summary><dl><dt>가격 출처</dt><dd>${escape(p.source_ref||'미확인')} ${safeLink(p.source_ref)}</dd><dt>원래 가격 값</dt><dd>${escape(p.analysis_price??'미확인')}</dd><dt>가격 정밀도</dt><dd>${escape({date:'날짜',timestamp:'시각'}[p.precision]||'미확인')}</dd><dt>공급자 원래 시각</dt><dd>${escape(p.provider_at||'미제공')}</dd><dt>일봉 마감 시각</dt><dd>${escape(p.session_close_at||'미제공')}</dd><dt>수집 시각</dt><dd>${escape(p.collected_at||'미확인')}</dd><dt>정확한 분석 완료 시각</dt><dd>${escape(p.analysis_completed_at||'미확인')}</dd><dt>가격 기준</dt><dd>${escape(p.price_basis||'조정 여부 미확인')}</dd><dt>분석 규칙</dt><dd>${escape(p.strategy_version||'미확인')}</dd><dt>원본 해시</dt><dd class="mono">${escape(p.raw_hash||'미확인')}</dd></dl></details>`:''}</section>`;
+ }
+--- a/terminal/assets/tokens.css
++++ b/terminal/assets/tokens.css
+@@ -1,8 +1,8 @@
+ :root{color-scheme:dark;--bg:#101317;--panel:#191e25;--raised:#222a34;--line:#46515e;--text:#edf1f5;--muted:#b6c0cb;--accent:#83d8c3;--warn:#f3c478;--bad:#ff9d9d;--radius:5px;--space:16px;--body:16px;--small:14px;--control:44px;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:var(--body);line-height:1.65;background:var(--bg);color:var(--text)}
+ *{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:4px}button,input,select{font:inherit;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);min-height:var(--control);padding:8px 12px;max-width:100%}button{cursor:pointer}button:hover,a:hover{filter:brightness(1.15)}button:disabled{opacity:.65;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:26px;line-height:1.4}h2{font-size:21px}h3{font-size:18px}small,.subtle{font-size:var(--small);color:var(--muted)}.mono,time,.number{font-family:var(--mono);font-variant-numeric:tabular-nums}.masthead{padding:16px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{font-family:var(--mono);font-size:21px;text-decoration:none;font-weight:700}.brand span{font:600 18px system-ui;color:var(--text)}nav{display:flex;gap:8px;padding:8px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--bg);position:sticky;top:0;z-index:3}nav a{display:inline-flex;align-items:center;min-height:var(--control);padding:8px 12px;text-decoration:none;color:var(--muted);border-radius:var(--radius)}nav a[aria-current=page]{background:var(--raised);color:var(--accent);box-shadow:inset 0 -2px var(--accent)}main{max-width:1720px;margin:auto;padding:24px;min-height:65vh}footer{max-width:1720px;margin:auto;padding:24px;color:var(--muted);font-size:var(--small)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:16px;align-items:start}.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0;overflow-wrap:anywhere}.card{margin-top:16px}.card header,.section-heading,.toolbar{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}.badge{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:2px 8px;color:var(--muted);font-size:var(--small)}.badge.warn,.warning{color:var(--warn)}.badge.bad,.error{color:var(--bad)}.badge.good{color:var(--accent)}.notice{border-left:3px solid var(--warn);padding:8px 12px;margin:12px 0;background:var(--raised)}.facts{padding-left:22px;margin:8px 0}.facts li{margin-bottom:8px}.counter{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.counter h3{color:var(--warn)}.meta{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:var(--small);color:var(--muted);margin:10px 0}.empty{padding:24px 0;color:var(--muted)}.toolbar{margin:16px 0;align-items:end;justify-content:start}.toolbar label{display:flex;gap:6px;flex-direction:column}.toolbar input{min-width:0;width:100%}details{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;color:var(--accent)}dl{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,3fr);gap:8px;margin:8px 0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}.table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:var(--radius)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);background:var(--raised)}.flow{border-left:2px solid var(--line);padding-left:22px}.flow li{margin-bottom:16px}.skip{position:absolute;left:16px;top:-100px;background:var(--panel);padding:12px;z-index:10}.skip:focus{top:8px}[hidden]{display:none}form{display:grid;gap:16px;max-width:480px}form label{display:grid;gap:6px}.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:16px}.evidence-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:20px}.source{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.source a{overflow-wrap:anywhere}.scope-count{font-family:var(--mono);font-size:30px;line-height:1.3}.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ @media(max-width:760px){main{padding:16px}.masthead{padding:12px 16px;gap:8px}.masthead>.subtle{width:100%}nav{padding:8px;gap:4px;position:static}nav a{padding:8px 10px;flex:1 1 auto;justify-content:center}.panel,.card{padding:16px}.evidence-grid{grid-template-columns:minmax(0,1fr)}h1{font-size:23px}.toolbar label{flex:1 1 140px}footer{padding:16px}dl{grid-template-columns:minmax(80px,1fr) minmax(0,2fr)}}
+-.support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space);align-items:start;margin-top:var(--space)}.scope-actions{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}.action-link{display:inline-flex;align-items:center;min-height:var(--control);padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;max-width:100%;overflow-wrap:anywhere}.scope-totals{font-variant-numeric:tabular-nums;color:var(--muted)}.overview-content{margin-top:24px}.preview-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--space);align-items:start}.compact-preview{margin-top:0}.compact-preview .preview-title,.compact-preview .preview-fact{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}.compact-preview .back{margin-bottom:0}.summary-meta p{margin-bottom:4px}.recommendation-summary .scope-actions{margin:8px 0}.primary-cta{border-color:var(--accent)}.scope-panel .publication-details{margin-top:8px;padding-top:4px}.load-more{margin-top:var(--space)}
+-@media(max-width:760px){.preview-cards{grid-auto-flow:row}.support-grid,.preview-cards{grid-template-columns:minmax(0,1fr)}.scope-actions .action-link{flex:1 1 auto}.scope-panel .section-heading h2{font-size:20px}.scope-panel .scope-totals{font-size:var(--small)}}
++.support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space);align-items:start;margin-top:var(--space)}.scope-actions{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}.action-link{display:inline-flex;align-items:center;min-height:var(--control);padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;max-width:100%;overflow-wrap:anywhere}.scope-totals{font-variant-numeric:tabular-nums;color:var(--muted)}.overview-content{margin-top:24px}.preview-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space);align-items:start}.compact-preview{margin-top:0}.compact-preview .preview-title,.compact-preview .preview-fact{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}.compact-preview .back{margin-bottom:0}.summary-meta p{margin-bottom:4px}.recommendation-summary .scope-actions{margin:8px 0}.primary-cta{border-color:var(--accent)}.scope-panel .publication-details{margin-top:8px;padding-top:4px}.load-more{margin-top:var(--space)}
++@media(max-width:760px){.support-grid,.preview-cards{grid-template-columns:minmax(0,1fr)}.scope-actions .action-link{flex:1 1 auto}.scope-panel .section-heading h2{font-size:20px}.scope-panel .scope-totals{font-size:var(--small)}}
+ @media(prefers-reduced-motion:no-preference){button,a{transition:background-color .12s ease}}
+ :root { --price-label-width: 6.5rem; }
+ .price-fields { display: grid; grid-template-columns: var(--price-label-width) minmax(0,1fr); gap: .35rem .65rem; margin: .5rem 0; }
+--- a/tests_terminal/browser.mjs
++++ b/tests_terminal/browser.mjs
+@@ -166,37 +166,6 @@
+   }
+  }
+  if(researchPlan){
+-  if(!fixture.preview_layout_scenarios)throw Error('Regenerate UI fixture for layout-01');
+-  for(const width of [1440,390]){
+-   await send('Emulation.setDeviceMetricsOverride',{width,height:width===390?844:900,deviceScaleFactor:1,mobile:width===390});
+-   for(const count of [0,1,2,3])await check(`${width}-preview-width-${count}`,async()=>{
+-    packet=fixture.preview_layout_scenarios[count];await navigate();await measure(`${width}-preview-width-${count}`);
+-    const layout=await page(()=>{
+-     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+-     return {documentHeight:document.documentElement.scrollHeight,sections:[...document.querySelectorAll('#screen .overview-content')].map(section=>{
+-      const grid=section.querySelector('.preview-cards');return {scope:section.dataset.contentScope,section:rect(section),grid:rect(grid),gap:parseFloat(getComputedStyle(grid).columnGap),cards:[...grid.children].map(rect)};
+-     })};
+-    });geometry.push({name:`${width}-preview-width-${count}`,count,width,...layout});
+-    assert.deepEqual(layout.sections.map(s=>s.scope),count?['recommendations','issues','gainers']:[]);
+-    for(const s of layout.sections){
+-     assert.equal(s.cards.length,count);assert.ok(Math.abs(s.grid.width-s.section.width)<=1,'grid must span section');
+-     const expected=width>760?(s.grid.width-s.gap*(count-1))/count:s.grid.width;
+-     for(const [i,card] of s.cards.entries()){
+-      assert.ok(Math.abs(card.width-expected)<=1.5,`${s.scope} count${count}: ${card.width} != ${expected}`);
+-      if(width>760){
+-       assert.ok(Math.abs(card.y-s.cards[0].y)<=1,'cards must share a row');
+-       assert.ok(Math.abs(card.x-(s.grid.x+i*(expected+s.gap)))<=1.5,'equal columns and gaps');
+-      }else{
+-       assert.ok(Math.abs(card.x-s.grid.x)<=1,'mobile single column');
+-       if(i)assert.ok(card.y>=s.cards[i-1].bottom+s.gap-1,'mobile cards stack without overlap');
+-      }
+-     }
+-     assert.ok(Math.abs(s.cards[0].x-s.grid.x)<=1);
+-     assert.ok(Math.abs(s.cards.at(-1).right-s.grid.right)<=1.5,'no unused trailing columns');
+-    }
+-    const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});await fs.writeFile(path.join(output,`${width}-preview-width-${count}.png`),Buffer.from(shot.data,'base64'));
+-   });
+-  }
+   for(const width of [1440,390]){
+    await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390});
+    for(const state of ['current','past','unavailable','zero','failed'])await check(`${width}-research-plan-${state}`,async()=>{
+@@ -204,7 +173,7 @@
+     const expected={current:'175 KRW',past:'175 KRW',unavailable:'완료 종가 20거래일 미만',zero:'조건 충족 0건',failed:'추천 판단 대기'}[state];
+     assert.ok(await page(t=>document.querySelector('#screen').innerText.includes(t),expected));
+     if(['current','past'].includes(state)){
+-     assert.ok(await page(()=>['125 KRW','100 KRW','연구 목표가','연구 손절가','20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오'].every(t=>document.querySelector('#screen').innerText.includes(t))));
++     assert.ok(await page(()=>['125 KRW','100 KRW','20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오'].every(t=>document.querySelector('#screen').innerText.includes(t))));
+      if(state==='past')assert.ok(await page(()=>!document.querySelector('.recommendation-summary').innerText.includes('현재 유효 추천 1건')));
+      await page(()=>document.querySelector('.compact-preview').scrollIntoView());await capture(`${width}-research-card-${state}`);
+      await page(()=>document.querySelector('.compact-preview a.back').click());await wait(()=>!!document.querySelector('.evidence-grid'));
+--- a/tests_terminal/test_recommendations_ui.mjs
++++ b/tests_terminal/test_recommendations_ui.mjs
+@@ -57,22 +57,6 @@
+   assert.match(css,/\.compact-preview \.preview-title,\.compact-preview \.preview-fact\{[^}]*-webkit-line-clamp:2/);
+   assert.doesNotMatch(css,/\.compact-preview\{[^}]*(?:height|min-height):/);
+ });
+-test('UI02 layout fixtures preserve actual 0/1/2/3 previews per populated scope and links',()=>{
+-  for(const count of [0,1,2,3]){
+-    const data=f.preview_layout_scenarios[count],html=views.overview(data);
+-    assert.equal(cards(html),count*3);
+-    assert.equal((html.match(/data-content-scope=/g)||[]).length,count?3:0);
+-    for(const scope of ['recommendations','issues','gainers']){
+-      assert.ok(html.includes('href="#evidence?scope='+scope+'"'));
+-      for(const r of data.scopes[scope].records)assert.ok(html.includes('#evidence/'+r.record_id+'?from=overview'));
+-    }
+-  }
+-  // Static CSS scope guard; actual track widths are asserted by the Chrome harness.
+-  const css=fs.readFileSync(new URL('../terminal/assets/tokens.css',import.meta.url),'utf8');
+-  assert.match(css,/\.preview-cards\{display:grid;grid-auto-flow:column;grid-auto-columns:minmax\(0,1fr\)/);
+-  assert.match(css,/@media\(max-width:760px\)\{\.preview-cards\{grid-auto-flow:row\}/);
+-  assert.doesNotMatch(css,/\.preview-cards\{[^}]*grid-template-columns:repeat\(3/);
+-});
+ test('UI03 group expiry cannot erase 183 individually current articles',()=>{
+   const group=s.rate_limited.scopes.issues;assert.deepEqual(recordCounts(group.records),{current:183,expired:117,unknown:0});
+   assert.equal(scopeStatus(group).state,'current');const h=views.overview(s.rate_limited);assert.match(h,/현재 유효 183건 · 지난 자료 117건/);
+--- a/tests_terminal/test_research_plan_ui.mjs
++++ b/tests_terminal/test_research_plan_ui.mjs
+@@ -6,10 +6,6 @@
+  for(const html of [overview(f.current),browse(f.current,{scope:'recommendations'}),detail(f.detail)])
+   for(const t of ['합성 연구기업','SYNTH','125 KRW / 주','175 KRW','100 KRW','2026-09-09 거래일','20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오'])assert.ok(html.includes(t),t);
+  const html=detail(f.detail);for(const t of ['수익성이 검증된 값이 아니','이후 결과 비교 기능은 아직 구현되지 않았어','반대 근거','원문과 시점','research-close-low20-2r-v1',f.detail.research_price_plan.input_snapshot_hash])assert.ok(html.includes(t),t);
+- for(const h of [overview(f.current),browse(f.current,{scope:'recommendations'}),html]){
+-  assert.match(h,/<dt>연구 목표가<\/dt>/);assert.match(h,/<dt>연구 손절가<\/dt>/);
+-  assert.doesNotMatch(h,/<dt>(목표가|손절가)<\/dt>/);
+- }
+  assert.equal(f.detail.research_price_plan.future_evaluation.not_before_at,f.detail.research_price_plan.generated_at);
+  for(const t of ['가격 기준 거래일보다 뒤이며','최초 기록 시각보다 엄격히 나중에','같은 시각에 마감된 거래일도 제외','관찰 시작 하한',f.detail.research_price_plan.generated_at])assert.ok(html.includes(t),t);
+ });
+--- a/tests_terminal/ui_recommendations_fixture.mjs
++++ b/tests_terminal/ui_recommendations_fixture.mjs
+@@ -21,19 +21,7 @@
+   scenarios.all_expired.scopes.issues.records.forEach(r=>r.current_validity='expired');
+   scenarios.unknown.scopes.recommendations={scope:'recommendations',state:'unavailable',records:[],current:null,last_attempt:null};
+   scenarios.blocked.scopes.recommendations={...failed('recommendations'),last_attempt:{outcome:'excluded',analysis_completed_at:at,input_state:'complete',excluded_reasons:['recommendation_not_eligible']}};
+-  // Query-shaped copies only for layout geometry; never fed to analysis/publication.
+-  const previewLayouts={};
+-  for(const count of [0,1,2,3]){
+-    const data=clone(base.research_scenarios?.current||base.overview);
+-    for(const scope of ['recommendations','issues','gainers']){
+-      const group=data.scopes[scope],sample=group.records[0];
+-      if(!sample)throw Error('Missing synthetic layout source for '+scope);
+-      group.records=Array.from({length:count},(_,i)=>({...clone(sample),record_id:`layout-${scope}-${count}-${i}`,current_validity:'current'}));
+-      if(group.current)group.current={...group.current,eligible_count:count};
+-    }
+-    previewLayouts[count]=data;
+-  }
+-  return {...base,ui_scenarios:scenarios,preview_layout_scenarios:previewLayouts,synthetic_ui_note:'300 simulated articles, 183 current/117 expired; operator aggregate only, no live records or outcomes. Layout copies are synthetic query packets only.'};
++  return {...base,ui_scenarios:scenarios,synthetic_ui_note:'300 simulated articles, 183 current/117 expired; operator aggregate only, no live records or outcomes.'};
+ }
+ if(import.meta.url===pathToFileURL(process.argv[1]).href){
+   const [input,output]=process.argv.slice(2);await fs.mkdir(output,{recursive:true});

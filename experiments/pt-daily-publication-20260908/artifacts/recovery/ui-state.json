@@ -1,0 +1,2466 @@
+{
+  "synthetic_only": true,
+  "brief": {
+    "schema": "paper_trader.org_brief.v1",
+    "state_model": {
+      "schema": "paper_trader.pipeline_state.v1",
+      "status": "partial",
+      "last_attempt": {
+        "run_id": "2026-09-08T08:15:05.844659+00:00",
+        "state": "partial",
+        "started_at": "2026-09-08T08:15:05.844659+00:00",
+        "completed_at": "2026-09-08T08:31:56.832996+00:00",
+        "identity": "known"
+      },
+      "result": {
+        "run_id": "2026-09-08T08:15:05.844659+00:00",
+        "identity": "known",
+        "state": "partial",
+        "started_at": "2026-09-08T08:15:05.844659+00:00",
+        "completed_at": "2026-09-08T08:31:56.832996+00:00",
+        "data_as_of": null,
+        "data_precision": "unknown",
+        "core_result": "present",
+        "recommendation_count": 0,
+        "trade_eligible_count": 0,
+        "required_gates": "passed",
+        "missing_required_stages": [],
+        "unverified_required_outputs": [],
+        "required_failures": [],
+        "optional_failures": [],
+        "required_consumer_failures": [],
+        "safety": "blocked",
+        "integrity": {
+          "status": "failed",
+          "problem_count": 6
+        },
+        "freshness": {
+          "state": "fresh",
+          "evidence": {
+            "state": "fresh"
+          }
+        },
+        "publication": "blocked",
+        "runtime_writer_audit": {
+          "unexpected_count": 0
+        },
+        "warnings": []
+      },
+      "last_valid_result": null,
+      "last_failure": null,
+      "ambiguous_attempts": [],
+      "result_is_current_attempt": true,
+      "next_run_at": null,
+      "next_action": "실행 및 필수 보호·자료 상태 확인",
+      "reason": "단계 실행·보호 조건·자료·추천 자격을 별도로 판정",
+      "publication": "blocked",
+      "feature_policies": {
+        "pipeline_smoke_check": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": true,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/pipeline_smoke_check_latest.json"
+          ]
+        },
+        "universe_discovery": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_mover_seed": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "external_mover_validation": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "daily_price_refresh": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "opendart_disclosures": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "sec_edgar_disclosures": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "universe_curator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "opendart_financials": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "data_quality": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": true,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_generator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "capacity_planner": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "simulation_validation_worker": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_novelty_pruner": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_lifecycle": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": true,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "active_strategy_balancer": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_success_optimizer": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "recommendation_agent": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": true,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendations_latest.json"
+          ]
+        },
+        "recommendation_critic": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": true,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendation_critic_latest.json",
+            "/tmp/recommendation_opinions_critic_latest.json"
+          ]
+        },
+        "portfolio_risk_manager": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": true,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/portfolio_risk_latest.json",
+            "/tmp/recommendation_opinions_portfolio_latest.json"
+          ]
+        },
+        "market_regime_gate": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": true,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/market_regime_gate_latest.json",
+            "/tmp/recommendation_opinions_regime_latest.json"
+          ]
+        },
+        "investment_committee": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": true,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendations_latest.json",
+            "/tmp/investment_committee_latest.json"
+          ]
+        },
+        "current_recommendation_validation": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/current_recommendation_validation_latest.json"
+          ]
+        },
+        "committee_performance_ledger": {
+          "lifecycle": "active",
+          "execution": "daily_after_20_kst",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Committee performance weights mature from completed outcomes; run once after 20:00 KST while pending rows dominate.",
+          "produces": null
+        },
+        "agent_ablation_evaluator": {
+          "lifecycle": "active",
+          "execution": "daily_after_20_kst",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Ablation evidence matures only after committee outcomes; missing paired evidence remains watch-only.",
+          "produces": [
+            "/tmp/agent_ablation_evaluation_latest.json"
+          ]
+        },
+        "recommendation_outcome_tracker": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendation_outcomes_latest.json"
+          ]
+        },
+        "recommendation_funnel": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "recommendation_calibration": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "recommendation_score_calibrator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendation_score_calibrator_latest.json"
+          ]
+        },
+        "selective_admission_gate": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/selective_admission_gate_latest.json"
+          ]
+        },
+        "recommendation_horizon_router": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendation_horizon_router_latest.json"
+          ]
+        },
+        "multiple_testing_guard": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/multiple_testing_guard_latest.json"
+          ]
+        },
+        "profit_improvement_monitor": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/profit_improvement_monitor_latest.json"
+          ]
+        },
+        "extreme_direction_score": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/extreme_direction_score_latest.json"
+          ]
+        },
+        "recommendation_audit": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendation_audit_latest.json",
+            "/tmp/recommendation_audit_full_latest.json"
+          ]
+        },
+        "outcome_attribution": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/outcome_attribution_latest.json"
+          ]
+        },
+        "org_evaluator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "org_improvement_guardian": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/org_improvement_guardian_latest.json",
+            "/tmp/org_improvement_ledger_latest.json"
+          ]
+        },
+        "improvement_executor": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/improvement_executor_latest.json"
+          ]
+        },
+        "discovery_validation": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_tail_risk_filter": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_context": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_shock_mover_scout": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "supply_close_strength_scout": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "theme_spillover_backtest": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_issue_scout": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_news_issue_scout": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_issue_narrative": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/market_issue_narrative_latest.json"
+          ]
+        },
+        "prediction_market_signal": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "event_thesis": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "disclosure_impact_recommendations": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "recommendation_agent_after_disclosure": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": true,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendations_latest.json"
+          ]
+        },
+        "oversold_recovery": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Retired from default batch after repeated empty oversold recovery output; keep manual artifact path for diagnostics.",
+          "produces": null
+        },
+        "shadow_recommendations": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Retired from default batch while KR fund-first recommendations are primary and shadow output remains empty.",
+          "produces": [
+            "/tmp/shadow_recommendations_latest.json",
+            "static/shadow_recommendations_latest.json"
+          ]
+        },
+        "internal_signal_board": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "alpha_fast_lane": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Retired from default batch because current output is exploration-only and overfit-flagged, with zero fast-lane candidates.",
+          "produces": null
+        },
+        "paper_trader_integrity": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/paper_trader_integrity_latest.json"
+          ]
+        },
+        "exit_policy_optimizer": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "research_org_orchestrator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "org_architecture_review": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "disclosure_impact": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "research_hypothesis": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "experiment_planner": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "experiment_spec_compiler": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "evidence_judge": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "experiment_runner": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/research_experiment_results_latest.json"
+          ]
+        },
+        "research_experiment_ledger": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "short_horizon_profit_profile": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "volatility_harvest_retest": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "investor_flow_seed": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "supply_weight_evaluator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/supply_weight_evaluator_latest.json"
+          ]
+        },
+        "investor_flow_outcome_evaluator": {
+          "lifecycle": "active",
+          "execution": "daily_after_20_kst",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Evaluate investor-flow outcomes once after the market/aftermarket day, not every research batch.",
+          "produces": null
+        },
+        "target_return_adjustment_evaluator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_context_router": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_context_outcome_ledger": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "paper_fund_simulator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "paper_fund_historical_replay": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "paper_fund_price_replay": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_registry": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_performance_evaluator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_risk_guardian": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_consensus": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/fund_consensus_latest.json"
+          ]
+        },
+        "fund_recommendation_consensus": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_specialist_consensus": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "committee_fund_universe": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "common_universe": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_universe_provenance": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/fund_universe_provenance_latest.json"
+          ]
+        },
+        "krx_pit_universe_ingestion": {
+          "lifecycle": "unknown",
+          "execution": "bounded_incremental",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Official KRX API only; missing credentials are a configuration blocker and never unlock Fund admission.",
+          "produces": [
+            "/tmp/krx_pit_universe_ingestion_latest.json"
+          ]
+        },
+        "recommendation_market_context": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "audit_tail_quarantine_scout": {
+          "lifecycle": "active",
+          "execution": "daily_after_20_kst",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Tail quarantine scouting is diagnostic; run once per day after 20:00 KST.",
+          "produces": null
+        },
+        "experiment_escalation": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kr_entry_signal_scout": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Retired from default batch after reject_for_now output with zero promising/watch candidates; kr_multi_evidence_signal_scout remains active.",
+          "produces": null
+        },
+        "kr_multi_evidence_signal_scout": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_route_audit": {
+          "lifecycle": "active",
+          "execution": "daily_after_20_kst",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Market route audit is route-level diagnostics; run once per day after 20:00 KST.",
+          "produces": null
+        },
+        "positive_cohort_scout": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Retired from default batch after repeated no positive/improved cohorts.",
+          "produces": null
+        },
+        "smbs_fx_import": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kis_quote_reference": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kis_flow_context": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kis_sellside_opinion": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kis_risk_context": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "us_route_eligibility": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "US route is status-only/disabled in current market scope; keep off until US research resumes.",
+          "produces": null
+        },
+        "suborg_summary": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/research_org_suborg_summary_latest.json",
+            "/tmp/research_queue_latest.json"
+          ]
+        },
+        "next_trade_issue_context": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_director": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_director": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "recommendation_desk_lead": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "executive_director": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "data_steward": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_context_director": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "governance_director": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_admission_replay": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/fund_admission_replay_latest.json"
+          ]
+        },
+        "fund_health_regime": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kr_recommendation_audit_repair": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/kr_recommendation_audit_repair_latest.json"
+          ]
+        },
+        "paper_fund_price_replay_admission_backfill": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_eligible_strategy_pool": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kis_recommendation_enrichment": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/kis_recommendation_enrichment_latest.json",
+            "/tmp/recommendations_latest.json"
+          ]
+        },
+        "kis_recommendation_enrichment_post_committee": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/kis_recommendation_enrichment_latest.json",
+            "/tmp/recommendations_latest.json"
+          ]
+        }
+      },
+      "status_version": "0aba706345e4095f9c0f"
+    },
+    "status_version": "0aba706345e4095f9c0f",
+    "queue_state": {
+      "aggregation_status": "ok",
+      "count": 2,
+      "state": "pending",
+      "reason": "집계 성공",
+      "last_valid_at": "2026-09-08T08:31:56.832996+00:00",
+      "next_run_at": null,
+      "next_action": "상태 집계 결과 확인"
+    },
+    "storage": {
+      "stored_at": null,
+      "checked_at": null
+    },
+    "run_at": "2026-09-08T08:31:56.832996+00:00",
+    "mode": "paper_only",
+    "headline": {
+      "state": "attention",
+      "text": "실행 점검 필요"
+    },
+    "axes": [
+      {
+        "id": "runtime",
+        "state": "attention",
+        "tone": "bad",
+        "headline": "필수 실행 점검 필요",
+        "metrics": {
+          "agents": 9,
+          "failures": 0,
+          "required_degraded": 0,
+          "writer_unexpected": 0,
+          "integrity_problems": 6
+        }
+      },
+      {
+        "id": "decision_authority",
+        "state": "abstained",
+        "tone": "info",
+        "headline": "매수 권한 없음",
+        "metrics": {
+          "trade_eligible": 0,
+          "research_watch": 0,
+          "surface_reason": null
+        }
+      },
+      {
+        "id": "outcome_quality",
+        "state": "insufficient",
+        "tone": "neutral",
+        "headline": "완료 표본 부족",
+        "metrics": {
+          "complete_count": 0,
+          "avg_return_pct": null,
+          "avg_excess_pct": null,
+          "target_hit_rate_pct": null,
+          "causal_attribution": "not_identified"
+        }
+      },
+      {
+        "id": "work_queue",
+        "state": "pending",
+        "tone": "warn",
+        "headline": "실제 대기 2",
+        "metrics": {
+          "open": 2,
+          "manual_review": 0,
+          "approval": 2,
+          "new_approval_request_count": 0,
+          "ledger_pending_approval_count": 2
+        }
+      }
+    ],
+    "bottlenecks": [],
+    "actions": [
+      {
+        "kind": "action_queue",
+        "id": "synthetic-a",
+        "status": "approval_required",
+        "title": "합성 승인 대기 A"
+      },
+      {
+        "kind": "action_queue",
+        "id": "synthetic-b",
+        "status": "approval_required",
+        "title": "합성 승인 대기 B"
+      }
+    ],
+    "watches": [],
+    "domains": [
+      {
+        "id": "governance",
+        "state": "failed",
+        "headline": "governance_office",
+        "last_run": "2026-09-08T08:31:56.832996+00:00",
+        "health_summary": "건강점수 58 · 무결성 문제 6"
+      }
+    ],
+    "freshness": {
+      "pipeline": "2026-09-08T08:31:56.832996+00:00",
+      "evaluation": "2026-09-08T08:31:56.832996+00:00",
+      "guardian": "2026-09-08T08:31:56.832996+00:00",
+      "suborg": null,
+      "provenance": null
+    },
+    "invariants": {
+      "paper_only": true,
+      "broker_order_authority": false
+    }
+  },
+  "pipeline": {
+    "pipeline_run_id": "2026-09-08T08:15:05.844659+00:00",
+    "started_at": "2026-09-08T08:15:05.844659+00:00",
+    "run_at": "2026-09-08T08:31:56.832996+00:00",
+    "status": "partial",
+    "steps": [
+      {
+        "agent": "pipeline_smoke_check",
+        "required": true,
+        "status": "ok",
+        "returncode": 0,
+        "outputs": {
+          "/tmp/pipeline_smoke_check_latest.json": {
+            "contract": {
+              "status": "ok"
+            }
+          }
+        }
+      },
+      {
+        "agent": "data_quality",
+        "required": true,
+        "status": "ok",
+        "returncode": 0,
+        "outputs": {}
+      },
+      {
+        "agent": "strategy_lifecycle",
+        "required": true,
+        "status": "ok",
+        "returncode": 0,
+        "outputs": {}
+      },
+      {
+        "agent": "recommendation_agent",
+        "required": true,
+        "status": "ok",
+        "returncode": 0,
+        "outputs": {
+          "/tmp/recommendations_latest.json": {
+            "contract": {
+              "status": "ok"
+            }
+          }
+        }
+      },
+      {
+        "agent": "recommendation_critic",
+        "required": true,
+        "status": "ok",
+        "returncode": 0,
+        "outputs": {
+          "/tmp/recommendation_critic_latest.json": {
+            "contract": {
+              "status": "ok"
+            }
+          },
+          "/tmp/recommendation_opinions_critic_latest.json": {
+            "contract": {
+              "status": "ok"
+            }
+          }
+        }
+      },
+      {
+        "agent": "portfolio_risk_manager",
+        "required": true,
+        "status": "ok",
+        "returncode": 0,
+        "outputs": {
+          "/tmp/portfolio_risk_latest.json": {
+            "contract": {
+              "status": "ok"
+            }
+          },
+          "/tmp/recommendation_opinions_portfolio_latest.json": {
+            "contract": {
+              "status": "ok"
+            }
+          }
+        }
+      },
+      {
+        "agent": "market_regime_gate",
+        "required": true,
+        "status": "ok",
+        "returncode": 0,
+        "outputs": {
+          "/tmp/market_regime_gate_latest.json": {
+            "contract": {
+              "status": "ok"
+            }
+          },
+          "/tmp/recommendation_opinions_regime_latest.json": {
+            "contract": {
+              "status": "ok"
+            }
+          }
+        }
+      },
+      {
+        "agent": "investment_committee",
+        "required": true,
+        "status": "ok",
+        "returncode": 0,
+        "outputs": {
+          "/tmp/recommendations_latest.json": {
+            "contract": {
+              "status": "ok"
+            }
+          },
+          "/tmp/investment_committee_latest.json": {
+            "contract": {
+              "status": "ok"
+            }
+          }
+        }
+      },
+      {
+        "agent": "recommendation_agent_after_disclosure",
+        "required": true,
+        "status": "ok",
+        "returncode": 0,
+        "outputs": {
+          "/tmp/recommendations_latest.json": {
+            "contract": {
+              "status": "ok"
+            }
+          }
+        }
+      }
+    ],
+    "recommendations_summary": {
+      "item_count": 0,
+      "trade_eligible_count": 0
+    },
+    "integrity_summary": {
+      "status": "failed",
+      "problem_count": 6
+    },
+    "freshness_summary": {
+      "state": "fresh"
+    },
+    "runtime_writer_summary": {
+      "unexpected_count": 0
+    },
+    "state_model": {
+      "schema": "paper_trader.pipeline_state.v1",
+      "status": "partial",
+      "last_attempt": {
+        "run_id": "2026-09-08T08:15:05.844659+00:00",
+        "state": "partial",
+        "started_at": "2026-09-08T08:15:05.844659+00:00",
+        "completed_at": "2026-09-08T08:31:56.832996+00:00",
+        "identity": "known"
+      },
+      "result": {
+        "run_id": "2026-09-08T08:15:05.844659+00:00",
+        "identity": "known",
+        "state": "partial",
+        "started_at": "2026-09-08T08:15:05.844659+00:00",
+        "completed_at": "2026-09-08T08:31:56.832996+00:00",
+        "data_as_of": null,
+        "data_precision": "unknown",
+        "core_result": "present",
+        "recommendation_count": 0,
+        "trade_eligible_count": 0,
+        "required_gates": "passed",
+        "missing_required_stages": [],
+        "unverified_required_outputs": [],
+        "required_failures": [],
+        "optional_failures": [],
+        "required_consumer_failures": [],
+        "safety": "blocked",
+        "integrity": {
+          "status": "failed",
+          "problem_count": 6
+        },
+        "freshness": {
+          "state": "fresh",
+          "evidence": {
+            "state": "fresh"
+          }
+        },
+        "publication": "blocked",
+        "runtime_writer_audit": {
+          "unexpected_count": 0
+        },
+        "warnings": []
+      },
+      "last_valid_result": null,
+      "last_failure": null,
+      "ambiguous_attempts": [],
+      "result_is_current_attempt": true,
+      "next_run_at": null,
+      "next_action": "실행 및 필수 보호·자료 상태 확인",
+      "reason": "단계 실행·보호 조건·자료·추천 자격을 별도로 판정",
+      "publication": "blocked",
+      "feature_policies": {
+        "pipeline_smoke_check": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": true,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/pipeline_smoke_check_latest.json"
+          ]
+        },
+        "universe_discovery": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_mover_seed": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "external_mover_validation": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "daily_price_refresh": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "opendart_disclosures": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "sec_edgar_disclosures": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "universe_curator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "opendart_financials": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "data_quality": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": true,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_generator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "capacity_planner": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "simulation_validation_worker": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_novelty_pruner": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_lifecycle": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": true,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "active_strategy_balancer": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_success_optimizer": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "recommendation_agent": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": true,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendations_latest.json"
+          ]
+        },
+        "recommendation_critic": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": true,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendation_critic_latest.json",
+            "/tmp/recommendation_opinions_critic_latest.json"
+          ]
+        },
+        "portfolio_risk_manager": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": true,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/portfolio_risk_latest.json",
+            "/tmp/recommendation_opinions_portfolio_latest.json"
+          ]
+        },
+        "market_regime_gate": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": true,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/market_regime_gate_latest.json",
+            "/tmp/recommendation_opinions_regime_latest.json"
+          ]
+        },
+        "investment_committee": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": true,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendations_latest.json",
+            "/tmp/investment_committee_latest.json"
+          ]
+        },
+        "current_recommendation_validation": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/current_recommendation_validation_latest.json"
+          ]
+        },
+        "committee_performance_ledger": {
+          "lifecycle": "active",
+          "execution": "daily_after_20_kst",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Committee performance weights mature from completed outcomes; run once after 20:00 KST while pending rows dominate.",
+          "produces": null
+        },
+        "agent_ablation_evaluator": {
+          "lifecycle": "active",
+          "execution": "daily_after_20_kst",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Ablation evidence matures only after committee outcomes; missing paired evidence remains watch-only.",
+          "produces": [
+            "/tmp/agent_ablation_evaluation_latest.json"
+          ]
+        },
+        "recommendation_outcome_tracker": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendation_outcomes_latest.json"
+          ]
+        },
+        "recommendation_funnel": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "recommendation_calibration": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "recommendation_score_calibrator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendation_score_calibrator_latest.json"
+          ]
+        },
+        "selective_admission_gate": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/selective_admission_gate_latest.json"
+          ]
+        },
+        "recommendation_horizon_router": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendation_horizon_router_latest.json"
+          ]
+        },
+        "multiple_testing_guard": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/multiple_testing_guard_latest.json"
+          ]
+        },
+        "profit_improvement_monitor": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/profit_improvement_monitor_latest.json"
+          ]
+        },
+        "extreme_direction_score": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/extreme_direction_score_latest.json"
+          ]
+        },
+        "recommendation_audit": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendation_audit_latest.json",
+            "/tmp/recommendation_audit_full_latest.json"
+          ]
+        },
+        "outcome_attribution": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/outcome_attribution_latest.json"
+          ]
+        },
+        "org_evaluator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "org_improvement_guardian": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/org_improvement_guardian_latest.json",
+            "/tmp/org_improvement_ledger_latest.json"
+          ]
+        },
+        "improvement_executor": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/improvement_executor_latest.json"
+          ]
+        },
+        "discovery_validation": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_tail_risk_filter": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_context": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_shock_mover_scout": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "supply_close_strength_scout": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "theme_spillover_backtest": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_issue_scout": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_news_issue_scout": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_issue_narrative": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/market_issue_narrative_latest.json"
+          ]
+        },
+        "prediction_market_signal": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "event_thesis": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "disclosure_impact_recommendations": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "recommendation_agent_after_disclosure": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": true,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/recommendations_latest.json"
+          ]
+        },
+        "oversold_recovery": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Retired from default batch after repeated empty oversold recovery output; keep manual artifact path for diagnostics.",
+          "produces": null
+        },
+        "shadow_recommendations": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Retired from default batch while KR fund-first recommendations are primary and shadow output remains empty.",
+          "produces": [
+            "/tmp/shadow_recommendations_latest.json",
+            "static/shadow_recommendations_latest.json"
+          ]
+        },
+        "internal_signal_board": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "alpha_fast_lane": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Retired from default batch because current output is exploration-only and overfit-flagged, with zero fast-lane candidates.",
+          "produces": null
+        },
+        "paper_trader_integrity": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/paper_trader_integrity_latest.json"
+          ]
+        },
+        "exit_policy_optimizer": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "research_org_orchestrator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "org_architecture_review": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "disclosure_impact": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "research_hypothesis": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "experiment_planner": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "experiment_spec_compiler": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "evidence_judge": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "experiment_runner": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/research_experiment_results_latest.json"
+          ]
+        },
+        "research_experiment_ledger": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "short_horizon_profit_profile": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "volatility_harvest_retest": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "investor_flow_seed": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "supply_weight_evaluator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/supply_weight_evaluator_latest.json"
+          ]
+        },
+        "investor_flow_outcome_evaluator": {
+          "lifecycle": "active",
+          "execution": "daily_after_20_kst",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Evaluate investor-flow outcomes once after the market/aftermarket day, not every research batch.",
+          "produces": null
+        },
+        "target_return_adjustment_evaluator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_context_router": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_context_outcome_ledger": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "paper_fund_simulator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "paper_fund_historical_replay": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "paper_fund_price_replay": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_registry": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_performance_evaluator": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_risk_guardian": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_consensus": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/fund_consensus_latest.json"
+          ]
+        },
+        "fund_recommendation_consensus": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_specialist_consensus": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "committee_fund_universe": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "common_universe": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_universe_provenance": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/fund_universe_provenance_latest.json"
+          ]
+        },
+        "krx_pit_universe_ingestion": {
+          "lifecycle": "unknown",
+          "execution": "bounded_incremental",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Official KRX API only; missing credentials are a configuration blocker and never unlock Fund admission.",
+          "produces": [
+            "/tmp/krx_pit_universe_ingestion_latest.json"
+          ]
+        },
+        "recommendation_market_context": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "audit_tail_quarantine_scout": {
+          "lifecycle": "active",
+          "execution": "daily_after_20_kst",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Tail quarantine scouting is diagnostic; run once per day after 20:00 KST.",
+          "produces": null
+        },
+        "experiment_escalation": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kr_entry_signal_scout": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Retired from default batch after reject_for_now output with zero promising/watch candidates; kr_multi_evidence_signal_scout remains active.",
+          "produces": null
+        },
+        "kr_multi_evidence_signal_scout": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_route_audit": {
+          "lifecycle": "active",
+          "execution": "daily_after_20_kst",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Market route audit is route-level diagnostics; run once per day after 20:00 KST.",
+          "produces": null
+        },
+        "positive_cohort_scout": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "Retired from default batch after repeated no positive/improved cohorts.",
+          "produces": null
+        },
+        "smbs_fx_import": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kis_quote_reference": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kis_flow_context": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kis_sellside_opinion": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kis_risk_context": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "us_route_eligibility": {
+          "lifecycle": "default_off",
+          "execution": "default_off",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "US route is status-only/disabled in current market scope; keep off until US research resumes.",
+          "produces": null
+        },
+        "suborg_summary": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/research_org_suborg_summary_latest.json",
+            "/tmp/research_queue_latest.json"
+          ]
+        },
+        "next_trade_issue_context": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "strategy_director": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_director": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "recommendation_desk_lead": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "executive_director": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "data_steward": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "market_context_director": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "governance_director": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_admission_replay": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/fund_admission_replay_latest.json"
+          ]
+        },
+        "fund_health_regime": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kr_recommendation_audit_repair": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/kr_recommendation_audit_repair_latest.json"
+          ]
+        },
+        "paper_fund_price_replay_admission_backfill": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "fund_eligible_strategy_pool": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": null
+        },
+        "kis_recommendation_enrichment": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/kis_recommendation_enrichment_latest.json",
+            "/tmp/recommendations_latest.json"
+          ]
+        },
+        "kis_recommendation_enrichment_post_committee": {
+          "lifecycle": "active",
+          "execution": "normal",
+          "required": false,
+          "recommendation_gate": null,
+          "reason": "existing execution policy",
+          "produces": [
+            "/tmp/kis_recommendation_enrichment_latest.json",
+            "/tmp/recommendations_latest.json"
+          ]
+        }
+      },
+      "status_version": "0aba706345e4095f9c0f"
+    },
+    "status_version": "0aba706345e4095f9c0f",
+    "pipeline_status": "partial",
+    "last_run_at": "2026-09-08T08:31:56.832996+00:00",
+    "last_ok_at": null,
+    "last_fail_at": null,
+    "storage": {
+      "stored_at": null,
+      "checked_at": null
+    },
+    "recommendation_count": 0,
+    "recommendation_trade_eligible_count": 0,
+    "failure_count": 0,
+    "required_failure_count": 0,
+    "optional_watch_count": 0,
+    "failed_agents": [],
+    "counts_version": "execution_semantics.v2",
+    "process_failure_count": 0,
+    "semantic_failure_count": 0,
+    "partial_result_count": 0,
+    "watch_count": 0,
+    "gate_problem_count": 0,
+    "process_failed_agents": []
+  },
+  "guardian": {
+    "contract": {
+      "status": "ok"
+    },
+    "run_at": "2026-09-08T08:31:56.832996+00:00",
+    "action_queue": [
+      {
+        "id": "synthetic-a",
+        "status": "approval_required",
+        "title": "합성 승인 대기 A"
+      },
+      {
+        "id": "synthetic-b",
+        "status": "approval_required",
+        "title": "합성 승인 대기 B"
+      }
+    ],
+    "pending_approval_items": [
+      {
+        "id": "synthetic-a"
+      },
+      {
+        "id": "synthetic-b"
+      }
+    ],
+    "approval_required": [],
+    "patch_proposals": [],
+    "classified_findings": [],
+    "summary": {
+      "awaiting_user_approval_count": 2,
+      "approval_required_count": 0,
+      "new_approval_request_count": 0,
+      "ledger_pending_approval_count": 2
+    }
+  },
+  "evaluation": {
+    "run_at": "2026-09-08T08:31:56.832996+00:00",
+    "verdict": "watch",
+    "health_score": 58
+  },
+  "integrity": {
+    "run_at": "2026-09-08T08:31:56.832996+00:00",
+    "status": "failed",
+    "summary": {
+      "problem_count": 6
+    }
+  }
+}

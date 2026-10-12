@@ -1,0 +1,55 @@
+{
+  "schema": "paper_trader.operator_price_acceptance.v1",
+  "at": "2026-09-15T01:07:41.139864+00:00",
+  "user_request": "반영 및 복구 진행해 줘",
+  "state": "deployed_and_recommendation_publication_recovered_with_limits",
+  "source_manifest_sha256": "a733ea5719220d5becaa739f3f3b1a33febb31c4bebe974a3ec3267b66943782",
+  "release": "/service/services/paper_trader_releases/terminal-20260915-kis-reviewed-01",
+  "ui_deployed": true,
+  "actual_browser_acceptance": false,
+  "visual_acceptance": "deferred_by_user",
+  "price_input_state": "complete",
+  "kis_sources": 12,
+  "completed_sessions_per_symbol": 20,
+  "latest_completed_trading_day": "2026-09-14",
+  "pipeline_run_id": "d83cadedb9004cb38978099c4b7eb6a8",
+  "execution_completed_at": "2026-09-15T01:05:34.332771+00:00",
+  "execution_state": "partial",
+  "cleanup_verified": true,
+  "lock_released": true,
+  "recommendations": {
+    "publication": "partial",
+    "eligible_current": 4,
+    "symbols": [
+      "MSFT",
+      "GOOGL",
+      "AAPL",
+      "META"
+    ],
+    "excluded_by_qualification": 8,
+    "collection_failed": 0
+  },
+  "issues_published": 300,
+  "gainers": {
+    "publication": "zero",
+    "records": 0,
+    "input_state": "complete"
+  },
+  "daily_timer": "active_17:10_KST",
+  "legacy_batches": "remain_paused",
+  "actual_recommendation_publication_recovered": true,
+  "same_native_goal_source_owner": true,
+  "native_turn_id": "01a0a282-16f5-7ea0-b681-9fb99224e858",
+  "remaining_limits": [
+    "Actual browser visual acceptance remains deferred.",
+    "KIS corporate-action comparability unknown: research target/stop unavailable.",
+    "KIS date-only follow-up observations are not accepted by existing timestamp performance evaluation.",
+    "Investment returns and live trading are not verified or enabled."
+  ],
+  "receipt_sha256": {
+    "deployment-receipt.json": "ffe24279439965d8f3b4d02a26f9f0f76191b364353d45bef46396c4062e6f76",
+    "policy-activation-receipt.json": "857625e3e03dc29c40283a5c6cd954327da9f19e865c1585cda9ce8222d43082",
+    "controlled-cycle-start-receipt.json": "72448a1c3e84da464ce2b2c1c00392ceb7fc5c9b4a1a4b0249c0bbffa3432fa5",
+    "controlled-cycle-result.json": "421334a5c1e2fa18fb6a7430f9de7c9aa436b3b2826475a60c24ab87c765e60c"
+  }
+}

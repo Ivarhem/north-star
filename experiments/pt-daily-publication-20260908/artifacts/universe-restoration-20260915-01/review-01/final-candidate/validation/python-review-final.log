@@ -1,0 +1,50 @@
+test_alpha_actual_path_and_known_risk_not_requested_or_recommended (tests_terminal.test_universe_review.Review.test_alpha_actual_path_and_known_risk_not_requested_or_recommended) ... ok
+test_new_kr_us_names_and_existing_alias_bidirectional_revalidated (tests_terminal.test_universe_review.Review.test_new_kr_us_names_and_existing_alias_bidirectional_revalidated) ... ERROR
+test_official_oracle_full_identity_risk_and_alphanumeric_partition (tests_terminal.test_universe_review.Review.test_official_oracle_full_identity_risk_and_alphanumeric_partition) ... ok
+test_preflight_and_unknown_wire_failure_have_distinct_attempts (tests_terminal.test_universe_review.Review.test_preflight_and_unknown_wire_failure_have_distinct_attempts) ... ok
+test_sticky_business_failure_does_not_advance_unattempted_cursor (tests_terminal.test_universe_review.Review.test_sticky_business_failure_does_not_advance_unattempted_cursor) ... ERROR
+test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules (tests_terminal.test_universe_review.Review.test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules) ... ERROR
+
+======================================================================
+ERROR: test_new_kr_us_names_and_existing_alias_bidirectional_revalidated (tests_terminal.test_universe_review.Review.test_new_kr_us_names_and_existing_alias_bidirectional_revalidated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_universe_review.py", line 108, in test_new_kr_us_names_and_existing_alias_bidirectional_revalidated
+    self.news_setup();b=self.collect_news();self.publish(b)
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_universe_review.py", line 99, in news_setup
+    publication.set_policy(self.r,self.p['version'],identity(self.p))
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/terminal/publication.py", line 37, in set_policy
+    raise ValueError("changed_policy_requires_new_version")
+ValueError: changed_policy_requires_new_version
+
+======================================================================
+ERROR: test_sticky_business_failure_does_not_advance_unattempted_cursor (tests_terminal.test_universe_review.Review.test_sticky_business_failure_does_not_advance_unattempted_cursor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_universe_review.py", line 75, in test_sticky_business_failure_does_not_advance_unattempted_cursor
+    publication.set_policy(self.r,self.p['version'],identity(self.p))
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/terminal/publication.py", line 37, in set_policy
+    raise ValueError("changed_policy_requires_new_version")
+ValueError: changed_policy_requires_new_version
+
+======================================================================
+ERROR: test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules (tests_terminal.test_universe_review.Review.test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_universe_review.py", line 125, in test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules
+    self.news_setup()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_universe_review.py", line 99, in news_setup
+    publication.set_policy(self.r,self.p['version'],identity(self.p))
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/terminal/publication.py", line 37, in set_policy
+    raise ValueError("changed_policy_requires_new_version")
+ValueError: changed_policy_requires_new_version
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.509s
+
+FAILED (errors=3)

@@ -1,0 +1,44 @@
+{
+  "started_at": "2026-09-15T09:27:30.247137+00:00",
+  "completed_at": "2026-09-15T09:27:43.978715+00:00",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "command": [
+    "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "tests_terminal.test_calendar_corrections",
+    "tests_terminal.test_autonomy.Autonomy.test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity",
+    "tests_terminal.test_autonomy.Autonomy.test_calendar_missing_tampered_future_and_identity_only_block_prices",
+    "tests_terminal.test_autonomy.Autonomy.test_calendar_self_rehashed_forgery_is_not_a_registered_receipt",
+    "tests_terminal.test_autonomy.Autonomy.test_calendar_supported_nontrading_end_date_is_not_last_session_expiry",
+    "tests_terminal.test_autonomy.Autonomy.test_alias_version_and_timezone_identity_fail_closed",
+    "tests_terminal.test_universe.UniverseCycle.test_wide_actual_path_atomic_coverage_readonly_and_names",
+    "tests_terminal.test_universe.UniverseCycle.test_success_cache_keeps_times_next_session_requires_new_input",
+    "tests_terminal.test_universe.UniverseCycle.test_additive_metadata_migration_and_explicit_read_policy_activation",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests_requested": [
+    "tests_terminal.test_calendar_corrections",
+    "tests_terminal.test_autonomy.Autonomy.test_calendar_rolls_next_day_without_changing_stable_policy_or_prior_issue_validity",
+    "tests_terminal.test_autonomy.Autonomy.test_calendar_missing_tampered_future_and_identity_only_block_prices",
+    "tests_terminal.test_autonomy.Autonomy.test_calendar_self_rehashed_forgery_is_not_a_registered_receipt",
+    "tests_terminal.test_autonomy.Autonomy.test_calendar_supported_nontrading_end_date_is_not_last_session_expiry",
+    "tests_terminal.test_autonomy.Autonomy.test_alias_version_and_timezone_identity_fail_closed",
+    "tests_terminal.test_universe.UniverseCycle.test_wide_actual_path_atomic_coverage_readonly_and_names",
+    "tests_terminal.test_universe.UniverseCycle.test_success_cache_keeps_times_next_session_requires_new_input",
+    "tests_terminal.test_universe.UniverseCycle.test_additive_metadata_migration_and_explicit_read_policy_activation"
+  ],
+  "log": "focused-tests.log",
+  "source_hashes": {
+    "terminal/session_calendar.py": "73a8cfc8fa224f87cff206f1ef927d5c0cf9a0b42376f0a48c8535159b54a32f",
+    "terminal/universe_cycle.py": "3182610234d62ac187f87ba597d1fd60aabd475f28965b794fb37ea8e0d80119",
+    "terminal/universe_store.py": "cfd493b61d7c99d55331cc397afc77e338ea8c23ddbded270735fabdcde8b395"
+  },
+  "evidence_limits": [
+    "Synthetic schedule reproduces the two operator-observed incorrect sessions, not a real package/date completeness certification.",
+    "No provider/network/credentials/operating database/browser access. Prior146 Ubuntu39/Node7/config37 not rerun."
+  ]
+}

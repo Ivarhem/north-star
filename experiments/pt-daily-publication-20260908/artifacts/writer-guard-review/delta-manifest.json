@@ -1,0 +1,83 @@
+{
+  "baseline": "recovery-qa-01 candidate (292 files)",
+  "files": [
+    {
+      "path": "scripts/browser_ui_priority.mjs",
+      "operation": "modify",
+      "before_sha256": "2b4a713c7411663ad53fd717a56799fa0cd2111921494edebe91d427425adb25",
+      "after_sha256": "ec2a7b189f5af72b9f419ac7951aae7b8fd8f01daad8cebd434ece184cca5c6d"
+    },
+    {
+      "path": "scripts/run_market_data_freshness_cron.sh",
+      "operation": "modify",
+      "before_sha256": "71f7e8e325286a084159fe988719f50a121fb19f558aa1f6f10f3daad473fdc1",
+      "after_sha256": "0917f5989708e413d33cd0b9423e63e9ab89bbcbf4a5731f8387449d1d5ac265"
+    },
+    {
+      "path": "static/monitor-mobile-live.html",
+      "operation": "modify",
+      "before_sha256": "b019d6b39ad70388c5756f326867f4c21774e0c0c5331e913cb0afa53f50020e",
+      "after_sha256": "37c6ded981cd8354075c09bf3bf798709befc7f474f6e56326c455e56b8e22ae"
+    },
+    {
+      "path": "static/monitor.html",
+      "operation": "modify",
+      "before_sha256": "b019d6b39ad70388c5756f326867f4c21774e0c0c5331e913cb0afa53f50020e",
+      "after_sha256": "37c6ded981cd8354075c09bf3bf798709befc7f474f6e56326c455e56b8e22ae"
+    },
+    {
+      "path": "static/monitor.js",
+      "operation": "modify",
+      "before_sha256": "c801e6ac76e0c5afe40ace94065342baa7b9face68d1d82f716f561863985f43",
+      "after_sha256": "6e5c295d2b2b1a07d2e879be9bd12b47c670441bded5faf15180adbb564d7354"
+    },
+    {
+      "path": "tests/test_publication_recovery.py",
+      "operation": "modify",
+      "before_sha256": "dfa4d775f90c480b5dac89f04793291a6eb43662338afa8b78b394fe3136c844",
+      "after_sha256": "1730d763fb6dd61730e37e8a7ddef33f33209b0bc9118fd4345577de2f6e9fe8"
+    },
+    {
+      "path": "tests/test_recovery_ui.mjs",
+      "operation": "modify",
+      "before_sha256": "7e2d9859a2d068d40bad50d0884e345ff1c28c2655e45a1448cbd55f57526b0d",
+      "after_sha256": "8e9b460f8748776a97840b5f53dd306b976f29993f2a5f91163b41e226fd029c"
+    },
+    {
+      "path": "tests/test_status_lifecycle.py",
+      "operation": "modify",
+      "before_sha256": "a3e4f6f0d606239a1745c739bd0174a3abfecbfc8f17cb8b0467304473903fce",
+      "after_sha256": "921d7a1d3f90035a66a36016fbcce5e188a02b9464493a89a5483c5aad0f0517"
+    },
+    {
+      "path": "tests/test_status_lifecycle_ui.mjs",
+      "operation": "modify",
+      "before_sha256": "108a464054d7d3261438b788171a35c081f39b937a65e2c88679e38ae9e80651",
+      "after_sha256": "f33311e36f85d1bb43ef5d06abcf360f7f4e96e34f873e0b4c3ec1d4b92d0d8d"
+    },
+    {
+      "path": "tests/test_writer_receipts.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "135c4bd7335e19ea36918cc79e98e8c30cfca3dc6e1ed24126f15df77e710973"
+    },
+    {
+      "path": "tools/agents/lib/agent_contract.py",
+      "operation": "modify",
+      "before_sha256": "34f276383655c9549f72445a807205d01773d597fc448f04bd8f2b2efa59f164",
+      "after_sha256": "ef72a949dc618d22c32a30a8792e368f0f11e03f6c327bf16b85973c3aa7a337"
+    },
+    {
+      "path": "tools/agents/lib/writer_receipts.py",
+      "operation": "add",
+      "before_sha256": null,
+      "after_sha256": "d297673ed23ecc3e4fb9be0919e9d62b7c44402453bd368175c2e1b20d22c192"
+    },
+    {
+      "path": "tools/agents/research_pipeline_agent.py",
+      "operation": "modify",
+      "before_sha256": "6eb9912cb22e96b9783954cee4aa1b55eae0c22c86ecd41a8f3a6170886df071",
+      "after_sha256": "7364de1ede028285b2f10c8ed62eef9e3a5cef7e8138472b32393bbb59f69825"
+    }
+  ]
+}

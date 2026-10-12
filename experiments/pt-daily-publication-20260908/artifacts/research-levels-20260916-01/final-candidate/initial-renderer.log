@@ -1,0 +1,34 @@
+✔ KR/US actual projected plans render numeric research values and adjusted basis in all three views (82.324792ms)
+✔ detail retains unknown coverage, first binding, source hash and research-only limitations (3.590958ms)
+✔ original price plans keep unavailable labels and never borrow adjusted levels (9.651208ms)
+✔ KIS actual stored references render date-only original and unknown corporate actions (64.369083ms)
+✔ KIS normal zero and failure with retained prices remain distinct (17.880834ms)
+node:path:1339
+      validateString(arg, 'path');
+      ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string. Received undefined
+    at Object.join (node:path:1339:7)
+    at file:///Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_research_plan_ui.mjs:3:41
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v24.15.0
+✖ tests_terminal/test_research_plan_ui.mjs (175.193625ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 337.695042
+
+✖ failing tests:
+
+test at tests_terminal/test_research_plan_ui.mjs:1:1
+✖ tests_terminal/test_research_plan_ui.mjs (175.193625ms)
+  'test failed'

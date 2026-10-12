@@ -1,0 +1,584 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -2,7 +2,7 @@
+ 
+ ## Product requirements first
+ - Canonical requirements: [PRD v0.1](docs/PRD.md); current responsibilities and evidence: [requirement/module map](docs/PRD.md#module-map).
+-- Start a task with PRD version, requirement IDs and its acceptance boundary. P0/P1 rounding-01 evidence is preserved. Current authorized CR-010 (PT-002/003/007/010) adds the separate research-close-low20-2r-v1 scenario and immutable display record, while preserving recommendation selection, risk, source/calendar/TTL,429, paper/order/accounting and readonly/auth. Selection and orders must never consume research_price_plan. See docs/research-price-plan.md. Required recommendation/price/date/target/stop/evidence/market-context functions are intermediate verification tools for the final investment objective; deletion/hiding/semantic changes are regressions requiring impact and replacement explanation first. Existing P2-A composes finite synthetic isolated plans, first input binding, durable command reconciliation and readonly status. P2-B/P3 and operating cycle activation are excluded. Historical WHOLE/M5 briefs are evidence, not the active task queue.
++- Start a task with PRD version, requirement IDs and its acceptance boundary. P0/P1 rounding-01 evidence is preserved. Current authorized CR-009 (PT-002/003/010) restores analysis-price/source-date projection and recommendation card/detail display. Trace source→qualification→analysis→persisted publication→readonly query→UI; preserve supplier429/cooldown, eligibility, calendar/TTL, paper/order/accounting and runner contracts. Missing compatible target/stop policy must stay null with an explicit reason, never inherit another strategy or an arbitrary ratio. Runtime changes are limited to this price projection and UI; no external quote calls or production changes. Existing P2-A composes finite synthetic isolated plans, first input binding, durable command reconciliation and readonly status. P2-B/P3 and operating cycle activation are excluded. Historical WHOLE/M5 briefs are evidence, not the active task queue.
+ - Follow explicit owner scope changes; record replaced scope/reason and affected IDs. New ideas go to the next candidate; defects within the authorized requirement stay tied to that ID. Inspect only affected modules/tests unless a concrete dependency requires more.
+ - Keep criteria and prior evidence. Requirement meaning changes need a dated PRD revision with affected IDs. No repeated approval for ordinary choices within the authorized scope; live trading/new account access requires its own concrete authority.
+ - Batch execution is not order execution. Price-change observations are not fills, cash/positions or portfolio profit. Separate implementation, local tests, deployment, dated operation observations and investment results.
+--- a/README.md
++++ b/README.md
+@@ -1,9 +1,3 @@
+-# 연구 가격 계획 — PRD CR-010
+-
+-추천과 가격·근거는 최종 자동 투자 목적을 검증하는 필수 중간 기능이다. 현재 구현은 [20거래일 종가저점·2R 연구 시나리오](docs/research-price-plan.md)의 최초 기록과 표시다. 기존 추천조건/주문은 이 값을 사용하지 않는다. [고정 후보·검사·operator 인계](../artifacts/recommendation-alignment-20260910-01/OPERATOR.md)를 따른다. 실제 입력429 복구·추천 생성·Chrome·배포·미래20세션 비교·투자성과는 별도 미완료다.
+-
+-## 이전 CR-009 인계 당시 기록
+-
+ # 추천 가격 연결 복구 — PRD CR-009
+ 
+ 현재 승인 범위는 분석에 사용한 가격·기준일·출처를 게시와 조회/카드에 연결하는 작업이다. [가격 계약](docs/price-reference.md)과 [고정 인계/검사](../artifacts/recommendation-recovery-20260910-01/OPERATOR.md)를 따른다. 429 보호와 자격·TTL·주문/회계는 유지한다. 현재 전략에 호환되는 목표/손절 산식이 없어 숫자 대신 미산출 사유를 표시한다. 실제 공급자 입력 복구·추천 게시·Chrome/운영 수용은 미완료다.
+--- a/docs/PRD.md
++++ b/docs/PRD.md
+@@ -240,19 +240,3 @@
+ 현재 인계: artifacts/recommendation-recovery-20260910-01 (workspace 상대), RECOMMENDATION_RECOVERY_PROGRESS.json.
+ 
+ CR-009 로컬 근거: 관련 Python38개(37개 묶음+추가EOD1개, 경계 재검사1개는 중복), actual Node renderer/app40개 통과. 최초 Node 환경변수 누락으로2개 검사파일 로딩 실패한 로그를 보존하고 설정 수정 후40개를 확인했다. 기존 추천 레코드의 모든 필드는 새 price_reference 외 기준과 동일했다. [가격 추적/공백](price-reference.md), [새 검증](../../artifacts/recommendation-recovery-20260910-01/validation-results.json), [operator 인계](../../artifacts/recommendation-recovery-20260910-01/OPERATOR.md). 입력 복구·숫자 목표/손절·실제Chrome/운영 추천 생성은 미완료이며 로컬 게시/표시로 대체하지 않는다.
+-
+-## CR-010 / 2026-09-10 — 목적 정렬과 연구 가격 계획
+-
+-최종 목표는 사용자 자금·위험 한도 안에서 자동 투자와 제한된 관리로 지속 가능한 수익을 추구하는 것이다. 추천 종목·분석가격/기준일·목표/손절·근거·시장 동향은 그 목표를 검증하는 필수 중간 기능이다. 삭제/숨김/의미 변경은 회귀로 취급하고 먼저 영향·대체수단을 설명한다.
+-
+-순서: 실제 입력 복구 → 추천·가격·근거 공개 → 당시 판단 불변 보존 → 이후 가격 결과 비교 → 기존 모의 체결/비용/성과 연결. 종목 추세를 시장 전체 동향으로 확대하거나 가격 변화/모의손익/실제계좌 수익을 혼동하지 않는다.
+-
+-이번 PT-002/003/007/010 범위는 research-close-low20-2r-v1: P=최근 완료 종가, S=최신20완료 세션 종가 최저, R=P-S>0, T=P+2R. 20와2R은 새 초기 연구 정책이며 legacy복원·예측·최적성/수익성 검증·주문 가격이 아니다. 기존 추천조건은 그대로이며 순수 연구 모듈과 불변 plan을 가격 표시로만 연결한다. 원본·계약·달력/TTL·429·자격·paper/order/accounting·readonly/auth는 보존한다.
+-
+-수용: 정상20/21·배수·미래입력·누락/중복/순서/미완성·가격/통화/조정기준·기업행사·R0·반올림 관계를 검사한다. 저장 재조회·원자적 게시·readonly API·renderer에 숫자 P/S/T와기준/정책/출처가 연결되고 이전 계획·기존 추천/주문/회계 결과는 불변이다. DDL/migration은 없다. 101/운영96 양쪽 기준의 patch와고정후보를 제공한다.
+-
+-후속20거래일 관측(이번 미구현): 최초plan을 기준으로 다음20완료 세션 종가 중 T이상/S이하/둘다미충족/아직미성숙·자료부족을 구분하고 원본수정/분할·기준변경/중복/순서역전/중단복구를 검증해야 한다. 장중도달/실제체결로 해석하지 않는다. auto_performance.verified_points와paper_store의원본/시각/정정/재사용 원리는재사용 후보지만 현재 첫후속관측은20세션 시나리오평가가 아니다. P1 체결·비용 평가연결도별도 완료기준이며 이번에자동연결하지 않는다.
+-
+-정렬상태: 제품 PRD/실행 GOAL_BRIEF는 이번 요청과정렬됨. config.objective는operator담당으로Native미수정/미검증. 내부Native objective는이전P2-A문구가관측되었고카운터보존의미가확인되지않아변경하지않음. 새Goal/campaign/예산/누적사용량을만들거나초기화하지않음.
+-
+-CR-010 로컬 검증: Python43개 고유(42개 묶음+계획 HTTP1개), Node43개 통과. 최종 미산정 시각 표시 연결 변경 후관련15개를 중복 재확인했다. 최초fixture의거래일/마감복합모순과시간역전실패2개는 원래로그를보존하고 각보호조건을분리해검사했다. [계약/모듈지도](research-price-plan.md)·[검증](../../artifacts/recommendation-alignment-20260910-01/validation-results.json)·[operator 인계](../../artifacts/recommendation-alignment-20260910-01/OPERATOR.md). 실제Chrome30개/시각수용·입력복구·실제추천·배포·후속20세션관측·투자성과는미완료다.
+--- a/docs/price-reference.md
++++ b/docs/price-reference.md
+@@ -1,5 +1,3 @@
+-CR-010 보완: 아래 CR-009는 이전 산식 공백 조사 기록이다. 현재는 사용자 승인으로 [별도 연구 가격 시나리오](research-price-plan.md)를 연결한다. 구형 전략 복원이 아니며 필요한20완료종가/기준 검증이 없으면 미산정은 유지한다.
+-
+ # 분석가격과 추천 정보 — CR-009
+ 
+ 이 계약은 연구 추천의 표시 정보다. 시세 확보·추천 자격·게시·실제 거래는 서로 다른 상태다. 가격 자체는 전략이 사용한 마지막 `raw.observations[-1].close`이며, 이후의 실시간 가격으로 덮지 않는다. 새 주문/전략/공급자/예약은 만들지 않는다.
+--- a/docs/research-price-plan.md
++++ /dev/null
+@@ -1,34 +0,0 @@
+-# 연구 가격 시나리오 / research-close-low20-2r-v1
+-
+-추천·분석가격/기준일·목표/손절·근거·시장 동향은 최종 자동 투자 목적의 중간 판단을 사용자가 평가하는 필수 기능이다. 이번 구현은 **기존 추천에 설명용 관찰 기준을 연결**한다. 추천 선정·순위·주문/회계는 이 값을 읽지 않는다. 기존 legacy optimizer/auditor/fund 모델의 복원이 아니다.
+-
+-## 공식과 표시
+-
+-P는 실제 분석에 쓰인 최근 완료 거래일 종가다. 분석일을 포함한 최근20개 완료 거래세션 종가의 최저가 S, R=P−S>0, T=P+2R을 계산한다. 예: 종가100…118,125 → P125/S100/R25/T175. 21개 자료의 첫 저점은 최신20창 밖이면 제외한다. 같은 입력에 통화 단위 배수만 바꾸면 P/S/T도 그 배수로 변한다.
+-
+-`목표가` T와 `손절가` S 옆에 “20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오”를 표시한다. 20과2R은 초기 연구 정책 선택값으로 최적성·수익성·기업가치·상승예측을 보증하지 않는다. 미래평가는 다음20완료 거래일 종가가 T이상/S이하인지 비교하는 기준만 최초 기록에 고정했다. 장중 도달·실제 체결·비용 포함 손익이 아니다. 이번에 미래 평가를 실행하지 않는다.
+-
+-Decimal 원본 십진 표현으로 공식을 계산하고 정확한 P/S/R/T 문자열을 보존한다. S/T 표시값은 소수6자리 half-up이며 표시 P/S/T가 0<S<P<T를 만족하지 않으면 미산정한다. 관계를 맞추려고 숫자를 밀어 올리거나 위험거리를 보정하지 않는다. 분석가격 P의 원래 숫자는 그대로 보존한다. 주문/회계 반올림은 바뀌지 않는다.
+-
+-## 출처·세션 검증
+-
+-`analysis.analyze`가 이미 검증한 evaluation policy/calendar를 순수 `research_price_plan.build`에 전달한다. 다시 원본 해시·EOD source_validity·통화/종목/시간대/단위와 price_basis를 확인한다. 분석 완료 기준시각 이후 자료와 수집은 허용하지 않는다. 기대하는 최신20완료세션 목록과 입력의 최신20 거래일이 정확히 같아야 한다. 단순 평일 계산은 없고, 기존 달력의 출처/버전/회차 evidence 및20세션 hash를 저장한다.
+-
+-정상 Yahoo 경로는 기존 `prices.parse_chart`의 `indicators.quote[0].close`를 그대로 사용한다. `adjclose`로 조용히 바꾸지 않는다. `yahoo_chart_close`라는 명시 공급자 계약의 의미를 보존하며 원시 무조정/배당조정 가격이라고 임의로 부르지 않는다. 같은 검증된 price_basis의20개 종가만 비교한다. 알려진 기간 내 split 또는 명시 비교 불가능 기업행사 자료가 있으면 보류한다. 응답에 기업행사가 없다는 사실이 모든 기업행사 검증 완료를 뜻하지 않는다. 공급자 최종성·실시간 가격 보증을 추가하지 않는다.
+-
+-20미만, 세션 누락/중복/역순/미래/미완성, 가격 비정상, 원본 정밀도 미확인, 기준/통화 불일치, 기업행사 비교불가, R0, 반올림 관계붕괴는 각각 미산정 사유를 남긴다. 미산정은 추천 자격 탈락과 별개다. 19개만 있어도 기존 추천 검사를 통과하면 추천과 분석가격은 공개하고 목표/손절만 “완료 종가20거래일 미만”으로 표시한다. 기본 price adapter·대상/범위·가격정책·429는 변경하지 않는다.
+-
+-## 불변 기록과 저장 경계
+-
+-1. 분석은 `research_price_plan`에 공식 정책/해시, 원본 snapshot/source/hash, 공급자·시장·거래소·통화·단위·가격기준, 거래일 범위20/창 hash, P/S/R/T와향후20세션 비교정의를 만든다.
+-2. `analysis_store.stage`의 기존 BEGIN IMMEDIATE 트랜잭션 안에서 해당 analysis ID의 JSON에 `research_price_plans[version:record_id]`를 **최초 한 번 추가**한다. 기존 input/metadata는 변경하지 않는다. 기존 분석에 계획이 없었던 경우에도 과거에 알고 있었다고 꾸미지 않고 실제 최초 저장의 `generated_at=utcnow()`를 별도로 남긴다. `basis_at/analysis_completed_at/collected_at`은 원래 분석/수집에 맞춘다.
+-3. 같은 입력·분석 ID·계획 버전의 재시도는 첫 바인딩을 재사용한다. 미산정 사유도 최초 기록으로 보존한다. 새 입력/정책으로 새 분석이 생기면 새 계획을 만들고 과거 candidate/generation은 그대로다. 버전 의미를 바꿀 때는 새 버전이 필요하다.
+-4. 후보의 plan과 `price_reference.target_price/stop_price/levels_*`를 함께 고정한다. 기존 후보 재읽기→원자적 publication→readonly query는 JSON을 전달한다. GET·화면은 계산하지 않는다. 게시 직전 중단에도 outbox/바인딩을 재사용한다.
+-
+-분석 JSON의 부가 키만 추가하므로 DDL/migration/새 테이블/초기화 변경은 없다. 이전 게시에 계획을 소급 삽입하지 않는다. 원래 분석 ID, source/정책 hash, 추천 자격·근거는 새 필드 외 동일하다. 자동 관측과 P1/P2는 이 계획을 소비하지 않는다.
+-
+-## 후속 관측의 미구현 범위
+-
+-`auto_performance.verified_points`와 `paper_store`의 완료시각·원본/정정·중복보존을 재사용할 수 있지만 현재 첫 후속관측은 연구계획20세션 평가가 아니다. 후속 단계는 첫 plan/publication을 고정하고20완료종가 수집순서독립/부족·미성숙/정정·기업행사·목표/손절/미충족을 검사해야 한다. 이후 P1 모의체결·비용·현금/포지션 결과를 별도 원장 의미로 연결한다. 실제 계좌 수익과 구분한다. 새 평가엔진·예약은 이번에 만들지 않았다.
+-
+-[검사](../tests_terminal/test_research_price_plan.py) · [actual renderer 검사](../tests_terminal/test_research_plan_ui.mjs) · [고정 인계](../../artifacts/recommendation-alignment-20260910-01/OPERATOR.md). Chrome/운영429해제·실추천·배포·투자성과는 operator 별도 확인이며 합성 성공으로 대체하지 않는다.
+--- a/docs/task-specs/2026-09-10-research-price-plan.md
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# CR-010 / PT-002·003·007·010
+-
+-추천·분석가격/기준일·목표/손절·근거·시장 동향은 자동 투자와 경제적 자유 목적의 중간 검증 기능이다. 삭제/숨김/의미 변경을 회귀로 취급한다. 이번 실행은 `research-close-low20-2r-v1`의 순수 계산·불변 기록·게시/조회/표시만 구현한다.
+-
+-P=최신 완료 종가, S=분석일 포함 최신20완료 세션 종가 최저, R=P-S>0, T=P+2R. 후속 기준은 다음20거래일 완료 종가의 T이상/S이하이며 이번에 평가하지 않는다. 값/입력·정책·시각을 처음 기록에 고정한다. 기존 추천 선정·순위·주문·회계는 이를 소비하지 않는다. 20미만/누락/중복/미래·미완성/잘못된 가격·기준/기업행사/반올림 관계 붕괴는 보정하지 않고 미산정한다.
+-
+-수용: 정상·20/21경계·배수·미래정보·오류와 저장 재읽기/원자적 게시/재사용 불변성, 실제 renderer, readonly/auth, 기존 결과 보존을 합성 검증한다. 101기준/운영96기준 두 patch·rollback·manifest와 고정 후보를 제공한다. Chrome은 operator가 기존 허용 환경에서 검증한다. Native는 알려진 SIGABRT를 재실행하지 않는다. 운영입력429·실제추천·배포·수익은 별도 미확인이다.
+--- a/terminal/analysis.py
++++ b/terminal/analysis.py
+@@ -4,7 +4,6 @@
+ from .policy import source_validity, validate
+ from .qualification import evaluate
+ from .price_reference import build as price_reference
+-from .research_price_plan import build as research_plan, link as link_plan
+ from .session_calendar import evaluation_policy
+ from .news_entities import extract as extract_mentions,entities
+ 
+@@ -64,7 +63,6 @@
+                 "reasons": sorted(set(reasons))}
+         if scope == "recommendations":
+             item["price_reference"] = price_reference(item, item["sources"], envelope.get("strategy_version"), envelope["completed_at"])
+-            link_plan(item, research_plan(item, time_policy, as_of))
+         if not item["stage_execution_id"]:
+             item["reasons"].append("stage_identity_missing")
+         groups[scope]["excluded" if item["reasons"] else "records"].append(item)
+--- a/terminal/analysis_store.py
++++ b/terminal/analysis_store.py
+@@ -61,22 +61,7 @@
+                 record["sources"]=[dict(originals[s["source_id"]],validity=s["validity"]) for s in record["sources"]]
+                 if record["scope"] == "recommendations":
+                     from .price_reference import build as price_reference
+-                    from .research_price_plan import link as link_plan
+                     record["price_reference"] = price_reference(record, record["sources"], original["input"].get("strategy_version"), metadata["completed_at"])
+-                    proposed=record.get('research_price_plan')
+-                    if proposed:
+-                        # Additive first binding in existing JSON, in this transaction.
+-                        # Never alter the original analysis input/metadata or a bound plan.
+-                        plans=original.setdefault('research_price_plans',{})
+-                        key=proposed['version']+':'+record['record_id']
+-                        if key not in plans:
+-                            plan=dict(proposed,generated_at=utcnow(),analysis_completed_at=metadata['completed_at'],basis_at=metadata['completed_at'])
+-                            source=originals.get(plan.get('source_id'),{})
+-                            plan['collected_at']=source.get('collected_at')
+-                            plan['plan_id']=identity(plan)
+-                            plans[key]=plan
+-                            db.execute('UPDATE analyses SET payload=? WHERE id=?',(canonical(original),candidate['analysis_id']))
+-                        link_plan(record,plans[key])
+             candidate["candidate_id"]=candidate_identity(candidate)
+             db.execute("INSERT OR IGNORE INTO candidates(id,run_id,payload,stored_at) VALUES(?,?,?,?)",
+                        (candidate["candidate_id"], envelope["run_id"], canonical(candidate), utcnow()))
+--- a/terminal/assets/components.js
++++ b/terminal/assets/components.js
+@@ -22,11 +22,6 @@
+ export const list = claims => claims?.length ? `<ul class="facts">${claims.map(c=>`<li>${escape(c.text)}${c.observed_at?'<span class="subtle"> · 관측 '+escape(time(c.observed_at))+'</span>':''}</li>`).join('')}</ul>` : '<p class="subtle">확인된 내용 없음</p>';
+ export const safeLink = url => {try {const u=new URL(url); return ['https:','http:'].includes(u.protocol)?`<a href="${escape(u.href)}" target="_blank" rel="noopener noreferrer">원문 열기</a>`:'원문 주소 미제공';}catch{return '원문 주소 미제공';}};
+ const priceValue = value => typeof value==='number'&&Number.isFinite(value)&&value>0 ? (value<0.000001?String(value):number(value)) : '미확인';
+-Object.assign(reasons,{strategy_price_levels_undefined:'산출 근거 미설정',research_price_basis_unverified:'연구 가격 기준 미확인',research_history_insufficient:'완료 종가 20거래일 미만',research_calendar_history_insufficient:'20거래일 달력 근거 부족',research_expected_session_missing:'기대 거래일 종가 누락',research_session_missing:'거래일 근거 누락',research_duplicate_or_reversed_days:'중복 또는 역순 거래일',research_session_incomplete_or_future:'미완성 또는 미래 거래일 포함',research_price_basis_conflict:'종가의 통화·가격 기준 불일치',research_corporate_action_incomparable:'기업행사로 종가 비교 보류',research_zero_risk_distance:'종가 저점과 분석가격이 같아 미산정',research_rounding_relation_invalid:'표시 정밀도에서 가격 관계가 성립하지 않아 미산정',research_collection_after_analysis:'분석 이후 수집한 가격',research_input_malformed:'연구 가격 입력 형식 미확인',research_precision_unknown:'가격 원본 정밀도 미확인',daily_close_source_required:'완료 일봉 원본 필요',research_history_limit:'연구 가격 입력 범위 초과',future_analysis:'분석 기준시각 모순'});
+-function researchDetails(plan){
+-  if(!plan)return '';
+-  return `<details><summary>연구 시나리오 계산 근거와 이후 관찰 기준</summary><p>20일과 손익비 2:1은 초기 연구 정책 선택값이야. 최적성·수익성이 검증된 값이 아니고 기업가치 목표·상승 예측·실주문 가격도 아니야.</p><dl><dt>입력 거래일</dt><dd>${escape(plan.input_trading_day_start||'미확인')} ~ ${escape(plan.input_trading_day_end||'미확인')} · ${escape(plan.input_count??'미확인')}개</dd><dt>계산</dt><dd>S = 최근20완료 종가 최솟값, R = P − S, T = P + 2R</dd><dt>원래 P / S / R / T</dt><dd>${escape(plan.exact?['P','S','R','T'].map(k=>plan.exact[k]).join(' / '):'미산정')}</dd><dt>처음 기록 시각</dt><dd>${escape(plan.generated_at||'미기록')}</dd><dt>연구 정책</dt><dd>${escape(plan.version)}</dd><dt>가격 계약</dt><dd>${escape(plan.price_contract_version||'미확인')}</dd><dt>입력 스냅숏 해시</dt><dd class="mono">${escape(plan.input_snapshot_hash||'미확인')}</dd><dt>거래일 근거</dt><dd>${escape(plan.calendar_source_ref||'미확인')} · ${escape(plan.calendar_version||'미확인')}</dd></dl><p>다음 20거래일 완료 종가가 목표 이상 또는 손절 이하인지 비교하는 관찰 기준이야. 장중 도달·체결 손익과 달라. 이후 결과 비교 기능은 아직 구현되지 않았어.</p></details>`;
+-}
+ export function priceSummary(record, detailed=false) {
+   if(record.scope!=='recommendations')return '';
+   const p=record.price_reference,observed=p?.state==='observed';
+@@ -34,10 +29,10 @@
+   // A date is a date, never convert it to an invented midnight timestamp.
+   const reference=day?`${day} 거래일`:p?.precision==='timestamp'?time(p.provider_at):'기준일 미확인';
+   const amount=observed?`${priceValue(p.analysis_price)} ${p.currency||'통화 미확인'}${p.unit==='price_per_share'?' / 주':''}`:'미확인';
+-  const unavailable=p?reason(p.levels_reason):'당시 산출 기록 없음',planned=p?.levels_state==='calculated';
+-  const fields=`<div class="price-reference"><p class="subtle">${escape(p?.name||'종목명 미제공')} · ${escape(record.symbol||'종목코드 미확인')}</p><dl class="price-fields"><dt>분석가격</dt><dd>${escape(amount)}</dd><dt>가격 기준일</dt><dd>${escape(reference)}</dd><dt>목표가</dt><dd>${escape(planned?priceValue(p.target_price)+' '+p.currency:unavailable)}</dd><dt>손절가</dt><dd>${escape(planned?priceValue(p.stop_price)+' '+p.currency:unavailable)}</dd></dl>${planned?'<p class="subtle research-plan-label">20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오</p>':''}</div>`;
++  const unavailable=p?'산출 근거 미설정':'당시 산출 기록 없음';
++  const fields=`<div class="price-reference"><p class="subtle">${escape(p?.name||'종목명 미제공')} · ${escape(record.symbol||'종목코드 미확인')}</p><dl class="price-fields"><dt>분석가격</dt><dd>${escape(amount)}</dd><dt>가격 기준일</dt><dd>${escape(reference)}</dd><dt>목표가</dt><dd>${escape(unavailable)}</dd><dt>손절가</dt><dd>${escape(unavailable)}</dd></dl></div>`;
+   if(!detailed)return fields;
+-  return `<section class="panel"><h2>분석에 사용한 가격</h2>${fields}<p>분석 당시의 관측 가격이야. 현재 시세나 실제 체결가격이 아니야. 연구 목표·손절은 추천 선정이나 주문에 사용하지 않아.</p><p>분석 완료 ${escape(time(p?.analysis_completed_at||record.analysis_completed_at))}</p>${researchDetails(record.research_price_plan)}${p?`<details><summary>가격 출처·정밀도·산출 기록</summary><dl><dt>가격 출처</dt><dd>${escape(p.source_ref||'미확인')} ${safeLink(p.source_ref)}</dd><dt>원래 가격 값</dt><dd>${escape(p.analysis_price??'미확인')}</dd><dt>가격 정밀도</dt><dd>${escape({date:'날짜',timestamp:'시각'}[p.precision]||'미확인')}</dd><dt>공급자 원래 시각</dt><dd>${escape(p.provider_at||'미제공')}</dd><dt>일봉 마감 시각</dt><dd>${escape(p.session_close_at||'미제공')}</dd><dt>수집 시각</dt><dd>${escape(p.collected_at||'미확인')}</dd><dt>정확한 분석 완료 시각</dt><dd>${escape(p.analysis_completed_at||'미확인')}</dd><dt>가격 기준</dt><dd>${escape(p.price_basis||'조정 여부 미확인')}</dd><dt>분석 규칙</dt><dd>${escape(p.strategy_version||'미확인')}</dd><dt>원본 해시</dt><dd class="mono">${escape(p.raw_hash||'미확인')}</dd></dl></details>`:''}</section>`;
++  return `<section class="panel"><h2>분석에 사용한 가격</h2>${fields}<p>분석 당시의 관측 가격이야. 현재 시세나 실제 체결가격이 아니야. 현재 추세 분석에는 검증된 목표·손절 산식이 없어 숫자를 제시하지 않아.</p><p>분석 완료 ${escape(time(p?.analysis_completed_at||record.analysis_completed_at))}</p>${p?`<details><summary>가격 출처·정밀도·산출 기록</summary><dl><dt>가격 출처</dt><dd>${escape(p.source_ref||'미확인')} ${safeLink(p.source_ref)}</dd><dt>원래 가격 값</dt><dd>${escape(p.analysis_price??'미확인')}</dd><dt>가격 정밀도</dt><dd>${escape({date:'날짜',timestamp:'시각'}[p.precision]||'미확인')}</dd><dt>공급자 원래 시각</dt><dd>${escape(p.provider_at||'미제공')}</dd><dt>일봉 마감 시각</dt><dd>${escape(p.session_close_at||'미제공')}</dd><dt>수집 시각</dt><dd>${escape(p.collected_at||'미확인')}</dd><dt>정확한 분석 완료 시각</dt><dd>${escape(p.analysis_completed_at||'미확인')}</dd><dt>가격 기준</dt><dd>${escape(p.price_basis||'조정 여부 미확인')}</dd><dt>분석 규칙</dt><dd>${escape(p.strategy_version||'미확인')}</dd><dt>목표·손절 공식과 산출 시각</dt><dd>정의되지 않음 · 미산출</dd><dt>원본 해시</dt><dd class="mono">${escape(p.raw_hash||'미확인')}</dd></dl></details>`:''}</section>`;
+ }
+ export function card(record, back='overview', compact=false) {
+   const primary=record.sources?.find(s=>s.kind==='article')||record.sources?.[0];
+--- a/terminal/research_price_plan.py
++++ /dev/null
+@@ -1,109 +0,0 @@
+-"""Explanation-only close-price scenario. Never used by selection or orders."""
+-import math
+-from datetime import timedelta
+-from decimal import Decimal, ROUND_HALF_UP, InvalidOperation, localcontext
+-from zoneinfo import ZoneInfo
+-from .domain import identity, instant
+-from .policy import source_validity
+-
+-VERSION = 'research-close-low20-2r-v1'
+-RULE = {'version':VERSION,'lookback_sessions':20,'reward_risk_multiple':2,
+-        'observation_sessions':20,'observation_basis':'completed_close',
+-        'target_comparison':'>=','stop_comparison':'<=',
+-        'rounding':'six_decimals_half_up','purpose':'research_not_execution'}
+-
+-
+-def build(record, policy, as_of):
+-    """Only normalized original sources and the verified evaluation calendar enter."""
+-    result={'version':VERSION,'policy_hash':identity(RULE),'policy':RULE.copy(),
+-            'state':'unavailable','reason':None,'P':None,'S':None,'R':None,'T':None,
+-            'analysis_id':record['analysis_id'],'record_id':record['record_id'],
+-            'analysis_completed_at':record['analysis_completed_at'],'basis_at':record['analysis_completed_at'],
+-            'generated_at':None,'future_evaluation':{'state':'not_started','sessions':20,
+-                'start':'first_completed_session_after_basis_trading_day',
+-                'basis':'completed_close_not_intraday_touch_or_fill','target_comparison':'>=','stop_comparison':'<='}}
+-    def unavailable(reason): return dict(result,reason=reason)
+-    try:
+-        prices=[s for s in record['sources'] if s.get('kind') in ('daily_bar','intraday_price')]
+-        if len(prices)!=1 or prices[0]['kind']!='daily_bar':return unavailable('daily_close_source_required')
+-        s=prices[0];raw=s['raw'];contract=policy.get('price_contracts',{}).get(s.get('provider'),{})
+-        result.update(source_id=s['source_id'],raw_hash=s.get('raw_hash'),source_ref=s['source_ref'],
+-            provider=s.get('provider'),symbol=s.get('symbol'),market=s.get('market'),exchange=s.get('exchange'),
+-            timezone=s.get('timezone'),currency=s.get('currency'),unit=s.get('unit'),price_basis=s.get('price_basis'),
+-            collected_at=s.get('collected_at'),provider_at=s.get('provider_at'),precision=s.get('precision'),
+-            basis_trading_day=s.get('trading_day'),price_contract_version=contract.get('version'),
+-            price_contract_hash=identity(contract),input_snapshot_hash=identity({'source_id':s['source_id'],'raw_hash':s.get('raw_hash')}))
+-        if not isinstance(raw,dict) or s.get('raw_hash')!=identity(raw) or s.get('integrity_error'):
+-            return unavailable('source_hash_mismatch')
+-        if s.get('precision') not in ('date','timestamp'):
+-            return unavailable('research_precision_unknown')
+-        if not s.get('price_basis') or s['price_basis']!=contract.get('price_basis') or contract.get('usage')!='eod_research':
+-            return unavailable('research_price_basis_unverified')
+-        cutoff=instant(record['analysis_completed_at'])
+-        if cutoff>instant(as_of):return unavailable('future_analysis')
+-        if not s.get('collected_at') or instant(s['collected_at'])>cutoff:return unavailable('research_collection_after_analysis')
+-        validity=source_validity(s,policy,record['analysis_completed_at'])
+-        if validity['state']!='fresh':return unavailable(validity['reason'])
+-        calendar=policy.get('calendars',{}).get(s['exchange'],{})
+-        sessions=calendar.get('sessions',[])
+-        grace=contract.get('confirmation_grace_seconds')
+-        if type(grace) is not int or grace<0:return unavailable('eod_grace_policy_missing')
+-        completed=[row for row in sessions if instant(row['close'])+timedelta(seconds=grace)<=cutoff]
+-        if len(completed)<20:return unavailable('research_calendar_history_insufficient')
+-        expected=completed[-20:];by_day={x['trading_day']:x for x in sessions}
+-        result.update(calendar_version=calendar.get('version'),calendar_source_ref=calendar.get('source_ref'),
+-            calendar_evidence_hash=policy.get('calendar_evidence_hash'),session_window_hash=identity(expected),
+-            expected_trading_days=[x['trading_day'] for x in expected])
+-        rows=raw.get('observations')
+-        if not isinstance(rows,list) or len(rows)<20:return unavailable('research_history_insufficient')
+-        if len(rows)>64:return unavailable('research_history_limit')
+-        days=[];values=[];times=[]
+-        for row in rows:
+-            day=row['trading_day'];at=instant(row['at']);session=by_day.get(day)
+-            if not session:return unavailable('research_session_missing')
+-            if instant(session['close'])+timedelta(seconds=grace)>cutoff or at>cutoff:
+-                return unavailable('research_session_incomplete_or_future')
+-            if at.astimezone(ZoneInfo(s['timezone'])).date().isoformat()!=day:return unavailable('bar_timestamp_day_conflict')
+-            if row.get('session_close_at') and instant(row['session_close_at'])!=instant(session['close']):return unavailable('session_close_conflict')
+-            if any(k in row and row[k]!=s.get(k) for k in ('currency','unit','price_basis')):
+-                return unavailable('research_price_basis_conflict')
+-            value=row['close']
+-            if type(value) not in (int,float) or not math.isfinite(value) or value<=0:return unavailable('price_quality_invalid')
+-            days.append(day);times.append(at);values.append(Decimal(str(value)))
+-        if len(set(days))!=len(days) or any(a>=b for a,b in zip(days,days[1:])) or any(a>=b for a,b in zip(times,times[1:])):
+-            return unavailable('research_duplicate_or_reversed_days')
+-        if days[-20:]!=result['expected_trading_days'] or days[-1]!=s['trading_day']:
+-            return unavailable('research_expected_session_missing')
+-        # A known split inside the window makes close-basis comparability uncertain.
+-        data=raw.get('provider_response',{}).get('chart',{}).get('result',[{}])[0]
+-        splits=data.get('events',{}).get('splits',{})
+-        start=instant(by_day[days[-20:][0]].get('open') or rows[-20]['at']).timestamp()
+-        if raw.get('comparison_incompatible') or any(start<=float(e.get('date',key))<=cutoff.timestamp() for key,e in splits.items()):
+-            return unavailable('research_corporate_action_incomparable')
+-        with localcontext() as ctx:
+-            ctx.prec=340
+-            p=values[-1];low=min(values[-20:]);risk=p-low;target=p+2*risk
+-            if risk<=0:return unavailable('research_zero_risk_distance')
+-            rounded=[v.quantize(Decimal('.000001'),rounding=ROUND_HALF_UP) for v in (p,low,target)]
+-            displayed=[float(v) for v in rounded]
+-            if (not (0<rounded[1]<rounded[0]<rounded[2]) or not all(math.isfinite(v) for v in displayed)
+-                    or not (0<displayed[1]<displayed[0]<displayed[2])):
+-                return unavailable('research_rounding_relation_invalid')
+-        result.update(state='calculated',reason='close_low20_2r',P=float(p),S=float(rounded[1]),R=float(risk),T=float(rounded[2]),
+-            exact={'P':str(p),'S':str(low),'R':str(risk),'T':str(target)},display={'P':str(rounded[0]),'S':str(rounded[1]),'T':str(rounded[2])},
+-            input_trading_day_start=days[-20],input_trading_day_end=days[-1],input_count=20,
+-            input_window_hash=identity(rows[-20:]),calculation='S=min(last20 completed closes); R=P-S; T=P+2R',
+-            limitation='Initial research policy, not validated optimality, valuation, prediction or order price.')
+-        return result
+-    except (ValueError,TypeError,KeyError,IndexError,AttributeError,OverflowError,InvalidOperation):
+-        return unavailable('research_input_malformed')
+-
+-
+-def link(record, plan):
+-    """Copy the persisted scenario into display fields; no consumer recalculation."""
+-    record['research_price_plan']=plan
+-    ref=record.get('price_reference')
+-    if ref is not None:
+-        ref.update(target_price=plan['T'],stop_price=plan['S'],levels_state=plan['state'],
+-                   levels_reason=plan['reason'],levels_policy_version=plan['version'],
+-                   levels_calculated_at=plan.get('generated_at') if plan['state']=='calculated' else None,research_plan_id=plan.get('plan_id'))
+--- a/tests_terminal/browser.mjs
++++ b/tests_terminal/browser.mjs
+@@ -11,10 +11,8 @@
+ const autonomy=process.env.PT_AUTONOMY_FIXTURE?JSON.parse(await fs.readFile(path.join(process.env.PT_AUTONOMY_FIXTURE,'autonomy.json'),'utf8')):null;
+ const news=process.env.PT_NEWS_FIXTURE?JSON.parse(await fs.readFile(path.join(process.env.PT_NEWS_FIXTURE,'news.json'),'utf8')):null;
+ const priceRecovery=process.argv.includes('--price-recovery');
+-const researchPlan=process.argv.includes('--research-plan');
+-if(researchPlan&&!fixture.research_scenarios)throw Error('Generate research plan fixture first');
+ if(priceRecovery&&!fixture.price_recovery)throw Error('Generate price recovery fixture first');
+-const recommendationsOnly=researchPlan||priceRecovery||process.argv.includes('--recommendations-only');
++const recommendationsOnly=priceRecovery||process.argv.includes('--recommendations-only');
+ if(recommendationsOnly&&!fixture.ui_scenarios)throw Error('Generate UI recommendations fixture first');
+ const newsOnly=process.argv.includes('--news-only');
+ if(newsOnly&&!news)throw Error('PT_NEWS_FIXTURE required for news-only checks');
+@@ -153,7 +151,7 @@
+      packet=fixture.price_recovery[state];await navigate();await measure(`${width}-price-${state}`);
+      assert.ok(await page(t=>document.querySelector('#screen').innerText.includes(t),expected));
+      if(['current','past'].includes(state)){
+-      assert.ok(await page(()=>['분석가격','111 KRW / 주','2026-09-08 거래일','목표가','손절가','연구 가격 기준 미확인'].every(t=>document.querySelector('#screen').innerText.includes(t))));
++      assert.ok(await page(()=>['분석가격','111 KRW / 주','2026-09-08 거래일','목표가','손절가','산출 근거 미설정'].every(t=>document.querySelector('#screen').innerText.includes(t))));
+       await page(()=>document.querySelector('.compact-preview').scrollIntoView());await capture(`${width}-price-card-${state}`);
+       await page(()=>document.querySelector('.compact-preview a.back').click());await wait(()=>!!document.querySelector('.evidence-grid'));await measure(`${width}-price-detail-${state}`);
+       assert.ok(await page(()=>document.querySelector('#screen').innerText.includes('현재 시세나 실제 체결가격이 아니야')));
+@@ -165,26 +163,6 @@
+    }
+   }
+  }
+- if(researchPlan){
+-  for(const width of [1440,390]){
+-   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390});
+-   for(const state of ['current','past','unavailable','zero','failed'])await check(`${width}-research-plan-${state}`,async()=>{
+-    packet=fixture.research_scenarios[state];await navigate();await measure(`${width}-research-${state}`);
+-    const expected={current:'175 KRW',past:'175 KRW',unavailable:'완료 종가 20거래일 미만',zero:'조건 충족 0건',failed:'추천 판단 대기'}[state];
+-    assert.ok(await page(t=>document.querySelector('#screen').innerText.includes(t),expected));
+-    if(['current','past'].includes(state)){
+-     assert.ok(await page(()=>['125 KRW','100 KRW','20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오'].every(t=>document.querySelector('#screen').innerText.includes(t))));
+-     if(state==='past')assert.ok(await page(()=>!document.querySelector('.recommendation-summary').innerText.includes('현재 유효 추천 1건')));
+-     await page(()=>document.querySelector('.compact-preview').scrollIntoView());await capture(`${width}-research-card-${state}`);
+-     await page(()=>document.querySelector('.compact-preview a.back').click());await wait(()=>!!document.querySelector('.evidence-grid'));
+-     await page(()=>{for(const d of document.querySelectorAll('details'))d.open=true;});await measure(`${width}-research-detail-${state}`);
+-     assert.ok(await page(()=>document.querySelector('#screen').innerText.includes('이후 결과 비교 기능은 아직 구현되지 않았어')));await capture(`${width}-research-detail-${state}`);
+-     await page(()=>document.querySelector('#screen a.back').click());await wait(()=>!!document.querySelector('.recommendation-summary'));
+-    }else assert.ok(await page(()=>!document.querySelector('#screen').innerText.includes('175 KRW')));
+-    await capture(`${width}-research-${state}`);
+-   });
+-  }
+- }
+  await check('no-runtime-errors',()=>assert.deepEqual(errors,[]));
+ }catch(e){checks.push({name:'browser-environment',status:'blocked',error:e.message});}
+ finally{try{await send('Browser.close',{},null);}catch{}if(child.exitCode===null)child.kill();const report={status:checks.every(c=>c.status==='pass')?'passed':'not_passed',checks,geometry,errors,requests,stderr,synthetic_only:true,production_verified:false,zoom_note:'640 CSS px / deviceScaleFactor 2 approximates 1280px at 200%; operator must additionally inspect native browser zoom.'};await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));process.exitCode=report.status==='passed'?0:1;}
+--- a/tests_terminal/build_research_plan_fixture.py
++++ /dev/null
+@@ -1,30 +0,0 @@
+-"""Actual synthetic acquisition/production/stores/query, no market calls."""
+-import argparse,json
+-from pathlib import Path
+-from terminal import service,acquisition,query
+-from terminal.producer import produce
+-from tests_terminal.test_research_price_plan import input_fixture
+-from tests_terminal.test_autonomy import loader,NOW
+-from tests_terminal.build_price_reference_fixture import build as base_fixture
+-
+-
+-def build(folder):
+-    folder=Path(folder);folder.mkdir(parents=True,exist_ok=False)
+-    packet=base_fixture(folder/'base');p,m,response=input_fixture()
+-    a,r=folder/'a.sqlite3',folder/'r.sqlite3';service.initialize(a,r,p)
+-    def run(run_id,body):
+-        raw=produce(acquisition.collect(a,m,run_id,policy=p,clock=lambda:NOW,calendar_loader=loader,
+-            fetcher=lambda *_:{'status':200,'body':json.dumps(body).encode()}))
+-        service.cycle(a,r,raw,policy=p,as_of=NOW,isolated=True)
+-        return query.overview(r,NOW)
+-    current=run('research-current',response)
+-    rid=current['scopes']['recommendations']['records'][0]['record_id']
+-    detail=query.evidence(r,rid,NOW);past=query.overview(r,'2026-09-15T09:00:00Z')
+-    # Nineteen complete bars still pass unchanged recommendation gates, but no plan.
+-    _,_,short=input_fixture(19);unavailable=run('research-short',short)
+-    packet['research_scenarios']={'current':current,'past':past,'unavailable':unavailable,
+-        'zero':packet['price_recovery']['zero'],'failed':packet['price_recovery']['failed'],'detail':detail}
+-    (folder/'fixture.json').write_text(json.dumps(packet,ensure_ascii=False,indent=2)+'\n')
+-
+-if __name__=='__main__':
+-    p=argparse.ArgumentParser();p.add_argument('folder');build(p.parse_args().folder)
+--- a/tests_terminal/test_price_reference.py
++++ b/tests_terminal/test_price_reference.py
+@@ -37,7 +37,7 @@
+         self.assertEqual(p['analysis_completed_at'],NOW)
+         self.assertNotEqual(p['provider_at'],p['analysis_completed_at'])
+         self.assertIsNone(p['target_price']); self.assertIsNone(p['stop_price'])
+-        self.assertEqual(p['levels_reason'],'research_price_basis_unverified')
++        self.assertEqual(p['levels_reason'],'strategy_price_levels_undefined')
+         saved = analysis_store.candidate(self.a, result['receipts'][0]['candidate_id'])
+         self.assertEqual(saved['records'][0]['price_reference'],p)
+         self.assertEqual(query.evidence(self.r,r['record_id'],NOW)['price_reference'],p)
+--- a/tests_terminal/test_price_reference_ui.mjs
++++ b/tests_terminal/test_price_reference_ui.mjs
+@@ -8,7 +8,7 @@
+ if(!f)throw Error('Generate fresh build_price_reference_fixture first');
+ test('actual acquired published price is visible in overview list and detail with unavailable levels',()=>{
+   for(const html of [overview(f.current),browse(f.current,{scope:'recommendations'}),detail(f.detail)]){
+-    for(const text of ['합성 반도체 기업','SYNTH','분석가격','111 KRW / 주','가격 기준일','2026-09-08 거래일','목표가','손절가','연구 가격 기준 미확인'])assert.ok(html.includes(text),text);
++    for(const text of ['합성 반도체 기업','SYNTH','분석가격','111 KRW / 주','가격 기준일','2026-09-08 거래일','목표가','손절가','산출 근거 미설정'])assert.ok(html.includes(text),text);
+   }
+   const html=detail(f.detail);for(const text of ['분석 완료','2026-09-08T00:00:00+00:00','2026-09-08T06:30:00+00:00','2026-09-09T04:00:00+00:00',f.detail.price_reference.raw_hash,'현재 시세나 실제 체결가격이 아니야'])assert.ok(html.includes(text),text);
+ });
+--- a/tests_terminal/test_research_plan_ui.mjs
++++ /dev/null
+@@ -1,21 +0,0 @@
+-import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
+-import {overview,browse,detail} from '../terminal/assets/views.js';
+-const f=JSON.parse(fs.readFileSync(path.join(process.env.PT_TERMINAL_FIXTURE,'fixture.json'),'utf8')).research_scenarios;
+-if(!f)throw Error('Generate build_research_plan_fixture first');
+-test('actual published P/S/T and research meaning in overview list and detail',()=>{
+- for(const html of [overview(f.current),browse(f.current,{scope:'recommendations'}),detail(f.detail)])
+-  for(const t of ['합성 연구기업','SYNTH','125 KRW / 주','175 KRW','100 KRW','2026-09-09 거래일','20거래일 종가 저점 기준 · 손익비 2:1 연구 시나리오'])assert.ok(html.includes(t),t);
+- const html=detail(f.detail);for(const t of ['수익성이 검증된 값이 아니','이후 결과 비교 기능은 아직 구현되지 않았어','반대 근거','원문과 시점','research-close-low20-2r-v1',f.detail.research_price_plan.input_snapshot_hash])assert.ok(html.includes(t),t);
+-});
+-test('past keeps original levels; insufficient history differs from normal zero and 429',()=>{
+- assert.match(overview(f.past),/175 KRW/);assert.doesNotMatch(overview(f.past),/현재 유효 추천 1건/);
+- assert.match(overview(f.unavailable),/완료 종가 20거래일 미만/);assert.match(overview(f.unavailable),/현재 유효 추천 1건/);
+- assert.doesNotMatch(overview(f.unavailable),/175 KRW/);assert.match(overview(f.zero),/조건 충족 0건/);
+- assert.match(overview(f.failed),/추천 판단 대기/);assert.doesNotMatch(overview(f.failed),/175 KRW/);
+-});
+-test('filter/detail return and bounded overview remain available',()=>{
+- const html=browse(f.current,{scope:'recommendations',search:'SYNTH'});
+- assert.match(html,/from=evidence%3Fscope%3Drecommendations%26search%3DSYNTH/);
+- const back='evidence?scope=recommendations&search=SYNTH';assert.ok(detail(f.detail,back).includes('scope=recommendations&amp;search=SYNTH'));
+- assert.ok((overview(f.current).match(/compact-preview/g)||[]).length<=9);
+-});
+--- a/tests_terminal/test_research_price_plan.py
++++ /dev/null
+@@ -1,169 +0,0 @@
+-import copy
+-import json
+-import sqlite3
+-import unittest
+-from contextlib import closing
+-from datetime import datetime,timedelta,timezone
+-from pathlib import Path
+-from terminal import acquisition,service,query,analysis_store
+-from terminal.analysis import analyze
+-from terminal.domain import identity
+-from terminal.ingestion import normalize
+-from terminal.producer import produce
+-from terminal.research_price_plan import build,VERSION
+-from terminal.session_calendar import evaluation_policy
+-from tests_terminal.test_autonomy import setup_policy,loader,NOW
+-from tests_terminal.support import temporary
+-
+-
+-def input_fixture(count=20,scale=1):
+-    p,m,response=setup_policy()
+-    data=response['chart']['result'][0];end=datetime(2026,9,9,tzinfo=timezone.utc)
+-    values=[100+i for i in range(count-1)]+[125]
+-    data['timestamp']=[int((end-timedelta(days=count-1-i)).timestamp()) for i in range(count)]
+-    data['indicators']['quote'][0]={'close':[v*scale for v in values],'volume':[100000]*count}
+-    data['meta']['longName']='합성 연구기업';data['meta']['tradingPeriods']={}
+-    return p,m,response
+-
+-
+-class ResearchPlan(unittest.TestCase):
+-    def setUp(self):
+-        self.tmp=temporary();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
+-        self.p,self.m,self.response=input_fixture()
+-        self.a,self.r=self.root/'a.db',self.root/'r.db';service.initialize(self.a,self.r,self.p)
+-
+-    def raw(self,run='plan',response=None,at=NOW):
+-        b=acquisition.collect(self.a,self.m,run,policy=self.p,calendar_loader=loader,clock=lambda:at,
+-                              fetcher=lambda *_:{'status':200,'body':json.dumps(response or self.response).encode()})
+-        return produce(b)
+-
+-    def projected(self):
+-        raw=normalize(self.raw());c=analyze(raw,self.p,NOW,calendar_verified=True)
+-        record=c[0]['records'][0]
+-        policy=evaluation_policy(self.p,raw['calendar_evidence'],raw['run_id'],NOW,True)
+-        return record,policy
+-
+-    def test_formula_twenty_and_twenty_one_and_scale(self):
+-        for count,scale,stop in [(20,1,100),(21,1,101),(20,10,1000)]:
+-            with self.subTest(count=count,scale=scale):
+-                _,_,response=input_fixture(count,scale)
+-                raw=normalize(self.raw(f'formula-{count}-{scale}',response))
+-                plan=analyze(raw,self.p,NOW,calendar_verified=True)[0]['records'][0]['research_price_plan']
+-                self.assertEqual(plan['state'],'calculated',plan)
+-                self.assertEqual((plan['P'],plan['S'],plan['T']),(125*scale,stop,125*scale+2*(125*scale-stop)))
+-                self.assertEqual(plan['input_count'],20);self.assertEqual(plan['future_evaluation']['state'],'not_started')
+-                self.assertEqual(plan['version'],VERSION)
+-
+-    def test_actual_store_reread_publication_query_and_schema_unchanged(self):
+-        def schema(path):
+-            with closing(sqlite3.connect(path)) as db:return db.execute("SELECT type,name,sql FROM sqlite_master ORDER BY name").fetchall()
+-        schemas=[schema(self.a),schema(self.r)]
+-        result=service.cycle(self.a,self.r,self.raw(),policy=self.p,as_of=NOW,isolated=True)
+-        r=query.scope(self.r,'recommendations',NOW)['records'][0];plan=r['research_price_plan']
+-        self.assertEqual((r['price_reference']['analysis_price'],r['price_reference']['target_price'],r['price_reference']['stop_price']),(125,175,100))
+-        self.assertEqual(r['price_reference']['research_plan_id'],plan['plan_id'])
+-        self.assertEqual(plan['raw_hash'],r['sources'][0]['raw_hash'])
+-        self.assertIsNotNone(plan['generated_at'])
+-        saved=analysis_store.candidate(self.a,result['receipts'][0]['candidate_id'])['records'][0]
+-        self.assertEqual(saved['research_price_plan'],plan)
+-        self.assertEqual(query.evidence(self.r,r['record_id'],NOW)['research_price_plan'],plan)
+-        self.assertEqual(schemas,[schema(self.a),schema(self.r)])
+-
+-    def test_first_binding_retry_changed_input_and_old_generation_immutable(self):
+-        raw=self.raw();result=service.cycle(self.a,self.r,raw,policy=self.p,as_of=NOW,isolated=True)
+-        cid=result['receipts'][0]['candidate_id'];old=analysis_store.candidate(self.a,cid)
+-        rerun=service.cycle(self.a,self.r,raw,policy=self.p,as_of=NOW,isolated=True)
+-        self.assertTrue(rerun['receipts'][0]['reused']);self.assertEqual(old,analysis_store.candidate(self.a,cid))
+-        # Reconfirmation does not recalculate the first bound plan or its wall-clock timestamp.
+-        later=self.raw('reconfirmed',at='2026-09-09T08:15:00+00:00')
+-        service.cycle(self.a,self.r,later,policy=self.p,as_of='2026-09-09T08:15:00+00:00',isolated=True)
+-        again=query.scope(self.r,'recommendations',NOW)['records'][0]['research_price_plan']
+-        self.assertEqual(old['records'][0]['research_price_plan'],again)
+-        newer=copy.deepcopy(self.response);newer['chart']['result'][0]['indicators']['quote'][0]['close'][-1]=126
+-        later_at='2026-09-09T08:16:00+00:00'
+-        service.cycle(self.a,self.r,self.raw('changed-input',newer,at=later_at),policy=self.p,as_of=later_at,isolated=True)
+-        self.assertEqual(old,analysis_store.candidate(self.a,cid))
+-        self.assertEqual(old['records'][0]['research_price_plan']['P'],125)
+-        self.assertEqual(query.scope(self.r,'recommendations',NOW)['records'][0]['research_price_plan']['P'],126)
+-
+-    def test_bad_windows_no_correction_and_no_selection_change(self):
+-        record,policy=self.projected()
+-        def mutate(kind,r):
+-            s=r['sources'][0];rows=s['raw']['observations']
+-            if kind=='short':rows.pop(0)
+-            elif kind=='duplicate':rows[1]=copy.deepcopy(rows[0])
+-            elif kind=='reverse':rows[0],rows[1]=rows[1],rows[0]
+-            elif kind=='gap':rows[0].update(trading_day='2026-08-20',at='2026-08-20T00:00:00+00:00',session_close_at='2026-08-20T06:30:00+00:00')
+-            elif kind=='future':rows[0]['trading_day']='2026-09-10';rows[0]['at']='2026-09-10T00:00:00+00:00'
+-            elif kind=='bad-price':rows[0]['close']=-1
+-            elif kind=='currency':rows[0]['currency']='USD'
+-            elif kind=='basis':rows[0]['price_basis']='dividend_adjusted'
+-            elif kind=='missing-basis':s['price_basis']=None
+-            elif kind=='zero-risk':
+-                for row in rows:row['close']=125
+-            elif kind=='rounding':
+-                for i,row in enumerate(rows):row['close']=1+i*0.000000001
+-            elif kind=='large-display':
+-                for i,row in enumerate(rows):row['close']=10**20+i
+-            elif kind=='split':s['raw']['provider_response']['chart']['result'][0]['events']={'splits':{'1':{'date':int(datetime(2026,9,8,tzinfo=timezone.utc).timestamp())}}}
+-            s['raw_hash']=identity(s['raw'])
+-        reasons={'short':'research_history_insufficient','duplicate':'research_duplicate_or_reversed_days','reverse':'research_duplicate_or_reversed_days','gap':'research_expected_session_missing','future':'research_session_incomplete_or_future','bad-price':'price_quality_invalid','currency':'research_price_basis_conflict','basis':'research_price_basis_conflict','missing-basis':'research_price_basis_unverified','zero-risk':'research_zero_risk_distance','rounding':'research_rounding_relation_invalid','split':'research_corporate_action_incomparable'}
+-        reasons['large-display']='research_rounding_relation_invalid'
+-        for case,reason in reasons.items():
+-            with self.subTest(case=case):
+-                r=copy.deepcopy(record);mutate(case,r);plan=build(r,policy,NOW)
+-                self.assertEqual(plan['state'],'unavailable',plan);self.assertEqual(plan['reason'],reason)
+-                self.assertIsNone(plan['S']);self.assertIsNone(plan['T'])
+-                self.assertEqual(r['qualification'],record['qualification'])
+-
+-    def test_hash_collection_clock_grace_and_contract_conflicts(self):
+-        record,policy=self.projected()
+-        for case in ['hash','clock','grace','currency','intraday']:
+-            r=copy.deepcopy(record);p=copy.deepcopy(policy);s=r['sources'][0]
+-            if case=='hash':s['raw_hash']='forged'
+-            elif case=='clock':s['collected_at']='2026-09-09T08:20:00Z'
+-            elif case=='grace':r['analysis_completed_at']='2026-09-09T07:00:00Z';s['collected_at']='2026-09-09T07:00:00Z'
+-            elif case=='currency':s['currency']='USD'
+-            else:s['kind']='intraday_price'
+-            with self.subTest(case=case):self.assertEqual(build(r,p,NOW)['state'],'unavailable')
+-
+-    def test_publication_interruption_keeps_first_bound_plan_and_no_partial_query(self):
+-        def fail():raise RuntimeError('synthetic-before-pointer')
+-        with self.assertRaisesRegex(RuntimeError,'synthetic-before-pointer'):
+-            service.cycle(self.a,self.r,self.raw(),policy=self.p,as_of=NOW,isolated=True,fault=fail)
+-        self.assertIsNone(query.scope(self.r,'recommendations',NOW)['current'])
+-        cid=analysis_store.pending(self.a)[0]
+-        plan=analysis_store.candidate(self.a,cid)['records'][0]['research_price_plan']
+-        service.recover(self.a,self.r,isolated=True,as_of=NOW)
+-        self.assertEqual(query.scope(self.r,'recommendations',NOW)['records'][0]['research_price_plan'],plan)
+-
+-    def test_no_selection_order_or_query_module_consumes_research_plan(self):
+-        import ast
+-        root=Path(__file__).resolve().parents[1]/'terminal'
+-        for module in ('producer','qualification','policy','prices','auto_performance','paper_risk','paper_execution','paper_portfolio','paper_simulation','paper_runner','query','web'):
+-            tree=ast.parse((root/(module+'.py')).read_text())
+-            for node in ast.walk(tree):
+-                if isinstance(node,ast.ImportFrom):self.assertNotEqual(node.module,'research_price_plan',module)
+-                if isinstance(node,ast.Constant) and isinstance(node.value,str):
+-                    self.assertNotIn('research_price_plan',node.value,module)
+-
+-    def test_authenticated_readonly_http_returns_same_fixed_plan(self):
+-        from unittest.mock import patch
+-        from fastapi.testclient import TestClient
+-        from terminal.auth import Auth
+-        from terminal.web import create_app
+-        service.cycle(self.a,self.r,self.raw(),policy=self.p,as_of=NOW,isolated=True)
+-        record=query.scope(self.r,'recommendations',NOW)['records'][0]
+-        auth=Auth('synthetic-plan-secret-long-enough',users={'reader':{'active':True,'roles':['viewer']}})
+-        before=[self.a.read_bytes(),self.r.read_bytes()]
+-        with TestClient(create_app(self.r,auth=auth,secure_cookie=False)) as client:
+-            self.assertEqual(client.get('/api/overview').status_code,401)
+-            client.cookies.set('pt_session',auth.token({'username':'reader','roles':['viewer'],'source':'local'}))
+-            with patch('terminal.research_price_plan.build',side_effect=AssertionError('GET calculation')),patch('urllib.request.urlopen',side_effect=AssertionError('GET network')):
+-                overview=client.get('/api/overview');self.assertEqual(overview.status_code,200)
+-                detail=client.get('/api/evidence/'+record['record_id']);self.assertEqual(detail.status_code,200)
+-                self.assertEqual(detail.json()['research_price_plan'],record['research_price_plan'])
+-                self.assertEqual(overview.json()['scopes']['recommendations']['records'][0]['price_reference']['target_price'],175)
+-        self.assertEqual(before,[self.a.read_bytes(),self.r.read_bytes()])
+-
+-if __name__=='__main__':unittest.main()

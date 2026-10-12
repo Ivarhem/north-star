@@ -1,0 +1,271 @@
+{
+  "baseline": "artifacts/baseline",
+  "source_manifest": "SOURCE_BASELINE.json",
+  "cases": [
+    {
+      "id": "daily_bar_date_precision_is_valid_for_daily_use",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "as_of": "2026-09-08",
+        "state": "unknown_time",
+        "age_seconds": null
+      },
+      "typed_contract_available": false,
+      "calendar_argument_available": false,
+      "limitation": "Original freshness accepts only as_of/at, uses Korean local date, and cannot evaluate the supplied calendar or material kind."
+    },
+    {
+      "id": "daily_bar_does_not_become_realtime_quote",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "as_of": "2026-09-08",
+        "state": "stale",
+        "age_seconds": null
+      },
+      "typed_contract_available": false,
+      "calendar_argument_available": false,
+      "limitation": "Original freshness accepts only as_of/at, uses Korean local date, and cannot evaluate the supplied calendar or material kind."
+    },
+    {
+      "id": "weekend_and_synthetic_holiday_follow_explicit_calendar",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "as_of": "2026-09-11",
+        "state": "stale",
+        "age_seconds": null
+      },
+      "typed_contract_available": false,
+      "calendar_argument_available": false,
+      "limitation": "Original freshness accepts only as_of/at, uses Korean local date, and cannot evaluate the supplied calendar or material kind."
+    },
+    {
+      "id": "us_session_is_not_korean_local_date",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "as_of": "2026-09-08",
+        "state": "stale",
+        "age_seconds": null
+      },
+      "typed_contract_available": false,
+      "calendar_argument_available": false,
+      "limitation": "Original freshness accepts only as_of/at, uses Korean local date, and cannot evaluate the supplied calendar or material kind."
+    },
+    {
+      "id": "session_close_handles_dst_and_short_session_metadata",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "as_of": null,
+        "state": "unknown_time",
+        "age_seconds": null
+      },
+      "typed_contract_available": false,
+      "calendar_argument_available": false,
+      "limitation": "Original freshness accepts only as_of/at, uses Korean local date, and cannot evaluate the supplied calendar or material kind."
+    },
+    {
+      "id": "missing_calendar_or_market_stays_unknown",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "as_of": "2026-09-08",
+        "state": "unknown_time",
+        "age_seconds": null
+      },
+      "typed_contract_available": false,
+      "calendar_argument_available": false,
+      "limitation": "Original freshness accepts only as_of/at, uses Korean local date, and cannot evaluate the supplied calendar or material kind."
+    },
+    {
+      "id": "new_collection_does_not_refresh_old_source",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "as_of": "2026-09-04",
+        "state": "stale",
+        "age_seconds": null
+      },
+      "typed_contract_available": false,
+      "calendar_argument_available": false,
+      "limitation": "Original freshness accepts only as_of/at, uses Korean local date, and cannot evaluate the supplied calendar or material kind."
+    },
+    {
+      "id": "intraday_source_time_is_required",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "as_of": "2026-09-08",
+        "state": "unknown_time",
+        "age_seconds": null
+      },
+      "typed_contract_available": false,
+      "calendar_argument_available": false,
+      "limitation": "Original freshness accepts only as_of/at, uses Korean local date, and cannot evaluate the supplied calendar or material kind."
+    },
+    {
+      "id": "future_or_conflicting_source_time_is_not_repaired_silently",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "as_of": "2026-09-09T14:00:00+09:00",
+        "state": "future_time",
+        "age_seconds": -86400
+      },
+      "typed_contract_available": false,
+      "calendar_argument_available": false,
+      "limitation": "Original freshness accepts only as_of/at, uses Korean local date, and cannot evaluate the supplied calendar or material kind."
+    },
+    {
+      "id": "old_article_remains_background_evidence",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "as_of": "2026-08-10T10:00:00Z",
+        "state": "stale",
+        "age_seconds": 2512800
+      },
+      "typed_contract_available": false,
+      "calendar_argument_available": false,
+      "limitation": "Original freshness accepts only as_of/at, uses Korean local date, and cannot evaluate the supplied calendar or material kind."
+    },
+    {
+      "id": "article_correction_preserves_original_version",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "source_revision": 1,
+        "modified_at_preserved": false
+      },
+      "limitation": "Existing revision history exists; provider modification/hash/supersedes fields are not projected."
+    },
+    {
+      "id": "unchanged_input_reuses_analysis",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "first_state": "updated",
+        "repeat_state": "checked_no_change",
+        "repeat_model_calls": 0,
+        "snapshots_after_repeat": 1,
+        "calendar_contract_version_supported": false
+      },
+      "limitation": "Reuse exists. Calendar/contract-aware current validity is absent; next local date uses the old freshness algorithm."
+    },
+    {
+      "id": "unchanged_content_new_session_rechecks_freshness",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "first_state": "updated",
+        "repeat_state": "checked_no_change",
+        "repeat_model_calls": 0,
+        "snapshots_after_repeat": 1,
+        "calendar_contract_version_supported": false
+      },
+      "limitation": "Reuse exists. Calendar/contract-aware current validity is absent; next local date uses the old freshness algorithm."
+    },
+    {
+      "id": "contract_or_calendar_change_invalidates_relevant_cached_decision",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "first_state": "updated",
+        "repeat_state": "checked_no_change",
+        "repeat_model_calls": 0,
+        "snapshots_after_repeat": 1,
+        "calendar_contract_version_supported": false
+      },
+      "limitation": "Reuse exists. Calendar/contract-aware current validity is absent; next local date uses the old freshness algorithm."
+    },
+    {
+      "id": "proven_optional_research_no_longer_delays_core_publication",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "in_pipeline_evidence_commit": false,
+        "historical_stage_present": true,
+        "context_stage_present": true
+      },
+      "limitation": "No core evidence publication boundary inside baseline pipeline. Actual consumers must still block relocation."
+    },
+    {
+      "id": "optional_label_does_not_override_actual_required_dependency",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "in_pipeline_evidence_commit": false,
+        "historical_stage_present": true,
+        "context_stage_present": true
+      },
+      "limitation": "No core evidence publication boundary inside baseline pipeline. Actual consumers must still block relocation."
+    },
+    {
+      "id": "post_publication_research_failure_preserves_published_result",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "in_pipeline_evidence_commit": false,
+        "historical_stage_present": true,
+        "context_stage_present": true
+      },
+      "limitation": "No core evidence publication boundary inside baseline pipeline. Actual consumers must still block relocation."
+    },
+    {
+      "id": "required_gate_failure_preserves_previous_valid_generation",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "failed_recommendation_input_state": "partial",
+        "whole_snapshot_retained": true,
+        "scope_publications_available": false
+      },
+      "limitation": "Whole last-complete fallback exists, but category-specific current zero/new valid scope publication is absent."
+    },
+    {
+      "id": "normal_zero_recommendations_differs_from_failure_empty_array",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "failed_recommendation_input_state": "partial",
+        "whole_snapshot_retained": true,
+        "scope_publications_available": false
+      },
+      "limitation": "Whole last-complete fallback exists, but category-specific current zero/new valid scope publication is absent."
+    },
+    {
+      "id": "partial_scopes_keep_their_actual_generation_and_source_time",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "failed_recommendation_input_state": "partial",
+        "whole_snapshot_retained": true,
+        "scope_publications_available": false
+      },
+      "limitation": "Whole last-complete fallback exists, but category-specific current zero/new valid scope publication is absent."
+    },
+    {
+      "id": "interrupted_publication_is_atomic_and_retry_is_idempotent",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "after_details_fault_state": "failed",
+        "prior_complete_retained": true,
+        "writer_lock_before_loader": true
+      },
+      "limitation": "Original transaction is atomic. Phase 2 scope pointer/older timestamp rejection not implemented."
+    },
+    {
+      "id": "overlapping_attempts_preserve_writer_ownership_and_newer_valid_result",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "after_details_fault_state": "failed",
+        "prior_complete_retained": true,
+        "writer_lock_before_loader": true
+      },
+      "limitation": "Original transaction is atomic. Phase 2 scope pointer/older timestamp rejection not implemented."
+    },
+    {
+      "id": "fixed_input_decisions_auth_and_phase1_state_contracts_are_preserved",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "regression_log": "artifacts/baseline-tests.log",
+        "tests": 111,
+        "failures": 1,
+        "known_failure": "test_trade_gate_never_promotes_committee_support"
+      },
+      "limitation": "Exact supplied preexisting failure retained; no lowering of assertions."
+    },
+    {
+      "id": "resource_measurement_and_natural_run_claims_are_evidence_scoped",
+      "probe": "original public API and inspected source; not a backported phase 2 implementation",
+      "observed": {
+        "measurement": "artifacts/resource-comparison.json",
+        "production_observed": false
+      },
+      "limitation": "Synthetic measurements are distinct from operator production observation."
+    }
+  ]
+}

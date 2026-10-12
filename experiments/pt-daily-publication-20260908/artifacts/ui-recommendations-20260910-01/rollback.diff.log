@@ -1,0 +1,12 @@
+patching file AGENTS.md
+patching file README.md
+patching file 'docs/PRD.md'
+patching file 'terminal/assets/components.js'
+patching file 'terminal/assets/tokens.css'
+patching file 'terminal/assets/views.js'
+patching file 'tests_terminal/browser.mjs'
+patching file 'tests_terminal/test_product.py'
+patching file 'tests_terminal/test_recommendations_app.mjs'
+patching file 'tests_terminal/test_recommendations_ui.mjs'
+patching file 'tests_terminal/test_ui.mjs'
+patching file 'tests_terminal/ui_recommendations_fixture.mjs'

@@ -1,0 +1,30 @@
+test_atom_updated_is_not_publication_and_unknown_feed_is_not_empty_success (tests_terminal.test_acquisition.Acquisition.test_atom_updated_is_not_publication_and_unknown_feed_is_not_empty_success) ... ok
+test_default_feed_adapter_producer_store_query_and_conditional_reuse (tests_terminal.test_acquisition.Acquisition.test_default_feed_adapter_producer_store_query_and_conditional_reuse) ... ok
+test_feed_failure_preserves_last_good_and_is_not_zero (tests_terminal.test_acquisition.Acquisition.test_feed_failure_preserves_last_good_and_is_not_zero) ... ok
+test_corrupt_candidate_rejected_before_pointer (tests_terminal.test_boundaries.Boundaries.test_corrupt_candidate_rejected_before_pointer) ... ok
+test_dependency_direction_and_query_select_boundary (tests_terminal.test_boundaries.Boundaries.test_dependency_direction_and_query_select_boundary) ... ok
+test_future_modified_and_unproven_first_collection (tests_terminal.test_boundaries.Boundaries.test_future_modified_and_unproven_first_collection) ... ok
+test_new_session_rechecks_daily_data_and_no_fabricated_source_time (tests_terminal.test_boundaries.Boundaries.test_new_session_rechecks_daily_data_and_no_fabricated_source_time) ... ok
+test_no_fresh_article_launders_stale_article_or_price (tests_terminal.test_boundaries.Boundaries.test_no_fresh_article_launders_stale_article_or_price) ... ok
+test_normal_recommendation_zero_requires_gates_and_expires (tests_terminal.test_boundaries.Boundaries.test_normal_recommendation_zero_requires_gates_and_expires) ... ok
+test_only_new_registry_and_entrypoint_in_release (tests_terminal.test_boundaries.Boundaries.test_only_new_registry_and_entrypoint_in_release) ... ok
+test_policy_hash_change_requires_version_change_and_republish (tests_terminal.test_boundaries.Boundaries.test_policy_hash_change_requires_version_change_and_republish) ... ok
+test_reuse_keeps_original_analysis_identity_and_times (tests_terminal.test_boundaries.Boundaries.test_reuse_keeps_original_analysis_identity_and_times) ... ok
+test_delayed_old_run_does_not_replace_new (tests_terminal.test_publication.Publication.test_delayed_old_run_does_not_replace_new) ... ok
+test_expiry_and_policy_invalidation_do_not_write (tests_terminal.test_publication.Publication.test_expiry_and_policy_invalidation_do_not_write) ... ok
+test_failure_keeps_last_good_not_zero (tests_terminal.test_publication.Publication.test_failure_keeps_last_good_not_zero) ... ok
+test_idempotence_recheck_no_rows_and_conflicting_run_id (tests_terminal.test_publication.Publication.test_idempotence_recheck_no_rows_and_conflicting_run_id) ... ok
+test_invalid_articles_and_price_only_excluded (tests_terminal.test_publication.Publication.test_invalid_articles_and_price_only_excluded) ... ok
+test_mixed_subset_all_excluded_and_normal_zero (tests_terminal.test_publication.Publication.test_mixed_subset_all_excluded_and_normal_zero) ... ok
+test_no_implicit_database_creation (tests_terminal.test_publication.Publication.test_no_implicit_database_creation) ... ok
+test_query_commit_before_outbox_ack_recovers_without_duplicate (tests_terminal.test_publication.Publication.test_query_commit_before_outbox_ack_recovers_without_duplicate) ... ok
+test_query_while_analysis_write_locked_and_readonly_enforced (tests_terminal.test_publication.Publication.test_query_while_analysis_write_locked_and_readonly_enforced) ... ok
+test_real_default_producer_reread_subset_and_no_price_laundering (tests_terminal.test_publication.Publication.test_real_default_producer_reread_subset_and_no_price_laundering) ... ok
+test_recommendation_gates_and_gainer_price_required (tests_terminal.test_publication.Publication.test_recommendation_gates_and_gainer_price_required) ... ok
+test_synthetic_cannot_publish_as_production (tests_terminal.test_publication.Publication.test_synthetic_cannot_publish_as_production) ... ok
+test_transaction_failure_last_good_and_outbox_recovery (tests_terminal.test_publication.Publication.test_transaction_failure_last_good_and_outbox_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.312s
+
+OK

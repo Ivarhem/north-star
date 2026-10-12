@@ -1,0 +1,1160 @@
+{
+  "overview": {
+    "as_of": "2026-09-09T04:00:00+00:00",
+    "scopes": {
+      "recommendations": {
+        "scope": "recommendations",
+        "state": "published",
+        "current": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "5227bcdf363cec924c0308bf3bc2e1c218f4eb890667de7637fc533004443466",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "recommendations",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-09T06:30:00+00:00"
+        },
+        "last_attempt": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "5227bcdf363cec924c0308bf3bc2e1c218f4eb890667de7637fc533004443466",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "recommendations",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-09T06:30:00+00:00"
+        },
+        "records": [
+          {
+            "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+            "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+            "analysis_run_id": "synthetic-run-1",
+            "analysis_started_at": "2026-09-09T03:55:00+00:00",
+            "counterevidence": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어."
+              }
+            ],
+            "decision": "recommend",
+            "events": [],
+            "facts": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "직전 관측 대비 6.73%, 최근 5회 평균 104.20."
+              }
+            ],
+            "hypotheses": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "추세 지속 여부는 다음 관측에서 다시 확인해야 해."
+              }
+            ],
+            "market": "KR",
+            "policy_version": "synthetic-calendar-test-only",
+            "price_state": "verified",
+            "publication_run_id": "synthetic-run-1",
+            "qualification": "eligible",
+            "reasons": [],
+            "record_id": "recommendation-fa934311c67d75773634639183cb170afc5bef2b3386d5c8a585643ac65767a3",
+            "run_id": "synthetic-run-1",
+            "schema": "pt.terminal.v1",
+            "scope": "recommendations",
+            "sources": [
+              {
+                "collected_at": null,
+                "exchange": "XKRX",
+                "first_collected_at": null,
+                "kind": "daily_bar",
+                "market": "KR",
+                "modified_at": null,
+                "precision": "date",
+                "provider_at": null,
+                "published_at": null,
+                "raw": {
+                  "observations": [
+                    {
+                      "at": "2026-09-01T00:00:00Z",
+                      "close": 100
+                    },
+                    {
+                      "at": "2026-09-02T00:00:00Z",
+                      "close": 101
+                    },
+                    {
+                      "at": "2026-09-03T00:00:00Z",
+                      "close": 102
+                    },
+                    {
+                      "at": "2026-09-04T00:00:00Z",
+                      "close": 103
+                    },
+                    {
+                      "at": "2026-09-05T00:00:00Z",
+                      "close": 104
+                    },
+                    {
+                      "at": "2026-09-06T00:00:00Z",
+                      "close": 111
+                    }
+                  ]
+                },
+                "raw_hash": "4a1a4c5a0fdb70ff5899f81d7ced6dda31db0a4d0b939071e8ccd6a6ff7a366f",
+                "source_id": "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137",
+                "source_ref": "synthetic:price/1",
+                "symbol": "합성기업A 아주 긴 한국어 종목 이름",
+                "timezone": "Asia/Seoul",
+                "trading_day": "2026-09-08",
+                "validity": {
+                  "as_of": "2026-09-09T04:00:00+00:00",
+                  "policy_version": "synthetic-calendar-test-only",
+                  "reason": "within_contract",
+                  "state": "fresh",
+                  "valid_until": "2026-09-09T06:30:00+00:00"
+                }
+              }
+            ],
+            "stage_execution_id": "synthetic-run-1:technical",
+            "symbol": "합성기업A 아주 긴 한국어 종목 이름",
+            "title": "합성기업A 아주 긴 한국어 종목 이름 · 기술 근거",
+            "unverified": [],
+            "valid_until": "2026-09-09T06:30:00+00:00",
+            "current_validity": "current"
+          }
+        ],
+        "expired_count": 0,
+        "as_of": "2026-09-09T04:00:00+00:00"
+      },
+      "issues": {
+        "scope": "issues",
+        "state": "published",
+        "current": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "7c55ad19cbe0470975d6238eaad3a1444c33ca69ca60a0e1866625fe3003a2b8",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "issues",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-10T03:00:00+00:00"
+        },
+        "last_attempt": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "7c55ad19cbe0470975d6238eaad3a1444c33ca69ca60a0e1866625fe3003a2b8",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "issues",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-10T03:00:00+00:00"
+        },
+        "records": [
+          {
+            "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+            "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+            "analysis_run_id": "synthetic-run-1",
+            "analysis_started_at": "2026-09-09T03:55:00+00:00",
+            "counterevidence": [
+              {
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "기사의 주장만으로 실제 가격 반응이나 실적 변화를 확정할 수 없어."
+              }
+            ],
+            "decision": null,
+            "events": [
+              {
+                "relationship": "hypothesis",
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "기사 발표 → 후속 사실 확인 → 가격·실적 변화 관측"
+              }
+            ],
+            "facts": [
+              {
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "기사에 따르면: 합성 기업의 공급 확대 발표"
+              }
+            ],
+            "hypotheses": [
+              {
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "후속 공시·실적·거래 관측으로 영향의 방향과 크기를 확인해야 해."
+              }
+            ],
+            "market": "KR",
+            "policy_version": "synthetic-calendar-test-only",
+            "price_state": "confirmation_needed",
+            "publication_run_id": "synthetic-run-1",
+            "qualification": "explanation_only",
+            "reasons": [],
+            "record_id": "issue-fbd16ad164c5c22d46af328be4d63c99d877a0f45058098f88cb56cc699cad5c",
+            "run_id": "synthetic-run-1",
+            "schema": "pt.terminal.v1",
+            "scope": "issues",
+            "sources": [
+              {
+                "collected_at": "2026-09-09T03:10:00+00:00",
+                "exchange": null,
+                "first_collected_at": null,
+                "kind": "article",
+                "market": "KR",
+                "modified_at": null,
+                "precision": "timestamp",
+                "provider_at": null,
+                "published_at": "2026-09-09T03:00:00+00:00",
+                "raw": "합성 기업의 공급 확대 발표",
+                "raw_hash": "eade9f42304e04cd5e511f290eec3e92c175300341900076aa147cde999e3e37",
+                "source_id": "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e",
+                "source_ref": "https://example.invalid/news/1",
+                "timezone": null,
+                "title": "합성 공급 확대 발표",
+                "trading_day": null,
+                "validity": {
+                  "as_of": "2026-09-09T04:00:00+00:00",
+                  "policy_version": "synthetic-calendar-test-only",
+                  "reason": "within_contract",
+                  "state": "fresh",
+                  "valid_until": "2026-09-10T03:00:00+00:00"
+                }
+              }
+            ],
+            "stage_execution_id": "synthetic-run-1:issues",
+            "symbol": null,
+            "title": "합성 공급 확대 발표",
+            "unverified": [],
+            "valid_until": "2026-09-10T03:00:00+00:00",
+            "current_validity": "current"
+          }
+        ],
+        "expired_count": 0,
+        "as_of": "2026-09-09T04:00:00+00:00"
+      },
+      "gainers": {
+        "scope": "gainers",
+        "state": "published",
+        "current": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "ce73fb1edea4c579e2ac51f50bd99424911b07a762907b32d0eb0fd33c4d07fe",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "gainers",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-09T06:30:00+00:00"
+        },
+        "last_attempt": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "ce73fb1edea4c579e2ac51f50bd99424911b07a762907b32d0eb0fd33c4d07fe",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "gainers",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-09T06:30:00+00:00"
+        },
+        "records": [
+          {
+            "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+            "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+            "analysis_run_id": "synthetic-run-1",
+            "analysis_started_at": "2026-09-09T03:55:00+00:00",
+            "counterevidence": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어."
+              }
+            ],
+            "decision": null,
+            "events": [],
+            "facts": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "직전 관측 대비 6.73%, 최근 5회 평균 104.20."
+              }
+            ],
+            "hypotheses": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "추세 지속 여부는 다음 관측에서 다시 확인해야 해."
+              }
+            ],
+            "market": "KR",
+            "policy_version": "synthetic-calendar-test-only",
+            "price_state": "verified",
+            "publication_run_id": "synthetic-run-1",
+            "qualification": "explanation_only",
+            "reasons": [],
+            "record_id": "gainer-fa934311c67d75773634639183cb170afc5bef2b3386d5c8a585643ac65767a3",
+            "run_id": "synthetic-run-1",
+            "schema": "pt.terminal.v1",
+            "scope": "gainers",
+            "sources": [
+              {
+                "collected_at": null,
+                "exchange": "XKRX",
+                "first_collected_at": null,
+                "kind": "daily_bar",
+                "market": "KR",
+                "modified_at": null,
+                "precision": "date",
+                "provider_at": null,
+                "published_at": null,
+                "raw": {
+                  "observations": [
+                    {
+                      "at": "2026-09-01T00:00:00Z",
+                      "close": 100
+                    },
+                    {
+                      "at": "2026-09-02T00:00:00Z",
+                      "close": 101
+                    },
+                    {
+                      "at": "2026-09-03T00:00:00Z",
+                      "close": 102
+                    },
+                    {
+                      "at": "2026-09-04T00:00:00Z",
+                      "close": 103
+                    },
+                    {
+                      "at": "2026-09-05T00:00:00Z",
+                      "close": 104
+                    },
+                    {
+                      "at": "2026-09-06T00:00:00Z",
+                      "close": 111
+                    }
+                  ]
+                },
+                "raw_hash": "4a1a4c5a0fdb70ff5899f81d7ced6dda31db0a4d0b939071e8ccd6a6ff7a366f",
+                "source_id": "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137",
+                "source_ref": "synthetic:price/1",
+                "symbol": "합성기업A 아주 긴 한국어 종목 이름",
+                "timezone": "Asia/Seoul",
+                "trading_day": "2026-09-08",
+                "validity": {
+                  "as_of": "2026-09-09T04:00:00+00:00",
+                  "policy_version": "synthetic-calendar-test-only",
+                  "reason": "within_contract",
+                  "state": "fresh",
+                  "valid_until": "2026-09-09T06:30:00+00:00"
+                }
+              }
+            ],
+            "stage_execution_id": "synthetic-run-1:gainers",
+            "symbol": "합성기업A 아주 긴 한국어 종목 이름",
+            "title": "합성기업A 아주 긴 한국어 종목 이름 · 기술 근거",
+            "unverified": [],
+            "valid_until": "2026-09-09T06:30:00+00:00",
+            "current_validity": "current"
+          }
+        ],
+        "expired_count": 0,
+        "as_of": "2026-09-09T04:00:00+00:00"
+      }
+    }
+  },
+  "default": {
+    "as_of": "2026-09-09T04:00:00+00:00",
+    "scopes": {
+      "recommendations": {
+        "scope": "recommendations",
+        "state": "unavailable",
+        "current": null,
+        "last_attempt": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "1f5c2473f12f43d9acf7c8c06a237a6ddd7e9c36866f0ab0df87f9aa797a8b99",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "6efbc7346b847360b82345fc4562eaf94fabc3850da20b5bda1b4a992278ffd3",
+          "eligible_count": 0,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 1,
+          "excluded_reasons": [
+            "calendar_missing",
+            "gate_committee_blocked",
+            "gate_critic_blocked",
+            "gate_integrity_blocked",
+            "gate_lifecycle_blocked",
+            "gate_regime_blocked",
+            "gate_risk_blocked",
+            "gate_writer_blocked"
+          ],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "excluded",
+          "policy_hash": "4501d1483c109eb62d6543116d6297b0436e3f7a1818ed89dc257b4d94b610dd",
+          "policy_version": "terminal-editorial-v1",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "recommendations",
+          "sequence": 1,
+          "state": "excluded",
+          "synthetic": true,
+          "valid_until": null
+        },
+        "records": [],
+        "expired_count": 0,
+        "as_of": "2026-09-09T04:00:00+00:00"
+      },
+      "issues": {
+        "scope": "issues",
+        "state": "published",
+        "current": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "1f5c2473f12f43d9acf7c8c06a237a6ddd7e9c36866f0ab0df87f9aa797a8b99",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "51cede64c0da5aa3ef9bbb3edb388d59498dbf16bb5383b1f922638efb63e8ca",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "4501d1483c109eb62d6543116d6297b0436e3f7a1818ed89dc257b4d94b610dd",
+          "policy_version": "terminal-editorial-v1",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "issues",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-10T03:00:00+00:00"
+        },
+        "last_attempt": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "1f5c2473f12f43d9acf7c8c06a237a6ddd7e9c36866f0ab0df87f9aa797a8b99",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "51cede64c0da5aa3ef9bbb3edb388d59498dbf16bb5383b1f922638efb63e8ca",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "4501d1483c109eb62d6543116d6297b0436e3f7a1818ed89dc257b4d94b610dd",
+          "policy_version": "terminal-editorial-v1",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "issues",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-10T03:00:00+00:00"
+        },
+        "records": [
+          {
+            "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+            "analysis_id": "1f5c2473f12f43d9acf7c8c06a237a6ddd7e9c36866f0ab0df87f9aa797a8b99",
+            "analysis_run_id": "synthetic-run-1",
+            "analysis_started_at": "2026-09-09T03:55:00+00:00",
+            "counterevidence": [
+              {
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "기사의 주장만으로 실제 가격 반응이나 실적 변화를 확정할 수 없어."
+              }
+            ],
+            "decision": null,
+            "events": [
+              {
+                "relationship": "hypothesis",
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "기사 발표 → 후속 사실 확인 → 가격·실적 변화 관측"
+              }
+            ],
+            "facts": [
+              {
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "기사에 따르면: 합성 기업의 공급 확대 발표"
+              }
+            ],
+            "hypotheses": [
+              {
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "후속 공시·실적·거래 관측으로 영향의 방향과 크기를 확인해야 해."
+              }
+            ],
+            "market": "KR",
+            "policy_version": "terminal-editorial-v1",
+            "price_state": "confirmation_needed",
+            "publication_run_id": "synthetic-run-1",
+            "qualification": "explanation_only",
+            "reasons": [],
+            "record_id": "issue-fbd16ad164c5c22d46af328be4d63c99d877a0f45058098f88cb56cc699cad5c",
+            "run_id": "synthetic-run-1",
+            "schema": "pt.terminal.v1",
+            "scope": "issues",
+            "sources": [
+              {
+                "collected_at": "2026-09-09T03:10:00+00:00",
+                "exchange": null,
+                "first_collected_at": null,
+                "kind": "article",
+                "market": "KR",
+                "modified_at": null,
+                "precision": "timestamp",
+                "provider_at": null,
+                "published_at": "2026-09-09T03:00:00+00:00",
+                "raw": "합성 기업의 공급 확대 발표",
+                "raw_hash": "eade9f42304e04cd5e511f290eec3e92c175300341900076aa147cde999e3e37",
+                "source_id": "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e",
+                "source_ref": "https://example.invalid/news/1",
+                "timezone": null,
+                "title": "합성 공급 확대 발표",
+                "trading_day": null,
+                "validity": {
+                  "as_of": "2026-09-09T04:00:00+00:00",
+                  "policy_version": "terminal-editorial-v1",
+                  "reason": "within_contract",
+                  "state": "fresh",
+                  "valid_until": "2026-09-10T03:00:00+00:00"
+                }
+              }
+            ],
+            "stage_execution_id": "synthetic-run-1:issues",
+            "symbol": null,
+            "title": "합성 공급 확대 발표",
+            "unverified": [],
+            "valid_until": "2026-09-10T03:00:00+00:00",
+            "current_validity": "current"
+          }
+        ],
+        "expired_count": 0,
+        "as_of": "2026-09-09T04:00:00+00:00"
+      },
+      "gainers": {
+        "scope": "gainers",
+        "state": "unavailable",
+        "current": null,
+        "last_attempt": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "1f5c2473f12f43d9acf7c8c06a237a6ddd7e9c36866f0ab0df87f9aa797a8b99",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "17b3f8587b52014586a45d2e829e11e3af6305aea3999e87b691de76124d36c2",
+          "eligible_count": 0,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 1,
+          "excluded_reasons": [
+            "calendar_missing"
+          ],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "excluded",
+          "policy_hash": "4501d1483c109eb62d6543116d6297b0436e3f7a1818ed89dc257b4d94b610dd",
+          "policy_version": "terminal-editorial-v1",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "gainers",
+          "sequence": 1,
+          "state": "excluded",
+          "synthetic": true,
+          "valid_until": null
+        },
+        "records": [],
+        "expired_count": 0,
+        "as_of": "2026-09-09T04:00:00+00:00"
+      }
+    }
+  },
+  "expired": {
+    "as_of": "2026-09-11T00:00:00Z",
+    "scopes": {
+      "recommendations": {
+        "scope": "recommendations",
+        "state": "expired",
+        "current": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "5227bcdf363cec924c0308bf3bc2e1c218f4eb890667de7637fc533004443466",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "recommendations",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-09T06:30:00+00:00"
+        },
+        "last_attempt": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "5227bcdf363cec924c0308bf3bc2e1c218f4eb890667de7637fc533004443466",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "recommendations",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-09T06:30:00+00:00"
+        },
+        "records": [
+          {
+            "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+            "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+            "analysis_run_id": "synthetic-run-1",
+            "analysis_started_at": "2026-09-09T03:55:00+00:00",
+            "counterevidence": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어."
+              }
+            ],
+            "decision": "recommend",
+            "events": [],
+            "facts": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "직전 관측 대비 6.73%, 최근 5회 평균 104.20."
+              }
+            ],
+            "hypotheses": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "추세 지속 여부는 다음 관측에서 다시 확인해야 해."
+              }
+            ],
+            "market": "KR",
+            "policy_version": "synthetic-calendar-test-only",
+            "price_state": "verified",
+            "publication_run_id": "synthetic-run-1",
+            "qualification": "eligible",
+            "reasons": [],
+            "record_id": "recommendation-fa934311c67d75773634639183cb170afc5bef2b3386d5c8a585643ac65767a3",
+            "run_id": "synthetic-run-1",
+            "schema": "pt.terminal.v1",
+            "scope": "recommendations",
+            "sources": [
+              {
+                "collected_at": null,
+                "exchange": "XKRX",
+                "first_collected_at": null,
+                "kind": "daily_bar",
+                "market": "KR",
+                "modified_at": null,
+                "precision": "date",
+                "provider_at": null,
+                "published_at": null,
+                "raw": {
+                  "observations": [
+                    {
+                      "at": "2026-09-01T00:00:00Z",
+                      "close": 100
+                    },
+                    {
+                      "at": "2026-09-02T00:00:00Z",
+                      "close": 101
+                    },
+                    {
+                      "at": "2026-09-03T00:00:00Z",
+                      "close": 102
+                    },
+                    {
+                      "at": "2026-09-04T00:00:00Z",
+                      "close": 103
+                    },
+                    {
+                      "at": "2026-09-05T00:00:00Z",
+                      "close": 104
+                    },
+                    {
+                      "at": "2026-09-06T00:00:00Z",
+                      "close": 111
+                    }
+                  ]
+                },
+                "raw_hash": "4a1a4c5a0fdb70ff5899f81d7ced6dda31db0a4d0b939071e8ccd6a6ff7a366f",
+                "source_id": "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137",
+                "source_ref": "synthetic:price/1",
+                "symbol": "합성기업A 아주 긴 한국어 종목 이름",
+                "timezone": "Asia/Seoul",
+                "trading_day": "2026-09-08",
+                "validity": {
+                  "as_of": "2026-09-09T04:00:00+00:00",
+                  "policy_version": "synthetic-calendar-test-only",
+                  "reason": "within_contract",
+                  "state": "fresh",
+                  "valid_until": "2026-09-09T06:30:00+00:00"
+                }
+              }
+            ],
+            "stage_execution_id": "synthetic-run-1:technical",
+            "symbol": "합성기업A 아주 긴 한국어 종목 이름",
+            "title": "합성기업A 아주 긴 한국어 종목 이름 · 기술 근거",
+            "unverified": [],
+            "valid_until": "2026-09-09T06:30:00+00:00",
+            "current_validity": "expired"
+          }
+        ],
+        "expired_count": 1,
+        "as_of": "2026-09-11T00:00:00Z"
+      },
+      "issues": {
+        "scope": "issues",
+        "state": "expired",
+        "current": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "7c55ad19cbe0470975d6238eaad3a1444c33ca69ca60a0e1866625fe3003a2b8",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "issues",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-10T03:00:00+00:00"
+        },
+        "last_attempt": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "7c55ad19cbe0470975d6238eaad3a1444c33ca69ca60a0e1866625fe3003a2b8",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "issues",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-10T03:00:00+00:00"
+        },
+        "records": [
+          {
+            "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+            "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+            "analysis_run_id": "synthetic-run-1",
+            "analysis_started_at": "2026-09-09T03:55:00+00:00",
+            "counterevidence": [
+              {
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "기사의 주장만으로 실제 가격 반응이나 실적 변화를 확정할 수 없어."
+              }
+            ],
+            "decision": null,
+            "events": [
+              {
+                "relationship": "hypothesis",
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "기사 발표 → 후속 사실 확인 → 가격·실적 변화 관측"
+              }
+            ],
+            "facts": [
+              {
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "기사에 따르면: 합성 기업의 공급 확대 발표"
+              }
+            ],
+            "hypotheses": [
+              {
+                "source_ids": [
+                  "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e"
+                ],
+                "text": "후속 공시·실적·거래 관측으로 영향의 방향과 크기를 확인해야 해."
+              }
+            ],
+            "market": "KR",
+            "policy_version": "synthetic-calendar-test-only",
+            "price_state": "confirmation_needed",
+            "publication_run_id": "synthetic-run-1",
+            "qualification": "explanation_only",
+            "reasons": [],
+            "record_id": "issue-fbd16ad164c5c22d46af328be4d63c99d877a0f45058098f88cb56cc699cad5c",
+            "run_id": "synthetic-run-1",
+            "schema": "pt.terminal.v1",
+            "scope": "issues",
+            "sources": [
+              {
+                "collected_at": "2026-09-09T03:10:00+00:00",
+                "exchange": null,
+                "first_collected_at": null,
+                "kind": "article",
+                "market": "KR",
+                "modified_at": null,
+                "precision": "timestamp",
+                "provider_at": null,
+                "published_at": "2026-09-09T03:00:00+00:00",
+                "raw": "합성 기업의 공급 확대 발표",
+                "raw_hash": "eade9f42304e04cd5e511f290eec3e92c175300341900076aa147cde999e3e37",
+                "source_id": "924d82c45469cbab513324589d3a8fddbd006483abd1e8aefefa0c6e01b03c9e",
+                "source_ref": "https://example.invalid/news/1",
+                "timezone": null,
+                "title": "합성 공급 확대 발표",
+                "trading_day": null,
+                "validity": {
+                  "as_of": "2026-09-09T04:00:00+00:00",
+                  "policy_version": "synthetic-calendar-test-only",
+                  "reason": "within_contract",
+                  "state": "fresh",
+                  "valid_until": "2026-09-10T03:00:00+00:00"
+                }
+              }
+            ],
+            "stage_execution_id": "synthetic-run-1:issues",
+            "symbol": null,
+            "title": "합성 공급 확대 발표",
+            "unverified": [],
+            "valid_until": "2026-09-10T03:00:00+00:00",
+            "current_validity": "expired"
+          }
+        ],
+        "expired_count": 1,
+        "as_of": "2026-09-11T00:00:00Z"
+      },
+      "gainers": {
+        "scope": "gainers",
+        "state": "expired",
+        "current": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "ce73fb1edea4c579e2ac51f50bd99424911b07a762907b32d0eb0fd33c4d07fe",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "gainers",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-09T06:30:00+00:00"
+        },
+        "last_attempt": {
+          "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+          "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+          "analysis_started_at": "2026-09-09T03:55:00+00:00",
+          "candidate_id": "ce73fb1edea4c579e2ac51f50bd99424911b07a762907b32d0eb0fd33c4d07fe",
+          "eligible_count": 1,
+          "evaluated_at": "2026-09-09T04:00:00+00:00",
+          "excluded_count": 0,
+          "excluded_reasons": [],
+          "input_hash": "cb96edd4ee919d36bb20e565a13afe3fa5d9d4faaf961b6411942c7739959d07",
+          "input_state": "complete",
+          "outcome": "published",
+          "policy_hash": "b59fae8ce4e790021c5560027124ecdd1021210017a874b8a89ab03f350a3f22",
+          "policy_version": "synthetic-calendar-test-only",
+          "published_at": "2026-09-09T04:00:00+00:00",
+          "run_id": "synthetic-run-1",
+          "schema": "pt.terminal.v1",
+          "scope": "gainers",
+          "sequence": 1,
+          "state": "published",
+          "synthetic": true,
+          "valid_until": "2026-09-09T06:30:00+00:00"
+        },
+        "records": [
+          {
+            "analysis_completed_at": "2026-09-09T03:59:00+00:00",
+            "analysis_id": "57cf3084508125be14b36d3d6c2f2b1ecddba8df8a306bb57b9f1feea1302c72",
+            "analysis_run_id": "synthetic-run-1",
+            "analysis_started_at": "2026-09-09T03:55:00+00:00",
+            "counterevidence": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "가격 추세는 수요·가치의 증명이 아니며 거래 비용과 급반전 위험이 남아 있어."
+              }
+            ],
+            "decision": null,
+            "events": [],
+            "facts": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "직전 관측 대비 6.73%, 최근 5회 평균 104.20."
+              }
+            ],
+            "hypotheses": [
+              {
+                "source_ids": [
+                  "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137"
+                ],
+                "text": "추세 지속 여부는 다음 관측에서 다시 확인해야 해."
+              }
+            ],
+            "market": "KR",
+            "policy_version": "synthetic-calendar-test-only",
+            "price_state": "verified",
+            "publication_run_id": "synthetic-run-1",
+            "qualification": "explanation_only",
+            "reasons": [],
+            "record_id": "gainer-fa934311c67d75773634639183cb170afc5bef2b3386d5c8a585643ac65767a3",
+            "run_id": "synthetic-run-1",
+            "schema": "pt.terminal.v1",
+            "scope": "gainers",
+            "sources": [
+              {
+                "collected_at": null,
+                "exchange": "XKRX",
+                "first_collected_at": null,
+                "kind": "daily_bar",
+                "market": "KR",
+                "modified_at": null,
+                "precision": "date",
+                "provider_at": null,
+                "published_at": null,
+                "raw": {
+                  "observations": [
+                    {
+                      "at": "2026-09-01T00:00:00Z",
+                      "close": 100
+                    },
+                    {
+                      "at": "2026-09-02T00:00:00Z",
+                      "close": 101
+                    },
+                    {
+                      "at": "2026-09-03T00:00:00Z",
+                      "close": 102
+                    },
+                    {
+                      "at": "2026-09-04T00:00:00Z",
+                      "close": 103
+                    },
+                    {
+                      "at": "2026-09-05T00:00:00Z",
+                      "close": 104
+                    },
+                    {
+                      "at": "2026-09-06T00:00:00Z",
+                      "close": 111
+                    }
+                  ]
+                },
+                "raw_hash": "4a1a4c5a0fdb70ff5899f81d7ced6dda31db0a4d0b939071e8ccd6a6ff7a366f",
+                "source_id": "c9d6c01b9f4435c582af0454089422abf7bf6de6cf96afe335913899d1e0e137",
+                "source_ref": "synthetic:price/1",
+                "symbol": "합성기업A 아주 긴 한국어 종목 이름",
+                "timezone": "Asia/Seoul",
+                "trading_day": "2026-09-08",
+                "validity": {
+                  "as_of": "2026-09-09T04:00:00+00:00",
+                  "policy_version": "synthetic-calendar-test-only",
+                  "reason": "within_contract",
+                  "state": "fresh",
+                  "valid_until": "2026-09-09T06:30:00+00:00"
+                }
+              }
+            ],
+            "stage_execution_id": "synthetic-run-1:gainers",
+            "symbol": "합성기업A 아주 긴 한국어 종목 이름",
+            "title": "합성기업A 아주 긴 한국어 종목 이름 · 기술 근거",
+            "unverified": [],
+            "valid_until": "2026-09-09T06:30:00+00:00",
+            "current_validity": "expired"
+          }
+        ],
+        "expired_count": 1,
+        "as_of": "2026-09-11T00:00:00Z"
+      }
+    }
+  },
+  "performance": {
+    "items": [
+      {
+        "id": "097ee180d460db7556aaf13546c2d15e5c9cc2e766d519b5032a742ab3324598",
+        "label": "모의 판단 이후 관측",
+        "limitation": "가정한 진입 가격과 왕복 비용으로 계산했어. 미체결·시장 충격·생존 편향을 모두 반영한 실제 수익률은 아니야.",
+        "rows": [
+          {
+            "decided_at": "2026-09-09T04:00:00+00:00",
+            "decision_id": "synthetic-decision",
+            "net_return_pct": 9.80000000000001,
+            "observed_at": "2026-09-10T00:00:00Z",
+            "reason": "후속 관측 완료",
+            "record_id": "recommendation-fa934311c67d75773634639183cb170afc5bef2b3386d5c8a585643ac65767a3",
+            "source_ref": "synthetic:next-observation",
+            "symbol": "합성기업A"
+          }
+        ],
+        "summary": "판단 1건 · 관측 완료 1건"
+      }
+    ]
+  },
+  "operations": {
+    "items": [
+      {
+        "completed_at": null,
+        "label": "연구 실행 정책",
+        "process_returncode": null,
+        "semantic_status": "unknown",
+        "started_at": null,
+        "state": "paused",
+        "summary": "유지보수로 신규 연구 실행을 중지했어."
+      }
+    ]
+  }
+}

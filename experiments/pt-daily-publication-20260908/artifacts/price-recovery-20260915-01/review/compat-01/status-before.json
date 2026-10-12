@@ -1,0 +1,12 @@
+{
+  "phase": "implementation_complete",
+  "summary": "CR012 명시 KIS 국내/미국 일봉·시세전용 transport·원본/날짜/독립자격/게시 연결 구현. 관련 Python46·fresh renderer53 및 source-only patch/rollback 통과. 기업행위 미확인은 목표/손절 미산정. 실제 KIS접근·rsym/응답 확인·Chrome·배포·최신추천/투자성과는 operator 미완료; Yahoo429·주문/계좌/권한/예산/운영 보호 유지.",
+  "artifact_refs": [
+    "PRICE_RECOVERY_REPORT.md",
+    "PRICE_RECOVERY_PROGRESS.json",
+    "artifacts/price-recovery-20260915-01/CHANGED_FILES.json",
+    "artifacts/price-recovery-20260915-01/validation-results.json",
+    "artifacts/price-recovery-20260915-01/final-candidate/source-manifest.json",
+    "artifacts/price-recovery-20260915-01/OPERATOR.md"
+  ]
+}

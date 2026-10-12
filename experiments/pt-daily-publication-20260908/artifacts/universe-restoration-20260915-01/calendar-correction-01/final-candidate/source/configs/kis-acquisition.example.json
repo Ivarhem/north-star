@@ -1,0 +1,115 @@
+{
+  "schema": "pt.acquisition.v1",
+  "feeds": [],
+  "price_limit": 12,
+  "price_sources": [
+    {
+      "symbol": "NVDA",
+      "provider_symbol": "NVDA",
+      "market": "US",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "adapter": "kis_daily"
+    },
+    {
+      "symbol": "AMD",
+      "provider_symbol": "AMD",
+      "market": "US",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "adapter": "kis_daily"
+    },
+    {
+      "symbol": "AVGO",
+      "provider_symbol": "AVGO",
+      "market": "US",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "adapter": "kis_daily"
+    },
+    {
+      "symbol": "MSFT",
+      "provider_symbol": "MSFT",
+      "market": "US",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "adapter": "kis_daily"
+    },
+    {
+      "symbol": "AAPL",
+      "provider_symbol": "AAPL",
+      "market": "US",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "adapter": "kis_daily"
+    },
+    {
+      "symbol": "GOOGL",
+      "provider_symbol": "GOOGL",
+      "market": "US",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "adapter": "kis_daily"
+    },
+    {
+      "symbol": "META",
+      "provider_symbol": "META",
+      "market": "US",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "adapter": "kis_daily"
+    },
+    {
+      "symbol": "TSLA",
+      "provider_symbol": "TSLA",
+      "market": "US",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "adapter": "kis_daily"
+    },
+    {
+      "symbol": "005930.KS",
+      "provider_symbol": "005930",
+      "market": "KR",
+      "exchange": "XKRX",
+      "timezone": "Asia/Seoul",
+      "currency": "KRW",
+      "adapter": "kis_daily"
+    },
+    {
+      "symbol": "000660.KS",
+      "provider_symbol": "000660",
+      "market": "KR",
+      "exchange": "XKRX",
+      "timezone": "Asia/Seoul",
+      "currency": "KRW",
+      "adapter": "kis_daily"
+    },
+    {
+      "symbol": "035420.KS",
+      "provider_symbol": "035420",
+      "market": "KR",
+      "exchange": "XKRX",
+      "timezone": "Asia/Seoul",
+      "currency": "KRW",
+      "adapter": "kis_daily"
+    },
+    {
+      "symbol": "005380.KS",
+      "provider_symbol": "005380",
+      "market": "KR",
+      "exchange": "XKRX",
+      "timezone": "Asia/Seoul",
+      "currency": "KRW",
+      "adapter": "kis_daily"
+    }
+  ]
+}

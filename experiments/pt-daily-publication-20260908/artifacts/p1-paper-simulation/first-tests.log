@@ -1,0 +1,26 @@
+test_S1_actual_publication_risk_intent_partial_fill_and_cancel (tests_terminal.test_paper_simulation.PaperSimulation.test_S1_actual_publication_risk_intent_partial_fill_and_cancel) ... ok
+test_S2_live_missing_policy_and_declared_identity_rejected (tests_terminal.test_paper_simulation.PaperSimulation.test_S2_live_missing_policy_and_declared_identity_rejected) ... ok
+test_S2_normal_hold_missing_price_and_zero_cash_are_distinct (tests_terminal.test_paper_simulation.PaperSimulation.test_S2_normal_hold_missing_price_and_zero_cash_are_distinct) ... ok
+test_S3_prior_bar_no_future_fill_or_client_verified_override (tests_terminal.test_paper_simulation.PaperSimulation.test_S3_prior_bar_no_future_fill_or_client_verified_override) ... ok
+test_S3_source_forgery_and_future_collection_rejected (tests_terminal.test_paper_simulation.PaperSimulation.test_S3_source_forgery_and_future_collection_rejected) ... ERROR
+test_S4_gap_resizes_within_original_reservation (tests_terminal.test_paper_simulation.PaperSimulation.test_S4_gap_resizes_within_original_reservation) ... ok
+test_S4_reservations_stop_and_oversell (tests_terminal.test_paper_simulation.PaperSimulation.test_S4_reservations_stop_and_oversell) ... ok
+test_S5_all_commit_interruptions_retry_without_duplicates (tests_terminal.test_paper_simulation.PaperSimulation.test_S5_all_commit_interruptions_retry_without_duplicates) ... ok
+test_S6_deposit_not_profit_and_old_projection_cannot_replace_new (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_deposit_not_profit_and_old_projection_cannot_replace_new) ... ok
+test_S6_independent_accounting_2000_998_1437_85 (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_independent_accounting_2000_998_1437_85) ... ok
+test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown) ... ok
+test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched) ... ok
+
+======================================================================
+ERROR: test_S3_source_forgery_and_future_collection_rejected (tests_terminal.test_paper_simulation.PaperSimulation.test_S3_source_forgery_and_future_collection_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_simulation.py", line 56, in test_S3_source_forgery_and_future_collection_rejected
+    c=json.loads(db.execute('SELECT payload FROM candidates WHERE id=?',(cid,)).fetchone()[0]);c['records'][0]['title']='tamper' if c['records'] else None
+                                                                                               ~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.143s
+
+FAILED (errors=1)

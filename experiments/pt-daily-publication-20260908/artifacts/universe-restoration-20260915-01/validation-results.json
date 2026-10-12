@@ -1,0 +1,164 @@
+{
+  "updated_at": "2026-09-15T08:39:16.177695+00:00",
+  "schema": "pt.cr013.validation.v1",
+  "status": "passed_local",
+  "synthetic_only_quotes": true,
+  "environment": {
+    "host": "ivarhemui-MacBookPro.local",
+    "account": "ivarhem",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "node": "v24.15.0",
+    "ubuntu_python312": "not_run_by_native"
+  },
+  "python": {
+    "unique_passed": 47,
+    "failed_final": 0,
+    "groups": {
+      "universe": 17,
+      "kis_compat_prices_transport": 26,
+      "acquisition": 3,
+      "boundaries": 1
+    },
+    "runs": [
+      {
+        "log": "python-related.log",
+        "passed": 45
+      },
+      {
+        "log": "python-migration-limits.log",
+        "passed": 5,
+        "overlap": 4
+      },
+      {
+        "log": "python-master-transport.log",
+        "passed": 1
+      }
+    ]
+  },
+  "node": {
+    "passed": 26,
+    "failed": 0,
+    "new_universe": 5,
+    "existing_renderer_app": 21,
+    "log": "node-related.log",
+    "fresh_fixture": "ui-fresh/fixture.json",
+    "fresh_existing_fixture": "regression-ui/fixture.json"
+  },
+  "official_files": {
+    "network_by_native": false,
+    "rows": 17179,
+    "supported_KR": 2402,
+    "supported_US": 6229,
+    "counts": "official-counts.json",
+    "receipt": "evidence/official/download-receipt.json"
+  },
+  "integration": {
+    "KR": 6,
+    "US": 11,
+    "quotes": 17,
+    "recommendations": 17,
+    "actual_product_producer_store_query": true,
+    "auth_readonly_no_writes": true,
+    "atomic_pre_pointer_failure_retry": true,
+    "same_run_coverage": true,
+    "price_and_counterevidence_retained": true
+  },
+  "recovery": {
+    "first_claim_interruption_unknown_no_resend": true,
+    "saved_quote_resume": true,
+    "same_run_finished_retry_requests": 0,
+    "cache_preserves_original_times": true,
+    "new_session_rechecks": true,
+    "rotation_all17_with_2plus2_budget_cycles": 10,
+    "rate_stop_cross_cycle": true,
+    "normal_zero_vs_failed_last_good": true,
+    "metadata_additive6_and_set_policy": true
+  },
+  "resource_fixture": {
+    "current": {
+      "quote_gets": 17,
+      "analysis_bytes": 5836800,
+      "read_bytes": 1392640,
+      "recommendation_records": 17
+    },
+    "zero": {
+      "quote_gets": 17,
+      "analysis_bytes": 5795840,
+      "read_bytes": 577536,
+      "recommendation_records": 0
+    },
+    "partial": {
+      "quote_gets": 4,
+      "analysis_bytes": 1998848,
+      "read_bytes": 765952,
+      "recommendation_records": 4
+    },
+    "elapsed_seconds": 8.744457166874781,
+    "external_calls": 0
+  },
+  "resource_limits": {
+    "quote_request_limit": 400,
+    "minimum_interval_seconds": 1,
+    "market_seconds_limit": 600,
+    "supervisor_seconds_unchanged": 1800,
+    "actual_400_request_cycle_seconds": null,
+    "peak_rss_bytes": null,
+    "unmeasured_reason": "Only injected transport and synthetic small fixture measured; full universe operating latency, resident cache memory and sustained storage growth require operator limited cycle."
+  },
+  "browser": {
+    "syntax": "passed",
+    "executed": false,
+    "planned_cases": 16,
+    "reason": "Known Native sandbox Chrome failure; no retry/install/bypass. Operator actual1440/390/native200percent pending."
+  },
+  "handoff": {
+    "passed": true,
+    "checks": [
+      "working_and_frozen_sources_match",
+      "archive_exact_manifest_source_only",
+      "patch.diff_exact_hashes_verified",
+      "rollback.diff_exact_hashes_verified"
+    ],
+    "production_applied": false
+  },
+  "protected_contracts": "protected-contracts.json",
+  "initial_failures_preserved": [
+    {
+      "log": "python-first.log",
+      "passed": 13,
+      "failed": 2,
+      "resolution": "Corrected seven-cycle fairness expectation to ten while retaining all17 target; corrected unauthorized-symbol negative control to a symbol outside static12."
+    },
+    {
+      "log": "node-first.log",
+      "passed": 3,
+      "failed": 2,
+      "resolution": "KIS unknown corporate actions do not display a numeric20-session plan in compact card; keep basis-day/detail metric assertions. Match actual full-card selector without nonexistent trailing space."
+    }
+  ],
+  "commands": {
+    "python_all_related": "PT_UNIVERSE_EVIDENCE=<provided-official-folder> PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_universe tests_terminal.test_kis_compat tests_terminal.test_kis_prices tests_terminal.test_kis_transport tests_terminal.test_acquisition tests_terminal.test_boundaries -v",
+    "fresh_fixture": "python -B -m tests_terminal.build_universe_fixture ../artifacts/<new-folder>",
+    "node_related": "PT_UNIVERSE_FIXTURE=<fresh-universe> PT_TERMINAL_FIXTURE=<fresh-visibility> PT_RECOMMENDATIONS_FIXTURE=<fresh-visibility> node --test tests_terminal/test_universe_ui.mjs tests_terminal/test_visibility_ui.mjs tests_terminal/test_recommendations_app.mjs tests_terminal/test_recommendations_ui.mjs",
+    "browser": "PT_TERMINAL_FIXTURE=<fresh-universe> EVIDENCE_CHROME=<permitted-existing-Chrome> node tests_terminal/browser.mjs <new-output> --universe-only"
+  },
+  "log_sha256": {
+    "python-first.log": "2a93d8f46269b7cb66a359761b0bf662dfda7e2f88a4d680c1e7429ee9e79f59",
+    "python-related.log": "13889d7bc3753d6d30eb0c83957528eb5601f7ebcc9e89be770a0f9c71fa27dd",
+    "python-migration-limits.log": "582eb51b60918d4bc7fb839c8e504a9dd43b3d6c49a17f608e7802a2509c3830",
+    "python-master-transport.log": "d93c935bdddf3f47cb1aa936ded8effaae238e7f19f3f765790083b12e64ba39",
+    "node-first.log": "7b77e918b3f745a7ef79accf5762e04c9b027970df98a1faca8decd4830c37ec",
+    "node-final.log": "bfc28b34a77a4f90369f459569fc5961a0e02ba2144cc42922d439322628d2a3",
+    "node-related.log": "5c4d4117e98b308e186216f9a728c8c954bb3c0c71f572c3e51fbeb489f3c794",
+    "fixture-generation.log": "e36154bbbd67bcedf7551cf1257248503f901dbdc58bb9acf8335eca6d40f36a",
+    "regression-fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patch.diff.apply.log": "968f0c0695f1d84a70a069f7f23ceb5d19d126e1537283066d860a40266a2892",
+    "rollback.diff.apply.log": "968f0c0695f1d84a70a069f7f23ceb5d19d126e1537283066d860a40266a2892"
+  },
+  "new_operational_expansion_verified": false,
+  "production_deployed_by_native": false,
+  "new_schedules_created": false,
+  "real_orders": false,
+  "economic_success_verified": false
+}

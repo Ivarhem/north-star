@@ -1,0 +1,21 @@
+.E..........E....
+======================================================================
+ERROR: test_authenticated_readonly_http_returns_same_fixed_plan (tests_terminal.test_research_price_plan.ResearchPlan.test_authenticated_readonly_http_returns_same_fixed_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_research_price_plan.py", line 195, in test_authenticated_readonly_http_returns_same_fixed_plan
+    from fastapi.testclient import TestClient
+ModuleNotFoundError: No module named 'fastapi'
+
+======================================================================
+ERROR: test_kr_us_pipeline_numeric_reloaded_binding_and_readonly_http (tests_terminal.test_kis_research_levels.KISResearchLevels.test_kr_us_pipeline_numeric_reloaded_binding_and_readonly_http)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_kis_research_levels.py", line 37, in test_kr_us_pipeline_numeric_reloaded_binding_and_readonly_http
+    from fastapi.testclient import TestClient
+ModuleNotFoundError: No module named 'fastapi'
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.460s
+
+FAILED (errors=2)

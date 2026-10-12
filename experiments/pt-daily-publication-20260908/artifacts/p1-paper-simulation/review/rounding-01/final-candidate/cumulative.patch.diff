@@ -1,0 +1,1217 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -2,7 +2,7 @@
+ 
+ ## Product requirements first
+ - Canonical requirements: [PRD v0.1](docs/PRD.md); current responsibilities and evidence: [requirement/module map](docs/PRD.md#module-map).
+-- Start a task with PRD version, requirement IDs and its acceptance boundary. P0 is documentation/alignment only; the P1 specification is a next candidate, not runtime authorization in this task. Historical WHOLE/M5 briefs are evidence, not the active task queue.
++- Start a task with PRD version, requirement IDs and its acceptance boundary. P0 alignment is complete. Current authorized P1 implements only the synthetic isolated order/fill/portfolio path and S1–S6; P2/P3 and operating cycle activation are excluded. Historical WHOLE/M5 briefs are evidence, not the active task queue.
+ - Follow explicit owner scope changes; record replaced scope/reason and affected IDs. New ideas go to the next candidate; defects within the authorized requirement stay tied to that ID. Inspect only affected modules/tests unless a concrete dependency requires more.
+ - Keep criteria and prior evidence. Requirement meaning changes need a dated PRD revision with affected IDs. No repeated approval for ordinary choices within the authorized scope; live trading/new account access requires its own concrete authority.
+ - Batch execution is not order execution. Price-change observations are not fills, cash/positions or portfolio profit. Separate implementation, local tests, deployment, dated operation observations and investment results.
+@@ -16,6 +16,7 @@
+ - Current product: `terminal/`; explicit inputs/policies: `configs/`; contracts: `docs/`.
+ - RSS/company names: `acquisition`, `news_entities`, `events`, `producer`; independent eligibility: `analysis`, `qualification`, `policy`.
+ - Publication/time/receipts: `publication`, `service`, `analysis_store`; automatic paper observations: `auto_performance`, `paper_store`. Readonly APIs: `query`, `archive`, `web`; UI: `terminal/assets`.
++- P1 synthetic paper orders: `paper_simulation` composes commands; `paper_risk` owns capital limits, `paper_execution` simulated fills, `paper_portfolio` pure accounting, `paper_order_store` analysis-side events/outbox. `assets/paper-simulation.js` only renders the published projection. See `docs/paper-simulation.md`; never call this path from daily `cycle` or GET without a separately scoped task.
+ - Use the corresponding `tests_terminal/test_*.py`, fresh fixture generators and actual renderer tests. Run wider regression only for affected contracts. Deleted `app/`, `tools/agents/`, `static/` are not current entrypoints.
+ - One Native Goal writes product code. Operator validates a frozen candidate and owns operational access/activation. No model calls are required for name matching or research qualification.
+ 
+--- a/README.md
++++ b/README.md
+@@ -1,14 +1,26 @@
+-# Paper Trader 투자 에이전트 — PRD v0.1 / 현재 P0
++# Paper Trader 투자 에이전트 — PRD v0.1 / P1 합성 모의 주문 경로
+ 
+-먼저 [제품 PRD 정본](docs/PRD.md)과 [요구 ID별 모듈·검증 지도](docs/PRD.md#module-map)를 읽는다. 최종 목적은 사용자 자금·위험 한도 안의 저관리 자동 투자 에이전트다. 현재 P0는 문서 정렬이며, 다음 P1은 모의 주문·체결·현금/포지션·평가의 최소 경로 명세다. P1 코드는 이번 작업에서 구현하지 않는다. 현재 배치 실행 관리와 판단 뒤 가격 변화 관측은 거래 주문 실행/포트폴리오 손익 구현이 아니다.
++먼저 [제품 PRD 정본](docs/PRD.md)과 [요구 ID별 모듈·검증 지도](docs/PRD.md#module-map)를 읽는다. 최종 목적은 사용자 자금·위험 한도 안의 저관리 자동 투자 에이전트다. P0 문서 정렬을 보존하고, 사용자 후속 승인으로 P1의 합성 격리 모의 주문·부분체결·현금/포지션·비용 포함 평가·복구를 구현했다. 기존 배치 실행 관리와 automatic-eod 가격 관측은 별도이며 실주문 기능은 없다. P2 반복 운영/P3 실거래를 자동 시작하지 않는다.
+ 
+ 작업에는 `PRD 버전 + 관련 PT-요구 ID + 이번 완료 조건`을 붙인다. 실제 영향 모듈과 검사만 확인하고, 새 아이디어는 다음 후보에 둔다. 요구 의미를 바꿀 때 버전·날짜·이유·영향 ID를 기록하며 이전 기준/결과는 보존한다. 원래 paper-only·실주문/브로커/계좌·운영 접근 경계와 보호성 감시는 유지한다. PRD의 최종 제품 목적은 실주문 권한이 아니다.
+ 
+-현재 코드는 `terminal/`에 있으며 분석/조회 DB가 분리된 단일 프로젝트다. 근거·관측 성과·운영 상태 UI를 제공하지만 투자 에이전트 전체는 미완성이다. [P0 정렬 보고서](../PRD_ALIGNMENT_REPORT.md)와 [문서 검사 결과](../artifacts/prd-alignment/checks.json)가 이번 작업의 결과다. P0에서는 아래 실행 예제를 실행하지 않고 문서 참조·변경 범위만 검사한다.
++현재 코드는 `terminal/`에 있으며 분석/조회 DB가 분리된 단일 프로젝트다. 투자 에이전트 전체는 미완성이다. [P1 실행 계약](docs/paper-simulation.md), [구현 보고서](../P1_IMPLEMENTATION_REPORT.md), [진도](../P1_IMPLEMENTATION_PROGRESS.json), [검증 결과](../artifacts/p1-paper-simulation/validation-results.json)를 따른다. [P0 정렬 보고서](../PRD_ALIGNMENT_REPORT.md)와 [당시 문서 검사](../artifacts/prd-alignment/checks.json)는 이전 증거로 보존했다. P1에서는 합성 격리 검사만 실행하며 아래 옛 운영 전환 예제는 실행 목록이 아니다.
+ 
+-**현재 운영 인계(2026-09-09):** operator가 18:03 KST 터미널 UI 전환, 18:04 뉴스300/기업연결8·가격429 1회 후11개 요청 중지·잠금 해제·partial을 관측했고, 매일17:10 KST cycle 하나를 활성화했다. 다음9/10 예약은 계획이지 실행 증거가 아니다. [현재 Goal의 인계](../GOAL_BRIEF.md)와 [operator 전달 기록](../artifacts/m5-provider-throttle/operator-reported-status.json)을 따른다. worker는 P0에서 운영을 재조회하거나 변경하지 않는다. 공급자 제한 해제·실제 모의성과·기사 묶음 만료 배너·기존 인증500은 미확인/잔여 항목이며 투자 성과는 입증되지 않았다.
++P1 최소 재현(새 폴더 사용, 설치/네트워크 없음):
+ 
+-이하 M5 절의 “미배포/운영 검증 대기”는 해당 후보를 작성한 당시 기록이다. 현재 상태 판단에는 위 시점 있는 인계를 우선하고, 로컬 기본 paused 설정을 운영 예약 상태로 해석하지 않는다. 원래 소스·고정 후보·실제 기록·인증·보호성 감시는 보존한다. 역사적 인계는 [이관 runbook](../MIGRATION_RUNBOOK.md), [M5 입력 연결 인계](../artifacts/m5-integration-fix/OPERATOR.md)를 참조하며 P0 실행 목록이 아니다.
++```sh
++PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_paper_simulation tests_terminal.test_paper_rounding -v
++PYTHONDONTWRITEBYTECODE=1 python -B -m tests_terminal.build_paper_simulation_fixture ../artifacts/p1-paper-simulation/operator-fresh
++PT_PAPER_SIMULATION_FIXTURE=../artifacts/p1-paper-simulation/operator-fresh node --test tests_terminal/test_paper_simulation_ui.mjs
++```
++
++실제 합성 수집·게시 판단에서 주문/체결/평가를 생성한다. 선언·명령 예제와 실제 renderer HTML은 생성 폴더에 있다. `paper-simulate --isolated`는 별도 합성 명령이며 일일 cycle/예약에 연결하지 않았다. 문서화된 비용·체결·위험 가정 없이 기본 자금을 만들어 진행하지 않는다. 조회 화면에는 실행 버튼을 추가하지 않았다. 기존 Python3.12 환경에서 새 의존성 없이 검증할 수 있고, worker의 실제 브라우저 검증은 하지 않았다.
++
++P1 반올림 보완의 최신 고정 후보와 좁은 재검증은 [review 인계](../artifacts/p1-paper-simulation/review/rounding-01/OPERATOR.md)를 따른다. 기존81개 고정본과 처음 검사 결과는 보존했다. 위험/수량 검사가 저장할 가격·수수료를 먼저 확정하도록 수정했으며 회계 방식과 화면은 유지한다.
++
++**현재 운영 인계(2026-09-09):** operator가 18:03 KST 터미널 UI 전환, 18:04 뉴스300/기업연결8·가격429 1회 후11개 요청 중지·잠금 해제·partial을 관측했고, 매일17:10 KST cycle 하나를 활성화했다. 다음9/10 예약은 계획이지 실행 증거가 아니다. [현재 Goal의 인계](../GOAL_BRIEF.md)와 [operator 전달 기록](../artifacts/m5-provider-throttle/operator-reported-status.json)을 따른다. worker는 이번 P1에서도 운영을 재조회하거나 변경하지 않는다. 공급자 제한 해제·실제 모의성과·기사 묶음 만료 배너·기존 인증500은 미확인/잔여 항목이며 투자 성과는 입증되지 않았다.
++
++이하 M5 절의 “미배포/운영 검증 대기”는 해당 후보를 작성한 당시 기록이다. 현재 상태 판단에는 위 시점 있는 인계를 우선하고, 로컬 기본 paused 설정을 운영 예약 상태로 해석하지 않는다. 원래 소스·고정 후보·실제 기록·인증·보호성 감시는 보존한다. 역사적 인계는 [이관 runbook](../MIGRATION_RUNBOOK.md), [M5 입력 연결 인계](../artifacts/m5-integration-fix/OPERATOR.md)를 참조하며 현재 P1 실행 목록이 아니다.
+ 
+ ## 격리 검증
+ 
+--- a/docs/PRD.md
++++ b/docs/PRD.md
+@@ -2,7 +2,7 @@
+ 
+ 버전: 0.1 / 기준일: 2026-09-09 / 제품 책임자: 사용자 / 실행 책임자: 동일 Native Goal
+ 
+-이 문서는 제품 요구사항 정본이다. [승인 입력 기준선](../../PRD_BASELINE_20260909.md)과 [현재 Goal](../../GOAL_BRIEF.md)을 반영한다. 입력 사본과 과거 WHOLE/M5 명세는 증거로 보존하며 현행 실행 목록으로 병행 관리하지 않는다. 현재 범위는 P0 문서 정렬뿐이며 P1 런타임 구현을 시작하지 않는다. 기존 구현·운영·성과의 상태는 각 증거와 관측 시각을 따른다.
++이 문서는 제품 요구사항 정본이다. [승인 입력 기준선](../../PRD_BASELINE_20260909.md)과 [현재 Goal](../../GOAL_BRIEF.md)을 반영한다. 입력 사본과 과거 WHOLE/M5 명세는 증거로 보존하며 현행 실행 목록으로 병행 관리하지 않는다. P0 정렬을 보존하고 사용자 후속 승인으로 P1 합성 격리 구현을 완료했다. P2/P3·운영 활성화는 현재 범위가 아니다. 기존 구현·운영·성과의 상태는 각 증거와 관측 시각을 따른다.
+ 
+ ## 1. 제품 목적과 사용자
+ 
+@@ -25,8 +25,8 @@
+ 
+ ## 3. 단계와 실행 범위
+ 
+-- **P0 현재 작업 — PRD 관리 기준선:** 이 PRD를 정본으로 등록하고, 아래 요구사항의 실제 담당 모듈·기존 검사·미구현/미검증 범위를 연결한다. 다음 P1 작업의 범위와 완료 기준을 작성한다. 문서 및 프로젝트 안내만 변경한다.
+-- **P1 다음 개발 후보 — 모의투자 검증 경로:** 고정한 판단 하나를 모의 주문/체결·비용·성과까지 연결하는 최소 경로를 만든다. 기존 가격 변화 관측이 주문/체결이나 포트폴리오 손익을 이미 구현한 것인지 먼저 구분한다. 정확한 변경 범위는 P0의 좁은 확인 결과로 확정한다.
++- **P0 완료 — PRD 관리 기준선:** 이 PRD를 정본으로 등록하고, 아래 요구사항의 실제 담당 모듈·기존 검사·미구현/미검증 범위를 연결한다. 다음 P1 작업의 범위와 완료 기준을 작성한다. 문서 및 프로젝트 안내만 변경한다.
++- **P1 현재 완료·인계 — 합성 격리 모의투자 검증 경로:** 고정한 판단 하나를 모의 주문/체결·비용·성과까지 연결하는 최소 경로를 만든다. 기존 가격 변화 관측이 주문/체결이나 포트폴리오 손익을 이미 구현한 것인지 먼저 구분한다. 정확한 변경 범위는 P0의 좁은 확인 결과로 확정한다.
+ - **P2 이후 검증 — 반복 모의 운영:** 전략·평가 기준을 사전에 고정하고 이후 관측으로 수익·손실·관리 부담을 평가한다. 짧은 합성 검사 또는 과거 결과에 맞춘 변경은 수익성 입증이 아니다.
+ - **P3 향후 전환 — 제한된 실거래:** 계정·시장·자금·위험 한도·시작/중단 조건과 구체적인 실주문 권한이 정해진 뒤 별도 검증한다. 이 PRD 승인과 P0 실행은 실주문, 계좌 조회, 브로커 호출, 인증정보 접근 또는 거래 모드 전환 승인이 아니다.
+ 
+@@ -51,20 +51,20 @@
+ 
+ <a id="module-map"></a>
+ 
+-아래는 v0.1의 요구별 현재 모듈 지도다. **구현 있음**은 해당 지원 경로에 한정하며 요구 전체 충족을 뜻하지 않는다. **미구현**은 현재 제품 경로에 책임 모듈/상태가 없다는 뜻이다. **미검증**은 코드 또는 예제가 있어도 실제 입력/운영/평가 증거가 부족한 상태다. 등록·로컬 구현·검사·배포·회차 관측·투자 성과는 서로 다른 단계다. 아래 검사 경로는 기존 증거를 재사용하며 P0에서 실행하지 않았다.
++아래는 v0.1의 P1 반영 모듈 지도다. P0 당시 지도와 정본은 artifacts/p1-paper-simulation/baseline/source/docs/PRD.md 및 PRD_ALIGNMENT_REPORT.md에 보존한다. **구현 있음**은 해당 지원 경로에 한정하며 요구 전체 충족을 뜻하지 않는다. **미구현**은 현재 제품 경로에 책임 모듈/상태가 없다는 뜻이다. **미검증**은 코드 또는 예제가 있어도 실제 입력/운영/평가 증거가 부족한 상태다. 등록·로컬 구현·검사·배포·회차 관측·투자 성과는 서로 다른 단계다. E1–E3는 과거 증거이며 P1 검사는 이번 합성 격리 실행 결과다.
+ 
+-| ID | 담당 모듈·실제 책임 | 기존 검사·증거 | 현재 구현 상태 | 실제 관측 상태 | 남은 간격 |
++| ID | 담당 모듈·실제 책임 | 기존/이번 검사·증거 | 현재 구현 상태 | 실제 관측 상태 | 남은 간격 |
+ |---|---|---|---|---|---|
+-| PT-001 | [domain](../terminal/domain.py)의 ID/버전, [analysis](../terminal/analysis.py)의 정책·입력 hash, [auto_performance](../terminal/auto_performance.py)의 `make_decisions` 비용·가격 기준 고정 | [test_autonomy](../tests_terminal/test_autonomy.py) `test_cost_fixed_and_revision_holds_with_last_valid_result`; E1 | 정책·판단 당시 비용·입력 연결은 구현. 평가 캠페인의 사전 기간·비교 기준·자금 고정은 미구현 | E2의 게시 관측은 평가 계획 검증이 아님 | 평가 ID/전략/기간/비교 기준/비용·통화·초기자금 선언과 사후 변경의 새 평가 구분 필요 |
+-| PT-002 | [acquisition](../terminal/acquisition.py), [news_entities](../terminal/news_entities.py), [events](../terminal/events.py), [producer](../terminal/producer.py), [query](../terminal/query.py)의 원문 이름·다대다·근거/판단 연결 | [test_news_link](../tests_terminal/test_news_link.py) `test_real_rss_to_bidirectional_query_with_original_name_evidence`, `test_decision_uses_commit_observation_not_evaluation_and_rejects_intervening_bar`; E1 | 세 범주 근거 연결·원문 시각·실제 게시 후 판단 시각 구현. 기업 이름 연결은 인과 확정이 아님 | E2 뉴스300/기업연결8 관측. 실제 가격 추천과 완전한 거래 판단 연결은 미검증 | 주문까지 decision_id 연결 확장. 가격 제한으로 실가격 근거 경로의 운용 확인 남음 |
+-| PT-003 | [analysis_store](../terminal/analysis_store.py) 분석/outbox, [publication](../terminal/publication.py) 짧은 조회 DB 트랜잭션·멱등 영수증, [query](../terminal/query.py) readonly | [test_publication](../tests_terminal/test_publication.py) `test_transaction_failure_last_good_and_outbox_recovery`, `test_query_while_analysis_write_locked_and_readonly_enforced`; [test_product](../tests_terminal/test_product.py) `test_http_auth_assets_root_path_and_pure_get`; E1/E3 | 분리·원자 게시·마지막 유효 보존 구현 및 합성 검사. 전체 요구의 반복 운영 충족은 미검증 | E2 부분 회차 게시. 저장 장애를 실제 운영에서 주입한 증거는 없음 | P1 체결/평가 projection도 같은 원자 게시·재처리 경계 사용. 범주 만료 배너는 PT-010과 별도 보완 |
+-| PT-004 | [qualification.evaluate](../terminal/qualification.py) 연구 자격, [service.cycle](../terminal/service.py) 분석/게시 조합. [execution.supervise](../terminal/execution.py)는 프로세스 관리 | [test_prices](../tests_terminal/test_prices.py) `test_forged_pass_price_shortage_and_scope_failure`; [test_execution](../tests_terminal/test_execution.py) `test_semantic_blocked_is_not_process_failure_or_unknown` | 연구 recommend/hold/blocked와 배치 결과 구분은 있음. 매수·매도·보류→주문 의도→거래 실행 모드 검사는 미구현 | 배치 partial/잠금 해제(E2)는 주문 실행 증거가 아님 | P1 paper 전용 주문 의도·위험 receipt·체결 상태 연결 필요. 배치 execution을 거래 실행기로 부르지 않음 |
+-| PT-005 | [qualification](../terminal/qualification.py) 가격·거래량·변동 위험, [policy](../terminal/policy.py) 자료 유효성, [execution](../terminal/execution.py) 배치 중지 | [test_autonomy](../tests_terminal/test_autonomy.py) `test_stale_out_of_range_collection_contradiction_and_hash_forgery`; [test_execution](../tests_terminal/test_execution.py) `test_paused_missing_malformed_unknown_policy_never_starts_child`; E1 | 자료/분석 보호 있음. 현금·포지션·미체결 예약 노출·손실 한도 기반 주문 위험 통제는 미구현 | 실제 사용자 한도/정지·취소 정책 미정. 분석 검사 통과로 갈음 불가 | P1 합성 자금/노출/손실·예약액 검사와 정지 후 신규 위험 차단. 실거래 취소/위험 축소는 P3 별도 정책 |
+-| PT-006 | [paper_store](../terminal/paper_store.py) `capture/put_prices/save_results`는 판단·가격·정정·관측 결과 저장. 주문 의도/수량/현금/체결을 소유하는 모듈 없음 | [test_autonomy](../tests_terminal/test_autonomy.py) `test_automatic_first_wait_next_completion_and_reexecution`; [test_news_link](../tests_terminal/test_news_link.py) `test_same_price_split_metadata_correction_blocks_but_unrelated_raw_change_does_not`; E1 | 가격 관측 멱등 저장 있음. 모의 주문·체결/부분/미체결과 잔고 원장은 미구현 | 실제 체결 또는 모의 주문 실행 증거 없음. 과거 archive 행도 새 구현 증거 아님 | P1의 주 대상: intent/fill/현금·포지션 변경·정정 이력·중복 방지 |
+-| PT-007 | [auto_performance.calculate](../terminal/auto_performance.py) 가정 종가 대비 후속 가격 변화, [performance.evaluate](../terminal/performance.py) 합성 수동 관측, [paper_store](../terminal/paper_store.py) bounded projection | [test_autonomy](../tests_terminal/test_autonomy.py) `test_normal_zero_is_not_missing_data_or_waiting`; [test_provider_throttle](../tests_terminal/test_provider_throttle.py) `test_price_limit_retains_last_good_original_identity_decisions_and_return`; E1 | 왕복 비용을 뺀 관측 수익률 있음. 주문 기반 실현/미실현 손익·자본 수익률·최대 낙폭·거래 수·동일 범위 비교는 미구현 | 합성 4.8%는 테스트 결과. 실제 입력 성과·수익성은 미검증 | P1 체결/잔고/equity 기반 평가. 외부 입출금 제외, 누락은 미평가, 기존 관측과 집계 분리 |
+-| PT-008 | [execution](../terminal/execution.py) 중지·잠금·timeout·종료 receipt, [provider_throttle](../terminal/provider_throttle.py) host 대기, [service.recover](../terminal/service.py) 게시 복구 | [test_provider_throttle](../tests_terminal/test_provider_throttle.py) `test_twelve_quotes_stop_after_one_429_and_independent_rss_publishes`, `test_persisted_cooldown_in_new_cycle_then_one_normal_request_at_expiry`; [test_execution](../tests_terminal/test_execution.py) `test_old_report_is_not_new_success`; E1/E2 | 배치·공급자 제한/부분 상태 구현. 거래 응답 불명 재조정 및 개입 시간/비용 측정은 미구현 | E2 429 1회 뒤11요청 중지·잠금 해제·매일17:10 예약 활성. 다음 반복 회차는 관측하지 않음 | P1 주문 commit/retry 복구를 멱등 검증. 저관리 수준은 P2 기간 관측 필요 |
+-| PT-009 | [auth](../terminal/auth.py), [web](../terminal/web.py), [archive](../terminal/archive.py), [migration](../terminal/migration.py); `service.observe`는 수동 verified 입력을 격리 합성에 제한 | [test_product](../tests_terminal/test_product.py) `test_http_auth_assets_root_path_and_pure_get`; [test_autonomy](../tests_terminal/test_autonomy.py) `test_no_manual_verified_flag_in_production`; [test_archive](../tests_terminal/test_archive.py); E1/E3 | readonly archive/기존 인증 형식/paper 경계 구현. 실거래 계정·권한·브로커/모드 전환은 미구현·미승인 | E2 기존 인증500은 잔여 결함. 보호성 감시 보존은 경계 요구이며 P0에서 실행 상태를 재조회하지 않음 | P1 paper 전용 namespace와 live 거절 유지. 실제 계정·실주문 조건은 P3에서 별도 확정 |
+-| PT-010 | [assets/components](../terminal/assets/components.js), [assets/views](../terminal/assets/views.js), [query](../terminal/query.py): 개요/근거/관측 성과/운영 표시 | [test_ui](../tests_terminal/test_ui.mjs), [browser harness](../tests_terminal/browser.mjs), E1 renderer7/E3 과거 UI 검사 | 근거·부분/실패/정상0·과거 게시 표현 구현. 주문·현금·포지션·포트폴리오 통제 UI는 미구현 | E2 18:03 공개 UI 전환. 이슈 묶음 만료 배너 문제 남음. P0의 새 화면 검사는 없음 | P1 기존 성과 화면 안에 paper 실행/잔고/평가 최소 표시. PT-003/008 연계 만료/상태 결함은 별도 후보 |
++| PT-001 | [paper_risk.validate](../terminal/paper_risk.py), [paper_simulation](../terminal/paper_simulation.py): 평가/전략/가격정책/비용/기간/비교 선언 고정 | [P1 검사](../tests_terminal/test_paper_simulation.py) S2/S5 선언 불변·시간 순서; E1/P1 | 합성 평가 선언과 당시 게시 판단 연결 구현. 선언 변경은 새 ID | P1 합성만 검증. 실제 운용 기준 미정 | P2의 사전 평가 기간/표본/실제 비교 조건 및 사용자 운용 한도 확정 |
++| PT-002 | [producer](../terminal/producer.py)/[news_entities](../terminal/news_entities.py)/[events](../terminal/events.py), [paper_simulation.anchor](../terminal/paper_simulation.py) → 판단/주문/fill 근거 ID | 기존 뉴스 연결 E1/E3 + P1 S1/S3 원문/시각/위조 | 원래 게시 record·decision·원문 hash·확인 시각을 P1 주문/성과까지 보존 | E2 뉴스300/기업연결8, P1 실제 거래 없음 | 실제 가격·투자 판단 운영 검증, 인과/우위는 미입증 |
++| PT-003 | [analysis_store](../terminal/analysis_store.py), [paper_order_store](../terminal/paper_order_store.py), [publication](../terminal/publication.py), [query](../terminal/query.py) | 기존 publication/readonly E1/E3 + P1 S5/S6 원자 상태/outbox·역전 게시·분리 조회 | 분석/조회 분리 유지, P1 상태/이벤트/outbox 원자 저장과 단조 revision 게시 | P1 중단은 합성 주입. 운영 장애 검증 아님 | P2 장기 보존/부하, 기사 묶음 만료 문제 별도 |
++| PT-004 | [paper_simulation](../terminal/paper_simulation.py) 조합, [paper_risk](../terminal/paper_risk.py), [paper_execution](../terminal/paper_execution.py); batch [execution](../terminal/execution.py)는 불변 | P1 S1/S2/S4 모드·위험→intent→fill/partial/hold | paper 모의 주문·체결을 배치 실행 및 automatic-eod와 분리 구현 | synthetic isolated만 허용, live/일반 모드 거절 | 실거래 실행/브로커 전환은 미구현·미승인 |
++| PT-005 | [paper_risk.assess](../terminal/paper_risk.py), [paper_execution.fill](../terminal/paper_execution.py), 기존 [qualification](../terminal/qualification.py)/[policy](../terminal/policy.py) | P1 S2/S3/S4 현금·예약·노출·수량·손실·가격 gap·정지/취소 | 합성 현금/포지션 한도, 체결 직전 재검사, 위험 증가 중지 구현. 연구 자격과 구분 | 사용자 실제 운용 한도 미정, 운영 정지/주문 시험 없음 | 실제 취소/거래 응답 불명·보호성 감시 통합은 P3 별도 |
++| PT-006 | [paper_execution](../terminal/paper_execution.py), [paper_order_store](../terminal/paper_order_store.py) | P1 S1/S4/S5 부분/미체결/unknown/취소·동시 재시도 | 의도·가정 가격/수량/비용·잔량·현금/포지션의 추적/멱등 저장 구현 | 완료 봉/거래량 비율을 쓴 합성 가정 체결. 실제 주문서 재현 아님 | P2에서 체결 가정 검토와 반복 표본 필요 |
++| PT-007 | [paper_portfolio](../terminal/paper_portfolio.py) 비용 포함 이동평균 회계; [auto_performance](../terminal/auto_performance.py)/[paper_store](../terminal/paper_store.py)는 기존 관측 | P1 S6 독립 회계 2000→998→1437/총손익85, 평가 누락·입금·정정 | paper 실현/미실현/equity/순수익률/표본 낙폭/비교 구현. 입금≠수익, 누락 지표 null | 합성 손익만 검증. 실제 입력 성과·수익성 미확인 | 입출금 조정 수익률·연속 장중 낙폭·실제 평가 기간/비용은 미구현/미정 |
++| PT-008 | 기존 [execution](../terminal/execution.py)/[provider_throttle](../terminal/provider_throttle.py), P1 [paper_order_store](../terminal/paper_order_store.py)와 단조 게시 | E1/E2 제한 존중; P1 S5 세 커밋 중단·동시 같은 명령·역전 방지 | 배치 대기/복구 유지, 명시 합성 주문 재처리 구현 | E2 429 뒤11중지·일일예약 활성 인계. P1 예약 연결 없음 | 개입 시간/관리 비용·장기 자동 복구 측정은 P2 |
++| PT-009 | 기존 [auth](../terminal/auth.py)/[archive](../terminal/archive.py)/[migration](../terminal/migration.py), [service.simulate_paper](../terminal/service.py) | E1/E3 원본/인증 경계 + P1 S2/S6 live 거절·synthetic 게시 확인·HTTP readonly | 기존 기록/인증 보존, 별도 paper 테이블/문서. 계좌/브로커 경로 없음 | 운영 접근 없음. 기존 외부 인증500 잔여 | P3 계정·한도·실주문 권한/전환 검사 미승인, 인증 결함 별도 |
++| PT-010 | [assets/paper-simulation](../terminal/assets/paper-simulation.js), [assets/views](../terminal/assets/views.js), 기존 [query](../terminal/query.py) | P1 실제 renderer7/합성 HTTP, 기존 UI E1/E3 | 기존 성과 화면에 paper 주문·잔고·비용·근거·미확인/이전유효 표시. 주문 실행 UI 없음 | 실제 P1 브라우저/운영 전환은 미실행. E2의 옛 UI 전환과 구분 | operator의 허용 환경 화면 확인, P2/P3 통제 범위 별도 |
+ 
+ ### 기존 증거와 시점
+ 
+@@ -72,9 +72,9 @@
+ - **E2 — operator 관측 인계:** [현재 Goal](../../GOAL_BRIEF.md), [operator 전달 기록](../../artifacts/m5-provider-throttle/operator-reported-status.json). 2026-09-09 18:03 KST UI 전환, 18:04 뉴스300/기업연결8/가격429 1회 후11개 중지/partial·잠금 해제. 일일17:10 KST cycle 활성, 다음 계획은9/10. 미래 예약은 수행 사실이 아니다. worker는 운영에 재접속하지 않았다.
+ - **E3 — 이전 한정 검증:** [뉴스 연결 보고서](../../M5_NEWS_LINK_IMPLEMENTATION_REPORT.md), [뉴스 검증](../../artifacts/m5-news-link/validation-results.json), [M5 입력 연결 보고서](../../M5_INTEGRATION_FIX_REPORT.md). 독립 Ubuntu/Chrome 수치는 해당 후보·해상도·시점의 증거만 뜻한다. 현 PRD의 모의 주문/포트폴리오 요구가 통과한 증거로 옮기지 않는다.
+ 
+-현재 소스에서 `paper_store.initialize`의 테이블은 auto_paper_decisions/prices/price_revisions/adjustments/results/current/meta다. `auto_performance.calculate`는 기준 가격 비율에서 비용을 빼며 체결 수량·현금·포지션을 계산하지 않는다. `service.observe`의 별도 수동 입력도 합성 격리에 한정된다. 이것이 PT-004/006/007을 미구현 또는 부분으로 분류한 직접 근거다.
++현재 소스에서 `paper_store.initialize`의 테이블은 auto_paper_decisions/prices/price_revisions/adjustments/results/current/meta다. `auto_performance.calculate`는 기준 가격 비율에서 비용을 빼며 체결 수량·현금·포지션을 계산하지 않는다. `service.observe`의 별도 수동 입력도 합성 격리에 한정된다. 이는 P0 당시 PT-004/006/007의 간격이었다. P1에서 별도 paper_order_store/paper_execution/paper_portfolio를 추가해 합성 경로를 연결했고 기존 관측 모듈 자체를 주문 원장으로 바꾸지 않았다.
+ 
+-## 6. 현재 P0 완료 조건
++## 6. P0 완료 조건 (당시 기준 보존)
+ 
+ 1. `docs/PRD.md`가 제품 요구사항 정본이며 목적·10개 요구 ID·현재/다음 범위·미정 조건·변경 기록을 포함한다.
+ 2. 10개 요구 모두 실제 모듈과 증거 또는 미구현 사유로 연결된다. 등록/구현/검증/배포/운영 관측/투자 성과를 구분한다.
+@@ -99,9 +99,9 @@
+ 
+ 변경 CR-001 / 2026-09-09: 사용자가 최종 목적을 저관리 자동 투자 에이전트로 명확히 하고 PRD 관리와 Goal 정렬을 승인했다. 기존 분석 도구·게시 중심의 목표를 이 목적의 지원 기능으로 배치했다. 판매 수금/방문자 지표를 본 제품의 주 지표로 사용하지 않는다. 이전 기록과 비용·실패·보류 이력은 보존하며 실거래 권한은 확대하지 않았다.
+ 
+-변경 CR-002 / 2026-09-09 / v0.1 초기 정본 반영: PT-001–PT-010을 기존 모듈·검사·시점 있는 증거·남은 간격에 매핑했다. P1은 아래의 paper 전용 최소 거래 경로로 명세했다. 요구 의미와 수용 기준은 입력 기준선을 유지한다. WHOLE/M5 연속 구현은 현재 P0 범위가 아니며 P1 코드는 이번에 작성하지 않는다.
++변경 CR-002 / 2026-09-09 / v0.1 초기 정본 반영: PT-001–PT-010을 기존 모듈·검사·시점 있는 증거·남은 간격에 매핑했다. P1은 아래의 paper 전용 최소 거래 경로로 명세했다. 요구 의미와 수용 기준은 입력 기준선을 유지한다. WHOLE/M5 연속 구현은 P0 범위에서 제외했다. 아래 CR-003의 후속 P1 승인으로 현재 구현 범위가 갱신됐다.
+ 
+-## 9. 다음 P1 최소 작업 명세 — 아직 실행하지 않음
++## 9. P1 최소 작업 명세 — 합성 격리 구현·검증 완료
+ 
+ ### 목적·범위
+ 
+@@ -109,15 +109,15 @@
+ 
+ P1은 기존 `automatic-eod` 관측을 체결로 바꾸지 않는다. 별도의 `paper_simulation` 평가 ID/문서 종류로 구분하며 archive·기존 판단/가격 관측의 원래 의미를 보존한다. 기존 분석 DB의 작은 별도 테이블과 조회 DB 투영을 사용하며 새 서버/DB/범용 실행 프레임워크를 만들지 않는다. 최초 P1 검증은 합성 자료·명시적 격리 명령만, 운영 cycle·예약에 자동 연결하지 않는다.
+ 
+-### 최소 책임 모듈과 입출력 (신규 경로는 예정이며 현재 파일이 아님)
++### 최소 책임 모듈과 입출력 (P1 구현 반영)
+ 
+ | 경계 | 최소 변경 후보 | 입력 → 출력 / 제한 |
+ |---|---|---|
+-| 계약·조합 | 기존 `terminal/domain.py`, `terminal/service.py`, `terminal/cli.py` | 버전 있는 평가 선언·실제 게시 receipt/record/decision ID → paper 전용 시뮬레이션 명령. 기존 `cycle`/`observe`의 결과 의미는 유지. CLI의 `--isolated`만으로 가격·위험 검증을 생략하지 않음 |
+-| 주문 전 위험 | 신규 예정 `terminal/paper_risk.py` | 사전 고정 한도·현금·보유/예약 노출·손실·자료 유효성·paper 모드 → 통과/보류/실패 receipt와 이유. 연구 자격 receipt를 계좌 위험 pass로 복사하지 않음 |
+-| 가정 체결 | 신규 예정 `terminal/paper_execution.py` | 위험 receipt와 불변 buy/sell intent·이후 완료 가격·명시 체결/수량/비용 가정 → fill/partial/unfilled/unknown. 외부 IO·브로커·계정·주문 API 없음 |
+-| 상태 저장·복구 | 신규 예정 `terminal/paper_order_store.py`; 기존 `service.initialize`에서 명시 초기화 | intent/risk/fill/잔고 변경·outbox를 분석 DB에 원자 저장. intent_id/fill_id의 유일성과 예약 금액으로 중복 차감 방지. 기존 `paper_store`는 가격 관측 소유를 유지 |
+-| 평가 | 신규 예정 `terminal/paper_portfolio.py` | 고정 평가 선언·현금/체결·시점별 유효 평가 가격 → 실현/미실현 손익·equity·순수익률·최대 낙폭·거래 수·동일 범위 benchmark. IO 없는 계산. 미확인 입력은 null/미평가 |
++| 계약·조합 | 기존 `terminal/domain.py` 재사용, `terminal/service.py`/`terminal/cli.py` 연결, 신규 `terminal/paper_simulation.py` | 버전 있는 평가 선언·실제 게시 receipt/record/decision ID → paper 전용 시뮬레이션 명령. 기존 `cycle`/`observe`의 결과 의미는 유지. CLI의 `--isolated`만으로 가격·위험 검증을 생략하지 않음 |
++| 주문 전 위험 | 신규 구현 `terminal/paper_risk.py` | 사전 고정 한도·현금·보유/예약 노출·손실·자료 유효성·paper 모드 → 통과/보류/실패 receipt와 이유. 연구 자격 receipt를 계좌 위험 pass로 복사하지 않음 |
++| 가정 체결 | 신규 구현 `terminal/paper_execution.py` | 위험 receipt와 불변 buy/sell intent·이후 완료 가격·명시 체결/수량/비용 가정 → fill/partial/unfilled/unknown. 외부 IO·브로커·계정·주문 API 없음 |
++| 상태 저장·복구 | 신규 구현 `terminal/paper_order_store.py`; 기존 `service.initialize`에서 명시 초기화 | intent/risk/fill/잔고 변경·outbox를 분석 DB에 원자 저장. intent_id/fill_id의 유일성과 예약 금액으로 중복 차감 방지. 기존 `paper_store`는 가격 관측 소유를 유지 |
++| 평가 | 신규 구현 `terminal/paper_portfolio.py` | 고정 평가 선언·현금/체결·시점별 유효 평가 가격 → 실현/미실현 손익·equity·순수익률·최대 낙폭·거래 수·동일 범위 benchmark. IO 없는 계산. 미확인 입력은 null/미평가 |
+ | 게시·표현 | 기존 `publication.publish_document`, `query.documents`, `assets/views.js`/공통 요소 재사용 | 불변 평가 버전과 현재 요약을 게시. 기존 성과 화면 안에 paper·가정 체결·수량/현금/포지션·보류 이유·평가 범위 표시. GET이 계산하지 않음. generic 조회 API로 충분하면 새 endpoint를 만들지 않음 |
+ 
+ 기존 batch `execution.py`는 작업의 lease/중지/timeout만 맡는다. P1 구현 시 거래 상태를 여기에 섞지 않는다. 위 후보 밖 편집은 실제 입출력 의존이 확인될 때 이유·영향 ID를 기록한 뒤 좁게 조정한다.
+@@ -131,7 +131,7 @@
+ 5. 복구: 처리 중단은 pending/unknown으로 남기고 저장된 intent/fill/게시 영수증을 먼저 대조한다. 같은 요청을 새 체결로 재전송하지 않는다. 위험 증가 중지와 취소/잔량 해제는 별도 전이로 테스트한다. 사후 정정은 최초 자료를 덮지 않고 영향 있는 가격/기준 변경의 평가를 보류한다.
+ 6. 평가: 체결당 비용을 한 번 반영하고 실현/미실현·현금·포지션·equity를 함께 대조한다. 동일 평가 기간/통화의 사전 고정 benchmark와 비교한다. 거래 수는 fill 수와 정의를 구분한다. 평가 시점 누락은 낙폭0/수익0을 만들지 않으며 기존 완료 평가와 최신 실패를 분리 게시한다.
+ 
+-### P1 최소 수용 검사 (예정)
++### P1 최소 수용 검사 (기준 보존·실행 결과는 아래)
+ 
+ | 사례 | 검증할 계약 / 요구 |
+ |---|---|
+@@ -149,3 +149,14 @@
+ 사용자 실제 운용 자금·시장/종목 범위·손실/노출 한도·허용 관리 시간·목표 수익·평가 기간/최소 표본·비교 기준은 아직 미정이다. P1 합성 검사에는 명시된 비운영 값을 둘 수 있지만 실제 운용 설정으로 자동 복사하지 않는다. 체결 수량/유동성 가정, 슬리피지·세금/수수료, 매도/정지·재시작 정책, 평가 주기와 benchmark 선정은 P1 평가 선언에서 값과 근거를 고정해야 하며 누락 상태도 수용 검사에 포함한다. 준비 문서는 진행할 수 있지만 이 값이 없는 실제 평가의 성공 판정이나 거래 전환은 불가하다.
+ 
+ 기존 잔여 항목: 공급자 제한 해제 확인(PT-008/002), 실제 시세 기반 관측 검증(PT-001/007), 기사 묶음 만료 배너(PT-003/010), 기존 외부 인증500(PT-009/010). 실제 최소 valid_until/정책 hash 또는 middleware 원인이 완전히 대조되지 않은 부분은 미확인으로 유지한다. 현재 P0/P1 명세에 TTL 연장·운영 재수집·인증 변경·강제 실행을 포함하지 않는다. 새 작업으로 선정할 때 해당 요구 ID와 별도 완료 기준을 붙인다.
++
++
++### P1 실행 결과와 인계
++
++CR-003 / 2026-09-09 / v0.1 구현상태 갱신: 사용자 “다음 구현 가자” 및 현재 GOAL_BRIEF의 P1-A/B/C 승인에 따라 합성 paper 경로를 구현했다. 원래 PT-001–010과 S1–S6 수용 기준은 유지한다. 조합 책임을 paper_simulation으로 좁게 추가했으며 domain의 기존 순수 primitive는 수정하지 않았다. P0의 문서 전용 제한은 이 승인 범위에서 대체됐다.
++
++P1-A 주문/위험/부분체결, P1-B 회계/정정/복구, P1-C readonly API/최소 성과 패널의 소스와 체크포인트를 제공한다. [구현 계약과 실행 예제](paper-simulation.md), [P1 보고서](../../P1_IMPLEMENTATION_REPORT.md), [진도](../../P1_IMPLEMENTATION_PROGRESS.json), [검증](../../artifacts/p1-paper-simulation/validation-results.json)을 따른다. S1–S6는 tests_terminal/test_paper_simulation.py의 명명된 사례와 실제 renderer 검사에 연결된다. 기존 가격 관측·원본·운영 서비스/예약/보호성 감시는 수정/실행하지 않았다.
++
++P1 단위/통합 검사는 합성 경로의 계약 확인이며 수익성 입증이 아니다. 실제 브라우저 환경의 기하/가독성, 운영 반영, 반복 표본·사용자 관리 시간, 실제 계정/실주문은 미검증/미승인이다. P2/P3를 자동 시작하지 않는다.
++
++CR-004 / 2026-09-09 / PT-004/005/006/007 반올림 계약 수정: 독립 검토에서 반올림 전 수량 판정과 반환 단가의 불일치를 재현했다. 기존 six_decimals_half_up 규칙을 위험/예약/수량 검사에도 일관 적용했다. 원본과 과거 체결은 보존하고 새 회계 정책을 추가하지 않았다. `paper_risk`/`paper_execution` 두 순수 모듈만 런타임 변경이며, `tests_terminal/test_paper_rounding.py` 7개(실제 합성 서비스·재조회·잔량 취소 포함)와 기존 P1 24개가 통과했다. 독립 회계13대조와 새 fixture renderer7도 통과했다. 기존 관련72개 검사는 당시 근거로 보존하며 이번에 전수 반복하지 않았다. 최신 [review 결과](../../artifacts/p1-paper-simulation/review/rounding-01/validation-results.json)와 [새 고정 인계](../../artifacts/p1-paper-simulation/review/rounding-01/OPERATOR.md)를 참조한다. P1 국소 보완 완료는 운영 반영이나 합성 손익의 실제 수익성을 뜻하지 않는다.
+--- /dev/null
++++ b/docs/paper-simulation.md
+@@ -0,0 +1,72 @@
++# P1 합성 격리 모의 주문 계약
++
++PRD v0.1 PT-001–PT-010 / S1–S6의 P1 구현이다. 기존 automatic-eod는 가격 변화 관측으로 유지한다. `paper_simulation`은 별도 평가 ID와 조회 문서이며 실제 주문·계좌·운영 설정을 사용하지 않는다. 호출은 `service.simulate_paper` 또는 명시적 `paper-simulate --isolated`뿐이다. 일일 cycle·예약·GET에 연결하지 않았다.
++
++## 실행 예제
++
++paper-trader root, 기존 Python/Node 환경, 새 fixture 폴더를 사용한다. 실제 시장 호출·설치·계좌 자료가 없다.
++
++```sh
++PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_paper_simulation -v
++PYTHONDONTWRITEBYTECODE=1 python -B -m tests_terminal.build_paper_simulation_fixture ../artifacts/p1-paper-simulation/operator-fresh
++PT_PAPER_SIMULATION_FIXTURE=../artifacts/p1-paper-simulation/operator-fresh node --test tests_terminal/test_paper_simulation_ui.mjs
++```
++
++생성기는 실제 합성 수집→생산→게시→판단 고정→P1 명령→조회 투영을 실행한다. `commands.json`은 실행한 명령, `declaration.example.json`은 이미 실행된 첫 선언의 재현 입력이다. 같은 초기화된 합성 root와 같은 command_id로 다음 명령을 실행하면 중복 처리 없이 최신 투영을 확인한다:
++
++```sh
++python -B -m terminal.cli --root ../artifacts/p1-paper-simulation/operator-fresh/full paper-simulate --isolated --input ../artifacts/p1-paper-simulation/operator-fresh/declaration.example.json
++```
++
++`init`/`service.initialize`는 분석 DB에 `paper_simulations`, `paper_simulation_events`, `paper_simulation_outbox` 세 테이블을 명시적으로 추가한다. 조회 DB에는 기존 performance 테이블을 사용한다. 운영 DB에서 명령을 실행하는 절차가 아니다. 새 root에서 원래 게시 판단을 만들지 않고 임의 decision ID만 넣으면 거절한다.
++
++## 선언과 입력
++
++모든 요청은 `schema=pt.paper_simulation.v1`, `mode=paper`, `synthetic=true`, `evaluation_id`, `command_id`, 시간대 있는 `as_of`, `operation`을 가진다. `isolated=True`와 합성 표시가 모두 필요하며 live·일반 입력은 DB 처리 전에 거절한다. 요청 크기 최대200KB다. `declare`는 아래 선언과 실제 저장된 `decision_id`를 받는다.
++
++선언 필드: `declared_at/start_at/end_at`, strategy_version, research_policy 전체, currency/market/symbol, initial_cash, max_exposure/max_loss/max_position_shares/max_orders, fee_buy/fee_sell/slippage_bps, max_fill_shares/volume_fraction/order_ttl_seconds, valuation_times, benchmark, cost_version/fill_version, cost_method/rounding/exit_rule/transfer_policy. 실제 예시는 합성 생성 파일을 참조한다. 값 누락·잘못된 형식은 오류이며 기본 자금이나 비용을 추정하지 않는다.
++
++고정 구현: 한 통화·종목, `weighted_average_including_buy_fees`, `six_decimals_half_up`, `explicit_reduce_only`, `synthetic_deposits_only`, `same_asset_buy_hold_before_fees`. 소수 수량·공매도·신용·환전·출금은 지원하지 않는다. 수량은 양의 정수, 비용은 체결 건당 명시 금액이며 매수 원가에 배분하고 매도 실현손익에서 차감한다. 반복 부분체결은 각 체결에 비용이 적용된다. Decimal 금액은 소수6자리 ROUND_HALF_UP, 일부 매도의 배분 원가는 같은 규칙으로 반올림하고 전량 매도 시 잔여 원가를 모두 제거한다. 금액/비율은 JSON 문자열로 보존한다. 이 통화/정밀도 선택은 합성 검증 계약이며 실제 시장의 호가·세금 규칙 승인이 아니다.
++
++선언은 최초 command와 함께 불변 저장한다. 선언 변경은 새 평가 ID를 요구한다. 초기 선언은 당시 유효한 synthetic 게시 record와 커밋 영수증·auto_paper_decision을 대조하고 원문 hash·실제 게시 후 판단·수집≤판단·전략/정책/통화/시장/심볼을 검증한다. 판단을 다시 계산한 ID/입력/가격 기준과 맞지 않으면 거절한다. 과거 게시/판단/원문을 새 성공으로 바꾸지 않는다. 시간은 합성 요청의 명시 시각이며 실제 운영 실행 시각 증거가 아니다.
++
++반올림 계약 보완(2026-09-09): 참고 가격과 비용은 예약·주문 위험 검사 전에, 체결 가격은 원본에 슬리피지를 적용한 뒤 수량 한도 검사 전에 소수6자리로 확정한다. 동일한 확정 단가·체결당 수수료를 현금/예약/노출 검사와 반환 체결 및 회계가 사용한다. 총액만 반올림한 값으로 수량을 허용하지 않는다. 확정 단가가0 이하이면 미체결이며, 명시한 비음수 수수료가 반올림으로0이 되는 것은 이 정밀도 계약의 결과다. 원본 가격·비용 선언은 보존한다. 기존 잔량 예약이 체결 후 현금을 넘으면 같은 transaction에서 잔량을 취소한다. 과거 저장 체결을 재계산하거나 수정하지 않는다.
++
++## 상태·체결·평가
++
++| 명령 | 결과와 보호 |
++|---|---|
++| declare | 평가/원래 판단 고정. 중복 ID+동일 내용은 재사용, 다른 내용 충돌 |
++| hold | 정상 보류, 주문 없음. 데이터 실패와 구분 |
++| order(side,quantity) | 위험 검사 후 intent_id. buy는 원래 판단의 유효기간 안, sell은 고정한 reduce-only 정책과 실제 paper 보유/예약 수량 안 |
++| fill(intent_id,price_candidate_id) | 저장된 후보/원본 hash·회차 달력·EOD 시점/단위/통화 검증. 의도 뒤 첫 완료 봉과 명시 수량/거래량 가정으로 filled/partial/unfilled/unknown |
++| cancel(intent_id) | 미체결 잔량 취소·예약 해제. 기존 체결을 삭제하지 않음 |
++| stop/resume | 위험 증가 중지/해제. 매도 위험 축소·취소는 별도이고 재개 후에도 주문/체결마다 위험 검사 |
++| mark(price_candidate_id,slot 선택) | 최신 유효 완료 가격으로 평가. 선언한 slot과 봉 종료 시각이 일치해야 평가 표본 기록 |
++| deposit(amount) | 합성 입금만. 현금 보존식에 포함하고 투자 손익에서 제외. 현금흐름 조정 방법이 없는 순수익률/낙폭은 null |
++
++입력 가격은 요청의 `verified`/price 값이 아니라 저장된 분석 후보와 원자료에서 읽는다. 게시 자격 보류인 가격도 가격 자체가 유효하면 청산/평가 근거가 될 수 있다. 그렇다고 새 추천 자격을 부여하지 않는다. 가격429·미확인·원본/계약/달력 충돌·미래 수집은 보류한다. 기사 범주의 결과는 변경하지 않는다.
++
++현금 예약은 수량×판단 때 참고 가격+매수 비용이다. 체결 직전에 현재 현금·다른 예약·원래 예약 예산·보유/노출/손실 한도를 재검사한다. 가격 상승으로 예산이 부족하면 수량을 줄이거나 미체결이다. 원자료 거래량×volume_fraction의 정수 내림과 max_fill_shares로 제한하고 같은 봉에서 이미 사용한 합성 수량도 차감한다. 잔량은 다음 명시 fill 명령이나 cancel/expiry로 처리한다. 가격만으로 전량 체결을 선언하지 않는다. 실제 주문서/시장 충격 재현 모델은 아니다.
++
++fill의 원래 봉 마감, 원래 공급자 시각, 수집 확인, 명령 평가 시각을 구분한다. 첫 미래 봉은 종료 시각으로 선택하고 같은 의도에 동일 봉을 재사용하지 않는다. fill/비용/잔고는 한 분석 DB 트랜잭션이다. 완료 가격을 장 시작에 알고 있었다고 기록하지 않는다. 가정 체결 가격과 현재 평가 가격도 다르며, 오래된 fill을 나중에 처리하더라도 평가에는 해당 입력의 최신 유효 가격을 사용한다.
++
++사용한 가격이나 진입 기준에 의미 있는 가격/분할 기준 정정이 있으면 새 평가를 보류하고 기존 주문·현금과 이전 유효 결과를 보존한다. 무관한 응답 hash/metadata 변화만으로 체결을 취소하지 않는다. 원본 후보는 기존 분석 이력에, P1 상태/정정 시도는 명령 이벤트와 outbox에 남는다. 정정된 체결을 자동으로 재작성하는 기능은 P1에 없다.
++
++성과는 현금·수량·비용 포함 원가·실현/미실현·equity·입금을 뺀 총손익·순수익률·수수료·주문 수와 fill 수를 각각 제공한다. 비교는 평가 시작 때 이미 알려진 같은 종목 기준 가격 대비 비용 전 보유 결과다. 이는 초과수익이나 투자 우위의 증명이 아니다. 최대 낙폭은 선언한 평가 표본에서 계산한다. 중간 slot 누락은 null이며 현재 equity가 있다고 전체 낙폭을 확정하지 않는다. 현재 가격이 만료되면 equity/미실현 등은 미확인, 과거 완료 평가를 따로 표시한다. 연속 장중 낙폭을 보장하지 않는다.
++
++독립 예시: 현금2000 → 10주×100+비용2로998 → 4주×110−비용1로1437. 남은6주 원가601.2, 실현38.2. 가격108에서 미실현46.8, equity2085, 총손익85, 순수익률4.25%. 값은 합성 수용 검사이며 실제 운용 자금/수익이 아니다.
++
++## 영속화·복구·조회
++
++command_id+평가 ID의 원문 hash가 다르면 거절한다. 상태·명령 이벤트·조회용 outbox를 한 트랜잭션으로 저장한다. intent 커밋 후, fill/잔고 커밋 후, 조회 게시 후 각각 중단해도 같은 명령 재실행은 중복 주문/수수료 없이 최신 outbox를 게시한다. 낮은 revision의 뒤늦은 게시와 동일 revision의 다른 내용은 현재 결과를 덮지 못한다. 분석/조회 DB 동시 커밋을 요구하지 않는다.
++
++SQLite BEGIN IMMEDIATE로 같은 평가의 동시 명령을 직렬화한다. 기존 batch 잠금 파일을 삭제하거나 바꾸지 않는다. 배치 프로세스 supervisor와 paper 거래 상태는 별도 책임이다. 이 명시적 합성 명령은 예약 job으로 등록하지 않으며 실제 batch 유지보수 정책이나 운영 예약을 우회해 연구/외부 수집을 시작하지 않는다.
++
++평가당 최대100주문(선언은 더 작게 가능), 300명령, 100평가시점, 20합성입금이다. 가격 입력은 기존 최대64봉과 수집 상한을 재사용한다. 상태 스냅샷/outbox는 이 상한 안에서 보존한다. 평가를 무기한 이어 붙이지 말고 새 ID로 분리한다. 조회는 기존 performance 최근100문서를 사용한다. P2 장기 보존/자원 정책을 자동 도입하지 않았다.
++
++기존 GET `/api/performance`는 조회 DB의 performance 문서만 읽는다. paper 주문 제어 POST나 새로운 인증/계좌 경로는 없다. 성과 화면의 별도 패널은 ID·원래 판단 근거·부분체결·잔고·평가·이전 유효 결과를 표시하며 실행 버튼을 만들지 않는다.
++
++## 인계·운영 경계
++
++`P1_IMPLEMENTATION_REPORT.md`, `P1_CHANGED_FILES.json`, `artifacts/p1-paper-simulation/validation-results.json`과 final-candidate를 함께 검토한다. 기존 분석 테이블·automatic-eod·archive·인증/운영 정책은 보존한다. 새 schema는 별도 테이블 추가이며 대량 이관/삭제가 없다. rollback 때 기존 DB/실제 기록을 삭제하지 않으며 P1 테이블은 남겨도 이전 소스가 사용하지 않는다. 운영 적용·P2 반복 평가·P3 실거래는 별도 범위이며 이 worker가 진행하지 않았다.
+--- /dev/null
++++ b/terminal/assets/paper-simulation.js
+@@ -0,0 +1,22 @@
++import {escape,number,time,list,safeLink,reason} from './components.js';
++const states={completed:'처리 완료',open:'모의 주문 대기',partial:'일부 가정 체결',filled:'가정 체결 완료',unfilled:'미체결',unknown:'체결 근거 미확인',hold:'정상 보류 · 주문 없음',blocked:'안전 조건에 따라 보류',cancelled:'잔량 취소',expired:'주문 유효기간 경과'};
++const causes={declaration_pinned:'평가 기준 고정',paper_intent_recorded:'위험 검사를 거쳐 모의 주문 의도를 기록했어.',simulated_fill:'완료 봉을 참고해 가정 체결했어.',normal_hold_no_order:'정상 보류로 주문을 만들지 않았어.',
++ price_input_missing:'사용 가능한 가격 자료가 없어.',price_candidate_missing:'가격 근거를 확인할 수 없어.',subsequent_completed_price_missing:'주문 이후 완료 가격 확인 필요',
++ provider_rate_limited:'시세 공급자 호출 제한으로 대기 중',cash_or_reservation_limit:'비용과 다른 주문 예약액을 포함하면 현금이 부족해.',position_limit:'보유 수량 한도 초과',exposure_limit:'총노출 한도 초과',loss_limit:'손실 한도 도달',
++ risk_increase_stopped:'위험을 늘리는 신규 주문 중지',paper_resume_risk_rechecked_per_order:'주문마다 위험을 다시 확인하며 모의 처리를 재개해.',oversell:'보유·예약 수량을 넘는 매도는 할 수 없어.',
++ fill_capacity_or_risk_limit:'체결 수량 가정 또는 위험 한도로 미체결',unfilled_reservation_released:'잔량을 취소하고 예약을 해제했어.',used_price_corrected:'사용한 가격이 정정돼 평가를 보류했어.',used_price_basis_corrected:'가격 조정 기준 변경으로 평가를 보류했어.',
++ paper_mark_recorded:'완료 가격으로 모의 잔고를 평가했어.',synthetic_deposit:'합성 입금 · 투자 수익에서 제외',intent_expired:'주문 유효기간이 지나 잔량 예약을 해제했어.',remaining_reservation_unaffordable:'남은 예약액이 부족해 잔량을 취소했어.',
++ decision_expired:'원래 판단의 유효기간 경과',price_basis_changed:'가격·통화 기준 변경으로 보류',price_candidate_integrity:'가격 원본 연결 검증 실패',command_time_order:'평가 기간 또는 처리 시각 순서 불일치'};
++const n=x=>x===null||x===undefined?'미확인':number(Number(x));
++const dt=(label,value)=>`<dt>${label}</dt><dd>${escape(value)}</dd>`;
++export function simulationPanel(p){
++ const m=p.metrics,d=p.declaration,a=p.anchor,e=a.evidence||{},attempt=p.last_attempt;
++ return `<section class="panel" data-paper-simulation="${escape(p.evaluation_id)}"><header><h2>모의 주문·잔고 평가</h2><span class="badge warn">합성 격리 · 실거래 아님</span></header><p>${escape(p.summary)}</p><p class="notice">${escape(states[attempt.state]||'상태 미확인')} · ${escape(causes[attempt.reason]||reason(attempt.reason))}</p>
++ <dl>${dt('평가 통화',m.currency)}${dt('현금',n(m.cash))}${dt('예약 / 사용 가능',n(m.reserved)+' / '+n(m.available_cash))}${dt('보유 수량 / 남은 원가',n(m.quantity)+' / '+n(m.cost_basis))}${dt('실현 / 미실현 손익',n(m.realized_pnl)+' / '+n(m.unrealized_pnl))}${dt('자산 합계 / 총손익',n(m.equity)+' / '+n(m.total_pnl))}${dt('비용 / 합성 입금',n(m.fees)+' / '+n(m.deposits))}${dt('순수익률',n(m.net_return_pct)+(m.net_return_pct==null?'':'%'))}${dt('최대 낙폭',n(m.max_drawdown_pct)+(m.max_drawdown_pct==null?'':'%'))}${dt('동일 종목 단순 보유 비교 (비용 전)',n(m.benchmark_return_pct)+(m.benchmark_return_pct==null?'':'%'))}${dt('체결된 주문 / 체결 건수',n(m.filled_order_count)+' / '+n(m.fill_count))}${dt('평가 시작 / 확인 시각',time(m.start_at)+' / '+time(m.as_of))}</dl>
++ ${m.missing_valuation_slots.length?'<p class="notice">중간 평가 시점 '+m.missing_valuation_slots.length+'개 미확인 · 전체 낙폭을 확정할 수 없어.</p>':''}${m.valuation_reason?'<p class="notice">현재 평가 가격 미확인 · 현금과 원래 체결 기록을 보존해.</p>':''}${m.return_reason?'<p class="notice">외부 입금이 있어 수익률·낙폭은 별도 현금흐름 기준이 필요해. 입금은 총손익에서 제외했어.</p>':''}
++ ${p.last_valid_result&&(['blocked','unknown','unfilled','failed'].includes(attempt.state)||m.equity==null)?`<p class="notice">이전 유효 평가 보존: 총손익 ${escape(n(p.last_valid_result.total_pnl))} ${escape(m.currency)} · ${escape(time(p.last_valid_result.as_of))}. 현재 평가를 대신하지 않아.</p>`:''}
++ <h3>판단 근거</h3><p>${escape(e.title||d.symbol)}</p>${list(e.facts?.slice(0,2))}${list(e.counterevidence?.slice(0,2))}<p class="subtle">원본 마감 ${escape(time(e.source_at))} · 수집 ${escape(time(e.collected_at))} · 판단 ${escape(time(a.decided_at))}</p>${safeLink(e.source_ref)}
++ <div class="table-scroll" tabindex="0" role="region" aria-label="모의 주문과 가정 체결"><table><thead><tr><th>방향</th><th>주문 / 잔량</th><th>상태</th><th>가정 체결</th></tr></thead><tbody>${p.orders.map(o=>`<tr><td>${o.side==='buy'?'모의 매수':'모의 매도'}</td><td>${escape(n(o.quantity))} / ${escape(n(o.remaining))}</td><td>${escape(states[o.status]||'미확인')}</td><td>${o.fills.map(f=>`${escape(n(f.quantity))}주 × ${escape(n(f.price))} · 비용 ${escape(n(f.fee))} · 봉 마감 ${escape(time(f.ended_at))} / 수집 확인 ${escape(time(f.known_at))}`).join('<br>')||'체결 없음'}</td></tr>`).join('')}</tbody></table></div>
++ ${!p.orders.length?'<p class="empty">기록된 모의 주문 0건 · 처리 상태와 구분해서 확인해.</p>':''}
++ <details><summary>고정한 평가·체결 가정과 원래 기록</summary><p>현금 매수·보유 이내 매도, 매수 비용 포함 이동평균 원가. 금액은 소수 6자리 반올림. 완료 봉 참고 가정 체결이며 실제 체결가가 아니야.</p><dl>${dt('평가 종료',time(d.end_at))}${dt('매수 / 매도 건당 비용',n(d.fee_buy)+' / '+n(d.fee_sell))}${dt('슬리피지',n(d.slippage_bps)+' bp')}${dt('평가 기록',p.evaluation_id)}${dt('원래 게시 / 판단',a.publication_id+' / '+a.decision_id)}${dt('실제 게시 확인',a.publication_committed_at)}${dt('근거 기록 / 원문 해시',a.record_id+' / '+a.raw_hash)}${dt('정책 / 비용 / 체결 버전',a.policy_version+' / '+d.cost_version+' / '+d.fill_version)}</dl></details><p class="notice">${escape(p.limitation)}</p></section>`;
++}
+--- a/terminal/assets/views.js
++++ b/terminal/assets/views.js
+@@ -1,3 +1,4 @@
++import {simulationPanel} from './paper-simulation.js';
+ import {escape,scopeNames,badge,list,time,card,scopePanel,safeLink,labels,number,direction,reason,inputNotices} from './components.js';
+ export function overview(data) {return `<h1>시장 개요</h1><p class="subtle">추천 자격과 설명 가능한 근거를 구분해서 읽어.</p>${!Object.keys(data.scopes||{}).length?'<p class="notice">조회 자료를 확인할 수 없어. 정상 0건을 뜻하지 않아.</p>':`<div class="grid">${Object.values(data.scopes).map(scopePanel).join('')}</div>`}`;}
+ export function browse(data,{scope='all',search=''}={}) {const records=Object.values(data.scopes||{}).flatMap(g=>g.records).filter(r=>(scope==='all'||r.scope===scope)&&`${r.title} ${r.symbol||''}`.toLowerCase().includes(search.toLowerCase()));return `<h1>근거 탐색</h1><form class="toolbar" id="filters"><label>분류<select name="scope">${[['all','전체'],...Object.entries(scopeNames)].map(([v,l])=>`<option value="${v}" ${v===scope?'selected':''}>${l}</option>`).join('')}</select></label><label>종목·내용<input name="search" value="${escape(search)}" placeholder="종목명 또는 사건"></label><button>찾기</button></form><p class="subtle">${records.length}건 · 현재 유효성과 원래 분석 시각을 함께 확인해.</p><div class="grid">${records.map(r=>card(r,'evidence?scope='+scope+'&search='+encodeURIComponent(search))).join('')||'<p class="empty">이 필터에 해당하는 게시 자료가 없어.</p>'}</div>`;}
+@@ -12,6 +13,6 @@
+ function archiveLinks(data) {return (data.archives||[]).map(a=>`<section class="panel"><h2>${a.kind==='evidence'?'근거 보관본':'모의운용 보관본'}</h2><p>보관 기준 ${escape(time(a.snapshot_at))} · 서로 다른 DB의 동시 스냅샷을 뜻하지 않아.</p>${a.tables.map(t=>`<a class="back" href="#history/${encodeURIComponent(a.id)}/${encodeURIComponent(t)}">${escape(historyNames[t])} 페이지 조회 →</a>`).join('')||'<p class="subtle">화면에 공개할 과거 이력 항목 없음. 원본 보관은 유지돼.</p>'}</section>`).join('');}
+ function paperAssumptions(p){return p.rows?.some(r=>r.paper_policy)?`<details><summary>판단 당시 고정한 진입·비용 가정</summary><ul>${p.rows.filter(r=>r.paper_policy).map(r=>`<li>${escape(r.symbol)} · 가정 진입 ${escape(number(r.entry_price))} ${escape(r.currency)} · 왕복 비용 ${escape(number(r.paper_policy.round_trip_cost_bps/100))}% · ${escape(time(r.entry_known_at))}에 수집 확인</li>`).join('')}</ul></details>`:'';}
+ function paperReturn(r){return r.net_return_pct===null ? r.last_valid_result?.net_return_pct!=null ? `미확인 · 이전 결과 ${escape(r.last_valid_result.net_return_pct.toFixed(2))}% 보존 (현재 기준 재확인 필요)` : '미확인' : escape(r.net_return_pct.toFixed(2))+'%';}
+-export function performance(data) {return `<h1>모의운용 성과</h1><p class="subtle">판단 이후 관측으로 계산한 참고 결과야. 실거래 수익이 아니야.</p>${data.items.length?data.items.map(p=>`<section class="panel"><h2>${escape(p.label||'모의 판단 관측')}</h2><p>${escape(p.summary||'')}</p>${inputNotices(p.input_limits)}<div class="table-scroll" tabindex="0" role="region" aria-label="모의성과 표"><table><thead><tr><th>종목</th><th>판단</th><th>후속 관측</th><th>비용 반영 수익률</th><th>상태</th></tr></thead><tbody>${p.rows.map(r=>`<tr><td>${escape(r.symbol)}</td><td>${escape(time(r.decided_at))}</td><td>${escape(time(r.observed_at))}</td><td>${paperReturn(r)}</td><td>${escape(r.reason||'관측 완료')}</td></tr>`).join('')}</tbody></table></div>${paperAssumptions(p)}<p class="notice">${escape(p.limitation)}</p>${p.rotating_review_backlog?`<p class="notice">순차 재검토 대기 ${escape(number(p.rotating_review_backlog))}건 · 모든 판단을 이번 회차에 확인한 것은 아니야.</p>`:''}</section>`).join(''):'<p class="panel empty">검증할 모의 판단·후속 관측 자료가 없어. 수익률 0%를 뜻하지 않아.</p>'}${archiveLinks(data)}`;}
++export function performance(data) {return `<h1>모의운용 성과</h1><p class="subtle">가격 관측과 합성 모의 체결 평가를 구분해서 읽어. 실거래 수익이 아니야.</p>${data.items.length?data.items.map(p=>p.kind==='paper_simulation'?simulationPanel(p):`<section class="panel"><h2>${escape(p.label||'모의 판단 관측')}</h2><p>${escape(p.summary||'')}</p>${inputNotices(p.input_limits)}<div class="table-scroll" tabindex="0" role="region" aria-label="모의성과 표"><table><thead><tr><th>종목</th><th>판단</th><th>후속 관측</th><th>비용 반영 수익률</th><th>상태</th></tr></thead><tbody>${p.rows.map(r=>`<tr><td>${escape(r.symbol)}</td><td>${escape(time(r.decided_at))}</td><td>${escape(time(r.observed_at))}</td><td>${paperReturn(r)}</td><td>${escape(r.reason||'관측 완료')}</td></tr>`).join('')}</tbody></table></div>${paperAssumptions(p)}<p class="notice">${escape(p.limitation)}</p>${p.rotating_review_backlog?`<p class="notice">순차 재검토 대기 ${escape(number(p.rotating_review_backlog))}건 · 모든 판단을 이번 회차에 확인한 것은 아니야.</p>`:''}</section>`).join(''):'<p class="panel empty">검증할 모의 판단·후속 관측 자료가 없어. 수익률 0%를 뜻하지 않아.</p>'}${archiveLinks(data)}`;}
+ const executionLabels={blocked:'게시 보류',completed:'실행 완료',ok:'분석 완료',partial:'일부 완료',failed:'실패',watch:'주의 관찰',degraded:'일부 검사 미충족',unknown:'미확인',paused:'유지보수 중지',not_executed:'정책으로 미실행',timeout:'시간 제한 초과',interrupted:'중단',cleanup_incomplete:'종료 확인 필요',running:'실행 중'};
+ export function operations(data) {return `<h1>운영 기록</h1><p class="subtle">예약 여부·프로세스 종료·분석 결과·추천 자격은 서로 다른 상태야.</p>${data.items.length?data.items.map(r=>`<section class="panel"><header class="section-heading"><h2>${escape(r.label||'분석 작업')}</h2>${badge(r.state,executionLabels[r.state]||'미확인')}</header><p>${escape(r.summary||'상세 결과 미확인')}</p><dl><dt>마지막 시작</dt><dd>${escape(time(r.started_at))}</dd><dt>마지막 종료</dt><dd>${escape(time(r.completed_at))}</dd><dt>프로세스 종료</dt><dd>${r.process_returncode===null||r.process_returncode===undefined?'미확인':escape(r.process_returncode)}</dd><dt>분석 결과</dt><dd>${escape(executionLabels[r.semantic_status]||'미확인')}</dd></dl>${r.state==='paused'?'<p class="notice">유지보수 중지 상태야. 기록이 남아 있어도 현재 실행 중이라는 뜻은 아니야.</p>':''}<details><summary>정확한 실행 기록</summary><p class="mono">${escape(r.execution_id||'실행 이력 없음')}</p><p>${escape(r.started_at||'시작 기록 없음')} → ${escape(r.completed_at||'종료 기록 없음')}</p></details></section>`).join(''):'<p class="panel empty">새 실행 기록 없음. 예약 활성 여부는 확인되지 않았어.</p>'}`;}
+--- a/terminal/cli.py
++++ b/terminal/cli.py
+@@ -27,6 +27,9 @@
+     p.add_argument("--root", type=Path, default=ROOT)
+     commands = p.add_subparsers(dest="command", required=True)
+     commands.add_parser("init")
++    sub=commands.add_parser('paper-simulate',help='Explicit synthetic isolated simulation only; never scheduled')
++    sub.add_argument('--input',type=Path,required=True)
++    sub.add_argument('--isolated',action='store_true')
+     for name in ("preview", "run", "_worker"):
+         sub = commands.add_parser(name)
+         sub.add_argument("job", choices=("cycle", "observe", "recover"))
+@@ -48,6 +51,12 @@
+     root = args.root.resolve()
+     a, r = root/"state/terminal/analysis.sqlite3", root/"state/terminal/read.sqlite3"
+     policy = root/"configs/terminal-policy.json"
++    if args.command=='paper-simulate':
++        if not args.isolated:raise ValueError('isolated_paper_only')
++        if args.input.stat().st_size>200000:raise ValueError('simulation_input_limit')
++        result=service.simulate_paper(a,r,json.loads(args.input.read_text()),isolated=True)
++        print(canonical({'evaluation_id':result['evaluation_id'],'revision':result['revision'],'last_attempt':result['last_attempt']}))
++        return 0
+     if args.command == "preview":
+         print(canonical(preview(root,args.job,args.input)))
+         return 0
+--- /dev/null
++++ b/terminal/paper_execution.py
+@@ -0,0 +1,37 @@
++"""Pure simulated fills on subsequent verified EOD points, never broker execution."""
++from decimal import Decimal,ROUND_FLOOR
++from .paper_risk import decimal,money,assess,reserved,reservation
++from .domain import instant,identity
++
++
++def fill(state,order,points,as_of):
++    d=state['declaration']
++    used={x['ended_at'] for x in order['fills']}
++    possible=[p for p in points if instant(order['intent_at'])<instant(p['ended_at'])<=instant(as_of)
++              and instant(p['collected_at'])<=instant(as_of) and p['ended_at'] not in used
++              and instant(p['ended_at'])<=instant(order['expires_at'])]
++    possible.sort(key=lambda p:(instant(p['ended_at']),p['id']))
++    if not possible:return {'state':'unknown','reason':'subsequent_completed_price_missing'}
++    point=possible[0]
++    if any(p['ended_at']==point['ended_at'] and p['price']!=point['price'] for p in possible):return {'state':'unknown','reason':'conflicting_price'}
++    slip=decimal(d['slippage_bps'])/10000
++    # Fix stored terms BEFORE capacity/risk checks, not just when serializing.
++    price=decimal(money(decimal(point['price'])*(1+slip if order['side']=='buy' else 1-slip)))
++    fee=decimal(money(d['fee_buy'] if order['side']=='buy' else d['fee_sell']))
++    if price<=0:return {'state':'unfilled','reason':'price_invalid'}
++    volume=point.get('volume')
++    if volume is None:return {'state':'unknown','reason':'volume_unknown'}
++    volume_cap=int((decimal(volume)*decimal(d['volume_fraction'])).to_integral_value(rounding=ROUND_FLOOR))
++    volume_cap=max(0,volume_cap-sum(f['quantity'] for o in state['orders'] for f in o['fills'] if f['ended_at']==point['ended_at']))
++    qty=min(order['remaining'],d['max_fill_shares'],volume_cap)
++    if order['side']=='buy':
++        # Price gaps must fit the original reserved budget AND current risk.
++        budget=min(reservation(order,d),decimal(state['cash'])-reserved(state,order['intent_id']))
++        qty=min(qty,max(0,int(((budget-fee)/price).to_integral_value(rounding=ROUND_FLOOR))))
++    while qty>0 and assess(state,order['side'],qty,price,exclude=order['intent_id']):qty-=1
++    if qty<=0:return {'state':'unfilled','reason':'fill_capacity_or_risk_limit'}
++    if order['side']=='sell' and price*qty<fee:return {'state':'unfilled','reason':'proceeds_below_fee'}
++    body={'intent_id':order['intent_id'],'side':order['side'],'quantity':qty,'price':money(price),'fee':money(fee),
++          'ended_at':point['ended_at'],'known_at':point['collected_at'],'recorded_as_of':as_of,'point':point,
++          'assumption':'subsequent_completed_close_reference_not_actual_execution'}
++    return {'state':'filled' if qty==order['remaining'] else 'partial','reason':'simulated_fill','fill':dict(body,fill_id=identity(body))}
+--- /dev/null
++++ b/terminal/paper_order_store.py
+@@ -0,0 +1,43 @@
++"""P1 isolated simulation state/events/outbox; not the existing paper observation store."""
++import json,sqlite3
++from contextlib import contextmanager,closing
++from pathlib import Path
++from .domain import canonical,identity
++
++
++def initialize(path):
++    with closing(sqlite3.connect(path)) as db,db:
++        db.executescript('''
++        CREATE TABLE IF NOT EXISTS paper_simulations(id TEXT PRIMARY KEY, declaration_hash TEXT NOT NULL, payload TEXT NOT NULL);
++        CREATE TABLE IF NOT EXISTS paper_simulation_events(evaluation_id TEXT NOT NULL,command_id TEXT NOT NULL,request_hash TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(evaluation_id,command_id));
++        CREATE TABLE IF NOT EXISTS paper_simulation_outbox(evaluation_id TEXT NOT NULL,revision INTEGER NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(evaluation_id,revision));
++        ''')
++
++
++@contextmanager
++def transaction(path):
++    with closing(sqlite3.connect(Path(path).resolve().as_uri()+'?mode=rw',uri=True,timeout=5)) as db,db:
++        db.execute('BEGIN IMMEDIATE');yield db
++
++
++def state(db,key):
++    row=db.execute('SELECT payload FROM paper_simulations WHERE id=?',(key,)).fetchone()
++    return json.loads(row[0]) if row else None
++
++
++def repeated(db,key,command):
++    row=db.execute('SELECT request_hash,payload FROM paper_simulation_events WHERE evaluation_id=? AND command_id=?',(key,command['command_id'])).fetchone()
++    if row and row[0]!=identity(command):raise ValueError('command_identity_conflict')
++    return json.loads(row[1]) if row else None
++
++
++def commit(db,s,command,document):
++    key=s['declaration']['evaluation_id']
++    db.execute('INSERT OR REPLACE INTO paper_simulations VALUES(?,?,?)',(key,identity(s['declaration']),canonical(s)))
++    db.execute('INSERT INTO paper_simulation_events VALUES(?,?,?,?)',(key,command['command_id'],identity(command),canonical(s['last_attempt'])))
++    db.execute('INSERT INTO paper_simulation_outbox VALUES(?,?,?)',(key,s['revision'],canonical(document)))
++
++
++def latest(db,key):
++    row=db.execute('SELECT payload FROM paper_simulation_outbox WHERE evaluation_id=? ORDER BY revision DESC LIMIT 1',(key,)).fetchone()
++    return json.loads(row[0]) if row else None
+--- /dev/null
++++ b/terminal/paper_portfolio.py
+@@ -0,0 +1,52 @@
++"""Pure weighted-average paper accounting; six decimal half-up money."""
++from decimal import Decimal
++from .paper_risk import decimal,money,reserved
++from .domain import instant
++
++
++def apply_fill(state,f):
++    quantity=f['quantity'];notional=decimal(f['price'])*quantity;fee=decimal(f['fee'])
++    if f['side']=='buy':
++        state['cash']=money(decimal(state['cash'])-notional-fee)
++        state['cost_basis']=money(decimal(state['cost_basis'])+notional+fee)
++        state['quantity']+=quantity
++    else:
++        allocated=decimal(state['cost_basis']) if quantity==state['quantity'] else decimal(money(decimal(state['cost_basis'])*quantity/state['quantity']))
++        state['cash']=money(decimal(state['cash'])+notional-fee)
++        state['cost_basis']=money(decimal(state['cost_basis'])-allocated)
++        state['quantity']-=quantity
++        state['realized']=money(decimal(state['realized'])+notional-fee-allocated)
++    state['fees']=money(decimal(state['fees'])+fee)
++    assert decimal(state['cash'])>=0 and state['quantity']>=0
++
++
++def metrics(state,as_of):
++    d=state['declaration'];mark=state.get('mark');price=decimal(mark['price']) if mark else None
++    if mark and (not mark.get('valuation_valid_until') or instant(mark['valuation_valid_until'])<=instant(as_of)):price=None
++    equity=decimal(state['cash'])+price*state['quantity'] if price is not None else None
++    pnl=equity-decimal(d['initial_cash'])-decimal(state['deposits']) if equity is not None else None
++    # Deposits are supported for conservation, not cash-flow-adjusted return inference.
++    net=100*pnl/decimal(d['initial_cash']) if pnl is not None and decimal(state['deposits'])==0 else None
++    due=[t for t in d['valuation_times'] if instant(t)<=instant(as_of)]
++    observed={m['slot']:m for m in state['marks']}
++    missing=[t for t in due if t not in observed]
++    drawdown=None
++    if due and not missing and decimal(state['deposits'])==0:
++        peak=decimal(d['initial_cash']);worst=Decimal(0)
++        for t in due:
++            value=decimal(observed[t]['equity']);peak=max(peak,value);worst=max(worst,(peak-value)/peak*100)
++        drawdown=worst
++    benchmark=(price/decimal(state['anchor']['entry_price'])-1)*100 if price is not None else None
++    return {'cash':state['cash'],'reserved':money(reserved(state)),'available_cash':money(decimal(state['cash'])-reserved(state)),
++            'quantity':state['quantity'],'cost_basis':state['cost_basis'],'realized_pnl':state['realized'],
++            'unrealized_pnl':money(price*state['quantity']-decimal(state['cost_basis'])) if price is not None else None,
++            'equity':money(equity) if equity is not None else None,'total_pnl':money(pnl) if pnl is not None else None,
++            'net_return_pct':money(net) if net is not None else None,'max_drawdown_pct':money(drawdown) if drawdown is not None else None,
++            'benchmark_return_pct':money(benchmark) if benchmark is not None else None,
++            'fees':state['fees'],'deposits':state['deposits'],'filled_order_count':sum(bool(o['fills']) for o in state['orders']),
++            'fill_count':sum(len(o['fills']) for o in state['orders']),'currency':d['currency'],
++            'start_at':d['start_at'],'as_of':as_of,'mark_at':mark['ended_at'] if mark else None,
++            'missing_valuation_slots':missing,'return_reason':'external_flows_require_separate_return_method' if decimal(state['deposits']) else None,
++            'valuation_reason':'current_price_unverified' if price is None else None,
++            'drawdown_reason':'valuation_gaps_or_no_samples' if missing or not due else 'external_flows' if decimal(state['deposits']) else None,
++            'benchmark_definition':d['benchmark']}
+--- /dev/null
++++ b/terminal/paper_risk.py
+@@ -0,0 +1,65 @@
++"""Pure P1 paper capital risk. Research eligibility is not order authority."""
++from decimal import Decimal,InvalidOperation,ROUND_HALF_UP
++from .domain import instant
++
++
++def decimal(value):
++    if isinstance(value,bool):raise ValueError('numeric_contract')
++    try:d=Decimal(str(value))
++    except InvalidOperation:raise ValueError('numeric_contract') from None
++    if not d.is_finite():raise ValueError('numeric_contract')
++    return d
++
++
++def money(value):return str(decimal(value).quantize(Decimal('.000001'),rounding=ROUND_HALF_UP))
++
++
++def validate(d):
++    required=('evaluation_id','declared_at','start_at','end_at','strategy_version','research_policy','currency','symbol','market',
++              'initial_cash','max_exposure','max_loss','max_position_shares','max_orders','fee_buy','fee_sell','slippage_bps',
++              'max_fill_shares','volume_fraction','order_ttl_seconds','valuation_times','benchmark','cost_version','fill_version',
++              'cost_method','rounding','exit_rule','transfer_policy')
++    if any(k not in d for k in required):raise ValueError('declaration_incomplete')
++    if d.get('mode')!='paper' or d.get('synthetic') is not True:raise ValueError('isolated_paper_only')
++    if d['cost_method']!='weighted_average_including_buy_fees' or d['rounding']!='six_decimals_half_up':raise ValueError('accounting_policy_unknown')
++    if d['exit_rule']!='explicit_reduce_only' or d['transfer_policy']!='synthetic_deposits_only':raise ValueError('transition_policy_unknown')
++    if not instant(d['declared_at'])<=instant(d['start_at'])<instant(d['end_at']):raise ValueError('evaluation_time_order')
++    for k in ('initial_cash','max_exposure','max_loss'):
++        if decimal(d[k])<=0:raise ValueError('risk_limits_missing')
++    for k in ('fee_buy','fee_sell','slippage_bps'):
++        if decimal(d[k])<0:raise ValueError('cost_policy_invalid')
++    if decimal(d['slippage_bps'])>=10000:raise ValueError('slippage_policy_invalid')
++    for k in ('max_position_shares','max_orders','max_fill_shares','order_ttl_seconds'):
++        if type(d[k]) is not int or not 0<d[k]<=(604800 if k=='order_ttl_seconds' else 100000):raise ValueError('quantity_policy_invalid')
++    if d['max_orders']>100 or not 0<decimal(d['volume_fraction'])<=1:raise ValueError('simulation_bound')
++    times=d['valuation_times']
++    if not isinstance(times,list) or not 1<=len(times)<=100 or times!=sorted(set(times),key=instant):raise ValueError('valuation_schedule_invalid')
++    if any(not instant(d['start_at'])<instant(t)<=instant(d['end_at']) for t in times):raise ValueError('valuation_time_order')
++    if d['benchmark']!='same_asset_buy_hold_before_fees':raise ValueError('benchmark_unknown')
++    if any(not isinstance(d[k],str) or not d[k].strip() for k in ('evaluation_id','strategy_version','currency','symbol','market','cost_version','fill_version')):raise ValueError('declaration_identity_missing')
++
++
++def reservation(o,d):
++    return decimal(money(o['reference_price']))*o['remaining']+decimal(money(d['fee_buy'])) if o['side']=='buy' and o['status'] in ('open','partial','unknown','unfilled') else Decimal(0)
++
++
++def reserved(state,exclude=None):return sum((reservation(o,state['declaration']) for o in state['orders'] if o['intent_id']!=exclude),Decimal(0))
++
++
++def assess(state,side,quantity,price,*,exclude=None):
++    # Admission uses the same fixed unit price/fee as the persisted intent/fill.
++    d=state['declaration'];reasons=[];price=decimal(money(price))
++    if type(quantity) is not int or quantity<=0 or side not in ('buy','sell'):return ['order_shape_invalid']
++    if price<=0:return ['price_invalid']
++    if side=='sell':
++        held=sum(o['remaining'] for o in state['orders'] if o['intent_id']!=exclude and o['side']=='sell' and o['status'] in ('open','partial','unknown','unfilled'))
++        return ['oversell'] if quantity>state['quantity']-held else []
++    if state['stopped']:reasons.append('risk_increase_stopped')
++    other=reserved(state,exclude)
++    if decimal(state['cash'])-other<price*quantity+decimal(money(d['fee_buy'])):reasons.append('cash_or_reservation_limit')
++    pending=sum(o['remaining'] for o in state['orders'] if o['intent_id']!=exclude and o['side']=='buy' and o['status'] in ('open','partial','unknown','unfilled'))
++    if state['quantity']+pending+quantity>d['max_position_shares']:reasons.append('position_limit')
++    if price*(state['quantity']+quantity)+other>decimal(d['max_exposure']):reasons.append('exposure_limit')
++    pnl=decimal(state['cash'])+price*state['quantity']-decimal(d['initial_cash'])-decimal(state['deposits'])
++    if pnl<=-decimal(d['max_loss']):reasons.append('loss_limit')
++    return reasons
+--- /dev/null
++++ b/terminal/paper_simulation.py
+@@ -0,0 +1,179 @@
++"""Explicit isolated P1 command composition. Never called by daily cycle or GET."""
++import copy,json
++from datetime import timedelta
++from . import analysis_store,query,publication,paper_order_store as store,paper_risk as risk,paper_execution as execution,paper_portfolio as portfolio
++from .domain import identity,instant,candidate_identity
++from .session_calendar import evaluation_policy
++from .auto_performance import verified_points,make_decisions
++from .policy import source_validity
++
++
++def anchor(db,r,request,d):
++    row=db.execute('SELECT payload FROM auto_paper_decisions WHERE id=?',(request['decision_id'],)).fetchone()
++    if not row:raise ValueError('published_decision_missing')
++    a=json.loads(row[0]);receipt=query.receipt(r,a['publication_id'])
++    row=db.execute('SELECT payload FROM candidates WHERE id=?',(a['publication_id'],)).fetchone()
++    c=json.loads(row[0]) if row else {}
++    if c.get('synthetic') is not True or candidate_identity(c)!=c.get('candidate_id'):raise ValueError('synthetic_publication_required')
++    record=next((x for x in c['records'] if x['record_id']==a['record_id']),None)
++    if not receipt or receipt['outcome'] not in ('published','partial') or not receipt.get('committed_at'):raise ValueError('publication_unconfirmed')
++    reproduced=next((x for x in make_decisions(c,receipt) if x['decision_id']==a['decision_id']),None)
++    if not reproduced or any(a.get(k)!=reproduced.get(k) for k in ('entry_price','decided_at','basis_hash','raw_hash','input_hash','entry_known_at')):raise ValueError('decision_binding_mismatch')
++    if not record or record['qualification']!='eligible':raise ValueError('decision_ineligible')
++    if not instant(receipt['committed_at'])<=instant(a['decided_at'])<=instant(d['declared_at'])<instant(record['valid_until']):raise ValueError('decision_time_or_expiry')
++    if instant(a['entry_known_at'])>instant(a['decided_at']):raise ValueError('entry_not_known')
++    if any(a[k]!=d[k] for k in ('currency','symbol','market')) or c['policy_hash']!=identity(d['research_policy']) or c['strategy_version']!=d['strategy_version']:raise ValueError('declaration_publication_mismatch')
++    source=next((s for s in record['sources'] if s['source_id']==a['source_id']),None)
++    if not source or identity(source['raw'])!=a['raw_hash']:raise ValueError('anchor_source_mismatch')
++    entry_point={'ended_at':a['entry_ended_at'],'price':a['entry_price'],'split_events':source['raw'].get('provider_response',{}).get('chart',{}).get('result',[{}])[0].get('events',{}).get('splits',{})}
++    evidence={k:record.get(k) for k in ('title','facts','counterevidence')}
++    evidence.update(source_ref=source['source_ref'],source_at=source.get('session_close_at'),collected_at=source['collected_at'])
++    return dict(a,valid_until=record['valid_until'],policy_hash=c['policy_hash'],publication_committed_at=receipt['committed_at'],entry_point=entry_point,evidence=evidence)
++
++
++def points(a,db,cid,s,as_of):
++    if not cid:raise ValueError('price_input_missing')
++    row=db.execute('SELECT payload FROM candidates WHERE id=?',(cid,)).fetchone()
++    if not row:raise ValueError('price_candidate_missing')
++    c=json.loads(row[0]);d=s['declaration']
++    if candidate_identity(c)!=c.get('candidate_id') or c.get('synthetic') is not True:raise ValueError('price_candidate_integrity')
++    if c['policy_hash']!=identity(d['research_policy']):raise ValueError('price_policy_changed')
++    packet=c.get('calendar_evidence')
++    if not analysis_store.verified_calendar(a,packet,d['research_policy'],c['run_id'],as_of):raise ValueError('calendar_evidence_unverified')
++    p=evaluation_policy(d['research_policy'],packet,c['run_id'],as_of,True)
++    sources={x['source_id']:x for r in c['records']+c['excluded'] for x in r.get('sources',[]) if x['kind']=='daily_bar'}
++    if any(e.get('reason')=='provider_rate_limited' and 'recommendations' in e.get('scopes',[]) for e in c.get('input_reasons',[])):raise ValueError('provider_rate_limited')
++    for source in sources.values():
++        row=db.execute('SELECT payload FROM raw_sources WHERE id=?',(source['source_id'],)).fetchone()
++        original=json.loads(row[0]) if row else {}
++        if any(source.get(k)!=original.get(k) for k in ('raw','raw_hash','source_ref','symbol','market','currency','provider','price_basis')):raise ValueError('registered_source_mismatch')
++    values,errors=verified_points(list(sources.values()),p,as_of)
++    if errors:raise ValueError(errors[0])
++    if not values:raise ValueError('price_input_missing')
++    for point in values:
++        if point['basis_hash']!=s['anchor']['basis_hash']:raise ValueError('price_basis_changed')
++        source=sources[point['source_id']]
++        obs=next(x for x in source['raw']['observations'] if x['session_close_at']==point['ended_at'])
++        point['volume']=obs.get('volume')
++        point['valuation_valid_until']=source_validity(source,p,as_of)['valid_until']
++    # Later metadata may correct a previously used bar. Preserve original state,
++    # hold new evaluation; unrelated response hashes do not invalidate accounting.
++    used=[s['anchor']['entry_point']]+[f['point'] for o in s['orders'] for f in o['fills']]+([s['mark']] if s.get('mark') else [])
++    for old in used:
++        for new in values:
++            if new['ended_at']==old['ended_at'] and risk.decimal(new['price'])!=risk.decimal(old['price']):raise ValueError('used_price_corrected')
++            for key,event in new.get('split_events',{}).items():
++                at=float(event.get('date',key))
++                if instant(s['anchor']['entry_ended_at']).timestamp()<=at<=instant(old['ended_at']).timestamp() and event not in old.get('split_events',{}).values():raise ValueError('used_price_basis_corrected')
++    return sorted(values,key=lambda x:instant(x['ended_at']))
++
++
++def document(s):
++    result=portfolio.metrics(s,s['as_of']);attempt=s['last_attempt'];bad=attempt['state'] in ('blocked','unknown','unfilled','failed')
++    if bad:
++        for k in ('unrealized_pnl','equity','total_pnl','net_return_pct','max_drawdown_pct','benchmark_return_pct'):result[k]=None
++    elif result['equity'] is not None:s['last_valid_result']=copy.deepcopy(result)
++    orders=copy.deepcopy(s['orders'])
++    for order in orders:
++        for f in order['fills']:
++            point=f.pop('point')
++            f['source_evidence']={k:point.get(k) for k in ('id','source_id','raw_hash','source_ref','basis_hash','calendar_evidence_hash','provider_at')}
++    declaration={k:v for k,v in s['declaration'].items() if k!='research_policy'}
++    declaration['research_policy_hash']=identity(s['declaration']['research_policy'])
++    return {'id':'paper-simulation:'+s['declaration']['evaluation_id'],'kind':'paper_simulation','mode':'paper','synthetic':True,
++            'label':'격리 모의 주문·잔고 평가','revision':s['revision'],'state':'partial' if bad or result['equity'] is None or result['max_drawdown_pct'] is None else 'completed',
++            'summary':'합성 격리 모의 체결 · 실제 체결/투자 수익 아님','evaluation_id':s['declaration']['evaluation_id'],
++            'declaration':declaration,'anchor':s['anchor'],'metrics':result,'last_attempt':attempt,
++            'last_valid_result':s.get('last_valid_result'),'orders':orders,'transfers':s['transfers'],
++            'rows':[],'limitation':'완료 봉을 참고한 가정 체결이며 실제 유동성·체결을 보증하지 않아. 평가 시점 누락은 낙폭 0이 아니야.'}
++
++
++def apply(a,db,s,req):
++    d=s['declaration'];op=req['operation'];at=req['as_of']
++    if instant(at)<instant(s['as_of']) or not instant(d['start_at'])<=instant(at)<=instant(d['end_at']):raise ValueError('command_time_order')
++    s['as_of']=at
++    if op=='hold':return {'state':'hold','reason':'normal_hold_no_order'}
++    if op in ('stop','resume'):
++        s['stopped']=op=='stop';return {'state':'completed','reason':'risk_increase_stopped' if s['stopped'] else 'paper_resume_risk_rechecked_per_order'}
++    if op=='deposit':
++        amount=risk.decimal(req['amount'])
++        if amount<=0 or len(s['transfers'])>=20:raise ValueError('deposit_contract')
++        s['deposits']=risk.money(risk.decimal(s['deposits'])+amount);s['cash']=risk.money(risk.decimal(s['cash'])+amount)
++        s['transfers'].append({'command_id':req['command_id'],'amount':risk.money(amount),'at':at,'kind':'synthetic_deposit_not_profit'})
++        return {'state':'completed','reason':'synthetic_deposit'}
++    if op=='order':
++        side=req['side'];qty=req['quantity']
++        if len(s['orders'])>=d['max_orders']:raise ValueError('order_limit')
++        if side=='buy' and instant(at)>=instant(s['anchor']['valid_until']):raise ValueError('decision_expired')
++        # New buy uses the price known at the anchored judgment; bounded TTL
++        # prevents treating a stale judgment as a new recommendation.
++        price=s['anchor']['entry_price'] if side=='buy' else (s.get('mark') or {}).get('price')
++        if price is None:raise ValueError('price_input_missing')
++        reasons=risk.assess(s,side,qty,price)
++        if reasons:return {'state':'blocked','reason':reasons[0],'reasons':reasons}
++        oid=identity({'evaluation_id':d['evaluation_id'],'command_id':req['command_id']})
++        o={'intent_id':oid,'intent_at':at,'side':side,'quantity':qty,'remaining':qty,'reference_price':risk.money(price),
++           'expires_at':min(instant(at)+timedelta(seconds=d['order_ttl_seconds']),instant(d['end_at'])).isoformat(),
++           'status':'open','fills':[],'publication_id':s['anchor']['publication_id'],'record_id':s['anchor']['record_id'],
++           'decision_id':s['anchor']['decision_id'],'risk_receipt':{'state':'pass','as_of':at,'declaration_hash':identity(d),'reasons':[]}}
++        s['orders'].append(o);return {'state':'open','reason':'paper_intent_recorded','intent_id':oid}
++    if op in ('cancel','fill'):
++        o=next((x for x in s['orders'] if x['intent_id']==req['intent_id']),None)
++        if not o:raise ValueError('intent_missing')
++        if o['status'] in ('filled','cancelled','expired'):return {'state':o['status'],'reason':'intent_terminal'}
++        if op=='cancel':o['status']='cancelled';return {'state':'cancelled','reason':'unfilled_reservation_released'}
++        if instant(at)>instant(o['expires_at']):o['status']='expired';return {'state':'expired','reason':'intent_expired'}
++        values=points(a,db,req.get('price_candidate_id'),s,at)
++        outcome=execution.fill(s,o,values,at);o['status']=outcome['state'];o['last_reason']=outcome['reason']
++        if 'fill' in outcome:
++            f=outcome['fill'];portfolio.apply_fill(s,f);o['fills'].append(f);o['remaining']-=f['quantity'];s['mark']=values[-1]
++            if risk.reserved(s)>risk.decimal(s['cash']):o['status']='cancelled';o['last_reason']='remaining_reservation_unaffordable'
++        return {'state':o['status'],'reason':o['last_reason'],'intent_id':o['intent_id']}
++    if op=='mark':
++        values=points(a,db,req.get('price_candidate_id'),s,at);mark=values[-1]
++        s['mark']=mark
++        slot=req.get('slot')
++        if slot:
++            if slot not in d['valuation_times'] or instant(mark['ended_at'])!=instant(slot) or any(m['slot']==slot for m in s['marks']):raise ValueError('valuation_slot_conflict')
++            if instant(slot)<=instant(d['start_at']):raise ValueError('valuation_before_start')
++            s['marks'].append({'slot':slot,'equity':risk.money(risk.decimal(s['cash'])+risk.decimal(mark['price'])*s['quantity']),'point':mark})
++        return {'state':'completed','reason':'paper_mark_recorded'}
++    raise ValueError('paper_operation_unknown')
++
++
++def run(a,r,request,*,isolated=False,checkpoint=None):
++    if not isolated or request.get('synthetic') is not True or request.get('mode')!='paper':raise ValueError('isolated_paper_only')
++    if request.get('schema')!='pt.paper_simulation.v1' or not request.get('command_id'):raise ValueError('simulation_command_contract')
++    if len(json.dumps(request))>200000:raise ValueError('simulation_input_limit')
++    key=request['evaluation_id'];mark=checkpoint or (lambda *_:None)
++    with store.transaction(a) as db:
++        repeated=store.repeated(db,key,request);s=store.state(db,key)
++        if repeated:
++            doc=store.latest(db,key)
++        else:
++            if s is None:
++                if request['operation']!='declare':raise ValueError('evaluation_missing')
++                d=request['declaration'];risk.validate(d)
++                if d['evaluation_id']!=key or instant(request['as_of'])!=instant(d['declared_at']):raise ValueError('declaration_time_or_id')
++                binding=anchor(db,r,request,d)
++                s={'declaration':copy.deepcopy(d),'anchor':binding,'as_of':request['as_of'],'revision':0,'cash':risk.money(d['initial_cash']),
++                   'quantity':0,'cost_basis':'0.000000','realized':'0.000000','fees':'0.000000','deposits':'0.000000',
++                   'orders':[],'transfers':[],'marks':[],'mark':None,'stopped':False,'last_valid_result':None}
++                attempt={'state':'completed','reason':'declaration_pinned'}
++            else:
++                if request['operation']=='declare':raise ValueError('declaration_immutable_new_evaluation_required')
++                if s['revision']>=300:raise ValueError('evaluation_command_limit')
++                prior=copy.deepcopy(s)
++                try:attempt=apply(a,db,s,request)
++                except (ValueError,KeyError,TypeError,OverflowError) as exc:
++                    s=prior
++                    if instant(s['as_of'])<=instant(request['as_of'])<=instant(s['declaration']['end_at']):s['as_of']=request['as_of']
++                    attempt={'state':'blocked','reason':str(exc) if isinstance(exc,ValueError) else 'input_contract_invalid'}
++            s['revision']+=1;s['last_attempt']=dict(attempt,command_id=request['command_id'],as_of=request['as_of'])
++            doc=document(s);store.commit(db,s,request,doc)
++    mark('after_intent_commit' if request['operation']=='order' else 'after_fill_commit' if request['operation']=='fill' else 'after_state_commit')
++    # Publisher's monotone revision check prevents old outbox replay overtaking a
++    # newer command after the analysis transaction has released its writer lock.
++    publication.publish_document(r,'performance',doc['id'],doc)
++    mark('after_publication_commit')
++    return doc
+--- a/terminal/publication.py
++++ b/terminal/publication.py
+@@ -107,4 +107,13 @@
+     if table not in ("performance", "operations", "history"):
+         raise ValueError("not_a_projection")
+     with closing(sqlite3.connect(path)) as db, db:
++        if document.get('kind')=='paper_simulation':
++            db.execute('BEGIN IMMEDIATE')
++            old=db.execute(f'SELECT payload FROM {table} WHERE id=?',(key,)).fetchone()
++            if old:
++                prior=json.loads(old[0])
++                if prior['revision']>document['revision']:return
++                if prior['revision']==document['revision']:
++                    if canonical(prior)!=canonical(document):raise ValueError('simulation_projection_conflict')
++                    return
+         db.execute(f"INSERT OR REPLACE INTO {table} VALUES(?,?)", (key, canonical(document)))
+--- a/terminal/service.py
++++ b/terminal/service.py
+@@ -18,6 +18,8 @@
+         raise ValueError("analysis_and_query_database_must_differ")
+     analysis_store.initialize(analysis_db)
+     paper_store.initialize(analysis_db)
++    from .paper_order_store import initialize as initialize_simulations
++    initialize_simulations(analysis_db)
+     selected=policy or load_policy()
+     publication.initialize(read_db, selected["version"],identity(selected))
+ 
+@@ -82,3 +84,9 @@
+     result.update(input_id=key,synthetic=raw.get("synthetic") is True)
+     publication.publish_document(read_db,"performance",result["id"],result)
+     return result
++
++
++def simulate_paper(analysis_db,read_db,request,*,isolated=False,checkpoint=None):
++    if Path(analysis_db).resolve()==Path(read_db).resolve():raise ValueError('analysis_and_query_database_must_differ')
++    from .paper_simulation import run
++    return run(analysis_db,read_db,request,isolated=isolated,checkpoint=checkpoint)
+--- /dev/null
++++ b/tests_terminal/build_paper_simulation_fixture.py
+@@ -0,0 +1,24 @@
++"""Fresh synthetic P1 UI projections and explicit command examples. No network."""
++import argparse,json
++from pathlib import Path
++from unittest.mock import patch
++from tests_terminal.paper_simulation_fixture import SimulationFixture
++
++def build(folder):
++    folder=Path(folder);folder.mkdir(parents=True,exist_ok=False)
++    f=SimulationFixture(folder/'full');full=f.accounting()
++    (folder/'commands.json').write_text(json.dumps(f.commands,ensure_ascii=False,indent=2)+'\n')
++    (folder/'declaration.example.json').write_text(json.dumps(f.commands[0],ensure_ascii=False,indent=2)+'\n')
++    blocked=f.run('mark','2026-09-12T08:10:00+00:00')
++    p=SimulationFixture(folder/'partial');p.declaration['max_fill_shares']=4;p.declare();oid=p.buy();cid=p.source(10,100)
++    partial=p.run('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=cid)
++    g=SimulationFixture(folder/'gaps');g.declare();oid=g.buy();cid=g.source(10,100);g.run('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=cid)
++    cid=g.source(12,108);gaps=g.mark(12,cid)
++    z=SimulationFixture(folder/'hold');z.declare();hold=z.run('hold')
++    data={'synthetic_only':True,'full':full,'blocked':blocked,'partial':partial,'gaps':gaps,'hold':hold}
++    (folder/'paper-simulation.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
++    print('P1 synthetic source -> publication -> orders -> accounting projections generated')
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser();parser.add_argument('folder')
++    with patch('urllib.request.urlopen',side_effect=AssertionError('offline only')):build(parser.parse_args().folder)
+--- /dev/null
++++ b/tests_terminal/paper_simulation_fixture.py
+@@ -0,0 +1,63 @@
++"""Synthetic only: real collector/producer/stores/publication -> P1 simulation."""
++import copy,json,sqlite3
++from pathlib import Path
++from contextlib import closing
++from terminal import service,query,acquisition
++from terminal.producer import produce
++from tests_terminal.test_autonomy import setup_policy,loader,response_at,NOW
++
++
++class SimulationFixture:
++    def __init__(self,root):
++        self.root=Path(root);self.a=self.root/'state/terminal/analysis.sqlite3';self.r=self.root/'state/terminal/read.sqlite3'
++        self.p,self.manifest,self.response=setup_policy();service.initialize(self.a,self.r,self.p)
++        self.initial=self.source(9,120,'initial')
++        with closing(sqlite3.connect(self.a)) as db:self.decision=json.loads(db.execute('SELECT payload FROM auto_paper_decisions ORDER BY decided_at,id LIMIT 1').fetchone()[0])
++        from terminal import analysis_store
++        c=analysis_store.candidate(self.a,self.initial)
++        self.declaration={'evaluation_id':'synthetic-eval','mode':'paper','synthetic':True,'declared_at':NOW,'start_at':NOW,'end_at':'2026-09-14T08:10:00+00:00',
++          'strategy_version':c['strategy_version'],'research_policy':self.p,'currency':'KRW','market':'KR','symbol':'SYNTH','initial_cash':'2000',
++          'max_exposure':'2500','max_loss':'500','max_position_shares':20,'max_orders':20,'fee_buy':'2','fee_sell':'1','slippage_bps':'0',
++          'max_fill_shares':10,'volume_fraction':'0.01','order_ttl_seconds':400000,
++          'valuation_times':[f'2026-09-{i:02}T06:30:00+00:00' for i in (10,11,12)],'benchmark':'same_asset_buy_hold_before_fees',
++          'cost_version':'synthetic-cost-v1','fill_version':'synthetic-eod-fill-v1','cost_method':'weighted_average_including_buy_fees',
++          'rounding':'six_decimals_half_up','exit_rule':'explicit_reduce_only','transfer_policy':'synthetic_deposits_only'}
++        self.commands=[];self.known={9:120};self.count=0
++
++    def source(self,day,price,run=None,transform=None,limited=False):
++        values=[100,101,102,103,104,111,120,100,110,108,107,106][:day-2]
++        for previous,value in getattr(self,'known',{}).items():
++            if previous<=day:values[previous-3]=value
++        values[-1]=price
++        if hasattr(self,'known'):self.known[day]=price
++        data=response_at(self.response,day,values);at=f'2026-09-{day:02}T08:10:00+00:00'
++        if transform:transform(data)
++        raw=copy.deepcopy(self.manifest);raw['supplied_sources'][0].update(published_at=at,collected_at=at)
++        b=acquisition.collect(self.a,raw,run or f'price-{day}-{price}',policy=self.p,clock=lambda:at,calendar_loader=loader,
++                              fetcher=lambda *_:{'status':429} if limited else {'status':200,'body':json.dumps(data).encode()})
++        result=service.cycle(self.a,self.r,produce(b),policy=self.p,as_of=at,isolated=True)
++        return result['receipts'][0]['candidate_id']
++
++    def request(self,operation,at=NOW,**fields):
++        self.count+=1
++        return dict(schema='pt.paper_simulation.v1',synthetic=True,mode='paper',evaluation_id=self.declaration['evaluation_id'],
++                    command_id='command-'+str(self.count),operation=operation,as_of=at,**fields)
++
++    def run(self,operation,at=NOW,checkpoint=None,**fields):
++        req=self.request(operation,at,**fields);self.commands.append(req)
++        return service.simulate_paper(self.a,self.r,req,isolated=True,checkpoint=checkpoint)
++
++    def declare(self):return self.run('declare',declaration=self.declaration,decision_id=self.decision['decision_id'])
++
++    def buy(self,quantity=10):return self.run('order',side='buy',quantity=quantity)['last_attempt']['intent_id']
++
++    def mark(self,day,cid):return self.run('mark',f'2026-09-{day:02}T08:10:00+00:00',price_candidate_id=cid,slot=f'2026-09-{day:02}T06:30:00+00:00')
++
++    def accounting(self):
++        self.declare();buy=self.buy();p10=self.source(10,100)
++        self.run('fill','2026-09-10T08:10:00+00:00',intent_id=buy,price_candidate_id=p10);self.mark(10,p10)
++        sell=self.run('order','2026-09-10T08:10:00+00:00',side='sell',quantity=4)['last_attempt']['intent_id']
++        p11=self.source(11,110);self.run('fill','2026-09-11T08:10:00+00:00',intent_id=sell,price_candidate_id=p11);self.mark(11,p11)
++        p12=self.source(12,108);return self.mark(12,p12)
++
++    def current(self):return next(d for d in query.documents(self.r,'performance') if d.get('kind')=='paper_simulation')
+--- /dev/null
++++ b/tests_terminal/test_paper_rounding.py
+@@ -0,0 +1,96 @@
++"""Stored six-decimal execution terms must be the terms admitted by risk."""
++import unittest
++from decimal import Decimal
++from unittest.mock import patch
++from terminal import paper_risk as risk,paper_execution as execution,paper_portfolio as portfolio,service
++from tests_terminal.paper_simulation_fixture import SimulationFixture
++from tests_terminal.support import temporary
++
++
++def fixture():
++    d={'initial_cash':'1.000004','max_exposure':'10','max_loss':'10','max_position_shares':100,
++       'fee_buy':'0','fee_sell':'0','slippage_bps':'0','max_fill_shares':3,'volume_fraction':'1'}
++    o={'intent_id':'rounding','intent_at':'2026-01-03T12:00:00Z','side':'buy','remaining':4,
++       'reference_price':'.250001','expires_at':'2026-01-03T20:00:00Z','status':'open','fills':[]}
++    s={'declaration':d,'orders':[o],'cash':'1.000004','quantity':0,'cost_basis':'0','realized':'0',
++       'fees':'0','deposits':'0','stopped':False}
++    p={'id':'synthetic','ended_at':'2026-01-03T16:00:00Z','collected_at':'2026-01-03T16:00:01Z',
++       'price':'.3333346','volume':100}
++    return s,o,p
++
++
++class PaperRounding(unittest.TestCase):
++    def setUp(self):
++        network=patch('urllib.request.urlopen',side_effect=AssertionError('offline only'))
++        network.start();self.addCleanup(network.stop)
++
++    def fill(self,s,o,p):return execution.fill(s,o,[p],'2026-01-03T16:00:02Z')
++
++    def test_operator_cash_reproduction_uses_stored_price(self):
++        s,o,p=fixture();self.assertEqual(risk.reserved(s),Decimal('1.000004'))
++        result=self.fill(s,o,p);f=result['fill']
++        self.assertEqual(f['quantity'],2);self.assertEqual(f['price'],'0.333335')
++        self.assertLessEqual(Decimal(f['price'])*f['quantity']+Decimal(f['fee']),Decimal(s['cash']))
++        portfolio.apply_fill(s,f);self.assertEqual(s['cash'],'0.333334');self.assertEqual(s['cost_basis'],'0.666670')
++
++    def test_order_risk_and_reservation_use_rounded_reference_and_fee(self):
++        s,o,p=fixture();s['orders']=[];s['cash']='1.000005';s['declaration']['fee_buy']='.0000005'
++        self.assertIn('cash_or_reservation_limit',risk.assess(s,'buy',3,'.3333346'))
++        o.update(reference_price='.3333346',remaining=3)
++        self.assertEqual(risk.reservation(o,s['declaration']),Decimal('1.000006'))
++        s['cash']='1.000006';self.assertEqual(risk.assess(s,'buy',3,'.3333346'),[])
++        s['declaration']['max_exposure']='1.000004'
++        self.assertIn('exposure_limit',risk.assess(s,'buy',3,'.3333346'))
++
++    def test_zero_after_rounding_is_rejected_before_division(self):
++        for price in ('0','.00000049','-.0000001'):
++            with self.subTest(price=price):
++                s,o,p=fixture();p['price']=price
++                self.assertEqual(risk.assess(s,'buy',1,price),['price_invalid'])
++                self.assertNotIn('fill',self.fill(s,o,p))
++        s,o,p=fixture();p['price']='.0000005'
++        self.assertEqual(self.fill(s,o,p)['fill']['price'],'0.000001')
++
++    def test_fee_rounding_both_sides_matches_stored_accounting(self):
++        for raw_fee in ('.00000049','.0000005','.0000015'):
++            for side in ('buy','sell'):
++                with self.subTest(fee=raw_fee,side=side):
++                    s,o,p=fixture();s['declaration']['fee_'+side]=raw_fee
++                    o.update(side=side,remaining=1,reference_price='1');p['price']='.5000005'
++                    if side=='sell':s.update(quantity=1,cost_basis='.25')
++                    before=Decimal(s['cash']);f=self.fill(s,o,p)['fill']
++                    self.assertEqual(f['price'],'0.500001');self.assertEqual(f['fee'],risk.money(raw_fee))
++                    expected=before+(1 if side=='sell' else -1)*Decimal(f['price'])-Decimal(f['fee'])
++                    portfolio.apply_fill(s,f);self.assertEqual(Decimal(s['cash']),expected)
++                    self.assertEqual(s['fees'],risk.money(raw_fee))
++
++    def test_rounded_fee_blocks_overspend_and_proceeds_below_fee(self):
++        s,o,p=fixture();s['cash']='0.500000';o.update(remaining=1,reference_price='.5')
++        p['price']='.5';s['declaration']['fee_buy']='.0000005'
++        self.assertNotIn('fill',self.fill(s,o,p))
++        s,o,p=fixture();s.update(quantity=1,cost_basis='0');o.update(side='sell',remaining=1)
++        p['price']='.00000149';s['declaration']['fee_sell']='.0000015'
++        result=self.fill(s,o,p);self.assertEqual(result['reason'],'proceeds_below_fee');self.assertNotIn('fill',result)
++
++    def test_slippage_is_applied_before_price_is_fixed(self):
++        for side,expected in (('buy','0.550001'),('sell','0.450000')):
++            s,o,p=fixture();o.update(side=side,remaining=1,reference_price='1');p['price']='.5000005'
++            s['declaration']['slippage_bps']='1000';s.update(quantity=1,cost_basis='.25')
++            self.assertEqual(self.fill(s,o,p)['fill']['price'],expected)
++
++    def test_service_partial_fill_cancels_unaffordable_remainder_and_replays(self):
++        class FractionalFixture(SimulationFixture):
++            def source(self,day,price,*args,**kwargs):
++                return super().source(day,120.000002 if day==9 else price,*args,**kwargs)
++        with temporary() as root:
++            f=FractionalFixture(root);f.known[9]=120.000002
++            f.declaration.update(initial_cash='480.000008',fee_buy='0',max_fill_shares=3)
++            f.declare();oid=f.buy(4);cid=f.source(10,160.0000026)
++            doc=f.run('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=cid)
++            order=doc['orders'][0];self.assertEqual(order['fills'][0]['quantity'],2)
++            self.assertEqual(order['fills'][0]['price'],'160.000003')
++            self.assertEqual(order['status'],'cancelled');self.assertEqual(order['last_reason'],'remaining_reservation_unaffordable')
++            self.assertEqual(doc['metrics']['cash'],'160.000002');self.assertEqual(doc['metrics']['reserved'],'0.000000')
++            self.assertEqual(f.current(),doc)
++            self.assertEqual(service.simulate_paper(f.a,f.r,f.commands[-1],isolated=True),doc)
++            self.assertEqual(len(f.current()['orders'][0]['fills']),1)
+--- /dev/null
++++ b/tests_terminal/test_paper_simulation.py
+@@ -0,0 +1,241 @@
++import copy,json,sqlite3,unittest
++from pathlib import Path
++from contextlib import closing
++from unittest.mock import patch
++from terminal import service,publication,query,cli
++from terminal import paper_risk as risk
++from tests_terminal.support import temporary
++from tests_terminal.paper_simulation_fixture import SimulationFixture,NOW
++
++
++class PaperSimulation(unittest.TestCase):
++    def setUp(self):
++        self.tmp=temporary();self.addCleanup(self.tmp.cleanup);self.f=SimulationFixture(self.tmp.name)
++        self.network=patch('urllib.request.urlopen',side_effect=AssertionError('no external calls'));self.network.start();self.addCleanup(self.network.stop)
++
++    def counts(self):
++        with closing(sqlite3.connect(self.f.a)) as db:
++            return {t:db.execute('SELECT count(*) FROM '+t).fetchone()[0] for t in ('paper_simulation_events','paper_simulation_outbox','auto_paper_decisions','auto_paper_results')}
++
++    def test_S1_actual_publication_risk_intent_partial_fill_and_cancel(self):
++        f=self.f;f.declaration['max_fill_shares']=4;f.declare();oid=f.buy()
++        cid=f.source(10,100);doc=f.run('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=cid)
++        o=doc['orders'][0];self.assertEqual(o['status'],'partial');self.assertEqual(o['remaining'],6)
++        self.assertEqual(o['fills'][0]['quantity'],4);self.assertEqual(doc['metrics']['cash'],'1598.000000')
++        self.assertEqual(o['publication_id'],f.decision['publication_id']);self.assertEqual(o['decision_id'],f.decision['decision_id'])
++        self.assertEqual(o['risk_receipt']['state'],'pass');self.assertGreater(o['fills'][0]['ended_at'],o['intent_at'])
++        doc=f.run('cancel','2026-09-10T08:10:00+00:00',intent_id=oid)
++        self.assertEqual(doc['metrics']['reserved'],'0.000000');self.assertEqual(doc['orders'][0]['status'],'cancelled')
++
++    def test_S2_live_missing_policy_and_declared_identity_rejected(self):
++        f=self.f;req=f.request('declare',declaration=f.declaration,decision_id=f.decision['decision_id'])
++        for altered in (dict(req,mode='live'),dict(req,synthetic=False)):
++            with self.assertRaisesRegex(ValueError,'isolated_paper'):service.simulate_paper(f.a,f.r,altered,isolated=True)
++        with self.assertRaisesRegex(ValueError,'isolated_paper'):service.simulate_paper(f.a,f.r,req)
++        f.declaration.pop('fee_buy')
++        with self.assertRaisesRegex(ValueError,'declaration_incomplete'):f.declare()
++        self.assertEqual(self.counts()['paper_simulation_events'],0)
++
++    def test_S2_normal_hold_missing_price_and_zero_cash_are_distinct(self):
++        f=self.f;f.declare();hold=f.run('hold');self.assertEqual(hold['last_attempt']['state'],'hold');self.assertEqual(hold['orders'],[])
++        blocked=f.run('order',side='buy',quantity=20);self.assertEqual(blocked['last_attempt']['reason'],'cash_or_reservation_limit')
++        oid=f.buy();unknown=f.run('fill',intent_id=oid)
++        self.assertEqual(unknown['last_attempt']['reason'],'price_input_missing');self.assertEqual(unknown['orders'][0]['fills'],[])
++        self.assertIsNone(unknown['metrics']['net_return_pct'])
++
++    def test_S3_prior_bar_no_future_fill_or_client_verified_override(self):
++        f=self.f;f.declare();oid=f.buy()
++        doc=f.run('fill',intent_id=oid,price_candidate_id=f.initial,verified=True,price=1)
++        self.assertEqual(doc['last_attempt']['state'],'unknown');self.assertEqual(doc['orders'][0]['fills'],[])
++        self.assertEqual(doc['metrics']['cash'],'2000.000000')
++
++    def test_S3_source_forgery_rejected(self):
++        f=self.f;f.declare();oid=f.buy();cid=f.source(10,100)
++        # Real persisted candidate tampering is detected; no trusting verified:true.
++        with closing(sqlite3.connect(f.a)) as db,db:
++            c=json.loads(db.execute('SELECT payload FROM candidates WHERE id=?',(cid,)).fetchone()[0]);(c['records']+c['excluded'])[0]['title']='tamper'
++            db.execute('UPDATE candidates SET payload=? WHERE id=?',(json.dumps(c),cid))
++        doc=f.run('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=cid)
++        self.assertEqual(doc['last_attempt']['reason'],'price_candidate_integrity');self.assertEqual(doc['orders'][0]['fills'],[])
++
++    def test_S3_future_collection_and_future_calendar_rejected(self):
++        f=self.f;f.declare();oid=f.buy();cid=f.source(10,100)
++        early=f.run('fill',intent_id=oid,price_candidate_id=cid)
++        self.assertEqual(early['last_attempt']['reason'],'calendar_evidence_unverified')
++        self.assertEqual(early['orders'][0]['fills'],[])
++        # Rehashing the stored candidate is insufficient to legitimize altered raw price evidence.
++        from terminal.domain import candidate_identity,canonical
++        with closing(sqlite3.connect(f.a)) as db,db:
++            c=json.loads(db.execute('SELECT payload FROM candidates WHERE id=?',(cid,)).fetchone()[0]);source=(c['records']+c['excluded'])[0]['sources'][0]
++            source['collected_at']='2026-09-11T08:10:00Z';c['candidate_id']=candidate_identity(c);changed=c['candidate_id']
++            db.execute('INSERT INTO candidates VALUES(?,?,?,?,?)',(changed,c['run_id'],canonical(c),NOW,None))
++        doc=f.run('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=changed)
++        self.assertEqual(doc['last_attempt']['reason'],'collection_time_order');self.assertEqual(doc['orders'][0]['fills'],[])
++
++    def test_S3_used_price_correction_preserves_original_accounting_and_last_good(self):
++        f=self.f;before=f.accounting();cid=f.source(12,109,'corrected-mark')
++        doc=f.run('mark','2026-09-12T08:10:00+00:00',price_candidate_id=cid)
++        self.assertEqual(doc['last_attempt']['reason'],'used_price_corrected')
++        self.assertIsNone(doc['metrics']['equity']);self.assertEqual(doc['last_valid_result'],before['metrics'])
++        self.assertEqual(doc['orders'],before['orders']);self.assertEqual(doc['metrics']['cash'],'1437.000000')
++
++    def test_S4_loss_and_position_limits_expiry_and_reduction_while_stopped(self):
++        f=self.f;f.declare();oid=f.buy();cid=f.source(10,100)
++        f.run('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=cid);f.run('stop','2026-09-10T08:10:00+00:00')
++        sell=f.run('order','2026-09-10T08:10:00+00:00',side='sell',quantity=10)
++        self.assertEqual(sell['last_attempt']['state'],'open')
++        oversell=f.run('order','2026-09-10T08:10:00+00:00',side='sell',quantity=1);self.assertEqual(oversell['last_attempt']['reason'],'oversell')
++        # Pure risk independent boundary: loss includes fees, external deposits are not gains.
++        state={'declaration':f.declaration,'orders':[],'cash':'500','quantity':1,'deposits':'0','stopped':False}
++        self.assertIn('loss_limit',risk.assess(state,'buy',1,'100'))
++        state.update(cash='10000',quantity=20);self.assertIn('position_limit',risk.assess(state,'buy',1,'100'))
++
++    def test_S4_full_exit_clears_basis(self):
++        f=self.f;f.accounting();sell=f.run('order','2026-09-12T08:10:00+00:00',side='sell',quantity=6)['last_attempt']['intent_id']
++        cid=f.source(13,107);doc=f.run('fill','2026-09-13T08:10:00+00:00',intent_id=sell,price_candidate_id=cid)
++        self.assertEqual(doc['metrics']['quantity'],0);self.assertEqual(doc['metrics']['cost_basis'],'0.000000')
++        self.assertEqual(doc['metrics']['cash'],'2078.000000');self.assertEqual(doc['metrics']['total_pnl'],'78.000000')
++
++    def test_S4_zero_volume_and_expiry_release_reservation(self):
++        f=self.f;f.declaration['order_ttl_seconds']=90000;f.declare();oid=f.buy()
++        def zero_volume(data):data['chart']['result'][0]['indicators']['quote'][0]['volume'][-1]=0
++        cid=f.source(10,100,transform=zero_volume)
++        doc=f.run('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=cid)
++        self.assertEqual(doc['orders'][0]['status'],'unfilled');self.assertEqual(doc['orders'][0]['fills'],[])
++        doc=f.run('fill','2026-09-11T08:10:00+00:00',intent_id=oid,price_candidate_id=cid)
++        self.assertEqual(doc['orders'][0]['status'],'expired');self.assertEqual(doc['metrics']['reserved'],'0.000000')
++
++    def test_S2_price_rate_limit_does_not_create_fill_and_preserves_evaluation(self):
++        f=self.f;before=f.accounting();cid=f.source(13,107,limited=True)
++        doc=f.run('mark','2026-09-13T08:10:00+00:00',price_candidate_id=cid)
++        self.assertEqual(doc['last_attempt']['reason'],'provider_rate_limited');self.assertEqual(doc['last_valid_result'],before['metrics'])
++        self.assertEqual(doc['orders'],before['orders']);self.assertIsNone(doc['metrics']['total_pnl'])
++
++    def test_S3_basis_and_relevant_split_change_held_but_unrelated_metadata_accepted(self):
++        f=self.f;before=f.accounting()
++        def unrelated(data):data['chart']['result'][0]['meta']['synthetic_note']='unrelated revision'
++        cid=f.source(12,108,'unrelated',transform=unrelated)
++        doc=f.run('mark','2026-09-12T08:10:00+00:00',price_candidate_id=cid)
++        self.assertEqual(doc['last_attempt']['state'],'completed');self.assertEqual(doc['metrics']['total_pnl'],'85.000000')
++        from terminal.domain import instant
++        def split(data):data['chart']['result'][0]['events']={'splits':{'s':{'date':instant('2026-09-10T01:00:00Z').timestamp(),'numerator':2,'denominator':1}}}
++        cid=f.source(12,108,'split',transform=split)
++        doc=f.run('mark','2026-09-12T08:10:00+00:00',price_candidate_id=cid)
++        self.assertEqual(doc['last_attempt']['reason'],'used_price_basis_corrected');self.assertIsNone(doc['metrics']['equity'])
++        # Pinning protects against a newly offered contract/currency too.
++        f.p['version']='basis-change';f.p['price_contracts']['yahoo_chart']['price_basis']='another-basis'
++        cid=f.source(13,107,'basis-change')
++        doc=f.run('mark','2026-09-13T08:10:00+00:00',price_candidate_id=cid)
++        self.assertEqual(doc['last_attempt']['reason'],'price_policy_changed')
++
++    def test_S6_explicit_cli_and_actual_readonly_http_projection(self):
++        import io
++        from contextlib import redirect_stdout
++        from fastapi.testclient import TestClient
++        from terminal.auth import Auth
++        from terminal.web import create_app
++        f=self.f;req=f.request('declare',declaration=f.declaration,decision_id=f.decision['decision_id'])
++        path=f.root/'synthetic-command.json';path.write_text(json.dumps(req))
++        with redirect_stdout(io.StringIO()):self.assertEqual(cli.main(['--root',str(f.root),'paper-simulate','--isolated','--input',str(path)]),0)
++        with self.assertRaisesRegex(ValueError,'isolated_paper'):cli.main(['--root',str(f.root),'paper-simulate','--input',str(path)])
++        auth=Auth('synthetic-secret-long-enough-for-p1',users={'viewer':{'active':True,'roles':['viewer']}})
++        app=create_app(f.r,auth=auth,secure_cookie=False)
++        with TestClient(app) as client:
++            client.cookies.set('pt_session',auth.token({'username':'viewer','roles':['viewer'],'source':'local'}))
++            before=f.r.read_bytes()
++            with patch('subprocess.Popen',side_effect=AssertionError('HTTP must not execute')):
++                response=client.get('/api/performance');self.assertEqual(response.status_code,200)
++                self.assertTrue(any(x.get('kind')=='paper_simulation' for x in response.json()['items']))
++                self.assertEqual(client.get('/assets/paper-simulation.js').status_code,200)
++            self.assertEqual(before,f.r.read_bytes())
++
++    def test_S6_dependency_direction_keeps_pure_logic_and_readers_separate(self):
++        import ast
++        root=Path(__file__).resolve().parents[1]/'terminal'
++        for file in ('paper_risk','paper_execution','paper_portfolio'):
++            tree=ast.parse((root/(file+'.py')).read_text())
++            names={n.name.split('.')[0] for node in ast.walk(tree) if isinstance(node,ast.Import) for n in node.names}
++            names|={(node.module or '').split('.')[0] for node in ast.walk(tree) if isinstance(node,ast.ImportFrom)}
++            self.assertFalse(names&{'sqlite3','urllib','subprocess','web','query','publication','paper_order_store'})
++        for file in ('web','query'):
++            self.assertNotIn('paper_simulation',(root/(file+'.py')).read_text())
++
++    def test_S5_concurrent_requests_reserve_once_and_do_not_overspend(self):
++        from concurrent.futures import ThreadPoolExecutor
++        f=self.f;f.declare();req=f.request('order',side='buy',quantity=10)
++        with ThreadPoolExecutor(max_workers=2) as pool:
++            results=list(pool.map(lambda _:service.simulate_paper(f.a,f.r,req,isolated=True),range(2)))
++        self.assertEqual(results[0],results[1]);self.assertEqual(len(f.current()['orders']),1)
++        self.assertEqual(self.counts()['paper_simulation_events'],2)
++        denied=f.run('order',side='buy',quantity=10);self.assertEqual(denied['last_attempt']['state'],'blocked')
++
++    def test_S6_old_price_does_not_become_current_valuation_on_later_hold(self):
++        f=self.f;before=f.accounting();doc=f.run('hold','2026-09-14T08:10:00+00:00')
++        self.assertIsNone(doc['metrics']['equity']);self.assertEqual(doc['metrics']['valuation_reason'],'current_price_unverified')
++        self.assertEqual(doc['last_valid_result'],before['metrics'])
++
++    def test_S5_declaration_and_command_order_cannot_be_rewritten(self):
++        f=self.f;f.declare()
++        with self.assertRaisesRegex(ValueError,'immutable'):f.declare()
++        doc=f.run('hold','2026-09-15T08:10:00+00:00');self.assertEqual(doc['last_attempt']['reason'],'command_time_order')
++        doc=f.run('hold',NOW);self.assertEqual(doc['last_attempt']['state'],'hold')
++
++    def test_S4_gap_resizes_within_original_reservation(self):
++        f=self.f;f.declare();oid=f.buy();cid=f.source(10,150)
++        doc=f.run('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=cid)
++        self.assertEqual(doc['orders'][0]['fills'][0]['quantity'],8)
++        self.assertEqual(doc['metrics']['cash'],'798.000000');self.assertGreaterEqual(risk.decimal(doc['metrics']['available_cash']),0)
++
++    def test_S4_reservations_stop_and_oversell(self):
++        f=self.f;f.declare();f.buy()
++        blocked=f.run('order',side='buy',quantity=10);self.assertEqual(blocked['last_attempt']['state'],'blocked')
++        f.run('stop');blocked=f.run('order',side='buy',quantity=1);self.assertEqual(blocked['last_attempt']['reason'],'risk_increase_stopped')
++        f.run('resume');self.assertEqual(f.current()['last_attempt']['state'],'completed')
++        f.run('order',side='sell',quantity=1);self.assertNotEqual(f.current()['last_attempt']['state'],'open')
++
++    def test_S5_all_commit_interruptions_retry_without_duplicates(self):
++        f=self.f;f.declare()
++        def fail(name):
++            if name==target:raise RuntimeError(name)
++        for operation,fields,target,at in [('order',{'side':'buy','quantity':10},'after_intent_commit',NOW)]:
++            req=f.request(operation,at,**fields)
++            with self.assertRaises(RuntimeError):service.simulate_paper(f.a,f.r,req,isolated=True,checkpoint=fail)
++            before=self.counts();doc=service.simulate_paper(f.a,f.r,req,isolated=True);self.assertEqual(before,self.counts())
++        oid=doc['orders'][0]['intent_id'];cid=f.source(10,100);target='after_fill_commit'
++        req=f.request('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=cid)
++        with self.assertRaises(RuntimeError):service.simulate_paper(f.a,f.r,req,isolated=True,checkpoint=fail)
++        before=self.counts();doc=service.simulate_paper(f.a,f.r,req,isolated=True);self.assertEqual(before,self.counts());self.assertEqual(doc['metrics']['cash'],'998.000000')
++        target='after_publication_commit';req=f.request('hold','2026-09-10T08:10:00+00:00')
++        with self.assertRaises(RuntimeError):service.simulate_paper(f.a,f.r,req,isolated=True,checkpoint=fail)
++        before=self.counts();old=f.current();self.assertEqual(service.simulate_paper(f.a,f.r,req,isolated=True),old);self.assertEqual(before,self.counts())
++        with self.assertRaisesRegex(ValueError,'identity_conflict'):service.simulate_paper(f.a,f.r,dict(req,operation='stop'),isolated=True)
++
++    def test_S6_independent_accounting_2000_998_1437_85(self):
++        doc=self.f.accounting();m=doc['metrics']
++        for key,value in {'cash':'1437.000000','cost_basis':'601.200000','realized_pnl':'38.200000','unrealized_pnl':'46.800000',
++                          'equity':'2085.000000','total_pnl':'85.000000','net_return_pct':'4.250000','fees':'3.000000'}.items():self.assertEqual(m[key],value,key)
++        self.assertEqual(m['quantity'],6);self.assertEqual(m['filled_order_count'],2);self.assertEqual(m['fill_count'],2)
++        self.assertAlmostEqual(float(m['max_drawdown_pct']),100*12/2097,places=6)
++
++    def test_S6_missing_intermediate_mark_keeps_current_equity_but_unknown_drawdown(self):
++        f=self.f;f.declare();oid=f.buy();cid=f.source(10,100)
++        f.run('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=cid)
++        cid=f.source(12,108);doc=f.mark(12,cid)
++        self.assertIsNotNone(doc['metrics']['equity']);self.assertIsNone(doc['metrics']['max_drawdown_pct']);self.assertEqual(len(doc['metrics']['missing_valuation_slots']),2)
++
++    def test_S6_deposit_not_profit_and_old_projection_cannot_replace_new(self):
++        f=self.f;old=f.accounting();doc=f.run('deposit','2026-09-12T08:10:00+00:00',amount='500')
++        self.assertEqual(doc['metrics']['equity'],'2585.000000');self.assertEqual(doc['metrics']['total_pnl'],'85.000000')
++        self.assertIsNone(doc['metrics']['net_return_pct']);self.assertIsNone(doc['metrics']['max_drawdown_pct'])
++        publication.publish_document(f.r,'performance',old['id'],old);self.assertEqual(f.current(),doc)
++
++    def test_S6_readonly_query_during_analysis_write_and_existing_observation_untouched(self):
++        f=self.f;before=next(d for d in query.documents(f.r,'performance') if d['id']=='automatic-eod');f.declare();f.run('hold')
++        with closing(sqlite3.connect(f.a)) as db:
++            db.execute('BEGIN IMMEDIATE')
++            with patch('subprocess.Popen',side_effect=AssertionError('GET process')):
++                doc=f.current();self.assertEqual(doc['last_attempt']['state'],'hold')
++            db.rollback()
++        self.assertEqual(next(d for d in query.documents(f.r,'performance') if d['id']=='automatic-eod'),before)
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/tests_terminal/test_paper_simulation_ui.mjs
+@@ -0,0 +1,32 @@
++import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
++import {performance} from '../terminal/assets/views.js';
++const folder=process.env.PT_PAPER_SIMULATION_FIXTURE;
++if(!folder)throw Error('Generate a fresh PT_PAPER_SIMULATION_FIXTURE first');
++const f=JSON.parse(fs.readFileSync(path.join(folder,'paper-simulation.json'),'utf8'));
++const render=x=>performance({items:[x]});
++test('S1/S6 real projection renders paper accounting and meaningful cost values',()=>{
++ const html=render(f.full);for(const text of ['합성 격리 · 실거래 아님','1,437','601.2','38.2','46.8','2,085','4.25%','모의 매수','모의 매도','가격 관측과 합성 모의 체결 평가'])assert.ok(html.includes(text),text);
++ assert.match(html,/체결된 주문 \/ 체결 건수/);assert.equal(f.full.metrics.total_pnl,'85.000000');
++});
++test('S1 judgment evidence and original source times remain visible and traceable',()=>{
++ const html=render(f.full);assert.match(html,/판단 근거/);assert.match(html,/원본 마감/);assert.match(html,/수집 확인/);assert.ok(html.includes(f.full.anchor.decision_id));assert.ok(html.includes(f.full.anchor.raw_hash));
++ assert.ok(f.full.anchor.evidence.facts.length);assert.match(html,/원문 열기/);
++});
++test('S4 partial fills show requested quantity remaining and actual fee',()=>{
++ const html=render(f.partial);assert.match(html,/일부 가정 체결/);assert.match(html,/10 \/ 6/);assert.match(html,/4주 × 100 · 비용 2/);assert.equal(f.partial.metrics.quantity,4);
++});
++test('S6 missing intermediate marks are unknown drawdown not zero',()=>{
++ const html=render(f.gaps);assert.match(html,/중간 평가 시점 2개 미확인/);assert.match(html,/<dt>최대 낙폭<\/dt><dd>미확인<\/dd>/);assert.notEqual(f.gaps.metrics.equity,null);
++});
++test('S2 normal hold with zero orders is different from price failure and last-good',()=>{
++ assert.match(render(f.hold),/정상 보류 · 주문 없음/);assert.match(render(f.hold),/기록된 모의 주문 0건/);
++ const html=render(f.blocked);assert.match(html,/사용 가능한 가격 자료가 없어/);assert.match(html,/이전 유효 평가 보존: 총손익 85/);assert.match(html,/<dt>자산 합계 \/ 총손익<\/dt><dd>미확인 \/ 미확인<\/dd>/);
++});
++test('read-only simulation UI escapes source text and has no order submission controls',()=>{
++ const v=structuredClone(f.full);v.anchor.evidence.title='<img src=x onerror=alert(1)>';
++ const html=render(v);assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<button|<form|onerror=alert\(1\)>/);
++});
++test('export actual renderer HTML with existing tokens; not an actual browser claim',()=>{
++ const out=path.join(folder,'rendered');fs.mkdirSync(out,{recursive:true});const css=fs.readFileSync(new URL('../terminal/assets/tokens.css',import.meta.url),'utf8');
++ for(const [name,value] of Object.entries(f)){if(name==='synthetic_only')continue;fs.writeFileSync(path.join(out,name+'.html'),`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><main>${render(value)}</main></html>`);}
++});

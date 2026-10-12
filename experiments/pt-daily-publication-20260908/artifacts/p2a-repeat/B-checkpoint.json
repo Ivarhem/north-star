@@ -1,0 +1,15 @@
+{
+  "at": "2026-09-09T13:06:06.322504+00:00",
+  "status": "implemented_and_locally_tested",
+  "checkpoint": "B",
+  "tests": "final-python.log: 52 passed (P2-A21 + P1 31)",
+  "real_child_exit": 77,
+  "recovery": "stable inode flock released; exact durable event reconciled; no duplicate fill",
+  "source_hashes": {
+    "terminal/paper_plan.py": "be46d424c0e4bf1f2ba1df77d2e706d4f68b2ec2d2963625ca2820c0e163df5a",
+    "terminal/paper_run_store.py": "15cab2cd40132b90c6fa1d11bf298f7fc3d93e66cb9cb256042a97ae32bc0013",
+    "terminal/paper_runner.py": "bbf3bb51a4478fdb747d073beb929fbf413854832fa86ff7d1527cff413cb0f6",
+    "terminal/paper_simulation.py": "aad20d4c5f37c4703712891a5c5477636ad4515556ed7246bd92996aef4dc8f5",
+    "tests_terminal/test_paper_repeat.py": "bcfa62dd417a28fe5949aed7c4492d0ab6ec7d16cd21bf82b9ce2588e3ff9bd1"
+  }
+}

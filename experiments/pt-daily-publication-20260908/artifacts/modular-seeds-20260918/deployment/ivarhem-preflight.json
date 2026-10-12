@@ -1,0 +1,65 @@
+{
+  "root": "/service/services/paper_trader_releases/terminal-20260916-research-levels-01",
+  "writable": false,
+  "files": {
+    "terminal/auto_performance.py": "7af06024b85ca80e49a61e6b9d6881d5da010428501e6c70d0c5fad4ec38b76e",
+    "terminal/selection_observations.py": null,
+    "terminal/observation_model.py": null,
+    "terminal/observation_sources.py": null,
+    "terminal/service.py": "9994ad0a6ae71360f37ce5588476ff940963b7cea776c413945f07942827a5fb",
+    "terminal/analysis.py": "1286b3768780070c839e7f73ab5d82208754e8cd845bd5ad9a7a6ce1b03ad200",
+    "terminal/publication.py": "d09077e7b67e7092124e2c12eabd345054c444c4962d583bdc702ac0cd72ac60",
+    "terminal/query.py": "a783d704600301577d1cefceeb1c7f15e6c1efb842ffc2cdc7549ef23121cc86"
+  },
+  "db_readable": false,
+  "comparison": [
+    {
+      "path": "terminal/auto_performance.py",
+      "exists": true,
+      "matches_local_baseline": false
+    },
+    {
+      "path": "terminal/selection_observations.py",
+      "exists": false,
+      "matches_local_baseline": false
+    },
+    {
+      "path": "terminal/observation_model.py",
+      "exists": false,
+      "matches_local_baseline": false
+    },
+    {
+      "path": "terminal/observation_sources.py",
+      "exists": false,
+      "matches_local_baseline": false
+    },
+    {
+      "path": "terminal/service.py",
+      "exists": true,
+      "matches_local_baseline": false
+    },
+    {
+      "path": "terminal/analysis.py",
+      "exists": true,
+      "matches_local_baseline": false
+    },
+    {
+      "path": "terminal/publication.py",
+      "exists": true,
+      "matches_local_baseline": false
+    },
+    {
+      "path": "terminal/query.py",
+      "exists": true,
+      "matches_local_baseline": false
+    }
+  ],
+  "ssh_account": "ivarhem",
+  "host": "ivarhem-XPS-8900",
+  "runtime_account": "clawd",
+  "sudo_noninteractive": "password_required",
+  "runtime_metadata": "Result=success\nExecMainStartTimestamp=Fri 2026-09-18 17:10:01 KST\nExecMainExitTimestamp=Fri 2026-09-18 17:24:05 KST\nExecMainStatus=0\nMemoryPeak=[not set]\nCPUUsageNSec=969938115000\nCPUAccounting=yes\nMemoryAccounting=yes\nActiveState=inactive\nNextElapseUSecRealtime=Sat 2026-09-19 17:10:00 KST\nActiveState=active\nMainPID=1973649\nActiveState=active\nSubState=running\n",
+  "deployment_performed": false,
+  "monitoring_installed": false,
+  "next_required": "Authenticated service administration and read access to aggregate operating evidence; reconcile current release with CR016 dependencies before deploying CR017"
+}

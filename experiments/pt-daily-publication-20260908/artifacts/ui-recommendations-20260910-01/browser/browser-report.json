@@ -1,0 +1,17 @@
+{
+  "status": "not_passed",
+  "checks": [
+    {
+      "name": "browser-environment",
+      "status": "blocked",
+      "error": "Browser exited null/SIGABRT: "
+    }
+  ],
+  "geometry": [],
+  "errors": [],
+  "requests": [],
+  "stderr": "",
+  "synthetic_only": true,
+  "production_verified": false,
+  "zoom_note": "640 CSS px / deviceScaleFactor 2 approximates 1280px at 200%; operator must additionally inspect native browser zoom."
+}

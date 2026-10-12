@@ -1,0 +1,15 @@
+✔ review: explicit instants cross local date boundaries in actual UTC order (3.850167ms)
+✔ review: mixed precision comparator is a transitive total display order for all permutations (5.204375ms)
+✔ review: same instant and date-only ties are deterministic without changing seeded day-only order (1.932ms)
+✔ review: relation chronology uses evidence precision, never the display bucket or ID tie-break (10.267417ms)
+✔ review: two-company date evidence rejects one source and same-publisher duplicates (5.173584ms)
+✔ review: scope correction imports as revision changes, preserves all earlier snapshots, then replays unchanged (202.380125ms)
+✔ review: contradictory two-company evidence is rejected by import without altering accepted data (61.171167ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 493.684625

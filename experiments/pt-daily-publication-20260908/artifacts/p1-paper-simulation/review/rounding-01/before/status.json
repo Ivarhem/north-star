@@ -1,0 +1,18 @@
+{
+  "phase": "implementation_review",
+  "summary": "P1 반올림 계약 보완: 기존 고정본을 보존하고 확정 체결 가격·수수료와 위험 한도 일치, 재현·관련 검사 및 새 후보를 검증한다.",
+  "artifact_refs": [
+    "paper-trader/docs/PRD.md",
+    "paper-trader/docs/paper-simulation.md",
+    "paper-trader/README.md",
+    "P1_IMPLEMENTATION_REPORT.md",
+    "P1_IMPLEMENTATION_PROGRESS.json",
+    "P1_CHANGED_FILES.json",
+    "artifacts/p1-paper-simulation/validation-results.json",
+    "artifacts/p1-paper-simulation/release-verification.json",
+    "artifacts/p1-paper-simulation/OPERATOR.md",
+    "artifacts/p1-paper-simulation/final-candidate/source-manifest.json",
+    "artifacts/p1-paper-simulation/final-candidate/patch.diff",
+    "artifacts/p1-paper-simulation/final-candidate/source.tar.gz"
+  ]
+}

@@ -1,0 +1,15 @@
+✔ official risk reasons and alphanumeric recommendation remain distinct (73.086791ms)
+✔ actual new KR US and retained manual name links render in both directions (17.670709ms)
+✔ real projection wider than KR4 US8 displays counts, denominators and unchanged preview cap (68.310541ms)
+✔ scope failure and previous generation explicitly differ; zero remains zero (30.753625ms)
+✔ actual detailed sources preserve prices name dates, discovery nulls and contrary evidence (47.984167ms)
+✔ browse still applies scope/search and original detail return path (9.024833ms)
+✔ missing coverage is silent, unknown counts are not zero, provider errors do not leak (19.989667ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 645.530917

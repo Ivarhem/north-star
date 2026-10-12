@@ -1,0 +1,15 @@
+patching file AGENTS.md
+patching file README.md
+patching file 'docs/PRD.md'
+patching file 'docs/price-reference.md'
+patching file 'terminal/analysis.py'
+patching file 'terminal/analysis_store.py'
+patching file 'terminal/assets/components.js'
+patching file 'terminal/assets/tokens.css'
+patching file 'terminal/assets/views.js'
+patching file 'terminal/price_reference.py'
+patching file 'tests_terminal/browser.mjs'
+patching file 'tests_terminal/build_price_reference_fixture.py'
+patching file 'tests_terminal/test_boundaries.py'
+patching file 'tests_terminal/test_price_reference.py'
+patching file 'tests_terminal/test_price_reference_ui.mjs'

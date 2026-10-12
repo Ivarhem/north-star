@@ -1,0 +1,44 @@
+✔ actual producer subset renders one article, excludes two and separates unverified prices (92.718625ms)
+✔ expired pointer is unavailable, not normal zero; partial history retains excluded records (64.566084ms)
+✔ canonical scopes replace duplicate visible controls while legacy shortcuts still select (111.496792ms)
+✔ normal global status is compact but one disclosure retains original clocks and per-result evidence (25.984542ms)
+✔ dirty market explains generic zero and one retained card; independent scenarios preserve exact expectations (83.520375ms)
+✔ Korean technical facts, source times, counters, root-path and read-only fetch (14.645875ms)
+✔ rich UI fixture retains all six records, units, sources, formulas and exact raw data (32.127ms)
+✔ related analysis return preserves explicit market, ticker and scope (30.058792ms)
+✔ explicit market filter does not infer market from a ticker (17.606292ms)
+✔ first fetch failure exposes a retry control without fake success (4.900333ms)
+✔ three scopes connect and exact symbol filtering excludes substring matches (15.861125ms)
+✔ untrusted title URL correction note render as text, never HTML (18.927291ms)
+✔ failed HTTP keeps displayed results and explicit stale warning (12.923417ms)
+✔ failed stage, partial scope and not-run have distinct messages (20.2035ms)
+✔ history control requests immutable snapshot using encoded query (12.935625ms)
+✔ research-only and original vs retrospective rationale are explicitly separated (16.614292ms)
+✔ stale observations and metadata conflicts remain explicit and safe (16.227875ms)
+✔ collapsed card uses actual compact observations, Korean labels and retained contrary evidence (15.228458ms)
+✔ native labelled details retain all evidence, exact timestamps, precision and raw fields (11.882ms)
+✔ known instants use Asia/Seoul, retain subsecond originals, and distinguish date-only and naive time (16.667834ms)
+✔ missing observations and publication limits remain visible without invented values (15.521042ms)
+✔ collapsed research badge and exclusion remain visible with every original reason in details (15.9865ms)
+✔ stale no-op last-good and three scope usability stay above disclosures (19.301667ms)
+✔ new valid zero scope hides previous recommendation cards and preserves its identity (13.33925ms)
+✔ retained category exposes original identity and limitation independently (16.24725ms)
+✔ explicit dark title and ticker colors exceed 4.5 contrast by declared CSS, not visual QA (11.379833ms)
+✔ browser inPage evaluates selectors with quotes as arguments, not nested literals (14.142083ms)
+✔ browser resetScenario navigates to a new document, awaits render and resets request fixtures (5.556292ms)
+✔ four groups expose every original tab and detail, with one canonical panel (8.68375ms)
+✔ three visible scopes route to evidence and group return keeps destination (3.937958ms)
+✔ worker cadence is not evidence for scheduled execution; absent counts remain unknown (2.441417ms)
+✔ empty performance folds missing KPIs; rich data opens them; operator choice retained on repeat (4.375417ms)
+✔ failed endpoints settle, preserve valid cached input and expose retry; ordinary navigation reuses data (3.7995ms)
+✔ both failed API and failed static snapshot reject, not silently become empty success (2.049708ms)
+✔ table headers and localized scroll have meaningful accessible names (2.22925ms)
+✔ performance price preserves decimal precision, declared unit and unknown vs zero (53.866708ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 886.738792

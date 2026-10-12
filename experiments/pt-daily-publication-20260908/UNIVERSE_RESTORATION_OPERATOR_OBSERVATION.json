@@ -1,0 +1,23 @@
+{
+  "schema": "pt.universe_operator_observation.v1",
+  "at": "2026-09-15T08:20:58.335059+00:00",
+  "evidence": "artifacts/universe-restoration-20260915-01/evidence/operator-identity-probe.json",
+  "evidence_sha256": "7c2a1c037c7ab7d2e14b3b9254adc3db50509bee22aa87b16ce9b4aa55e5f734",
+  "observed_identity_contract": {
+    "KR_0120G0": "0120G0",
+    "NAS_COST": "DNASCOST",
+    "NYS_KO": "DNYSKO",
+    "AMS_BTG": "DAMSBTG"
+  },
+  "limits": [
+    "Only four exact read-only quote GETs; not full-universe transport verification.",
+    "US responses contained 2026-09-15 rows before that market session completed. This is identity/shape evidence only; existing session completion and grace filters must exclude unfinished rows.",
+    "Master realtime symbol has no D prefix; dailyprice observed identity has D prefix for all three markets. Preserve provenance distinction and strict response identity checks.",
+    "Independent oracle in evidence/official-master-oracle-report.json confirms 56 KR common stocks have alphanumeric six-character codes; numeric-only identity validation drops valid members. 0120G0 actual quote identity now verified."
+  ],
+  "quote_get_attempts": 4,
+  "token_post": 0,
+  "account_calls": 0,
+  "order_calls": 0,
+  "production_changed": false
+}

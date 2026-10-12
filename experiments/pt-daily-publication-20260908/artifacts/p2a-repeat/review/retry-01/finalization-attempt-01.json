@@ -1,0 +1,6 @@
+{
+  "status": "artifact_parser_error",
+  "reason": "A CLI rejection test prints expected usage between its unittest name and ok. Strict single-line ok matcher missed that passed case; 52-test suite summary remained OK.",
+  "product_test_failure": false,
+  "source_and_archive_preserved": true
+}

@@ -1,0 +1,8 @@
+patching file README.md
+patching file 'configs/xkrx-closed-sessions.example.json'
+patching file 'docs/PRD.md'
+patching file 'docs/calendar-corrections.md'
+patching file 'terminal/session_calendar.py'
+patching file 'terminal/universe_cycle.py'
+patching file 'terminal/universe_store.py'
+patching file 'tests_terminal/test_calendar_corrections.py'

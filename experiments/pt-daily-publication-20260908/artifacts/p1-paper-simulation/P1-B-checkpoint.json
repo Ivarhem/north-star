@@ -1,0 +1,19 @@
+{
+  "at": "2026-09-09T11:42:24.138821+00:00",
+  "completed": "P1-B",
+  "source_hashes": {
+    "terminal/paper_risk.py": "ba2b5699a56335e26b51d1890d9b96886bd1bfed8dd1f6e5ede8b4185f4559a9",
+    "terminal/paper_execution.py": "b56f35503636729c25dc6275aed260accd19771b38622af8a147cb0f53823120",
+    "terminal/paper_order_store.py": "611a4217ff546d08b46fa9abb85c15766931ade9f9b4f127ef2d5c8524f7e04e",
+    "terminal/paper_portfolio.py": "6406a6267534075b21117392e29cad9b8bb03fe90c6298d592429b23db12e459",
+    "terminal/paper_simulation.py": "18d87548a1810035f3d170dc07db7076a2598460f7c71c2ee7afe9a70cf3129e",
+    "terminal/publication.py": "f249b0175284592d847af74f3830943fed53cb24861df4dc112fa2b276ee5a11",
+    "tests_terminal/test_paper_simulation.py": "6c74535b834e66b128ce0c3e33783a553ae621c7f9da1f90a0be3abf07867fd8"
+  },
+  "validation": "affected-final.log",
+  "passed": 72,
+  "own_P1_cases": 24,
+  "accounting_total_pnl": "85.000000",
+  "recovery": "three commit interruptions plus concurrent replay; old projection blocked",
+  "not_deployed": true
+}

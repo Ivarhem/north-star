@@ -1,0 +1,49 @@
+{
+  "measured_at": "2026-09-09T06:32:06.451747+00:00",
+  "environment": {
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  },
+  "synthetic_only": true,
+  "input_sha256": "8b16c0b176cd8425a14120b393bca6cbd06055d7e38592d0e43779d0e13c9e7d",
+  "input_bytes": 55320576,
+  "input_public_rows": 12000,
+  "before": {
+    "implementation": "frozen43 migration.py",
+    "registration": {
+      "seconds": 11.041876500006765,
+      "python_peak_bytes": 6309868
+    },
+    "history_request": {
+      "seconds": 1.7219583748374134,
+      "python_peak_bytes": 24769564
+    },
+    "returned_rows": 12000,
+    "analysis_bytes": 75087872,
+    "copied_source_rows": 12001
+  },
+  "after": {
+    "implementation": "M5 archive registration/page",
+    "registration": {
+      "seconds": 0.10161608294583857,
+      "python_peak_bytes": 2232109
+    },
+    "history_request": {
+      "seconds": 0.021843666909262538,
+      "python_peak_bytes": 160792
+    },
+    "returned_rows": 100,
+    "analysis_bytes": 73728,
+    "read_db_bytes": 86016,
+    "copied_source_rows": 0
+  },
+  "source_unchanged": true,
+  "interpretation": "Same synthetic backup/environment; new history request intentionally returns one bounded page rather than all rows. Registration hashes bytes once, creates metadata only. Not a 32GiB runtime forecast.",
+  "production_db_accessed": false,
+  "rss_peak_bytes": null,
+  "rss_reason": "tracemalloc measures Python allocations only, not process/native SQLite RSS",
+  "disk_io_bytes": null,
+  "disk_io_reason": "no portable per-operation IO counter in this harness",
+  "external_requests": 0,
+  "model_calls": 0
+}

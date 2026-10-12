@@ -1,0 +1,278 @@
+{
+  "links_checked": 68,
+  "links": [
+    {
+      "from": "paper-trader/AGENTS.md",
+      "to": "docs/PRD.md"
+    },
+    {
+      "from": "paper-trader/AGENTS.md",
+      "to": "docs/PRD.md#module-map"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "docs/PRD.md"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "docs/PRD.md#module-map"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "docs/paper-simulation.md"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "../P1_IMPLEMENTATION_REPORT.md"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "../P1_IMPLEMENTATION_PROGRESS.json"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "../artifacts/p1-paper-simulation/validation-results.json"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "../PRD_ALIGNMENT_REPORT.md"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "../artifacts/prd-alignment/checks.json"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "../GOAL_BRIEF.md"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "../artifacts/m5-provider-throttle/operator-reported-status.json"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "../MIGRATION_RUNBOOK.md"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "../artifacts/m5-integration-fix/OPERATOR.md"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "docs/m5-input-contracts.md"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "docs/eod-research.md"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "docs/eod-research.md"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "docs/news-links.md"
+    },
+    {
+      "from": "paper-trader/README.md",
+      "to": "docs/provider-throttle.md"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../PRD_BASELINE_20260909.md"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../GOAL_BRIEF.md"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_risk.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_simulation.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../tests_terminal/test_paper_simulation.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/producer.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/news_entities.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/events.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_simulation.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/analysis_store.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_order_store.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/publication.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/query.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_simulation.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_risk.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_execution.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/execution.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_risk.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_execution.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/qualification.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/policy.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_execution.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_order_store.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_portfolio.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/auto_performance.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_store.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/execution.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/provider_throttle.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/paper_order_store.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/auth.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/archive.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/migration.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/service.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/assets/paper-simulation.js"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/assets/views.js"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../terminal/query.py"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../M5_PROVIDER_THROTTLE_IMPLEMENTATION_REPORT.md"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../artifacts/m5-provider-throttle/validation-results.json"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../artifacts/m5-provider-throttle/release-verification.json"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../artifacts/m5-provider-throttle/final-candidate/source-manifest.json"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../GOAL_BRIEF.md"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../artifacts/m5-provider-throttle/operator-reported-status.json"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../M5_NEWS_LINK_IMPLEMENTATION_REPORT.md"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../artifacts/m5-news-link/validation-results.json"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../M5_INTEGRATION_FIX_REPORT.md"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "paper-simulation.md"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../P1_IMPLEMENTATION_REPORT.md"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../P1_IMPLEMENTATION_PROGRESS.json"
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "to": "../../artifacts/p1-paper-simulation/validation-results.json"
+    }
+  ],
+  "prd_original_requirements_and_acceptance_unchanged": true
+}

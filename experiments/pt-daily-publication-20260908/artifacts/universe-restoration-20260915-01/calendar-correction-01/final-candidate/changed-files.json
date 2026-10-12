@@ -1,0 +1,63 @@
+{
+  "application_files": [
+    {
+      "baseline_sha256": "1e3dddf3644b6b9fa83e2daf28cd5043cc9859882aa3f003ebc680f0dc7ba060",
+      "bytes": 32719,
+      "implemented_sha256": "a7d6578cb50e07c5d574e501d3951dc709bdd980f85b390f00e25bc20ad835e0",
+      "operation": "modify",
+      "path": "README.md"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 816,
+      "implemented_sha256": "0fa3e3f61a9db81cba212aa2041286659689dd0c79f1ad79b9e014ebb649f24a",
+      "operation": "add",
+      "path": "configs/xkrx-closed-sessions.example.json"
+    },
+    {
+      "baseline_sha256": "d10a4953242c4393e0649b7bed4099936537b6a55766aab46b28ac126ee975e5",
+      "bytes": 67407,
+      "implemented_sha256": "9d63763770dc625c3f6c3a022dc6d10aaa4ef270e6af4b1a4e98a7afb109fda4",
+      "operation": "modify",
+      "path": "docs/PRD.md"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 5105,
+      "implemented_sha256": "ce5f2429ade3fac047640de2df06f1e364071eebb46d5b886cca983b46408ddc",
+      "operation": "add",
+      "path": "docs/calendar-corrections.md"
+    },
+    {
+      "baseline_sha256": "d069802c7770ddc17b0d73680c62b0421f3b7dda177dc7d06743581fd7010e6d",
+      "bytes": 8466,
+      "implemented_sha256": "73a8cfc8fa224f87cff206f1ef927d5c0cf9a0b42376f0a48c8535159b54a32f",
+      "operation": "modify",
+      "path": "terminal/session_calendar.py"
+    },
+    {
+      "baseline_sha256": "c7abddb8b278cdafc76f800bb3b85d6b3c3dbec51b10832b170de85f196596b2",
+      "bytes": 15684,
+      "implemented_sha256": "3182610234d62ac187f87ba597d1fd60aabd475f28965b794fb37ea8e0d80119",
+      "operation": "modify",
+      "path": "terminal/universe_cycle.py"
+    },
+    {
+      "baseline_sha256": "5d2f8dead513b22ff3567d6c75138af7f7a306d64cfff2dd17db483af639f5fa",
+      "bytes": 8402,
+      "implemented_sha256": "cfd493b61d7c99d55331cc397afc77e338ea8c23ddbded270735fabdcde8b395",
+      "operation": "modify",
+      "path": "terminal/universe_store.py"
+    },
+    {
+      "baseline_sha256": null,
+      "bytes": 9363,
+      "implemented_sha256": "499e528e4f0f630743986ba25600fbd17b0bcc87adc1bfb1ecaaebdbd25e3253",
+      "operation": "add",
+      "path": "tests_terminal/test_calendar_corrections.py"
+    }
+  ],
+  "baseline_manifest_sha256": "f8d5c26d13853f64f94a9f23d8fb5da2a507197dac15b8a92fa3776b8438c901",
+  "baseline_source_count": 146,
+  "source_count": 149
+}

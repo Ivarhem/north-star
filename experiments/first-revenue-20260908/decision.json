@@ -1,0 +1,30 @@
+{
+  "ready_for_owner": true,
+  "question": "공개 IT RFP 요구사항·질문 정리 1건을 150,000원에 판매하는 안을 채택하시겠습니까? 최소 실험 현금기여 100,000원, 준비 포함 사용자 총 6시간, 광고·새 도구 등 선지출 0원, 판매·결제 비용 총 35,000원 이하, 승인 후 모집 14일·검증 28일을 제안합니다. 기존 준비 비용·시간과 판매 가능 여부를 확인한 뒤 사용자가 크몽 상품 1개를 직접 게시하고 유입 문의 최대 3명·주문 최대 1건으로 진행하는 조건입니다.",
+  "recommendation": "공개 IT RFP 지정 범위 최대 20쪽·40요구를 원문 참조 CSV와 검토 메모로 제공. 판매가 150,000원, 최소 현금기여 100,000원, 총 사용자 6시간, 선지출 0원, 거래 비용 35,000원 이하. 사용자 직접 크몽 1개 등록, 첫 외부 주문 1건, 승인 T0부터 14일 모집·28일 검증. 전부 미승인 추천값.",
+  "artifact_refs": [
+    "market-evidence.md",
+    "macro-plan.md",
+    "offer-draft.md",
+    "sample-deliverable.md",
+    "sample-requirements.csv",
+    "verification-plan.md",
+    "preparation-review.md",
+    ".codex-task-specs/2026-09-08-first-revenue.md"
+  ],
+  "offer_version": "2026-09-08-v1",
+  "offer_sha256": "8786a48628dcc44f9b2669ac8548bf752a07385d0d77520bac131172c30543c9",
+  "authority": "현재는 공개 조사·로컬 준비만 승인됨. 사업 조건 채택은 Codex의 외부 행동 권한을 자동 확대하지 않음.",
+  "conditions_before_first_payment": [
+    "사용자가 기존 준비 시간 H0와 추가 지출 C0를 집계 확인; 미확인을 0으로 기입하지 않음",
+    "실제 판매 가능 상태·수수료·구매 증빙·정산 일정 확인",
+    "첫 적격 결제 전에 최소 기여·총시간·예산·기한 합의 기록",
+    "공개 문서 범위와 수행 가능성 확인"
+  ],
+  "desired_goal_status": "blocked",
+  "native_goal_status_observed": "blocked",
+  "native_goal_transition_performed": false,
+  "native_goal_transition_note": "후속 get_goal 조회에서 기존 Native Goal의 blocked 상태를 직접 확인함. 이 실행자가 update_goal을 호출한 것은 아니며 전환 주체는 확인하지 않음. 사업 결정은 여전히 미수신.",
+  "economic_success_verified": false,
+  "resume_condition": "사용자의 구체적인 사업 결정 또는 새 외부 사실. 같은 준비 반복 및 자동 외부 행동 없음."
+}

@@ -1,0 +1,675 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,8 +1,6 @@
+ # Paper Trader Guide
+ 
+ ## Product requirements first
+-- CR013 review-01 is current: UR01 alphanumeric KR authority, UR02 explicit master risk flags, UR03 sticky provider stop before claim and genuine attempt cursor, UR04 bounded registry/run official-name mapping with independent analysis recheck. See docs/universe-restoration.md#review-01. Preserve unknown/zero, source/session, policy version+active hash, no quote/order authority expansion. Use supplied operator samples only, never probe actual APIs/cache. Existing140 candidate and126 deployed baseline are separate diff bases.
+-
+ - Current owner scope is CR013 / PT-002·003·008·010: restore official registry discovery and bounded dynamic screening, per GOAL_BRIEF.md. The old fixed12 restriction is superseded only for explicit validated universe mode. Read docs/universe-restoration.md; preserve prior PRD evidence and every independent qualification/time/429/readonly/cache/order boundary. New operations/credentials/network access is not authorized to Native.
+ - Route universe_master/fields → universe_store/cycle → universe_screen → existing KIS/analysis/publication → assets/universe. Test test_universe (including supplied public master files), fresh build_universe_fixture/test_universe_ui plus changed KIS/acquisition/boundary contracts. Never execute downloaded example parsers; parse their literal field definitions only. Operator owns actual source-rule/calendar validation, Chrome, migrations, policy activation and deployment. No competing product writer or legacy cron restoration.
+ - Canonical requirements: [PRD v0.1](docs/PRD.md); current responsibilities and evidence: [requirement/module map](docs/PRD.md#module-map).
+--- a/README.md
++++ b/README.md
+@@ -1,9 +1,3 @@
+-# CR013 review-01 — 식별·위험·미시도 순환·회사명 연결 보완
+-
+-현재 인계는 [review-01 OPERATOR](../artifacts/universe-restoration-20260915-01/review-01/final-candidate/OPERATOR.md)와 [발굴 계약](docs/universe-restoration.md#review-01)이다. 공식 영숫자 국내 코드를 지원하고 관리/정리매매 경고를 제외사유로 보존한다. KIS 지속 실패 뒤 실제 미시도는 순환 순서를 소비하지 않는다. 이번 대상의 공식 국문/영문명과 원래 별칭을 같은 registry/run 계약으로 독립 재검증하여 추천↔이슈에 연결한다.
+-
+-격리 검증: python -B -m unittest tests_terminal.test_universe_review -v. 회사명/위험 실제 renderer용 새 fixture는 python -B -m tests_terminal.build_universe_review_fixture ../artifacts/<새폴더>, 이어 PT_UNIVERSE_REVIEW_FIXTURE=../artifacts/<새폴더> node --test tests_terminal/test_universe_review_ui.mjs. 테스트는 합성 cache/RSS/시세와 제공 oracle만 사용한다. 공식 추가4GET는 operator 표본 근거이지 Native API호출/전체시장검증이 아니다. 예제는 관측 D접두규칙을 명시하며 XASE 달력·운영/Chrome은 여전히 operator 확인 항목이다. 과거 후보/로그는 아래 원래시점 기록으로 보존한다.
+-
+ # CR013 — 공식 목록 기반 종목 발굴 복원
+ 
+ 현재 승인 범위는 [발굴 계약·설정·경계](docs/universe-restoration.md), [PRD CR013](docs/PRD.md), [고정 인계/검증/전환 명령](../artifacts/universe-restoration-20260915-01/OPERATOR.md)다. 공식 KR/US5master 전체를 검증하고, 시장별 예산·순환·캐시로 일봉을 확보한 뒤 기존 독립 추천 자격을 평가한다. 목록 등록 수와 실제 최신 분석 수를 같은 회차 게시/UI에서 분리한다. 조회는 수집·분석을 시작하지 않는다. 고정12 membership은 명시 universe 모드에서만 검증 registry로 대체하며 기존 입력 경로는 유지한다.
+--- a/configs/universe-eod.example.json
++++ b/configs/universe-eod.example.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "operator-universe-screen-v2",
++  "version": "operator-universe-screen-v1",
+   "source_ref": "docs/universe-restoration.md",
+   "article_max_age_seconds": 86400,
+   "price_contracts": {
+@@ -104,18 +104,18 @@
+     "daily_rsym_rules": {
+       "NAS": {
+         "mode": "prefix_master",
+-        "prefix": "D",
+-        "source_ref": "docs/universe-identity-observations.json#NAS"
++        "prefix": null,
++        "source_ref": null
+       },
+       "NYS": {
+         "mode": "prefix_master",
+-        "prefix": "D",
+-        "source_ref": "docs/universe-identity-observations.json#NYS"
++        "prefix": null,
++        "source_ref": null
+       },
+       "AMS": {
+         "mode": "prefix_master",
+-        "prefix": "D",
+-        "source_ref": "docs/universe-identity-observations.json#AMS"
++        "prefix": null,
++        "source_ref": null
+       }
+     },
+     "markets": {
+--- a/docs/PRD.md
++++ b/docs/PRD.md
+@@ -345,20 +345,3 @@
+ U0–U3 로컬 구현을 완료했다. 관련 Python 고유47개(새 universe17 + KIS26 + acquisition3 + 의존경계1), fresh renderer/app26개(새범위5 + 기존상태/탐색21) 통과. 초기 검사 기대 두 곳(순환7회차 대신10회차, 기존허용 종목 요청에 대한 부정 대조)을 고치고 원래 의미/보호는 유지했다. Node 초기 두 기대도 actual KIS 연구미산정/카드 selector로 교정했고 실제가격/이력/반대근거 보존 검사는 유지했다. 전체 원장/회계/runner 회귀를 불필요 재실행하지 않고 해당 소스 hash를 대조한다. 자세한 로그·한계는 [인계](../../artifacts/universe-restoration-20260915-01/OPERATOR.md), [계약/마이그레이션](universe-restoration.md)에 있다.
+ 
+ 새 소스의 실제 Chrome16case는 operator용 재현 명령만 제공하고 실행하지 않았다. 200%는 harness의640CSSpx/2x근사와 별도로 native 확대 육안수용이 필요하다. 실제 확대 시세/발굴/정책 전환/예약 회차는 이번 합성 통과로 입증하지 않는다. 이전 CR012US4 운영추천·현재 CR013미배포·투자성과 미검증을 구분한다. 전체 대상 최신분석은 미처리차집합0과 동일회차 검사 근거가 있을 때만 표시한다.
+-
+-### CR013 review-01 / 2026-09-15
+-
+-PT-002·003·008·010의 배포 전 결함 수정이다. 위 첫140후보/47Python·26Node는 당시 근거로 보존한다. `UNIVERSE_RESTORATION_REVIEW_TASK_SPEC.md`의 네 항목을 다음처럼 보완했다.
+-
+-| 결함 | 실제 경계 | 수용 근거 |
+-|---|---|---|
+-| UR01 영숫자 국내 코드 누락 | universe_master registry v2→동적 KIS capability→원문 소속/시점 재검증→게시/조회 | 공식2604보통주 중 영숫자56개를 숫자만으로 제외하지 않음. 다른 기존조건 통과25개 복원; 합성0120G0.KS 정상 및 malformed/시장위조 거절 |
+-| UR02 알려진 관리·정리 위험 소실 | 원문 risk_flags(field/raw_value/state)와 registry지원·instrument 재검증 | oracle 전체 Y/N분포 일치; 008290 관리/정리 모두Y 제외. 국내지원2341은 risk후분모, US6229변경없음. 공시unknown과 알려진 경고는 별도 |
+-| UR03 sticky 실패 뒤 미시도 순서 소비 | universe_cycle의 claim 전 client.failed 확인, universe_store sequence의 실제시도 경계 | business실패1GET/뒤16deferred, 미시도cursor불변·복구기회/게시; token사전거절0GET, 전송timeout시도1/unknown |
+-| UR04 새 회사명 연결 누락 | universe_names→acquisition/producer→service 저장registry 재생성→analysis독립 원문추출 | 신규KR/US공식 국문·영문명과 기존별칭 양방향연결. registry/run/entry·행hash/수동mappinghash고정, 위조·짧은이름·티커·동명모호함 거절 |
+-
+-20회사 제한은 명시400수동/400선택대상·합산최대800회사·800000bytes로 교체했다. dynamic최대11이름은 원래수동별칭9와 공식명칭2의 유한 합이다. 브랜드 추정/새뉴스/LLM은 없다. 기사전수커버리지를 주장하지 않는다. 관측4GET(0120G0/COST/KO/BTG, tokenPOST0)의 정확한 증거는 docs/universe-identity-observations.json과 원본SHA에 연결하고 예제에 D접두규칙을 명시했다. 표본외 API성공이나 공식보증이 아니며 매응답 exact identity/완료calendar/grace/기간 검사는 유지한다. XASE 달력의 실제 검증은 여전히 operator에게 남는다.
+-
+-로컬 최종검증: review6 + 관련33 Python 모두 통과, actual renderer7(새회사명/위험2는 새생성fixture, 기존범위5는 보존fixture 재생) 통과. 첫 review 통합실패는 합성 policy 변경 후 readDB activepolicy/새version 전환이 빠진 검사 설정 문제였으며, 보호를 변경하지 않고 명시 전환했다. 최초 renderer의 ‘관련 항목’ 기대를 기존 실제 제목 ‘연결된 분석’에 맞추고 양방향 실제record 링크 검사는 그대로 유지했다. 실패로그는 보존한다. 기존 무관한 회계/runner/Chrome 전수검사를 반복하지 않았다.
+-
+-[review-01 고정 인계](../../artifacts/universe-restoration-20260915-01/review-01/final-candidate/OPERATOR.md). 첫140/운영126 두 기준 변경·rollback과 metadata보존·새 policy version+set-policy를 함께 인계한다. Native 구현 완료와 실제 Ubuntu/Chrome·배포·확대회차·투자성과는 별도다.
+--- a/docs/task-specs/2026-09-15-universe-review.md
++++ /dev/null
+@@ -1,2 +0,0 @@
+-# CR013 review-01 작업 계약
+-GOAL_BRIEF.md / UNIVERSE_RESTORATION_REVIEW_TASK_SPEC.md의 UR01~04가 범위다. 영숫자6자·risk Y/N/unknown·sticky 실패후 실제미시도 순환·동적공식명칭/기존별칭을 구현하고 관련검사한다. 기존140/운영126 기준과 초기로그를 보존한다. 실제원문 oracle2604/56과 모든플래그분포, 합성alpha→게시/readonly, 위험제외,1GET실패후나머지미시도/복구,신규KR/US/수동별칭 쌍방향연결/위조거절/이름한도 및renderer가 수용이다. operator의4GET는관측표본이며 Native 외부호출이 아니다. 실제시세/credentials/서비스/예약/Chrome/계좌/주문은실행하지않는다. 정책version/hash 동시전환·역패치와 metadata보존 인계 후 같은 Native Goal만complete한다.
+--- a/docs/universe-identity-observations.json
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{
+-  "source_evidence_sha256": "7c2a1c037c7ab7d2e14b3b9254adc3db50509bee22aa87b16ce9b4aa55e5f734",
+-  "observed_at": "2026-09-15T08:20:58.335059+00:00",
+-  "contract": "Operator-selected observed D + master realtime identity rule; exact response validation required on every request. Not all-symbol API proof or official guaranteed prefix specification.",
+-  "samples": [
+-    {
+-      "market": "KR",
+-      "exchange": "KOSPI",
+-      "symbol": "0120G0",
+-      "identity_key": "stck_shrn_iscd",
+-      "identity": "0120G0",
+-      "quote_route": "/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice"
+-    },
+-    {
+-      "market": "US",
+-      "exchange": "NAS",
+-      "symbol": "COST",
+-      "identity_key": "rsym",
+-      "identity": "DNASCOST",
+-      "quote_route": "/uapi/overseas-price/v1/quotations/dailyprice"
+-    },
+-    {
+-      "market": "US",
+-      "exchange": "NYS",
+-      "symbol": "KO",
+-      "identity_key": "rsym",
+-      "identity": "DNYSKO",
+-      "quote_route": "/uapi/overseas-price/v1/quotations/dailyprice"
+-    },
+-    {
+-      "market": "US",
+-      "exchange": "AMS",
+-      "symbol": "BTG",
+-      "identity_key": "rsym",
+-      "identity": "DAMSBTG",
+-      "quote_route": "/uapi/overseas-price/v1/quotations/dailyprice"
+-    }
+-  ],
+-  "limitations": [
+-    "Four quote GETs only; tokenPOST/account/order/retry/cache-write0.",
+-    "US newest row can be incomplete; request period/calendar close plus3600 grace remain mandatory.",
+-    "XASE calendar validation remains operator pending."
+-  ]
+-}
+--- a/docs/universe-restoration.md
++++ b/docs/universe-restoration.md
+@@ -16,7 +16,7 @@
+ 
+ 정확한 원본은 `https://new.real.download.dws.co.kr/common/master/`의 kospi_code.mst.zip, kosdaq_code.mst.zip, nasmst.cod.zip, nysmst.cod.zip, amsmst.cod.zip뿐이다. TLS 검증/redirect 금지, ZIP 4MiB·해제16MiB·한 멤버·한 파일10000행/총40000행·한 줄4096문자 상한. extractall, 외부 파서 실행, 계좌/주문 URL을 허용하지 않는다. KR CP949 고정폭 suffix227/221은 공식 예제 newline 포함228/222와 같다. US CP949 헤더 없는24 TSV에서 빈 필드는 보존한다. 다운로드 또는 파싱 중 일부 실패면 새 목록을 공개하지 않는다. 마지막 검증 목록은 명시 최대연령(예제7일) 내에서만 쓰고 실패 상태를 남긴다.
+ 
+-2026-09-15 제공 파일의 전체17179행: KOSPI2579/지원759, KOSDAQ1823/지원1582, NAS5237/지원3941, NYS2850/지원2033, AMS4690/지원255. KR지원2341·US지원6229. 이는 이 원본 시점의 분류이며 미래 목록 수가 아니다. KR 주권ST·일반종류0·SPAC N·정지N·관리N·정리매매N·6영숫자 코드만 현재 지원한다. ETF/우선주/SPAC/정지/알 수 없는 종류 및 잘못된 코드는 제외사유를 남긴다. US type2 Stock은 등록 주식이며 보통주 전체 인증이 아니다. USD·제한 심볼 구문·원시장/실시간코드 일치가 필요하다. 시장 간 심볼 충돌은 양쪽을 제외한다. 제외사유는 중복될 수 있어 사유별 합은 제외 종목 수와 다를 수 있다.
++2026-09-15 제공 파일의 전체17179행: KOSPI2579/지원776, KOSDAQ1823/지원1626, NAS5237/지원3941, NYS2850/지원2033, AMS4690/지원255. KR지원2402·US지원6229. 이는 이 원본 시점의 분류이며 미래 목록 수가 아니다. KR 주권ST·일반종류0·SPAC N·정지N·6숫자 코드만 현재 지원한다. ETF/우선주/SPAC/정지/알 수 없는 종류 및 영숫자 코드는 제외사유를 남긴다. US type2 Stock은 등록 주식이며 보통주 전체 인증이 아니다. USD·제한 심볼 구문·원시장/실시간코드 일치가 필요하다. 시장 간 심볼 충돌은 양쪽을 제외한다. 제외사유는 중복될 수 있어 사유별 합은 제외 종목 수와 다를 수 있다.
+ 
+ 각 entry는 provider_symbol/표준 symbol/시장/거래소/통화/종류/지원·이유, source URL, 다운로드SHA256, 해제raw SHA256, 행hash, retrieved_at, 실제 HTTP Last-Modified 또는 null을 보존한다. provider_at/provider_basis_day가 없으면 null이다. HTTP/수집일을 거래 기준일로 쓰지 않는다. KR 기준가·전일거래량·시총은 **목록 우선순위용**이며 최신 가격·실거래대금이 아니다. US에 없는 거래량·시총은 null이다. 이름은 검증 registry에서만 연결한다.
+ 
+@@ -26,13 +26,13 @@
+ 
+ `configs/universe-eod.example.json`의 universe/version/source_ref, 시장별 requests/seconds/rotation_fraction, registry_max_age_seconds를 설정한다. KIS price contract·기존 자격·grace3600·maxage345600·20완료세션/연구2R·날짜 정밀도는 유지한다. 추가 discovery history만 최대100세션/180일 요청에 포함한다. 기존 추천 기술 입력은 최근20봉으로 유지하며 발견 순위/연구가격이 추천 자격을 대체하지 않는다. 120/252일은 현재 공급자100봉 상한으로 미산정이다. 공시 위험은 미확인이며0으로 평가하지 않는다. 기업행위 비교 근거가 없으면 연구 목표/손절도 미산정이다.
+ 
+-US master의 NASNVDA와 dailyprice DNASNVDA를 구분한다. review-01은 기존 NAS8에 추가된 operator4표본(0120G0, COST/DNASCOST, KO/DNYSKO, BTG/DAMSBTG)을 docs/universe-identity-observations.json에 연결한다. 예제 universe.daily_rsym_rules는 세시장 모두 명시 prefix_master / D를 선택하고 관측근거를 참조한다. 이는 표본 기반 운영 정책 선택이며 전체종목 접속 성공·공식 보증이 아니다. 모든 응답은 요청 원심볼·시장·expected_rsym과 정확히 비교한다. 종가+grace 이전의 최신날짜/요청기간 밖 행은 종전대로 거절한다.
++US master는 NASNVDA, 실제 CR012 dailyprice는 DNASNVDA였다. 이8개 관측으로 전체 NAS/NYS/AMS 규칙을 만들지 않는다. `universe.daily_rsym_rules.<NAS|NYS|AMS>`는 검증된 `mode: prefix_master`, `prefix: "D"` 또는 `""`, 실제 근거 source_ref가 있을 때만 사용한다. 예제의 prefix/source_ref=null은 **운영자가 근거를 채워야 할 미설정값**이며 해당 시장을 `identity_unavailable`로 보류한다. 임의 일반화한 성공 예제가 아니다. 다른 형식이면 규칙을 추정하지 말고 해당 응답 형식의 추가 검증이 필요하다.
+ 
+ XKRX/NASDAQ(alias XNYS)/XNYS 커뮤니티 달력 규칙을 명시했다. AMS→XASE 세션 근거는 이번 제공 자료에 없어 예제에 넣지 않았다. operator가 실제 설치 버전·시장·시간대·휴일/단축장 대응을 확인한 규칙만 추가한다. 누락 시 해당 가격만 보류한다. GET에서 달력을 생성하지 않는다. 달력은 거래소 실시간 보증이 아니다.
+ 
+ ## 예산·순환·복구
+ 
+-초기 예제 KR200/US200 계획 상한, 시장별600초, 시세GET 간격>=1초, 순환 몫50%다. 총400은 GET 상한이며 발견/추천 수 한도가 아니다. 캐시도 계획 슬롯을 사용하므로 실제GET은 더 적을 수 있다. 순환은 처음/가장 오래 전에 시도한 sequence→key, 나머지는 확보 지표·목록 메타·key의 결정적 순위다. 확인된 HTTP시도·캐시 또는 전송결과 unknown에서 sequence를 전진시키며, 첫claim 자체·token/client 사전거절·미시도 유예는 전진시키지 않는다. 영구 실패 대상도 순환 시도에는 포함되지만 추천 성공으로 세지 않는다. 8629지원 대상에 400예산으로 매일 전체 최신 분석을 보장하지 않는다. synthetic KR6/US11 제한2+2,10회차에서 전 대상 첫 시도를 확인했다.
++초기 예제 KR200/US200 계획 상한, 시장별600초, 시세GET 간격>=1초, 순환 몫50%다. 총400은 GET 상한이며 발견/추천 수 한도가 아니다. 캐시도 계획 슬롯을 사용하므로 실제GET은 더 적을 수 있다. 순환은 처음/가장 오래 전에 시도한 sequence→key, 나머지는 확보 지표·목록 메타·key의 결정적 순위다. 첫claim/캐시/요청 전 확정실패에서 sequence를 전진시키고 일시 유예에서는 전진하지 않는다. 영구 실패 대상도 순환 시도에는 포함되지만 추천 성공으로 세지 않는다. 8629지원 대상에 400예산으로 매일 전체 최신 분석을 보장하지 않는다. synthetic KR6/US11 제한2+2,10회차에서 전 대상 첫 시도를 확인했다.
+ 
+ 기존1800초 supervisor는 그대로다. 가격1200초 외 master 최대75초·기존 feed 최악300초를 가정하면 분석/게시225초 여유라는 설계 가정이지 실측 보장이 아니다. 실제 목록 규모/cache/DB/CPU 비용에 맞춰 operator가 낮춘 예산부터 확인한다. 새 재시도 loop/timer는 없다. US8/KR4 암묵 회귀도 없다.
+ 
+@@ -53,14 +53,3 @@
+ 기존 분석 DB만 대상으로 `python -m terminal.cli --root <project-root> init-universe`를 실행하면 universe_*6테이블을 추가한다. 원자료/원장 변환·삭제·VACUUM은 하지 않는다. 조회 DB DDL은 바꾸지 않는다. CLI는 root/state/terminal/analysis.sqlite3와 read.sqlite3, root/configs/terminal-policy.json을 사용한다. **정책 파일 교체만으로 끝내지 말고** 같은 새 정책으로 `python -m terminal.cli --root <project-root> set-policy`를 실행해 조회 DB active hash도 바꾼다. 미검증 새 정책을 기존 유효 게시처럼 표시하지 않는다.
+ 
+ 운영 변경은 operator만 한다. 이전126소스·원래 config/active policy/DB backup을 먼저 보존한다. rollback은 이전소스+원래input/policy와 그 policy의 set-policy를 함께 복구한다. 추가 analysis metadata는 그대로 두어도 구버전에서 읽지 않는다. DB전체 덮어쓰기나 과거 게시/원장 재생성은 하지 않는다. 기존일일cycle만 전환하며 구형14cron/Mac 작업을 재개하지 않는다. 실행 명령·격리 재현·고정 hash는 이번 OPERATOR.md를 따른다.
+-
+-
+-## review-01
+-
+-UR-01은 공식 ST+preferred0 2604개/영숫자56개를 독립 oracle과 전행 대조했다. 56개는 숫자regex만으로 빠지지 않으며 다른기존조건을 통과한25개를 복원했다. 최종 KR2341/US6229 지원 수는 위험필터 적용 후이고, 2604/6689 공식 종류 분모와 다르다. 관리/정리매매는 원필드·raw Y/N/기타·yes/no/unknown을 risk_flags로 보존한다. KR은 management/liquidation/halt/SPAC가 모두 명시 no인 경우만 지원한다. 알려진 관리85·정리5(중복4) 기존지원 위험86개를 제외했다. 미국의 없는 플래그는 unknown이며 해당시장 전체를 임의 위험/무위험으로 판정하지 않는다. 공시위험 unknown은 이 알려진 master 경고를 덮어쓰지 않는다. registry v2부터 이 필드를 검증하며 v1의 위험 증거 없는 KR cache를 승격하지 않는다. 이전 기록을 다시 써서 플래그를 삽입하지 않는다.
+-
+-UR-03: KIS Client.failed는 HTTP/auth/business/document/transport 실패 후 회차 내 sticky다. 다음 종목 claim 전에 확인해 provider_stopped/deferred를 기록한다. 이 종목들은 GET0·순환sequence불변이다. token/cache 거절도 GET0/deferred다. 전송 후 transport 실패는 GET시도1·unknown이고 원격 처리결과를 꾸미지 않는다. 성공 HTTP 이후 일봉 파서의 종목별 소속/시점 오류는 해당 종목 failed이며 클라이언트가 정상인 다른종목은 계속 검증할 수 있다. 429는 기존 host cooldown이 우선하며 tokenPOST/재시도loop를 추가하지 않았다.
+-
+-UR-04: universe_names가 저장된 registry와 이번 selected 최대400개에서 정확한 국문/영문 이름만 사용한다. 원래 수동 회사최대400/별칭은 유지하고 합친 동적규칙은 최대800회사·회사별최대11이름·전체800000bytes다. 일반 policy는 회사400/이름9 상한이다. 짧은이름/티커와같은이름/일반종류명은 자동추출에서 제외하며 동명다종목은 ambiguous로 남긴다. 임의 브랜드/티커 추정은 없다. 규칙에는 registry/run/entry/원문행hash/수동mappinghash를 고정한다. acquisition은 이름이 붙기 전의 원문을 보존하고 registry대상이 확정된 뒤 attach, producer는 같은bundle규칙, service는 저장registry/specs에서 규칙을 재생성해 비교, analysis는 그 검증된 context로 원문 언급을 독립 재추출한다. producer만 mapping을 바꿔도 게시할 수 없다. 이전 게시/원문을 수정하지 않으며 현재 정확이름이 없는 기사까지 커버한다고 주장하지 않는다.
+-
+-운영자는 v2 policy를 선택할 때 새 version과 readDB set-policy를 함께 갱신한다. 같은 version의 다른hash는 여전히 거절한다. review-01은 추가 DDL 없이 CR013의6metadata테이블을 재사용한다. v1 registry와 성공cache/원문/시도는 보존하며 새회차에서 v2로 다시 검증한다. 새 관측접두규칙은 연결됐지만 XASE 달력의 실제 검증, Ubuntu·Chrome·배포·실제 제한회차는 operator에게 남는다.
+--- a/terminal/acquisition.py
++++ b/terminal/acquisition.py
+@@ -122,8 +122,7 @@
+             elif response["status"]==200:
+                 body=response["body"];collected_at=clock()
+             else:raise ValueError("feed_response_failed")
+-            rows=parse(body,url,collected_at)
+-            if manifest.get('universe') is not True:rows=[attach(s,news_rules) for s in rows]
++            rows=[attach(s,news_rules) for s in parse(body,url,collected_at)]
+             if response["status"]==200:
+                 analysis_store.cache_feed(analysis_db,url,response,collected_at)
+             for row in rows:sources[row["source_id"]]=row
+@@ -148,12 +147,6 @@
+             evaluated,clock,calendar,kis_client,master_fetcher or master_download,monotonic or time.monotonic,universe_checkpoint)
+         for row in rows:sources[row['source_id']]=row
+         errors+=price_errors;scopes.update(recommendations=price_state,gainers=price_state)
+-        from . import universe_store
+-        from .universe_names import build as name_rules
+-        saved=universe_store.get(analysis_db,'universe_runs',run_id)
+-        registry=universe_store.get(analysis_db,'universe_registry',saved['registry_id']) if saved['registry_id'] else None
+-        news_rules=name_rules(registry,saved['specs'],selected.get('news_entities'),run_id)
+-        sources={sid:attach(s,news_rules) if s.get('kind')=='article' else s for sid,s in sources.items()}
+     elif manifest.get("price_sources") is not None:
+         from .prices import chart_url, parse_chart, MAX_SYMBOLS
+         specs=manifest["price_sources"]
+--- a/terminal/analysis.py
++++ b/terminal/analysis.py
+@@ -19,11 +19,10 @@
+         raise ValueError("analysis_in_future")
+     sources = {s["source_id"]: s for s in envelope["sources"]}
+     validity = {key: source_validity(s, time_policy, as_of) for key, s in sources.items()}
+-    news_rules=universe_context['news_entities'] if universe_context else policy.get('news_entities')
+-    mentions={s['source_id']:extract_mentions(s,news_rules) for s in sources.values() if s.get('kind')=='article'}
++    mentions={s['source_id']:extract_mentions(s,policy.get('news_entities')) for s in sources.values() if s.get('kind')=='article'}
+     for sid,expected in mentions.items():
+         actual=sources[sid].get('entity_mentions')
+-        if expected.get('integrity_error') or sources[sid].get('entity_integrity_error') or (actual is not None and actual!=expected) or (news_rules and actual is None):
++        if expected.get('integrity_error') or sources[sid].get('entity_integrity_error') or (actual is not None and actual!=expected) or (policy.get('news_entities') and actual is None):
+             validity[sid]=dict(validity[sid],state='invalid',reason='news_mentions_mismatch',valid_until=None)
+     content = analysis_content(envelope)
+     analysis_id = identity({"content": content, "policy": policy})
+--- a/terminal/assets/universe.js
++++ b/terminal/assets/universe.js
+@@ -26,7 +26,7 @@
+     <p class="subtle">${coverage.full_latest_analysis?'당시 지원 대상 전체의 최신 일봉 분석을 확인했어.':'전체 대상의 최신 일봉 분석 완료를 뜻하지 않아. 순환 확인을 계속해야 해.'} 미국 등록 주식은 보통주 전수 인증이 아니야.</p>
+     <details><summary>범위와 게시 시점</summary><p>목록 조회 ${escape(time(coverage.registry_retrieved_at))} · 보존 게시 ${escape(time(current?.published_at))}</p><p>목록의 기준가·거래량은 선별 자료이며 최신 일봉 가격이 아니야. 실제 가격과 근거는 각 추천 상세에서 확인해.</p></details></section>`;
+ }
+-function exclusion(k){return ({management_listed:'관리종목',management_unknown:'관리 여부 미확인',liquidation_listed:'정리매매',liquidation_unknown:'정리매매 여부 미확인',not_domestic_stock_ST:'국내 주권 종류 외',preferred_or_class_unknown:'우선주·종류 미확인',spac_or_unknown:'SPAC·미확인',halted_or_unknown:'거래정지·미확인',provider_symbol_unsupported:'시세 심볼 미지원',not_registered_stock_type2:'미국 등록 주식 외',currency_unsupported:'통화 미지원',master_realtime_symbol_conflict:'종목 코드 충돌',cross_market_symbol_collision:'시장 간 심볼 충돌'})[k]||'지원 여부 미확인';}
++function exclusion(k){return ({not_domestic_stock_ST:'국내 주권 종류 외',preferred_or_class_unknown:'우선주·종류 미확인',spac_or_unknown:'SPAC·미확인',halted_or_unknown:'거래정지·미확인',provider_symbol_unsupported:'시세 심볼 미지원',not_registered_stock_type2:'미국 등록 주식 외',currency_unsupported:'통화 미지원',master_realtime_symbol_conflict:'종목 코드 충돌',cross_market_symbol_collision:'시장 간 심볼 충돌'})[k]||'지원 여부 미확인';}
+ export function discoveryPanel(r){
+  const m=r.discovery_metrics;if(!m)return '';
+  const pct=v=>typeof v==='number'?number(v)+'%':'미산정';
+--- a/terminal/news_entities.py
++++ b/terminal/news_entities.py
+@@ -2,7 +2,7 @@
+ import html
+ import re
+ import xml.etree.ElementTree as ET
+-from .domain import identity,canonical
++from .domain import identity
+ 
+ VERSION='company-name-match-v1'
+ 
+@@ -12,8 +12,7 @@
+     if not isinstance(rules,dict) or not rules.get('version') or not rules.get('source_ref'):
+         raise ValueError('news_mapping_invalid')
+     rows=rules.get('companies')
+-    dynamic=rules.get('version')=='universe-company-name-match-v1'
+-    if not isinstance(rows,list) or len(rows)>(800 if dynamic else 400) or len(canonical(rules).encode())>800000:raise ValueError('news_company_limit')
++    if not isinstance(rows,list) or len(rows)>20:raise ValueError('news_company_limit')
+     keys=set()
+     for row in rows:
+         if not isinstance(row,dict) or any(not isinstance(row.get(k),str) or not 1<=len(row[k])<=80 for k in ('name','market','symbol')):
+@@ -22,7 +21,7 @@
+         if key in keys:raise ValueError('news_company_duplicate')
+         keys.add(key)
+         aliases=[row['name'],*row.get('aliases',[])]
+-        if len(aliases)>(11 if dynamic else 9) or any(not isinstance(a,str) or not 2<=len(a)<=80 for a in aliases):raise ValueError('news_alias_invalid')
++        if len(aliases)>9 or any(not isinstance(a,str) or not 2<=len(a)<=80 for a in aliases):raise ValueError('news_alias_invalid')
+         # A configured bare ticker is still not a company-name assertion.
+         if re.fullmatch(r'[A-Z0-9.^-]{1,12}',row['symbol']) and any(a.casefold()==row['symbol'].casefold() for a in aliases):raise ValueError('news_ticker_alias_not_company_name')
+     return rows
+--- a/terminal/universe_cycle.py
++++ b/terminal/universe_cycle.py
+@@ -33,8 +33,7 @@
+     # Same current membership/asset meaning; retrieval metadata may differ.
+     fields=('symbol','provider_symbol','market','exchange','timezone','currency','security_type','share_class','expected_master_rsym')
+     if not oldrow or any(oldrow[k]!=row[k] for k in fields):return None
+-    try:original=master.instrument(oldrow,rid,policy)
+-    except ValueError:return None # old registry without current risk evidence cannot qualify a cache
++    original=master.instrument(oldrow,rid,policy)
+     context={'bindings':{rid+':'+row['key']:original},'instruments':{row['symbol']:original},'calendar_hashes':[]}
+     import sqlite3,json
+     from contextlib import closing
+@@ -142,9 +141,6 @@
+         cached_policy=cached_valid(path,source,entries[key],effective,memo) if source else None
+         if cached_policy and source_validity(source,cached_policy,clock())['state']=='fresh':
+             store.slot(path,run_id,key,{'state':'cache','source':source,'network_requested':False});sources.append(source);continue
+-        # Client failures are sticky for this provider. Never claim another symbol
+-        # that its transport will refuse without a HTTP attempt.
+-        if client and client.failed:halt=True
+         if halt or deadlines[market]-monotonic()<16:
+             slot={'state':'deferred','reason':'provider_stopped' if halt else 'market_time_budget','network_requested':False}
+             store.slot(path,run_id,key,slot);errors.append(dict(slot,source_ref='registry:'+key,scopes=['recommendations','gainers'],input_kind='price'));continue
+@@ -172,9 +168,7 @@
+         except (ValueError,OSError,KeyError,TypeError) as exc:
+             code=str(exc);code=code if code.startswith('kis_') and code.replace('_','').isalnum() else 'kis_quote_invalid'
+             if 'authentication' in code or 'legacy_cache' in code or 'transport' in code or 'credentials' in code:halt=True
+-            sent=bool(client and client.quote_requests>sent_before)
+-            state='unknown' if sent and code=='kis_transport_failed' else 'deferred' if claimed and not sent else 'failed'
+-            slot={'state':state,'reason':code,'network_requested':sent}
++            slot={'state':'failed','reason':code,'network_requested':bool(client and client.quote_requests>sent_before)}
+             store.slot(path,run_id,key,slot);errors.append(dict(slot,source_ref='registry:'+key,scopes=['recommendations','gainers'],input_kind='price'))
+         finally:
+             elapsed[market]=elapsed.get(market,0)+max(0,monotonic()-t0)
+@@ -212,3 +206,4 @@
+     if not packet:errors.append({'reason':'universe_registry_unavailable','scopes':['recommendations','gainers'],'input_kind':'price'})
+     state='complete' if sources and not errors else 'partial' if sources else 'failed' if errors else 'unknown'
+     return sources,errors,state,coverage
++
+--- a/terminal/universe_master.py
++++ b/terminal/universe_master.py
+@@ -9,7 +9,7 @@
+ URLS={ROOT+v[0]:k for k,v in FILES.items()}
+ US_EXCHANGES={'NAS':('22','NASDAQ'),'NYS':('21','XNYS'),'AMS':('23','XASE')}
+ FIELDS=json.loads((Path(__file__).with_name('universe_fields.json')).read_text())
+-VERSION='kis-master-registry-v2'
++VERSION='kis-master-registry-v1'
+ MAX_ZIP=4_000_000;MAX_RAW=16_000_000;MAX_ROWS=10000
+ 
+ class NoRedirect(urllib.request.HTTPRedirectHandler):
+@@ -51,9 +51,6 @@
+         return v if math.isfinite(v) and v>=0 else None
+     except ValueError:return None
+ 
+-def flag(field,value):
+-    return {'field':field,'raw_value':value,'state':'yes' if value=='Y' else 'no' if value=='N' else 'unknown'}
+-
+ def parse(body,market,receipt,as_of):
+     url=ROOT+FILES[market][0]
+     if receipt.get('url')!=url or receipt.get('status')!=200 or receipt.get('sha256')!=hashlib.sha256(body).hexdigest():
+@@ -78,21 +75,16 @@
+             keys=('그룹코드','우선주','SPAC','거래정지','기준가','전일거래량','시가총액') if market=='KOSPI' else (
+                 '증권그룹구분코드','우선주 구분 코드','기업인수목적회사여부','거래정지 여부','주식 기준가','전일 거래량','전일기준 시가총액 (억)')
+             group,preferred,spac,halted,base,volume,cap=[f[k] for k in keys]
+-            risk_fields={'management':'관리종목','liquidation':'정리매매','halt':'거래정지','spac':'SPAC'} if market=='KOSPI' else {
+-                'management':'관리 종목 여부','liquidation':'정리매매 여부','halt':'거래정지 여부','spac':'기업인수목적회사여부'}
+-            risk_flags={k:flag(field,f[field]) for k,field in risk_fields.items()}
+-            for k in ('management','liquidation'):
+-                if risk_flags[k]['state']!='no':reasons.append(k+'_listed' if risk_flags[k]['state']=='yes' else k+'_unknown')
+             if group!='ST':reasons.append('not_domestic_stock_ST')
+             if preferred!='0':reasons.append('preferred_or_class_unknown')
+             if spac!='N':reasons.append('spac_or_unknown')
+             if halted!='N':reasons.append('halted_or_unknown')
+-            if not re.fullmatch(r'[0-9A-Z]{6}',code):reasons.append('provider_symbol_unsupported')
++            if not re.fullmatch(r'[0-9]{6}',code):reasons.append('provider_symbol_unsupported')
+             symbol=code+('.KS' if market=='KOSPI' else '.KQ')
+             row=dict(symbol=symbol,provider_symbol=code,market='KR',exchange='XKRX',listing_market=market,
+-                     timezone='Asia/Seoul',currency='KRW',name=name,official_names=[name],standard_code=isin,
++                     timezone='Asia/Seoul',currency='KRW',name=name,standard_code=isin,
+                      security_type=group,share_class='ordinary' if group=='ST' and preferred=='0' else 'other_or_unknown',
+-                     preferred_code=preferred,spac=spac,halted=halted,risk_flags=risk_flags,expected_master_rsym=None,
++                     preferred_code=preferred,spac=spac,halted=halted,expected_master_rsym=None,
+                      metadata={'reference_price':numeric(base),'previous_volume':numeric(volume),'market_cap':numeric(cap),
+                                'market_cap_unit':'100_million_KRW','purpose':'listing_screen_only_not_daily_quote',
+                                'disclosure_risk':None,'provider_basis_day':None})
+@@ -108,9 +100,9 @@
+             if not re.fullmatch(r'[A-Z0-9][A-Z0-9.-]{0,19}',code):reasons.append('provider_symbol_unsupported')
+             if f[5]!=market+code:reasons.append('master_realtime_symbol_conflict')
+             row=dict(symbol=code,provider_symbol=code,market='US',exchange=US_EXCHANGES[market][1],listing_market=market,
+-                     timezone='America/New_York',currency=f[9],name=f[6] or f[7],official_names=list(dict.fromkeys(x for x in (f[6],f[7]) if x)),standard_code=None,
++                     timezone='America/New_York',currency=f[9],name=f[6] or f[7],standard_code=None,
+                      security_type=f[8],share_class='registered_stock_not_common_certification' if f[8]=='2' else 'other_or_unknown',
+-                     expected_master_rsym=f[5],risk_flags={k:flag(None,None) for k in ('management','liquidation','halt','spac')},metadata={'reference_price':numeric(f[12]),'previous_volume':None,'market_cap':None,
++                     expected_master_rsym=f[5],metadata={'reference_price':numeric(f[12]),'previous_volume':None,'market_cap':None,
+                      'purpose':'listing_screen_only_not_daily_quote','disclosure_risk':None,'provider_basis_day':None})
+         key=row['market']+':'+row['symbol']
+         if key in seen:raise ValueError('master_duplicate_symbol')
+@@ -143,9 +135,6 @@
+ 
+ def instrument(row,registry_id,policy):
+     if not row.get('supported'):raise ValueError('registry_instrument_excluded')
+-    if row['market']=='KR' and (not re.fullmatch(r'[0-9A-Z]{6}',row['provider_symbol']) or
+-        any(row.get('risk_flags',{}).get(k,{}).get('state')!='no' for k in ('management','liquidation','halt','spac'))):
+-        raise ValueError('registry_domestic_risk_unverified')
+     x={k:row[k] for k in ('symbol','provider_symbol','market','exchange','timezone','currency')}
+     x.update(registry_id=registry_id,registry_entry_hash=row['entry_hash'],provider_exchange=row['listing_market'],
+              name=row['name'],adapter='kis_daily',identity_source_ref=row['source_url']+'#'+row['line_sha256'])
+@@ -154,5 +143,4 @@
+         if rule.get('mode')!='prefix_master' or not rule.get('source_ref') or rule.get('prefix') not in ('','D'):
+             raise ValueError('registry_daily_identity_rule_missing')
+         x['expected_rsym']=rule['prefix']+row['expected_master_rsym']
+-        x['daily_identity_rule_ref']=rule['source_ref']
+     return x
+--- a/terminal/universe_names.py
++++ /dev/null
+@@ -1,44 +0,0 @@
+-"""Pure, bounded official-name rules for this run's selected registry members."""
+-import re
+-from .domain import identity
+-from .news_entities import validate
+-VERSION='universe-company-name-match-v1'
+-
+-def clear_name(name,row):
+-    if not isinstance(name,str) or not 3<=len(name)<=80:return False
+-    folded=re.sub(r'\s+',' ',name).strip().casefold()
+-    if folded in (row['symbol'].casefold(),row['provider_symbol'].casefold()):return False
+-    if folded in {'company','holdings','group','stock','inc','corp','주식회사','기업','회사'}:return False
+-    letters=re.sub(r'[^A-Za-z가-힣]','',name)
+-    return len(letters)>=3 if re.search(r'[가-힣]',letters) else len(letters)>=6
+-
+-def build(registry,specs,base,run_id):
+-    manual=validate(base)
+-    if len(manual)>400 or len(specs)>400:raise ValueError('universe_news_target_limit')
+-    companies={(r['market'],r['symbol']):dict(r,aliases=list(r.get('aliases',[]))) for r in manual}
+-    entries={r['key']:r for r in registry['rows']} if registry else {}
+-    selected=[];omitted=[]
+-    for spec in specs:
+-        key=spec['market']+':'+spec['symbol'];row=entries.get(key)
+-        if not row or not row['supported'] or row['entry_hash']!=spec['registry_entry_hash'] or registry['registry_id']!=spec['registry_id']:
+-            raise ValueError('universe_news_registry_conflict')
+-        selected.append({'key':key,'entry_hash':row['entry_hash']})
+-        official=row.get('official_names',[row['name']])
+-        safe=list(dict.fromkeys(n for n in official if clear_name(n,row)))
+-        if not safe:omitted.append({'key':key,'reason':'official_name_ambiguous_or_short'});continue
+-        name=safe[0]
+-        target=(row['market'],row['symbol'])
+-        evidence={'registry_id':registry['registry_id'],'run_id':run_id,'entry_hash':row['entry_hash'],
+-                  'source_ref':row['source_url'],'line_sha256':row['line_sha256'],'official_names':official}
+-        if target in companies:
+-            c=companies[target]
+-            for n in safe:
+-                if n not in [c['name'],*c['aliases']]:c['aliases'].append(n)
+-            c['registry_evidence']=evidence
+-        else:companies[target]={'name':name,'market':row['market'],'symbol':row['symbol'],'aliases':safe[1:], 'registry_evidence':evidence}
+-    result={'version':VERSION,'source_ref':'docs/universe-restoration.md#review-01',
+-            'companies':[companies[k] for k in sorted(companies)],
+-            'binding':{'run_id':run_id,'registry_id':registry['registry_id'] if registry else None,'selected':selected,
+-                       'manual_mapping_hash':identity(base or {})},'excluded_names':omitted}
+-    validate(result)
+-    return result
+--- a/terminal/universe_store.py
++++ b/terminal/universe_store.py
+@@ -61,9 +61,7 @@
+             prior=json.loads(old[0])
+             if prior['state']!='inflight' and prior!=payload:raise ValueError('universe_slot_already_final')
+         db.execute('INSERT OR REPLACE INTO universe_slots VALUES(?,?,?)',(run_id,key,canonical(payload)))
+-        # First claim is not a HTTP attempt. Definite preflight rejection must not
+-        # penalize rotation; interrupted wire outcome remains explicitly unknown.
+-        if (not old or json.loads(old[0])!=payload) and (payload['state'] in ('cache','unknown') or payload.get('network_requested') is True):
++        if payload['state'] in ('inflight','cache') or (payload['state']=='failed' and not old):
+             seq=db.execute('SELECT coalesce(max(sequence),0)+1 FROM universe_assets').fetchone()[0]
+             db.execute('INSERT INTO universe_assets VALUES(?,?,NULL) ON CONFLICT(key) DO UPDATE SET sequence=excluded.sequence',(key,seq))
+         if payload.get('source'):
+@@ -78,9 +76,6 @@
+     if not saved or not saved.get('bundle') or normalize(produce(saved['bundle']))!=envelope:
+         raise ValueError('universe_run_evidence_unverified')
+     registry=get(path,'universe_registry',saved['registry_id']) if saved.get('registry_id') else None
+-    from .universe_names import build as name_rules
+-    expected_names=name_rules(registry,saved['specs'],policy.get('news_entities'),envelope['run_id'])
+-    if envelope.get('news_entities')!=expected_names:raise ValueError('universe_news_binding_unverified')
+     bindings={};instruments={}
+     if registry:
+         entries={r['key']:r for r in registry['rows'] if r['supported']}
+@@ -113,4 +108,4 @@
+             if json.loads(packet[0]).get('rules_hash')==identity(policy.get('calendar_rules',{})) and all(oldsessions.get(o['trading_day'])==current_sessions.get(o['trading_day']) and o['trading_day'] in current_sessions
+                    for o in source['raw'].get('history_observations',source['raw']['observations'])):
+                 trusted_calendars.add(calhash)
+-    return {'bindings':bindings,'instruments':instruments,'calendar_hashes':sorted(trusted_calendars),'coverage':evidence,'news_entities':expected_names}
++    return {'bindings':bindings,'instruments':instruments,'calendar_hashes':sorted(trusted_calendars),'coverage':evidence}
+--- a/tests_terminal/build_universe_review_fixture.py
++++ /dev/null
+@@ -1,25 +0,0 @@
+-"""Fresh actual-product review fixture; synthetic KIS/RSS only."""
+-import json,sys
+-from pathlib import Path
+-from terminal import query
+-from tests_terminal.build_universe_fixture import build as base
+-from tests_terminal.test_universe_review import Review
+-from tests_terminal.universe_fixture import zip_rows,kr_line,NOW
+-def build(folder):
+-    base(folder)
+-    path=Path(folder)/'fixture.json';packet=json.loads(path.read_text())
+-    t=Review();t.setUp()
+-    try:
+-        t.news_setup()
+-        t.docs['KOSPI']=zip_rows('KOSPI',[kr_line('KOSPI','0120G0').replace('합성 기업 0120G0','공식신규기업'),kr_line('KOSPI','008290',관리종목='Y',정리매매='Y')])
+-        bundle=t.collect_news();t.publish(bundle)
+-        packet['review_current']=query.overview(t.r,NOW)
+-        packet['review_details']=[query.evidence(t.r,r['record_id'],NOW) for g in packet['review_current']['scopes'].values() for r in g['records']]
+-        packet['review_mapping']=bundle['news_entities']
+-        # Existing browser helper can inspect this real query packet. The original
+-        # zero/partial/failed-last-good scenarios remain separately accessible.
+-        packet['prior_current']=packet['current'];packet['current']=packet['review_current']
+-        packet['details']=list({d['record_id']:d for d in packet['details']+packet['review_details']}.values())
+-        path.write_text(json.dumps(packet,ensure_ascii=False,indent=2)+'\n')
+-    finally:t.doCleanups()
+-if __name__=='__main__':build(sys.argv[1])
+--- a/tests_terminal/test_news_link.py
++++ b/tests_terminal/test_news_link.py
+@@ -72,7 +72,7 @@
+         with self.assertRaisesRegex(ValueError,'ticker_alias'):validate(dict(MAPPING,companies=[dict(MAPPING['companies'][1],aliases=['NVDA'])]))
+ 
+     def test_mapping_and_match_limits_are_explicit(self):
+-        with self.assertRaisesRegex(ValueError,'company_limit'):validate(dict(MAPPING,companies=MAPPING['companies']*201))
++        with self.assertRaisesRegex(ValueError,'company_limit'):validate(dict(MAPPING,companies=MAPPING['companies']*11))
+         source=acquisition.parse(rss('삼성전자 '*150),'https://feed.invalid/rss',EARLY)[0]
+         packet=extract(source,MAPPING);self.assertEqual(len(packet['matches']),100);self.assertTrue(packet['truncated'])
+ 
+--- a/tests_terminal/test_universe.py
++++ b/tests_terminal/test_universe.py
+@@ -38,7 +38,7 @@
+         receipt=json.loads((evidence/'download-receipt.json').read_text());by={x['filename']:x for x in receipt}
+         packet=master.build({m:((evidence/f[0]).read_bytes(),by[f[0]]) for m,f in master.FILES.items()},'2026-09-15T09:00:00Z')
+         self.assertEqual(len(packet['rows']),17179)
+-        expected={'KOSPI':(2579,759),'KOSDAQ':(1823,1582),'NAS':(5237,3941),'NYS':(2850,2033),'AMS':(4690,255)}
++        expected={'KOSPI':(2579,776),'KOSDAQ':(1823,1626),'NAS':(5237,3941),'NYS':(2850,2033),'AMS':(4690,255)}
+         for market,(total,supported) in expected.items():
+             rows=[x for x in packet['rows'] if x['listing_market']==market]
+             self.assertEqual((len(rows),sum(r['supported'] for r in rows)),(total,supported))
+--- a/tests_terminal/test_universe_review.py
++++ /dev/null
+@@ -1,138 +0,0 @@
+-"""CR013 review regressions: official oracle and injected product paths only."""
+-import copy,hashlib,json,re,unittest
+-from collections import Counter
+-from pathlib import Path
+-from urllib.parse import urlsplit,parse_qs
+-from terminal import universe_master as master,universe_store as store,acquisition,service,query,publication
+-from terminal.domain import identity
+-from terminal.producer import produce
+-from terminal.kis_transport import Client
+-from terminal.news_entities import validate,extract,entities
+-from terminal.universe_names import build as names
+-from tests_terminal import test_universe as existing
+-from tests_terminal.universe_fixture import NOW,zip_rows,kr_line,us_line,quote,fake_master,calendar
+-
+-E=Path(__file__).resolve().parents[2]/'artifacts/universe-restoration-20260915-01/evidence'
+-
+-class Review(unittest.TestCase):
+-    setUp=existing.UniverseCycle.setUp
+-    collect=existing.UniverseCycle.collect
+-    publish=existing.UniverseCycle.publish
+-
+-    def test_official_oracle_full_identity_risk_and_alphanumeric_partition(self):
+-        import os
+-        e=Path(os.environ.get('PT_UNIVERSE_REVIEW_EVIDENCE',E));official=e/'official'
+-        receipts={x['filename']:x for x in json.loads((official/'download-receipt.json').read_text())}
+-        packet=master.build({m:((official/f[0]).read_bytes(),receipts[f[0]]) for m,f in master.FILES.items()},NOW)
+-        oracle=json.loads((e/'official-master-oracle-report.json').read_text())
+-        ids=json.loads((e/'official-master-oracle-identities.json').read_text())
+-        all_kr=[]
+-        for market in master.FILES:
+-            rows=[r for r in packet['rows'] if r['listing_market']==market]
+-            self.assertEqual(sorted(r['provider_symbol'] for r in rows),sorted(ids['raw'][market]))
+-            if market not in ('KOSPI','KOSDAQ'):continue
+-            common=[r for r in rows if r['share_class']=='ordinary']
+-            self.assertEqual(sorted(r['provider_symbol'] for r in common),sorted(ids['stock_classification'][market]))
+-            for key in ('management','liquidation','halt','spac'):
+-                self.assertEqual(dict(Counter(r['risk_flags'][key]['raw_value'] for r in rows)),oracle['markets'][market]['distributions'][key])
+-            all_kr+=common
+-        alpha=[r for r in all_kr if re.search('[A-Z]',r['provider_symbol'])]
+-        self.assertEqual((len(all_kr),len(alpha)),(2604,56))
+-        self.assertTrue(all('provider_symbol_unsupported' not in r['excluded_reasons'] for r in alpha))
+-        self.assertEqual(sum(r['supported'] for r in alpha),25)
+-        self.assertEqual(sum(r['supported'] for r in all_kr),2341)
+-        risk=next(r for r in all_kr if r['provider_symbol']=='008290')
+-        self.assertEqual({risk['risk_flags'][k]['raw_value'] for k in ('management','liquidation')},{'Y'})
+-        self.assertFalse(risk['supported'])
+-        self.assertTrue(all(not r['supported'] or all(v['state']=='no' for v in r['risk_flags'].values()) for r in all_kr))
+-        probe=e/'operator-identity-probe.json'
+-        self.assertEqual(hashlib.sha256(probe.read_bytes()).hexdigest(),'7c2a1c037c7ab7d2e14b3b9254adc3db50509bee22aa87b16ce9b4aa55e5f734')
+-
+-    def test_alpha_actual_path_and_known_risk_not_requested_or_recommended(self):
+-        self.docs['KOSPI']=zip_rows('KOSPI',[kr_line('KOSPI','0120G0'),kr_line('KOSPI','008290',관리종목='Y',정리매매='Y'),
+-            kr_line('KOSPI','0120G1',관리종목='?'),kr_line('KOSPI','0120G2',정리매매='?'),kr_line('KOSPI','0120g3').replace('KR0120g30000','KR0120G30000')])
+-        b=self.collect();self.publish(b)
+-        symbols={r['symbol'] for r in query.scope(self.r,'recommendations',NOW)['records']}
+-        self.assertIn('0120G0.KS',symbols)
+-        self.assertTrue(symbols.isdisjoint({'008290.KS','0120G1.KS','0120G2.KS','0120g3.KS'}))
+-        requested={parse_qs(urlsplit(u).query).get('FID_INPUT_ISCD',[''])[0] for u in self.calls}
+-        self.assertTrue(requested.isdisjoint({'008290','0120G1','0120G2','0120g3'}))
+-        current=query.scope(self.r,'recommendations',NOW)['current']['universe_coverage']['markets']['KR']
+-        self.assertEqual(current['listing_excluded_reasons']['management_listed'],1)
+-        self.assertEqual(current['listing_excluded_reasons']['liquidation_listed'],1)
+-        alpha=next(s for s in b['sources'] if s['symbol']=='0120G0.KS')
+-        self.assertEqual(alpha['raw']['request']['params']['FID_INPUT_ISCD'],'0120G0')
+-        bad=copy.deepcopy(b);next(s for s in bad['sources'] if s['symbol']=='0120G0.KS')['market']='US'
+-        with self.assertRaisesRegex(ValueError,'universe_run_evidence'):self.publish(bad)
+-
+-    def test_sticky_business_failure_does_not_advance_unattempted_cursor(self):
+-        b=self.collect('sticky',sender=lambda _: {'status':200,'body':b'{"rt_cd":"1","msg_cd":"NOT_RATE"}'})
+-        slots=store.slots(self.a,'sticky');first=next(k for k,v in slots.items() if v['network_requested'])
+-        self.assertEqual(len(self.calls),1);self.assertEqual(Counter(v['state'] for v in slots.values()),{'failed':1,'deferred':16})
+-        self.assertEqual(set(store.assets(self.a)),{first})
+-        self.assertEqual(sum(m['network_requested'] for m in b['universe_evidence']['markets'].values()),1)
+-        self.p['universe']['markets']={m:{'requests':2,'seconds':600,'rotation_fraction':.5} for m in ('KR','US')}
+-        self.p['version']='synthetic-recovery-budget-v2'
+-        publication.set_policy(self.r,self.p['version'],identity(self.p))
+-        recovered=self.collect('recovered');saved=store.get(self.a,'universe_runs','recovered')
+-        first_spec=saved['specs'][0];self.assertNotEqual(first_spec['market']+':'+first_spec['symbol'],first)
+-        self.assertEqual(len(self.calls),5);self.publish(recovered)
+-        self.assertEqual(len(query.scope(self.r,'recommendations',NOW)['records']),4)
+-
+-    def test_preflight_and_unknown_wire_failure_have_distinct_attempts(self):
+-        Path(self.e['KIS_TOKEN_CACHE']).write_text('{}')
+-        b=self.collect('no-token');self.assertEqual(self.calls,[])
+-        self.assertEqual(store.assets(self.a),{})
+-        self.assertTrue(all(v['state']=='deferred' for v in store.slots(self.a,'no-token').values()))
+-        # Repair only this synthetic cache. No real cache/token issuance occurs.
+-        Path(self.e['KIS_TOKEN_CACHE']).write_text(json.dumps({'access_token':'synthetic-token','expires_at_epoch':2000000000,'issued_at':NOW}))
+-        def timeout(_):raise TimeoutError('must-not-leak')
+-        b=self.collect('wire-timeout',sender=timeout)
+-        self.assertEqual(len(self.calls),1)
+-        ss=store.slots(self.a,'wire-timeout');self.assertEqual(Counter(v['state'] for v in ss.values()),{'unknown':1,'deferred':16})
+-        self.assertNotIn('must-not-leak',json.dumps(b))
+-
+-    def news_setup(self):
+-        self.docs['KOSPI']=zip_rows('KOSPI',[kr_line('KOSPI','0120G0').replace('합성 기업 0120G0','공식신규기업')])
+-        line=us_line('NAS','NEWCO').split('\t');line[6]='공식미국기업';line[7]='Distinct New Company'
+-        self.docs['NAS']=zip_rows('NAS',['\t'.join(line)])
+-        self.p['news_entities']={'version':'manual-v1','source_ref':'synthetic:manual','companies':[{'name':'기존기업','market':'KR','symbol':'000101.KQ','aliases':['기존별칭']}]}
+-        self.p['version']='synthetic-news-universe-v2'
+-        publication.set_policy(self.r,self.p['version'],identity(self.p))
+-        self.m['feeds']=['https://synthetic.invalid/news']
+-    def collect_news(self,run='news-review',title=None):
+-        title=title or '공식신규기업과 Distinct New Company, 기존별칭 공급 계약 발표'
+-        xml=('<rss><channel><item><title>'+title+'</title><link>https://synthetic.invalid/article</link><pubDate>Tue, 15 Sep 2026 21:00:00 GMT</pubDate><description>'+title+'</description></item></channel></rss>').encode()
+-        client=Client(env=self.e,sender=lambda method,url,*_: {'status':200,'body':quote(url)},clock=lambda:NOW,sleeper=lambda _:None)
+-        return acquisition.collect(self.a,self.m,run,policy=self.p,clock=lambda:NOW,calendar_loader=calendar,kis_client=client,
+-            master_fetcher=fake_master(self.docs),fetcher=lambda *_:{'status':200,'body':xml})
+-    def test_new_kr_us_names_and_existing_alias_bidirectional_revalidated(self):
+-        self.news_setup();b=self.collect_news();self.publish(b)
+-        group=query.scope(self.r,'issues',NOW);self.assertEqual(len(group['records']),1)
+-        r=group['records'][0];self.assertEqual({t['symbol'] for t in r['entities']},{'0120G0.KS','NEWCO','000101.KQ'})
+-        self.assertEqual(b['news_entities']['binding']['run_id'],'news-review')
+-        detail=query.evidence(self.r,r['record_id'],NOW)
+-        self.assertTrue(any(z['scope']=='recommendations' for z in detail['related']))
+-        for symbol in ('0120G0.KS','NEWCO'):
+-            rec=next(x for x in query.scope(self.r,'recommendations',NOW)['records'] if x['symbol']==symbol)
+-            self.assertTrue(any(z['scope']=='issues' for z in query.evidence(self.r,rec['record_id'],NOW)['related']))
+-        bad=copy.deepcopy(b);bad['news_entities']['companies'][0]['name']='위조이름'
+-        with self.assertRaisesRegex(ValueError,'universe_run_evidence'):self.publish(bad)
+-        # Even if a supplied envelope is persisted, replayed registry rules must agree.
+-        saved=store.get(self.a,'universe_runs','news-review');saved['bundle']=bad
+-        store.save_run(self.a,'news-review',identity({'manifest':self.m,'policy':self.p}),saved)
+-        with self.assertRaisesRegex(ValueError,'universe_news_binding_unverified'):self.publish(bad)
+-
+-    def test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules(self):
+-        self.news_setup()
+-        self.docs['KOSPI']=zip_rows('KOSPI',[kr_line('KOSPI','0120G0').replace('합성 기업 0120G0','주식회사')])
+-        b=self.collect_news(title='NEWCO 0120G0 주식회사 확장 소식');self.publish(b)
+-        self.assertEqual(query.scope(self.r,'issues',NOW)['records'][0]['entities'],[])
+-        self.assertTrue(b['news_entities']['excluded_names'])
+-        rules={'version':'manual','source_ref':'synthetic:finite','companies':[{'name':'공통이름','market':'US','symbol':'COMP'+str(i)} for i in range(30)]}
+-        s={'raw':{'title':'공통이름 발표'},'source_ref':'synthetic:news'}
+-        self.assertEqual(entities(extract(s,rules)),[]);self.assertEqual(extract(s,rules)['state'],'ambiguous')
+-        rules['companies']*=30
+-        with self.assertRaisesRegex(ValueError,'news_company_limit'):validate(rules)
+-
+-if __name__=='__main__':unittest.main()
+--- a/tests_terminal/test_universe_review_ui.mjs
++++ /dev/null
+@@ -1,21 +0,0 @@
+-import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
+-import {overview,detail} from '../terminal/assets/views.js';
+-const f=JSON.parse(fs.readFileSync(path.join(process.env.PT_UNIVERSE_REVIEW_FIXTURE,'fixture.json'),'utf8'));
+-test('official risk reasons and alphanumeric recommendation remain distinct',()=>{
+- const html=overview(f.review_current);
+- assert.match(html,/관리종목 1/);assert.match(html,/정리매매 1/);
+- const rec=f.review_details.find(r=>r.scope==='recommendations'&&r.symbol==='0120G0.KS');assert.ok(rec);
+- const d=detail(rec);for(const value of ['0120G0.KS','공식신규기업','분석가격','연구 목표가','연구 손절가','원문과 시점'])assert.ok(d.includes(value),value);
+- assert.ok(!f.review_details.some(r=>r.symbol==='008290.KS'));
+-});
+-test('actual new KR US and retained manual name links render in both directions',()=>{
+- const issue=f.review_details.find(r=>r.scope==='issues');assert.ok(issue);
+- assert.deepEqual(new Set(issue.entities.map(r=>r.symbol)),new Set(['0120G0.KS','NEWCO','000101.KQ']));
+- assert.match(detail(issue),/연결된 분석/);
+- for(const symbol of ['0120G0.KS','NEWCO']){
+-  const rec=f.review_details.find(r=>r.scope==='recommendations'&&r.symbol===symbol);
+-  assert.ok(detail(rec).includes(issue.record_id));assert.ok(detail(issue).includes(rec.record_id));
+- }
+- assert.equal(f.review_mapping.binding.run_id,'news-review');
+- assert.ok(f.review_mapping.companies.some(r=>r.registry_evidence?.official_names.includes('Distinct New Company')));
+-});
+--- a/tests_terminal/universe_fixture.py
++++ b/tests_terminal/universe_fixture.py
+@@ -14,7 +14,7 @@
+ def kr_line(market,code,**changes):
+     fmt=master.FIELDS[market.lower()];values={k:'0' for k in fmt['part2_columns']}
+     for k in values:
+-        if '여부' in k or k in ('SPAC','거래정지','관리종목','정리매매'):values[k]='N'
++        if '여부' in k or k in ('SPAC','거래정지'):values[k]='N'
+     values.update({'그룹코드':'ST','증권그룹구분코드':'ST','우선주':'0','우선주 구분 코드':'0','SPAC':'N','기업인수목적회사여부':'N','거래정지':'N','거래정지 여부':'N'})
+     values.update(changes)
+     tail=''.join(values[k].rjust(width,'0')[:width] for k,width in zip(fmt['part2_columns'],fmt['field_specs']))
+@@ -67,3 +67,4 @@
+ def fake_master(documents):
+     def fetch(url,headers):return {'status':200,'body':documents[master.URLS[url]]}
+     return fetch
++

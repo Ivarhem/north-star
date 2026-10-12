@@ -1,0 +1,32 @@
+{
+  "scope": "synthetic_unit_contract_reproduction_service_not_participating",
+  "expected_condition": "A returned buy fill must fit available cash using the exact stored price and fee later consumed by accounting; rounded accounting must not make cash negative or assert. A smaller safe fill or explicit rejection is acceptable.",
+  "input": {
+    "cash": "1.000004",
+    "requested_quantity": 4,
+    "raw_price": "0.3333346",
+    "fee": "0",
+    "reserved_before": "1.000004",
+    "max_fill_shares": 3
+  },
+  "outcome": {
+    "state": "partial",
+    "reason": "simulated_fill"
+  },
+  "returned_fill": {
+    "quantity": 2,
+    "price": "0.333335",
+    "fee": "0.000000"
+  },
+  "stored_cost": "0.666670",
+  "stored_cost_exceeds_cash": false,
+  "accounting_outcome": "returned",
+  "after_in_memory_only": {
+    "cash": "0.333334",
+    "quantity": 2,
+    "cost_basis": "0.666670",
+    "realized": "0.000000",
+    "fees": "0.000000"
+  },
+  "observation": "unit_contract_satisfied_for_this_fixture"
+}

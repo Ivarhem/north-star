@@ -1,0 +1,17 @@
+{
+  "attempt_id": "52f14df8-fa96-48c2-bef6-370be2ddcabe",
+  "started_at": "2026-09-08T04:13:20.886Z",
+  "status": "failed",
+  "processing_counts": {
+    "sources": 0,
+    "events": 0,
+    "edges": 0,
+    "flows": 0,
+    "changes": 0
+  },
+  "operator_review_time_ms": null,
+  "input_sha256": "fb2574bf8954e6468bd271b002afe6cdb13efae898023b6d4a4a55b9dca77d5f",
+  "error": "edge_stargate_launch_oracle: 없는 참조 src_intentionally_invalid_qa",
+  "finished_at": "2026-09-08T04:13:20.898Z",
+  "elapsed_ms": 11.365
+}

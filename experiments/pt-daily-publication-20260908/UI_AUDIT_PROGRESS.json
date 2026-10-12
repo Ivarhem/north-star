@@ -1,0 +1,12 @@
+{
+  "phase": "audit_complete",
+  "summary": "읽기 전용 감사 완료. 게시 identity·비활성 혼합 산출물·승인 집계·조직 상태·의미상 실패·한국어 표시에 6건을 재현/확인했다. 제품 290개와 기존 상태·manifest·배포 기록 불변. 자연 실행은 부분 저장/게시 보류이며 운영 수정·배포·브라우저 검증은 수행하지 않았다.",
+  "artifact_refs": [
+    "UI_SEMANTICS_ORG_AUDIT.md",
+    "artifacts/ui-semantics-org-audit-20260909/findings.json",
+    "artifacts/ui-semantics-org-audit-20260909/python-results.json",
+    "artifacts/ui-semantics-org-audit-20260909/node-results.json",
+    "artifacts/ui-semantics-org-audit-20260909/hash-verification.json",
+    "artifacts/ui-semantics-org-audit-20260909/README.md"
+  ]
+}

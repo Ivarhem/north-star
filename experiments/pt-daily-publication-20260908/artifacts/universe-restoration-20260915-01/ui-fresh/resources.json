@@ -1,0 +1,22 @@
+{
+  "current": {
+    "quote_gets": 17,
+    "analysis_bytes": 5836800,
+    "read_bytes": 1392640,
+    "recommendation_records": 17
+  },
+  "zero": {
+    "quote_gets": 17,
+    "analysis_bytes": 5795840,
+    "read_bytes": 577536,
+    "recommendation_records": 0
+  },
+  "partial": {
+    "quote_gets": 4,
+    "analysis_bytes": 1998848,
+    "read_bytes": 765952,
+    "recommendation_records": 4
+  },
+  "elapsed_seconds": 8.744457166874781,
+  "external_calls": 0
+}

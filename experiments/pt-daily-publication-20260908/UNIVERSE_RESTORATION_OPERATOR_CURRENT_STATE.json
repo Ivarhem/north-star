@@ -1,0 +1,51 @@
+{
+  "at": "2026-09-15T08:52:11.384217+00:00",
+  "scope": "CR013 whole-universe discovery and selection restoration",
+  "owner": {
+    "status": "running",
+    "native_goal_status": "active",
+    "native_thread_status": "active",
+    "execution_confirmed": true,
+    "turn_id": "01a0a43b-7ad1-7333-99b1-0c151327ee32",
+    "last_checked_at": "2026-09-15T08:52:09.820Z",
+    "blocked_reason": null,
+    "summary": "CR013 review-01 시작: 영숫자 식별자·관리/정리 위험·sticky 실패 후 미시도 순환·동적 회사명 연결을 operator 근거와 대조하고 격리 수정/검증한다."
+  },
+  "first_candidate": {
+    "manifest": "55970ee9a50a7f0b37088f1a885b1f7a1fe0b9ed15a1da9a3e97975e5b86c288",
+    "files": 140,
+    "native_python_passed": 47,
+    "native_renderer_passed": 26,
+    "production_deployed": false
+  },
+  "operator_findings": [
+    "UR-01 KR alphanumeric identity",
+    "UR-02 known management/liquidation flags",
+    "UR-03 sticky provider failure and unattempted cursor",
+    "UR-04 dynamic company news linking"
+  ],
+  "public_master_oracle": {
+    "rows": 17179,
+    "KR_ST_common": 2604,
+    "US_registered_type2": 6689
+  },
+  "operator_actual_quote_probe": {
+    "successful": 4,
+    "token_post": 0,
+    "account_calls": 0,
+    "orders": 0,
+    "receipt_sha256": "7c2a1c037c7ab7d2e14b3b9254adc3db50509bee22aa87b16ce9b4aa55e5f734"
+  },
+  "operator_schema_qa": {
+    "first_candidate_only": true,
+    "analysis_existing_tables_preserved": 26,
+    "new_empty_tables": 6,
+    "read_tables_unchanged": 10,
+    "receipt_sha256": "d603196d0094742875c262f0ff766d82b8fbd1aaca6a465302661746d4945cde"
+  },
+  "production_release": "terminal-20260915-kis-reviewed-01",
+  "production_changed_this_task": false,
+  "next": "review-01 final source review and selective Ubuntu QA, then guarded deployment and actual bounded cycle",
+  "browser_visual_acceptance": false,
+  "browser_deferred_previously_authorized": true
+}

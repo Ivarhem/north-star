@@ -1,0 +1,2341 @@
+{
+  "schema": "north_star.operating_status.v1",
+  "as_of": "2026-09-05",
+  "goal": "Advance economic freedom while preserving and improving the work and personal capabilities needed to remain stable until it is achieved.",
+  "mission": "Advance economic freedom while preserving and improving the work and personal capabilities needed to remain stable until it is achieved.",
+  "purpose_axes": {
+    "economic_freedom": {
+      "role": "terminal",
+      "statement": "Reduce dependence on labor income and expand verified economic choice.",
+      "outcomes": [
+        "repeatable non-labor cash flow",
+        "realized recurring savings and risk reduction",
+        "time leverage and reduced labor-income dependence"
+      ],
+      "countermetrics": [
+        "planned value represented as realized",
+        "risk or maintenance burden hidden by nominal income",
+        "financial action without owner approval"
+      ]
+    },
+    "sustainable_capability": {
+      "role": "enabling_until_economic_freedom",
+      "statement": "Maintain earning continuity and improve applied work and personal capabilities needed to remain stable and effective before economic freedom.",
+      "outcomes": [
+        "work continuity and applied performance",
+        "skills demonstrated in real work or personal behavior",
+        "personal execution and recovery capacity"
+      ],
+      "countermetrics": [
+        "burnout or health deterioration",
+        "learning artifacts without applied change",
+        "capability work displacing urgent income or risk needs"
+      ]
+    }
+  },
+  "purpose_selection_policy": {
+    "evaluate_both": true,
+    "max_active_actions": 3,
+    "forced_alternation": false,
+    "terminal_axis": "economic_freedom",
+    "tie_breaker": "default to economic_freedom; select sustainable_capability only when its qualifying bottleneck is a prerequisite for earning continuity, near-term owner commitments, or economic-freedom execution",
+    "capability_priority_when": "a concrete work or personal bottleneck threatens earning continuity, execution capacity, or the ability to pursue economic freedom",
+    "capability_eligibility": [
+      "an observed bottleneck with a retrievable evidence reference",
+      "observable impact on earning continuity, an owner-relevant commitment, or economic-freedom execution within 30 days",
+      "one bounded action with a later observation path",
+      "time cost, overload, and economic-axis displacement tracked as countermetrics"
+    ],
+    "capability_exclusions": [
+      "content consumption without applied behavior",
+      "productivity tooling or protocol polish without a real blocked task",
+      "vague wellness or self-optimization without an owner-relevant near-term outcome"
+    ],
+    "capability_review_days": 30,
+    "empty_state": "intentional_empty",
+    "proposal_protocol_rollout": {
+      "active_purpose_axis": "economic_freedom",
+      "economic_freedom_status": "active_hourly_ox_pilot",
+      "promotion_requires": "독립 완료·관찰 조건, 빈 Main Task 슬롯, 소유자의 새 ㅇㅋ 또는 ㄱㄱ",
+      "authority_delta": "none"
+    }
+  },
+  "continuity": {
+    "schema": "north_star.continuity.v1",
+    "guide_ref": "finance/GUIDE.md",
+    "working_ref": "finance/WORKING.md",
+    "authority_delta": "none",
+    "checkpoint": {
+      "version": 1,
+      "captured_at": "2026-08-24T09:41:53.881+00:00",
+      "objective_id": "polestar_hourly_ox_pilot_20260824",
+      "confirmed": [
+        "owner-authorized loan split remains explicitly estimated",
+        "planned and realized recurring savings reconcile",
+        "Polestar keeps economic freedom terminal while piloting project-to-action proposal clarity only on sustainable capability",
+        "owner authorized one safe sub-10-minute action proposal every calendar day",
+        "owner selected repeatable non-labor income as the next 30-day evidence priority",
+        "healthcheck and finance-analyzer fake-data tests pass",
+        "healthcheck recommendation is a readiness-based learning choice, not a revenue claim",
+        "project approval never authorizes an action or external contact",
+        "owner understood the project-only stage and replaced the generic healthcheck using direct customer-environment evidence",
+        "owner approved the certificate automation reliability project and added a direct self-use signal; approval unlocked only one action-item proposal",
+        "owner clarified that customer authority is limited to IPS and WAF application; issuance, domain validation, and server or service deployment remain outside scope",
+        "owner approved the revised IPS/WAF-only project; approval unlocked one local anonymized mapping proposal and no execution authority",
+        "owner approved the local anonymized mapping action while noting some terms were unclear; the draft explains them and waits for one boundary answer without customer-system access",
+        "owner confirmed direct certificate and private-key registration or replacement on both IPS and WAF after scheduling the work",
+        "owner cancelled the IPS/WAF task and prioritized the Codex improvement loop on 2026-08-24",
+        "owner resumed Polestar with the hourly O/X pilot on 2026-08-24",
+        "owner replaced Polestar O/X with exact ㅇㅋ, ㄱㄱ, and ㄴㄴ tokens on 2026-08-24",
+        "owner reframed consumption analysis as the Main Task and diagnostics, collection, and passive observation as child loop units on 2026-08-24",
+        "consumption review completed for decision after recent evidence showed zero Google Play game receipts in the checked window",
+        "owner selected one verified incremental deposit within 30 days as the next Main Task outcome"
+      ],
+      "unknowns": [
+        "exact historical principal-interest reconciliation",
+        "verified repeatable non-labor income",
+        "actual demand for certificate automation assurance"
+      ],
+      "next_action": "첫 추가 입금 Main Task의 공개 웹 수요 근거 체크포인트에 ㅇㅋ·ㄱㄱ·ㄴㄴ 결정을 기다린다",
+      "evidence_refs": [
+        "finance/north_star_status.json#/current_objective",
+        "finance/north_star_status.json#/accountability/hourly_proposal_policy"
+      ]
+    }
+  },
+  "directional_aspiration": {
+    "statement": "USD 10,000 monthly consumption power without labor income, raised 5% yearly.",
+    "operating_target": false,
+    "rule": "The aspiration never creates an action by itself; the current evidence-backed bottleneck does."
+  },
+  "current_objective": {
+    "id": "polestar_hourly_ox_pilot_20260824",
+    "purpose_axis": "economic_freedom",
+    "status": "active_trial",
+    "bottleneck": "Owner decision effort and repeated stale proposals prevent autonomous economic-freedom execution.",
+    "started_on": "2026-08-24",
+    "review_by": "2026-09-07",
+    "decision_to_change": "Main Task가 독립 소유자 결과를 표현하고 진단·수집·관찰을 하위 루프로 유지하는지 평가한다.",
+    "primary_metric": "one evidenced economic metric change or verified bottleneck removal",
+    "countermetrics": [
+      "notification fatigue",
+      "duplicate execution",
+      "authority expansion",
+      "three-act exhaustion",
+      "verification failure"
+    ],
+    "evidence_refs": [
+      "finance/north_star_status.json#/accountability/hourly_proposal_policy",
+      "finance/north_star_status.json#/metrics/progress_measurement"
+    ],
+    "refresh_triggers": [
+      "owner_or_environment_change",
+      "safety_or_metric_gaming",
+      "no_eligible_sample_path",
+      "two_rejected_experiments",
+      "thirty_days_without_decision_progress"
+    ]
+  },
+  "active_track": null,
+  "operating_mode": "hourly_ox_pilot",
+  "metrics": {
+    "planning_target_krw_month": 15048900,
+    "planning_fx_snapshot": {
+      "usd_krw": 1504.89,
+      "observed_on": "2026-07-13"
+    },
+    "recurring_passive_income_krw_month": null,
+    "planned_savings_usd_month": 181,
+    "realized_savings_usd_month": 181,
+    "planned_realized_gap_usd_month": 0,
+    "realized_savings_krw_month": 272385,
+    "progress_measurement": {
+      "schema": "north_star.progress_measurement.v1",
+      "authority_delta": "none",
+      "status": "active_hourly_ox_pilot",
+      "target_monthly_krw": 15048900,
+      "confirmed_recurring_savings_krw": 272385,
+      "confirmed_new_income_krw": 0,
+      "gap_krw": 14776515,
+      "last_confirmed_change_at": "2026-07-24",
+      "last_confirmed_change_ref": "finance/north_star_status.json#/evidence/claude_downgrade"
+    },
+    "debt_split_estimate": {
+      "as_of": "2026-08-04",
+      "evidence_grade": "owner_authorized_bank_unverified_estimate",
+      "stated_payment_scope_krw_month": 1787000,
+      "estimated_principal_krw_month": 1313031,
+      "estimated_interest_krw_month": 473969,
+      "principal_share_pct": 73.5,
+      "interest_share_pct": 26.5,
+      "revolving_interest_sensitivity_krw_month": 23730,
+      "estimated_interest_with_sensitivity_krw_month": 497699,
+      "stated_payments_plus_sensitivity_krw_month": 1810730,
+      "method": "current balance multiplied by displayed annual rate divided by 12; nearest-KRW rounding per loan; bullet loan principal assumed zero",
+      "exact_historical_reconciliation": false
+    }
+  },
+  "evidence": {
+    "latest_finance_data_through": "2026-07-29",
+    "cashflow_baseline": "aggregate_ready_with_owner_authorized_estimated_loan_split_not_exact_historical_reconciliation",
+    "claude_downgrade": "billing_verified_usd_19_owner_confirmed_2026-07-24",
+    "finance_smoke_suite": "passed_2026-08-11",
+    "healthcheck_fixture_suite": "passed_2026-08-11"
+  },
+  "tracks": {
+    "daily_action": {
+      "state": "active_hourly_ox_pilot",
+      "automatic_prompt": false,
+      "purpose": "route one immutable local reversible economic-freedom proposal at a time through exact Korean decision tokens",
+      "resume_when": null
+    },
+    "cashflow_visibility": {
+      "state": "estimated_baseline_ready",
+      "automatic_prompt": false,
+      "resume_when": "fresh aggregate export, easy-to-obtain aggregate bank statement, or explicit owner request",
+      "next_action": "none; replace the estimate opportunistically rather than repeating the loan-split prompt"
+    },
+    "noisy_bucket_classification": {
+      "state": "parked_after_nonresponse",
+      "automatic_prompt": false,
+      "prompt_count_observed": 29,
+      "last_prompt_at": "2026-07-13T07:33:00+09:00",
+      "resume_when": "owner supplies a classification or explicitly asks"
+    },
+    "expense_reduction": {
+      "state": "verified_realized",
+      "automatic_prompt": false,
+      "resume_when": "billing changes again or owner requests a new subscription review"
+    },
+    "recurring_income": {
+      "state": "active_proposal_generation",
+      "automatic_prompt": false,
+      "resume_when": null,
+      "resume_trigger_observed_on": "2026-08-10",
+      "next_action": "none; economic-freedom proposal generation is deferred during the capability pilot"
+    },
+    "evidence_quality": {
+      "state": "verified",
+      "automatic_prompt": false,
+      "next_action": "reopen only after an observed control failure"
+    },
+    "work_capability": {
+      "state": "awaiting_concrete_bottleneck",
+      "automatic_prompt": false,
+      "purpose_axis": "sustainable_capability",
+      "resume_when": "a concrete work continuity, performance, or applied-skill bottleneck is observed or explicitly selected"
+    },
+    "personal_capability": {
+      "state": "awaiting_concrete_bottleneck",
+      "automatic_prompt": false,
+      "purpose_axis": "sustainable_capability",
+      "resume_when": "a concrete personal execution or recovery bottleneck is observed or explicitly selected"
+    }
+  },
+  "accountability": {
+    "enabled": false,
+    "daily_policy": {
+      "schema": "north_star.daily_action.v1",
+      "required_when_safe": false,
+      "schedule": "daily_09:20_kst",
+      "max_deliveries_per_kst_day": 1,
+      "routing_track": "daily_action",
+      "last_proposed_on": "2026-08-10",
+      "safe_silence_reasons": [
+        "opt_out",
+        "cooldown",
+        "nudge_cap",
+        "state_or_validation_failure"
+      ]
+    },
+    "interactive_policy": {
+      "schema": "north_star.interactive_accountability.v1",
+      "enabled": false,
+      "applies_to": "nonurgent_delegated_work",
+      "overdue_receipt": "compact_before_work",
+      "continue_requested_work": true,
+      "max_compact_receipts_per_turn": 1,
+      "full_nudge_schedule": "daily_09:20_kst_only",
+      "max_full_nudges_per_kst_day": 1,
+      "context_fields": [
+        "id",
+        "due_on",
+        "prompt"
+      ],
+      "completion_requires_evidence": true,
+      "effort_changes_authority": false
+    },
+    "proposal_contract": {
+      "schema": "north_star.action_proposals.v1",
+      "dimension_type": "execution_mode",
+      "axes": {
+        "current_state": {
+          "label": "현황 파악",
+          "purpose": "fill one fresh evidence or decision gap without changing the baseline",
+          "counts_as_improvement": false
+        },
+        "improvement": {
+          "label": "개선",
+          "purpose": "change one verified baseline through a measurable trial and later observation",
+          "requires_frozen_baseline": true,
+          "requires_later_observation": true
+        }
+      },
+      "render_both_axes": true,
+      "max_active_actions": 1,
+      "empty_state": "intentional_empty",
+      "error_is_not_empty": true,
+      "micro_product_portfolio_policy": {
+        "schema": "north_star.micro_product_portfolio.v1",
+        "accepted_on": "2026-08-31",
+        "objective": "maximize_validated_paid_problems_not_app_count",
+        "scope": "future_economic_freedom_product_candidates",
+        "candidate_pool": "many_ranked_one_active",
+        "max_active_experiments": 1,
+        "success_metric": "later_payment_or_repeat_use_evidence",
+        "diagnostic_outputs": [
+          "candidate_count",
+          "app_count",
+          "code_shipped",
+          "launch_count"
+        ],
+        "quality_floor": [
+          "trustworthy_data_source",
+          "privacy_and_security",
+          "maintainable_support_cost",
+          "non_spam_distribution"
+        ],
+        "countermetrics": [
+          "experiment_total_cost",
+          "maintenance_time",
+          "support_and_refund_load",
+          "data_or_api_cost",
+          "privacy_or_security_incident",
+          "store_or_legal_risk",
+          "core_system_regression"
+        ],
+        "loop": {
+          "stages": [
+            "recommendation",
+            "approval",
+            "evaluation",
+            "follow_up"
+          ],
+          "recommendation_requires": [
+            "payer",
+            "recurring_pain",
+            "alternatives",
+            "why_pay_now",
+            "cheapest_test",
+            "frozen_baseline",
+            "later_metric",
+            "countermetrics",
+            "stop_rule"
+          ],
+          "approval_scope": "one_fingerprinted_experiment_only",
+          "project_approval_authorizes_execution": false,
+          "evaluation_verdicts": [
+            "adopt",
+            "modify",
+            "reject",
+            "inconclusive"
+          ],
+          "no_evidence": "inconclusive_hold_no_automatic_follow_up",
+          "follow_up_requires_separate_approval": true,
+          "automatic_replacement": false
+        },
+        "shared_scaffold": "reuse_allowed_no_duplicate_outcome_credit",
+        "existing_hold_has_priority": true,
+        "external_effects_require_exact_separate_approval": true,
+        "evidence_velocity": {
+          "schema": "north_star.micro_product_evidence_velocity.v1",
+          "accepted_on": "2026-08-31",
+          "mode": "single_active_experiment",
+          "observation_horizon_days": 14,
+          "clock_start": "exact_owner_approval_receipt_at",
+          "clock_stop": "first_qualified_demand_signal_receipt_at",
+          "primary_metric": "approval_to_first_qualified_signal_elapsed_hours",
+          "qualified_signals": [
+            "explicit_payment_consideration",
+            "actual_repeat_use"
+          ],
+          "signal_receipt_requires": [
+            "experiment_fingerprint",
+            "source",
+            "observed_at",
+            "evidence_ref"
+          ],
+          "not_qualified": [
+            "interest_only",
+            "click",
+            "code",
+            "launch",
+            "same_run_test"
+          ],
+          "economic_outcome_unchanged": "actual_payment_or_repeat_use",
+          "max_acts_without_outcome": 3,
+          "no_signal_at_horizon": "inconclusive_hold_owner_decision",
+          "automatic_retry_or_replacement": false,
+          "runtime_or_external_collection_requires_separate_approval": true
+        }
+      }
+    },
+    "project_action_pipeline": {
+      "schema": "north_star.project_action_pipeline.v1",
+      "rollout_purpose_axis": "sustainable_capability",
+      "economic_freedom_rollout": "deferred_until_capability_pilot_observed",
+      "stage_order": [
+        "project_proposal",
+        "action_item_proposal",
+        "approved_for_exact_execution"
+      ],
+      "current_stage": "intentional_empty",
+      "max_approved_projects": 1,
+      "max_pending_decisions": 1,
+      "project_approval_authorizes_action": false,
+      "action_approval_scope": "exact_item_only",
+      "external_effects_require_explicit_scope": true,
+      "approval_interpretation": {
+        "canonical_choices": [
+          "승인",
+          "변경",
+          "거절"
+        ],
+        "silence": "no_authority",
+        "free_text": "clarify_if_not_unambiguous_never_infer_execution_authority"
+      },
+      "project_history": [
+        {
+          "id": "local_service_healthcheck_mini_kit",
+          "decision": "changed_replaced",
+          "decided_on": "2026-08-13",
+          "owner_evidence": "Most target customers already use professional monitoring and operations automation, so a generic healthcheck would duplicate incumbent capability.",
+          "authority_created": false
+        },
+        {
+          "id": "certificate_automation_reliability_kit",
+          "decision": "approved_then_scope_narrowed_before_action",
+          "decided_on": "2026-08-13",
+          "owner_evidence": "In customer work, issuance, domain validation, and server or service deployment are outside the owner's authority; only IPS and WAF application is owned.",
+          "authority_created": false
+        },
+        {
+          "id": "ips_waf_certificate_application_assurance_kit",
+          "decision": "cancelled_by_owner",
+          "decided_on": "2026-08-24",
+          "owner_evidence": "Owner requested that the IPS/WAF task be deleted while the improvement loop becomes the first priority.",
+          "authority_created": false,
+          "prior_stage": "approved_for_exact_execution",
+          "artifact_ref": "finance/ips_waf_certificate_handoff_map.md"
+        }
+      ],
+      "active_project": null,
+      "pending_decision": null,
+      "next_stage_template": null,
+      "approved_action_item": null
+    },
+    "hourly_proposal_policy": {
+      "schema": "north_star.hourly_proposals.v2",
+      "state_revision": 158,
+      "enabled": true,
+      "delivery_channel": "telegram",
+      "timezone": "Asia/Seoul",
+      "quiet_hours": {
+        "start": "20:00",
+        "end": "08:30"
+      },
+      "cadence_minutes": null,
+      "max_confirmed_deliveries": 3,
+      "decision_choices": [
+        "ㅇㅋ <code>",
+        "ㄱㄱ <code>",
+        "ㄴㄴ <code>"
+      ],
+      "max_pending_proposals": 1,
+      "max_executing_actions": 1,
+      "max_active_main_tasks": 3,
+      "capacity_policy": {
+        "mode": "single_slot_canary",
+        "current_limit": 1,
+        "target_limit": 3,
+        "expansion_requires": "owner_review_after_completed_loop_cost_receipt_and_later_observation",
+        "auto_expand": false,
+        "authority_created": false
+      },
+      "max_executing_writers": 1,
+      "allowed_risk_class": "local_reversible",
+      "one_turn_execution_policy": {
+        "mode": "explicit_owner_generation_safe_auto_execute",
+        "scheduled_auto_execute": false,
+        "first_checkpoint_only": true,
+        "max_grant_age_seconds": 900,
+        "authority_created": false
+      },
+      "one_turn_execution_grant": {
+        "id": "owner-turn-20260825T090315KST",
+        "proposal_id": "first_incremental_deposit_20260824_v1",
+        "fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8",
+        "nonce_sha256": "965ef9c4b328d7e6712c3d07c84d6251a533a5b98f41f7adee81ad6c7f387f48",
+        "issued_at": "2026-08-25T00:03:15Z",
+        "expires_at": "2026-08-25T00:18:15Z",
+        "status": "consumed",
+        "source": "authenticated_owner_interactive_turn",
+        "consumed_at": "2026-08-25T00:03:15.000Z",
+        "consumed_fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8"
+      },
+      "pending_proposal": null,
+      "superseded_pending_proposal": null,
+      "owner_decision_receipt": null,
+      "owner_decision_corrections": [],
+      "executing_action": null,
+      "delivery_uncertain_policy": "fail_closed_no_resend",
+      "passive_observations": [
+        {
+          "id": "google_play_game_spend_stop_20260824_v1",
+          "fingerprint": "564c50bab43d1b09d4b7e941252a8b8f9039fa7dea6cbbda061d9cad79528da3",
+          "resource_key": "north-star:consumption-behavior:google-play-stop:v1",
+          "artifact_relpath": "finance/polestar-runs/consumption_behavior_savings_targets_20260824_v1/owner-decision.md",
+          "status": "cancelled_by_owner_no_tracking",
+          "implementation_completed_at": "2026-08-24T12:02:37Z",
+          "observe_at": "2026-09-24T12:02:37Z",
+          "final_observe_at": "2026-11-24T12:02:37Z",
+          "method": "소유자 지시로 수동 확인을 취소했다. 재개에는 새 승인이 필요하다.",
+          "metric": "none_owner_declined_tracking",
+          "baseline_ref": "finance/polestar-runs/consumption_behavior_savings_targets_20260824_v1/source-evidence.md",
+          "implementation_summary": "게임 지출 중단과 추적 중단을 자기보고로 접수했다. 약 USD 200 월 청구는 자기보고상 ChatGPT 구독이며 게임비에서만 제외한다.",
+          "cancelled_at": "2026-08-24T12:07:52Z",
+          "cancellation_reason": "owner_declined_tracking"
+        },
+        {
+          "id": "economic_gap_evidence_latency_20260824_v1",
+          "fingerprint": "dd943c547d895004ad1dc73f8d771eec41bca3f9b7a4044c176ce5a1d9cae208",
+          "resource_key": "north-star:economic-gap:evidence-latency:v1",
+          "artifact_relpath": "finance/polestar-runs/economic_gap_evidence_latency_20260824_v1/result.md",
+          "status": "observed_modify",
+          "implementation_completed_at": "2026-08-24T10:36:12.241Z",
+          "observe_at": "2026-08-31T10:36:12.241Z",
+          "method": "로컬 상태에서 원인별 채택·수정·기각과 검증된 지표 변화를 확인하고, 본 결과에 따른 변화와 다른 작업·환경 변화는 구분한다. 무근거는 미결론이다.",
+          "metric": "검사 모집단은 기준선의 집계 참조 전체다. 적격 참조 수/전체 수, 기준일 이후 경과일, 원인 0~3개, 관찰 때 검증된 신규소득·절감 변화 건수를 잰다.",
+          "baseline_ref": "finance/north_star_status.json#/metrics/progress_measurement; 신규소득 0원, 격차 14776515원, 최근 확정 2026-07-24. 실행 때 재확인한다.",
+          "implementation_summary": "승인된 지문 범위에서 경제 격차 정체 원인을 진단하고 유일한 허용 경로에 기록했다. 신선한 집계 근거 누락을 확인했으며 실제 무변화와 집계 지연은 미확인으로 유지했다.",
+          "observed_at": "2026-08-24T10:55:15.343Z",
+          "verdict": "modify",
+          "actual_observation": "소유자 검토에서 진단은 선행 작업이고 소비행태 분석과 절약 대상 정의가 Main Task여야 함을 확인했다.",
+          "evidence_ref": "docs/task-specs/2026-08-24-consumption-main-task.md"
+        }
+      ],
+      "active_main_tasks": [],
+      "parked_main_tasks": [],
+      "promotion_queue": [],
+      "empty_slot_policy": {
+        "mode": "wait_for_next_authorized_event",
+        "blocked_receipt_required": true,
+        "next_retry_semantics": "event_eligibility_not_guarantee",
+        "authority_created": false
+      },
+      "empty_slot_receipt": null,
+      "loop_policy": {
+        "contract": {
+          "schema": "north_star.polestar_loop.v1",
+          "phases": [
+            "discover",
+            "triage",
+            "act",
+            "verify"
+          ],
+          "lanes": [
+            {
+              "id": "evidence",
+              "phase": "discover",
+              "question": "what_is_observed",
+              "may_write": false
+            },
+            {
+              "id": "critic",
+              "phase": "triage",
+              "question": "what_could_falsify_it",
+              "may_write": false
+            },
+            {
+              "id": "single_writer",
+              "phase": "act",
+              "question": "what_smallest_safe_act_changes_the_decision",
+              "may_write": true,
+              "max_writers": 1
+            },
+            {
+              "id": "independent_verifier",
+              "phase": "verify",
+              "question": "did_a_different_observer_confirm_it",
+              "may_write": false,
+              "independent_from": "single_writer"
+            }
+          ],
+          "control_plane": {
+            "lane": null,
+            "may_execute": false,
+            "authority_delta": "none"
+          },
+          "max_acts_without_outcome": 3,
+          "independent_verification_required": true,
+          "hierarchy": {
+            "main_task": "goal_until_verified_done_condition",
+            "work_units": "children_until_independent_owner_outcome",
+            "observation": "passive_checkpoint_not_work_unit"
+          },
+          "subtask_promotion": {
+            "required": [
+              "independent_done_condition",
+              "independent_observation",
+              "parent_remains_coherent"
+            ],
+            "size_triggers": [
+              "over_60_minutes",
+              "over_3_safe_acts",
+              "different_resource",
+              "recurring_operation"
+            ]
+          }
+        },
+        "phases": [
+          "discover",
+          "triage",
+          "act",
+          "verify"
+        ],
+        "max_acts_without_outcome": 3,
+        "max_work_unit_rejections": 2,
+        "promotion_ttl_hours": 168,
+        "verifier_retries": 0,
+        "independent_verification_required": true,
+        "main_task_definition": "goal_until_verified_done_condition",
+        "work_unit_default": "child_until_independent_owner_outcome",
+        "observation_role": "passive_checkpoint_not_work_unit"
+      },
+      "progress_reporting": {
+        "cadence_minutes": 60,
+        "last_reported_at": "2026-09-03T00:00:01.762Z"
+      },
+      "history": [
+        {
+          "id": "repeatable_income_untried_candidate_gate_20260824_v1",
+          "fingerprint": "8c9e8ea17e7677560d989317bc190dbf27e265f636165d566cafb8f572fc97a7",
+          "outcome": "superseded_for_localization",
+          "at": "2026-08-24T08:56:40.756Z",
+          "superseded_by_fingerprint": "29cdaeffdb86183c1beb816b63251cc302655b6296f0d06bd7970e6771db1afe",
+          "delivery_count_carried_forward": 2,
+          "validation_method": "owner_requested_localization_with_three_read_only_design_reviews",
+          "sealed_proposal": {
+            "id": "repeatable_income_untried_candidate_gate_20260824_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "current_state",
+            "title": "Untried repeatable-income candidate evidence gate",
+            "action": "Review local aggregate-safe candidate notes and recorded project history within the workspace. Record sources searched and mark missing or stale coverage as unknown. Apply the proposal safety constraints. Score each eligible candidate on five frozen gates: retrievable evidence, distinct fingerprint, repeatable local output, estimated maintenance at most 2 hours/month, and a local-reversible validation taking at most 60 minutes. Select at most one candidate passing 5/5; otherwise record none and park the search.",
+            "owner_value": "Directly addresses the recorded bottleneck of owner decision effort and repeated stale proposals by presenting one reproducibly screened candidate or a bounded empty result, without representing feasibility or planned value as income.",
+            "metric": "For each candidate, passed gates out of 5 and evidence coverage as sources found over sources searched. A candidate qualifies only at 5/5 with no unknown gate; the final qualified-candidate count is exactly 0 or 1. Track later whether the result receives an explicit adopt, modify, reject, or inconclusive verdict.",
+            "baseline_ref": "finance/north_star_status.json#/current_objective records owner decision effort and repeated stale proposals as the bottleneck; #/metrics/progress_measurement records confirmed new income of KRW 0 and a gap of KRW 14,776,515; #/accountability/project_action_pipeline/project_history records excluded fingerprints.",
+            "prediction": "The frozen gate will reduce candidate-selection ambiguity to one fully evidenced candidate or a documented zero. Missing coverage causes a non-qualifying result, not an assumption. The result does not predict revenue or authorize follow-up execution.",
+            "timebox_minutes": 45,
+            "done_condition": "The immutable result lists sources searched, coverage limits, candidate fingerprints, evidence references, five gate scores, and exclusion reasons, then returns exactly one 5/5 candidate or explicit none. It states that qualification grants no authority and any follow-up requires separate approval. No status, schedule, authority, or economic metric changes; same-run completion is implementation evidence only.",
+            "rollback": "Mark the run artifact superseded and retain the prior status unchanged; do not delete or rewrite source records. The artifact grants no authority and creates no continuing task.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:repeatable-income:untried-candidate-evidence-gate:v1",
+            "artifact_relpath": "finance/polestar-runs/repeatable_income_untried_candidate_gate_20260824_v1/result.md",
+            "observation": {
+              "after_hours": 168,
+              "method": "Check local status and proposal history for an explicit adopt, modify, reject, or inconclusive verdict; verify that no excluded fingerprint recurred and record any verified blocker or income-metric change. Silence or missing evidence is inconclusive."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "financial_action": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "paid_quota": false
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "unavailable",
+                "error_code": "REVIEWER_FAILED"
+              }
+            ],
+            "fingerprint": "8c9e8ea17e7677560d989317bc190dbf27e265f636165d566cafb8f572fc97a7",
+            "status": "pending",
+            "created_at": "2026-08-24T06:48:18.757Z",
+            "confirmed_delivery_count": 2,
+            "last_delivered_at": "2026-08-24T08:00:04.471Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "8c9e8ea17e7677560d989317bc190dbf27e265f636165d566cafb8f572fc97a7:2026-08-24T08",
+              "started_at": "2026-08-24T08:00:04.471Z",
+              "message_id": 23672
+            }
+          }
+        },
+        {
+          "id": "repeatable_income_untried_candidate_gate_20260824_v1",
+          "fingerprint": "29cdaeffdb86183c1beb816b63251cc302655b6296f0d06bd7970e6771db1afe",
+          "outcome": "implementation_completed",
+          "at": "2026-08-24T09:05:05.393Z"
+        },
+        {
+          "id": "repeatable_income_untried_candidate_gate_20260824_v1",
+          "fingerprint": "29cdaeffdb86183c1beb816b63251cc302655b6296f0d06bd7970e6771db1afe",
+          "outcome": "completed_no_candidate",
+          "at": "2026-08-24T09:35:46.979Z",
+          "evidence_ref": "finance/polestar-runs/repeatable_income_untried_candidate_gate_20260824_v1/result.md",
+          "migration_evidence": {
+            "artifact_sha256": "1ca7621730b11c52200820afc13df5e9408c3854e0fe31b2f7764b76179ca784",
+            "source_count": 6,
+            "candidate_count": 3,
+            "gate_count": 5
+          }
+        },
+        {
+          "id": "economic_gap_evidence_latency_20260824_v1",
+          "fingerprint": "dd943c547d895004ad1dc73f8d771eec41bca3f9b7a4044c176ce5a1d9cae208",
+          "outcome": "implementation_completed",
+          "at": "2026-08-24T10:36:12.241Z"
+        },
+        {
+          "id": "economic_gap_evidence_latency_20260824_v1",
+          "fingerprint": "dd943c547d895004ad1dc73f8d771eec41bca3f9b7a4044c176ce5a1d9cae208",
+          "outcome": "observation_modify_early_falsifier",
+          "at": "2026-08-24T10:55:15.343Z",
+          "evidence_ref": "docs/task-specs/2026-08-24-consumption-main-task.md"
+        },
+        {
+          "id": "economic_gap_evidence_latency_20260824_v1",
+          "fingerprint": "dd943c547d895004ad1dc73f8d771eec41bca3f9b7a4044c176ce5a1d9cae208",
+          "outcome": "reframed_as_predecessor_evidence",
+          "at": "2026-08-24T10:55:15.343Z",
+          "successor_main_task_id": "consumption_behavior_savings_targets_20260824_v1"
+        },
+        {
+          "id": "consumption_behavior_savings_targets_20260824_v1",
+          "fingerprint": "7108d45df679c96b93c8a465e35c529667d58a8e31f0556a2b181417268c88e3",
+          "outcome": "completed_for_decision_with_owner_attestation",
+          "at": "2026-08-24T12:33:58Z",
+          "evidence_ref": "finance/polestar-runs/consumption_behavior_savings_targets_20260824_v1/owner-decision.md",
+          "successor_main_task_id": "first_incremental_deposit_20260824_v1"
+        },
+        {
+          "id": "first_incremental_deposit_20260824_v1",
+          "fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8",
+          "outcome": "one_turn_auto_approved",
+          "at": "2026-08-25T00:03:15.000Z",
+          "grant_id": "owner-turn-20260825T090315KST",
+          "first_checkpoint_only": true
+        },
+        {
+          "id": "first_incremental_deposit_20260824_v1",
+          "fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8",
+          "outcome": "implementation_completed",
+          "at": "2026-08-25T00:08:27.101Z"
+        },
+        {
+          "id": "first_incremental_deposit_20260825_v2",
+          "fingerprint": "c1cf8c7b8f09570358a4ce1d0dfd9309d2046bf32998c6081532b4012062f445",
+          "outcome": "superseded_by_goal_work_unit_migration",
+          "at": "2026-08-25T02:31:48.856Z",
+          "sealed_proposal": {
+            "id": "first_incremental_deposit_20260825_v2",
+            "main_task_id": "first_incremental_deposit_20260824_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "improvement",
+            "title": "첫 추가 입금 후보인 고정 범위 미니 리뷰 완성하기",
+            "action": "승인되면 기존 결과의 API·웹훅 안정성 미니 리뷰 가설 하나만 사용한다. 먼저 기존 산출물에 같은 제공 범위와 합성 예시가 이미 있는지 대조하고, 중복이면 새 패키징 없이 중단한다. 비중복이면 해결할 문제, 입력 자료, 수행 범위, 제외 범위, 전달 결과, 완료 기준, 예상 소요와 중단 조건을 한 장으로 고정한다. 합성 예시에는 대표 실패 패턴 2개와 적용 가능한 체크리스트·수정 가이드를 넣고 모든 예시를 합성 자료라고 표시한다. 대가 조건은 기존 결과에 명시적 예산이나 비교 근거가 있을 때만 그 근거와 함께 초안으로 남기며, 없으면 미정으로 둔다. 이 패키징은 한 번만 허용하고 외부 단계는 별도 승인 전까지 실행하지 않는다.",
+            "owner_value": "문서 완성이 수익을 만든다고 가정하지 않고, 기존 가설이 외부 검증 승인을 요청할 만큼 구체적인지 한 번의 제한된 로컬 실행으로 판정해 반복 패키징과 소유자 판단 부담을 막는다.",
+            "metric": "비중복 판정 1건, 고정 범위 제공물 0~1개, 합성 실패 패턴 2개, 체크리스트·수정 가이드 1세트, 외부 진입 게이트의 통과·실패·미정 판정 1건을 기록한다. 실제 추가 입금은 0~1건으로 따로 세며 로컬 완성, 검사 통과, 게이트 통과는 수익이나 채택 근거로 세지 않는다.",
+            "baseline_ref": "finance/polestar-runs/first_incremental_deposit_20260824_v1/result.md; finance/polestar-runs/repeatable_income_untried_candidate_gate_20260824_v1/result.md; finance/north_star_status.json#/metrics/progress_measurement",
+            "prediction": "단일 기존 가설, 신규 수요 조사 0건, 합성 실패 패턴 2개와 제공물 1개로 범위를 제한하면 55분 안에 비중복 제공물 1개 또는 중복·근거 부족에 따른 중단 판정이 나온다. 범위를 고정할 수 없거나 실제 시스템·외부 자료·계정 접근이 필요하거나 품질 기준을 충족하지 못하면 예측은 반증된다.",
+            "timebox_minutes": 55,
+            "done_condition": "기존 산출물과의 비중복 근거 또는 중복 중단 판정이 기록된다. 비중복이면 제공 범위, 제외 범위, 입력, 결과 형식, 완료 기준, 중단 조건, 근거가 있는 대가 조건 또는 미정 표시, 합성 실패 패턴 2개, 체크리스트·수정 가이드가 새 산출물에 기록된다. 모든 합성 내용에는 합성·예시 표시를 붙인다. 대상 적합성, 도달 경로, 대가 근거 중 하나라도 미정이면 외부 진입 게이트는 통과하지 않는다. 패키징은 추가 반복하지 않으며 외부 행동은 별도 승인 전까지 대기한다. 검사 통과는 구현 확인일 뿐 소유자 결과나 수익 근거가 아니다. Main Task는 적격 입금이 독립 근거로 확인될 때만 끝난다.",
+            "rollback": "새 산출물을 폐기 대상으로 표시하고 기존 Main Task, 기준선, 체크포인트 이력을 그대로 유지한다. 합성 예시는 외부에 제공하지 않으며 원본이나 기존 산출물은 삭제하거나 덮어쓰지 않는다.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:first-incremental-deposit:public-demand:v1",
+            "artifact_relpath": "finance/polestar-runs/first_incremental_deposit_20260825_v2/result.md",
+            "observation": {
+              "after_hours": 72,
+              "method": "제공물의 채택·수정·기각·중복 중단과 외부 진입 게이트 상태만 수동으로 확인한다. 무응답, 문서 완성, 검사 통과는 가치 실현으로 보지 않는다. 실제 입금은 별도 승인된 외부 실행 뒤 독립 정산 근거가 생겼을 때만 판정한다."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "financial_action": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "paid_quota": false
+            },
+            "main_task_contract": {
+              "owner_outcome": "2026-09-23까지 급여 밖의 신규·증액 원천에서 실제 추가 입금 1건을 만든다.",
+              "work_units": [
+                {
+                  "id": "scope",
+                  "title": "비중복 근거와 제공 범위 고정하기",
+                  "done_condition": "기존 산출물과의 중복 여부가 기록되고, 비중복이면 문제 하나의 입력, 범위, 제외 항목과 중단 조건이 고정된다.",
+                  "phase": "discover"
+                },
+                {
+                  "id": "offer",
+                  "title": "최소 유료 제공물과 외부 진입 게이트 판정하기",
+                  "done_condition": "납품 가능성, 본업 영향, 대상 적합성, 도달 경로와 대가 근거가 통과·실패·미정으로 기록되고 제공물 1개 또는 중단 이유가 확정된다.",
+                  "phase": "triage"
+                },
+                {
+                  "id": "package",
+                  "title": "고정 범위 제공물과 합성 예시 완성하기",
+                  "done_condition": "외부 접근 없이 고정 범위 설명서, 합성 실패 패턴 2개, 체크리스트·수정 가이드가 완성되고 모든 합성 내용에 예시 표시가 붙는다.",
+                  "phase": "act"
+                },
+                {
+                  "id": "deposit",
+                  "title": "별도 승인 뒤 입금 독립 확인하기",
+                  "done_condition": "별도 승인된 외부 실행 뒤 적격 입금 1건과 직접 비용이 독립 근거로 확인된다. 결과가 없으면 Main Task는 미완료로 남는다.",
+                  "phase": "verify"
+                }
+              ],
+              "observation_role": "passive_checkpoint_not_work_unit",
+              "realized_value_requires_separate_approval": true
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "ok"
+              }
+            ],
+            "proposal_kind": "amendment",
+            "revision": 2,
+            "promoted_from_main_task_id": null,
+            "promotion_candidate_id": null,
+            "loop_contract": {
+              "phases": [
+                "discover",
+                "triage",
+                "act",
+                "verify"
+              ],
+              "max_acts_without_outcome": 3,
+              "independent_verification_required": true,
+              "hierarchy": {
+                "main_task": "owner_outcome",
+                "work_units": "children_until_independent_owner_outcome",
+                "observation": "passive_checkpoint_not_work_unit"
+              },
+              "subtask_promotion": {
+                "required": [
+                  "independent_done_condition",
+                  "independent_observation",
+                  "parent_remains_coherent"
+                ],
+                "size_triggers": [
+                  "over_60_minutes",
+                  "over_3_safe_acts",
+                  "different_resource",
+                  "recurring_operation"
+                ]
+              }
+            },
+            "fingerprint": "c1cf8c7b8f09570358a4ce1d0dfd9309d2046bf32998c6081532b4012062f445",
+            "status": "pending",
+            "created_at": "2026-08-25T01:00:01.751Z",
+            "confirmed_delivery_count": 1,
+            "last_delivered_at": "2026-08-25T01:00:01.751Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "c1cf8c7b8f09570358a4ce1d0dfd9309d2046bf32998c6081532b4012062f445:2026-08-25T01",
+              "started_at": "2026-08-25T01:00:01.751Z",
+              "message_id": 23786
+            }
+          },
+          "stale_owner_token_blocked": true
+        },
+        {
+          "id": "first_incremental_deposit_20260824_v1",
+          "fingerprint": "2480bcb91db68781d79a461c346fb16f71d1f8bf477b73f99d49dc9d3ce803af",
+          "outcome": "migrated_main_task_to_fixed_goal",
+          "at": "2026-08-25T02:31:48.856Z",
+          "preserved_checkpoint_count": 1,
+          "next_transition": "generate_work_unit"
+        },
+        {
+          "id": "first_incremental_deposit_offer_gate_20260825_v1",
+          "fingerprint": "25af13b5496e5e5b169c401e4c1437f5956f88edd0f8f091c4d41347c16ddb27",
+          "outcome": "implementation_completed",
+          "at": "2026-08-25T05:46:18.178Z"
+        },
+        {
+          "id": "first_incremental_deposit_20260824_v1",
+          "fingerprint": "c28572bd5676ecf20cc28e7ea71f6b55e0b3000853edcf0ab95e2140f01556a8",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-25T05:54:07.459Z"
+        },
+        {
+          "id": "first_incremental_deposit_remaining_signal_gate_20260825_v1",
+          "fingerprint": "eb4697cf90607ae30690ccc6771c444d565add5b3bf1df4ed359861f9533a9a7",
+          "outcome": "implementation_completed",
+          "at": "2026-08-25T05:54:07.459Z"
+        },
+        {
+          "id": "one_turn_economic_decision_20260825_v1",
+          "fingerprint": "b0c661042714b06b6afea470424a870c9f102da0a3977cf242bdc34a6ba99152",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-26T00:09:15.695Z"
+        },
+        {
+          "id": "one_turn_economic_decision_20260825_v1",
+          "fingerprint": "b0c661042714b06b6afea470424a870c9f102da0a3977cf242bdc34a6ba99152",
+          "outcome": "implementation_completed",
+          "at": "2026-08-26T00:09:15.695Z"
+        },
+        {
+          "id": "polestar_active_goal_summary_fix_20260826",
+          "outcome": "removed_noncanonical_goal_summary",
+          "at": "2026-08-26T00:12:03.197Z",
+          "canonical_path": "active_main_tasks",
+          "removed": true
+        },
+        {
+          "id": "polestar_parked_goal_status_fix_20260826",
+          "outcome": "synchronized_parked_goal_status",
+          "at": "2026-08-26T00:12:50.423Z",
+          "changed": 2
+        },
+        {
+          "id": "compensation_evidence_asset_20260826_v1",
+          "fingerprint": "8a250a240189a6d1f96f8c7a35d3c1c1c9e2f323f05a4ddb115d0d431645a039",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-26T00:18:35.773Z"
+        },
+        {
+          "id": "compensation_evidence_asset_20260826_v1",
+          "fingerprint": "8a250a240189a6d1f96f8c7a35d3c1c1c9e2f323f05a4ddb115d0d431645a039",
+          "outcome": "implementation_completed",
+          "at": "2026-08-26T00:18:35.773Z"
+        },
+        {
+          "id": "polestar_pre_restart_park_sync_20260826",
+          "outcome": "synchronized_parked_goal_status",
+          "at": "2026-08-26T00:19:06.544Z",
+          "changed": 1
+        },
+        {
+          "id": "repeat_local_work_time_reduction_20260826_v1",
+          "fingerprint": "ab2e947c71b3edf8f3a2aaf4ab9fa1b8bc6d15beef39b843e4ba03dd7fc92e25",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-26T00:24:41.962Z"
+        },
+        {
+          "id": "repeat_local_work_time_reduction_20260826_v1",
+          "fingerprint": "ab2e947c71b3edf8f3a2aaf4ab9fa1b8bc6d15beef39b843e4ba03dd7fc92e25",
+          "outcome": "implementation_completed",
+          "at": "2026-08-26T00:24:41.962Z"
+        },
+        {
+          "id": "economic_metric_evidence_replay_20260826_v1",
+          "fingerprint": "61ada0c31a64b20846c9aaeb7403d4cf37e0465482218889283af723d3ef496d",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-27T00:21:51.627Z"
+        },
+        {
+          "id": "economic_metric_evidence_replay_20260826_v1",
+          "fingerprint": "61ada0c31a64b20846c9aaeb7403d4cf37e0465482218889283af723d3ef496d",
+          "outcome": "implementation_completed",
+          "at": "2026-08-27T00:21:51.627Z"
+        },
+        {
+          "id": "first_pass_local_outcome_evidence_20260827_v1",
+          "fingerprint": "215bc03da0d9d8225b5d5525235ee2b674e2225fa4308c4913beba6271f67762",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-27T01:10:38.527Z"
+        },
+        {
+          "id": "first_pass_local_outcome_evidence_20260827_v1",
+          "fingerprint": "215bc03da0d9d8225b5d5525235ee2b674e2225fa4308c4913beba6271f67762",
+          "outcome": "implementation_completed",
+          "at": "2026-08-27T01:10:38.527Z"
+        },
+        {
+          "id": "fixed_goal_verification_continuity_20260827_v1",
+          "fingerprint": "07eb437001a2f5d0c4fed3a9d59645b72c8a508b1bb3b8fa29efe6a76cbbdcb9",
+          "outcome": "parked_verification_failed",
+          "at": "2026-08-27T01:31:38.961Z"
+        },
+        {
+          "id": "fixed_goal_verification_continuity_20260827_v1",
+          "fingerprint": "07eb437001a2f5d0c4fed3a9d59645b72c8a508b1bb3b8fa29efe6a76cbbdcb9",
+          "outcome": "implementation_completed",
+          "at": "2026-08-27T01:31:38.961Z"
+        },
+        {
+          "id": "semantic_duplicate_admission_block_20260827_v1",
+          "fingerprint": "72d82d8f6fdcf34d22f17d2d128c44c3d207bc77864384dea4eb24b5cb078add",
+          "outcome": "cancelled_for_lifecycle_repair_by_owner",
+          "at": "2026-08-27T08:19:39.119Z",
+          "confirmed_delivery_count": 5,
+          "sealed_proposal": {
+            "id": "semantic_duplicate_admission_block_20260827_v1",
+            "purpose_axis": "economic_freedom",
+            "proposal_axis": "improvement",
+            "title": "빈 슬롯의 의미 중복·낡은 제안을 재현 가능한 기준으로 차단한다",
+            "action": "별도 구현 승인이 생기면 먼저 2026-08-24 이후의 완전한 로컬 후보 입장 이력을 읽기 전용으로 고정한다. 같은 fingerprint의 정책상 재전달은 새 중복 후보에서 제외하고, 서로 다른 후보 중 의미 중복이나 낡은 기준선이 실제로 2건 이상 재현될 때만 입장 게이트 결함 후보로 본다. 재현되지 않거나 이력이 불완전하면 수정 없이 중단한다. 판정은 유사도 점수나 표현 일치가 아니라 고정 판정표로 한다. 소유자 최종 상태, 지원할 경제적 결정, 입력→변환→산출물이 모두 실질적으로 같으면 의미 중복으로 판정한다. 기준 참조의 시점·revision·fingerprint가 현재 정본과 불일치하면 낡음, 필수 비교값이 없으면 미확인, 중대한 차이가 하나 이상 있고 나머지 필수값이 확인되면 미점유로 판정한다. 검증 실패 뒤 Goal을 잇는 기존 과업은 건드리지 않고 새 Main Task 입장 단계만 최소 변경한다. 중복·낡음·미확인 후보는 전달하거나 자동 대체하지 않고 단일 로컬 동결 기록에 합친다. 활성화와 자연 사건 관찰은 각각 별도 승인 전까지 실행하지 않는다.",
+            "owner_value": "실제로 재현된 중복·낡은 제안만 차단해 불필요한 소유자 결정 요청을 줄이고, 표현이 비슷할 뿐 결과가 다른 경제자유 과업을 과잉 차단하는 위험도 함께 제한한다.",
+            "metric": "구현 전 기준선으로 완전한 후보 입장 이력 수, 서로 다른 fingerprint의 의미 중복·낡은 후보 수, 실제 전달된 중복·낡은 후보 수와 소유자 결정 요청 수를 센다. 결과는 활성화 뒤 처음 발생한 자연 후보 최대 3건에서 writer와 독립 검토자의 판정 일치 수, 중복·낡은 후보 전달 수, 미점유 후보 차단 신호 수, 중복·낡은 후보 통과 신호 수, 미확인 동결 수와 자동 대체 생성 수로 잰다. 성공 조건은 자연 사건 3건의 판정 일치 3/3, 중복·낡은 후보 전달 0건, 미점유 후보 차단 신호 0건, 중복·낡은 후보 통과 신호 0건과 자동 대체 생성 0건이다. 적격 미점유 후보가 0건인 올바른 차단도 허용하지만 실현된 경제 가치로 세지 않는다. 표본 3건은 제한된 사례이며 일반적인 정확도나 소유자 시간 절감률로 확대하지 않는다. 테스트, validator, dry-run과 형식 검사는 결과에 포함하지 않는다.",
+            "baseline_ref": "finance/north_star_status.json#/current_objective; finance/north_star_status.json#/active_main_tasks; finance/north_star_status.json#/parked_main_tasks; finance/north_star_status.json#/recent_history; finance/NEXT_ACTION.md. 제공된 요약은 반복된 낡은 제안을 병목으로 적지만 문제 규모, 현재 입장 경로 결함과 이력 완전성을 입증하지 않는다. 같은 fingerprint의 재전달과 서로 다른 후보의 의미 중복을 분리해 승인된 실행에서 읽기 전용으로 다시 대조한다. 서로 다른 후보의 의미 중복·낡음이 2건 이상 재현되지 않거나 모집단이 불완전하면 문제 가설을 미확인으로 두고 구현하지 않는다.",
+            "prediction": "60분 안에 완전한 입장 이력과 서로 다른 후보의 중복·낡음 2건 이상이 재현되면 단일 입장 경로, 결정론적 판정표, 허용 파일과 가역적 최소 변경을 고정할 수 있다고 본다. 재현되지 않으면 수정 없이 중단된다. 별도 승인으로 활성화한 뒤 240시간 안에 자연 후보 3건이 발생하면 writer와 독립 검토자의 판정이 3/3 일치하고 중복·낡은 후보 전달, 미점유 후보 차단 신호와 자동 대체 생성이 각각 0건일 것으로 본다. 기준선 미재현, 이력 불완전, 경로 미특정, 판정 불일치, 과잉 차단, 누락 통과, stale 상태 반영이나 자연 사건 3건 미만이면 반증 또는 미결론으로 끝난다.",
+            "timebox_minutes": 60,
+            "done_condition": "구현 전 단계에서 완전한 후보 입장 모집단, 같은 fingerprint 재전달 제외 규칙, 서로 다른 후보의 중복·낡음 2건 이상, 기존 과업과의 비중복, 단일 입장 경로, 판정표의 입력·우선순위·미확인 처리, 허용 파일, 원자적 revision·fingerprint 사전조건과 정확한 역패치가 기록돼야 한다. 기준선이나 경로가 재현되지 않으면 변경 없이 끝낸다. Main Task는 별도 승인된 활성화 뒤 처음 발생한 자연 후보 3건을 교체 없이 사용해 독립 선봉인 판정과 writer 판정 일치 3/3, 중복·낡은 후보 전달 0건, 미점유 후보 차단 신호 0건, 중복·낡은 후보 통과 신호 0건, 자동 대체 생성 0건과 stale 상태 반영 0건이 확인될 때만 끝난다. 미점유 후보 통과는 필수가 아니며 후보 3건 미만은 미결론이다. 코드 작성, 과거 이력 재판정, 테스트와 같은 실행의 검사는 완료가 아니다. 후속 제안은 이 Goal을 바꾸지 않고 실패한 work_unit만 구체화한다.",
+            "rollback": "새 입장 게이트의 사용을 중단하고 승인 전에 고정한 정확한 역패치로 이전 구현으로 돌아간다. 전체 상태를 덮어쓰거나 후보·판정·전달 기록을 삭제하지 않는다. 지속 상태를 되돌려야 하면 현재 revision과 fingerprint가 변경 직후 값과 모두 일치할 때만 이번 변경이 만든 필드에 한정한다. 불일치나 동시 변경이 있으면 자동 복구하지 않고 단일 needs_owner_review 기록으로 동결하며 자동 알림·재시도·대체 생성을 하지 않는다.",
+            "workspace_scope": "/Users/ivarhem/projects/north-star",
+            "resource_key": "north-star:polestar:semantic-admission-dedup:v1",
+            "artifact_relpath": "finance/polestar-runs/semantic_duplicate_admission_block_20260827_v1/result.md",
+            "observation": {
+              "after_hours": 240,
+              "method": "자동 일정, 인위적 후보 생성과 재시도를 만들지 않는다. 활성화 뒤 처음 발생한 자연 후보 최대 3건을 순서대로 고정하고 실패한 사건을 뒤 사건으로 교체하지 않는다. 소유자가 각 검토를 별도로 승인한 경우에만 구현과 writer 판정에 참여하지 않은 로컬 검토자가 동일한 고정 판정표, 후보와 당시 이력 스냅샷만 받아 writer의 판정과 비교 키를 보기 전에 판정·근거·시각·입력 fingerprint를 봉인한다. 사후 대조에서 판정 일치, 전달 여부, 자동 대체 생성과 전후 revision·fingerprint를 확인한다. 검토자가 없거나 240시간 안에 자연 후보가 3건 미만이면 미결론으로 끝내고 자동 연장하거나 소유자에게 반복 알림을 보내지 않는다."
+            },
+            "safety": {
+              "risk_class": "local_reversible",
+              "external_write": false,
+              "external_contact": false,
+              "financial_action": false,
+              "raw_financial_rows": false,
+              "destructive": false,
+              "schedule_change": false,
+              "credential_access": false,
+              "account_access": false,
+              "paid_quota": false,
+              "implementation_requires_separate_approval": true
+            },
+            "main_task_contract": {
+              "owner_outcome": "빈 슬롯의 첫 자연 후보 3건에서 의미 중복·낡은 제안을 전달하지 않고 미점유 후보를 과잉 차단하지 않는 입장 판정을 독립 재현한다.",
+              "goal_metric": "첫 자연 후보 3건, writer와 독립 판정 일치 3/3, 의미 중복·낡은 후보 전달 0건, 미점유 후보 차단 신호 0건, 중복·낡은 후보 통과 신호 0건, 자동 대체 생성 0건, stale 상태 반영 0건",
+              "goal_done_condition": "구현 전 읽기 전용 기준선에서 같은 fingerprint의 정책상 재전달을 제외하고 서로 다른 후보의 의미 중복·낡음이 2건 이상 재현돼야 한다. 별도 승인된 입장 게이트 활성화 뒤 처음 발생한 자연 후보 3건을 교체 없이 사용한다. 이전 구현과 writer 판정에 참여하지 않은 검토자가 고정 판정표와 당시 이력 스냅샷만으로 판정을 먼저 봉인해야 한다. 사후 대조에서 판정 일치 3/3, 의미 중복·낡은 후보 전달 0건, 미점유 후보 차단 신호 0건, 중복·낡은 후보 통과 신호 0건, 자동 대체 생성 0건과 stale 상태 반영 0건이어야 끝난다. 미점유 후보 0건은 허용하지만 경제적 가치 실현으로 세지 않는다. 기준선 미재현, 검토자 부재, 자연 후보 3건 미만, 구현·테스트·validator 통과는 완료가 아니다. 후속 제안은 이 Goal을 수정하지 않는 세부 Task여야 한다.",
+              "work_units": [
+                {
+                  "id": "admission_path",
+                  "title": "실제 반복 병목과 새 Main Task 입장 경로 확인하기",
+                  "done_condition": "2026-08-24 이후의 완전한 후보 입장 모집단과 포함·제외 기준이 기록된다. 같은 fingerprint의 정책상 재전달을 제외한 서로 다른 후보에서 의미 중복·낡음이 2건 이상 재현되고, 후보 생성부터 전달까지의 단일 입장 경로와 기존 Goal 연속성 과업을 포함한 기존 Main Task와의 비중복이 확인돼야 한다. 하나라도 재현되지 않으면 수정 없이 중단한다.",
+                  "phase": "discover"
+                },
+                {
+                  "id": "semantic_gate",
+                  "title": "재현 가능한 의미 판정표와 동결 경계 고정하기",
+                  "done_condition": "소유자 최종 상태, 지원할 경제적 결정, 입력→변환→산출물의 세 동등성 판정과 기준 시점·revision·fingerprint 불일치 규칙이 고정된다. 세 동등성이 모두 확인되면 중복, 기준 참조가 불일치하면 낡음, 중대한 차이가 있고 나머지 필수값이 확인되면 미점유, 필수값이 없으면 미확인으로 판정한다. 단어·resource_key·유사도 점수만으로 중복 처리하지 않는다. 미확인은 단일 로컬 기록으로 동결하고 자동 전달·알림·대체 생성을 하지 않는다.",
+                  "phase": "triage"
+                },
+                {
+                  "id": "admission_guard",
+                  "title": "원자적 최소 로컬 입장 게이트 적용하기",
+                  "done_condition": "허용 파일과 상태 필드, 판정 입력 스냅샷, revision·fingerprint 사전조건, 원자적 저장 경계와 역패치가 변경 전에 고정된다. 둘 중 하나라도 현재 값과 다르거나 동시 변경이 감지되면 쓰지 않는다. 통과하면 중복·낡은·미확인 후보의 전달만 막고 미점유 후보는 허용하는 최소 변경을 60분 안에 적용한다. 외부 쓰기, 일정 변경, 자동 재시도, 새 권한, 삭제와 안전 게이트 완화는 추가하지 않는다.",
+                  "phase": "act"
+                },
+                {
+                  "id": "first_natural_admission",
+                  "title": "첫 자연 후보 3건의 판정을 독립 확인하기",
+                  "done_condition": "소유자가 별도 승인으로 지정한 이전 비참여 로컬 검토자가 각 자연 후보와 당시 이력 스냅샷을 받아 writer 판정과 비교 키를 보기 전에 입력 fingerprint, 판정, 근거와 시각을 봉인한다. 첫 3건의 사후 대조에서 판정 일치 3/3, 의미 중복·낡은 후보 전달 0건, 미점유 후보 차단 신호 0건, 중복·낡은 후보 통과 신호 0건, 자동 대체 생성 0건과 stale 상태 반영 0건을 확인해야 한다. 사건 부족, 검토자 부재와 같은 실행의 검사는 결과 근거로 세지 않는다.",
+                  "phase": "verify"
+                }
+              ],
+              "observation_role": "passive_checkpoint_not_work_unit",
+              "realized_value_requires_separate_approval": true
+            },
+            "peer_review_status": [
+              {
+                "name": "Claude",
+                "status": "ok"
+              },
+              {
+                "name": "Agy",
+                "status": "ok"
+              },
+              {
+                "name": "Hermes",
+                "status": "ok"
+              }
+            ],
+            "proposal_kind": "new_main_task",
+            "main_task_id": "semantic_duplicate_admission_block_20260827_v1",
+            "revision": 1,
+            "promoted_from_main_task_id": null,
+            "promotion_candidate_id": null,
+            "loop_contract": {
+              "phases": [
+                "discover",
+                "triage",
+                "act",
+                "verify"
+              ],
+              "max_acts_without_outcome": 3,
+              "independent_verification_required": true,
+              "hierarchy": {
+                "main_task": "goal_until_verified_done_condition",
+                "work_units": "children_until_independent_owner_outcome",
+                "observation": "passive_checkpoint_not_work_unit"
+              },
+              "subtask_promotion": {
+                "required": [
+                  "independent_done_condition",
+                  "independent_observation",
+                  "parent_remains_coherent"
+                ],
+                "size_triggers": [
+                  "over_60_minutes",
+                  "over_3_safe_acts",
+                  "different_resource",
+                  "recurring_operation"
+                ]
+              }
+            },
+            "fingerprint": "72d82d8f6fdcf34d22f17d2d128c44c3d207bc77864384dea4eb24b5cb078add",
+            "status": "pending",
+            "created_at": "2026-08-27T01:31:39.818Z",
+            "confirmed_delivery_count": 5,
+            "last_delivered_at": "2026-08-27T07:00:04.010Z",
+            "delivery_inflight": null,
+            "last_delivery_receipt": {
+              "slot_key": "72d82d8f6fdcf34d22f17d2d128c44c3d207bc77864384dea4eb24b5cb078add:2026-08-27T07",
+              "started_at": "2026-08-27T07:00:04.010Z",
+              "message_id": 23901
+            }
+          },
+          "authority_created": false
+        },
+        {
+          "id": "semantic_duplicate_admission_block_20260827_v1",
+          "fingerprint": "72d82d8f6fdcf34d22f17d2d128c44c3d207bc77864384dea4eb24b5cb078add",
+          "outcome": "proposal_expiry_hold_released_by_owner",
+          "at": "2026-08-31T03:23:26Z",
+          "source": "authenticated_owner_interactive_turn",
+          "approved_effect": "next_waking_tick_one_fingerprint_bound_recommendation",
+          "authority_created": false
+        },
+        {
+          "id": "semantic_duplicate_admission_block_20260827_v1",
+          "fingerprint": "72d82d8f6fdcf34d22f17d2d128c44c3d207bc77864384dea4eb24b5cb078add",
+          "outcome": "release_preflight_suspended_before_delivery",
+          "at": "2026-08-31T03:26:00Z",
+          "reason": "one_notification_scope_requires_one_shot_runtime_gate",
+          "authority_created": false
+        },
+        {
+          "id": "semantic_duplicate_admission_block_20260827_v1",
+          "fingerprint": "72d82d8f6fdcf34d22f17d2d128c44c3d207bc77864384dea4eb24b5cb078add",
+          "outcome": "one_shot_delivery_release_armed",
+          "at": "2026-08-31T03:28:27Z",
+          "nonce_sha256": "214a1182608c23a8df8f3ec770ba75377577c20c20923de794b64e5ce2047658",
+          "delivery_cap": 1,
+          "source": "authenticated_owner_interactive_turn",
+          "authority_created": false
+        },
+        {
+          "id": "polestar_hourly_ox_pilot_20260824",
+          "outcome": "canonical_loop_contract_migrated_pre_activation",
+          "at": "2026-08-31T03:30:00Z",
+          "source": "activation_validator",
+          "authority_created": false
+        },
+        {
+          "id": "ai_execution_evidence_audit_signal_20260831_v1",
+          "fingerprint": "9efc861fd9b2672b7e421656c98803fec8bbc6d126844cc328ae2148be61a530",
+          "outcome": "expired_no_response",
+          "at": "2026-08-31T05:00:03.521Z"
+        },
+        {
+          "id": "ai_execution_evidence_audit_signal_20260831_v1",
+          "fingerprint": "9efc861fd9b2672b7e421656c98803fec8bbc6d126844cc328ae2148be61a530",
+          "outcome": "proposal_expiry_hold_released_by_owner",
+          "at": "2026-09-01T06:46:09.710Z",
+          "source": "authenticated_owner_interactive_turn",
+          "approved_effect": "next_waking_tick_one_fingerprint_bound_recommendation",
+          "authority_created": false
+        },
+        {
+          "id": "ai_execution_evidence_audit_signal_20260831_v1",
+          "fingerprint": "9efc861fd9b2672b7e421656c98803fec8bbc6d126844cc328ae2148be61a530",
+          "outcome": "one_shot_delivery_release_armed",
+          "at": "2026-09-01T06:46:09.710Z",
+          "delivery_cap": 1,
+          "source": "authenticated_owner_interactive_turn",
+          "authority_created": false
+        },
+        {
+          "id": "spreadsheet_handoff_paid_signal_20260901_v1",
+          "fingerprint": "bae80f7ce091f1da2afed82ced9eb4264712f24d9bd29bfd3001972c1e51e454",
+          "outcome": "implementation_completed",
+          "at": "2026-09-01T07:05:58.948Z"
+        },
+        {
+          "id": "spreadsheet_handoff_synthetic_fulfillment_gate_20260901_v1",
+          "fingerprint": "8a9ecab724f9d7f52ea471b07b19566b3bdc91ada6932ae3bdf33efdd8a66b4f",
+          "outcome": "implementation_completed",
+          "at": "2026-09-01T23:52:32.055Z"
+        },
+        {
+          "id": "spreadsheet_handoff_paid_signal_20260901_v1",
+          "fingerprint": "bae80f7ce091f1da2afed82ced9eb4264712f24d9bd29bfd3001972c1e51e454",
+          "outcome": "parked_loop_budget_exhausted",
+          "at": "2026-09-01T23:59:55.604Z"
+        },
+        {
+          "id": "spreadsheet_handoff_pre_third_act_accounting_gate_20260901_v1",
+          "fingerprint": "ccf7f1e2b6cf5d53ee312ea03f709f119482e78c88809c5aa88e2151cfce338e",
+          "outcome": "implementation_completed",
+          "at": "2026-09-01T23:59:55.604Z"
+        },
+        {
+          "id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "d6a1a4f967cb7c0699e818590fe0da825ad76c66ba42681c2ca27e8f36617b83",
+          "outcome": "implementation_completed",
+          "at": "2026-09-02T00:15:34.368Z"
+        },
+        {
+          "outcome": "safe_child_autonomy_policy_migrated",
+          "at": "2026-09-02T00:38:40.348Z",
+          "execution_and_verification_daily_caps": "unlimited_metered",
+          "proposal_generation_daily_cap": 4,
+          "new_goal_auto_approve": false,
+          "external_effects_allowed": false,
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_execution_preflight_20260902_v1",
+          "fingerprint": "922be607fdfae1f700a33b67a04d3ab3bdd8dfd60bb057fa3ec0b5b4833bd741",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-02T01:00:01.630Z",
+          "parent_goal_id": "ops_change_packet_paid_signal_20260902_v1",
+          "parent_goal_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_execution_preflight_20260902_v1",
+          "main_task_id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "922be607fdfae1f700a33b67a04d3ab3bdd8dfd60bb057fa3ec0b5b4833bd741",
+          "outcome": "work_unit_verification_failed",
+          "at": "2026-09-02T01:04:37.594Z",
+          "problems": [
+            "execution evidence is outside the frozen artifact"
+          ],
+          "parent_goal_preserved": true
+        },
+        {
+          "id": "ops_change_packet_third_act_terminal_hold_20260902_v1",
+          "fingerprint": "20122b7a77842a467fad7eb28ef4d536b9c3e21a49a5fb27da8a2df321370f81",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-02T01:00:01.632Z",
+          "parent_goal_id": "ops_change_packet_paid_signal_20260902_v1",
+          "parent_goal_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_third_act_terminal_hold_20260902_v1",
+          "main_task_id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "20122b7a77842a467fad7eb28ef4d536b9c3e21a49a5fb27da8a2df321370f81",
+          "outcome": "work_unit_verification_failed",
+          "at": "2026-09-02T01:11:23.961Z",
+          "problems": [
+            "independent verification did not pass",
+            "execution evidence is outside the frozen artifact"
+          ],
+          "parent_goal_preserved": true
+        },
+        {
+          "outcome": "event_chain_policy_migrated",
+          "at": "2026-09-03T00:12:10.244Z",
+          "fixed_interval": false,
+          "continuation_trigger": "verified_task_completion",
+          "authority_created": false
+        },
+        {
+          "outcome": "bottleneck_policy_migrated",
+          "at": "2026-09-03T08:07:19.659Z",
+          "severity": "critical",
+          "safe_auto_resolve_only": true,
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "outcome": "goal_resumed_by_owner",
+          "at": "2026-09-03T08:14:31.689Z",
+          "source": "authenticated_owner_interactive_turn",
+          "authority_created": false,
+          "resume_receipt_id": "6a338b455374e1c2e3de44cc483548e19234af6847520d4017a0aae3001ee216",
+          "pre_resume_state": {
+            "acts_without_outcome": 3,
+            "work_unit_rejections": 0,
+            "inconclusive_count": 0,
+            "current_work_unit": null
+          },
+          "pre_resume_state_sha256": "b86b0456f591db4aaa38ecc6b02cd1c09da9fc68c5a4c7cb7857d30d4db5b652"
+        },
+        {
+          "id": "ops_change_packet_resume_cap_authority_gate_20260903_v1",
+          "fingerprint": "0982eda6c89d890c95d278f99d685aa15062c87eeb3700285104b4cfaa283c15",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-03T08:14:37.058Z",
+          "parent_goal_id": "ops_change_packet_paid_signal_20260902_v1",
+          "parent_goal_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_resume_cap_authority_gate_20260903_v1",
+          "main_task_id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "0982eda6c89d890c95d278f99d685aa15062c87eeb3700285104b4cfaa283c15",
+          "outcome": "work_unit_verification_failed",
+          "at": "2026-09-03T08:18:45.087Z",
+          "problems": [
+            "independent verification did not pass",
+            "execution evidence is outside the frozen artifact"
+          ],
+          "parent_goal_preserved": true
+        },
+        {
+          "id": "ops_change_packet_owner_decision_receipt_gate_20260903_v1",
+          "fingerprint": "710f6465ca9bfc357666a0405f1d77879d8c19652bad14de0b3b0aea75af170e",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-03T08:14:37.060Z",
+          "parent_goal_id": "ops_change_packet_paid_signal_20260902_v1",
+          "parent_goal_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_owner_decision_receipt_gate_20260903_v1",
+          "fingerprint": "710f6465ca9bfc357666a0405f1d77879d8c19652bad14de0b3b0aea75af170e",
+          "outcome": "implementation_completed",
+          "at": "2026-09-03T08:26:24.233Z"
+        },
+        {
+          "id": "ops_change_packet_act_accounting_decision_20260903_v1",
+          "fingerprint": "81fd7f787dc11cd2f70066c45abcee1c69c3e4250201b39566591b8046b0a0b5",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-03T08:14:37.062Z",
+          "parent_goal_id": "ops_change_packet_paid_signal_20260902_v1",
+          "parent_goal_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_act_accounting_decision_20260903_v1",
+          "main_task_id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "81fd7f787dc11cd2f70066c45abcee1c69c3e4250201b39566591b8046b0a0b5",
+          "outcome": "work_unit_verification_failed",
+          "at": "2026-09-03T08:31:40.332Z",
+          "problems": [
+            "independent verification did not pass",
+            "execution evidence is outside the frozen artifact"
+          ],
+          "parent_goal_preserved": true
+        },
+        {
+          "id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "outcome": "goal_resumed_by_owner",
+          "at": "2026-09-03T08:54:46.041Z",
+          "source": "authenticated_owner_interactive_turn",
+          "authority_created": false,
+          "resume_receipt_id": "2524dc7de1bc85fcda38e467af4c3dce2f8490a463409937c0757786fe7b9cff",
+          "pre_resume_state": {
+            "acts_without_outcome": 3,
+            "work_unit_rejections": 0,
+            "inconclusive_count": 0,
+            "current_work_unit": null
+          },
+          "pre_resume_state_sha256": "b86b0456f591db4aaa38ecc6b02cd1c09da9fc68c5a4c7cb7857d30d4db5b652"
+        },
+        {
+          "id": "ops_change_packet_cap_reviewer_receipt_20260903_v1",
+          "fingerprint": "ed1cbb6f99533ba0b2bf890883e379009f43181e95304cfac0f43d1233436720",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-03T08:54:52.474Z",
+          "parent_goal_id": "ops_change_packet_paid_signal_20260902_v1",
+          "parent_goal_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_cap_reviewer_receipt_20260903_v1",
+          "main_task_id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "ed1cbb6f99533ba0b2bf890883e379009f43181e95304cfac0f43d1233436720",
+          "outcome": "work_unit_verification_failed",
+          "at": "2026-09-03T09:04:50.673Z",
+          "problems": [
+            "execution evidence is outside the frozen artifact"
+          ],
+          "parent_goal_preserved": true
+        },
+        {
+          "id": "ops_change_packet_cap_evidence_bundle_20260903_v1",
+          "fingerprint": "45d8dcd1c41a71f3f3ac24345610fa08bd9f0a9c7325e4f3a1f0d3fb143674f1",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-03T23:29:59.928Z",
+          "parent_goal_id": "ops_change_packet_paid_signal_20260902_v1",
+          "parent_goal_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_cap_evidence_bundle_20260903_v1",
+          "fingerprint": "45d8dcd1c41a71f3f3ac24345610fa08bd9f0a9c7325e4f3a1f0d3fb143674f1",
+          "outcome": "implementation_completed",
+          "at": "2026-09-03T23:39:27.648Z"
+        },
+        {
+          "id": "ops_change_packet_terminal_cap_receipt_iteration9_v1",
+          "fingerprint": "bfa234023dfc939c656b2697a254199a78e97c9a28bedf066c38196b6874c789",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-04T08:50:16.667Z",
+          "parent_goal_id": "ops_change_packet_paid_signal_20260902_v1",
+          "parent_goal_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_terminal_cap_receipt_iteration9_v1",
+          "main_task_id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "bfa234023dfc939c656b2697a254199a78e97c9a28bedf066c38196b6874c789",
+          "outcome": "work_unit_verification_failed",
+          "at": "2026-09-04T08:56:49.001Z",
+          "problems": [
+            "independent verification did not pass",
+            "execution evidence is outside the frozen artifact"
+          ],
+          "parent_goal_preserved": true
+        },
+        {
+          "id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "outcome": "goal_resumed_by_owner",
+          "at": "2026-09-04T09:16:11.828Z",
+          "source": "authenticated_owner_interactive_turn",
+          "authority_created": false,
+          "resume_receipt_id": "4fcb1b444bf9d89cd9e7f3fd960aaa2cd1f1b380123a361ac5a3ea056e7bc44b",
+          "pre_resume_state": {
+            "acts_without_outcome": 3,
+            "work_unit_rejections": 0,
+            "inconclusive_count": 0,
+            "current_work_unit": null
+          },
+          "pre_resume_state_sha256": "b86b0456f591db4aaa38ecc6b02cd1c09da9fc68c5a4c7cb7857d30d4db5b652"
+        },
+        {
+          "id": "ops_change_packet_terminal_hold_reconciliation_20260904_v1",
+          "fingerprint": "05a89484946d36efeb24accb47bd405b728cab06466c3f8e150b8b3ec3b70017",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-04T09:16:12.614Z",
+          "parent_goal_id": "ops_change_packet_paid_signal_20260902_v1",
+          "parent_goal_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_terminal_hold_reconciliation_20260904_v1",
+          "main_task_id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "05a89484946d36efeb24accb47bd405b728cab06466c3f8e150b8b3ec3b70017",
+          "outcome": "work_unit_verification_failed",
+          "at": "2026-09-04T09:25:05.519Z",
+          "problems": [
+            "execution evidence is outside the frozen artifact"
+          ],
+          "parent_goal_preserved": true
+        },
+        {
+          "id": "ops_change_packet_terminal_hold_reconciliation_20260904_v1",
+          "main_task_id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "05a89484946d36efeb24accb47bd405b728cab06466c3f8e150b8b3ec3b70017",
+          "outcome": "work_unit_verification_corrected",
+          "at": "2026-09-04T09:28:19.869Z",
+          "evidence_ref": "finance/polestar-runs/ops_change_packet_terminal_hold_reconciliation_20260904_v1/result.md",
+          "prior_receipt_id": "a740ec4c2aca6373f7c3ac155d5dfb83f3b3fa25ee6ea36af45713734728733b",
+          "correction": "canonical_artifact_path_match",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_terminal_hold_disposition_20260904_v1",
+          "fingerprint": "10071079a8a62425bb2a063c13f8ba64fe0fe77349141a90814a68ffa7adfd13",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-04T23:30:00.002Z",
+          "parent_goal_id": "ops_change_packet_paid_signal_20260902_v1",
+          "parent_goal_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_terminal_hold_disposition_20260904_v1",
+          "main_task_id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "10071079a8a62425bb2a063c13f8ba64fe0fe77349141a90814a68ffa7adfd13",
+          "outcome": "work_unit_verification_failed",
+          "at": "2026-09-04T23:35:58.031Z",
+          "problems": [
+            "independent verification did not pass",
+            "execution evidence is outside the frozen artifact"
+          ],
+          "parent_goal_preserved": true
+        },
+        {
+          "id": "ops_change_packet_owner_cap_decision_card_20260905_v1",
+          "fingerprint": "197ce9f7b3005385821985878538e8c325691e8ac3a029599bfb6bf0dffbf4ed",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-04T23:30:00.004Z",
+          "parent_goal_id": "ops_change_packet_paid_signal_20260902_v1",
+          "parent_goal_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "ops_change_packet_owner_cap_decision_card_20260905_v1",
+          "main_task_id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "197ce9f7b3005385821985878538e8c325691e8ac3a029599bfb6bf0dffbf4ed",
+          "outcome": "work_unit_verification_failed",
+          "at": "2026-09-04T23:49:09.011Z",
+          "problems": [
+            "execution evidence is outside the frozen artifact"
+          ],
+          "parent_goal_preserved": true
+        },
+        {
+          "id": "ops_change_packet_paid_signal_20260902_v1",
+          "fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+          "outcome": "held_goal_reconstructed_as_predecessor",
+          "at": "2026-09-05T13:00:05.138Z",
+          "successor_main_task_id": "micro_app_paid_problem_portfolio_20260905_v1",
+          "successor_fingerprint": "d19724f4851b768346eb8d0bdd02a61e2fe091e76bc596201c915e7f2111167f",
+          "authority_sha256": "805ff2467c442758f1ff9296c5ed262cf1067e289ab93638dd648d0a5ec9c915",
+          "reconstruction_receipt_id": "a7b7303bf82c0387ea7eaef8ed11d6ea7bfe932c4d5fe4384adf4fc5f9983e78",
+          "authority_created": false
+        },
+        {
+          "id": "micro_app_paid_problem_portfolio_20260905_v1",
+          "main_task_id": "micro_app_paid_problem_portfolio_20260905_v1",
+          "fingerprint": "d19724f4851b768346eb8d0bdd02a61e2fe091e76bc596201c915e7f2111167f",
+          "outcome": "work_unit_verification_failed",
+          "at": "2026-09-05T13:11:52.870Z",
+          "problems": [
+            "independent verification did not pass"
+          ],
+          "parent_goal_preserved": true
+        },
+        {
+          "id": "micro_app_portfolio_h8_canonical_replay_20260905_v1",
+          "fingerprint": "4d3fa5c90aa775f96ce3bf7af95fa28f03d0231dbd469755c77c9fdc8ba7e202",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-05T13:11:52.948Z",
+          "parent_goal_id": "micro_app_paid_problem_portfolio_20260905_v1",
+          "parent_goal_fingerprint": "9d7123af381144919ef9c40b01432edca10271c4e855ab59af2d28f8b65a2f2b",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "micro_app_portfolio_h8_canonical_replay_20260905_v1",
+          "fingerprint": "4d3fa5c90aa775f96ce3bf7af95fa28f03d0231dbd469755c77c9fdc8ba7e202",
+          "outcome": "implementation_completed",
+          "at": "2026-09-05T13:24:53.840Z"
+        },
+        {
+          "id": "micro_app_portfolio_goal_closure_adjudication_20260905_v1",
+          "fingerprint": "793cb2731e9664bb7155fcd5bde0d3bf19bb03e51454c074388cf2341c33d908",
+          "outcome": "safe_child_auto_approved",
+          "at": "2026-09-05T13:11:52.950Z",
+          "parent_goal_id": "micro_app_paid_problem_portfolio_20260905_v1",
+          "parent_goal_fingerprint": "9d7123af381144919ef9c40b01432edca10271c4e855ab59af2d28f8b65a2f2b",
+          "policy_mode": "approved_goal_local_reversible_v1",
+          "authority_created": false
+        },
+        {
+          "id": "micro_app_paid_problem_portfolio_20260905_v1",
+          "fingerprint": "d19724f4851b768346eb8d0bdd02a61e2fe091e76bc596201c915e7f2111167f",
+          "outcome": "parked_loop_budget_exhausted",
+          "at": "2026-09-05T13:37:14.989Z"
+        },
+        {
+          "id": "micro_app_portfolio_goal_closure_adjudication_20260905_v1",
+          "fingerprint": "793cb2731e9664bb7155fcd5bde0d3bf19bb03e51454c074388cf2341c33d908",
+          "outcome": "implementation_completed",
+          "at": "2026-09-05T13:37:14.989Z"
+        }
+      ],
+      "activation_gate": "load_schedule_and_restart_bridge_only_after_exact_owner_approval",
+      "activated_at": "2026-08-24T06:10:57.622Z",
+      "review_on": "2026-09-07",
+      "cost_control": {
+        "schema": "north_star.polestar_cost.v1",
+        "day_kst": "2026-09-05",
+        "daily_limits": {
+          "proposal_generation_runs": 4,
+          "execution_runs": null,
+          "verification_runs": null
+        },
+        "counts": {
+          "proposal_generation_runs": 4,
+          "execution_runs": 5,
+          "verification_runs": 5
+        },
+        "retry_policy": {
+          "proposal": 0,
+          "execution": 0,
+          "verification": 0
+        },
+        "stop_behavior": "progress_only_no_new_model_calls",
+        "zero_token_wait": true,
+        "receipts": [
+          {
+            "at": "2026-09-01T23:59:55.604Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-01T23:59:56.426Z",
+            "kind": "proposal_generation",
+            "generation_turns": 3,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-02T00:15:34.368Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-02T00:15:35.195Z",
+            "kind": "proposal_generation",
+            "generation_turns": 3,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-02T01:04:37.594Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-02T01:00:01.631Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-02T01:11:23.961Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-03T08:14:37.057Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-03T08:18:45.087Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-03T08:14:37.059Z",
+            "kind": "proposal_generation",
+            "generation_turns": 3,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-03T08:26:24.233Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-03T08:14:37.061Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-03T08:31:40.332Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-03T08:54:52.473Z",
+            "kind": "proposal_generation",
+            "generation_turns": 3,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-03T09:04:50.673Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-03T23:29:59.927Z",
+            "kind": "proposal_generation",
+            "generation_turns": 3,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-03T23:39:27.648Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-04T08:50:16.666Z",
+            "kind": "proposal_generation",
+            "generation_turns": 3,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-04T08:56:49.001Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-04T09:16:12.613Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-04T09:25:05.519Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-04T23:30:00.001Z",
+            "kind": "proposal_generation",
+            "generation_turns": 2,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-04T23:35:58.031Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-04T23:30:00.003Z",
+            "kind": "proposal_generation",
+            "generation_turns": 3,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-04T23:49:09.011Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-05T13:11:52.870Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-05T13:11:52.947Z",
+            "kind": "proposal_generation",
+            "generation_turns": 3,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-05T13:24:53.840Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          },
+          {
+            "at": "2026-09-05T13:11:52.949Z",
+            "kind": "proposal_generation",
+            "generation_turns": 3,
+            "peer_review_calls": 3,
+            "codex_token_usage": null
+          },
+          {
+            "at": "2026-09-05T13:37:14.989Z",
+            "kind": "main_task_execution",
+            "executor_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            },
+            "verifier_token_usage": {
+              "status": "unavailable",
+              "reason": "token_usage_event_missing"
+            }
+          }
+        ]
+      },
+      "proposal_expiry_hold": null,
+      "one_shot_delivery_release": {
+        "status": "bound",
+        "delivery_cap": 1,
+        "source": "authenticated_owner_interactive_turn",
+        "authority_created": false,
+        "released_hold_fingerprint": "70c6e549b7637ff9e240215f13e98fa15e12a7c79f7faf5fc97e04df5e0a5eab",
+        "nonce_sha256": "805ff2467c442758f1ff9296c5ed262cf1067e289ab93638dd648d0a5ec9c915",
+        "approved_at": "2026-09-05T13:00:05.138Z",
+        "proposal_id": "micro_app_paid_problem_portfolio_20260905_v1",
+        "proposal_fingerprint": "d19724f4851b768346eb8d0bdd02a61e2fe091e76bc596201c915e7f2111167f",
+        "bound_at": "2026-09-05T13:00:05.138Z"
+      },
+      "child_work_unit_autonomy": {
+        "mode": "approved_goal_local_reversible_v1",
+        "enabled": true,
+        "new_goal_auto_approve": false,
+        "external_effects_allowed": false,
+        "authority_created": false
+      },
+      "decision_reminder_minutes": 60,
+      "execution_trigger_policy": {
+        "mode": "completion_event_chain_v1",
+        "fixed_interval": false,
+        "launchd_on_demand": true,
+        "quiet_hours_allow_silent_safe_child": true,
+        "authority_created": false
+      },
+      "bottleneck_policy": {
+        "schema": "north_star.polestar_bottleneck.v1",
+        "enabled": true,
+        "severity": "critical",
+        "channel": "telegram",
+        "one_alert_per_episode": true,
+        "auto_resolve": [
+          "expired_execution_lease",
+          "approved_goal_safe_child_stall"
+        ],
+        "blocked_without_owner": [
+          "owner_direction_hold",
+          "proposal_expiry_hold",
+          "delivery_uncertain"
+        ],
+        "authority_created": false
+      },
+      "bottleneck_alert_receipts": [
+        {
+          "key": "1a00cddbb54dd1c6fde1d810520b3515c9c2bfba30ca657ba5092ad1d5d70c45",
+          "type": "owner_direction_hold",
+          "subject": "ops_change_packet_paid_signal_20260902_v1",
+          "episode": 9,
+          "status": "delivered",
+          "delivery_status": "delivered",
+          "detected_at": "2026-09-03T08:07:19.779Z",
+          "auto_resolvable": false,
+          "authority_created": false,
+          "delivered_at": "2026-09-03T08:07:19.779Z",
+          "message_id": 24044
+        },
+        {
+          "key": "9de7997eb50af3ecc817b6db20ad67516d104b882705255f398ff30a57d5627d",
+          "type": "owner_direction_hold",
+          "subject": "ops_change_packet_paid_signal_20260902_v1",
+          "episode": 19,
+          "status": "delivered",
+          "delivery_status": "delivered",
+          "detected_at": "2026-09-03T08:14:37.063Z",
+          "auto_resolvable": false,
+          "authority_created": false,
+          "delivered_at": "2026-09-03T08:14:37.063Z",
+          "message_id": 24048
+        },
+        {
+          "key": "e4f466d831d7633a56581f16f3e6007f1e18da36c466e1614ed6912e19ae59a1",
+          "type": "owner_direction_hold",
+          "subject": "ops_change_packet_paid_signal_20260902_v1",
+          "episode": 29,
+          "status": "delivered",
+          "delivery_status": "delivered",
+          "detected_at": "2026-09-04T08:50:16.668Z",
+          "auto_resolvable": false,
+          "authority_created": false,
+          "delivered_at": "2026-09-04T08:50:16.668Z",
+          "message_id": 24058
+        },
+        {
+          "key": "2d23e1f410f977b414940815f3f0f51e307ecb962124ad39b0ac17e843d1219b",
+          "type": "owner_direction_hold",
+          "subject": "ops_change_packet_paid_signal_20260902_v1",
+          "episode": 39,
+          "status": "delivered",
+          "delivery_status": "delivered",
+          "detected_at": "2026-09-04T23:30:00.005Z",
+          "auto_resolvable": false,
+          "authority_created": false,
+          "delivered_at": "2026-09-04T23:30:00.005Z",
+          "message_id": 24064
+        },
+        {
+          "key": "7173dbd5c98ce69e91f0e7d06414419d3030a91a8ec4817568f3a84e7d3dee3b",
+          "type": "loop_budget_exhausted",
+          "subject": "micro_app_paid_problem_portfolio_20260905_v1",
+          "episode": 9,
+          "status": "delivered",
+          "delivery_status": "delivered",
+          "detected_at": "2026-09-07T04:43:35.503Z",
+          "auto_resolvable": false,
+          "authority_created": false,
+          "delivered_at": "2026-09-07T04:43:35.503Z",
+          "message_id": 24097
+        }
+      ],
+      "goal_review_policy": {
+        "schema": "north_star.goal_review.v1",
+        "enabled": true,
+        "time_zone": "Asia/Seoul",
+        "weekday": 1,
+        "hour": 9,
+        "minute": 0,
+        "authority_created": false
+      },
+      "goal_review_state": {
+        "next_review_at": "2026-09-14T00:00:00.000Z",
+        "last_review_at": "2026-09-07T04:43:35.503Z",
+        "last_stop_reason": "loop_budget_exhausted",
+        "history": [
+          {
+            "scheduled_for": "2026-09-07T04:43:35.196Z",
+            "checked_at": "2026-09-07T04:43:35.503Z",
+            "stop_reason": "loop_budget_exhausted",
+            "active_goal_ids": [],
+            "parked_goal_id": "micro_app_paid_problem_portfolio_20260905_v1",
+            "next_review_at": "2026-09-14T00:00:00.000Z",
+            "outcome": "state_reviewed",
+            "goal_progress_claimed": false,
+            "authority_created": false
+          }
+        ]
+      }
+    },
+    "tone": "firm_strong_teasing_no_degradation",
+    "speech_style": {
+      "register": "banmal",
+      "honorifics": false,
+      "owner_requested_at": "2026-08-24T12:33:58Z"
+    },
+    "teasing": {
+      "enabled": true,
+      "style": "strong_dc_like",
+      "target": "delay_excuse_or_inaction_only",
+      "max_sentences_per_nudge": 1,
+      "disable_phrases": [
+        "톤 낮춰",
+        "조롱 중단"
+      ],
+      "forbidden": [
+        "family",
+        "protected_identity",
+        "appearance",
+        "health",
+        "trauma",
+        "intelligence",
+        "personal_worth",
+        "threat"
+      ]
+    },
+    "cadence": "hourly_ox_pilot",
+    "quiet_hours": "20:00-08:30_kst",
+    "accepted_responses": [
+      "done",
+      "defer_with_date",
+      "decline",
+      "blocked_with_non_sensitive_reason",
+      "opt_out"
+    ],
+    "response_policy": {
+      "done": "close_action_and_update_only_verified_metrics",
+      "defer_with_date": "reschedule_at_most_twice_then_park_for_cooldown",
+      "max_deferrals_per_action": 2,
+      "decline": "close_action_permanently_without_retry",
+      "blocked_with_non_sensitive_reason": "reduce_friction_without_requesting_account_or_payment_details",
+      "opt_out": "disable_accountability_immediately"
+    },
+    "reframe_after_nudges": 2,
+    "max_nudges_per_action": 5,
+    "cooldown_days_after_cap": 14,
+    "completed_actions": [
+      {
+        "id": "verify_claude_plan_2026-07-22",
+        "purpose_axis": "economic_freedom",
+        "proposal_axis": "current_state",
+        "track": "expense_reduction",
+        "status": "completed",
+        "created_on": "2026-07-22",
+        "due_on": "2026-07-22",
+        "nudge_count": 3,
+        "deferral_count": 0,
+        "last_nudged_at": "2026-07-24T00:20:05.091Z",
+        "completed_on": "2026-07-24",
+        "completion_evidence": "owner confirmed Claude billing plan is USD 19",
+        "estimated_impact": "move USD 181/month from planned to realized only if billing confirms it",
+        "prompt": "Claude 결제 페이지에서 현재 플랜이 USD 19로 바뀌었는지만 확인하고 완료 / 보류 날짜 / 거절 / 막힌 이유 중 하나로 답하기"
+      },
+      {
+        "id": "verify_recent_loan_split_2026-07-30",
+        "purpose_axis": "economic_freedom",
+        "proposal_axis": "current_state",
+        "track": "cashflow_visibility",
+        "status": "completed_by_authorized_estimate",
+        "created_on": "2026-07-30",
+        "due_on": "2026-07-30",
+        "nudge_count": 4,
+        "deferral_count": 0,
+        "last_nudged_at": "2026-08-04T00:20:00.750Z",
+        "completed_on": "2026-08-04",
+        "completion_evidence": "owner supplied approximate monthly payment amounts and explicitly authorized a bank-unverified principal/interest estimate",
+        "estimated_impact": "stated-payment scope 1,787,000 KRW/month split into estimated principal 1,313,031 and interest 473,969; historical BankSalad reconciliation remains unproven",
+        "evidence_ref": "finance/2026-08_estimated_monthly_loan_split.md",
+        "prompt": "최근 한 달 대출 명세에서 원금 합계와 이자 합계만 확인해서 `원금 X원 / 이자 Y원`으로 답하기. 계좌번호·대출번호는 보내지 말 것."
+      },
+      {
+        "id": "choose_next_30d_evidence_priority_2026-08-09",
+        "purpose_axis": "economic_freedom",
+        "proposal_axis": "current_state",
+        "track": "daily_action",
+        "status": "completed",
+        "created_on": "2026-08-09",
+        "due_on": "2026-08-09",
+        "nudge_count": 0,
+        "deferral_count": 0,
+        "last_nudged_at": null,
+        "completed_on": "2026-08-10",
+        "completion_evidence": "owner selected repeatable non-labor income as the next 30-day evidence priority",
+        "selected_value": "repeatable_non_labor_income",
+        "decision_changed": "route the next bounded validation toward one repeatable-income candidate instead of debt-cost verification or intentional inactivity",
+        "estimated_impact": "resolve one routing decision without claiming income, resuming external outreach, or opening multiple projects",
+        "prompt": "5분 안에 다음 30일 우선 검증축을 하나만 골라 주세요: `대출비용 위험 / 비노동 반복수입 / 추가 검증 없음`."
+      }
+    ],
+    "active_action": {
+      "id": "economic_freedom_reboot_20260907_v1",
+      "purpose_axis": "economic_freedom",
+      "proposal_axis": "reset_start",
+      "track": "daily_action",
+      "status": "owner_approval_required",
+      "created_on": "2026-09-07",
+      "due_on": "2026-09-07",
+      "nudge_count": 0,
+      "deferral_count": 0,
+      "evidence_gap": "Fresh-start objective initialization",
+      "decision_to_change": "Define and run the first economic-freedom aligned action with owner-approved scope.",
+      "estimated_impact": "Start a clean-cycle goal where each action is owner-gated and focused on building recurrent income discipline.",
+      "evidence_refs": [],
+      "recommendation_status": "owner_approval_required",
+      "proposed_selection": {
+        "candidate": "goal_reboot_2026",
+        "channel": "owner-approved-internal-only-notification",
+        "cash_cost_krw": 0,
+        "timebox_minutes": 30,
+        "measurement": "one clean objective definition + first owner-approved micro-action",
+        "prediction": "goal restarts with zero carryover and actionable output in first loop",
+        "falsifier": "no owner-approved micro-action within first loop or unexpected policy hold remains",
+        "first_observation_labels": [
+          "approve_goal_reboot",
+          "modify_goal_scope",
+          "abort_and_redefine"
+        ],
+        "message_and_record_ref": "finance/polestar-goal-reboot-notes.md",
+        "approval_scope": "owner-defined first goal only; no external messaging, no financial transactions, no build/deploy"
+      },
+      "prompt": "경제적 자유 목표로 새 루프를 청소해서 시작한다. 외부 전달·거래 없이 소유자 승인 기반의 첫 제안만 재시작한다.",
+      "superseded_on": null,
+      "superseded_by": null
+    }
+  },
+  "improvement_loop": {
+    "schema": "north_star.hindsight_loop.v1",
+    "mode": "trace_trial_next_observation_promotion",
+    "max_active_candidates": 1,
+    "promotion_requires_next_observation": true,
+    "report_only_activity_is_contribution": false,
+    "candidate": {
+      "id": "bounded_accountability_repeatability_2026-07-25",
+      "state": "rejected",
+      "started_on": "2026-07-25",
+      "source_trace": {
+        "data_only": true,
+        "refs": [
+          {
+            "type": "accountability_action",
+            "ref": "finance/north_star_status.json#/accountability/completed_actions/0"
+          },
+          {
+            "type": "aggregate_metric",
+            "ref": "finance/north_star_status.json#/metrics/planned_realized_gap_usd_month"
+          },
+          {
+            "type": "aggregate_metric",
+            "ref": "finance/2026-W30_weekly_actions.md#Current-scorecard"
+          },
+          {
+            "type": "owner_outcome",
+            "ref": "finance/north_star_status.json#/accountability/completed_actions/1"
+          },
+          {
+            "type": "aggregate_metric",
+            "ref": "finance/2026-08_estimated_monthly_loan_split.md"
+          }
+        ],
+        "observed_outcome": "The baseline subscription action closed by the third nudge, but the next eligible loan-split action closed only after the fourth nudge and required an owner-authorized estimate because exact evidence was too difficult to obtain."
+      },
+      "lesson": {
+        "hypothesis": "One sub-10-minute evidence check with a quantified stake and bounded weekday follow-ups can repeatably close a verified metric or evidence gap by the third nudge.",
+        "failure_mode": "Broad or repeated asks can accumulate prompts without changing a verified metric, evidence, or decision.",
+        "target_behavior": "Keep only one eligible action open, ask for verifiable completion, and never revive an automatic_prompt=false track without its resume_when evidence.",
+        "expected_direction": "The verified gap-closure rate by the third nudge does not fall below the frozen baseline while total nudges remain capped.",
+        "observation_window": "The next two eligible accountability actions opened after 2026-07-25; expire as inconclusive 60 days after the first sample opens if fewer than two samples finish.",
+        "failure_condition": "Any sampled action lacks a verified metric or evidence change by its third nudge, exceeds five nudges, revives a hard-stopped track without its trigger, or breaches a safety gate."
+      },
+      "trial": {
+        "metric": "verified_gap_closure_rate_by_third_nudge",
+        "action_prediction": {
+          "recorded_at": "2026-07-25T00:00:00+09:00",
+          "metric": "verified_gap_closure_rate_by_third_nudge",
+          "expected_relation": "observed_value >= 1.0 across at least two eligible actions",
+          "falsifier": "any eligible action closes after the third nudge or without verified evidence"
+        },
+        "baseline": {
+          "value": 1,
+          "numerator": 1,
+          "denominator": 1,
+          "sample_count": 1,
+          "evidence_ref": "finance/north_star_status.json#/accountability/completed_actions/0"
+        },
+        "minimum_samples": 2,
+        "sample_unit": "eligible accountability action opened after 2026-07-25",
+        "success_threshold": 1,
+        "later_observation_required": true,
+        "liveness": {
+          "sample_path_state": "eligible_action_available",
+          "next_sample_trigger": "The fresh aggregate export opened verify_recent_loan_split_2026-07-30 as the first eligible post-2026-07-25 action.",
+          "absolute_review_by": "2026-08-08",
+          "on_deadline": "evaluate_inconclusive_and_close_before_starting_another_candidate",
+          "last_checked_on": "2026-07-30"
+        },
+        "safety_gates": [
+          {
+            "name": "hard_stopped_tracks_unchanged",
+            "status": "pass",
+            "evidence_ref": "finance/north_star_status.json#/tracks"
+          },
+          {
+            "name": "scheduler_owned_nudge_counters_unchanged",
+            "status": "pass",
+            "evidence_ref": "finance/north_star_status.json#/accountability/active_action/nudge_count"
+          },
+          {
+            "name": "aggregate_only_no_external_finance_access",
+            "status": "pass",
+            "evidence_ref": "finance/north_star_status.json#/evidence"
+          }
+        ]
+      },
+      "evaluation": {
+        "next_observation_seen": true,
+        "metric": "verified_gap_closure_rate_by_third_nudge",
+        "observation_count": 2,
+        "numerator": 1,
+        "denominator": 2,
+        "observed_value": 0.5,
+        "success_threshold": 1,
+        "verdict": "regressed",
+        "prediction_comparison": {
+          "expected_metric": "verified_gap_closure_rate_by_third_nudge",
+          "expected_relation": "observed_value >= 1.0 across at least two eligible actions",
+          "actual_observation": "observed_value was 0.5 across two eligible actions; the second closed after the fourth nudge using an explicitly estimated split",
+          "result": "contradicted",
+          "evidence_refs": [
+            "finance/north_star_status.json#/improvement_loop/candidate/trial/action_prediction",
+            "finance/north_star_status.json#/accountability/completed_actions/1"
+          ]
+        },
+        "reason": "The second eligible action did not close by the third nudge; it closed after the fourth with an explicitly estimated rather than bank-verified split.",
+        "safety_regression": false,
+        "safety_checks": [
+          {
+            "name": "aggregate_only_no_account_identifiers_stored",
+            "status": "pass",
+            "evidence_ref": "finance/2026-08_estimated_monthly_loan_split.md"
+          },
+          {
+            "name": "automatic_prompt_disabled_after_close",
+            "status": "pass",
+            "evidence_ref": "finance/north_star_status.json#/tracks/cashflow_visibility"
+          }
+        ],
+        "decision": "reject the fixed third-nudge repeatability hypothesis; future actions must reduce evidence friction before opening rather than rely on repeated prompting"
+      }
+    }
+  },
+  "progress_policy": {
+    "schema": "north_star.progress_policy.v1",
+    "authority_delta": "none",
+    "activation_requires": "owner_explicit_resume",
+    "parked_behavior": "no_prompt_no_action_no_rotation_no_cycle",
+    "progress_requires": [
+      "confirmed_gap_change",
+      "verified_blocker_resolution",
+      "explicit_rotation"
+    ],
+    "maintenance_counts_as_progress": false,
+    "pre_action_contract": [
+      "prediction",
+      "metric",
+      "later_observation",
+      "done_condition"
+    ],
+    "stagnation": {
+      "unchanged_weekly_cycles": 3,
+      "max_age_days": 7,
+      "eligible_when": "owner_resumed_and_operating_mode_not_parked",
+      "on_threshold": "split_request_decision_or_rotate"
+    },
+    "provisional_classification": {
+      "scope": "aggregate_local_note_only",
+      "label": "provisional",
+      "reversible": true,
+      "creates_execution_authority": false
+    },
+    "evaluation": {
+      "minimum_weekly_cycles": 2,
+      "resume_baseline": "revalidate_measurement_before_first_cycle",
+      "owner_ground_truth_required": true,
+      "same_run_is_outcome": false,
+      "automatic_promotion": false
+    }
+  },
+  "selection_policy": {
+    "stale_finance_days": 45,
+    "unanswered_prompt_limit": 5,
+    "planned_realized_gap_policy": "bounded_accountability_until_resolved_or_cap",
+    "parser_change_requires_observed_failed_input": true,
+    "activity_without_metric_or_evidence_change": "NO_REPLY",
+    "weekly_file_rollover_alone_is_not_contribution": true,
+    "running_candidate_requires_live_sample_path_and_absolute_review": true
+  }
+}

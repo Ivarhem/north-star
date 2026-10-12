@@ -1,0 +1,72 @@
+{
+  "maintenance": {
+    "phase": "paused_for_refactor",
+    "at": "2026-09-09T03:21:41.610137+00:00",
+    "user_request": "기존 배치는 아예 중단시켜놓고 모듈화 및 리팩토링 마친 다음 다시 활성화",
+    "schedules_paused": 14,
+    "before_sha256": "5f03872ed70b417b541b9e70dc08668d15d5c87a25188d6734243551ce9817ee",
+    "paused_sha256": "9e0cc10deea6075ecf0d303002017d9aca21ad2c31b657873c467dd790beb1c6",
+    "restoration": "Reconcile exact marked project rows after validated migration; do not overwrite intervening unrelated cron changes. No automatic resumption yet.",
+    "service_stopped": false,
+    "checked_at": "2026-09-09T03:23:38.848426+00:00",
+    "active_project_cron_rows": 0,
+    "remaining_batch_processes": [],
+    "locks": {
+      "paper_trader_pipeline_clawd.lock": "released",
+      "paper_trader_market_data_freshness_clawd.lock": "released",
+      "next_trade_issue_context_clawd.lock": "released"
+    },
+    "health": 200
+  },
+  "deployment": {
+    "finished_at": "2026-09-09T03:09:32.922372+00:00",
+    "bundle_sha256": "29a36d251eeccaf71938f63abbcaeddd567a544e9b478c77ef773301b5d0a1e0",
+    "manifest_sha256": "5ed508e6c5d0be763dbc65f622ecee3f29262c562349b4103d89a6587846ff78"
+  },
+  "verification": {
+    "accepted": true,
+    "source_hashes_verified": 298
+  },
+  "cron_rows": [
+    "# paper_trader paper-only research automation. Real orders are not placed here.",
+    "# Hourly issue context is prepared before the recommendation/research pipeline.",
+    "12 * * * * /service/services/paper_trader/scripts/run_next_trade_issue_context_cron.sh >> /service/services/paper_trader/logs/next_trade_issue_context_cron.log 2>&1",
+    "15 * * * * /service/services/paper_trader/scripts/run_research_org_cron.sh >> /service/services/paper_trader/logs/research_pipeline_cron.log 2>&1",
+    "*/3 * * * * /service/services/paper_trader/scripts/run_validation_worker_cron.sh >> /service/services/paper_trader/logs/validation_worker_cron.log 2>&1",
+    "7 * * * * /service/services/paper_trader/scripts/run_market_data_freshness_cron.sh >> /service/services/paper_trader/logs/market_data_freshness_cron.log 2>&1",
+    "40 16 * * 1-5 /service/services/paper_trader/scripts/run_daily_external_mover_validation_cron.sh >> /service/services/paper_trader/logs/external_mover_validation_cron.log 2>&1",
+    "",
+    "# Nightly deep replay uses 3 years; short periodic pipeline keeps 1 year.",
+    "2 2 * * * PAPER_TRADER_INCLUDE_HEAVY_RETESTS=1 PAPER_TRADER_FUND_REPLAY_DAYS=1095 PAPER_TRADER_PIPELINE_BACKGROUND=0 PAPER_TRADER_PIPELINE_TIMEOUT_SECONDS=3600 /service/services/paper_trader/scripts/run_research_org_cron.sh >> /service/services/paper_trader/logs/research_pipeline_deep_replay_cron.log 2>&1",
+    "",
+    "# Once-daily KST morning paper recommendation report for Bayman. Paper-only; no real orders.",
+    "30 8 * * 1-5 /service/services/paper_trader/scripts/run_morning_recommendation_report_cron.sh >> /service/services/paper_trader/logs/morning_recommendation_report_cron.log 2>&1",
+    "",
+    "# Once-daily KST after-market paper recommendation/org efficiency review. Paper-only; no real orders.",
+    "5,15,25,35,45,55 20 * * 1-5 /service/services/paper_trader/scripts/run_aftermarket_review_cron.sh >> /service/services/paper_trader/logs/aftermarket_review_cron.log 2>&1",
+    "5,15,25 21 * * 1-5 /service/services/paper_trader/scripts/run_aftermarket_review_cron.sh >> /service/services/paper_trader/logs/aftermarket_review_cron.log 2>&1",
+    "",
+    "# Ray autonomous paper_trader ops loop. Read-only status review plus safe observability sync; no real orders.",
+    "*/15 * * * * /service/services/paper_trader/scripts/run_ray_ops_loop_cron.sh >> /service/services/paper_trader/logs/ray_ops_loop_outer_cron.log 2>&1",
+    "",
+    "45 3 * * * cd /service/services/paper_trader && python3 tools/maintenance/archive_history_tables.py --batch-rows 50000 --max-batches 40 >> /service/services/paper_trader/logs/archive_history_cron.log 2>&1",
+    "",
+    "# Read-only minute-level quote monitor for current recommendation symbols; stores 7-day rolling research data, no orders.",
+    "* 9-15 * * 1-5 /service/services/paper_trader/scripts/run_recommendation_intraday_monitor_cron.sh >> /service/services/paper_trader/logs/recommendation_intraday_monitor_cron.log 2>&1",
+    "",
+    "# outcome_ledger: dedup fixed-horizon net outcome measurement layer (docs/outcome_ledger.md)",
+    "50 16 * * 1-5 cd /service/services/paper_trader && .venv/bin/python tools/agents/outcome_ledger_agent.py --days 40 --report >> /service/services/paper_trader/logs/outcome_ledger_cron.log 2>&1",
+    "20 7 * * 2-6 cd /service/services/paper_trader && .venv/bin/python tools/agents/outcome_ledger_agent.py --days 40 --report >> /service/services/paper_trader/logs/outcome_ledger_cron.log 2>&1"
+  ],
+  "mac_ops": {
+    "at": "2026-09-09T03:22:58.921963+00:00",
+    "label": "ai.codex.paper-trader-ops",
+    "disabled": true,
+    "unloaded": true,
+    "plist_unchanged": true,
+    "bootout_exit": 0,
+    "reason": "User requested all legacy paper-trader batches paused until modularization/refactor validation; this Mac agent can trigger Ubuntu jobs"
+  },
+  "user_direction": "Pause legacy batches until modularization/refactor and integration verification; move natural publication validation to reactivation, not precondition for refactor.",
+  "natural_publication_accepted": false
+}

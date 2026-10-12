@@ -1,0 +1,21 @@
+✔ C1 actual repeat and simulation projections retain independent accounting (44.233167ms)
+✔ C1 partial command processing is not terminal order completion (1.631ms)
+✔ C1 waiting and price limit retain different explanations and last normal time (10.471084ms)
+✔ C1 recorded zero interventions is not zero observed management cost (4.912208ms)
+✔ B2/C1 interrupted and recovered observations are distinct and readonly (6.900917ms)
+✔ C2 export actual renderer HTML with existing tokens for operator geometry (19.032584ms)
+✔ S1/S6 real projection renders paper accounting and meaningful cost values (40.413334ms)
+✔ S1 judgment evidence and original source times remain visible and traceable (3.822666ms)
+✔ S4 partial fills show requested quantity remaining and actual fee (3.023208ms)
+✔ S6 missing intermediate marks are unknown drawdown not zero (3.288375ms)
+✔ S2 normal hold with zero orders is different from price failure and last-good (10.691625ms)
+✔ read-only simulation UI escapes source text and has no order submission controls (3.224667ms)
+✔ export actual renderer HTML with existing tokens; not an actual browser claim (18.335125ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 267.8855

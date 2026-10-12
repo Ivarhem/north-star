@@ -1,0 +1,220 @@
+{
+  "schema": "paper_trader.recovery_validation.v1",
+  "sealed_at": "2026-09-08T23:36:17.126573+00:00",
+  "local_status": "passed",
+  "implementation_scope": "F01-F06 and bounded publication input recovery",
+  "python": {
+    "path": "artifacts/recovery/final-targeted-tests.log",
+    "passed": 109,
+    "failed": 0,
+    "sha256": "3c89a1539e2a0b37eadfec0059896c7bc12451c32f33f5e874a74cf649e1bdd4"
+  },
+  "last_change_retest": {
+    "path": "artifacts/recovery/postflight-tests.log",
+    "passed": 58,
+    "failed": 0,
+    "sha256": "54797460c35ecb1557fa201eb0a37699b28c222ca25cec99afbf10de4a7410fe"
+  },
+  "unique_python_tests": 110,
+  "overlap_note": "The final 58 retests overlap the prior 109; one new postflight test gives 110 unique tests.",
+  "node": {
+    "passed": 44,
+    "failed": 0,
+    "path": "artifacts/recovery/node-tests.log",
+    "sha256": "df6f116162c8829c9bf2ee979b72dd66e53553a6a2a2584f88f8a3702000acf9"
+  },
+  "http_api_auth_assets": "passed within Python checks; in-process synthetic TestClient",
+  "ui_contract": "passed",
+  "acceptance_cases": [
+    {
+      "id": "daily_bar_date_precision_is_valid_for_daily_use",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "daily_bar_does_not_become_realtime_quote",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "weekend_and_synthetic_holiday_follow_explicit_calendar",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "us_session_is_not_korean_local_date",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "session_close_handles_dst_and_short_session_metadata",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "missing_calendar_or_market_stays_unknown",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "new_collection_does_not_refresh_old_source",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "intraday_source_time_is_required",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "future_or_conflicting_source_time_is_not_repaired_silently",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "old_article_remains_background_evidence",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "article_correction_preserves_original_version",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "unchanged_input_reuses_analysis",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "unchanged_content_new_session_rechecks_freshness",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "contract_or_calendar_change_invalidates_relevant_cached_decision",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "proven_optional_research_no_longer_delays_core_publication",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "optional_label_does_not_override_actual_required_dependency",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "post_publication_research_failure_preserves_published_result",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "required_gate_failure_preserves_previous_valid_generation",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "normal_zero_recommendations_differs_from_failure_empty_array",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "partial_scopes_keep_their_actual_generation_and_source_time",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "interrupted_publication_is_atomic_and_retry_is_idempotent",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "overlapping_attempts_preserve_writer_ownership_and_newer_valid_result",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "fixed_input_decisions_auth_and_phase1_state_contracts_are_preserved",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    },
+    {
+      "id": "resource_measurement_and_natural_run_claims_are_evidence_scoped",
+      "status": "passed",
+      "evidence": "artifacts/recovery/postflight-tests.log"
+    }
+  ],
+  "baseline_111": {
+    "baseline_passed": 110,
+    "candidate_passed": 110,
+    "baseline_failed": 1,
+    "candidate_failed": 1,
+    "exact_preexisting_failure": "test_trade_gate_never_promotes_committee_support",
+    "expectations_changed": false,
+    "note": "Compared before final bounded postflight edit; affected publication/lifecycle functions retested in final 58."
+  },
+  "producer_file_reread_publication_ui": {
+    "status": "passed",
+    "scopes": [
+      {
+        "scope": "recommendations",
+        "cards": 1,
+        "run_id": "2026-09-08T08:15:05.844659+00:00",
+        "status": "passed"
+      },
+      {
+        "scope": "issues",
+        "cards": 2,
+        "run_id": "2026-09-08T08:15:05.844659+00:00",
+        "status": "passed"
+      },
+      {
+        "scope": "gainers",
+        "cards": 2,
+        "run_id": "2026-09-08T08:15:05.844659+00:00",
+        "status": "passed"
+      }
+    ],
+    "evidence": [
+      "artifacts/recovery/producer-publication-receipts.json",
+      "artifacts/recovery/producer-render-results.json"
+    ],
+    "limitation": "Synthetic recommendation calculation and intercepted recommendation DB adapter; actual file serialization and evidence SQLite/publication/renderer."
+  },
+  "package": {
+    "changed_count": 23,
+    "candidate_files": 292,
+    "unchanged_baseline_count": 269,
+    "patch_apply_and_reverse": "passed",
+    "python_312_grammar": "passed",
+    "historical_reports": "unchanged",
+    "manifest_sha256": "4ee0525bed19672b5d4c9f27ff55aa74b7f75f8173f136063664083d830dc342",
+    "patch_sha256": "9c16f19a950c3764df7e008328ffb6604aa7e7501017311acb1aa88424ea9057"
+  },
+  "source_manifest_sha256": "4ee0525bed19672b5d4c9f27ff55aa74b7f75f8173f136063664083d830dc342",
+  "resources": "artifacts/recovery/context-resource-comparison.json",
+  "environment": {
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "node": "24.15.0",
+    "python_312": "grammar passed; runtime not run"
+  },
+  "unfinished_operation": {
+    "independent_qa": "pending_operator",
+    "browser": "pending_operator_existing_sandbox_restriction_no_attempt_or_bypass",
+    "deployment": "not_performed_for_recovery",
+    "natural_execution": "not_observed_for_recovery",
+    "financial_success": "not_claimed"
+  },
+  "remaining_input_limits": [
+    "No verified production trading-session calendar/provider age contract in current policy.",
+    "Prediction writer three redacted paths remain unattributed; guard retained.",
+    "Context query reduction proven offline; production timeout resolution unverified."
+  ],
+  "earlier_local_failures": [
+    "Initial synthetic SQL fixture placeholder error corrected.",
+    "Final cache seal initially failed HTML token checks; corrected and retested, pre-seal logs retained."
+  ]
+}

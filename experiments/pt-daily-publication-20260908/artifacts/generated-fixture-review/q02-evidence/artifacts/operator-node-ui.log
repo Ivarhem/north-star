@@ -1,0 +1,362 @@
+TAP version 13
+# Subtest: actual producer subset renders one article, excludes two and separates unverified prices
+ok 1 - actual producer subset renders one article, excludes two and separates unverified prices
+  ---
+  duration_ms: 13.0225
+  type: 'test'
+  ...
+# Subtest: expired pointer is unavailable, not normal zero; partial history retains excluded records
+ok 2 - expired pointer is unavailable, not normal zero; partial history retains excluded records
+  ---
+  duration_ms: 7.428334
+  type: 'test'
+  ...
+# Subtest: canonical scopes replace duplicate visible controls while legacy shortcuts still select
+ok 3 - canonical scopes replace duplicate visible controls while legacy shortcuts still select
+  ---
+  duration_ms: 18.396625
+  type: 'test'
+  ...
+# Subtest: normal global status is compact but one disclosure retains original clocks and per-result evidence
+ok 4 - normal global status is compact but one disclosure retains original clocks and per-result evidence
+  ---
+  duration_ms: 2.098917
+  type: 'test'
+  ...
+# Subtest: dirty market explains generic zero and one retained card; independent scenarios preserve exact expectations
+ok 5 - dirty market explains generic zero and one retained card; independent scenarios preserve exact expectations
+  ---
+  duration_ms: 12.33625
+  type: 'test'
+  ...
+# Subtest: Korean technical facts, source times, counters, root-path and read-only fetch
+ok 6 - Korean technical facts, source times, counters, root-path and read-only fetch
+  ---
+  duration_ms: 1.925375
+  type: 'test'
+  ...
+# Subtest: rich UI fixture retains all six records, units, sources, formulas and exact raw data
+ok 7 - rich UI fixture retains all six records, units, sources, formulas and exact raw data
+  ---
+  duration_ms: 5.562125
+  type: 'test'
+  ...
+# Subtest: related analysis return preserves explicit market, ticker and scope
+ok 8 - related analysis return preserves explicit market, ticker and scope
+  ---
+  duration_ms: 5.353834
+  type: 'test'
+  ...
+# Subtest: explicit market filter does not infer market from a ticker
+ok 9 - explicit market filter does not infer market from a ticker
+  ---
+  duration_ms: 2.574625
+  type: 'test'
+  ...
+# Subtest: first fetch failure exposes a retry control without fake success
+ok 10 - first fetch failure exposes a retry control without fake success
+  ---
+  duration_ms: 0.895
+  type: 'test'
+  ...
+# Subtest: three scopes connect and exact symbol filtering excludes substring matches
+ok 11 - three scopes connect and exact symbol filtering excludes substring matches
+  ---
+  duration_ms: 3.577583
+  type: 'test'
+  ...
+# Subtest: untrusted title URL correction note render as text, never HTML
+ok 12 - untrusted title URL correction note render as text, never HTML
+  ---
+  duration_ms: 2.987541
+  type: 'test'
+  ...
+# Subtest: failed HTTP keeps displayed results and explicit stale warning
+ok 13 - failed HTTP keeps displayed results and explicit stale warning
+  ---
+  duration_ms: 1.927708
+  type: 'test'
+  ...
+# Subtest: failed stage, partial scope and not-run have distinct messages
+ok 14 - failed stage, partial scope and not-run have distinct messages
+  ---
+  duration_ms: 3.877625
+  type: 'test'
+  ...
+# Subtest: history control requests immutable snapshot using encoded query
+ok 15 - history control requests immutable snapshot using encoded query
+  ---
+  duration_ms: 2.425542
+  type: 'test'
+  ...
+# Subtest: research-only and original vs retrospective rationale are explicitly separated
+ok 16 - research-only and original vs retrospective rationale are explicitly separated
+  ---
+  duration_ms: 3.0005
+  type: 'test'
+  ...
+# Subtest: stale observations and metadata conflicts remain explicit and safe
+ok 17 - stale observations and metadata conflicts remain explicit and safe
+  ---
+  duration_ms: 3.031291
+  type: 'test'
+  ...
+# Subtest: collapsed card uses actual compact observations, Korean labels and retained contrary evidence
+not ok 18 - collapsed card uses actual compact observations, Korean labels and retained contrary evidence
+  ---
+  duration_ms: 2.775708
+  type: 'test'
+  location: '/Users/ivarhem/backups/polestar-pt-daily-publication-20260908/recovery-qa-02/paper-trader/tests/test_investment_evidence_ui.mjs:169:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /뉴스 방향\(부정적\).*상충/. Input:
+    
+    '합성 기업 A\n' +
+      '005930.KS\n' +
+      '기존 추천 목록 · 승인 아님/미확인\n' +
+      '차단/제외 사유 미제공\n' +
+      '자료 기준 2026.09.08 21:00 KST\n' +
+      '추천 시각 2026.09.08 10:00 KST\n' +
+      '분석 시각 2026.09.08 21:00 KST\n' +
+      '핵심 관측\n' +
+      '가격 71,000 통화 미확인\n' +
+      'MFI: 84\n' +
+      'CMF: -0.15\n' +
+      '해석\n' +
+      '기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.\n' +
+      '반대·약화 근거\n' +
+      '약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)\n' +
+      '약화 관측: CMF 0 아래 전환 여부 조건에 해당 (현재 -0.15)\n' +
+      '재검토 조건\n' +
+      '다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)\n' +
+      '다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)\n' +
+      '연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님\n' +
+      '미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공\n' +
+      '전체 근거·지표 계산식·원본 시각\n' +
+      '연관 이슈: 합성 공급 차질\n' +
+      '연관 이슈: 합성 공급 차질\n' +
+      '현재 추천 상세로 이동\n' +
+      '출처와 시점 (1)\n' +
+      '감사용 전체 필드 (원본 값·정밀도 유지)'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    합성 기업 A
+    005930.KS
+    기존 추천 목록 · 승인 아님/미확인
+    차단/제외 사유 미제공
+    자료 기준 2026.09.08 21:00 KST
+    추천 시각 2026.09.08 10:00 KST
+    분석 시각 2026.09.08 21:00 KST
+    핵심 관측
+    가격 71,000 통화 미확인
+    MFI: 84
+    CMF: -0.15
+    해석
+    기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 검토 가능 여부와 검증 사유를 따릅니다. 최근 5일 가격 변화 12.5%는 추세/되돌림 재검토의 비교 기준입니다.
+    반대·약화 근거
+    약화 관측: MFI 80 이상 과열 여부 조건에 해당 (현재 84)
+    약화 관측: CMF 0 아래 전환 여부 조건에 해당 (현재 -0.15)
+    재검토 조건
+    다음 일봉에서 MFI 80 이상 과열 여부 재확인 (현재 84)
+    다음 일봉에서 CMF 0 아래 전환 여부 재확인 (현재 -0.15)
+    연결 출처 1개 · 원문/시점 확인 필요 0개 · 사전 성과 입증 아님
+    미확인 2건: 절대 거래량 미제공 · 가격 원문 링크/공급자 입력 미제공
+    전체 근거·지표 계산식·원본 시각
+    연관 이슈: 합성 공급 차질
+    연관 이슈: 합성 공급 차질
+    현재 추천 상세로 이동
+    출처와 시점 (1)
+    감사용 전체 필드 (원본 값·정밀도 유지)
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/ivarhem/backups/polestar-pt-daily-publication-20260908/recovery-qa-02/paper-trader/tests/test_investment_evidence_ui.mjs:174:40)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: native labelled details retain all evidence, exact timestamps, precision and raw fields
+ok 19 - native labelled details retain all evidence, exact timestamps, precision and raw fields
+  ---
+  duration_ms: 1.922875
+  type: 'test'
+  ...
+# Subtest: known instants use Asia/Seoul, retain subsecond originals, and distinguish date-only and naive time
+ok 20 - known instants use Asia/Seoul, retain subsecond originals, and distinguish date-only and naive time
+  ---
+  duration_ms: 2.928958
+  type: 'test'
+  ...
+# Subtest: missing observations and publication limits remain visible without invented values
+ok 21 - missing observations and publication limits remain visible without invented values
+  ---
+  duration_ms: 2.880375
+  type: 'test'
+  ...
+# Subtest: collapsed research badge and exclusion remain visible with every original reason in details
+ok 22 - collapsed research badge and exclusion remain visible with every original reason in details
+  ---
+  duration_ms: 2.9275
+  type: 'test'
+  ...
+# Subtest: stale no-op last-good and three scope usability stay above disclosures
+ok 23 - stale no-op last-good and three scope usability stay above disclosures
+  ---
+  duration_ms: 3.004125
+  type: 'test'
+  ...
+# Subtest: new valid zero scope hides previous recommendation cards and preserves its identity
+ok 24 - new valid zero scope hides previous recommendation cards and preserves its identity
+  ---
+  duration_ms: 2.990834
+  type: 'test'
+  ...
+# Subtest: retained category exposes original identity and limitation independently
+ok 25 - retained category exposes original identity and limitation independently
+  ---
+  duration_ms: 3.976916
+  type: 'test'
+  ...
+# Subtest: explicit dark title and ticker colors exceed 4.5 contrast by declared CSS, not visual QA
+ok 26 - explicit dark title and ticker colors exceed 4.5 contrast by declared CSS, not visual QA
+  ---
+  duration_ms: 1.882417
+  type: 'test'
+  ...
+# Subtest: actual domain/approval renderer preserves distinct populations and health
+ok 27 - actual domain/approval renderer preserves distinct populations and health
+  ---
+  duration_ms: 1.5835
+  type: 'test'
+  ...
+# Subtest: semantic failure with process exit zero is not flattened into quality degradation
+ok 28 - semantic failure with process exit zero is not flattened into quality degradation
+  ---
+  duration_ms: 1.2335
+  type: 'test'
+  ...
+# Subtest: skip is policy evaluation rather than last actual execution and labels remain Korean
+ok 29 - skip is policy evaluation rather than last actual execution and labels remain Korean
+  ---
+  duration_ms: 0.706208
+  type: 'test'
+  ...
+# Subtest: actual failed-integrity composition cannot claim all protections passed in the headline
+ok 30 - actual failed-integrity composition cannot claim all protections passed in the headline
+  ---
+  duration_ms: 10.120292
+  type: 'test'
+  ...
+# Subtest: empty/failed aggregation cannot render confirmed zero
+ok 31 - empty/failed aggregation cannot render confirmed zero
+  ---
+  duration_ms: 1.693583
+  type: 'test'
+  ...
+# Subtest: only successful zero aggregation renders no pending
+ok 32 - only successful zero aggregation renders no pending
+  ---
+  duration_ms: 0.322792
+  type: 'test'
+  ...
+# Subtest: later failed attempt remains visible alongside zero prior recommendation count and historical success
+ok 33 - later failed attempt remains visible alongside zero prior recommendation count and historical success
+  ---
+  duration_ms: 9.152333
+  type: 'test'
+  ...
+# Subtest: unknown count and hostile empty-state reason are rendered safely
+ok 34 - unknown count and hostile empty-state reason are rendered safely
+  ---
+  duration_ms: 0.488417
+  type: 'test'
+  ...
+# Subtest: all existing tabs and both monitor URLs retain same HTML
+ok 35 - all existing tabs and both monitor URLs retain same HTML
+  ---
+  duration_ms: 1.083125
+  type: 'test'
+  ...
+# Subtest: operating card cannot replace a later failure with quality-gated success
+ok 36 - operating card cannot replace a later failure with quality-gated success
+  ---
+  duration_ms: 0.362125
+  type: 'test'
+  ...
+# Subtest: feature lifecycle displayed from API policy, independent of file absence
+ok 37 - feature lifecycle displayed from API policy, independent of file absence
+  ---
+  duration_ms: 0.320583
+  type: 'test'
+  ...
+# Subtest: browser inPage evaluates selectors with quotes as arguments, not nested literals
+ok 38 - browser inPage evaluates selectors with quotes as arguments, not nested literals
+  ---
+  duration_ms: 1.9325
+  type: 'test'
+  ...
+# Subtest: browser resetScenario navigates to a new document, awaits render and resets request fixtures
+ok 39 - browser resetScenario navigates to a new document, awaits render and resets request fixtures
+  ---
+  duration_ms: 0.702166
+  type: 'test'
+  ...
+# Subtest: four groups expose every original tab and detail, with one canonical panel
+ok 40 - four groups expose every original tab and detail, with one canonical panel
+  ---
+  duration_ms: 1.0675
+  type: 'test'
+  ...
+# Subtest: three visible scopes route to evidence and group return keeps destination
+ok 41 - three visible scopes route to evidence and group return keeps destination
+  ---
+  duration_ms: 0.439708
+  type: 'test'
+  ...
+# Subtest: worker cadence is not evidence for scheduled execution; absent counts remain unknown
+ok 42 - worker cadence is not evidence for scheduled execution; absent counts remain unknown
+  ---
+  duration_ms: 0.4115
+  type: 'test'
+  ...
+# Subtest: empty performance folds missing KPIs; rich data opens them; operator choice retained on repeat
+ok 43 - empty performance folds missing KPIs; rich data opens them; operator choice retained on repeat
+  ---
+  duration_ms: 0.599584
+  type: 'test'
+  ...
+# Subtest: failed endpoints settle, preserve valid cached input and expose retry; ordinary navigation reuses data
+ok 44 - failed endpoints settle, preserve valid cached input and expose retry; ordinary navigation reuses data
+  ---
+  duration_ms: 0.590959
+  type: 'test'
+  ...
+# Subtest: both failed API and failed static snapshot reject, not silently become empty success
+ok 45 - both failed API and failed static snapshot reject, not silently become empty success
+  ---
+  duration_ms: 0.326541
+  type: 'test'
+  ...
+# Subtest: table headers and localized scroll have meaningful accessible names
+ok 46 - table headers and localized scroll have meaningful accessible names
+  ---
+  duration_ms: 0.312708
+  type: 'test'
+  ...
+# Subtest: performance price preserves decimal precision, declared unit and unknown vs zero
+ok 47 - performance price preserves decimal precision, declared unit and unknown vs zero
+  ---
+  duration_ms: 8.4415
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 46
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 139.297667
+

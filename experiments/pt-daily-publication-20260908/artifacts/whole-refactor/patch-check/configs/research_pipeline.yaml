@@ -1,0 +1,560 @@
+{
+  "schema": "paper_trader.research_pipeline.v1",
+  "defaults": {
+    "timeout_seconds": 180,
+    "failure_mode": "degrade"
+  },
+  "market_scope": {
+    "enabled_markets": [
+      "KR"
+    ],
+    "disabled_markets": [
+      "US"
+    ],
+    "status_visibility_only_markets": [
+      "US"
+    ],
+    "policy": "temporary_kr_only_research_resource_scope",
+    "reason": "Pause US recurring research/validation/shadow resource use while preserving status-only visibility; broker/order endpoints remain untouched."
+  },
+  "agents": {
+    "pipeline_smoke_check": {
+      "timeout_seconds": 60,
+      "failure_mode": "block"
+    },
+    "universe_discovery": {
+      "timeout_seconds": 180,
+      "failure_mode": "degrade"
+    },
+    "market_mover_seed": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "external_mover_validation": {
+      "timeout_seconds": 1200,
+      "failure_mode": "degrade"
+    },
+    "daily_price_refresh": {
+      "timeout_seconds": 240,
+      "failure_mode": "degrade"
+    },
+    "opendart_disclosures": {
+      "timeout_seconds": 180,
+      "failure_mode": "degrade"
+    },
+    "sec_edgar_disclosures": {
+      "timeout_seconds": 180,
+      "failure_mode": "degrade"
+    },
+    "universe_curator": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "opendart_financials": {
+      "timeout_seconds": 240,
+      "failure_mode": "degrade"
+    },
+    "data_quality": {
+      "timeout_seconds": 120,
+      "failure_mode": "block"
+    },
+    "strategy_generator": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "capacity_planner": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "simulation_validation_worker": {
+      "timeout_seconds": 240,
+      "failure_mode": "degrade"
+    },
+    "strategy_novelty_pruner": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "strategy_lifecycle": {
+      "timeout_seconds": 120,
+      "failure_mode": "block"
+    },
+    "active_strategy_balancer": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "strategy_success_optimizer": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "recommendation_agent": {
+      "timeout_seconds": 300,
+      "failure_mode": "block"
+    },
+    "recommendation_critic": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "portfolio_risk_manager": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "market_regime_gate": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "investment_committee": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "current_recommendation_validation": {
+      "timeout_seconds": 300,
+      "failure_mode": "degrade"
+    },
+    "committee_performance_ledger": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade",
+      "execution": "daily_after_20_kst",
+      "execution_reason": "Committee performance weights mature from completed outcomes; run once after 20:00 KST while pending rows dominate."
+    },
+    "agent_ablation_evaluator": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade",
+      "execution": "daily_after_20_kst",
+      "execution_reason": "Ablation evidence matures only after committee outcomes; missing paired evidence remains watch-only."
+    },
+    "recommendation_outcome_tracker": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "recommendation_funnel": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "recommendation_calibration": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "recommendation_score_calibrator": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "selective_admission_gate": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "recommendation_horizon_router": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "multiple_testing_guard": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "profit_improvement_monitor": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "extreme_direction_score": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "recommendation_audit": {
+      "timeout_seconds": 600,
+      "failure_mode": "degrade"
+    },
+    "outcome_attribution": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "org_evaluator": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "org_improvement_guardian": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "improvement_executor": {
+      "timeout_seconds": 30,
+      "failure_mode": "degrade"
+    },
+    "discovery_validation": {
+      "timeout_seconds": 180,
+      "failure_mode": "degrade"
+    },
+    "strategy_tail_risk_filter": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "market_context": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "market_shock_mover_scout": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "supply_close_strength_scout": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "theme_spillover_backtest": {
+      "timeout_seconds": 240,
+      "failure_mode": "degrade"
+    },
+    "market_issue_scout": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "market_news_issue_scout": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "market_issue_narrative": {
+      "timeout_seconds": 180,
+      "failure_mode": "degrade"
+    },
+    "prediction_market_signal": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "event_thesis": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "disclosure_impact_recommendations": {
+      "timeout_seconds": 180,
+      "failure_mode": "degrade"
+    },
+    "recommendation_agent_after_disclosure": {
+      "timeout_seconds": 300,
+      "failure_mode": "block"
+    },
+    "oversold_recovery": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade",
+      "execution": "default_off",
+      "execution_reason": "Retired from default batch after repeated empty oversold recovery output; keep manual artifact path for diagnostics."
+    },
+    "shadow_recommendations": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade",
+      "execution": "default_off",
+      "execution_reason": "Retired from default batch while KR fund-first recommendations are primary and shadow output remains empty."
+    },
+    "internal_signal_board": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "alpha_fast_lane": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade",
+      "execution": "default_off",
+      "execution_reason": "Retired from default batch because current output is exploration-only and overfit-flagged, with zero fast-lane candidates."
+    },
+    "paper_trader_integrity": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "exit_policy_optimizer": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "research_org_orchestrator": {
+      "timeout_seconds": 300,
+      "failure_mode": "degrade"
+    },
+    "org_architecture_review": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "disclosure_impact": {
+      "timeout_seconds": 180,
+      "failure_mode": "degrade"
+    },
+    "research_hypothesis": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "experiment_planner": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "experiment_spec_compiler": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "evidence_judge": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "experiment_runner": {
+      "timeout_seconds": 360,
+      "failure_mode": "degrade"
+    },
+    "research_experiment_ledger": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "short_horizon_profit_profile": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "volatility_harvest_retest": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "investor_flow_seed": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "supply_weight_evaluator": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "investor_flow_outcome_evaluator": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade",
+      "execution": "daily_after_20_kst",
+      "execution_reason": "Evaluate investor-flow outcomes once after the market/aftermarket day, not every research batch."
+    },
+    "target_return_adjustment_evaluator": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "strategy_context_router": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "strategy_context_outcome_ledger": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "paper_fund_simulator": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "paper_fund_historical_replay": {
+      "timeout_seconds": 180,
+      "failure_mode": "degrade"
+    },
+    "paper_fund_price_replay": {
+      "timeout_seconds": 900,
+      "failure_mode": "degrade"
+    },
+    "fund_registry": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "fund_performance_evaluator": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "fund_risk_guardian": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "fund_consensus": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "fund_recommendation_consensus": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "fund_specialist_consensus": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "committee_fund_universe": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "common_universe": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "fund_universe_provenance": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "krx_pit_universe_ingestion": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade",
+      "execution": "bounded_incremental",
+      "execution_reason": "Official KRX API only; missing credentials are a configuration blocker and never unlock Fund admission."
+    },
+    "recommendation_market_context": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "audit_tail_quarantine_scout": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade",
+      "execution": "daily_after_20_kst",
+      "execution_reason": "Tail quarantine scouting is diagnostic; run once per day after 20:00 KST."
+    },
+    "experiment_escalation": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "kr_entry_signal_scout": {
+      "timeout_seconds": 240,
+      "failure_mode": "degrade",
+      "execution": "default_off",
+      "execution_reason": "Retired from default batch after reject_for_now output with zero promising/watch candidates; kr_multi_evidence_signal_scout remains active."
+    },
+    "kr_multi_evidence_signal_scout": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "market_route_audit": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade",
+      "execution": "daily_after_20_kst",
+      "execution_reason": "Market route audit is route-level diagnostics; run once per day after 20:00 KST."
+    },
+    "positive_cohort_scout": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade",
+      "execution": "default_off",
+      "execution_reason": "Retired from default batch after repeated no positive/improved cohorts."
+    },
+    "smbs_fx_import": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "kis_quote_reference": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "kis_flow_context": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "kis_sellside_opinion": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "kis_risk_context": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "us_route_eligibility": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade",
+      "execution": "default_off",
+      "execution_reason": "US route is status-only/disabled in current market scope; keep off until US research resumes."
+    },
+    "suborg_summary": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "next_trade_issue_context": {
+      "timeout_seconds": 90,
+      "failure_mode": "degrade"
+    },
+    "strategy_director": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "fund_director": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "recommendation_desk_lead": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "executive_director": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "data_steward": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "market_context_director": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "governance_director": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "fund_admission_replay": {
+      "timeout_seconds": 300,
+      "failure_mode": "degrade"
+    },
+    "fund_health_regime": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "kr_recommendation_audit_repair": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "paper_fund_price_replay_admission_backfill": {
+      "timeout_seconds": 900,
+      "failure_mode": "degrade"
+    },
+    "fund_eligible_strategy_pool": {
+      "timeout_seconds": 60,
+      "failure_mode": "degrade"
+    },
+    "kis_recommendation_enrichment": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    },
+    "kis_recommendation_enrichment_post_committee": {
+      "timeout_seconds": 120,
+      "failure_mode": "degrade"
+    }
+  },
+  "cadence_policy": {
+    "light_15m": [
+      "pipeline_smoke_check",
+      "data_quality",
+      "capacity_planner",
+      "recommendation_funnel",
+      "experiment_spec_compiler",
+      "suborg_summary"
+    ],
+    "medium_hourly": [
+      "recommendation_agent",
+      "recommendation_critic",
+      "portfolio_risk_manager",
+      "market_regime_gate",
+      "investment_committee",
+      "extreme_direction_score",
+      "fund_consensus",
+      "suborg_summary"
+    ],
+    "heavy_daily_or_manual": [
+      "recommendation_audit",
+      "experiment_planner",
+      "experiment_runner",
+      "evidence_judge",
+      "agent_ablation_evaluator",
+      "multiple_testing_guard",
+      "paper_fund_price_replay"
+    ],
+    "read_order": [
+      "/tmp/research_pipeline_status.json",
+      "/tmp/research_org_suborg_summary_latest.json",
+      "/tmp/research_queue_latest.json",
+      "/tmp/recommendations_status_latest.json",
+      "/tmp/audit_status_latest.json"
+    ],
+    "rule": "Use compact department summaries as default context; open full artifacts only for targeted debugging."
+  },
+  "evidence_temporal": {
+    "contracts": {
+      "article": {
+        "version": "daily-news-editorial-24h-v1",
+        "source_ref": "docs/article_publication_policy.md",
+        "max_age_seconds": 86400
+      }
+    }
+  }
+}

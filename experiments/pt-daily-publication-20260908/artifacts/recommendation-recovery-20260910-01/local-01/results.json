@@ -1,0 +1,88 @@
+[
+  {
+    "name": "before",
+    "command": [
+      "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+      "-B",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-recovery-20260910-01/probe.py",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-recovery-20260910-01/baseline/source",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-recovery-20260910-01/local-01/before"
+    ],
+    "exit_code": 0,
+    "seconds": 0.788,
+    "log": "artifacts/recommendation-recovery-20260910-01/local-01/before.log"
+  },
+  {
+    "name": "after",
+    "command": [
+      "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+      "-B",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-recovery-20260910-01/probe.py",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-recovery-20260910-01/local-01/after"
+    ],
+    "exit_code": 0,
+    "seconds": 0.767,
+    "log": "artifacts/recommendation-recovery-20260910-01/local-01/after.log"
+  },
+  {
+    "name": "python-contracts",
+    "command": [
+      "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "tests_terminal.test_price_reference",
+      "tests_terminal.test_prices",
+      "tests_terminal.test_provider_throttle",
+      "tests_terminal.test_boundaries",
+      "tests_terminal.test_autonomy.Autonomy.test_missing_delay_eod_positive_intraday_rejected_and_original_times",
+      "tests_terminal.test_autonomy.Autonomy.test_stale_out_of_range_collection_contradiction_and_hash_forgery",
+      "tests_terminal.test_product.Product.test_http_auth_assets_root_path_and_pure_get",
+      "tests_terminal.test_product.Product.test_paper_observe_rejects_unpublished_decision_even_if_claimed_eligible"
+    ],
+    "exit_code": 0,
+    "seconds": 8.073,
+    "log": "artifacts/recommendation-recovery-20260910-01/local-01/python-contracts.log"
+  },
+  {
+    "name": "build-fixture",
+    "command": [
+      "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+      "-B",
+      "-m",
+      "tests_terminal.build_price_reference_fixture",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-recovery-20260910-01/local-01/generated"
+    ],
+    "exit_code": 0,
+    "seconds": 1.967,
+    "log": "artifacts/recommendation-recovery-20260910-01/local-01/build-fixture.log"
+  },
+  {
+    "name": "aggregate-fixture",
+    "command": [
+      "/Users/ivarhem/.nvm/versions/node/v24.15.0/bin/node",
+      "tests_terminal/ui_recommendations_fixture.mjs",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-recovery-20260910-01/local-01/generated",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-recovery-20260910-01/local-01/ui"
+    ],
+    "exit_code": 0,
+    "seconds": 0.882,
+    "log": "artifacts/recommendation-recovery-20260910-01/local-01/aggregate-fixture.log"
+  },
+  {
+    "name": "node-renderer-app",
+    "command": [
+      "/Users/ivarhem/.nvm/versions/node/v24.15.0/bin/node",
+      "--test",
+      "tests_terminal/test_ui.mjs",
+      "tests_terminal/test_recommendations_ui.mjs",
+      "tests_terminal/test_recommendations_app.mjs",
+      "tests_terminal/test_price_reference_ui.mjs"
+    ],
+    "exit_code": 1,
+    "seconds": 0.815,
+    "log": "artifacts/recommendation-recovery-20260910-01/local-01/node-renderer-app.log"
+  }
+]

@@ -1,0 +1,1325 @@
+[
+  {
+    "state": "checked_no_change",
+    "processing_state": "checked_no_change",
+    "current_usable": true,
+    "schema": "investment_evidence.v2_review01",
+    "attempted_at": "2026-09-08T12:00:00+00:00",
+    "snapshot_id": "481fd5ec14697d8e0e056f73b1e3c011a6e1714aa327086e2bbb897d7e38fea6",
+    "coverage": {
+      "recommendations": {
+        "inputs": {
+          "recommendations": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "technical",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T01:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 39600,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 1
+      },
+      "issues": {
+        "inputs": {
+          "issues": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "member_price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          },
+          "news": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "price_confirmation",
+                "entity": "issue_01ac2b494d6b864bba99afef",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      },
+      "gainers": {
+        "inputs": {
+          "gainers": {
+            "availability": "available",
+            "count": 2,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "ABC",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      }
+    },
+    "metrics": {
+      "unique_new_sources": 0,
+      "new_analyses": 0,
+      "reused_analyses": 6,
+      "changed_analyses": 0,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "analysis_mode": "deterministic_upstream_reuse",
+      "processing_seconds": 0.00345
+    }
+  },
+  {
+    "state": "checked_no_change",
+    "processing_state": "checked_no_change",
+    "current_usable": true,
+    "schema": "investment_evidence.v2_review01",
+    "attempted_at": "2026-09-08T12:00:00+00:00",
+    "snapshot_id": "481fd5ec14697d8e0e056f73b1e3c011a6e1714aa327086e2bbb897d7e38fea6",
+    "coverage": {
+      "recommendations": {
+        "inputs": {
+          "recommendations": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "technical",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T01:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 39600,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 1
+      },
+      "issues": {
+        "inputs": {
+          "issues": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "member_price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          },
+          "news": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "price_confirmation",
+                "entity": "issue_01ac2b494d6b864bba99afef",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      },
+      "gainers": {
+        "inputs": {
+          "gainers": {
+            "availability": "available",
+            "count": 2,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "ABC",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      }
+    },
+    "metrics": {
+      "unique_new_sources": 0,
+      "new_analyses": 0,
+      "reused_analyses": 6,
+      "changed_analyses": 0,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "analysis_mode": "deterministic_upstream_reuse",
+      "processing_seconds": 0.001857
+    }
+  },
+  {
+    "state": "checked_no_change",
+    "processing_state": "checked_no_change",
+    "current_usable": true,
+    "schema": "investment_evidence.v2_review01",
+    "attempted_at": "2026-09-08T12:00:00+00:00",
+    "snapshot_id": "481fd5ec14697d8e0e056f73b1e3c011a6e1714aa327086e2bbb897d7e38fea6",
+    "coverage": {
+      "recommendations": {
+        "inputs": {
+          "recommendations": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "technical",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T01:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 39600,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 1
+      },
+      "issues": {
+        "inputs": {
+          "issues": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "member_price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          },
+          "news": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "price_confirmation",
+                "entity": "issue_01ac2b494d6b864bba99afef",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      },
+      "gainers": {
+        "inputs": {
+          "gainers": {
+            "availability": "available",
+            "count": 2,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "ABC",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      }
+    },
+    "metrics": {
+      "unique_new_sources": 0,
+      "new_analyses": 0,
+      "reused_analyses": 6,
+      "changed_analyses": 0,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "analysis_mode": "deterministic_upstream_reuse",
+      "processing_seconds": 0.001921
+    }
+  },
+  {
+    "state": "checked_no_change",
+    "processing_state": "checked_no_change",
+    "current_usable": true,
+    "schema": "investment_evidence.v2_review01",
+    "attempted_at": "2026-09-08T12:00:00+00:00",
+    "snapshot_id": "481fd5ec14697d8e0e056f73b1e3c011a6e1714aa327086e2bbb897d7e38fea6",
+    "coverage": {
+      "recommendations": {
+        "inputs": {
+          "recommendations": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "technical",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T01:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 39600,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 1
+      },
+      "issues": {
+        "inputs": {
+          "issues": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "member_price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          },
+          "news": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "price_confirmation",
+                "entity": "issue_01ac2b494d6b864bba99afef",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      },
+      "gainers": {
+        "inputs": {
+          "gainers": {
+            "availability": "available",
+            "count": 2,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "ABC",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      }
+    },
+    "metrics": {
+      "unique_new_sources": 0,
+      "new_analyses": 0,
+      "reused_analyses": 6,
+      "changed_analyses": 0,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "analysis_mode": "deterministic_upstream_reuse",
+      "processing_seconds": 0.002734
+    }
+  },
+  {
+    "state": "checked_no_change",
+    "processing_state": "checked_no_change",
+    "current_usable": true,
+    "schema": "investment_evidence.v2_review01",
+    "attempted_at": "2026-09-08T12:00:00+00:00",
+    "snapshot_id": "481fd5ec14697d8e0e056f73b1e3c011a6e1714aa327086e2bbb897d7e38fea6",
+    "coverage": {
+      "recommendations": {
+        "inputs": {
+          "recommendations": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "technical",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T01:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 39600,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 1
+      },
+      "issues": {
+        "inputs": {
+          "issues": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "member_price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          },
+          "news": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "price_confirmation",
+                "entity": "issue_01ac2b494d6b864bba99afef",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      },
+      "gainers": {
+        "inputs": {
+          "gainers": {
+            "availability": "available",
+            "count": 2,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "ABC",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      }
+    },
+    "metrics": {
+      "unique_new_sources": 0,
+      "new_analyses": 0,
+      "reused_analyses": 6,
+      "changed_analyses": 0,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "analysis_mode": "deterministic_upstream_reuse",
+      "processing_seconds": 0.001794
+    }
+  },
+  {
+    "state": "checked_no_change",
+    "processing_state": "checked_no_change",
+    "current_usable": true,
+    "schema": "investment_evidence.v2_review01",
+    "attempted_at": "2026-09-08T12:00:00+00:00",
+    "snapshot_id": "481fd5ec14697d8e0e056f73b1e3c011a6e1714aa327086e2bbb897d7e38fea6",
+    "coverage": {
+      "recommendations": {
+        "inputs": {
+          "recommendations": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "technical",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T01:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 39600,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 1
+      },
+      "issues": {
+        "inputs": {
+          "issues": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "member_price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          },
+          "news": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "price_confirmation",
+                "entity": "issue_01ac2b494d6b864bba99afef",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      },
+      "gainers": {
+        "inputs": {
+          "gainers": {
+            "availability": "available",
+            "count": 2,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "ABC",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      }
+    },
+    "metrics": {
+      "unique_new_sources": 0,
+      "new_analyses": 0,
+      "reused_analyses": 6,
+      "changed_analyses": 0,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "analysis_mode": "deterministic_upstream_reuse",
+      "processing_seconds": 0.001571
+    }
+  },
+  {
+    "state": "checked_no_change",
+    "processing_state": "checked_no_change",
+    "current_usable": true,
+    "schema": "investment_evidence.v2_review01",
+    "attempted_at": "2026-09-08T12:00:00+00:00",
+    "snapshot_id": "481fd5ec14697d8e0e056f73b1e3c011a6e1714aa327086e2bbb897d7e38fea6",
+    "coverage": {
+      "recommendations": {
+        "inputs": {
+          "recommendations": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "technical",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T01:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 39600,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 1
+      },
+      "issues": {
+        "inputs": {
+          "issues": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "member_price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          },
+          "news": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "price_confirmation",
+                "entity": "issue_01ac2b494d6b864bba99afef",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      },
+      "gainers": {
+        "inputs": {
+          "gainers": {
+            "availability": "available",
+            "count": 2,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "ABC",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      }
+    },
+    "metrics": {
+      "unique_new_sources": 0,
+      "new_analyses": 0,
+      "reused_analyses": 6,
+      "changed_analyses": 0,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "analysis_mode": "deterministic_upstream_reuse",
+      "processing_seconds": 0.002331
+    }
+  },
+  {
+    "state": "checked_no_change",
+    "processing_state": "checked_no_change",
+    "current_usable": true,
+    "schema": "investment_evidence.v2_review01",
+    "attempted_at": "2026-09-08T12:00:00+00:00",
+    "snapshot_id": "481fd5ec14697d8e0e056f73b1e3c011a6e1714aa327086e2bbb897d7e38fea6",
+    "coverage": {
+      "recommendations": {
+        "inputs": {
+          "recommendations": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "technical",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T01:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 39600,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 1
+      },
+      "issues": {
+        "inputs": {
+          "issues": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "member_price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          },
+          "news": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "price_confirmation",
+                "entity": "issue_01ac2b494d6b864bba99afef",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      },
+      "gainers": {
+        "inputs": {
+          "gainers": {
+            "availability": "available",
+            "count": 2,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "ABC",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      }
+    },
+    "metrics": {
+      "unique_new_sources": 0,
+      "new_analyses": 0,
+      "reused_analyses": 6,
+      "changed_analyses": 0,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "analysis_mode": "deterministic_upstream_reuse",
+      "processing_seconds": 0.002223
+    }
+  },
+  {
+    "state": "checked_no_change",
+    "processing_state": "checked_no_change",
+    "current_usable": true,
+    "schema": "investment_evidence.v2_review01",
+    "attempted_at": "2026-09-08T12:00:00+00:00",
+    "snapshot_id": "481fd5ec14697d8e0e056f73b1e3c011a6e1714aa327086e2bbb897d7e38fea6",
+    "coverage": {
+      "recommendations": {
+        "inputs": {
+          "recommendations": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "technical",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T01:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 39600,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 1
+      },
+      "issues": {
+        "inputs": {
+          "issues": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "member_price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          },
+          "news": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 7200
+              },
+              {
+                "kind": "price_confirmation",
+                "entity": "issue_01ac2b494d6b864bba99afef",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      },
+      "gainers": {
+        "inputs": {
+          "gainers": {
+            "availability": "available",
+            "count": 2,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "ABC",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              },
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "state": "fresh",
+                "age_seconds": 0
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      }
+    },
+    "metrics": {
+      "unique_new_sources": 0,
+      "new_analyses": 0,
+      "reused_analyses": 6,
+      "changed_analyses": 0,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "analysis_mode": "deterministic_upstream_reuse",
+      "processing_seconds": 0.00178
+    }
+  }
+]

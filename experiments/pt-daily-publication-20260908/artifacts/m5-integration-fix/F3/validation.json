@@ -1,0 +1,7 @@
+{
+  "event_tests": 5,
+  "passed": 5,
+  "final_python_affected_passed": 49,
+  "fresh_node_passed": 21,
+  "actual_browser": "operator pending"
+}

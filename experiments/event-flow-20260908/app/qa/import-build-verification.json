@@ -1,0 +1,15 @@
+{
+  "verified_at": "2026-09-08T05:23:25.523Z",
+  "status": "passed",
+  "invalid_evidence_status": "failed",
+  "invalid_receipt": "app/data/receipts/8d5aa528-b12c-41b3-a3b1-3f41c92e8ce2.json",
+  "replay_receipt": "app/data/receipts/aa874a13-c6c3-404b-9b51-861b40fad177.json",
+  "accepted_bytes_unchanged_after_rejection_and_replay": true,
+  "replay_packet": "app/qa/accepted-replay.json",
+  "accepted_digest": "7055193504560118fe03e2c6921e0a1f4edc34095fce5e055531b3834d22ecb2",
+  "reproducible_build": true,
+  "build_bytes": 83660,
+  "build_sha256": "8147b7f4b053b7e1e289eae4cc5cefd7f1c4642c69030596bca3ad893ff3fc77",
+  "elapsed_ms": 189.646,
+  "operator_review_time_ms": null
+}

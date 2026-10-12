@@ -1,0 +1,233 @@
+{
+  "schema": "paper_trader.operator_research_levels_acceptance.v1",
+  "state": "deployed_and_numeric_levels_verified",
+  "passed": true,
+  "at": "2026-09-16T03:35:34.910758+00:00",
+  "release": "/service/services/paper_trader_releases/terminal-20260916-research-levels-01",
+  "source_file_count": 154,
+  "source_manifest_sha256": "fa1a2009712085cfa9cea1304540c453645504545430c623e5b6e383dd6c7d72",
+  "policy": {
+    "policy_version": "operator-terminal-universe-20260916-adjusted-research-v1",
+    "policy_hash": "fb2ac137613d3e7db7ed9abb91ae5ea82d6f1238af7ef29efdf1322b83572c8c"
+  },
+  "execution_id": "f0af5a3d69fe4005b63fa68a19524917",
+  "current_publication": {
+    "scopes": {
+      "recommendations": {
+        "candidate_id": "0315ad7acccb40aa435fbf3340163caa27c5143ed6ee2d9bbbc7225389bfbfff",
+        "run_id": "f0af5a3d69fe4005b63fa68a19524917",
+        "state": "partial",
+        "current_run_matches": true,
+        "policy_matches": true,
+        "generation_fresh": true,
+        "published_at": "2026-09-16T03:33:52.821919+00:00",
+        "latest_attempt_matches_current": true,
+        "records_total": 57,
+        "valid_current": 57
+      },
+      "issues": {
+        "candidate_id": "9d714423ca8445ad609574c826d8c2c3cab638c9613f5eb5f90763a93254fe92",
+        "run_id": "f0af5a3d69fe4005b63fa68a19524917",
+        "state": "published",
+        "current_run_matches": true,
+        "policy_matches": true,
+        "generation_fresh": true,
+        "published_at": "2026-09-16T03:33:53.646312+00:00",
+        "latest_attempt_matches_current": true,
+        "records_total": 298,
+        "valid_current": 298
+      },
+      "gainers": {
+        "candidate_id": "ca3a0b916a1154832427dd650f5efb8a7065ccb22018ca5188cbede1a0d24a1b",
+        "run_id": "f0af5a3d69fe4005b63fa68a19524917",
+        "state": "partial",
+        "current_run_matches": true,
+        "policy_matches": true,
+        "generation_fresh": true,
+        "published_at": "2026-09-16T03:33:53.812112+00:00",
+        "latest_attempt_matches_current": true,
+        "records_total": 8,
+        "valid_current": 8
+      }
+    },
+    "by_market": {
+      "KR": {
+        "records_total": 17,
+        "valid_current": 17,
+        "calculated": 17,
+        "numeric_relation_valid": 17,
+        "metadata_verified": 17,
+        "valid_numeric_research_plans": 17,
+        "unavailable_reasons": {},
+        "validation_errors": {}
+      },
+      "US": {
+        "records_total": 40,
+        "valid_current": 40,
+        "calculated": 40,
+        "numeric_relation_valid": 40,
+        "metadata_verified": 40,
+        "valid_numeric_research_plans": 40,
+        "unavailable_reasons": {},
+        "validation_errors": {}
+      }
+    }
+  },
+  "schema_metadata": {
+    "analysis": {
+      "table_count": 32,
+      "schema_sha256": "f599da1ba637ada6958360e3b178e75d637e213936cc638fb9493d1b66fbccb4"
+    },
+    "read": {
+      "table_count": 10,
+      "schema_sha256": "1c0b11a25ca04a4453b125491fee4355f9342ff601d6e13c75153bfdef913543"
+    }
+  },
+  "cycle_observation": {
+    "observed_at": "2026-09-16T03:35:34.738434+00:00",
+    "cycle": {
+      "MainPID": "0",
+      "ExecMainStatus": "0",
+      "MemoryCurrent": "[not set]",
+      "MemoryPeak": "1009434624",
+      "CPUUsageNSec": "894725455000",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    },
+    "collection": [
+      {
+        "market": "KR",
+        "state": "success",
+        "network_requested": true,
+        "count": 200
+      },
+      {
+        "market": "US",
+        "state": "failed",
+        "network_requested": true,
+        "count": 1
+      },
+      {
+        "market": "US",
+        "state": "success",
+        "network_requested": true,
+        "count": 199
+      }
+    ],
+    "publications": [
+      {
+        "scope": "recommendations",
+        "run_id": "f0af5a3d69fe4005b63fa68a19524917",
+        "outcome": "partial",
+        "record_count": 57
+      },
+      {
+        "scope": "issues",
+        "run_id": "f0af5a3d69fe4005b63fa68a19524917",
+        "outcome": "published",
+        "record_count": 298
+      },
+      {
+        "scope": "gainers",
+        "run_id": "f0af5a3d69fe4005b63fa68a19524917",
+        "outcome": "partial",
+        "record_count": 8
+      }
+    ],
+    "database_bytes": {
+      "analysis": 675958784,
+      "read": 63434752
+    },
+    "attempt": {
+      "execution_id": "f0af5a3d69fe4005b63fa68a19524917",
+      "pipeline_run_id": "f0af5a3d69fe4005b63fa68a19524917",
+      "state": "partial",
+      "started_at": "2026-09-16T03:19:50.512301+00:00",
+      "completed_at": "2026-09-16T03:33:55.466218+00:00",
+      "execution_started": true,
+      "cleanup_verified": true,
+      "lock_released": true,
+      "semantic_status": "partial"
+    },
+    "reasons": [
+      {
+        "reason": "kis_bar_shape_invalid",
+        "count": 1
+      }
+    ]
+  },
+  "http": [
+    {
+      "url": "http://127.0.0.1:8001/health",
+      "status": 200,
+      "sha256": "40e750e83c6b654bdaa83dfb8a1912e4ffc6ab3e7573800e3874fff88f53fc6b"
+    },
+    {
+      "url": "http://127.0.0.1:8001/assets/views.js",
+      "status": 200,
+      "sha256": "623da7a95390ffca8fd1462efa73cfcf768592cb7a12fdf135107439858c337a"
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/health",
+      "status": 200,
+      "sha256": "40e750e83c6b654bdaa83dfb8a1912e4ffc6ab3e7573800e3874fff88f53fc6b"
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/assets/views.js",
+      "status": 200,
+      "sha256": "623da7a95390ffca8fd1462efa73cfcf768592cb7a12fdf135107439858c337a"
+    },
+    {
+      "url": "http://127.0.0.1:8001/assets/components.js",
+      "status": 200,
+      "sha256": "891e649824dccd013ddd4a34e7b3a6a360b2b69258541e502c5a5c9f9afc35e8"
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/assets/components.js",
+      "status": 200,
+      "sha256": "891e649824dccd013ddd4a34e7b3a6a360b2b69258541e502c5a5c9f9afc35e8"
+    }
+  ],
+  "preserved_operations": {
+    "cron_sha256": "9e0cc10deea6075ecf0d303002017d9aca21ad2c31b657873c467dd790beb1c6",
+    "watcher_pids": [
+      "1709"
+    ],
+    "legacy": {
+      "MainPID": "1590",
+      "ActiveState": "active"
+    },
+    "timer_file": "ec8d810debc1f45741514ad03d238b1f472dada4dbe70c7e4c8733e8c426acc9",
+    "timer": {
+      "NextElapseUSecRealtime": "Wed 2026-09-16 17:10:00 KST",
+      "LastTriggerUSec": "Tue 2026-09-15 17:10:01 KST",
+      "ActiveState": "active",
+      "UnitFileState": "enabled"
+    },
+    "old_policy": "0adbff0a66eebccb9830426e0a8b8da96ed8e6b822971f6156f22762d5d2f663",
+    "jobs": "e53dd1594a368466c8c1ea0732a9a0391f79dc9d37dd87044a04f0ebfd08725c",
+    "old_input": "1be9c7069f0425803ca8ca687cd6e51e2c51861d4a6998a56a2aece22eefac7e",
+    "universe_input": "028100965fd5b7003697aef3fdd3e69a77ba5cd36ae64f3a4a15d55fd124d442",
+    "universe_policy": "a32dfc3b334f5cc14abe03d8f30fe50fe688cb03259f4597c77e7940e0b945e0",
+    "universe_jobs": "e53dd1594a368466c8c1ea0732a9a0391f79dc9d37dd87044a04f0ebfd08725c"
+  },
+  "browser": {
+    "executed": false,
+    "acceptance_passed": false,
+    "status": "deferred_by_user"
+  },
+  "operator_checks": {
+    "production_database_writes": false,
+    "market_requests": 0,
+    "cycle_launches": 0,
+    "service_restarts": 0,
+    "individual_prices_or_articles_output": false
+  },
+  "limitations": [
+    "Numeric research scenarios only; corporate-action coverage remains unknown.",
+    "No profitability, fair value, tradable-price equivalence or live order evidence.",
+    "Rotating bounded collection; not all supported listings freshly analyzed daily."
+  ],
+  "acceptance_script_sha256": "7dd121411d925ffb034b8c33ebb2a1bd1ba835bacec4896c2773eaa13ac453dc",
+  "deployment_helper_sha256": "95889620052f4e86dab56d84abd3a8f18fda3eaa04c4b56e654c2805d2fe4dfb"
+}

@@ -1,0 +1,678 @@
+{
+  "synthetic_only": true,
+  "as_of": "2026-09-08T12:00:00+00:00",
+  "counts": {
+    "recommendations": 2,
+    "issues": 2,
+    "gainers": 2
+  },
+  "files": {
+    "view.json": "08a16ba2b04c691a137228d205a48d43149bf06251adbea4c925ed13d8e09ba3",
+    "recommendations.json": "f5bf3fdf32289771c22d8441e1512e9de90bb0397455393abc5bfd9289eba1d4",
+    "outcomes.json": "c033a32a6c5fd17273daf9601eab651084a20afe057365b5eef06e02bcca78fd",
+    "inputs.json": "e999a56b2cdce0dbb51bae086b2b779a802b512434e54a078a7f878fd2742a83",
+    "worker.json": "2c8ee3bc203b00997532802de68492ce786a86a0381a5c77070d52226a73b76e"
+  },
+  "model_calls": 0,
+  "external_calls": 0,
+  "producer_receipt": {
+    "state": "updated",
+    "processing_state": "updated",
+    "current_usable": true,
+    "schema": "investment_evidence.v3_daily_publication",
+    "attempted_at": "2026-09-08T12:00:00+00:00",
+    "snapshot_id": "dc4a495901569d443674850d6ce3eb61e3e684af903fb0073526aae05b00bcfc",
+    "coverage": {
+      "recommendations": {
+        "inputs": {
+          "recommendations": {
+            "availability": "available",
+            "count": 2,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "SYNTH-LONG.CLASS-A",
+                "as_of": "2026-09-08T11:00:00+00:00",
+                "source_time": {
+                  "source_kind": "intraday_price",
+                  "market": "US",
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T11:00:00+00:00",
+                  "precision": "second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": null,
+                  "modified_at": null,
+                  "fetched_at": null,
+                  "first_collected_at": null,
+                  "source_id": null,
+                  "source_ref": null,
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T11:00:00+00:00",
+                  "precision": "second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 3600.0,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              },
+              {
+                "kind": "technical",
+                "entity": "SYNTH-LONG.CLASS-A",
+                "as_of": "2026-09-08T11:00:00+00:00",
+                "source_time": {
+                  "source_kind": "intraday_price",
+                  "market": "US",
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T11:00:00+00:00",
+                  "precision": "second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": null,
+                  "modified_at": null,
+                  "fetched_at": null,
+                  "first_collected_at": null,
+                  "source_id": null,
+                  "source_ref": null,
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T11:00:00+00:00",
+                  "precision": "second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 3600.0,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              },
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "source_time": {
+                  "source_kind": "intraday_price",
+                  "market": "KR",
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": null,
+                  "modified_at": null,
+                  "fetched_at": null,
+                  "first_collected_at": null,
+                  "source_id": null,
+                  "source_ref": null,
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 0.0,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              },
+              {
+                "kind": "technical",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "source_time": {
+                  "source_kind": "intraday_price",
+                  "market": "KR",
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": null,
+                  "modified_at": null,
+                  "fetched_at": null,
+                  "first_collected_at": null,
+                  "source_id": null,
+                  "source_ref": null,
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 0.0,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              }
+            ],
+            "as_of": "2026-09-08T01:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 39600,
+            "limitation_reasons": [],
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "limitation_reasons": [],
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      },
+      "issues": {
+        "inputs": {
+          "issues": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_6e17070e0681f9b96d189f9f",
+                "as_of": "2026-09-08T09:31:02.123456+00:00",
+                "source_time": {
+                  "source_kind": "article",
+                  "market": null,
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T09:31:02.123456+00:00",
+                  "precision": "fractional_second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": "2026-09-08T09:31:02.123456+00:00",
+                  "modified_at": null,
+                  "fetched_at": null,
+                  "first_collected_at": null,
+                  "source_id": "synthetic-news-2",
+                  "source_ref": "https://example.invalid/synthetic/long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-",
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T09:31:02.123456+00:00",
+                  "precision": "fractional_second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 8937.876544,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              },
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "source_time": {
+                  "source_kind": "article",
+                  "market": null,
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T10:00:00+00:00",
+                  "precision": "second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": "2026-09-08T10:00:00+00:00",
+                  "modified_at": null,
+                  "fetched_at": null,
+                  "first_collected_at": null,
+                  "source_id": "synthetic-news-1",
+                  "source_ref": "https://example.invalid/synthetic/supply",
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T10:00:00+00:00",
+                  "precision": "second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 7200.0,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              },
+              {
+                "kind": "member_price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "source_time": {
+                  "source_kind": "intraday_price",
+                  "market": "KR",
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": null,
+                  "modified_at": null,
+                  "fetched_at": null,
+                  "first_collected_at": null,
+                  "source_id": null,
+                  "source_ref": null,
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 0.0,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "limitation_reasons": [],
+            "current_usable": true
+          },
+          "news": {
+            "availability": "available",
+            "count": 1,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "source",
+                "entity": "src_6e17070e0681f9b96d189f9f",
+                "as_of": "2026-09-08T09:31:02.123456+00:00",
+                "source_time": {
+                  "source_kind": "article",
+                  "market": null,
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T09:31:02.123456+00:00",
+                  "precision": "fractional_second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": "2026-09-08T09:31:02.123456+00:00",
+                  "modified_at": null,
+                  "fetched_at": null,
+                  "first_collected_at": null,
+                  "source_id": "synthetic-news-2",
+                  "source_ref": "https://example.invalid/synthetic/long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-long-source-reference-",
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T09:31:02.123456+00:00",
+                  "precision": "fractional_second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 8937.876544,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              },
+              {
+                "kind": "source",
+                "entity": "src_3a38eb5e56ca262e7a41c89b",
+                "as_of": "2026-09-08T10:00:00+00:00",
+                "source_time": {
+                  "source_kind": "article",
+                  "market": null,
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T10:00:00+00:00",
+                  "precision": "second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": "2026-09-08T10:00:00+00:00",
+                  "modified_at": null,
+                  "fetched_at": null,
+                  "first_collected_at": null,
+                  "source_id": "synthetic-news-1",
+                  "source_ref": "https://example.invalid/synthetic/supply",
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T10:00:00+00:00",
+                  "precision": "second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 7200.0,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              },
+              {
+                "kind": "price_confirmation",
+                "entity": "issue_01ac2b494d6b864bba99afef",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "source_time": {
+                  "source_kind": "intraday_price",
+                  "market": "KR",
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": null,
+                  "modified_at": null,
+                  "fetched_at": null,
+                  "first_collected_at": null,
+                  "source_id": null,
+                  "source_ref": null,
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 0.0,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "limitation_reasons": [],
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "limitation_reasons": [],
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      },
+      "gainers": {
+        "inputs": {
+          "gainers": {
+            "availability": "available",
+            "count": 2,
+            "upstream_status": "ok",
+            "observations": [
+              {
+                "kind": "price",
+                "entity": "SYNTH-LONG.CLASS-A",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "source_time": {
+                  "source_kind": "intraday_price",
+                  "market": "US",
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": null,
+                  "modified_at": null,
+                  "fetched_at": "2026-09-08T12:00:00+00:00",
+                  "first_collected_at": null,
+                  "source_id": null,
+                  "source_ref": null,
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 0.0,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              },
+              {
+                "kind": "price",
+                "entity": "005930.KS",
+                "as_of": "2026-09-08T12:00:00+00:00",
+                "source_time": {
+                  "source_kind": "intraday_price",
+                  "market": "KR",
+                  "exchange": null,
+                  "exchange_timezone": null,
+                  "provider_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "trading_date": null,
+                  "session": null,
+                  "session_final": null,
+                  "published_at": null,
+                  "modified_at": null,
+                  "fetched_at": "2026-09-08T12:00:00+00:00",
+                  "first_collected_at": null,
+                  "source_id": null,
+                  "source_ref": null,
+                  "content_hash": null,
+                  "supersedes": null,
+                  "validity_contract": {
+                    "version": "synthetic-v1",
+                    "source_ref": "https://example.invalid/fixture-contract",
+                    "max_age_seconds": 43200
+                  }
+                },
+                "state": "fresh",
+                "current_validity": {
+                  "schema": "source_time.v1",
+                  "as_of": "2026-09-08T12:00:00+00:00",
+                  "source_value": "2026-09-08T12:00:00+00:00",
+                  "precision": "second",
+                  "intended_use": "daily_analysis",
+                  "contract_version": "synthetic-v1",
+                  "calendar_version": null,
+                  "calendar_ref": null,
+                  "required_session": null,
+                  "age_seconds": 0.0,
+                  "recommendation_authority": false,
+                  "cause_status": "unproven",
+                  "state": "fresh",
+                  "reason": "within_explicit_age_contract"
+                }
+              }
+            ],
+            "as_of": "2026-09-08T12:00:00+00:00",
+            "state": "fresh",
+            "age_seconds": 0,
+            "limitation_reasons": [],
+            "current_usable": true
+          }
+        },
+        "current_usable": true,
+        "state": "available",
+        "limitation_reasons": [],
+        "source_errors": [],
+        "affected_record_ids": [],
+        "unaffected_record_count": 2
+      }
+    },
+    "metrics": {
+      "unique_new_sources": 2,
+      "new_analyses": 8,
+      "reused_analyses": 0,
+      "changed_analyses": 0,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "analysis_mode": "deterministic_upstream_reuse",
+      "processing_seconds": 0.036946
+    },
+    "validity_policy": {},
+    "validity_policy_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "publication_guard": null,
+    "run_id": null,
+    "scope_content_ids": {
+      "recommendations": "889d3688830e7c14a8a22bafaf082cd5059851b99c4ed28ce8a7b1415de7531c",
+      "issues": "af51ae4b41cbe6331ce20b3dacab95b28d78fa53e73a90297ab925d8fd26aebf",
+      "gainers": "a5982fd6b40d9b5904f805bb8af980bbc9153f0d88fad402aafca027cbd518a2"
+    },
+    "commit_completed_at": "2026-09-08T12:00:00+00:00"
+  }
+}

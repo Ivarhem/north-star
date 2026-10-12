@@ -1,0 +1,15 @@
+test_A1_future_ids_not_needed_binding_fixed_and_immutable (tests_terminal.test_paper_repeat.PaperRepeat.test_A1_future_ids_not_needed_binding_fixed_and_immutable) ... ok
+test_A2_ownership_live_direct_command_and_budget (tests_terminal.test_paper_repeat.PaperRepeat.test_A2_ownership_live_direct_command_and_budget) ... ok
+test_A2_plan_cannot_adopt_existing_evaluation_or_future_id_fields (tests_terminal.test_paper_repeat.PaperRepeat.test_A2_plan_cannot_adopt_existing_evaluation_or_future_id_fields) ... ok
+test_B1_independent_repeated_accounting_and_same_cycle_replay (tests_terminal.test_paper_repeat.PaperRepeat.test_B1_independent_repeated_accounting_and_same_cycle_replay) ... ok
+test_B2_concurrent_execution_lock_and_stale_progress_cas (tests_terminal.test_paper_repeat.PaperRepeat.test_B2_concurrent_execution_lock_and_stale_progress_cas) ... ok
+test_B2_interruptions_recover_in_new_runner_without_duplicate_effects (tests_terminal.test_paper_repeat.PaperRepeat.test_B2_interruptions_recover_in_new_runner_without_duplicate_effects) ... ok
+test_B3_failure_hold_old_replay_uses_original_event_not_latest_doc (tests_terminal.test_paper_repeat.PaperRepeat.test_B3_failure_hold_old_replay_uses_original_event_not_latest_doc) ... ok
+test_B3_finite_new_input_retry_retains_failure (tests_terminal.test_paper_repeat.PaperRepeat.test_B3_finite_new_input_retry_retains_failure) ... ok
+test_B3_future_binding_and_modified_bound_input_rejected (tests_terminal.test_paper_repeat.PaperRepeat.test_B3_future_binding_and_modified_bound_input_rejected) ... ok
+test_C1_interventions_unknown_time_cost_and_idempotent_observation (tests_terminal.test_paper_repeat.PaperRepeat.test_C1_interventions_unknown_time_cost_and_idempotent_observation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 9.578s
+
+OK

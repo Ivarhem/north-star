@@ -1,0 +1,118 @@
+{
+  "schema": "pt.source_bundle.v1",
+  "synthetic": true,
+  "run_id": "synthetic-run-1",
+  "started_at": "2026-09-09T03:55:00+00:00",
+  "completed_at": "2026-09-09T03:59:00+00:00",
+  "strategy_version": "evidence-projection-v1",
+  "scopes": {
+    "recommendations": "complete",
+    "issues": "complete",
+    "gainers": "complete"
+  },
+  "sources": [
+    {
+      "source_id": "news",
+      "kind": "article",
+      "source_ref": "https://example.invalid/news/1",
+      "raw": "합성 기업의 공급 확대 발표",
+      "title": "합성 공급 확대 발표",
+      "published_at": "2026-09-09T03:00:00+00:00",
+      "collected_at": "2026-09-09T03:10:00+00:00",
+      "precision": "timestamp",
+      "market": "KR",
+      "symbol": "합성기업A 아주 긴 한국어 종목 이름"
+    },
+    {
+      "source_id": "price",
+      "kind": "daily_bar",
+      "source_ref": "synthetic:price/1",
+      "raw": {
+        "observations": [
+          {
+            "at": "2026-09-01T00:00:00Z",
+            "close": 100
+          },
+          {
+            "at": "2026-09-02T00:00:00Z",
+            "close": 101
+          },
+          {
+            "at": "2026-09-03T00:00:00Z",
+            "close": 102
+          },
+          {
+            "at": "2026-09-04T00:00:00Z",
+            "close": 103
+          },
+          {
+            "at": "2026-09-05T00:00:00Z",
+            "close": 104
+          },
+          {
+            "at": "2026-09-06T00:00:00Z",
+            "close": 111
+          }
+        ]
+      },
+      "trading_day": "2026-09-08",
+      "precision": "date",
+      "market": "KR",
+      "exchange": "XKRX",
+      "timezone": "Asia/Seoul",
+      "symbol": "합성기업A 아주 긴 한국어 종목 이름"
+    }
+  ],
+  "records": [
+    {
+      "record_id": "issue-1",
+      "scope": "issues",
+      "stage_execution_id": "synthetic-issue-stage",
+      "title": "공급 확대 발표와 수요 검증",
+      "symbol": "합성기업A",
+      "market": "KR",
+      "source_ids": [
+        "news",
+        "price"
+      ],
+      "facts": [
+        {
+          "text": "회사가 공급 확대 계획을 발표했어.",
+          "source_ids": [
+            "news"
+          ]
+        },
+        {
+          "text": "가격 71,000원",
+          "source_ids": [
+            "price"
+          ]
+        }
+      ],
+      "counterevidence": [
+        {
+          "text": "계획 발표만으로 실제 수요 증가를 확인할 수 없어.",
+          "source_ids": [
+            "news"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "text": "실제 주문 증가가 뒤따르면 매출에 영향을 줄 수 있어.",
+          "source_ids": [
+            "news"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "text": "공급 확대 발표 → 고객 주문 확인 → 실적 관측",
+          "source_ids": [
+            "news"
+          ]
+        }
+      ]
+    }
+  ]
+}

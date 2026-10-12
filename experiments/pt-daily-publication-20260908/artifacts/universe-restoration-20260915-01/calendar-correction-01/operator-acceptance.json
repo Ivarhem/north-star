@@ -1,0 +1,503 @@
+{
+  "schema": "paper_trader.operator_universe_acceptance.v1",
+  "state": "deployed_and_live_cycle_verified",
+  "at": "2026-09-15T10:01:06.210599+00:00",
+  "release": "/service/services/paper_trader_releases/terminal-20260915-universe-reviewed-02",
+  "source_file_count": 149,
+  "source_manifest_sha256": "f7dd0121b0c03e84e7b6a98b6d3181cecc9da16722c8076ca848c0dc730d54c3",
+  "policy": {
+    "policy_version": "operator-terminal-universe-20260915-v2",
+    "policy_hash": "24d72fb99739f8acab886d2035676c312d60b326e4e4c560b87d82c4015ddff1"
+  },
+  "current_publication": {
+    "as_of": "2026-09-15T10:01:05.629112+00:00",
+    "expected_run_id": "ef9de162438d41a988c76aaba7de70bb",
+    "scopes": {
+      "recommendations": {
+        "state": "partial",
+        "candidate_id": "c5b6e904b0cc6efa15de82b1982f1230a4475173a54e874c2cf25a09a879dd12",
+        "current_run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "current_run_matches": true,
+        "policy_matches": true,
+        "published_at": "2026-09-15T09:58:39.374184+00:00",
+        "publication_time_basis": "post_commit",
+        "generation_valid_until": "2026-09-15T21:00:00+00:00",
+        "records_total": 67,
+        "expired_count": 0,
+        "valid_by_market": {
+          "KR": 20,
+          "US": 47
+        },
+        "earliest_valid_record_expiry": "2026-09-15T21:00:00+00:00",
+        "latest_attempt_run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "latest_attempt_outcome": "partial",
+        "latest_attempt_matches_current": true
+      },
+      "issues": {
+        "state": "expired",
+        "candidate_id": "b427bf2552cba7b9ea62509fd0f66e0cf867970e02dbb9939c992e9e20e1aa37",
+        "current_run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "current_run_matches": true,
+        "policy_matches": true,
+        "published_at": "2026-09-15T09:58:40.452335+00:00",
+        "publication_time_basis": "post_commit",
+        "generation_valid_until": "2026-09-15T09:58:46+00:00",
+        "records_total": 297,
+        "expired_count": 1,
+        "valid_by_market": {
+          "KR": 0,
+          "US": 0,
+          "unscoped": 296
+        },
+        "earliest_valid_record_expiry": "2026-09-15T10:49:52+00:00",
+        "latest_attempt_run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "latest_attempt_outcome": "partial",
+        "latest_attempt_matches_current": true
+      },
+      "gainers": {
+        "state": "partial",
+        "candidate_id": "e530d83316f525777ab411359a221e5404d71360af4e62f76f08e914d2ca4284",
+        "current_run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "current_run_matches": true,
+        "policy_matches": true,
+        "published_at": "2026-09-15T09:58:40.686237+00:00",
+        "publication_time_basis": "post_commit",
+        "generation_valid_until": "2026-09-15T21:00:00+00:00",
+        "records_total": 14,
+        "expired_count": 0,
+        "valid_by_market": {
+          "KR": 7,
+          "US": 7
+        },
+        "earliest_valid_record_expiry": "2026-09-15T21:00:00+00:00",
+        "latest_attempt_run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "latest_attempt_outcome": "partial",
+        "latest_attempt_matches_current": true
+      }
+    },
+    "limits": "Publication summary only; execution cleanup and live page acceptance are separate."
+  },
+  "cycle_observation": {
+    "observed_at": "2026-09-15T10:01:05.421994+00:00",
+    "cycle": {
+      "MainPID": "0",
+      "ExecMainStatus": "0",
+      "MemoryCurrent": "[not set]",
+      "MemoryPeak": "801423360",
+      "CPUUsageNSec": "855200834000",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    },
+    "attempt": {
+      "execution_id": "ef9de162438d41a988c76aaba7de70bb",
+      "pipeline_run_id": "ef9de162438d41a988c76aaba7de70bb",
+      "state": "partial",
+      "started_at": "2026-09-15T09:44:50.194939+00:00",
+      "completed_at": "2026-09-15T09:58:42.284576+00:00",
+      "execution_started": true,
+      "cleanup_verified": true,
+      "lock_released": true,
+      "semantic_status": "partial"
+    },
+    "last_entry": {},
+    "collection": [
+      {
+        "market": "KR",
+        "state": "failed",
+        "network_requested": true,
+        "count": 2
+      },
+      {
+        "market": "KR",
+        "state": "success",
+        "network_requested": true,
+        "count": 198
+      },
+      {
+        "market": "US",
+        "state": "success",
+        "network_requested": true,
+        "count": 200
+      }
+    ],
+    "reasons": [
+      {
+        "reason": "kis_bar_shape_invalid",
+        "count": 2
+      }
+    ],
+    "publications": [
+      {
+        "scope": "recommendations",
+        "run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "outcome": "partial",
+        "record_count": 67
+      },
+      {
+        "scope": "issues",
+        "run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "outcome": "partial",
+        "record_count": 297
+      },
+      {
+        "scope": "gainers",
+        "run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "outcome": "partial",
+        "record_count": 14
+      }
+    ],
+    "coverage": {
+      "recommendations": {
+        "as_of": "2026-09-15T09:51:38.696038+00:00",
+        "full_latest_analysis": false,
+        "full_latest_price_coverage": false,
+        "markets": {
+          "KR": {
+            "analyzable": 195,
+            "cache_reused": 0,
+            "deferred": 0,
+            "discovered": 4402,
+            "failed": 2,
+            "final_recommendations": 20,
+            "identity_unavailable": 0,
+            "latest_valid_price_coverage": 198,
+            "listing_excluded_reasons": {
+              "halted_or_unknown": 121,
+              "liquidation_listed": 7,
+              "management_listed": 181,
+              "not_domestic_stock_ST": 1684,
+              "preferred_or_class_unknown": 114,
+              "provider_symbol_unsupported": 462,
+              "spac_or_unknown": 71
+            },
+            "network_requested": 200,
+            "planned": 200,
+            "qualification_blocked": 79,
+            "qualification_hold": 99,
+            "request_outcome_unknown": 0,
+            "request_reasons": {
+              "kis_bar_shape_invalid": 2
+            },
+            "scope_excluded": 178,
+            "scope_reasons": [
+              "liquidity_below_policy",
+              "price_risk_limit",
+              "recommendation_not_eligible"
+            ],
+            "scope_records": 20,
+            "screen_candidates": 123,
+            "source_days": [
+              "2026-09-15"
+            ],
+            "success": 198,
+            "supported": 2341,
+            "unprocessed_latest": 2143,
+            "unprocessed_this_run": 2143
+          },
+          "US": {
+            "analyzable": 196,
+            "cache_reused": 0,
+            "deferred": 0,
+            "discovered": 12795,
+            "failed": 0,
+            "final_recommendations": 47,
+            "identity_unavailable": 0,
+            "latest_valid_price_coverage": 200,
+            "listing_excluded_reasons": {
+              "not_registered_stock_type2": 6105,
+              "provider_symbol_unsupported": 460
+            },
+            "network_requested": 200,
+            "planned": 200,
+            "qualification_blocked": 51,
+            "qualification_hold": 102,
+            "request_outcome_unknown": 0,
+            "request_reasons": {},
+            "scope_excluded": 153,
+            "scope_reasons": [
+              "liquidity_below_policy",
+              "price_risk_limit",
+              "recommendation_not_eligible"
+            ],
+            "scope_records": 47,
+            "screen_candidates": 134,
+            "source_days": [
+              "2026-09-14"
+            ],
+            "success": 200,
+            "supported": 6230,
+            "unprocessed_latest": 6030,
+            "unprocessed_this_run": 6030
+          }
+        },
+        "registry_attempt": {
+          "at": "2026-09-15T09:44:58.475007+00:00",
+          "error": null,
+          "registry_id": "f4f795b20256755aaf890338a38306b149c0b1777702da2cba04ab06446d159f",
+          "run_id": "ef9de162438d41a988c76aaba7de70bb",
+          "state": "complete"
+        },
+        "registry_id": "f4f795b20256755aaf890338a38306b149c0b1777702da2cba04ab06446d159f",
+        "registry_retrieved_at": "2026-09-15T09:44:55.930142+00:00",
+        "run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "scope": "recommendations",
+        "version": "universe-coverage-v1"
+      },
+      "issues": {
+        "as_of": "2026-09-15T09:51:38.696038+00:00",
+        "full_latest_analysis": false,
+        "full_latest_price_coverage": false,
+        "markets": {
+          "KR": {
+            "analyzable": 195,
+            "cache_reused": 0,
+            "deferred": 0,
+            "discovered": 4402,
+            "failed": 2,
+            "final_recommendations": null,
+            "identity_unavailable": 0,
+            "latest_valid_price_coverage": 198,
+            "listing_excluded_reasons": {
+              "halted_or_unknown": 121,
+              "liquidation_listed": 7,
+              "management_listed": 181,
+              "not_domestic_stock_ST": 1684,
+              "preferred_or_class_unknown": 114,
+              "provider_symbol_unsupported": 462,
+              "spac_or_unknown": 71
+            },
+            "network_requested": 200,
+            "planned": 200,
+            "qualification_blocked": 0,
+            "qualification_hold": 0,
+            "request_outcome_unknown": 0,
+            "request_reasons": {
+              "kis_bar_shape_invalid": 2
+            },
+            "scope_excluded": 0,
+            "scope_reasons": [],
+            "scope_records": 0,
+            "screen_candidates": 123,
+            "source_days": [
+              "2026-09-15"
+            ],
+            "success": 198,
+            "supported": 2341,
+            "unprocessed_latest": 2143,
+            "unprocessed_this_run": 2143
+          },
+          "US": {
+            "analyzable": 196,
+            "cache_reused": 0,
+            "deferred": 0,
+            "discovered": 12795,
+            "failed": 0,
+            "final_recommendations": null,
+            "identity_unavailable": 0,
+            "latest_valid_price_coverage": 200,
+            "listing_excluded_reasons": {
+              "not_registered_stock_type2": 6105,
+              "provider_symbol_unsupported": 460
+            },
+            "network_requested": 200,
+            "planned": 200,
+            "qualification_blocked": 0,
+            "qualification_hold": 0,
+            "request_outcome_unknown": 0,
+            "request_reasons": {},
+            "scope_excluded": 0,
+            "scope_reasons": [],
+            "scope_records": 0,
+            "screen_candidates": 134,
+            "source_days": [
+              "2026-09-14"
+            ],
+            "success": 200,
+            "supported": 6230,
+            "unprocessed_latest": 6030,
+            "unprocessed_this_run": 6030
+          }
+        },
+        "registry_attempt": {
+          "at": "2026-09-15T09:44:58.475007+00:00",
+          "error": null,
+          "registry_id": "f4f795b20256755aaf890338a38306b149c0b1777702da2cba04ab06446d159f",
+          "run_id": "ef9de162438d41a988c76aaba7de70bb",
+          "state": "complete"
+        },
+        "registry_id": "f4f795b20256755aaf890338a38306b149c0b1777702da2cba04ab06446d159f",
+        "registry_retrieved_at": "2026-09-15T09:44:55.930142+00:00",
+        "run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "scope": "issues",
+        "version": "universe-coverage-v1"
+      },
+      "gainers": {
+        "as_of": "2026-09-15T09:51:38.696038+00:00",
+        "full_latest_analysis": false,
+        "full_latest_price_coverage": false,
+        "markets": {
+          "KR": {
+            "analyzable": 195,
+            "cache_reused": 0,
+            "deferred": 0,
+            "discovered": 4402,
+            "failed": 2,
+            "final_recommendations": null,
+            "identity_unavailable": 0,
+            "latest_valid_price_coverage": 198,
+            "listing_excluded_reasons": {
+              "halted_or_unknown": 121,
+              "liquidation_listed": 7,
+              "management_listed": 181,
+              "not_domestic_stock_ST": 1684,
+              "preferred_or_class_unknown": 114,
+              "provider_symbol_unsupported": 462,
+              "spac_or_unknown": 71
+            },
+            "network_requested": 200,
+            "planned": 200,
+            "qualification_blocked": 10,
+            "qualification_hold": 0,
+            "request_outcome_unknown": 0,
+            "request_reasons": {
+              "kis_bar_shape_invalid": 2
+            },
+            "scope_excluded": 10,
+            "scope_reasons": [
+              "price_risk_limit"
+            ],
+            "scope_records": 7,
+            "screen_candidates": 123,
+            "source_days": [
+              "2026-09-15"
+            ],
+            "success": 198,
+            "supported": 2341,
+            "unprocessed_latest": 2143,
+            "unprocessed_this_run": 2143
+          },
+          "US": {
+            "analyzable": 196,
+            "cache_reused": 0,
+            "deferred": 0,
+            "discovered": 12795,
+            "failed": 0,
+            "final_recommendations": null,
+            "identity_unavailable": 0,
+            "latest_valid_price_coverage": 200,
+            "listing_excluded_reasons": {
+              "not_registered_stock_type2": 6105,
+              "provider_symbol_unsupported": 460
+            },
+            "network_requested": 200,
+            "planned": 200,
+            "qualification_blocked": 8,
+            "qualification_hold": 0,
+            "request_outcome_unknown": 0,
+            "request_reasons": {},
+            "scope_excluded": 8,
+            "scope_reasons": [
+              "liquidity_below_policy",
+              "price_risk_limit"
+            ],
+            "scope_records": 7,
+            "screen_candidates": 134,
+            "source_days": [
+              "2026-09-14"
+            ],
+            "success": 200,
+            "supported": 6230,
+            "unprocessed_latest": 6030,
+            "unprocessed_this_run": 6030
+          }
+        },
+        "registry_attempt": {
+          "at": "2026-09-15T09:44:58.475007+00:00",
+          "error": null,
+          "registry_id": "f4f795b20256755aaf890338a38306b149c0b1777702da2cba04ab06446d159f",
+          "run_id": "ef9de162438d41a988c76aaba7de70bb",
+          "state": "complete"
+        },
+        "registry_id": "f4f795b20256755aaf890338a38306b149c0b1777702da2cba04ab06446d159f",
+        "registry_retrieved_at": "2026-09-15T09:44:55.930142+00:00",
+        "run_id": "ef9de162438d41a988c76aaba7de70bb",
+        "scope": "gainers",
+        "version": "universe-coverage-v1"
+      }
+    },
+    "database_bytes": {
+      "analysis": 453230592,
+      "read": 53538816
+    }
+  },
+  "http": [
+    {
+      "url": "http://127.0.0.1:8001/health",
+      "status": 200,
+      "sha256": "40e750e83c6b654bdaa83dfb8a1912e4ffc6ab3e7573800e3874fff88f53fc6b"
+    },
+    {
+      "url": "http://127.0.0.1:8001/assets/views.js",
+      "status": 200,
+      "sha256": "623da7a95390ffca8fd1462efa73cfcf768592cb7a12fdf135107439858c337a"
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/health",
+      "status": 200,
+      "sha256": "40e750e83c6b654bdaa83dfb8a1912e4ffc6ab3e7573800e3874fff88f53fc6b"
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/assets/views.js",
+      "status": 200,
+      "sha256": "623da7a95390ffca8fd1462efa73cfcf768592cb7a12fdf135107439858c337a"
+    },
+    {
+      "url": "http://127.0.0.1:8001/assets/universe.js",
+      "status": 200,
+      "sha256": "19413b9e1b6922cdcfc98ba067cafa958b8ed0bd6d14b2d8db820da6609d24a5"
+    },
+    {
+      "url": "https://ivarhem.asuscomm.com/paper-trader/assets/universe.js",
+      "status": 200,
+      "sha256": "19413b9e1b6922cdcfc98ba067cafa958b8ed0bd6d14b2d8db820da6609d24a5"
+    }
+  ],
+  "preserved_operations": {
+    "cron_sha256": "9e0cc10deea6075ecf0d303002017d9aca21ad2c31b657873c467dd790beb1c6",
+    "watcher_pids": [
+      "1709"
+    ],
+    "legacy": {
+      "MainPID": "1590",
+      "ActiveState": "active"
+    },
+    "timer_file": "ec8d810debc1f45741514ad03d238b1f472dada4dbe70c7e4c8733e8c426acc9",
+    "timer": {
+      "NextElapseUSecRealtime": "Wed 2026-09-16 17:10:00 KST",
+      "LastTriggerUSec": "Tue 2026-09-15 17:10:01 KST",
+      "ActiveState": "active",
+      "UnitFileState": "enabled"
+    },
+    "old_policy": "0adbff0a66eebccb9830426e0a8b8da96ed8e6b822971f6156f22762d5d2f663",
+    "jobs": "e53dd1594a368466c8c1ea0732a9a0391f79dc9d37dd87044a04f0ebfd08725c",
+    "old_input": "1be9c7069f0425803ca8ca687cd6e51e2c51861d4a6998a56a2aece22eefac7e",
+    "universe_input": "028100965fd5b7003697aef3fdd3e69a77ba5cd36ae64f3a4a15d55fd124d442",
+    "universe_policy": "c6978ce97ae4676af6d09b5902926266605cf9fcbf44c284985b09639561b01d"
+  },
+  "browser": {
+    "executed": false,
+    "acceptance_passed": false,
+    "status": "deferred_by_user"
+  },
+  "limits": [
+    "Rotating bounded collection; not fresh detailed analysis of every listed stock each day.",
+    "No evidence here of investment profitability or trading performance."
+  ],
+  "operator_checks": {
+    "production_database_writes": false,
+    "market_requests": 0,
+    "cycle_launches": 0,
+    "service_restarts": 0
+  },
+  "acceptance_script_sha256": "4b9ac8645ba63b449f90be18a76316bc22b9eb61a227ed233e75ac0a72ece525"
+}

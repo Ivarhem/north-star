@@ -1,0 +1,54 @@
+test_article_raw_producer_with_default_policy_to_query (tests_terminal.test_product.Product.test_article_raw_producer_with_default_policy_to_query) ... ok
+test_http_auth_assets_root_path_and_pure_get (tests_terminal.test_product.Product.test_http_auth_assets_root_path_and_pure_get) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+FAIL
+test_migration_preserves_all_types_unknown_tables_idempotence_source (tests_terminal.test_product.Product.test_migration_preserves_all_types_unknown_tables_idempotence_source) ... ok
+test_paper_performance_no_lookahead_and_unknown_cost (tests_terminal.test_product.Product.test_paper_performance_no_lookahead_and_unknown_cost) ... ok
+test_paused_manual_cron_preview_and_private_entry (tests_terminal.test_product.Product.test_paused_manual_cron_preview_and_private_entry) ... ok
+test_technical_signal_and_no_future_observations (tests_terminal.test_product.Product.test_technical_signal_and_no_future_observations) ... ok
+test_background_delegation_retains_lock_until_child_completion (tests_terminal.test_execution.ResearchExecutionTests.test_background_delegation_retains_lock_until_child_completion) ... ok
+test_existing_legacy_lock_is_preserved_and_no_child (tests_terminal.test_execution.ResearchExecutionTests.test_existing_legacy_lock_is_preserved_and_no_child) ... ok
+test_inventory_timeout_reaps_its_metadata_probe (tests_terminal.test_execution.ResearchExecutionTests.test_inventory_timeout_reaps_its_metadata_probe) ... ok
+test_live_inherited_descriptor_admits_only_the_owned_execution (tests_terminal.test_execution.ResearchExecutionTests.test_live_inherited_descriptor_admits_only_the_owned_execution) ... Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    from terminal import execution as m
+ModuleNotFoundError: No module named 'terminal'
+FAIL
+test_lock_busy_and_policy_skip_do_not_overwrite_previous_attempt (tests_terminal.test_execution.ResearchExecutionTests.test_lock_busy_and_policy_skip_do_not_overwrite_previous_attempt) ... ok
+test_old_report_is_not_new_success (tests_terminal.test_execution.ResearchExecutionTests.test_old_report_is_not_new_success) ... ok
+test_paused_missing_malformed_unknown_policy_never_starts_child (tests_terminal.test_execution.ResearchExecutionTests.test_paused_missing_malformed_unknown_policy_never_starts_child) ... ok
+test_process_inventory_failure_is_closed_before_child (tests_terminal.test_execution.ResearchExecutionTests.test_process_inventory_failure_is_closed_before_child) ... ok
+test_relative_result_path_is_resolved_from_child_working_root (tests_terminal.test_execution.ResearchExecutionTests.test_relative_result_path_is_resolved_from_child_working_root) ... ok
+test_sigint_cleans_separate_session_grandchild_then_reentry (tests_terminal.test_execution.ResearchExecutionTests.test_sigint_cleans_separate_session_grandchild_then_reentry) ... ok
+test_sigterm_cleans_separate_session_grandchild_then_reentry (tests_terminal.test_execution.ResearchExecutionTests.test_sigterm_cleans_separate_session_grandchild_then_reentry) ... ok
+test_total_timeout_cleans_separate_session_grandchild_then_reentry (tests_terminal.test_execution.ResearchExecutionTests.test_total_timeout_cleans_separate_session_grandchild_then_reentry) ... ok
+test_zero_partial_failure_identity_and_last_completed_preservation (tests_terminal.test_execution.ResearchExecutionTests.test_zero_partial_failure_identity_and_last_completed_preservation) ... ok
+
+======================================================================
+FAIL: test_http_auth_assets_root_path_and_pure_get (tests_terminal.test_product.Product.test_http_auth_assets_root_path_and_pure_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_product.py", line 57, in test_http_auth_assets_root_path_and_pure_get
+    self.assertEqual(response.headers["cache-control"],"no-store")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'no-cache' != 'no-store'
+- no-cache
++ no-store
+
+
+======================================================================
+FAIL: test_live_inherited_descriptor_admits_only_the_owned_execution (tests_terminal.test_execution.ResearchExecutionTests.test_live_inherited_descriptor_admits_only_the_owned_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_execution.py", line 162, in test_live_inherited_descriptor_admits_only_the_owned_execution
+    self.assertEqual(m.supervise(self.root,[sys.executable,'-c',script],lock=self.lock,report_path=self.root/'report.json'),0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 19 tests in 8.638s
+
+FAILED (failures=2)
+{"reason":"owned_execution_required","state":"not_executed"}

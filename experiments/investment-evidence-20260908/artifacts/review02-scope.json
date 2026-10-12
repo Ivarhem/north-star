@@ -1,0 +1,48 @@
+{
+  "review_id": "investment_evidence_review_20260908_02",
+  "changed_since_review01": [
+    {
+      "path": "scripts/browser_investment_evidence.mjs",
+      "review01_sha256": "56d3d5d655f287fb5cd8605553eea361b02649119cd053ed9330c4667d09b738",
+      "review02_sha256": "8a4eb9ab8edcd3cd95de8d481265401d53346b6ff575d1d9aa33b817be701001"
+    },
+    {
+      "path": "static/monitor.html",
+      "review01_sha256": "00218b023969ce9ddc365f8e27959b0357a6ff649045306f7d5a2d1a41d51c76",
+      "review02_sha256": "0f191861a5becb7d693317984ce2c452a79b3ef0ca1a43f7cac7e39d7fe094de"
+    },
+    {
+      "path": "static/monitor-mobile-live.html",
+      "review01_sha256": "00218b023969ce9ddc365f8e27959b0357a6ff649045306f7d5a2d1a41d51c76",
+      "review02_sha256": "0f191861a5becb7d693317984ce2c452a79b3ef0ca1a43f7cac7e39d7fe094de"
+    },
+    {
+      "path": "static/investment-evidence.js",
+      "review01_sha256": "6a4cd0e705c11db9c49b0f37e43600cfddbeed4326e4f2a5c85ea5fae42b8c9b",
+      "review02_sha256": "dcd7df6de9ff4eb177ba6001a6171ba539d9807fcc45f1a888f940f9ee57287b"
+    },
+    {
+      "path": "static/investment-evidence.css",
+      "review01_sha256": "b9bc398a874077c21fdfa13b9864a009108026883647eba81a9cf13624eb7fc4",
+      "review02_sha256": "f22831fd0c0475093eb9f2604a2e3e5f073e3a10dcfe07e35e788af08a12465f"
+    },
+    {
+      "path": "tests/test_investment_evidence_ui.mjs",
+      "review01_sha256": "1ef882723d9c969abd9635fc09dce6500c25c435b6cccbf7266e21127f50edae",
+      "review02_sha256": "39a3137928a4217b7ed5866487fe5745826bf89f7651f0282ef2539c25b1637b"
+    }
+  ],
+  "preserved_since_review01": [
+    "app/main.py",
+    "app/evidence_routes.py",
+    "scripts/check_monitor_ui_contract.py",
+    "scripts/run_aftermarket_review_cron.sh",
+    "scripts/smoke_investment_evidence.py",
+    "static/monitor.js",
+    "tools/agents/investment_evidence_agent.py",
+    "tools/agents/lib/investment_evidence.py",
+    "tests/test_investment_evidence.py",
+    "tests/test_investment_evidence_routes.py",
+    "tests/test_investment_evidence_review.py"
+  ]
+}

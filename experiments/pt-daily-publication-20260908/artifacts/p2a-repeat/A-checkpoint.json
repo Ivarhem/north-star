@@ -1,0 +1,13 @@
+{
+  "at": "2026-09-09T12:57:33.011450+00:00",
+  "checkpoint": "A",
+  "status": "implemented_and_locally_tested",
+  "tests": "first-tests.log (10 passed, overlaps B)",
+  "source_hashes": {
+    "terminal/paper_plan.py": "be46d424c0e4bf1f2ba1df77d2e706d4f68b2ec2d2963625ca2820c0e163df5a",
+    "terminal/paper_run_store.py": "15cab2cd40132b90c6fa1d11bf298f7fc3d93e66cb9cb256042a97ae32bc0013",
+    "terminal/paper_runner.py": "e28b3ebc63b83c3759900b455833b8919e45cc30fc6bb393ef7e3907b3531527",
+    "tests_terminal/test_paper_repeat.py": "1897a19c58fb9f9457bd70a77d1354cdf0aa20a49fffa36d15281ccee4ec837e"
+  },
+  "contract": "fixed plan and slots, immutable first binding, ownership and budgets"
+}

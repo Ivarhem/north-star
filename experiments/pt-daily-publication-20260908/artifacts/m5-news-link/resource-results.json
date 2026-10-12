@@ -1,0 +1,178 @@
+{
+  "recorded_at": "2026-09-09T07:31:43.159420+00:00",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "synthetic_only": true,
+  "steps": [
+    {
+      "step": "first",
+      "elapsed_seconds": 0.11050120904110372,
+      "state": "completed",
+      "paper": {
+        "state": "waiting",
+        "total_decisions": 1,
+        "new_decisions": 1,
+        "reasons": []
+      },
+      "rows": {
+        "raw_sources": 2,
+        "analyses": 1,
+        "runs": 1,
+        "candidates": 3,
+        "calendar_evidence": 1,
+        "auto_paper_decisions": 1,
+        "auto_paper_prices": 7,
+        "auto_paper_results": 1,
+        "auto_paper_price_revisions": 7,
+        "auto_paper_adjustments": 0,
+        "generations": 3,
+        "records": 3,
+        "performance": 1
+      },
+      "row_delta": {
+        "raw_sources": 2,
+        "analyses": 1,
+        "runs": 1,
+        "candidates": 3,
+        "calendar_evidence": 1,
+        "auto_paper_decisions": 1,
+        "auto_paper_prices": 7,
+        "auto_paper_results": 1,
+        "auto_paper_price_revisions": 7,
+        "auto_paper_adjustments": 0,
+        "generations": 3,
+        "records": 3,
+        "performance": 1
+      },
+      "bytes": {
+        "read.db-shm": 32768,
+        "analysis.db-wal": 0,
+        "read.db-wal": 0,
+        "analysis.db-shm": 32768,
+        "read.db": 155648,
+        "analysis.db": 229376
+      },
+      "policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453",
+      "calendar_evidence_hash": "7b6151f561619399f7b2baae1a915bb5392e8ed7ae07ccbeb85b2177b95f0480",
+      "reused_publication_receipts": 0
+    },
+    {
+      "step": "next",
+      "elapsed_seconds": 0.08679149998351932,
+      "state": "completed",
+      "paper": {
+        "state": "observed",
+        "total_decisions": 2,
+        "new_decisions": 1,
+        "reasons": []
+      },
+      "rows": {
+        "raw_sources": 3,
+        "analyses": 2,
+        "runs": 2,
+        "candidates": 6,
+        "calendar_evidence": 2,
+        "auto_paper_decisions": 2,
+        "auto_paper_prices": 8,
+        "auto_paper_results": 3,
+        "auto_paper_price_revisions": 15,
+        "auto_paper_adjustments": 0,
+        "generations": 6,
+        "records": 6,
+        "performance": 1
+      },
+      "row_delta": {
+        "raw_sources": 1,
+        "analyses": 1,
+        "runs": 1,
+        "candidates": 3,
+        "calendar_evidence": 1,
+        "auto_paper_decisions": 1,
+        "auto_paper_prices": 1,
+        "auto_paper_results": 2,
+        "auto_paper_price_revisions": 8,
+        "auto_paper_adjustments": 0,
+        "generations": 3,
+        "records": 3,
+        "performance": 0
+      },
+      "bytes": {
+        "read.db-shm": 32768,
+        "analysis.db-wal": 0,
+        "read.db-wal": 0,
+        "analysis.db-shm": 32768,
+        "read.db": 196608,
+        "analysis.db": 319488
+      },
+      "policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453",
+      "calendar_evidence_hash": "2996899b2bcd3778c1ac7b17656570937f4f91f2c08a5041dfed5a6be671f786",
+      "reused_publication_receipts": 0
+    },
+    {
+      "step": "retry",
+      "elapsed_seconds": 0.06638041604310274,
+      "state": "completed",
+      "paper": {
+        "state": "observed",
+        "total_decisions": 2,
+        "new_decisions": 0,
+        "reasons": []
+      },
+      "rows": {
+        "raw_sources": 3,
+        "analyses": 2,
+        "runs": 2,
+        "candidates": 6,
+        "calendar_evidence": 2,
+        "auto_paper_decisions": 2,
+        "auto_paper_prices": 8,
+        "auto_paper_results": 3,
+        "auto_paper_price_revisions": 15,
+        "auto_paper_adjustments": 0,
+        "generations": 6,
+        "records": 6,
+        "performance": 1
+      },
+      "row_delta": {
+        "raw_sources": 0,
+        "analyses": 0,
+        "runs": 0,
+        "candidates": 0,
+        "calendar_evidence": 0,
+        "auto_paper_decisions": 0,
+        "auto_paper_prices": 0,
+        "auto_paper_results": 0,
+        "auto_paper_price_revisions": 0,
+        "auto_paper_adjustments": 0,
+        "generations": 0,
+        "records": 0,
+        "performance": 0
+      },
+      "bytes": {
+        "read.db-shm": 32768,
+        "analysis.db-wal": 0,
+        "read.db-wal": 0,
+        "analysis.db-shm": 32768,
+        "read.db": 196608,
+        "analysis.db": 319488
+      },
+      "policy_hash": "2016f6285f17835aa13985d08b75d643a20a461713ca0e02324d5f2618c9e453",
+      "calendar_evidence_hash": "2996899b2bcd3778c1ac7b17656570937f4f91f2c08a5041dfed5a6be671f786",
+      "reused_publication_receipts": 3
+    }
+  ],
+  "mock_chart_responses": 3,
+  "network_calls": 0,
+  "model_calls": 0,
+  "bounded_contract": {
+    "per_cycle_pending_candidates": 100,
+    "reviewed_decisions": 200,
+    "projected_rows": 100,
+    "per_asset_price_lookup_rows": 2
+  },
+  "peak_memory_bytes": null,
+  "peak_memory_reason": "No isolated per-cycle RSS instrument; bounded queries tested, not an RSS claim",
+  "real_32GiB_archive_measurement": null,
+  "production_results": null,
+  "baseline_comparison": "Previous candidate had no automatic EOD path; these are current synthetic/retry measurements only."
+}

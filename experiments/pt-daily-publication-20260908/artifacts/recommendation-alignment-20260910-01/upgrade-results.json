@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "synthetic_only": true,
+  "prior_analysis_inputs_metadata_unchanged": true,
+  "prior_candidate_payloads_unchanged": true,
+  "plan_bound_once": true,
+  "PST": [
+    125,
+    100,
+    175
+  ]
+}

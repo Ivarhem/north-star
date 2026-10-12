@@ -1,0 +1,1235 @@
+{
+  "application_root": "paper-trader",
+  "baseline_manifest": "SOURCE_BASELINE.json",
+  "application_files": [
+    {
+      "path": "scripts/browser_ui_priority.mjs",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "2896d3f52670fc2b9a7d8dedfb5195707700ba752867581f40eec1a1266767c2",
+      "bytes": 21351
+    },
+    {
+      "path": "scripts/check_monitor_ui_contract.py",
+      "operation": "modify",
+      "baseline_sha256": "7228f3dc0eef4ad8cd834ddcbc91918476f659305dd5a1f834d67c9dc637796c",
+      "implemented_sha256": "02f6c9497970548966a43714a47f51f043997cefec4cb1a5998c49d2dd65ddc1",
+      "bytes": 51753
+    },
+    {
+      "path": "scripts/ui_priority_fixture.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "53ccad33d57fee0480c6aea829f24bbd499d92d8163a05536253acdad2270138",
+      "bytes": 3858
+    },
+    {
+      "path": "scripts/update_monitor_assets.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "3aee2e6dc74972c77e995b83daaf4737095045131abafdafaf2d9a03d0709c42",
+      "bytes": 777
+    },
+    {
+      "path": "static/investment-evidence.js",
+      "operation": "modify",
+      "baseline_sha256": "dcd7df6de9ff4eb177ba6001a6171ba539d9807fcc45f1a888f940f9ee57287b",
+      "implemented_sha256": "ab8a8c47130a590da1c43b0ee6c3ad4e9b8c577975bc5d01137896e63be0d409",
+      "bytes": 28028
+    },
+    {
+      "path": "static/monitor-mobile-live.html",
+      "operation": "modify",
+      "baseline_sha256": "2e59f3fc0e6537a4aa02782df7ae23a2b69aaa7759c0e7cfe2539093b9a9eea2",
+      "implemented_sha256": "1c56851c57eb0642f5c47bb8c37d90e919345bf79e9734b65b29c07b92e6b1f4",
+      "bytes": 20458
+    },
+    {
+      "path": "static/monitor-navigation.js",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "1b8646f180461d6f545a44186c6a2439b194f39fc8fa06cd8b0785e2f7c1fab0",
+      "bytes": 3962
+    },
+    {
+      "path": "static/monitor-readability.css",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "58e071e18ee93c7fedee100c7c7196b70a93dc1e4b266e38577310b34ae46a1e",
+      "bytes": 14511
+    },
+    {
+      "path": "static/monitor.html",
+      "operation": "modify",
+      "baseline_sha256": "2e59f3fc0e6537a4aa02782df7ae23a2b69aaa7759c0e7cfe2539093b9a9eea2",
+      "implemented_sha256": "1c56851c57eb0642f5c47bb8c37d90e919345bf79e9734b65b29c07b92e6b1f4",
+      "bytes": 20458
+    },
+    {
+      "path": "static/monitor.js",
+      "operation": "modify",
+      "baseline_sha256": "b00f088427389a90e2e7f30c21601fe285127d383046f3009a901172e193e4bc",
+      "implemented_sha256": "15ca7a51e16b39c3281f64c90b8d81485c1c20b7b88b529f6be97e258e573f34",
+      "bytes": 354628
+    },
+    {
+      "path": "tests/test_daily_publication.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "e91a8dcd4c51b66be48e892cd903512edc346f311035228f595c94c661ce0725",
+      "bytes": 19034
+    },
+    {
+      "path": "tests/test_daily_publication_edges.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "675e3ffc18e81a62dd95ecf5242a6f42919c8c56446ef102e46fbcfe3ca5310f",
+      "bytes": 3974
+    },
+    {
+      "path": "tests/test_investment_evidence.py",
+      "operation": "modify",
+      "baseline_sha256": "442bdf6fe3f54db57072e70237a2405b311edbccff6d28463e464aae854104b9",
+      "implemented_sha256": "bbd64da038e16d5a5abbdfd68fe259b9b8d4782d5aba595125a4c2ba1770f131",
+      "bytes": 18171
+    },
+    {
+      "path": "tests/test_investment_evidence_review.py",
+      "operation": "modify",
+      "baseline_sha256": "0075067c9261333d62166b7b0b5d93545724f29cb453ff4aac90f19aa3687ac7",
+      "implemented_sha256": "cd7af388b786829af851f36ba93a3d6f0f731b75b90b736f740ec09b174da757",
+      "bytes": 10213
+    },
+    {
+      "path": "tests/test_investment_evidence_ui.mjs",
+      "operation": "modify",
+      "baseline_sha256": "39a3137928a4217b7ed5866487fe5745826bf89f7651f0282ef2539c25b1637b",
+      "implemented_sha256": "7eee64b4d1e05bb69c5f63a8f9879926c208223e555cad8fe560932911984845",
+      "bytes": 23047
+    },
+    {
+      "path": "tests/test_ui_asset_loading.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "ba5c31d24e929ac22da8922608ac21f8f497f3859fd9c599e7b586a89d09ef7c",
+      "bytes": 2252
+    },
+    {
+      "path": "tests/test_ui_priority.mjs",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "ef64dc8faf2ca4b46f9940a5ef008b239f64fadb520a52c0c32f03954fcb2f4b",
+      "bytes": 10340
+    },
+    {
+      "path": "tools/agents/lib/core_publication.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "43315a38b3bcd52989939decc4e4fc7cde2e9d9dc10e297bea8715bfb9da7429",
+      "bytes": 2973
+    },
+    {
+      "path": "tools/agents/lib/investment_evidence.py",
+      "operation": "modify",
+      "baseline_sha256": "16a7a1f1d037c2355ad2618e5017c9f5342062753908d438f6326e24c75cdde7",
+      "implemented_sha256": "cb4c98ae3fcd4407dd3d58717196a2750c422611d18881e780bceea610f09d47",
+      "bytes": 53063
+    },
+    {
+      "path": "tools/agents/lib/source_time.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "022556a9c273c0b300b27364f5a6d171316761f1914a0e91b09cf89f01b25bd5",
+      "bytes": 8716
+    },
+    {
+      "path": "tools/agents/lib/stage_manifest.py",
+      "operation": "modify",
+      "baseline_sha256": "1c4fe9061c2ee05e2afd370fdfce966a85f3b133a02435d450f62265c784749b",
+      "implemented_sha256": "653c04241f2195db33b835d1c142eaa78c4efddeec362bb0f48adea36cd99404",
+      "bytes": 23521
+    },
+    {
+      "path": "tools/agents/research_pipeline_agent.py",
+      "operation": "modify",
+      "baseline_sha256": "deb6ad108c2b3222c3b1c0c09c28ebcc810de1b95f415337bad2fd2c263b0fa6",
+      "implemented_sha256": "42c105f6a734a9eac021113adfe52b9df79410af23a993faa267aef6b72cdbeb",
+      "bytes": 104738
+    }
+  ],
+  "unchanged_baseline_files": [
+    {
+      "path": ".gitignore",
+      "sha256": "6fbd021443eb4ff4969b66102e0529ecdce36b0541a579b28f200442f6833239"
+    },
+    {
+      "path": ".learnings/ERRORS.md",
+      "sha256": "4f65bc9162f4c7ac221bf52e27bb0bc0133a0a0f992746ff10e1782c9eb1e2fd"
+    },
+    {
+      "path": ".learnings/FEATURE_REQUESTS.md",
+      "sha256": "a4b19d48e3773ae3f44f336efe83131cb1bb133a359d62bd84a601e9b88048a7"
+    },
+    {
+      "path": ".learnings/LEARNINGS.md",
+      "sha256": "59971d3efe7e4dc38b93b5b59d5d96cb9fe31b7e751a8a5e5ba6273ec3135a87"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "a85a1a72d7ecc6f0f2dbfe3232098461292c4778040ab91fe6f25cfe9eff623b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "f4adbd7eeba4db04de1ffda4b2b6eaed60c659c5c6b2586e91fb9dc66a136ed6"
+    },
+    {
+      "path": "app/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "app/config.py",
+      "sha256": "b9cc40058a597ab55f61bae60acb0c35f3a0861350229aaee53e5d527687f847"
+    },
+    {
+      "path": "app/database.py",
+      "sha256": "adbbdf3ab7d907253cb1a315aac6be237510a1382c09cde613c80848312f7dc4"
+    },
+    {
+      "path": "app/evidence_routes.py",
+      "sha256": "7c0945cb8b92152a60225e39aed62975115bf4c7c52b192723c0cac205d11329"
+    },
+    {
+      "path": "app/main.py",
+      "sha256": "22d49de5e65125712814549d63074ef0533f82e92fb82b2f6f46d70359ba92ed"
+    },
+    {
+      "path": "app/schemas.py",
+      "sha256": "fa2109af0628b501c8a767dd1e0303ef07527cda2d6aa1314cb310ad3c27fd35"
+    },
+    {
+      "path": "app/symbols.py",
+      "sha256": "8676801fd6c4f7743608c81e7e37e5610d0f1236ca498e4de0172668def70aaf"
+    },
+    {
+      "path": "configs/research_agents.yaml",
+      "sha256": "3659b52a154ec7c4143a1593acc96fe35d89aa9865222cae90ced5701fe40c43"
+    },
+    {
+      "path": "configs/research_pipeline.yaml",
+      "sha256": "32cfa9153f12994e29f0033c30c07d94595e9dd96c3d7f026b2369365287eb35"
+    },
+    {
+      "path": "docs/agents/crypto_agent_orchestration.md",
+      "sha256": "6145faebd8e9f7b9257e2fc99aa259b4d4e2651a2dc44a01ceeef43fb158cdff"
+    },
+    {
+      "path": "docs/agents/domain_supervisor_refactor.md",
+      "sha256": "ff5d6d0d59fc64eee294735a854d632adf24f58700ddabd48322da6851e52c5e"
+    },
+    {
+      "path": "docs/agents/fund-first-recommendation-principles.md",
+      "sha256": "3df306f738b245861ed5e8ed2c49d0cd9fd8c006ab1350ad96284e294aab6f51"
+    },
+    {
+      "path": "docs/agents/multi_agent_orchestration.md",
+      "sha256": "bd52af1c30a002abe5b8c3e514636db92102338120cdef40a31c8277045278e5"
+    },
+    {
+      "path": "docs/agents/recommendation_audit_quality_gate.md",
+      "sha256": "c6ca8bc3089f3720677e4f4ecf632845f86d576ad75b80fd88f40caaac93d997"
+    },
+    {
+      "path": "docs/agents/stock_research_org.md",
+      "sha256": "d98af921fe8645a8608d0a4468fe359216c50678710b5033addef980ab800641"
+    },
+    {
+      "path": "docs/contracts/paper-trader-agent-read-order.md",
+      "sha256": "4b149548ee08f8a721a7ecf2fde91fe414cdd219801b19077cfb6e7a3904c285"
+    },
+    {
+      "path": "docs/contracts/paper-trader-orchestra-task-state.md",
+      "sha256": "45a76f72e71770b83e6fcf452ecc03257a5687768deda3f7b6396e91d1917f3c"
+    },
+    {
+      "path": "docs/improvement-receipt-schema.md",
+      "sha256": "360af7c8154d44e4e0b9c7f3599bb4f14f799b6c6b7a196101927ddf91238476"
+    },
+    {
+      "path": "docs/outcome_ledger.md",
+      "sha256": "e94e8af1f33aba80ea62c65b9fb3f65aef8eac2e032d557bec7cb1f36246252a"
+    },
+    {
+      "path": "docs/plans/account-personalization-api-plan.md",
+      "sha256": "d62837c8cb59872f5cc12f6e6d72a6c6fa12e16bb9f3a9455572ec55b41c048e"
+    },
+    {
+      "path": "docs/plans/live-kis-order-execution-design.md",
+      "sha256": "fa4e4b31fff23de8c775cb2dd49b2812ba2832c50537c252fcc2cd2aa395469b"
+    },
+    {
+      "path": "docs/review/README.md",
+      "sha256": "c7ede6fc485f722ab6934e395e96ad7bb5294050043aa74d2e888578eeaffd1e"
+    },
+    {
+      "path": "docs/review/architecture-as-is.md",
+      "sha256": "ff19ed7438a748f9efb9994a43f8ba7be0e9c93e2adf14f9d640ae63783cda28"
+    },
+    {
+      "path": "docs/review/findings.md",
+      "sha256": "3f5c2ed0a445b3740c9b45d007c30abd9a71446420068685fe8eeb4df30e330c"
+    },
+    {
+      "path": "docs/review/fund-longevity-stability-activation-2026-06-01.md",
+      "sha256": "69927077064ab9a6a412bf94a67651c2c26ffd6500ecb225d3b3ed0efe01ea4c"
+    },
+    {
+      "path": "docs/review/fund-post-mortem-patterns-2026-06-01.md",
+      "sha256": "7899f393c49e501029196816ea84aedd2489fd1dc0e46c78e4ead1f0afb206a5"
+    },
+    {
+      "path": "docs/review/market-cap-bucket-observation.md",
+      "sha256": "97d2f02a9f4309f5014537757b8c9ce9b4261e17fca8e877054a884b54adaebd"
+    },
+    {
+      "path": "docs/review/profitability-review-2026-06-01.md",
+      "sha256": "85fa466d7a9624ea47f3311fdc4bedabee43fd88657b1cf56d5160be28711362"
+    },
+    {
+      "path": "docs/review/project-org-improvement-loop-audit-2026-07-15.md",
+      "sha256": "8710e1dfe3e643c1c1f6deb953badc31e081e0c52796aa849ace1753a314d572"
+    },
+    {
+      "path": "docs/task-specs/2026-07-14-ultra-review.md",
+      "sha256": "62a60821d24d16374d7c96ed5288a4cd4ebc313236454e9fee191c45dabac305"
+    },
+    {
+      "path": "docs/task-specs/2026-07-15-agent-status-truthfulness.md",
+      "sha256": "439e2b45a8e6aa982a41d475f6d119dae906445f042f28bc2a99a34009261704"
+    },
+    {
+      "path": "docs/task-specs/2026-07-15-extreme-direction-score.md",
+      "sha256": "1bc779d180585359a56ebfb8158e35cf1e34cebab875283253b4c3ab60eae630"
+    },
+    {
+      "path": "docs/task-specs/2026-07-15-improvement-loop-closure.md",
+      "sha256": "0186ab5d1dfda3f1f0ca96d599800373899085156d5265d61173af443b43f242"
+    },
+    {
+      "path": "docs/task-specs/2026-07-17-apply-all-org-recommendations.md",
+      "sha256": "1635e7ebc83509b564d50b438cedf8bf7971af055e7af9c7ce82429a292fdacc"
+    },
+    {
+      "path": "docs/task-specs/2026-07-21-agents-size-budget.md",
+      "sha256": "c0f07fa69c143ca27e8127a1e6af83d1872249f3a4b7a691a03826075af676e3"
+    },
+    {
+      "path": "docs/task-specs/2026-07-21-held-recommendation-visibility.md",
+      "sha256": "16d321daadd61ef6be67d9bf0e977ab2afc7c6a7fca2d1dd28a5a587679bcc04"
+    },
+    {
+      "path": "docs/task-specs/2026-07-23-seed-lite-improvement-loop.md",
+      "sha256": "330bab7cbca3a78f3dc77d310bcf671f3753e1b29257772a7cf86a531db56240"
+    },
+    {
+      "path": "docs/task-specs/2026-07-25-confirmed-issue-remediation.md",
+      "sha256": "34256cd3dbd4d7b8dc024c4cad1a9fa79742335ef2ded2a391a5986ed508b8d3"
+    },
+    {
+      "path": "docs/task-specs/2026-07-27-profit-improvement-shadow-gates.md",
+      "sha256": "7ba538969647186598524ec1593057adf21764abbce90e9bb1cc949638170777"
+    },
+    {
+      "path": "docs/task-specs/2026-07-27-profit-shadow-monitoring.md",
+      "sha256": "d8a132c8093aee4f840770d69b141e8091ea2769361c098156fbbe5f135efb2a"
+    },
+    {
+      "path": "docs/task-specs/2026-07-31-recommendation-evidence-connection-repair.md",
+      "sha256": "2b8328351e9b65d9c041be46ffd2859dae04890b0caf04658e77dfca3d5cf122"
+    },
+    {
+      "path": "docs/task-specs/2026-08-03-approved-pit-universe-provenance.md",
+      "sha256": "153f76855e0ef745c4b2cfd0cb3c0b2d40eed5396a18b581f29de950cf9e3379"
+    },
+    {
+      "path": "docs/task-specs/2026-08-03-fund-org-improvement-remediation.md",
+      "sha256": "92985b1d9b03117dd7287e9492f5c2c4f44f3e99cffae72352376a53db02efdd"
+    },
+    {
+      "path": "docs/task-specs/2026-08-04-decision-first-monitor-ui.md",
+      "sha256": "a00f821e0edcf1f626bae64ace200f144b7355db8d525cb2b5c45ef150ddf66e"
+    },
+    {
+      "path": "docs/task-specs/2026-08-05-fund-core-continuity-and-improvement-gates.md",
+      "sha256": "d1999c7a9495f8ad13842824bd031c61e26806252cd7f30cc7a2e35bbbccff8d"
+    },
+    {
+      "path": "docs/task-specs/2026-08-07-daily-review-ledger-lifecycle.md",
+      "sha256": "10df9433d5d7c4d6c68666a6becdff5c84063d6b97a46bc334861ddb84b1fa5e"
+    },
+    {
+      "path": "docs/task-specs/2026-08-10-krx-pit-universe-ingestion.md",
+      "sha256": "7775c4acb83660bcf410af384b10cd68b032b88de10675e34ceea5d2273cf62a"
+    },
+    {
+      "path": "docs/task-specs/2026-08-10-portfolio-decision-cockpit.md",
+      "sha256": "a175d733b74c9fd241012b9f90cc61e0cb552f0d8d71a97f94e553079d707dbf"
+    },
+    {
+      "path": "docs/task-specs/2026-08-11-krx-secret-activation.md",
+      "sha256": "e284796a85dab4546cdbe4bf3ffd76a437d6bb28b597a7e677293cae29beaa58"
+    },
+    {
+      "path": "fix_yaml_colon.py",
+      "sha256": "dd6f6f49a2f94148671312e1e8268857fa96af217efdb65199c53b9670bbe67e"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "2f55c51e7b7fbc25f4541a5082f91e97bcf6474a7f33fcc3e469dcf823469ab3"
+    },
+    {
+      "path": "scripts/agent_task_state.py",
+      "sha256": "1765ddad5f91c564bbbac8c8d8e0c11ad70c1486a625911b97f29329d4e958bd"
+    },
+    {
+      "path": "scripts/batch_pause_guard.py",
+      "sha256": "9f12c1d12edc5a86536157147881d416718e3f342f2829179299ad28b04a2545"
+    },
+    {
+      "path": "scripts/browser_investment_evidence.mjs",
+      "sha256": "8a4eb9ab8edcd3cd95de8d481265401d53346b6ff575d1d9aa33b817be701001"
+    },
+    {
+      "path": "scripts/pipeline_status.py",
+      "sha256": "36a54d8d7a51b35c4ae1fc3b6497729e41008738aca99bf330852b10be15391e"
+    },
+    {
+      "path": "scripts/render_aftermarket_review_summary.py",
+      "sha256": "c6547dc8d96291a14671121e34cff6e39e1d906cf38f1d92d5be288150a28f58"
+    },
+    {
+      "path": "scripts/run_aftermarket_review_cron.sh",
+      "sha256": "7af7b9d2015b10b4b75994a53d63a5d66f388af9d9ef3fb51ac965fd25deac09"
+    },
+    {
+      "path": "scripts/run_daily_external_mover_validation_cron.sh",
+      "sha256": "57676b2a7cd194ea85fda92cc79cd8776436f5e9c85739bad6793eb8474211bf"
+    },
+    {
+      "path": "scripts/run_kis_stop_loss_watcher.sh",
+      "sha256": "448c10ab38bb2e6b1c2218b61bc753162b01532182cc3cb2890e97e6c27a3c72"
+    },
+    {
+      "path": "scripts/run_market_data_freshness_cron.sh",
+      "sha256": "71f7e8e325286a084159fe988719f50a121fb19f558aa1f6f10f3daad473fdc1"
+    },
+    {
+      "path": "scripts/run_morning_recommendation_report_cron.sh",
+      "sha256": "6a4dbe8363a59f06a37d5c59a6d452a42b4f185d0f27742f9fde797ef1f4a7cc"
+    },
+    {
+      "path": "scripts/run_next_trade_issue_context_cron.sh",
+      "sha256": "f1d928ce1ec92e31117403b7fe9d270e7aafd27b79e21ccfdbc8b530bd4cf4a8"
+    },
+    {
+      "path": "scripts/run_ray_ops_loop_cron.sh",
+      "sha256": "2529fde452335bd8026e6042e1178dee6bd79d2fd67af534c3b40685442383b7"
+    },
+    {
+      "path": "scripts/run_recommendation_intraday_monitor_cron.sh",
+      "sha256": "5f5d9aa6f86a53810167b293fc993c8844c551ed500b4df297eac52d4afd741d"
+    },
+    {
+      "path": "scripts/run_research_org_cron.sh",
+      "sha256": "375864bfaa444efa7b9a8444775805c56bae9481ac7665e019d3a4568ee1a3e7"
+    },
+    {
+      "path": "scripts/run_validation_worker_cron.sh",
+      "sha256": "8bd172754aac8fbd65d42249a8eb099ff51969ca5f7d2cdc621a651c584527d4"
+    },
+    {
+      "path": "scripts/smoke_investment_evidence.py",
+      "sha256": "e868eb24e0f66b5003f7cce22c881e77c65356fa31779bc8dfa5ec14c660c45d"
+    },
+    {
+      "path": "scripts/sync_latest_artifacts.py",
+      "sha256": "e3b8b80a77c3bab5940715ae628ad61420e77912815debe594ed2fee00020b7c"
+    },
+    {
+      "path": "start.sh",
+      "sha256": "94f8bf42c4f74ed4f0252380f2b5436b67494a9f7711bc90f0d96b576884ac17"
+    },
+    {
+      "path": "static/app.js",
+      "sha256": "6ffa7ffe025d7fc6fa7c9241ad86ffeaa3f2733485809ff2bada751cacfbc2f8"
+    },
+    {
+      "path": "static/index.html",
+      "sha256": "8114dda4d846028d63259997f79b2d2156233e051c0ceada2651a2c699ae7577"
+    },
+    {
+      "path": "static/investment-evidence.css",
+      "sha256": "f22831fd0c0475093eb9f2604a2e3e5f073e3a10dcfe07e35e788af08a12465f"
+    },
+    {
+      "path": "static/login.html",
+      "sha256": "577bf10f28dcf075ed866c43e096cea99dec0089f7581ae1dfd5bc013a5f9659"
+    },
+    {
+      "path": "static/style.css",
+      "sha256": "4252d5993f114dd617a1dd8272698175f7dcdca6bead5c7c40fa498beb677190"
+    },
+    {
+      "path": "static/users.html",
+      "sha256": "ac540ffbdf5f97ce3af4d4bc2d01db0e91b1cec9f2c7a60a01ba5c414726d7a1"
+    },
+    {
+      "path": "static/users.js",
+      "sha256": "df84ce67e7e4ca6cf0ec39fa26f9d33befe9ac89759860619797686a290b642b"
+    },
+    {
+      "path": "tests/test_agent_status_truthfulness.py",
+      "sha256": "8c176ec59154974c5c01462161130b0f14a736917dee2653ccee237e0831eeca"
+    },
+    {
+      "path": "tests/test_committee_risk_rank_shadow.py",
+      "sha256": "aa17370c33f43faf5bfe38ff74b203f74c8c768a70e56ba68abe4c59ae6377ff"
+    },
+    {
+      "path": "tests/test_confirmed_issue_remediation.py",
+      "sha256": "d8776ce51b0846b61e5095c11091068a3e576888428ee386c3073483278d6a00"
+    },
+    {
+      "path": "tests/test_daily_review_ledger_lifecycle.py",
+      "sha256": "9b54e78c27ce9a4a46db71d7f1fd23a76b403ca3c7d955fc1f49b5c67221df02"
+    },
+    {
+      "path": "tests/test_extreme_direction_score.py",
+      "sha256": "61f2179f2c8c7c023ada8d7941a1182962c05e1b83e7cb0fc7d8a5e303e3d643"
+    },
+    {
+      "path": "tests/test_fund_universe_provenance.py",
+      "sha256": "14df6ed8cc6da2793a0f10da079e422b4490b4972464e0e6f5c48272d6964a81"
+    },
+    {
+      "path": "tests/test_improvement_executor_and_ablation.py",
+      "sha256": "27e9ee71c64df497f842adbcac61f3aba001ee97c817141a77ed9a81d9b2bf70"
+    },
+    {
+      "path": "tests/test_improvement_loop_closure.py",
+      "sha256": "edd45d4ff41d7a2b86239d68088134b6b686d934a5b4266066e3cd244fffd456"
+    },
+    {
+      "path": "tests/test_investment_evidence_routes.py",
+      "sha256": "b9fbc89fae4097eb69fc443610907b182cb3d41ad5dba892a2ce6cf03cb222c9"
+    },
+    {
+      "path": "tests/test_krx_pit_universe_ingestion.py",
+      "sha256": "04b90bc5796d9661716c9b1885a7d8d9de21ff77dfd82488527ed1a490ac39a3"
+    },
+    {
+      "path": "tests/test_monitor_loading_contract.py",
+      "sha256": "97a9b8c179824319830358738623f194c948be3fb93df140f645d07169606ac0"
+    },
+    {
+      "path": "tests/test_operating_objective_contract.py",
+      "sha256": "b816680d3b4f60a4ded569a284f2214c1c1da300d0bc0d3f36f79ee7a989ead0"
+    },
+    {
+      "path": "tests/test_org_recommendation_application.py",
+      "sha256": "d3cb9fccd0ae42e57715d161f599b3f7dcc3b38f8eb23c6b6840a41fe166f4fe"
+    },
+    {
+      "path": "tests/test_paper_fund_execution_clock.py",
+      "sha256": "956eec5183ecb3eef9eaeb555f4c719646d11f359520fd752f4efe75835b40ca"
+    },
+    {
+      "path": "tests/test_portfolio_decision.py",
+      "sha256": "cfe39288f01edda7cae1af96e3ffc29ad98a752c714ce1138260cd37e5602fbf"
+    },
+    {
+      "path": "tests/test_profit_improvement_shadow_gates.py",
+      "sha256": "d200fbfe1f3b8ecd5eace818b2945857799734237e88cf868fdb0a2d77f6abbc"
+    },
+    {
+      "path": "tests/test_recommendation_summary_contract.py",
+      "sha256": "9d7fae7063a361651d64393e0486dba3b8b9cf89814ca152342275e93094bf2a"
+    },
+    {
+      "path": "tests/test_safety_contracts.py",
+      "sha256": "104cdf22b1c11a58075109b4c7b356b865f570d80cc48263f8c89915dfe4263d"
+    },
+    {
+      "path": "tests/test_seed_lite_improvement_loop.py",
+      "sha256": "7a5c15762a9d4fc13fd1b99021d8e5dfd5eb985dbdf51445950b71cf02499873"
+    },
+    {
+      "path": "tests/test_status_lifecycle.py",
+      "sha256": "a3e4f6f0d606239a1745c739bd0174a3abfecbfc8f17cb8b0467304473903fce"
+    },
+    {
+      "path": "tests/test_status_lifecycle_ui.mjs",
+      "sha256": "108a464054d7d3261438b788171a35c081f39b937a65e2c88679e38ae9e80651"
+    },
+    {
+      "path": "tests/test_task_continuity.py",
+      "sha256": "bb5c8c724eb76150bdfb3baafd870274ac92e38c307db29b52db9d03fcbd4acc"
+    },
+    {
+      "path": "tests/test_watch_validating_visibility.py",
+      "sha256": "d558ca275c6def511c774832e91c83f1e745ed7fe923b25a6ca77f39c111745f"
+    },
+    {
+      "path": "tools/agents/README.md",
+      "sha256": "4ba4fd7b49a7b7a91e00276943687929c8dbb55b7add1592170adc9b22e1d715"
+    },
+    {
+      "path": "tools/agents/active_strategy_balancer_agent.py",
+      "sha256": "59cd2f8d483dd27e9dd103246623af9da901cb25436268f92461c07edbcb6716"
+    },
+    {
+      "path": "tools/agents/agent_ablation_evaluator_agent.py",
+      "sha256": "d471f1571997755df2a82eb96402cbfbb2358421d41fabaa4cb7adb948e4721e"
+    },
+    {
+      "path": "tools/agents/agent_evaluator.py",
+      "sha256": "3b758f8c5730c58ae102d0fb0d9b4a2ee17c281eb4f94bbff3c52d5fb9753eac"
+    },
+    {
+      "path": "tools/agents/alpha_fast_lane_agent.py",
+      "sha256": "df08ceb62a6a59fa0f5cf898f69b5350cf4a1e6676dd1d6b226c7be90811d62a"
+    },
+    {
+      "path": "tools/agents/audit_tail_quarantine_scout_agent.py",
+      "sha256": "40640f66e4210f2454161aa3b745a4f43462c430633a2fb0f5a9612d42891ec6"
+    },
+    {
+      "path": "tools/agents/backtest_runner.py",
+      "sha256": "9b492ea1ebe9dcb9524fcc52a7d7d79e6dd09db41a93d35c8f3434b489117aad"
+    },
+    {
+      "path": "tools/agents/candidate_funnel_agent.py",
+      "sha256": "4e151e227948db968488414f6f18b5d975a25b0a4a915383be312f2d68ee8628"
+    },
+    {
+      "path": "tools/agents/committee_fund_universe_agent.py",
+      "sha256": "19d60733ee5be8e162a82b6e71b718ee9d11342dfdd0874c3f2c90a21f068251"
+    },
+    {
+      "path": "tools/agents/committee_performance_ledger_agent.py",
+      "sha256": "94ae53fd2e9f7a80b1b127cc7b5cf27a0ec7d0ba4d096fcda2412826e9e64945"
+    },
+    {
+      "path": "tools/agents/common_universe_agent.py",
+      "sha256": "ecb105e87b0c48cd54ee85f39e335a896dba481c69c4874c4182dddf718b39e6"
+    },
+    {
+      "path": "tools/agents/cost_model.py",
+      "sha256": "1f9f7db9b515c5b2559e78f0453e49603b730b4037759d1aec065e3203753775"
+    },
+    {
+      "path": "tools/agents/crypto_lab_run.py",
+      "sha256": "3315211172d78645404e407771e79f123200cb8e01a5b0ec8c21683e8c9f9dc3"
+    },
+    {
+      "path": "tools/agents/current_recommendation_validation_worker.py",
+      "sha256": "c21e94db7fd7f6ebd57e3bdb13ff10e3e9f406de5258803ce8d5013cb7f66984"
+    },
+    {
+      "path": "tools/agents/daily_price_refresh_agent.py",
+      "sha256": "516672d51f9e2f1ee17797210905760108433ef154fc28cbbac40e9934bc121f"
+    },
+    {
+      "path": "tools/agents/data_quality_agent.py",
+      "sha256": "29e39daa5c368d9255223f9db7585c46639a3e389b2b21cfe495d7707ac3900e"
+    },
+    {
+      "path": "tools/agents/data_steward_agent.py",
+      "sha256": "62b83fdb143bf331b07c075f342875c3ea1b378f464af457ae4f216819c5520d"
+    },
+    {
+      "path": "tools/agents/disclosure_impact_agent.py",
+      "sha256": "c58163b79d75db155037c0e53b427caa60e904839b6ed2d14a3fc91a6c7953e0"
+    },
+    {
+      "path": "tools/agents/discovery_validation_worker.py",
+      "sha256": "6ec2cfe2294aeb6a706e2f73a53490924d08b4bfcc76548c8e8d55695c05b1fb"
+    },
+    {
+      "path": "tools/agents/domain_supervisor_lib.py",
+      "sha256": "039a1998dce2c5fc73c2dd30d4a8cead7966119663c2ee7e3d22b1ce3c633122"
+    },
+    {
+      "path": "tools/agents/event_thesis_agent.py",
+      "sha256": "b78440ba5d9d654c05acaf3cf9d418620fbfec9caa5c41e1784e79e70906bb15"
+    },
+    {
+      "path": "tools/agents/evidence_judge_agent.py",
+      "sha256": "7690e67e717daafe80dba3ae51503df3ef856c8a7a034d993cde225852b147fe"
+    },
+    {
+      "path": "tools/agents/executive_director_agent.py",
+      "sha256": "334893d3c3c7cd5bc71fd8f25921e010aa8b619180d288b74b90a59ae8bf9bb6"
+    },
+    {
+      "path": "tools/agents/exit_policy_optimizer_agent.py",
+      "sha256": "e7bd52f699ec2429ef9d2056e13b1f6991049e1173e87d1aa77ce25446813df5"
+    },
+    {
+      "path": "tools/agents/experiment_escalation_agent.py",
+      "sha256": "b492d422b23d5a1a524a81e46254f5620d24468e86133d83b996b355d640dfb5"
+    },
+    {
+      "path": "tools/agents/experiment_planner_agent.py",
+      "sha256": "8b78a5acb40cc9ca9a12720b2882662f0db84b3a1d818c10cc2d9c4dd413461d"
+    },
+    {
+      "path": "tools/agents/experiment_runner_agent.py",
+      "sha256": "1b9dcb0247c1176451bf9d68b97f601fe0010f5835b523accd6d4f8a8b7335f1"
+    },
+    {
+      "path": "tools/agents/experiment_spec_compiler_agent.py",
+      "sha256": "77e465543c7c180a590203838bcf0789c6512f3e4d411dbb1350fa80551746cd"
+    },
+    {
+      "path": "tools/agents/external_context_agent.py",
+      "sha256": "05ad2a1c597ab5cfcac817e33f3f28da6151eaa7e4199d8cfb4205e595d452a1"
+    },
+    {
+      "path": "tools/agents/external_mover_validation_agent.py",
+      "sha256": "170428e6cac794fe9664dde189f6b5d222cc9d7edaea2f5efa3bcaf3c56a074f"
+    },
+    {
+      "path": "tools/agents/extreme_direction_score_agent.py",
+      "sha256": "15078e11369a6830e76b841e628177589848a48674d07662e28fc3f29e03d8d6"
+    },
+    {
+      "path": "tools/agents/forward_test_agent.py",
+      "sha256": "bf71ceca569ec80c69888b5c0ea5b0f3516dad774187da7f72fd8f36a9dc5198"
+    },
+    {
+      "path": "tools/agents/fund_admission_replay_agent.py",
+      "sha256": "b0548957224b1e8f74aaa2d7b1f30272db8d56bcd02c44e5b7b0f5ab28e36c1e"
+    },
+    {
+      "path": "tools/agents/fund_consensus_agent.py",
+      "sha256": "c1e6ef6147ed1f4df3011d350efbc6da7e830c57ef3ba97c52fe01096f1471d4"
+    },
+    {
+      "path": "tools/agents/fund_director_agent.py",
+      "sha256": "9f5af634af8c6045cdc6b16329ab8027049d6136078e68931e9876d46bd62b21"
+    },
+    {
+      "path": "tools/agents/fund_eligible_strategy_pool_agent.py",
+      "sha256": "ec082e6a464fe37b27e5a35b0046c9006f82e33675cb66072a6892be5d7266a0"
+    },
+    {
+      "path": "tools/agents/fund_health_regime_agent.py",
+      "sha256": "77ffa3d3c965a7efd0d09a040e9e1954f056c107fc5ead3fc9207262cc700a25"
+    },
+    {
+      "path": "tools/agents/fund_performance_evaluator_agent.py",
+      "sha256": "fe5fd93cec2b1d342f8b6967e94d9c9a1a81309e31c09dc177f6a3de6c9ed226"
+    },
+    {
+      "path": "tools/agents/fund_recommendation_consensus_agent.py",
+      "sha256": "26033e16c5345647ba597988a88ff259a70a82149bfe72774ba1e2b1ab96b623"
+    },
+    {
+      "path": "tools/agents/fund_registry_agent.py",
+      "sha256": "3727b8dbe0cdb431b6e3792dbf41beea59963d510b275c08fe76fbff9b2f5416"
+    },
+    {
+      "path": "tools/agents/fund_risk_guardian_agent.py",
+      "sha256": "0e106bde0febe2938cd4b8927f54720e45b3e5beeed4ca016aabcd76eaac3162"
+    },
+    {
+      "path": "tools/agents/fund_specialist_consensus_agent.py",
+      "sha256": "74eb624fc1bae8be01d3188b7499c519a6acda2f435ef35246ba967c11959265"
+    },
+    {
+      "path": "tools/agents/fund_universe_provenance_agent.py",
+      "sha256": "06bfddab77e6afbfb4f498f42fe2db4dd010af03cb7de275cbdc747cf714dc8c"
+    },
+    {
+      "path": "tools/agents/governance_director_agent.py",
+      "sha256": "94af365fa80c6bb593155be90954236a2ac401f336476c4013ef894c83d734b3"
+    },
+    {
+      "path": "tools/agents/high_return_fund_validation_agent.py",
+      "sha256": "898609007fc13d87bc596fce7f579cf162b0c23c247a30849e4d8ad3e006c649"
+    },
+    {
+      "path": "tools/agents/import_krx_corp_list.py",
+      "sha256": "137b3f28ce9348b1adc7d3e53ba54a6e4c7a7747814fa7f8d62ffca2205b8147"
+    },
+    {
+      "path": "tools/agents/import_stooq_daily.py",
+      "sha256": "cf81301a32ba577b3efeb63b256ecf02a1efdb672ab2fd4b83f2966a92e6ec6a"
+    },
+    {
+      "path": "tools/agents/improvement_executor_agent.py",
+      "sha256": "ec0e4b85720b9e8b9aa9274be7a80a728b2e827efd1d1cf2906e286714409cc0"
+    },
+    {
+      "path": "tools/agents/improvement_ledger_action.py",
+      "sha256": "52325846ac78ab9221f14e868810fea999d048007b1acc5da696a6508980360b"
+    },
+    {
+      "path": "tools/agents/internal_signal_board_agent.py",
+      "sha256": "9e9d2b6afe58b24d51ca5bee1980975ed080e2ffdef783efdb0409e38baacd13"
+    },
+    {
+      "path": "tools/agents/investment_committee_agent.py",
+      "sha256": "59ef6d2f2a7598dbd7d24d36e83b59db73c27737d5f18a834b41f17134015429"
+    },
+    {
+      "path": "tools/agents/investment_evidence_agent.py",
+      "sha256": "314a81e457de542eb75696356667f01effb67b0a71d56ee579d562b4d6500e41"
+    },
+    {
+      "path": "tools/agents/investor_flow_outcome_evaluator_agent.py",
+      "sha256": "8e06bd1379f222da2ed3ebd9f884416942a6425ca0f0537aa26d2c7730629bec"
+    },
+    {
+      "path": "tools/agents/investor_flow_seed_agent.py",
+      "sha256": "b9e5a5c739f3b63a21026a2ab7b89248c520547691e3d18b4c3f7031b2579b3e"
+    },
+    {
+      "path": "tools/agents/kis_account_capacity_agent.py",
+      "sha256": "d18927590a2f7db4311a284d09bc3608957d93e99a99eb66e696147cf6fc9cec"
+    },
+    {
+      "path": "tools/agents/kis_flow_context_agent.py",
+      "sha256": "bd62426128ecc6b4c2e0274039043e55c19025c51a2e7377d80c5ad048346a93"
+    },
+    {
+      "path": "tools/agents/kis_quote_reference_agent.py",
+      "sha256": "d784f443e46d8a176b90a8eab16946e89af9464c13013bdbb58d8f9e4828e8eb"
+    },
+    {
+      "path": "tools/agents/kis_real_position_monitor_agent.py",
+      "sha256": "b365ad8569149b33cd24e81f27b00f42f745040acee5859b96d5ded3b438d9d7"
+    },
+    {
+      "path": "tools/agents/kis_recommendation_enrichment_agent.py",
+      "sha256": "5a655141d9daca5619fd84eb4a221e471276539a34061ecd788f6dd2f1ae6a70"
+    },
+    {
+      "path": "tools/agents/kis_risk_context_agent.py",
+      "sha256": "da6a20528f22f57b4f9417e7de9c6f4c7e67a5266b14009b00761889ced4aca6"
+    },
+    {
+      "path": "tools/agents/kis_sellside_opinion_agent.py",
+      "sha256": "e37c986690e17a6ceff57e2481d57d01ab97e138ad4b3ab642c3fe6241c3a260"
+    },
+    {
+      "path": "tools/agents/kis_stop_loss_watcher_agent.py",
+      "sha256": "552f6aa675b0abf209d14f3b9b5434618caba176fdaad3b9177e4c916207365c"
+    },
+    {
+      "path": "tools/agents/kr_entry_signal_scout_agent.py",
+      "sha256": "2d5c7cf6e95d06b29970f399a3415cab204d540e42c36f8e38de99bf617f4994"
+    },
+    {
+      "path": "tools/agents/kr_multi_evidence_signal_scout_agent.py",
+      "sha256": "ede4391c266291a1fd7c01342f61f2c057645d51715c4bbdf2ef09ba4a6d5124"
+    },
+    {
+      "path": "tools/agents/kr_recommendation_audit_repair_agent.py",
+      "sha256": "d8c4c6421035a56fff36aa3e8ab11acbb9f4c5882c99259ab6cbf6e284641e0e"
+    },
+    {
+      "path": "tools/agents/krx_pit_universe_ingestion_agent.py",
+      "sha256": "ca1377482317855f5d835f282e55e8653e6651e897fcd350de6b6a1daa31633e"
+    },
+    {
+      "path": "tools/agents/lib/agent_contract.py",
+      "sha256": "94c802209d557c19c6c8e13ba19c1ef7cc2714c003e84cc77d8c946ba065cd5a"
+    },
+    {
+      "path": "tools/agents/lib/corporate_actions.py",
+      "sha256": "158bec9fc116adfcd78b67cd6f44b013f123d199ffe5cb8469d5c3507006b449"
+    },
+    {
+      "path": "tools/agents/lib/feature_state.py",
+      "sha256": "f5220f0910c00868768ad72fdae09c061212ce937dc88b0b2411a27136d8738b"
+    },
+    {
+      "path": "tools/agents/lib/fund_universe_provenance.py",
+      "sha256": "caab66a5def1b491f4642e120928cb131891e5075770b9bee259b93936f88f32"
+    },
+    {
+      "path": "tools/agents/lib/fx.py",
+      "sha256": "80fdd1a625de06271d8342286d9623f03cf23ba45813d44df914e3cb879cd8f2"
+    },
+    {
+      "path": "tools/agents/lib/indicator_taxonomy.py",
+      "sha256": "50064c73c86067c51e8fcaca15cb43bd2fde0f26dc399a4a99e327e0872ad84b"
+    },
+    {
+      "path": "tools/agents/lib/kis_client.py",
+      "sha256": "0f1359b09eb19f47e35026dc7b0978bbec2fc3e01ae1b34e4545227b1f8bcb5b"
+    },
+    {
+      "path": "tools/agents/lib/krx_openapi_universe.py",
+      "sha256": "541e20f6fae12526b1e40cdd2fd78dd5501fd3552ab89757c3808e779a4bea3f"
+    },
+    {
+      "path": "tools/agents/lib/market_scope.py",
+      "sha256": "4efcc5dd14c13e5614640402f80efa5648d526f5d6464c8c1d3b6d5a8078bb94"
+    },
+    {
+      "path": "tools/agents/lib/pipeline_context_contracts.py",
+      "sha256": "c78a22d9631829fa927a434c5efc0f11efbbed0d7119a07f0bc93485765b5564"
+    },
+    {
+      "path": "tools/agents/lib/pipeline_state.py",
+      "sha256": "406b819c01456301d3a5193b136dc24d699368847cb1771d88e9a4a33ddf748e"
+    },
+    {
+      "path": "tools/agents/lib/portfolio_decision.py",
+      "sha256": "6b55ffc4b27d2ce486b335ee049584e63c5f0c45a6aa918371007c84ca9b3f3c"
+    },
+    {
+      "path": "tools/agents/lib/recommendation_history_payload.py",
+      "sha256": "7efa2c3a90ac33ce3d62cf3e80be8b3c8114b053d550ed5c021e30f5e19fc147"
+    },
+    {
+      "path": "tools/agents/lib/runtime.py",
+      "sha256": "9943f71d25c8e70cec7f4a2b2afe8dfbe1fdd7f4ceea9c4174b8e3db354492d3"
+    },
+    {
+      "path": "tools/agents/lib/supervisor_freshness.py",
+      "sha256": "e1cf416a8a80b352a1a7bf6bf1b89877dff9c4ef348efba0bb1ba42ced160d09"
+    },
+    {
+      "path": "tools/agents/lib/volatility_policy.py",
+      "sha256": "dbd56c3e7cefc2abcbb7161b2e19565db8dac2c77f1c46b2dbb05e8ccc1e6ac1"
+    },
+    {
+      "path": "tools/agents/market_context_agent.py",
+      "sha256": "8f1263b5febcfbc72626ff5c83e4d70e8c86ccdd77e4c7147689777b2e4e86b1"
+    },
+    {
+      "path": "tools/agents/market_context_director_agent.py",
+      "sha256": "0f1e5f11b02f462a049282c18182c4799820162d96c06c9e903ccfcdf99404c8"
+    },
+    {
+      "path": "tools/agents/market_issue_narrative_agent.py",
+      "sha256": "374b68863146c61c7db6f3dbab8fc28995e982114b30cb0714fb7228f9477e5b"
+    },
+    {
+      "path": "tools/agents/market_issue_scout_agent.py",
+      "sha256": "1e36e7da6327ce81c92f2c3ed57ba5bea8a956e9b8c009355e5a8dabc3452985"
+    },
+    {
+      "path": "tools/agents/market_mover_seed_agent.py",
+      "sha256": "bbb9b80243b4cda9ddb90c58072b7206946d88da08d407404b24b7af9df580f4"
+    },
+    {
+      "path": "tools/agents/market_news_issue_scout_agent.py",
+      "sha256": "ab91814ce37240243ac9d07bc38108b8361c299b7091a0314e82d93d25207849"
+    },
+    {
+      "path": "tools/agents/market_regime_gate_agent.py",
+      "sha256": "e3f1cfb9792a2dfa746a00aea6a3432274115dd36dc93b5f044bd8165047c8e6"
+    },
+    {
+      "path": "tools/agents/market_route_audit_agent.py",
+      "sha256": "b4131223fd20f349c1694dca58c302bae7e21aa66de79f9e0df4090c7da4a06e"
+    },
+    {
+      "path": "tools/agents/market_shock_mover_scout_agent.py",
+      "sha256": "5fbb413736ef2c0bb4b1d6a181250ba7542a2bc4c7e23a22f178584b9ddbd9a2"
+    },
+    {
+      "path": "tools/agents/morning_recommendation_report_agent.py",
+      "sha256": "da30ea3d3cdb9e37f2c45db6a804516a3d0ff9b6faaf1f47229317959dc23979"
+    },
+    {
+      "path": "tools/agents/multiple_testing_guard_agent.py",
+      "sha256": "9e213b071ccdab2fbe43a3893b789d8de6add04717730dcdfb398a32bf716383"
+    },
+    {
+      "path": "tools/agents/next_trade_issue_context_agent.py",
+      "sha256": "84a1317c1e8d2d02ea17ff6831f2b617a5263bdd3ed03426ba5ee7356ef35d7e"
+    },
+    {
+      "path": "tools/agents/opendart_disclosure_agent.py",
+      "sha256": "93192ac2b5762ad274732a5f5b44c688022651dcd82f5fe22fa4d9af69833100"
+    },
+    {
+      "path": "tools/agents/opendart_financial_agent.py",
+      "sha256": "28062fb3e99d3f2aad858d6cd81240495a109c9cd7d0051a3ec6883bdb2d24fc"
+    },
+    {
+      "path": "tools/agents/org_architecture_review_agent.py",
+      "sha256": "0134c97e0c03243f4944b3f141d6a4bc142c51e014dbc9da0af682248ce325a2"
+    },
+    {
+      "path": "tools/agents/org_evaluator_agent.py",
+      "sha256": "300c0e344151ba766e912544e80c6112f22dd27f19dbbae20dcc0cc4608cb4db"
+    },
+    {
+      "path": "tools/agents/org_improvement_guardian_agent.py",
+      "sha256": "e00f711c905b65698a0d5d69256cc3ca2b4869e295ac8510e319c6e2a17c7aee"
+    },
+    {
+      "path": "tools/agents/outcome_attribution_agent.py",
+      "sha256": "e67375154c594fe4fdf7535c9535c956405e651dc0d40f9148090ad6c0c307e9"
+    },
+    {
+      "path": "tools/agents/outcome_ledger_agent.py",
+      "sha256": "addb5048cc7304bf17292f9bec8166f80dbabb11acf4172018317e1cc1bdf339"
+    },
+    {
+      "path": "tools/agents/oversold_recovery_agent.py",
+      "sha256": "53bb576403a64f05876c9a7ea2de2bb44557b281949582a3d97ef7fce239f9be"
+    },
+    {
+      "path": "tools/agents/paper_fund_historical_replay_agent.py",
+      "sha256": "0ec49ec52d0687d21e6cf1eca6fc5677b82b2a839af24673ffcef63a877dabfc"
+    },
+    {
+      "path": "tools/agents/paper_fund_price_replay_agent.py",
+      "sha256": "6c4907a44b14709b28e040e54207a341321a4e66a9422fc4429f99e4d2abc9c7"
+    },
+    {
+      "path": "tools/agents/paper_fund_simulator_agent.py",
+      "sha256": "f804e32e3a8b915a9add5ea9b1b737fd7667961877d4a892aa78cfff86128fc0"
+    },
+    {
+      "path": "tools/agents/paper_trader_integrity_agent.py",
+      "sha256": "7cb4ccc4b2fbb5191022e3032d2c6a34e026de45206c2045a83b520584334cd9"
+    },
+    {
+      "path": "tools/agents/pipeline_smoke_check.py",
+      "sha256": "0f5c06985d8703adc109e87d8ac597e5591f595414d7b8b885d92d168942ae1b"
+    },
+    {
+      "path": "tools/agents/portfolio_risk_manager_agent.py",
+      "sha256": "5fa1ef4afe16eb97475510a94749ccea68d4a2509cee2de3dddb2f502682ba45"
+    },
+    {
+      "path": "tools/agents/positive_cohort_scout_agent.py",
+      "sha256": "3bba1312775c1e5b562353a39265cf4290b168a56eb52feb043dc58e5d7cd913"
+    },
+    {
+      "path": "tools/agents/prediction_market_signal_agent.py",
+      "sha256": "cec1abb0adea7301b07c386f59cfbba838fe095c63f31a7d4eff825c5a22b530"
+    },
+    {
+      "path": "tools/agents/profit_improvement_monitor_agent.py",
+      "sha256": "07026f8d73b9afcdda59c52ce087c38e1dc032824149b86ca69e965b63fdddf5"
+    },
+    {
+      "path": "tools/agents/pt_review.py",
+      "sha256": "329006e0cacdb05814107d8eca0cf74236f2d59b0d0af6b562d1fe5ac8c2af1c"
+    },
+    {
+      "path": "tools/agents/ray_ops_loop_agent.py",
+      "sha256": "939fb580cd97c370c96d1ced32e5ce2bd365aabd55b8c8114fa27f39470f0893"
+    },
+    {
+      "path": "tools/agents/recommendation_agent.py",
+      "sha256": "da406d8d85fb9f74bdc65a07d69dd7fc26105bd5e2da84e75da3bea6aae69d16"
+    },
+    {
+      "path": "tools/agents/recommendation_auditor.py",
+      "sha256": "cffd5498b13ff1ec354f356124ff8cbcd82dd31c8883806cd9c75049c5d7d9f0"
+    },
+    {
+      "path": "tools/agents/recommendation_calibration_agent.py",
+      "sha256": "88f1803ef13776838fb7cbd9b64815b6fc05343560bf7d93d0f7d71a012d543b"
+    },
+    {
+      "path": "tools/agents/recommendation_critic_agent.py",
+      "sha256": "0fdac454431a0abb1b99be6dd816bbff77e71ab5c0818a9c115feabbb9202583"
+    },
+    {
+      "path": "tools/agents/recommendation_desk_lead_agent.py",
+      "sha256": "a453679ba95e3a40913c391f39a33bbabf175a2bba948bf22327c40c2a5766a9"
+    },
+    {
+      "path": "tools/agents/recommendation_funnel_agent.py",
+      "sha256": "acb9a1a0978d9b5946c746ad36b307cca5ac924841c251cf1ed4daaab72cd826"
+    },
+    {
+      "path": "tools/agents/recommendation_horizon_router_agent.py",
+      "sha256": "3a2dbcb491cf60eabcc261bbb78d22a98ff977b5a3bbc9ab5fd8a7a213d151a8"
+    },
+    {
+      "path": "tools/agents/recommendation_intraday_monitor_agent.py",
+      "sha256": "38f45297e126c72c0751fe0f57db6b2f6aa1f9c4c079ee32beb407f865b30da9"
+    },
+    {
+      "path": "tools/agents/recommendation_market_context_agent.py",
+      "sha256": "629162cd98e85d7f785a59465762b4c0e548ef3484fb7a8976299831d72e4e39"
+    },
+    {
+      "path": "tools/agents/recommendation_outcome_tracker_agent.py",
+      "sha256": "6ea40b4505af0d396e5f472664e76c04685cbb688af38353c71c57f352311309"
+    },
+    {
+      "path": "tools/agents/recommendation_score_calibrator_agent.py",
+      "sha256": "9cebb250a2abd2675cbe179710beaef41bed0ed6c49205f6e2071eae8eb6f039"
+    },
+    {
+      "path": "tools/agents/regime_segmentation_agent.py",
+      "sha256": "65e12cec3c6b7712047af1eda0d1175776b2d589a567f0c43fa050b6919bbae9"
+    },
+    {
+      "path": "tools/agents/research_experiment_ledger_agent.py",
+      "sha256": "b63db0f9e2876040646e449ba9a595c9a698b9902c3cf86d3224b000611c0372"
+    },
+    {
+      "path": "tools/agents/research_hypothesis_agent.py",
+      "sha256": "7db4ba8e296faee20386bf7f378773add552b5582317c9246c639d65486bdad3"
+    },
+    {
+      "path": "tools/agents/research_org_orchestrator.py",
+      "sha256": "0b67c90a23ffd4ea3c7b4ab57182e864dfc568c71c2e6b0fd39fff2ed84c34fe"
+    },
+    {
+      "path": "tools/agents/research_org_run.py",
+      "sha256": "491d46207ba08e6bcd0f4350dc678fcb92008e8726ac431722681ea962befd05"
+    },
+    {
+      "path": "tools/agents/sec_edgar_disclosure_agent.py",
+      "sha256": "661e2fafde6f91b55e7ae1392b8aa6b3c563cfcebd587c364c7069bfa0a8a9da"
+    },
+    {
+      "path": "tools/agents/selective_admission_gate_agent.py",
+      "sha256": "7af80aa8799d1a449bb9c95f4cd4abb48c987e273d3ce4c2e0dca0ad775a90b7"
+    },
+    {
+      "path": "tools/agents/shadow_recommendation_agent.py",
+      "sha256": "98713974d703897baec233c341dfa0ca32a3ffba89227489d892792e42a74e6a"
+    },
+    {
+      "path": "tools/agents/short_horizon_profit_profile_agent.py",
+      "sha256": "7b3c2b1e84e0c05ae74f748f0e5e6380f333e0cecbe3cb860722684ea1af07ba"
+    },
+    {
+      "path": "tools/agents/simulation_validation_worker.py",
+      "sha256": "9e62311fee1040568e47767d93cd3e468975467874e8dbc22e68d1353e29491d"
+    },
+    {
+      "path": "tools/agents/smbs_fx_import_agent.py",
+      "sha256": "378d4d787cce92c5fd7199ec09b11d3435dc4280b4f1502c72bafc66f7bff91d"
+    },
+    {
+      "path": "tools/agents/stock_research_run.py",
+      "sha256": "4b097d44b0ab4dad8528c704c7e63c9cb28897151308f722c7fac304f4bf7437"
+    },
+    {
+      "path": "tools/agents/stop_timeout_quarantine_retest_agent.py",
+      "sha256": "0006faa5f31aee699b04798276bda9e219d4937222e6d1dfd7fe86ecb7bd0872"
+    },
+    {
+      "path": "tools/agents/strategy_context_outcome_ledger_agent.py",
+      "sha256": "5f46442266728816fb4f5673044020b105ee4803a06190cc447e1637195f8a12"
+    },
+    {
+      "path": "tools/agents/strategy_context_router_agent.py",
+      "sha256": "fad35f394a1049c0dfe9af8fefe3090ab255fa106f1654acce52a058503ea482"
+    },
+    {
+      "path": "tools/agents/strategy_director_agent.py",
+      "sha256": "0bcb6517c60a2c084dd20e8f95cf5590154fb948de1dbdd5c29b71370283ed5f"
+    },
+    {
+      "path": "tools/agents/strategy_family_manager_agent.py",
+      "sha256": "598d2d80a642480655bac1c2b761a8ab9c297b5ee4cbf812ca8f78cdd59385d9"
+    },
+    {
+      "path": "tools/agents/strategy_generator_agent.py",
+      "sha256": "997d78d9b8f581666cf7828dbc60720817cbdc63e1edcc7c20de13eef02425ad"
+    },
+    {
+      "path": "tools/agents/strategy_lifecycle_agent.py",
+      "sha256": "fe99060ae936ed1ffc2dfb0bfc3eb6c4dbac47b723563cf8fb99831b771d1fab"
+    },
+    {
+      "path": "tools/agents/strategy_novelty_pruner.py",
+      "sha256": "1f0c71a77a57f9f8883164061ebd002c74f4501d9c66ef1a9984f2d9349177bb"
+    },
+    {
+      "path": "tools/agents/strategy_success_optimizer_agent.py",
+      "sha256": "aab22ceb013fbdda2a527603eb56d61d397e3e4aed4bb21505f93a3a5485dace"
+    },
+    {
+      "path": "tools/agents/strategy_tail_risk_filter_agent.py",
+      "sha256": "da03ff8d5d58b6a68a07a56cde03e289af15a1d5b6e45925aeb43b20fdae107e"
+    },
+    {
+      "path": "tools/agents/suborg_summary_agent.py",
+      "sha256": "1caf78ddb32ae3a254565803fa2aa7d9dbedc8fde96cd6729390b29a2779dfa4"
+    },
+    {
+      "path": "tools/agents/supply_close_strength_scout_agent.py",
+      "sha256": "d61da8de91ff9b801fab3faa54eb5a5661d77201a7aa3f09cbddf3cb44c05fb4"
+    },
+    {
+      "path": "tools/agents/supply_weight_evaluator_agent.py",
+      "sha256": "f3783f65e6d008492a07e9e4f8074922f0aa069efeca2301c00a9f5d2c5e6e03"
+    },
+    {
+      "path": "tools/agents/symbol_review_agent.py",
+      "sha256": "561d3ba94d875a0d92fe0198d947ce1cc72f0225510324ca7a9ac4a950ba511e"
+    },
+    {
+      "path": "tools/agents/target_return_adjustment_evaluator_agent.py",
+      "sha256": "651c28305d1869457d84c51023ef8fadc7955168275526cf246186c674211829"
+    },
+    {
+      "path": "tools/agents/theme_spillover_backtest_agent.py",
+      "sha256": "9cd34d22b67660ce9cf24b951e0ea5c1b852f5d7086345b7a1b23fb3531f852f"
+    },
+    {
+      "path": "tools/agents/universe_curator.py",
+      "sha256": "97557cea1dae3e65edc60d7fbc45943f7025ca00c5d43a705fda665effe3f849"
+    },
+    {
+      "path": "tools/agents/universe_discovery_agent.py",
+      "sha256": "c259f21a97174af3dc8c0f434fc4f2823b67e4798a8eac3f9a1c18e1b909fb21"
+    },
+    {
+      "path": "tools/agents/universe_scout.py",
+      "sha256": "bb834523eb16c359b246042244ccd26d6e67524f146f9a5c72fbd9eedc8c5fd0"
+    },
+    {
+      "path": "tools/agents/us_route_eligibility_agent.py",
+      "sha256": "3229d2bd9d62cc31f6f73805a843b42cc1310fa4bba525cc06d053f7ba8e7a62"
+    },
+    {
+      "path": "tools/agents/validation_capacity_planner.py",
+      "sha256": "24a341dd97d54cf76dee2c983ba14c09f360595f9b407cf89f9c9c3ae68986a6"
+    },
+    {
+      "path": "tools/agents/volatility_harvest_retest_agent.py",
+      "sha256": "8c2854c7b91c13fd130a05da74f407f773bbd7d4aedefa6505447a881813a5e1"
+    },
+    {
+      "path": "tools/agents/walk_forward_agent.py",
+      "sha256": "08a252dce35349fc4c25f43454ab4088a254e4fee7177a6c90805ae86b47b80d"
+    },
+    {
+      "path": "tools/diagnostics/paper_trader_contract_check.py",
+      "sha256": "8a720416c6e3bf978112eec2fd10fdd5d646671aa89e110c534c199f7136afbd"
+    },
+    {
+      "path": "tools/execution/__init__.py",
+      "sha256": "f59c9473c02ca193097977831008fc2385a802ab429595792d1cfcbfbd3e6003"
+    },
+    {
+      "path": "tools/execution/order_proposals.py",
+      "sha256": "8d00c22f3c7ea7dc3e9cf865e563fd7f31dc76291cfce7a870773b55e0250ec7"
+    },
+    {
+      "path": "tools/maintenance/archive_history_tables.py",
+      "sha256": "8b12659516058210183582455689a9347fd07a4ab303c74eee3fb0b59439bf91"
+    }
+  ],
+  "unchanged_count": 268
+}

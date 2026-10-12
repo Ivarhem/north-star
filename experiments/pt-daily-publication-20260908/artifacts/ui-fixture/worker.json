@@ -1,0 +1,7 @@
+{
+  "status": "unknown",
+  "worker": {
+    "last_run_at": "2026-09-08T12:00:00+00:00",
+    "cadence_recommendation": "3m"
+  }
+}

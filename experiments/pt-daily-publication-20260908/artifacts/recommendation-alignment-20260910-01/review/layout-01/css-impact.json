@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "css_exact_changes": [
+    "overview .preview-cards fixed3 -> implicit equal-width tracks",
+    "mobile .preview-cards row flow; existing one-column template preserved"
+  ],
+  "component_exact_changes": [
+    "two dt labels only"
+  ],
+  "other_css_spacing_heights_tokens_unchanged": true,
+  "actual_geometry_observed_by_native": false
+}

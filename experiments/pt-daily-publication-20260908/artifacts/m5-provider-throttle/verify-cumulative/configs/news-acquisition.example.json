@@ -1,0 +1,29 @@
+{
+  "schema": "pt.acquisition.v1",
+  "feeds": [
+    "https://replace-with-verified-feed-1.invalid/broad-economy.xml",
+    "https://replace-with-verified-feed-2.invalid/broad-markets.xml",
+    "https://replace-with-verified-feed-3.invalid/broad-business.xml"
+  ],
+  "price_limit": 2,
+  "price_sources": [
+    {
+      "adapter": "yahoo_chart",
+      "symbol": "005930.KS",
+      "market": "KR",
+      "exchange": "XKRX",
+      "provider_exchange": "KSC",
+      "timezone": "Asia/Seoul",
+      "currency": "KRW"
+    },
+    {
+      "adapter": "yahoo_chart",
+      "symbol": "NVDA",
+      "market": "US",
+      "exchange": "NASDAQ",
+      "provider_exchange": "NMS",
+      "timezone": "America/New_York",
+      "currency": "USD"
+    }
+  ]
+}

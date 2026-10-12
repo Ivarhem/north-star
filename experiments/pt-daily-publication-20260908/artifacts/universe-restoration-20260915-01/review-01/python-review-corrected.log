@@ -1,0 +1,11 @@
+test_alpha_actual_path_and_known_risk_not_requested_or_recommended (tests_terminal.test_universe_review.Review.test_alpha_actual_path_and_known_risk_not_requested_or_recommended) ... ok
+test_new_kr_us_names_and_existing_alias_bidirectional_revalidated (tests_terminal.test_universe_review.Review.test_new_kr_us_names_and_existing_alias_bidirectional_revalidated) ... ok
+test_official_oracle_full_identity_risk_and_alphanumeric_partition (tests_terminal.test_universe_review.Review.test_official_oracle_full_identity_risk_and_alphanumeric_partition) ... ok
+test_preflight_and_unknown_wire_failure_have_distinct_attempts (tests_terminal.test_universe_review.Review.test_preflight_and_unknown_wire_failure_have_distinct_attempts) ... ok
+test_sticky_business_failure_does_not_advance_unattempted_cursor (tests_terminal.test_universe_review.Review.test_sticky_business_failure_does_not_advance_unattempted_cursor) ... ok
+test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules (tests_terminal.test_universe_review.Review.test_ticker_short_and_ambiguous_names_stay_unlinked_with_finite_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 13.058s
+
+OK

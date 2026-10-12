@@ -1,0 +1,21 @@
+{
+  "actual_numeric_publication_verified": false,
+  "archive_sha256": "5ae3e9c856f518bc2d44da73fa545fac286ec18a773b400adaa11ec2777905da",
+  "changed_files": 12,
+  "excluded": [
+    "operating policy",
+    "credentials",
+    "cache",
+    "state",
+    "databases",
+    "accounts",
+    "real provider or article bodies"
+  ],
+  "frozen_at": "2026-09-16T03:03:31.296686+00:00",
+  "local_implementation_complete": true,
+  "manifest_sha256": "fa1a2009712085cfa9cea1304540c453645504545430c623e5b6e383dd6c7d72",
+  "operator_qa_complete": false,
+  "production_deployed": false,
+  "release_ready": false,
+  "source_count": 154
+}

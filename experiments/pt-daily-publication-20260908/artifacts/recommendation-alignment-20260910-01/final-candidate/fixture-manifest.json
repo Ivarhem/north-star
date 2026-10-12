@@ -1,0 +1,10 @@
+{
+  "generated/fixture.json": "23d26505e7d10ea0d01df05f255ef1438c94a772d60239d29094917963798523",
+  "ui/fixture.json": "69a19c0beebbb7ec0405cb73009b24221fa880d6875d768cb67ac3bdd16f4ec7",
+  "rendered/current.html": "87d2a15f64df0dcaa22a1297915b87dadc3eeca7081b8b5ba5684df8d7668d40",
+  "rendered/detail.html": "fb4fb958dbfef12b7fd91516f61678cf053ef1de4b92a2c792553b88d9fbb86e",
+  "rendered/failed.html": "f88c00524c45c59f30254da161cb41dadd5e31bad38bf172d4b191e8bdad94a8",
+  "rendered/past.html": "986a6fe19073615277c9ee3cc6288896f75cdb25ebf13d3581249c74d3d00d8b",
+  "rendered/unavailable.html": "76927f26f6478196e2d0b9efac5a7de75255a1a227dbfe671d8e9a583eff3f98",
+  "rendered/zero.html": "e11c1a77c21fd3b2892e34a092f47bbc5f4509fb961c1bebf110f5a28bb31b72"
+}

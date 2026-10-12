@@ -1,0 +1,12 @@
+{
+  "baseline_count": 60,
+  "rss_symbol": null,
+  "rss_market": null,
+  "rss_entity_mentions": null,
+  "event_times": [
+    "2026-09-09T03:00:00+00:00",
+    "2026-09-09T03:30:00Z",
+    "2026-09-08T00:00:00Z"
+  ],
+  "chronological": false
+}

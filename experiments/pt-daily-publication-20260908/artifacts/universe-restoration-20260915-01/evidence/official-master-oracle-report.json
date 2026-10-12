@@ -1,0 +1,759 @@
+{
+  "schema": 1,
+  "created_at": "2026-09-15T08:17:11.022184+00:00",
+  "method": "independent standard-library oracle; official parser AST literal arrays only, official source never executed",
+  "markets": {
+    "KOSPI": {
+      "zip_sha256": "8c4fd98a0385bdf71525186d1639529dee586a2871971abb3edced7562c674c3",
+      "parser_sha256": "135ed22451832935f3d962d1997a05726aaec84cc9d1472ff40ea24685edd0d4",
+      "member": "kospi_code.mst",
+      "member_bytes": 745331,
+      "member_sha256": "27012430d14c90a8002c9f252c3b032388a6918ac48f87b156ac129559a40d89",
+      "member_datetime_without_timezone": [
+        2026,
+        9,
+        15,
+        8,
+        45,
+        4
+      ],
+      "rows": 2579,
+      "unique_symbols": 2579,
+      "duplicate_symbols": {},
+      "first_exclusion_partition": {
+        "not_ST": 1664,
+        "stock_identity_eligible": 804,
+        "not_common_or_unknown": 111
+      },
+      "overlapping_identity_reasons": {
+        "not_ST": 1664,
+        "invalid_six_char_identifier": 462,
+        "not_common_or_unknown": 111
+      },
+      "distributions": {
+        "group": {
+          "BC": 87,
+          "ST": 915,
+          "EF": 1172,
+          "RT": 23,
+          "PF": 2,
+          "IF": 2,
+          "MF": 1,
+          "DR": 1,
+          "SW": 4,
+          "SR": 1,
+          "EN": 370,
+          "FS": 1
+        },
+        "preferred": {
+          "0": 2468,
+          "2": 21,
+          "1": 78,
+          "9": 12
+        },
+        "spac": {
+          "N": 2579
+        },
+        "halt": {
+          "N": 2547,
+          "Y": 32
+        },
+        "liquidation": {
+          "N": 2578,
+          "Y": 1
+        },
+        "management": {
+          "N": 2535,
+          "Y": 44
+        },
+        "low_liquidity": {
+          "N": 2558,
+          "Y": 21
+        },
+        "warning": {
+          "00": 2578,
+          "02": 1
+        },
+        "etp": {
+          "": 1035,
+          "2": 1156,
+          "5": 2,
+          "8": 16,
+          "3": 367,
+          "4": 1,
+          "9": 2
+        }
+      },
+      "tail_width": 227,
+      "attribute_fields": 70,
+      "raw_row_bytes_without_newline": 288,
+      "group_ST": 915,
+      "ST_common": 804,
+      "stock_six_digits": 801,
+      "stock_six_alphanumeric": 804,
+      "stock_non_numeric_examples": [
+        {
+          "symbol": "0120G0",
+          "name": "삼양바이오팜"
+        },
+        {
+          "symbol": "0126Z0",
+          "name": "삼성에피스홀딩스"
+        },
+        {
+          "symbol": "0220W0",
+          "name": "한화머시너리앤서비스홀딩스"
+        }
+      ],
+      "risk_exclusions_overlap": {
+        "management:Y": 35,
+        "halt:Y": 25,
+        "no_positive_prior_volume": 25,
+        "liquidation:Y": 1,
+        "outside_numeric_only_identifier": 3,
+        "warning:02": 1,
+        "low_liquidity:Y": 2
+      },
+      "diagnostic_risk_screen_pass": 753
+    },
+    "KOSDAQ": {
+      "zip_sha256": "58cfc9a0b8e4f9affc2ebc12dccc983e01575462e4dd703bdc525cbbe93e8891",
+      "parser_sha256": "fcacb0f401c745bf1810c731a1c533d16ff6af83729ca0771faab876cd0e56bc",
+      "member": "kosdaq_code.mst",
+      "member_bytes": 515909,
+      "member_sha256": "2b7c6473d139004c90373efb49bb070da918c7c06aa67b61e45901a00694a4a8",
+      "member_datetime_without_timezone": [
+        2026,
+        9,
+        15,
+        7,
+        35,
+        4
+      ],
+      "rows": 1823,
+      "unique_symbols": 1823,
+      "duplicate_symbols": {},
+      "first_exclusion_partition": {
+        "not_ST": 20,
+        "stock_identity_eligible": 1800,
+        "not_common_or_unknown": 3
+      },
+      "overlapping_identity_reasons": {
+        "not_ST": 20,
+        "not_common_or_unknown": 3
+      },
+      "distributions": {
+        "group": {
+          "FS": 11,
+          "ST": 1803,
+          "DR": 9
+        },
+        "preferred": {
+          "0": 1820,
+          "2": 2,
+          "9": 1
+        },
+        "spac": {
+          "N": 1752,
+          "Y": 71
+        },
+        "halt": {
+          "Y": 89,
+          "N": 1734
+        },
+        "liquidation": {
+          "N": 1817,
+          "Y": 6
+        },
+        "management": {
+          "N": 1686,
+          "Y": 137
+        },
+        "low_liquidity": {
+          "N": 1821,
+          "Y": 2
+        },
+        "warning": {
+          "00": 1785,
+          "01": 21,
+          "02": 16,
+          "03": 1
+        },
+        "etp": {
+          "": 1823
+        }
+      },
+      "tail_width": 221,
+      "attribute_fields": 64,
+      "raw_row_bytes_without_newline": 282,
+      "group_ST": 1803,
+      "ST_common": 1800,
+      "stock_six_digits": 1747,
+      "stock_six_alphanumeric": 1800,
+      "stock_non_numeric_examples": [
+        {
+          "symbol": "0001A0",
+          "name": "덕양에너젠"
+        },
+        {
+          "symbol": "0004V0",
+          "name": "엔비알모션"
+        },
+        {
+          "symbol": "0004Y0",
+          "name": "디비금융제14호스팩"
+        },
+        {
+          "symbol": "0007C0",
+          "name": "아크릴"
+        },
+        {
+          "symbol": "0007J0",
+          "name": "인벤테라"
+        },
+        {
+          "symbol": "0008Z0",
+          "name": "에스엔시스"
+        },
+        {
+          "symbol": "0009K0",
+          "name": "에임드바이오"
+        },
+        {
+          "symbol": "0010F0",
+          "name": "보원케미칼"
+        },
+        {
+          "symbol": "0010V0",
+          "name": "제이피아이헬스케어"
+        },
+        {
+          "symbol": "0011A0",
+          "name": "액스비스"
+        },
+        {
+          "symbol": "0011T0",
+          "name": "채비"
+        },
+        {
+          "symbol": "0013V0",
+          "name": "삼진식품"
+        },
+        {
+          "symbol": "0015G0",
+          "name": "그린광학"
+        },
+        {
+          "symbol": "0015N0",
+          "name": "아로마티카"
+        },
+        {
+          "symbol": "0015S0",
+          "name": "페스카로"
+        },
+        {
+          "symbol": "0017J0",
+          "name": "세미티에스"
+        },
+        {
+          "symbol": "0037T0",
+          "name": "KB제32호스팩"
+        },
+        {
+          "symbol": "0039P0",
+          "name": "매드업"
+        },
+        {
+          "symbol": "0041B0",
+          "name": "교보18호스팩"
+        },
+        {
+          "symbol": "0041J0",
+          "name": "엘에스스팩1호"
+        },
+        {
+          "symbol": "0041L0",
+          "name": "하나35호스팩"
+        },
+        {
+          "symbol": "0044K0",
+          "name": "삼성스팩10호"
+        },
+        {
+          "symbol": "0054V0",
+          "name": "엔에이치스팩32호"
+        },
+        {
+          "symbol": "0068Y0",
+          "name": "비엔케이제3호스팩"
+        },
+        {
+          "symbol": "0071M0",
+          "name": "삼성스팩11호"
+        },
+        {
+          "symbol": "0072Z0",
+          "name": "KB제33호스팩"
+        },
+        {
+          "symbol": "0082N0",
+          "name": "카나프테라퓨틱스"
+        },
+        {
+          "symbol": "0088D0",
+          "name": "메리츠제1호스팩"
+        },
+        {
+          "symbol": "0088M0",
+          "name": "메쥬"
+        },
+        {
+          "symbol": "0091W0",
+          "name": "신영스팩11호"
+        }
+      ],
+      "risk_exclusions_overlap": {
+        "outside_numeric_only_identifier": 53,
+        "spac:Y": 71,
+        "management:Y": 134,
+        "halt:Y": 87,
+        "no_positive_prior_volume": 85,
+        "liquidation:Y": 6,
+        "warning:01": 20,
+        "warning:02": 16,
+        "no_positive_base": 3,
+        "warning:03": 1
+      },
+      "diagnostic_risk_screen_pass": 1533
+    },
+    "NAS": {
+      "zip_sha256": "23c668e9b79e95f0a2302eea4842954bd558d5934b9de6cd74f82b3fede4881d",
+      "parser_sha256": "063be09b764645ac0a99a559c4324ba2c22436f0eb88acf71d78d3c998c393a8",
+      "member": "NASMST.COD",
+      "member_bytes": 690232,
+      "member_sha256": "f15c8f5b4de12f514cf56469dfe6b25d9a661a00cd394d1197cd02e161b1753b",
+      "member_datetime_without_timezone": [
+        2026,
+        9,
+        14,
+        17,
+        10,
+        16
+      ],
+      "rows": 5237,
+      "unique_symbols": 5237,
+      "duplicate_symbols": {},
+      "first_exclusion_partition": {
+        "not_stock_type2": 1296,
+        "stock_identity_eligible": 3941
+      },
+      "overlapping_identity_reasons": {
+        "not_stock_type2": 1296
+      },
+      "distributions": {
+        "Security type(1:Index,2:Stock,3:ETP(ETF),4:Warrant)": {
+          "3": 1296,
+          "2": 3941
+        },
+        "DR 여부(Y/N)": {
+          "N": 5223,
+          "Y": 14
+        },
+        "data type": {
+          "": 5237
+        },
+        "Tick size Type": {
+          "0": 4530,
+          "1": 707
+        },
+        "구분코드(001:ETF,002:ETN,003:ETC,004:Others,005:VIX Underlying ETF,006:VIX Underlying ETN)": {
+          "001": 1259,
+          "": 3941,
+          "000": 17,
+          "004": 15,
+          "005": 2,
+          "002": 3
+        }
+      },
+      "fields": 24,
+      "header_present": false,
+      "first_data_symbol": "AAAP",
+      "type2_stock": 3941,
+      "type2_narrow_identifier": 3941,
+      "type2_special_identifiers": 0,
+      "special_examples": [],
+      "DR_yes_in_type2": 14,
+      "no_positive_base_in_type2": 4
+    },
+    "NYS": {
+      "zip_sha256": "00cf39b83569faa77e9212f6ddbe4fbd4f97fd8d42bd70295653347e90a51436",
+      "parser_sha256": "063be09b764645ac0a99a559c4324ba2c22436f0eb88acf71d78d3c998c393a8",
+      "member": "NYSMST.COD",
+      "member_bytes": 370723,
+      "member_sha256": "7f1d993a45c6ecb2d801c5c331bb974197578f87fba43e19d337ca1170a7bfc5",
+      "member_datetime_without_timezone": [
+        2026,
+        9,
+        14,
+        17,
+        10,
+        16
+      ],
+      "rows": 2850,
+      "unique_symbols": 2850,
+      "duplicate_symbols": {},
+      "first_exclusion_partition": {
+        "stock_identity_eligible": 2033,
+        "outside_narrow_identifier": 439,
+        "not_stock_type2": 378
+      },
+      "overlapping_identity_reasons": {
+        "outside_narrow_identifier": 439,
+        "not_stock_type2": 378
+      },
+      "distributions": {
+        "Security type(1:Index,2:Stock,3:ETP(ETF),4:Warrant)": {
+          "2": 2472,
+          "3": 378
+        },
+        "DR 여부(Y/N)": {
+          "N": 2779,
+          "Y": 71
+        },
+        "data type": {
+          "": 2850
+        },
+        "Tick size Type": {
+          "0": 2516,
+          "1": 334
+        },
+        "구분코드(001:ETF,002:ETN,003:ETC,004:Others,005:VIX Underlying ETF,006:VIX Underlying ETN)": {
+          "": 2472,
+          "001": 77,
+          "004": 301
+        }
+      },
+      "fields": 24,
+      "header_present": false,
+      "first_data_symbol": "A",
+      "type2_stock": 2472,
+      "type2_narrow_identifier": 2033,
+      "type2_special_identifiers": 439,
+      "special_examples": [
+        {
+          "symbol": "AAC/UN",
+          "name": "ARES ACQUISITION CORPORATION III UNIT 1 ORD SHS CL A & 1"
+        },
+        {
+          "symbol": "ABR/D",
+          "name": "ARBOR REALTY TRUST INC 6.375% SERIES D CUMULATIVE RED PFD ST"
+        },
+        {
+          "symbol": "ABR/E",
+          "name": "ARBOR REALTY TRUST INC SER E CUM RED PFD SHS"
+        },
+        {
+          "symbol": "ABR/F",
+          "name": "ARBOR REALTY TRUST INC 6.25% SER F FXD/FLTG RATE CUMULATIVE"
+        },
+        {
+          "symbol": "ACP/A",
+          "name": "ABRDN INCOME CREDIT STRATEGIES FUND 5.250% CUM PERPETUAL PFD"
+        },
+        {
+          "symbol": "ACR/C",
+          "name": "ACRES COMMERCIAL REALTY CORP 8.625% CUM RED FXD TO FLOATING"
+        },
+        {
+          "symbol": "ACR/D",
+          "name": "ACRES COMMERCIAL REALTY CORP 7.875% CUM RED PREF SER D"
+        },
+        {
+          "symbol": "ADC/A",
+          "name": "AGREE REALTY CORP DEP SHS EA REP 1/1000 CUM PFD STK SR A"
+        },
+        {
+          "symbol": "AGM/A",
+          "name": "FEDERAL AGRICULTURAL MORTGAGE CORP"
+        },
+        {
+          "symbol": "AGM/D",
+          "name": "FEDERAL AGRICULTURAL MORTGAGE CORP 5.7% NON CUMULATIVE PREFE"
+        },
+        {
+          "symbol": "AGM/E",
+          "name": "FEDERAL AGRICULTURAL MORTGAGE CORP 5.7% NON CUMULATIVE PREFE"
+        },
+        {
+          "symbol": "AGM/F",
+          "name": "FEDERAL AGRICULTURAL MORTGAGE CORP 5.250% NON CUM PREF STOCK"
+        },
+        {
+          "symbol": "AGM/G",
+          "name": "FEDERAL AGRICULTURAL MORTGAGE CORP 4.875% NON CUMULATIVE PRE"
+        },
+        {
+          "symbol": "AGM/H",
+          "name": "FEDERAL AGRICULTURAL MORTGAGE CORP NON-CUMULATIVE PFD SER H"
+        },
+        {
+          "symbol": "AGM/I",
+          "name": "FEDERAL AGRICULTURAL MORTGAGE CORP 6.875 NON CUMULATIVE PREF"
+        },
+        {
+          "symbol": "AHL/D",
+          "name": "ASPEN INSURANCE HLDGS 5.625%NON CUM PERP PFD SHS USD25"
+        },
+        {
+          "symbol": "AHL/E",
+          "name": "ASPEN INSURANCE HLDGS 5.625 DEP SHS REP 1/1000TH PFD SHS"
+        },
+        {
+          "symbol": "AHL/F",
+          "name": "ASPEN INSURANCE HLDGS 7 DEP SHS EA REP 1/1000TH INT PFD"
+        },
+        {
+          "symbol": "AHRT/A",
+          "name": "AH REALTY TRUST INC 6.75% CUM RED PERP PREF STOCK SERIES A"
+        },
+        {
+          "symbol": "AHT/D",
+          "name": "ASHFORD HOSPITALITY TRUST INC 8.45% CUM PRF STK SER D  USD25"
+        },
+        {
+          "symbol": "AHT/F",
+          "name": "ASHFORD HOSPITALITY TRUST INC 7.375% PFD CUM SER F USD25"
+        },
+        {
+          "symbol": "AHT/G",
+          "name": "ASHFORD HOSPITALITY TRUST INC CUM PFD SER G"
+        },
+        {
+          "symbol": "AHT/H",
+          "name": "ASHFORD HOSPITALITY TRUST INC 7.50% CUMULATIVE PRFD STK SER"
+        },
+        {
+          "symbol": "AHT/I",
+          "name": "ASHFORD HOSPITALITY TRUST INC 7.5% CUM PREF SHS SERIES I USD"
+        },
+        {
+          "symbol": "AIIA/UN",
+          "name": "AI INFRSTR ACQUISITION CORP UNIT 1 COM & 1 RT"
+        },
+        {
+          "symbol": "AKO/A",
+          "name": "EMBOTELLADORA ANDINA SA SPON ADR-EACH REPR 6 SER A PRF NPV"
+        },
+        {
+          "symbol": "AKO/B",
+          "name": "EMBOTELLADORA ANDINA SA SPON ADR-EACH REPR 6 SER B PRF NPV"
+        },
+        {
+          "symbol": "ALB/A",
+          "name": "ALBEMARLE CORP 7.25% DEP SHS REP 1/20TH SER A"
+        },
+        {
+          "symbol": "ALL/B",
+          "name": "ALLSTATE CORP 5.1% PREF 15/01/2053"
+        },
+        {
+          "symbol": "ALL/H",
+          "name": "ALLSTATE CORP DEP SHS REP 1/1000 NON CUM PER PRF SER H"
+        }
+      ],
+      "DR_yes_in_type2": 71,
+      "no_positive_base_in_type2": 0
+    },
+    "AMS": {
+      "zip_sha256": "62978038be90c8cf3adc5751cb6dfc65f1041ec0e4d599053c67990c74e0c54f",
+      "parser_sha256": "063be09b764645ac0a99a559c4324ba2c22436f0eb88acf71d78d3c998c393a8",
+      "member": "AMSMST.COD",
+      "member_bytes": 719999,
+      "member_sha256": "db38a500819938c852fe801bc98a7bd9dbc1258482bb0136169b9db82f8a91e3",
+      "member_datetime_without_timezone": [
+        2026,
+        9,
+        14,
+        17,
+        10,
+        16
+      ],
+      "rows": 4690,
+      "unique_symbols": 4690,
+      "duplicate_symbols": {},
+      "first_exclusion_partition": {
+        "not_stock_type2": 4414,
+        "stock_identity_eligible": 255,
+        "outside_narrow_identifier": 21
+      },
+      "overlapping_identity_reasons": {
+        "not_stock_type2": 4414,
+        "outside_narrow_identifier": 21
+      },
+      "distributions": {
+        "Security type(1:Index,2:Stock,3:ETP(ETF),4:Warrant)": {
+          "3": 4414,
+          "2": 276
+        },
+        "DR 여부(Y/N)": {
+          "N": 4689,
+          "Y": 1
+        },
+        "data type": {
+          "": 4690
+        },
+        "Tick size Type": {
+          "0": 4648,
+          "1": 42
+        },
+        "구분코드(001:ETF,002:ETN,003:ETC,004:Others,005:VIX Underlying ETF,006:VIX Underlying ETN)": {
+          "001": 4270,
+          "000": 35,
+          "": 276,
+          "004": 34,
+          "002": 63,
+          "003": 1,
+          "005": 8,
+          "006": 3
+        }
+      },
+      "fields": 24,
+      "header_present": false,
+      "first_data_symbol": "AAA",
+      "type2_stock": 276,
+      "type2_narrow_identifier": 255,
+      "type2_special_identifiers": 21,
+      "special_examples": [
+        {
+          "symbol": "BCV/A",
+          "name": "BANCROFT FUND LTD 5.375% PFD CUM SER A"
+        },
+        {
+          "symbol": "ECF/A",
+          "name": "ELLSWORTH GROWTH AND INCOME FUND LT 5.25% CUM PFD SHS SERIES"
+        },
+        {
+          "symbol": "GGN/B",
+          "name": "GAMCO GLOBAL GOLD NAT RES & INCOME 5% PREF SER  B  USD25"
+        },
+        {
+          "symbol": "GLU/A",
+          "name": "GABELLI GLOBAL UTILITY & INCOME TR 6% CUM PREF A(PUT&38"
+        },
+        {
+          "symbol": "GLU/B",
+          "name": "GABELLI GLOBAL UTILITY & INCOME TR CUM PUTTABLE AND CALL"
+        },
+        {
+          "symbol": "GPUS/D",
+          "name": "HYPERSCALE DATA INC 13.00%CUM RED PER PREF STK SER D USD25"
+        },
+        {
+          "symbol": "LEGO/UN",
+          "name": "LEGATO MRG CORP IV UNITS 1 ORD & 1/3 WT"
+        },
+        {
+          "symbol": "OPP/C",
+          "name": "RIVERNORTH DOUBLELINE STRGIC OPP FD 6.00% SERIES C TERM PREF"
+        },
+        {
+          "symbol": "PCG/A",
+          "name": "PACIFIC GAS & ELECTRIC CO 6% 1ST CUM RED PFD USD25"
+        },
+        {
+          "symbol": "PCG/B",
+          "name": "PACIFIC GAS & ELECTRIC CO 5 1/2% 1ST CUM PFD USD25"
+        },
+        {
+          "symbol": "PCG/C",
+          "name": "PACIFIC GAS & ELECTRIC CO 5% 1ST CUM PFD USD25"
+        },
+        {
+          "symbol": "PCG/D",
+          "name": "PACIFIC GAS & ELECTRIC CO 5% 1ST CUM RED PFD USD25"
+        },
+        {
+          "symbol": "PCG/E",
+          "name": "PACIFIC GAS & ELECTRIC CO 5% 1ST CUM RED A PFD USD25"
+        },
+        {
+          "symbol": "PCG/G",
+          "name": "PACIFIC GAS & ELECTRIC CO 4.80% 1ST CUM RED PFD USD25"
+        },
+        {
+          "symbol": "PCG/H",
+          "name": "PACIFIC GAS & ELECTRIC CO 4.50% 1ST CUM RED PFD USD25"
+        },
+        {
+          "symbol": "PCG/I",
+          "name": "PACIFIC GAS & ELECTRIC CO 4.36% 1ST CUM RED PFD USD25"
+        },
+        {
+          "symbol": "PHXE/",
+          "name": "PHOENIX ENERGY ONE LLC 10% PFD SER A REPSTG LLC INTS"
+        },
+        {
+          "symbol": "PW/A",
+          "name": "POWER REIT 7.75% CUM RED PERP PFD SHS SER A USD25"
+        },
+        {
+          "symbol": "SACH/A",
+          "name": "SACHEM CAPITAL CORP 7.75% SERIES A REDEEMABLE PREFERRED STCK"
+        },
+        {
+          "symbol": "TONT/UN",
+          "name": "GRAF GLOBAL CORP UNIT 1 ORD SHS CL A & 1/2 WT EXP"
+        },
+        {
+          "symbol": "UAC/UN",
+          "name": "UNITED ACQUISITION CORPORATION I UNITS CONS OF 1 CL A ORD &"
+        }
+      ],
+      "DR_yes_in_type2": 1,
+      "no_positive_base_in_type2": 0
+    }
+  },
+  "artifact_hashes": {
+    "amsmst.cod.zip": "62978038be90c8cf3adc5751cb6dfc65f1041ec0e4d599053c67990c74e0c54f",
+    "kis_kosdaq_code_mst.py": "fcacb0f401c745bf1810c731a1c533d16ff6af83729ca0771faab876cd0e56bc",
+    "kis_kospi_code_mst.py": "135ed22451832935f3d962d1997a05726aaec84cc9d1472ff40ea24685edd0d4",
+    "kosdaq-master-format.h": "d1660f8a3829cff4bcfc5c4e4f4bce588fa36f6f3dd388471c70d0776ea139d4",
+    "kosdaq_code.mst.zip": "58cfc9a0b8e4f9affc2ebc12dccc983e01575462e4dd703bdc525cbbe93e8891",
+    "kospi-master-format.h": "383cb7a4bb6f7359bc742781afd18f87c95e9a939502d2e548593a1be0de24e4",
+    "kospi_code.mst.zip": "8c4fd98a0385bdf71525186d1639529dee586a2871971abb3edced7562c674c3",
+    "nasmst.cod.zip": "23c668e9b79e95f0a2302eea4842954bd558d5934b9de6cd74f82b3fede4881d",
+    "nysmst.cod.zip": "00cf39b83569faa77e9212f6ddbe4fbd4f97fd8d42bd70295653347e90a51436",
+    "overseas-master-format.h": "f865e24e9943e893dbee21e71c0fd27576afec0af10528fa13208070d0c85a3f",
+    "overseas_stock_code.py": "063be09b764645ac0a99a559c4324ba2c22436f0eb88acf71d78d3c998c393a8"
+  },
+  "definitions": {
+    "KR_identity_narrow": "[0-9]{6}",
+    "KR_identity_alphanumeric": "[A-Z0-9]{6}",
+    "KR_stock": "group ST and preferred 0",
+    "US_stock": "security type 2; not asserted to equal common shares",
+    "US_identifier_narrow": "[A-Z][A-Z0-9]{0,15}",
+    "risk_screen": "diagnostic conservative screen, not a claim about product strategy"
+  },
+  "totals": {
+    "raw_rows": 17179,
+    "KR_ST_common": 2604,
+    "US_type2_stock": 6689,
+    "US_narrow_identifier_stock": 6229
+  },
+  "cross_market_duplicate_symbols": {
+    "KOSPI_KOSDAQ": [],
+    "NAS_NYS": [],
+    "NAS_AMS": [],
+    "NYS_AMS": []
+  },
+  "limitations": [
+    "KIS supplied lists are not independent proof of complete exchange listings",
+    "Master timestamps are not verified market effective dates",
+    "ST+preferred0 is domestic classification only; risk filters have separate counts",
+    "US type2 is Stock, not proof of common-share-only membership",
+    "Narrow identifier rule intentionally excludes valid-looking slash symbols; never relabel excluded as absent",
+    "Master base price is not a confirmed OHLC close and base times prior volume is only a liquidity proxy",
+    "US master has no volume field",
+    "Official h comments do not enumerate all observed group/preferred/ETP values"
+  ]
+}

@@ -1,0 +1,47 @@
+test_actual_http_query_retains_name_evidence_and_reverse_link_without_get_writes (tests_terminal.test_news_link.NewsLink.test_actual_http_query_retains_name_evidence_and_reverse_link_without_get_writes) ... /Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/lib/python3.14/site-packages/starlette/_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+ok
+test_commit_ack_interruption_recovers_conservatively_without_rewriting_old_receipt (tests_terminal.test_news_link.NewsLink.test_commit_ack_interruption_recovers_conservatively_without_rewriting_old_receipt) ... ok
+test_completed_close_is_prior_background_sorted_before_article_not_open_label (tests_terminal.test_news_link.NewsLink.test_completed_close_is_prior_background_sorted_before_article_not_open_label) ... ok
+test_decision_uses_commit_observation_not_evaluation_and_rejects_intervening_bar (tests_terminal.test_news_link.NewsLink.test_decision_uses_commit_observation_not_evaluation_and_rejects_intervening_bar) ... ok
+test_legacy_evaluation_timestamp_is_not_repackaged_as_actual_publication (tests_terminal.test_news_link.NewsLink.test_legacy_evaluation_timestamp_is_not_repackaged_as_actual_publication) ... ok
+test_mapping_and_match_limits_are_explicit (tests_terminal.test_news_link.NewsLink.test_mapping_and_match_limits_are_explicit) ... ok
+test_mapping_original_and_record_forgery_fail_closed_for_issues_only (tests_terminal.test_news_link.NewsLink.test_mapping_original_and_record_forgery_fail_closed_for_issues_only) ... ok
+test_multicompany_names_boundaries_and_ambiguous_market (tests_terminal.test_news_link.NewsLink.test_multicompany_names_boundaries_and_ambiguous_market) ... ok
+test_old_news_is_not_current_link_evidence (tests_terminal.test_news_link.NewsLink.test_old_news_is_not_current_link_evidence) ... ok
+test_real_rss_to_bidirectional_query_with_original_name_evidence (tests_terminal.test_news_link.NewsLink.test_real_rss_to_bidirectional_query_with_original_name_evidence) ... ok
+test_rehashed_derivation_cannot_override_preserved_rss_xml (tests_terminal.test_news_link.NewsLink.test_rehashed_derivation_cannot_override_preserved_rss_xml) ... ok
+test_same_price_split_metadata_correction_blocks_but_unrelated_raw_change_does_not (tests_terminal.test_news_link.NewsLink.test_same_price_split_metadata_correction_blocks_but_unrelated_raw_change_does_not) ... ok
+test_unrelated_article_does_not_accept_supplied_symbol_or_actor (tests_terminal.test_news_link.NewsLink.test_unrelated_article_does_not_accept_supplied_symbol_or_actor) ... ok
+test_delayed_old_run_does_not_replace_new (tests_terminal.test_publication.Publication.test_delayed_old_run_does_not_replace_new) ... ok
+test_expiry_and_policy_invalidation_do_not_write (tests_terminal.test_publication.Publication.test_expiry_and_policy_invalidation_do_not_write) ... ok
+test_failure_keeps_last_good_not_zero (tests_terminal.test_publication.Publication.test_failure_keeps_last_good_not_zero) ... ok
+test_idempotence_recheck_no_rows_and_conflicting_run_id (tests_terminal.test_publication.Publication.test_idempotence_recheck_no_rows_and_conflicting_run_id) ... ok
+test_independent_checks_ignore_forged_gates_and_keep_scopes_separate (tests_terminal.test_publication.Publication.test_independent_checks_ignore_forged_gates_and_keep_scopes_separate) ... ok
+test_invalid_articles_and_price_only_excluded (tests_terminal.test_publication.Publication.test_invalid_articles_and_price_only_excluded) ... ok
+test_mixed_subset_all_excluded_and_normal_zero (tests_terminal.test_publication.Publication.test_mixed_subset_all_excluded_and_normal_zero) ... ok
+test_no_implicit_database_creation (tests_terminal.test_publication.Publication.test_no_implicit_database_creation) ... ok
+test_query_commit_before_outbox_ack_recovers_without_duplicate (tests_terminal.test_publication.Publication.test_query_commit_before_outbox_ack_recovers_without_duplicate) ... ok
+test_query_while_analysis_write_locked_and_readonly_enforced (tests_terminal.test_publication.Publication.test_query_while_analysis_write_locked_and_readonly_enforced) ... ok
+test_real_default_producer_reread_subset_and_no_price_laundering (tests_terminal.test_publication.Publication.test_real_default_producer_reread_subset_and_no_price_laundering) ... ok
+test_synthetic_cannot_publish_as_production (tests_terminal.test_publication.Publication.test_synthetic_cannot_publish_as_production) ... ok
+test_transaction_failure_last_good_and_outbox_recovery (tests_terminal.test_publication.Publication.test_transaction_failure_last_good_and_outbox_recovery) ... ok
+test_valid_hold_clears_previous_recommendation_as_confirmed_zero (tests_terminal.test_publication.Publication.test_valid_hold_clears_previous_recommendation_as_confirmed_zero) ... ok
+test_corrupt_candidate_rejected_before_pointer (tests_terminal.test_boundaries.Boundaries.test_corrupt_candidate_rejected_before_pointer) ... ok
+test_dependency_direction_and_query_select_boundary (tests_terminal.test_boundaries.Boundaries.test_dependency_direction_and_query_select_boundary) ... ok
+test_future_modified_and_unproven_first_collection (tests_terminal.test_boundaries.Boundaries.test_future_modified_and_unproven_first_collection) ... ok
+test_new_session_rechecks_daily_data_and_no_fabricated_source_time (tests_terminal.test_boundaries.Boundaries.test_new_session_rechecks_daily_data_and_no_fabricated_source_time) ... ok
+test_no_fresh_article_launders_stale_article_or_price (tests_terminal.test_boundaries.Boundaries.test_no_fresh_article_launders_stale_article_or_price) ... ok
+test_normal_recommendation_zero_requires_gates_and_expires (tests_terminal.test_boundaries.Boundaries.test_normal_recommendation_zero_requires_gates_and_expires) ... ok
+test_only_new_registry_and_entrypoint_in_release (tests_terminal.test_boundaries.Boundaries.test_only_new_registry_and_entrypoint_in_release) ... ok
+test_policy_hash_change_requires_version_change_and_republish (tests_terminal.test_boundaries.Boundaries.test_policy_hash_change_requires_version_change_and_republish) ... ok
+test_reuse_keeps_original_analysis_identity_and_times (tests_terminal.test_boundaries.Boundaries.test_reuse_keeps_original_analysis_identity_and_times) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 7.319s
+
+OK

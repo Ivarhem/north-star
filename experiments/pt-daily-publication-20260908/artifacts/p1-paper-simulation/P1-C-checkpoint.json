@@ -1,0 +1,10 @@
+{
+  "at": "2026-09-09T11:49:52.293831+00:00",
+  "completed": "P1-C",
+  "source_manifest": "final-candidate/source-manifest.json",
+  "source_manifest_sha256": "536458a2238f4836bee80e883e71a7004dcc401dd224ad5d95e4104677fc9011",
+  "validation": "validation-results.json",
+  "readonly_ui_and_api": true,
+  "operator_browser_unverified": true,
+  "production_deployed": false
+}

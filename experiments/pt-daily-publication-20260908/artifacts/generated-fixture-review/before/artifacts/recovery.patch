@@ -1,0 +1,2420 @@
+diff --git a/app/main.py b/app/main.py
+--- a/app/main.py
++++ b/app/main.py
+@@ -25,7 +25,7 @@
+ 
+ from tools.agents.lib.stage_manifest import load_pipeline_config, declared_stage_metadata
+ from tools.agents.lib.feature_state import feature_view, read_feature_artifact, historical_summary
+-from tools.agents.lib.pipeline_state import build_pipeline_state, apply_pipeline_state, queue_state, recommendation_aggregation
++from tools.agents.lib.pipeline_state import build_pipeline_state, apply_pipeline_state, queue_state, recommendation_aggregation, approval_counts
+ from app.config import get_settings
+ from app.database import (
+     calculate_cash,
+@@ -2354,7 +2354,7 @@
+     runtime_known = result["required_gates"] == "passed" and result["safety"] == "passed"
+     rec_known = recommendation_aggregation(recommendations)['aggregation_status'] == 'ok'
+     steps = pipeline.get("steps") or []
+-    required_failures = sum(1 for row in steps if row.get("required") is not False and (row.get("status") in {"failed", "failed_required", "error"} or (isinstance(row.get("returncode"), int) and row.get("returncode") != 0)))
++    required_failures = sum(1 for row in steps if row.get("required") is not False and (row.get("process_status") == "failed" if row.get("process_status") else (row.get("status") in {"failed", "failed_required", "error"} or (isinstance(row.get("returncode"), int) and row.get("returncode") != 0))))
+     required_degraded = sum(1 for row in steps if row.get("required") is not False and row.get("status") == "degraded")
+     writer_unexpected = int((pipeline.get("runtime_writer_summary") or {}).get("unexpected_count") or 0)
+     integrity_summary = integrity.get("summary") or {}
+@@ -2392,14 +2392,15 @@
+     watch_rows = [{"kind": "observe", **row} for row in classified if row.get("class") == "observe"]
+     seen = set()
+     actions = []
+-    for row in action_rows:
+-        key = row.get("finding_key") or row.get("id") or row.get("title") or row.get("action") or row.get("area")
++    for index, row in enumerate(action_rows):
++        key = row.get("id") or row.get("finding_key") or row.get("title") or row.get("action") or row.get("area") or ('anonymous', index)
+         if key in seen:
+             continue
+         seen.add(key)
+         actions.append(row)
+ 
+     queue = queue_state(guardian, actions)
++    approvals = approval_counts(guardian)
+     provenance_summary = provenance.get("summary") or {}
+     blocked_funds = int(((pipeline.get("fund_org_summary") or {}).get("registry") or {}).get("admission_blocked_count") or 0)
+     if not blocked_funds:
+@@ -2421,6 +2422,9 @@
+     domain_map = {"data_office": "data", "market_intelligence": "market", "market_context_desk": "market", "strategy_lab": "strategy", "fund_lab": "fund", "fund_research_desk": "fund", "recommendation_desk": "recommendation", "governance_office": "governance"}
+     for key, row in (suborg.get("suborgs") or {}).items():
+         domains.append({"id": domain_map.get(key, key), "state": row.get("status") or row.get("director_status") or "unknown", "headline": (row.get("summary") or {}).get("director_bottleneck") or row.get("purpose") or key, "last_run": row.get("run_at") or suborg.get("run_at")})
++    for domain in domains:
++        if domain["id"] == "governance":
++            domain["health_summary"] = "건강점수 {} · 무결성 문제 {}".format(evaluation.get("health_score", "미확인"), (integrity.get("summary") or {}).get("problem_count", "미확인"))
+     return {
+         "schema": "paper_trader.org_brief.v1",
+         "state_model": model, "status_version": model["status_version"], "queue_state": queue, "storage": pipeline.get("storage") or {},
+@@ -2431,7 +2435,7 @@
+             {"id": "runtime", "state": "attention" if runtime_bad else ("healthy" if runtime_known else "unknown"), "tone": "bad" if runtime_bad else ("good" if runtime_known else "neutral"), "headline": "필수 실행 점검 필요" if runtime_bad else ("필수 실행 정상" if runtime_known else "필수 실행 미확인"), "metrics": {"agents": len(steps), "failures": required_failures, "required_degraded": required_degraded, "writer_unexpected": writer_unexpected, "integrity_problems": integrity_problems}},
+             {"id": "decision_authority", "state": authority_state, "tone": "info", "headline": "추천 집계 미확인" if not rec_known else "Paper 검토 후보 있음" if trade_eligible else "매수 권한 없음", "metrics": {"trade_eligible": trade_eligible if rec_known else None, "research_watch": len(watch_items) if rec_known else None, "surface_reason": surface.get("reason")}},
+             {"id": "outcome_quality", "state": outcome_state, "tone": "bad" if outcome_state == "negative_observed" else ("good" if outcome_state == "positive_observed" else "neutral"), "headline": "완료 표본 초과수익 음수" if outcome_state == "negative_observed" else ("완료 표본 초과수익 양수" if outcome_state == "positive_observed" else "완료 표본 부족"), "metrics": {"complete_count": complete_count, "avg_return_pct": value_chain.get("avg_return_pct"), "avg_excess_pct": avg_excess, "target_hit_rate_pct": value_chain.get("target_hit_rate_pct"), "causal_attribution": "not_identified"}},
+-            {"id": "work_queue", "state": queue["state"], "tone": "neutral" if queue["count"] is None else "warn" if actions else "good", "headline": "작업 대기 미확인" if queue["count"] is None else f"실제 대기 {queue['count']}", "metrics": {"open": queue["count"], "manual_review": len(manual_rows) if queue["count"] is not None else None, "approval": len(guardian.get("approval_required") or []) if queue["count"] is not None else None}},
++            {"id": "work_queue", "state": queue["state"], "tone": "neutral" if queue["count"] is None else "warn" if actions else "good", "headline": "작업 대기 미확인" if queue["count"] is None else f"실제 대기 {queue['count']}", "metrics": {"open": queue["count"], "manual_review": len(manual_rows) if queue["count"] is not None else None, "approval": approvals["ledger_pending_approval_count"], **approvals}},
+         ],
+         "bottlenecks": bottlenecks[:3],
+         "actions": actions,
+diff --git a/configs/research_pipeline.yaml b/configs/research_pipeline.yaml
+--- a/configs/research_pipeline.yaml
++++ b/configs/research_pipeline.yaml
+@@ -547,5 +547,14 @@
+       "/tmp/audit_status_latest.json"
+     ],
+     "rule": "Use compact department summaries as default context; open full artifacts only for targeted debugging."
++  },
++  "evidence_temporal": {
++    "contracts": {
++      "article": {
++        "version": "daily-news-editorial-24h-v1",
++        "source_ref": "docs/article_publication_policy.md",
++        "max_age_seconds": 86400
++      }
++    }
+   }
+ }
+diff --git a/docs/article_publication_policy.md b/docs/article_publication_policy.md
+new file mode 100644
+--- /dev/null
++++ b/docs/article_publication_policy.md
+@@ -0,0 +1,14 @@
++# 일일 기사 편집 범위 v1
++
++애플리케이션 편집 규칙 `daily-news-editorial-24h-v1`은 실제 timezone이 있는 발행
++시각부터 24시간(86,400초) 이내 기사를 일일 기사 분석 게시에 포함한다. 정확히
++24시간은 포함하고 미래 발행은 허용하지 않는다. 기존 source_time 검사의 미래/
++수집 순서 모순/시각 정밀도 검사를 유지하며 추가 시간 오차 허용은 만들지 않는다.
++
++이는 공급자 정확성 보증·거래소 캘린더·기사가 실제 주가 원인이라는 판정이 아니다.
++수집 시각이나 제목의 날짜로 발행 시각을 대체하지 않는다. 정책 불명/오류는 보류한다.
++한 기록이 실제 사용한 기사 모두가 통과해야 하며 가격 반응은 독립 검사한다.
++
++정본 설정은 configs/research_pipeline.yaml의 evidence_temporal.contracts.article이다.
++기존 pipeline, evidence CLI 및 읽기 API가 같은 temporal_policy() 로더를 사용한다.
++외부 데이터/추가 설치/모델 호출 없이 동작하며 거래 캘린더와 장중 가격 정책은 추가하지 않는다.
+diff --git a/scripts/browser_ui_priority.mjs b/scripts/browser_ui_priority.mjs
+--- a/scripts/browser_ui_priority.mjs
++++ b/scripts/browser_ui_priority.mjs
+@@ -8,7 +8,8 @@
+ const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+ const root = path.resolve(process.argv[3] || project);
+ const baseline = process.argv.includes('--baseline');
+-const fixtureRoot = path.join(project, '../artifacts/ui-fixture');
++const fixtureRoot = path.resolve(process.env.PT_UI_FIXTURE_ROOT || path.join(project, '../artifacts/ui-fixture'));
++const recoveryFixture = process.argv.includes('--recovery') ? JSON.parse(await fs.readFile(path.join(project, '../artifacts/recovery/ui-state.json'), 'utf8')) : null;
+ const output = path.resolve(process.argv[2] || path.join(project, '../artifacts/ui-browser'));
+ await fs.mkdir(output, {recursive:true});
+ const profile = await fs.mkdtemp(path.join(output, 'chrome-profile-'));
+@@ -43,7 +44,12 @@
+   if (url.pathname.endsWith('/monitor') || url.pathname.endsWith('/monitor-mobile-live')) { body=await fs.readFile(path.join(root,'static/monitor.html')); type='text/html'; }
+   else if (url.pathname.includes('/static/') && /\.(css|js)$/.test(url.pathname)) {
+     const name=path.basename(url.pathname); body=await fs.readFile(path.join(root,'static',name)); type=name.endsWith('.css')?'text/css':'text/javascript';
+-  } else if (url.pathname.endsWith('/api/investment-evidence')) { body=JSON.stringify(packet); if(apiFailed)code=503; }
++  } else if (recoveryFixture && url.pathname.endsWith('/api/research/org/brief/latest')) body=JSON.stringify(recoveryFixture.brief);
++  else if (recoveryFixture && url.pathname.endsWith('/api/research/org/evaluation/latest')) body=JSON.stringify(recoveryFixture.evaluation);
++  else if (recoveryFixture && url.pathname.endsWith('/api/research/org/improvement-guardian/latest')) body=JSON.stringify(recoveryFixture.guardian);
++  else if (recoveryFixture && url.pathname.endsWith('/api/research/pipeline/latest')) body=JSON.stringify(recoveryFixture.pipeline);
++  else if (recoveryFixture && url.pathname.endsWith('/api/research/integrity/latest')) body=JSON.stringify(recoveryFixture.integrity);
++  else if (url.pathname.endsWith('/api/investment-evidence')) { body=JSON.stringify(packet); if(apiFailed)code=503; }
+   else if (/recommendations\/latest|recommendations_latest\.json/.test(url.pathname)) body=JSON.stringify(recommendationFixture);
+   else if (/evaluation-outcomes|recommendation_evaluation_outcomes/.test(url.pathname)) body=JSON.stringify(emptyOutcomes?{items:[],summary:{}}:outcomes);
+   else if (/worker-status|validation_worker_status/.test(url.pathname)) body=JSON.stringify(worker);
+@@ -214,6 +220,45 @@
+   await resetScenario('zoom');
+   await send('Emulation.setDeviceMetricsOverride',{width:360,height:450,deviceScaleFactor:2,mobile:false});
+   await scopeTo('gainers');await check('UI-05 200 percent CSS viewport',()=>geometry('zoom-200',360));await capture('zoom-200.png');
++  if (recoveryFixture) {
++    await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
++    await check('RECOVERY F03/F04 actual org renderer preserves approval populations and failed health',async()=>{
++      await inPage(()=>window.monitorNavigation.go('org'));
++      await eventually('document.querySelector("#org-axis-status").innerText.includes("원장 승인 대기 2")');
++      assert.match(await inPage(()=>document.querySelector('#org-axis-status').innerText),/이번 검사 신규 승인 요구 0/);
++      const health=await inPage(()=>document.querySelector('#org-domain-summary').innerText);
++      assert.match(health,/검사 실패/);assert.match(health,/건강점수 58/);assert.match(health,/무결성 문제 6/);
++      const headline=await inPage(()=>document.querySelector('#org-brief-headline').innerText);
++      assert.match(headline,/필수 단계 검사 통과/);assert.match(headline,/무결성 실패/);assert.match(headline,/게시 보류/);
++      assert.doesNotMatch(headline,/필수 보호 통과|\d{4}-\d\d-\d\dT/);assert.match(headline,/KST/);
++      await inPage(()=>Array.from(document.querySelectorAll('#org-brief-headline details')).find(d=>d.querySelector('summary').innerText==='정확한 원래 시각').open=true);
++      assert.ok((await inPage(()=>document.querySelector('#org-brief-headline').innerText)).includes(recoveryFixture.brief.state_model.last_attempt.completed_at));
++      await inPage(()=>Array.from(document.querySelectorAll('#org-brief-headline details')).find(d=>d.querySelector('summary').innerText==='정확한 원래 시각').open=false);
++      await capture('recovery-org.png');
++    });
++  }
++  if (process.argv.includes('--articles')) {
++    await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
++    const articleRoot=path.join(project,'../artifacts/article-publication-review');
++    const articleView=JSON.parse(await fs.readFile(path.join(articleRoot,'view.json'),'utf8'));
++    await resetScenario('article-subset',articleView);await scopeTo('issues');
++    await check('ARTICLE current subset and unverified price separation',async()=>{
++      const visible=await inPage(()=>document.querySelector('#investment-evidence-content').innerText);
++      assert.match(visible,/검증된 기사 기반 게시 1건 \/ 제외 2건/);
++      assert.match(visible,/가격 반응 확인 필요/);assert.doesNotMatch(visible,/777\.77/);
++      assert.equal(await inPage(()=>document.querySelectorAll('.ie-card').length),1);
++      assert.ok((await inPage(()=>document.querySelector('#investment-evidence-content').textContent)).includes('777.77'));
++      await geometry('article-subset',390);await capture('article-subset.png');
++    });
++    const expiredView=JSON.parse(await fs.readFile(path.join(articleRoot,'expired-view.json'),'utf8'));
++    await resetScenario('article-expired',expiredView);await scopeTo('issues');
++    await check('ARTICLE expired pointer is not a confirmed empty result',async()=>{
++      assert.equal(await inPage(()=>document.querySelectorAll('.ie-card').length),0);
++      const visible=await inPage(()=>document.querySelector('#investment-evidence-content').innerText);
++      assert.match(visible,/기사 게시 보류/);assert.doesNotMatch(visible,/정상 분석 완료 · 0건/);
++      await capture('article-expired.png');
++    });
++  }
+   report={status:checks.some(c=>c.status==='fail')||errors.length?'failed':'passed',baseline,browser:version.product,checks,diagnostics,captures,
+     source_root:root,fixture_manifest:JSON.parse(await fs.readFile(path.join(fixtureRoot,'manifest.json'),'utf8')),
+     intercepted_requests:requests.length,requests,external_requests_sent:0,synthetic_only:true,monitor_exceptions:errors,
+diff --git a/scripts/check_monitor_ui_contract.py b/scripts/check_monitor_ui_contract.py
+--- a/scripts/check_monitor_ui_contract.py
++++ b/scripts/check_monitor_ui_contract.py
+@@ -407,7 +407,7 @@
+     require('<div class="org-supervisor-agent-card">' in monitor_js, "organization supervisor agent entries must render as nested blocks, not article cards")
+     require("function isStrategyValidationWatchAgent" in monitor_js, "strategy validation watch helper must normalize fund-first non-blocking strategy gates")
+     require("active pool remains empty after balancing" in monitor_js and "no high-confidence historical active strategy" in monitor_js, "strategy active-pool warnings must stay mapped to non-blocking watch UI")
+-    require("validation watch" in monitor_js, "strategy validation watch copy must distinguish watch gates from warnings")
++    require("'검증 관찰' : '경고'" in monitor_js, "strategy validation watch copy must distinguish watch gates from warnings in Korean")
+ 
+ 
+ def check_monitor_html_contract() -> None:
+diff --git a/scripts/run_market_data_freshness_cron.sh b/scripts/run_market_data_freshness_cron.sh
+--- a/scripts/run_market_data_freshness_cron.sh
++++ b/scripts/run_market_data_freshness_cron.sh
+@@ -105,6 +105,7 @@
+ 
+ python3 - <<PY
+ import json, pathlib
++from tools.agents.lib.writer_receipts import recorded_write
+ 
+ def read(path):
+     p=pathlib.Path(path)
+@@ -136,8 +137,11 @@
+         "results":upper_backfill.get("results") or [],
+         "warnings":upper_backfill.get("warnings") or [],
+     }
+-    upper_latest.write_text(json.dumps(upper_packet, ensure_ascii=False, indent=2))
+-    pathlib.Path("static/upper_limit_backfill_latest.json").write_text(json.dumps(upper_packet, ensure_ascii=False, indent=2))
++    with recorded_write(upper_latest):
++        upper_latest.write_text(json.dumps(upper_packet, ensure_ascii=False, indent=2))
++    upper_static=pathlib.Path("static/upper_limit_backfill_latest.json")
++    with recorded_write(upper_static):
++        upper_static.write_text(json.dumps(upper_packet, ensure_ascii=False, indent=2))
+ except Exception:
+     pass
+ price=read("/tmp/daily_price_refresh_latest.json")
+diff --git a/static/investment-evidence.js b/static/investment-evidence.js
+--- a/static/investment-evidence.js
++++ b/static/investment-evidence.js
+@@ -3,7 +3,8 @@
+   'use strict';
+   const root = document.querySelector('meta[name="root-path"]')?.content.replace(/\/$/, '') || '';
+   const labels = {recommendations: '추천 근거', issues: '시장 이슈', gainers: '급등 관측'};
+-  const states = {updated: '오늘 유효 자료 갱신 완료', checked_no_change: '오늘 유효 자료 변경 없음 확인', partial: '부분·과거·시점 미확인 자료', failed: '최근 분석 실패', not_run: '아직 실행하지 않음'};
++  const states = {updated: '현재 기준 유효 자료 · 분석 갱신 완료', checked_no_change: '현재 기준 유효 자료 · 기존 분석 재사용', partial: '부분·과거·시점 미확인 자료', failed: '최근 분석 실패', not_run: '아직 실행하지 않음'};
++  const reasonLabels = {calendar_evidence_missing:'거래 세션 달력 근거 없음',calendar_coverage_unknown:'달력 확인 범위 밖',market_missing:'시장 근거 미확인',precise_provider_time_missing:'공급자 시각 미확인',provider_age_contract_missing:'자료 유효 기간 계약 없음',background_only:'과거 배경 자료',missing_latest_completed_session:'최근 완료 거래일 자료 부족',source_precision_conflict:'자료 시각 정밀도 충돌',required_gates_blocked:'필수 입력·보호 점검 미통과',integrity_blocked:'무결성 검사 미통과',undeclared_writer:'미선언 자료 변경 확인 필요',recommendation_run_identity_unverified:'추천 원본의 실행 식별자 연결 미확인'};
+   const times = {later_context: '추천 후 수집/발표: 사후 맥락', unknown_time: '시점 미확인: 사전 성과 사용 불가', post_move_observation: '상승 후 관측: 예측 성과 아님', available_before_recommendation_not_performance_proof: '추천 전 관측 가능: 성과 입증 아님'};
+   let data = null, scope = 'recommendations', filter = '', focus = '', loading = false;
+   let market = 'all', back = null;
+@@ -50,6 +51,7 @@
+     const research = r.record_kind === 'research_watch';
+     append(card, 'p', research ? '연구 관찰 전용 · 승인 추천 아님' : r.scope === 'gainers' ? '급등 관측 · 추천 아님' : r.scope === 'issues' ? '시장 이슈 · 연관 정보' : r.trade_eligible ? '기존 추천 · Paper 검토 가능 · 실주문 권한 없음' : '기존 추천 목록 · 승인 아님/미확인', 'ie-kind');
+     if (r.scope === 'recommendations') append(card, 'p', r.gate_reasons?.length ? `차단/제외: ${friendlyGate(r.gate_reasons[0])}${r.gate_reasons.length > 1 ? ` 외 ${r.gate_reasons.length - 1}건` : ''}` : '차단/제외 사유 미제공', 'ie-caution');
++    if (r.scope === 'issues' && r.article_publication) append(card, 'p', r.article_publication.price_verified ? '기사 기반 분석 · 가격 시점 확인' : '기사 기반 분석 · 가격 반응 확인 필요', 'ie-caution');
+     append(card, 'p', `자료 기준 ${shortTime(r.as_of)}`, 'ie-time');
+     if (r.scope === 'recommendations') append(card, 'p', `${research ? '후보 관측' : '추천 시각'} ${shortTime(research ? r.candidate_observed_at : r.recommended_at)}`, 'ie-time');
+     append(card, 'p', `분석 시각 ${shortTime(r.analysis_generated_at)}`, 'ie-time');
+@@ -98,7 +100,7 @@
+     target.replaceChildren();
+     document.querySelectorAll('[data-today-scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.todayScope === scope)));
+     const status = data.status || {}, scoped = !data.selectedSnapshot && data.scope_snapshots?.[scope];
+-    const packet = scoped && scoped.id !== data.snapshot?.id ? scoped : data.snapshot;
++    const packet = scoped && (scope === 'issues' || scoped.id !== data.snapshot?.id) ? scoped : data.snapshot;
+     const publication = !data.selectedSnapshot && data.scope_publications?.[scope];
+     const limited = ['partial','failed'].includes(status.state) || status.current_usable !== true || publication?.retained_from_previous_attempt || publication?.current_usable === false || packet?.current_usable === false || Object.values(status.coverage || packet?.coverage || {}).some(v => !['available','empty'].includes(v.state) || v.current_usable === false || v.source_errors?.length);
+     const top = append(target, 'div', null, 'ie-status'); top.setAttribute('role', 'status');
+@@ -109,6 +111,17 @@
+     const coverageLabels = {available:'유효',empty:'유효한 빈 결과',partial:'자료 유효성 미충족',unavailable:'입력 미확보/불완전'};
+     const coverageSummary = Object.entries(status.coverage || packet?.coverage || {}).map(([key,v]) => `${labels[key]}: ${coverageLabels[v.state] || '확인 필요'}`).join(' · ');
+     if (limited) append(top, 'p', coverageSummary);
++    const scopeCoverage = status.coverage?.[scope] || packet?.coverage?.[scope] || {};
++    const articles = scope === 'issues' ? (publication?.article_publication || scopeCoverage.article_publication) : null;
++    if (articles && !data.selectedSnapshot) {
++      append(top, 'p', `검증된 기사 기반 게시 ${articles.eligible_count}건 / 제외 ${articles.excluded_count}건 · 기사 시점·편집 범위 확인이며 투자 판단·수익 확인이 아닙니다.`, 'ie-caution');
++      if (articles.price_pending_count) append(top, 'p', `가격 반응 확인 필요 ${articles.price_pending_count}건`, 'ie-caution');
++      if (!articles.current_usable) append(top, 'p', articles.confirmed_empty ? '입력 0건 확인 · 기사 편집 정책 또는 게시 조건 미확인으로 게시 보류' : '기사 게시 보류 · 적격 기사 근거 없음. 정상 0건과 다릅니다.', 'ie-caution');
++      const articleReasons = {article_evidence_missing:'기사 근거 없음',article_producer_unavailable:'기사 생산 결과 불완전',article_producer_time_unverified:'분석 기준 시각 미확인',article_source_conflict:'기사 출처 정보 상충',article_record_identity_conflict:'기사 기록 식별자 충돌',precise_provider_time_missing:'발행 시각 또는 시각대 미확인',provider_age_contract_missing:'기사 편집 정책 미확인',background_only:'기사 편집 시간 범위 만료',future_source_or_collection:'미래 발행·수집 시각',source_collection_order_conflict:'발행·수집 순서 모순',source_precision_conflict:'기사 시각 정밀도 충돌'};
++      if (articles.exclusion_reasons?.length) append(top, 'p', `제외 이유: ${[...new Set(articles.exclusion_reasons.map(r=>articleReasons[r] || '원문 시점·편집 조건 확인 필요'))].join(' · ')}`, 'ie-caution');
++    }
++    const limitations = [...(scopeCoverage.limitation_reasons || []), ...(scopeCoverage.gate_reason || '').split(';').filter(Boolean)];
++    if (limited && limitations.length) append(top, 'p', `${articles?.current_usable ? '가격·전체 입력 제한' : '현재 범주 보류 사유'}: ${[...new Set(limitations.map(r => reasonLabels[r] || '원본 시점·자료 계약 확인 필요'))].join(' · ')}`, 'ie-caution');
+     if (!data.selectedSnapshot && data.scope_publications?.[scope]) {
+       const p = data.scope_publications[scope];
+       if (limited) append(top, 'p', `${labels[scope]} 분석 ${shortTime(p.analysis_generated_at)} · 현재 ${p.current_usable ? '유효' : '유효성 확인 필요'}`, 'ie-time');
+@@ -154,7 +167,7 @@
+     input.addEventListener('change', () => { filter = input.value.trim().toUpperCase(); focus = ''; render(); });
+     if (filter || focus) button(controls, '필터 해제', () => { filter = ''; focus = ''; render(); });
+     button(controls, '상태 새로 확인', () => load(true));
+-    if (data.latest_attempt_snapshot_id && data.latest_attempt_snapshot_id !== packet?.id) button(controls, '최근 부분 분석 보기', () => load(true, data.latest_attempt_snapshot_id));
++    if (data.latest_attempt_snapshot_id && (data.latest_attempt_snapshot_id !== packet?.id || articles?.excluded_count)) button(controls, '최근 부분 분석 보기', () => load(true, data.latest_attempt_snapshot_id));
+     const selectLabel = append(controls, 'label', '변경 이력 ');
+     const select = append(selectLabel, 'select'); select.setAttribute('aria-label', '분석 변경 이력');
+     const current = append(select, 'option', '최근 정상 결과'); current.value = '';
+@@ -164,6 +177,7 @@
+     if (!packet) { append(target, 'p', '표시할 분석 결과가 없습니다. 장마감 근거 단계의 입력과 실행 상태를 확인하세요.'); return; }
+     append(target, 'p', '현재 자료를 바탕으로 한 관측·해석입니다. 뒤늦게 알려진 사실과 급등 설명은 추천 당시 근거 또는 예측 성과로 사용하지 않습니다.', 'ie-warning');
+     const all = packet.records || [];
++    const linkedRecords = [...new Map([...(data.snapshot?.records || []), ...Object.values(data.scope_snapshots || {}).flatMap(p=>p.records || []), ...all].map(r=>[r.id,r])).values()];
+     const relatedIssues = new Set(all.filter(r => r.symbol === filter).flatMap(r => (r.issue_links || []).map(l => l.issue_id)));
+     const rows = all.filter(r => r.scope === scope && (market === 'all' || (r.market || r.source_time?.market || 'unknown') === market) && (!filter || r.symbol === filter || relatedIssues.has(r.id)) && (!focus || r.id === focus));
+     if (!rows.length) {
+@@ -194,17 +208,23 @@
+         if (r.rationale_status === 'retrospective_revision') append(card, 'p', `추후 분석 개정 (${r.analysis_generated_at}): ${r.reason || '사유 미제공'} · 최초 사유/출처 집합은 변경하지 않음`, 'ie-warning');
+       }
+       lines(card, '관측 사실', r.facts);
++      if (r.unverified_price_evidence) {
++        const unverified = fold(card, '미검증 가격 자료·기존 가설 (현재 사실 아님)', 'ie-warning');
++        lines(unverified, '시점·가격 반응 확인 전 원본 자료', r.unverified_price_evidence.facts || []);
++        if (r.unverified_price_evidence.narrative) append(unverified, 'p', `기존 가설: ${r.unverified_price_evidence.narrative}`);
++        lines(unverified, '검증 전 비교 가설', r.unverified_price_evidence.reconsideration || []);
++      }
+       if (r.technical_observations?.length) lines(card, '실제 기술 관측', r.technical_observations.map(t => `${t.label}: ${t.value}${t.unit} · ${t.period_and_basis} · 기준 ${t.as_of || '미확인'} · ${t.source}`));
+       append(card, 'h4', '해석과 기업 연결'); append(card, 'p', r.interpretation);
+       if (r.narrative) { append(card, 'p', r.upstream_narrative_label); append(card, 'p', r.narrative); }
+       const links = append(shell, 'div', null, 'ie-controls');
+       for (const link of r.issue_links || []) {
+-        const issue = all.find(x => x.id === link.issue_id);
++        const issue = linkedRecords.find(x => x.id === link.issue_id);
+         button(links, `연관 이슈: ${issue?.label || link.issue_id}`, () => { back = {scope, filter, focus, market}; scope = 'issues'; focus = link.issue_id; filter = ''; market = 'all'; render(); });
+         append(card, 'p', `기업 연결 근거: ${link.basis.map(b => `${b.symbol} / upstream ${b.basis}`).join(', ')} (연관, 인과 미확인)`);
+       }
+       if (r.scope === 'issues') {
+-        for (const linked of all.filter(x => x.issue_links?.some(l => l.issue_id === r.id))) button(links, `${labels[linked.scope]} ${linked.symbol}`, () => { back = {scope, filter, focus, market}; scope = linked.scope; filter = linked.symbol; focus = ''; market = 'all'; render(); });
++        for (const linked of linkedRecords.filter(x => x.issue_links?.some(l => l.issue_id === r.id))) button(links, `${labels[linked.scope]} ${linked.symbol}`, () => { back = {scope, filter, focus, market}; scope = linked.scope; filter = linked.symbol; focus = ''; market = 'all'; render(); });
+         append(card, 'p', `원본 기업 관계: ${(r.relations || []).map(b => `${b.symbol} (${b.basis})`).join(', ') || '미제공'}`);
+       }
+       if (r.scope === 'recommendations') button(links, r.record_kind === 'research_watch' ? '현재 연구 관찰 카드로 이동' : '현재 추천 상세로 이동', async () => {
+diff --git a/static/monitor-mobile-live.html b/static/monitor-mobile-live.html
+--- a/static/monitor-mobile-live.html
++++ b/static/monitor-mobile-live.html
+@@ -144,8 +144,8 @@
+     </section>
+   </main>
+ </div>
+-<script src="./static/monitor.js?v=sha256-15ca7a51e16b39c3"></script>
+-<script src="./static/investment-evidence.js?v=sha256-ab8a8c47130a590d"></script>
++<script src="./static/monitor.js?v=sha256-6e5c295d2b2b1a07"></script>
++<script src="./static/investment-evidence.js?v=sha256-f260782505c1f590"></script>
+ <script>(function(){const ROOT=document.querySelector('meta[name="root-path"]')?.content||'';const b=document.getElementById('logout-btn');if(b)b.addEventListener('click',async()=>{await fetch(`${ROOT}/api/auth/logout`,{method:'POST'}).catch(()=>{});location.href=`${ROOT}/login`;});})();</script>
+ <a class="floating-admin-button" href="/paper-trader/users">⚙ 사용자 관리</a>
+ <script src="./static/monitor-navigation.js?v=sha256-1b8646f180461d6f"></script>
+diff --git a/static/monitor.html b/static/monitor.html
+--- a/static/monitor.html
++++ b/static/monitor.html
+@@ -144,8 +144,8 @@
+     </section>
+   </main>
+ </div>
+-<script src="./static/monitor.js?v=sha256-15ca7a51e16b39c3"></script>
+-<script src="./static/investment-evidence.js?v=sha256-ab8a8c47130a590d"></script>
++<script src="./static/monitor.js?v=sha256-6e5c295d2b2b1a07"></script>
++<script src="./static/investment-evidence.js?v=sha256-f260782505c1f590"></script>
+ <script>(function(){const ROOT=document.querySelector('meta[name="root-path"]')?.content||'';const b=document.getElementById('logout-btn');if(b)b.addEventListener('click',async()=>{await fetch(`${ROOT}/api/auth/logout`,{method:'POST'}).catch(()=>{});location.href=`${ROOT}/login`;});})();</script>
+ <a class="floating-admin-button" href="/paper-trader/users">⚙ 사용자 관리</a>
+ <script src="./static/monitor-navigation.js?v=sha256-1b8646f180461d6f"></script>
+diff --git a/static/monitor.js b/static/monitor.js
+--- a/static/monitor.js
++++ b/static/monitor.js
+@@ -2726,8 +2726,13 @@
+         role: step.role_summary || meta.role || '역할 요약 미등록',
+         strategy: step.description || step.strategy || meta.strategy || (step.role_summary ? `${step.role_summary} 역할을 수행하며 pipeline artifact와 contract를 남긴다.` : 'pipeline 실행 결과와 output contract로 역할 수행 여부를 확인한다.'),
+         guardrail: meta.guardrail || '권한이 명시되지 않은 agent는 proposal/context/validation 출력만 생성하며 추천 승인이나 주문을 직접 수행하지 않는다.',
+-        status: step.status || '-',
+-        last_run: step.ended_at || step.started_at,
++        status: step.process_status === 'failed' ? (step.status || 'failed') : (step.semantic_status && !['unknown','not_evaluated'].includes(step.semantic_status) ? step.semantic_status : step.status || '-'),
++        process_status: step.process_status,
++        semantic_status: step.semantic_status,
++        last_run: step.status === 'skipped' ? step.last_executed_at : (step.last_executed_at || step.ended_at || step.started_at),
++        state_recorded_at: step.state_recorded_at || step.ended_at || step.started_at,
++        skip_reason: step.skip_reason,
++        execution_policy: step.execution_policy,
+         warnings: step.warnings || []
+       });
+     }
+@@ -2754,8 +2759,8 @@
+   const value = String(status || '').toLowerCase();
+   if (['ok','healthy','normal','idle_complete'].includes(value)) return 'good';
+   if (['watch','research_note','safe_abstention','source_integrity_block','info','not_run'].includes(value)) return 'info';
+-  if (['degraded','quality_degraded','action_required','needs_intervention','needs_attention'].includes(value)) return 'warn';
+-  if (['urgent','failed','failed_required','execution_failure','error'].includes(value)) return 'bad';
++  if (['degraded','partial','quality_degraded','action_required','needs_intervention','needs_attention'].includes(value)) return 'warn';
++  if (['urgent','failed','failed_required','failed_optional','blocked','execution_failure','error'].includes(value)) return 'bad';
+   return 'neutral';
+ }
+ 
+@@ -2766,7 +2771,8 @@
+     watch: '관찰', research_note: '연구 참고', safe_abstention: '안전 보류', source_integrity_block: '원천 검증 대기', info: '참고', not_run: '실행 대기', idle_complete: '범위 완료',
+     degraded: '품질 저하', quality_degraded: '성과 품질 저하', action_required: '조치 필요', needs_intervention: '성과 개선 필요', needs_attention: '조치 필요',
+     urgent: '긴급', failed: '실패', failed_required: '복구 필요', execution_failure: '실행 실패', error: '오류',
+-    unknown: '확인 중'
++    failed_optional: '선택 단계 실행 실패', partial: '부분 완료', skipped: '이번 회차 실행 제외', blocked: '보호 조건 차단',
++    unknown: '미확인'
+   };
+   return labels[value] || humanizeAgentName(value || 'unknown');
+ }
+@@ -2830,7 +2836,7 @@
+ }
+ 
+ function preferredAgentStatus(...values) {
+-  const allowed = new Set(['ok', 'healthy', 'normal', 'watch', 'research_note', 'safe_abstention', 'source_integrity_block', 'degraded', 'quality_degraded', 'action_required', 'urgent', 'failed', 'failed_required', 'failed_optional', 'execution_failure', 'error', 'unknown', 'info', 'not_run', 'idle_complete']);
++  const allowed = new Set(['partial', 'skipped', 'blocked', 'ok', 'healthy', 'normal', 'watch', 'research_note', 'safe_abstention', 'source_integrity_block', 'degraded', 'quality_degraded', 'action_required', 'urgent', 'failed', 'failed_required', 'failed_optional', 'execution_failure', 'error', 'unknown', 'info', 'not_run', 'idle_complete']);
+   for (const value of values) {
+     const raw = String(value || '').trim().toLowerCase();
+     if (allowed.has(raw)) return raw;
+@@ -2917,7 +2923,10 @@
+     const rawWarnings = item.warnings || meta.warnings || [];
+     const statusBadge = agentStatusBadge(status, key, rawWarnings);
+     const lastRun = meta.last_run ? new Date(meta.last_run).toLocaleString() : '';
+-    const warnings = rawWarnings.length ? ` · ${statusBadge.label === '참고' ? 'validation watch' : 'warnings'} ${rawWarnings.length}` : '';
++    const warnings = rawWarnings.length ? ` · ${statusBadge.label === '참고' ? '검증 관찰' : '경고'} ${rawWarnings.length}개` : '';
++    const processLabel = {succeeded:'프로세스 종료 성공',failed:'프로세스 실행 실패',not_executed:'이번 회차 실행 안 함'}[meta.process_status] || '';
++    const policyLabel = {default_off:'기본 실행 제외',retired:'중단',manual_only:'수동 전용',daily_after_20_kst:'장후 일일 실행'}[meta.execution_policy] || '실행 정책';
++    const executionNote = meta.skip_reason ? `${policyLabel} · ${meta.skip_reason}` : processLabel;
+     const detail = item.role_fitness_avg != null ? `fitness ${fmt(item.role_fitness_avg)}` : (item.assignment_count != null ? `assignments ${item.assignment_count}` : '');
+     const purposeScore = effectiveness.purpose_fidelity_score != null ? `목적충실도 ${fmt(effectiveness.purpose_fidelity_score)}` : '';
+     const profitLabels = {negative_observed:'value-chain 음수 관측', positive_observed:'value-chain 양수 관측', unproven:'수익기여 미입증', protective_unmeasured:'보호효과 미분리', measurement_only:'성과측정 역할'};
+@@ -2925,7 +2934,7 @@
+     return `<div class="org-supervisor-agent-card">
+       <div class="audit-card-top"><strong>${name}</strong><span class="badge ${statusBadge.className}">${statusBadge.label}</span></div>
+       <div class="audit-sub">${compactRoleAndStrategy(role, strategy)}</div>
+-      <div class="audit-foot"><b>가드레일</b>: ${guardrail}${purposeScore || profitState ? `<br><small>${[purposeScore, profitState].filter(Boolean).join(' · ')}</small>` : ''}${detail ? `<br><small>${detail}</small>` : ''}${lastRun ? `<br><small>latest: ${lastRun}${warnings}</small>` : ''}</div>
++      <div class="audit-foot"><b>가드레일</b>: ${guardrail}${purposeScore || profitState ? `<br><small>${[purposeScore, profitState].filter(Boolean).join(' · ')}</small>` : ''}${detail ? `<br><small>${detail}</small>` : ''}${executionNote ? `<br><small>${escapeHtml(executionNote)}</small>` : ''}<br><small>마지막 실제 실행: ${lastRun || '미확인'}${warnings}</small>${meta.state_recorded_at ? `<br><small>상태 기록: ${new Date(meta.state_recorded_at).toLocaleString()}</small>` : ''}</div>
+     </div>`;
+   };
+   const supervisors = pipe.domain_supervisors || pipe.research_org_suborg_summary?.domain_supervisors || {};
+@@ -4078,8 +4087,23 @@
+ function lifecycleStateText(model = {}) {
+   const labels = {ok:'완료', failed:'실패', partial:'부분 완료', running:'실행 중', waiting:'대기', unknown:'미확인'};
+   const attempt = model.last_attempt || {}, result = model.result || {}, valid = model.last_valid_result || {};
+-  const value = (v) => v == null ? '미확인' : String(v);
+-  return `마지막 시도: ${labels[model.status] || '미확인'} · ${value(attempt.completed_at || attempt.started_at)} · ${model.result_is_current_attempt ? "현재 결과" : "보존 결과"} 추천 ${value(result.recommendation_count)} · 마지막 유효 결과 ${value(valid.completed_at)} · 이전 실패 ${value(model.last_failure?.completed_at)} · 자료 기준 ${value(result.data_as_of)} · 필수 보호 ${value(result.required_gates)} · 게시 ${value(model.publication || result.publication)} · 다음 실행 ${value(model.next_run_at)} · ${model.next_action || '상태 집계 결과 확인'}`;
++  const value = (v) => v == null ? '미확인' : ({passed:'통과',blocked:'보류',unknown:'미확인',ready:'게시 가능',fresh:'현재 기준 유효',stale:'이전 자료'}[v] || String(v));
++  const time = lifecycleTimeText;
++  const writer = result.runtime_writer_audit || {};
++  const writerState = writer.unexpected_count == null ? '미확인' : writer.unexpected_count > 0 ? '보류' : '미확인 변경 없음';
++  return `마지막 시도: ${labels[model.status] || '미확인'} · ${time(attempt.completed_at || attempt.started_at)} · ${model.result_is_current_attempt ? "현재 결과" : "보존 결과"} 추천 ${value(result.recommendation_count)} · 마지막 유효 결과 ${time(valid.completed_at)} · 이전 실패 ${time(model.last_failure?.completed_at)} · 자료 기준 ${time(result.data_as_of)} · 필수 단계 검사 ${value(result.required_gates)} · 무결성 ${result.safety === 'blocked' ? '실패' : value(result.safety)} · 쓰기 확인 ${writerState} · 게시 ${value(model.publication || result.publication)} · 추천 자격 별도 판정 · 다음 실행 ${time(model.next_run_at)} · ${model.next_action || '상태 집계 결과 확인'}`;
++}
++function lifecycleTimeText(value) {
++  if (!value) return '미확인';
++  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return String(value);
++  if (!/(Z|[+-]\d{2}:\d{2})$/i.test(value)) return '시각대 미확인';
++  if (Number.isNaN(new Date(value).getTime())) return '시각 미확인';
++  return `${fmtDateTimeShort(value)} (KST)`;
++}
++function lifecycleExactTimes(brief = {}) {
++  const m=brief.state_model || {}, a=m.last_attempt || {};
++  return [['마지막 시도',a.completed_at || a.started_at],['마지막 유효 결과',m.last_valid_result?.completed_at],['이전 실패',m.last_failure?.completed_at],['자료 기준',m.result?.data_as_of],['다음 실행',m.next_run_at],['저장 시각',brief.storage?.stored_at],['최종 확인',brief.storage?.checked_at]]
++    .map(([label,value])=>`${label}: ${value ?? '미확인'}`).join(' · ');
+ }
+ function lifecyclePolicyText(model = {}) {
+   const labels = {default_off:'기본 실행 제외',retired:'중단',manual_only:'수동 전용'};
+@@ -4095,17 +4119,20 @@
+   const axisLabels = {runtime:'시스템 실행', decision_authority:'판단 권한', outcome_quality:'성과 품질', work_queue:'작업 대기'};
+   const axisMetric = (axis) => {
+     const m = axis.metrics || {};
+-    if (axis.id === 'runtime') return `agent ${m.agents ?? '-'} · 실패 ${m.failures ?? '미확인'} · 필수 degraded ${m.required_degraded ?? '미확인'}`;
++    if (axis.id === 'runtime') return `이번 회차 단계 ${m.agents ?? '미확인'} · 필수 실행 실패 ${m.failures ?? '미확인'} · 필수 검사 미충족 ${m.required_degraded ?? '미확인'}`;
+     if (axis.id === 'decision_authority') return `paper 후보 ${m.trade_eligible ?? '미확인'} · 연구관찰 ${m.research_watch ?? '미확인'}`;
+     if (axis.id === 'outcome_quality') return `완료 ${m.complete_count ?? '미확인'} · 초과 ${m.avg_excess_pct == null ? '-' : pct(m.avg_excess_pct)}`;
+-    return `실제 대기 ${m.open ?? '미확인'} · 수동검토 ${m.manual_review ?? '미확인'} · 승인 ${m.approval ?? '미확인'}`;
++    return `실제 대기 ${m.open ?? '미확인'} · 수동검토 ${m.manual_review ?? '미확인'} · 원장 승인 대기 ${m.ledger_pending_approval_count ?? m.approval ?? '미확인'} · 이번 검사 신규 승인 요구 ${m.new_approval_request_count ?? '미확인'}`;
+   };
+-  setHtml('org-brief-headline', `<b>${escapeHtml(brief.headline?.text || '조직 상태 집계 대기')}</b> · paper only · 증권사 주문 권한 없음<br>${escapeHtml(lifecycleStateText(brief.state_model))}<br>저장 시각 ${escapeHtml(brief.storage?.stored_at || '미확인')} · 최종 확인 ${escapeHtml(brief.storage?.checked_at || '미확인')}<details><summary>기능 실행 정책</summary>${escapeHtml(lifecyclePolicyText(brief.state_model) || '실행 정책 집계 미확인')}</details>`);
++  setHtml('org-brief-headline', `<b>${escapeHtml(brief.headline?.text || '조직 상태 집계 대기')}</b> · paper only · 증권사 주문 권한 없음<br>${escapeHtml(lifecycleStateText(brief.state_model))}<br>저장 시각 ${escapeHtml(lifecycleTimeText(brief.storage?.stored_at))} · 최종 확인 ${escapeHtml(lifecycleTimeText(brief.storage?.checked_at))}<details><summary>정확한 원래 시각</summary>${escapeHtml(lifecycleExactTimes(brief))}</details><details><summary>기능 실행 정책</summary>${escapeHtml(lifecyclePolicyText(brief.state_model) || '실행 정책 집계 미확인')}</details>`);
+   setHtml('org-axis-status', (brief.axes || []).map((axis) => `<article class="org-axis-card ${escapeHtml(axis.tone || 'neutral')}" data-org-axis="${escapeHtml(axis.id || '')}"><span>${escapeHtml(axisLabels[axis.id] || axis.id || '상태')}</span><strong>${escapeHtml(axis.headline || axis.state || '-')}</strong><p>${escapeHtml(axisMetric(axis))}</p></article>`).join('') || '<div class="empty-state compact">4축 상태 집계 대기</div>');
++  const actionLabels = {approval_required:'승인 대기',action_queue:'처리 대기',patch_proposal:'변경 제안',manual_review:'수동 검토',blocked:'보호 조건 차단',observing:'관찰 중',control_active:'보호 적용 중'};
+   const priorityRows = [...(brief.bottlenecks || []).map((row) => ({...row, rowType:'bottleneck'})), ...(brief.actions || []).map((row) => ({...row, rowType:'action'}))];
+-  setHtml('org-priority-findings', priorityRows.map((row) => `<article class="org-priority-card ${row.rowType}"><div><span>${row.rowType === 'action' ? '실제 처리 대기' : '우선 병목'}</span><strong>${escapeHtml(row.title || row.action || row.area || row.id || '-')}</strong></div><b>${escapeHtml(row.metric || row.state || row.kind || '-')}</b><p>${escapeHtml(row.next_condition || row.recommendation || row.reason || '후속 조건을 관찰합니다.')}</p></article>`).join('') || `<div class="empty-state compact">${escapeHtml(queueEmptyText(brief.queue_state))}</div>`);
++  setHtml('org-priority-findings', priorityRows.map((row) => `<article class="org-priority-card ${row.rowType}"><div><span>${row.rowType === 'action' ? '실제 처리 대기' : '우선 병목'}</span><strong>${escapeHtml(row.title || row.action || row.area || row.id || '-')}</strong></div><b>${escapeHtml(row.metric || actionLabels[row.state || row.kind] || '내용 확인')}</b><p>${escapeHtml(row.next_condition || row.recommendation || row.reason || '후속 조건을 관찰합니다.')}</p></article>`).join('') || `<div class="empty-state compact">${escapeHtml(queueEmptyText(brief.queue_state))}</div>`);
+   setHtml('org-watch-findings', (brief.watches || []).map((row) => `<article class="org-watch-card"><b>${escapeHtml(row.area || row.action || row.finding_key || '관찰')}</b><span>${escapeHtml(row.finding || row.recommendation || row.reason || '제어 활성')}</span></article>`).join('') || '<div class="empty-state compact">관찰 항목 없음</div>');
+-  setHtml('org-domain-summary', (brief.domains || []).map((row) => `<article class="org-domain-card ${escapeHtml(row.state || 'unknown')}"><span>${escapeHtml(row.id || 'domain')}</span><strong>${escapeHtml(row.state || 'unknown')}</strong><p>${escapeHtml(row.headline || '상세 진단에서 확인')}</p></article>`).join(''));
++  const domainNames = {data:'자료',market:'시장 맥락',strategy:'전략',fund:'펀드',recommendation:'추천',governance:'감독·무결성'};
++  const domainStates = {ok:'정상',watch:'관찰 필요',needs_attention:'점검 필요',failed:'검사 실패',partial:'부분 완료',unknown:'미확인',research_queue:'연구 검토 대기',degraded:'품질 확인 필요'};
++  setHtml('org-domain-summary', (brief.domains || []).map((row) => `<article class="org-domain-card ${escapeHtml(row.state || 'unknown')}"><span>${escapeHtml(domainNames[row.id] || '조직 영역')}</span><strong>${escapeHtml(domainStates[row.state] || '미확인')}</strong><p>${escapeHtml(row.health_summary || row.headline || '상세 진단에서 확인')}</p></article>`).join(''));
+ }
+ const monitorFetchers = {
+   research: () => api('/api/research/stock/latest'),
+@@ -4234,13 +4261,15 @@
+   window.__lastPipelineSnapshot = pipe;
+   const orgStepRows = pipe.steps || orch.actions || [];
+   const orgFailureCount = orgStepRows.filter((s) => {
++    if (s.process_status) return s.process_status === 'failed';
++    if (s.agent === 'core_daily_publication' && s.receipt?.state === 'partial') return false;
+     if (['failed', 'failed_required', 'error'].includes(s.status)) return true;
+     if (s.error === true) return true;
+     return typeof s.returncode === 'number' && s.returncode !== 0;
+   }).length;
+   const orgRoles = orgStepRows.map((action) => {
+-    const rawStatus = action.status || (action.error ? 'error' : 'ok');
+-    const isOptionalResearchNote = action.required === false && (rawStatus === 'degraded' || (rawStatus === 'ok' && (action.warnings || []).length));
++    const rawStatus = action.process_status === 'failed' ? action.status : (action.semantic_status && !['unknown', 'not_evaluated'].includes(action.semantic_status) ? action.semantic_status : action.status || 'unknown');
++    const isOptionalResearchNote = action.required === false && rawStatus === 'watch';
+     return {
+       role: action.display_name || action.name || action.agent || (action.cmd || [])[1]?.split('/').pop() || 'unknown',
+       status: isOptionalResearchNote ? 'research_note' : rawStatus,
+@@ -4249,11 +4278,13 @@
+     };
+   });
+   setHtml('org-metrics', `
+-    <div class="metric-card verdict ${orgOperatingState.qualityGated ? 'watch' : (pipe.status || '')}"><div class="metric-label">Pipeline</div><div class="metric-value small-text">${orgOperatingState.label}</div></div>
++    <div class="metric-card verdict ${orgOperatingState.qualityGated ? 'watch' : (pipe.status || '')}"><div class="metric-label">Pipeline</div><div class="metric-value small-text">${supervisorStatusLabel(orgOperatingState.label)}</div></div>
+     <div class="metric-card"><div class="metric-label">Run At</div><div class="metric-value">${pipe.run_at ? new Date(pipe.run_at).toLocaleString() : (orch.run_at ? new Date(orch.run_at).toLocaleString() : '-')}</div></div>
+-    <div class="metric-card"><div class="metric-label">Agents</div><div class="metric-value">${(pipe.steps || []).length || (orch.actions || []).length || '-'}</div></div>
+-    <div class="metric-card"><div class="metric-label">Failures</div><div class="metric-value">${orgFailureCount}</div></div>
+-    <div class="metric-card"><div class="metric-label">Active</div><div class="metric-value">${orgOperatingState.active ?? '미확인'}</div><div class="metric-label">quality gate 기준</div></div>
++    <div class="metric-card"><div class="metric-label">이번 파이프라인 단계 수</div><div class="metric-value">${(pipe.steps || []).length || (orch.actions || []).length || '-'}</div></div>
++    <div class="metric-card"><div class="metric-label">프로세스 실행 실패</div><div class="metric-value">${orgFailureCount}</div></div>
++    <div class="metric-card"><div class="metric-label">검사 실패</div><div class="metric-value">${pipe.semantic_failure_count ?? '미확인'}</div></div>
++    <div class="metric-card"><div class="metric-label">부분 결과 / 관찰 필요</div><div class="metric-value">${pipe.partial_result_count ?? '미확인'} / ${pipe.watch_count ?? '미확인'}</div></div>
++    <div class="metric-card"><div class="metric-label">자격 충족 전략 수</div><div class="metric-value">${orgOperatingState.active ?? '미확인'}</div><div class="metric-label">quality gate 기준</div></div>
+     <div class="metric-card"><div class="metric-label">Recommendations</div><div class="metric-value">${orgOperatingState.recCount ?? '미확인'}</div><div class="metric-label">research-watch 가능</div></div>
+     <div class="metric-card ${orgOperatingState.writerOk ? 'quiet' : 'verdict degraded'}"><div class="metric-label">Writer Boundary</div><div class="metric-value">${orgOperatingState.writerOk ? 'OK' : (orgOperatingState.unexpected ?? '미확인')}</div><div class="metric-label">unexpected writes</div></div>
+     <div class="metric-card ${orgOperatingState.auditDegraded ? 'quiet' : ''}"><div class="metric-label">Audit Gate</div><div class="metric-value small-text">${orgOperatingState.auditDegraded ? 'quality warning' : 'ok'}</div><div class="metric-label">non-blocking UI status</div></div>
+@@ -4368,7 +4399,7 @@
+     <div class="metric-card"><div class="metric-label">검증 결과</div><div class="metric-value">${coverage.completed_results ?? '-'}</div></div>
+     <div class="metric-card"><div class="metric-label">커버리지</div><div class="metric-value">${pct(coverage.coverage_pct_estimate)}</div></div>
+     <div class="metric-card"><div class="metric-label">대기</div><div class="metric-value">${coverage.by_status?.pending_validation ?? 0}</div></div>
+-    <div class="metric-card"><div class="metric-label">Active</div><div class="metric-value">${coverage.by_status?.active ?? 0}</div></div>
++    <div class="metric-card"><div class="metric-label">자격 충족 전략 수</div><div class="metric-value">${coverage.by_status?.active ?? 0}</div></div>
+     ${underTestedHtml}`);
+ 
+   const activeTab = activeMonitorTab();
+@@ -4399,7 +4430,7 @@
+     <div class="metric-card quiet"><div class="metric-label">참고</div><div class="metric-value">${orgWatchCount}</div><div class="metric-label">비차단 findings</div></div>
+     <div class="metric-card"><div class="metric-label">자동처리</div><div class="metric-value">${guardianSummary.auto_applied_count ?? '-'}</div><div class="metric-label">가디언 저위험</div></div>
+     <div class="metric-card ${(guardianSummary.patch_proposal_count || 0) ? 'watch' : 'good'}"><div class="metric-label">제안 대기</div><div class="metric-value">${guardianSummary.patch_proposal_count ?? '-'}</div><div class="metric-label">패치 제안</div></div>
+-    <div class="metric-card ${(guardianSummary.awaiting_user_approval_count || guardianSummary.approval_required_count || 0) ? 'bad' : 'good'}"><div class="metric-label">사용자 승인</div><div class="metric-value">${guardianSummary.awaiting_user_approval_count ?? guardianSummary.approval_required_count ?? '-'}</div><div class="metric-label">명시적 승인만</div></div>
++    <div class="metric-card ${(guardianSummary.awaiting_user_approval_count || guardianSummary.approval_required_count || 0) ? 'bad' : 'good'}"><div class="metric-label">원장 승인 대기</div><div class="metric-value">${guardianSummary.awaiting_user_approval_count ?? guardianSummary.approval_required_count ?? '-'}</div><div class="metric-label">이번 검사 신규 승인 요구 ${guardianSummary.new_approval_request_count ?? guardianSummary.approval_required_count ?? '미확인'}</div></div>
+     <div class="metric-card"><div class="metric-label">평가 갱신</div><div class="metric-value">${evalPayload.run_at ? new Date(evalPayload.run_at).toLocaleString() : '-'}</div><div class="metric-label">guardian ${guardianRunAt}</div></div>`);
+   renderFundOrgSummary(pipe);
+   renderFundOrgStaticFallback(pipe);
+@@ -4579,10 +4610,10 @@
+     </tr>
+   `);
+ 
+-  renderTable('org-roles-table', ['Role', 'Status', 'Summary'], orgRoles, (row) => `
++  renderTable('org-roles-table', ['역할', '검사 결과', '설명'], orgRoles, (row) => `
+     <tr>
+       <td>${row.role}</td>
+-      <td>${row.status}</td>
++      <td>${supervisorStatusLabel(row.status)}</td>
+       <td>${Object.entries(row).filter(([k]) => !['role','status','results','promoted','rejected','objections','vetoes','watches','imports'].includes(k)).map(([k,v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join('<br>')}</td>
+     </tr>
+   `);
+diff --git a/tests/test_article_publication.py b/tests/test_article_publication.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_article_publication.py
+@@ -0,0 +1,155 @@
++"""Default application policy -> real producer mirrors -> core/CLI -> subset API."""
++import copy
++import io
++import json
++import sqlite3
++import sys
++import tempfile
++import unittest
++from contextlib import redirect_stdout
++from pathlib import Path
++from unittest.mock import patch
++from tools.agents.lib import investment_evidence as e, core_publication as core, runtime
++from tools.agents import investment_evidence_agent as cli, market_news_issue_scout_agent as scout
++from tools.agents.lib.stage_manifest import load_pipeline_config
++from test_investment_evidence import sample_inputs, AT
++
++ROOT=Path(__file__).resolve().parents[1]
++
++def article(key='fresh',published='2026-09-08T10:00:00Z'):
++    return {'issue_id':'article-'+key,'type':'news_first_market_issue','label':key,
++            'mentioned_symbols':['SYNTH'],'expected_impact':'positive','narrative':'미검증 가격 777.77% 상승 가설',
++            'sources':[{'source_id':key,'url':'https://example.invalid/'+key,'title':key+' 기업 발표',
++                        'published_at':published,'fetched_at':AT}],
++            'price_confirmation':{'avg_1d_return_pct':777.77,'as_of':None}}
++
++class ArticlePublicationTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
++        self.root=Path(self.tmp.name);self.db=self.root/'evidence.sqlite3'
++        self.inputs=sample_inputs()
++        self.inputs['issues']={'run_at':AT,'status':'ok','issues':[]}
++        self.inputs['news']={'run_at':AT,'status':'ok','issues':[article()]}
++        self.inputs['recommendations']['items'][0]['trade_eligible']=True
++        self.inputs['gainers']['items'][0].pop('provider_timestamp')
++
++    def publish(self, at=AT, **kwargs):
++        return core.publish(self.db,lambda:copy.deepcopy(self.inputs),[],load_pipeline_config(),'synthetic-article-cycle',{'status':'failed','problem_count':6},at=at,**kwargs)
++
++    def view(self, **kwargs): return e.read_view(self.db,at=kwargs.pop('at',AT),**kwargs)
++
++    def test_default_config_actual_producer_mirrors_core_cli_and_query(self):
++        configured=load_pipeline_config()['evidence_temporal']
++        self.assertEqual(e.temporal_policy(),configured)
++        self.assertEqual(configured['contracts']['article']['max_age_seconds'],86400)
++        self.assertFalse(configured.get('calendars'))
++        self.inputs['news']['issues'][0]['sources'][0]['published_at']=scout.parse_pub_date('Tue, 08 Sep 2026 10:00:00 +0000')
++        with patch('app.database.save_latest_artifact'),patch.object(runtime,'ROOT',self.root):
++            for scope,(name,_) in e.INPUTS.items(): runtime.write_json_and_static(self.root/(name+'.json'),self.inputs[scope])
++        load=lambda:e.read_inputs(self.root/'absent-source.sqlite3',self.root/'state/latest')
++        receipt=core.publish(self.db,load,[],load_pipeline_config(),'synthetic-article-cycle',{'status':'failed','problem_count':6},at=AT)
++        self.assertEqual(receipt['semantic_status'],'partial')
++        self.assertEqual(receipt['receipt']['validity_policy'],configured)
++        view=self.view(scope='issues');p=view['scope_publications']['issues']
++        self.assertEqual(p['article_publication']['eligible_count'],1)
++        self.assertTrue(p['current_usable']);self.assertEqual(p['run_id'],'synthetic-article-cycle')
++        self.assertFalse(p['retained_from_previous_attempt'])
++        self.assertTrue(p['current_validity']['current_usable'])
++        self.assertFalse(p['current_validity']['input_current_usable'])
++        self.assertEqual(len(view['snapshot']['records']),1)
++        self.assertNotIn('recommendations',view['scope_publications']);self.assertNotIn('gainers',view['scope_publications'])
++        with patch('sys.argv',['evidence','--source-db',str(self.root/'absent-source.sqlite3'),'--mirrors',str(self.root/'state/latest'),'--store',str(self.db)]),patch.object(e,'now',return_value=AT),redirect_stdout(io.StringIO()) as out:
++            self.assertEqual(cli.main(),1)  # real CLI preserves whole-attempt partial
++        self.assertEqual(json.loads(out.getvalue())['validity_policy'],configured)
++        self.assertEqual(self.view()['scope_publications']['issues']['published_at'],p['published_at'])
++
++    def test_article_price_facts_are_separate_and_valid_price_can_show(self):
++        self.publish();r=self.view(scope='issues')['snapshot']['records'][0]
++        self.assertFalse(r['article_publication']['price_verified'])
++        self.assertNotIn('777.77',json.dumps([r['facts'],r['reconsideration'],r['opposing_evidence'],r['interpretation']]))
++        self.assertIsNone(r['avg_1d_return_pct'])
++        self.assertIn('777.77',json.dumps(r['unverified_price_evidence']))
++        self.inputs['news']['issues'][0]['price_confirmation'].update(as_of=AT,market='US',source_kind='intraday_price',validity_contract={'version':'synthetic-price-v1','source_ref':'https://example.invalid/price','max_age_seconds':60})
++        self.publish();r=self.view(scope='issues')['snapshot']['records'][0]
++        self.assertTrue(r['article_publication']['price_verified'])
++        self.assertEqual(r['avg_1d_return_pct'],777.77)
++        expired=self.view(scope='issues',at='2026-09-08T12:02:00Z')['snapshot']['records'][0]
++        self.assertIsNone(expired['avg_1d_return_pct'])
++        prior=self.view()['scope_publications']['issues']['snapshot_id']
++        self.inputs['news']['issues'][0]['price_confirmation']['validity_contract']['max_age_seconds']=0
++        self.publish(at='2026-09-08T12:00:01Z')
++        view=self.view(scope='issues',at='2026-09-08T12:00:01Z')
++        self.assertEqual(view['scope_publications']['issues']['snapshot_id'],prior)
++        self.assertFalse(view['snapshot']['records'][0]['article_publication']['price_verified'])
++
++    def test_mixed_subset_all_used_articles_must_pass_and_partial_history_retains_exclusions(self):
++        mixed=article('mixed');mixed['sources']+=article('old-in-mixed','2026-09-01T10:00:00Z')['sources']
++        prices=article('price-only');prices['sources']=[]
++        rows=[article(),article('unknown',None),article('old','2026-09-01T10:00:00Z'),article('future','2026-09-09T10:00:00Z'),article('naive','2026-09-08T10:00:00'),prices,mixed]
++        self.inputs['news']['issues']=rows
++        receipt=self.publish()['receipt'];view=self.view(scope='issues')
++        selected=view['scope_publications']['issues']['article_publication']
++        self.assertEqual((selected['eligible_count'],selected['excluded_count']),(1,6))
++        self.assertEqual(len(view['snapshot']['records']),1)
++        history=self.view(scope='issues',snapshot_id=receipt['snapshot_id'])
++        self.assertEqual(len(history['snapshot']['records']),7)
++        self.assertEqual(view['status']['state'],'partial')
++        self.assertEqual({r['id'] for r in view['snapshot']['records']},set(selected['selected_record_ids']))
++        self.assertEqual(len([r for r in self.view()['snapshot']['records'] if r['scope']=='issues']),1)
++
++    def test_all_excluded_is_not_confirmed_zero_and_zero_replaces_previous(self):
++        self.inputs['news']['issues']=[article('bad',None)]
++        self.publish();self.assertNotIn('issues',self.view()['scope_publications'])
++        self.assertFalse(self.view()['status']['coverage']['issues']['article_publication']['confirmed_empty'])
++        self.inputs['news']['issues']=[article()];self.publish()
++        self.inputs['news']['issues']=[];self.publish()
++        p=self.view(scope='issues')['scope_publications']['issues']
++        self.assertTrue(p['article_publication']['confirmed_empty']);self.assertTrue(p['current_usable'])
++        self.assertEqual(self.view(scope='issues')['snapshot']['records'],[])
++
++    def test_expiry_rechecks_without_mutation_and_failed_attempt_retains_last_good(self):
++        initial=self.publish()['receipt'];p=self.view()['scope_publications']['issues']
++        with sqlite3.connect(self.db) as db: before=db.execute('SELECT * FROM snapshots').fetchall()
++        end=self.view(scope='issues',at='2026-09-09T10:00:01Z')
++        self.assertFalse(end['scope_publications']['issues']['current_usable'])
++        self.assertEqual(end['snapshot']['records'],[])
++        with sqlite3.connect(self.db) as db: self.assertEqual(before,db.execute('SELECT * FROM snapshots').fetchall())
++        self.publish();self.assertEqual(self.view()['scope_publications']['issues']['published_at'],p['published_at'])
++        def fail(_):raise OSError('synthetic pointer failure')
++        self.inputs['news']['issues'].append(article('second'))
++        self.assertEqual(self.publish(before_commit=fail)['receipt']['state'],'failed')
++        view=self.view(scope='issues');self.assertEqual(len(view['snapshot']['records']),1)
++        self.assertEqual(view['scope_publications']['issues']['snapshot_id'],initial['snapshot_id'])
++
++    def test_unknown_or_malformed_policy_and_source_conflicts_do_not_admit(self):
++        for contents in ('[]','null','{"evidence_temporal": []}','invalid json'):
++            with patch.object(e.Path,'read_text',return_value=contents):
++                self.assertEqual(e.temporal_policy(),{})
++        for policy in ({},{'contracts':[]},{'contracts':{'article':None}},{'contracts':{'article':{'version':2,'source_ref':'x','max_age_seconds':86400}}}):
++            receipt=self.publish(policy=policy)['receipt']
++            self.assertNotEqual(receipt['state'],'failed')
++            self.assertFalse(receipt['coverage']['issues']['article_publication']['current_usable'])
++        self.inputs['issues']['issues']=[copy.deepcopy(self.inputs['news']['issues'][0])]
++        self.inputs['issues']['issues'][0]['sources'][0]['title']='conflicting title'
++        self.assertFalse(self.publish()['receipt']['coverage']['issues']['article_publication']['current_usable'])
++
++    def test_exact_24h_and_missing_other_producer(self):
++        self.inputs['issues']=None
++        self.inputs['news']['issues'][0]['sources'][0]['published_at']='2026-09-07T12:00:00Z'
++        self.publish()
++        self.assertTrue(self.view()['scope_publications']['issues']['current_usable'])
++        self.assertFalse(self.view(at='2026-09-08T12:00:01Z')['scope_publications']['issues']['current_usable'])
++
++    def test_unknown_policy_holds_even_an_observed_empty_input(self):
++        self.inputs['news']['issues']=[]
++        receipt=self.publish(policy={})['receipt']
++        selected=receipt['coverage']['issues']['article_publication']
++        self.assertTrue(selected['confirmed_empty'])  # observed zero is retained, publication still held
++        self.assertFalse(selected['current_usable'])
++        self.assertIn('provider_age_contract_missing',selected['exclusion_reasons'])
++        self.assertNotIn('issues',self.view()['scope_publications'])
++        self.publish()
++        view=self.view(policy={})
++        self.assertFalse(view['scope_publications']['issues']['current_usable'])
++
++if __name__=='__main__':unittest.main()
+diff --git a/tests/test_article_publication_ui.mjs b/tests/test_article_publication_ui.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/test_article_publication_ui.mjs
+@@ -0,0 +1,34 @@
++import fs from 'node:fs';
++import path from 'node:path';
++import vm from 'node:vm';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {fileURLToPath} from 'node:url';
++const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
++const fixtureRoot=path.join(root,'../artifacts/article-publication-review');
++const view=JSON.parse(fs.readFileSync(path.join(fixtureRoot,'view.json'),'utf8'));
++const harness=fs.readFileSync(path.join(root,'tests/test_investment_evidence_ui.mjs'),'utf8');
++const context={vm,fixture:view,script:fs.readFileSync(path.join(root,'static/investment-evidence.js'),'utf8'),URL,console,structuredClone};
++vm.createContext(context);
++vm.runInContext(harness.slice(harness.indexOf('function all('),harness.indexOf("test('canonical scopes")),context);
++test('actual producer subset renders one article, excludes two and separates unverified prices',async()=>{
++  const h=await context.setup(view);await h.findButton('시장 이슈').click();
++  assert.equal(h.nodes().filter(n=>n.tagName==='article').length,1);
++  const visible=context.disclosed(h.target);
++  assert.match(visible,/검증된 기사 기반 게시 1건 \/ 제외 2건/);
++  assert.match(visible,/가격 반응 확인 필요/);assert.match(visible,/제외 이유/);
++  assert.doesNotMatch(visible,/777\.77/);
++  assert.match(h.target.textContent,/777\.77/); // retained only under explicit unverified disclosure
++  assert.ok(h.findButton('최근 부분 분석 보기'));
++});
++test('expired pointer is unavailable, not normal zero; partial history retains excluded records',async()=>{
++  const expired=JSON.parse(fs.readFileSync(path.join(fixtureRoot,'expired-view.json'),'utf8'));
++  const h=await context.setup(expired);await h.findButton('시장 이슈').click();
++  assert.equal(h.nodes().filter(n=>n.tagName==='article').length,0);
++  assert.match(context.disclosed(h.target),/기사 게시 보류/);
++  assert.doesNotMatch(context.disclosed(h.target),/정상 분석 완료 · 0건/);
++  const history=JSON.parse(fs.readFileSync(path.join(fixtureRoot,'history-view.json'),'utf8'));
++  history.selectedSnapshot=history.snapshot.id;
++  const old=await context.setup(history);await old.window.loadInvestmentEvidence(true,history.snapshot.id);await old.findButton('시장 이슈').click();
++  assert.equal(old.nodes().filter(n=>n.tagName==='article').length,3);
++});
+diff --git a/tests/test_daily_publication.py b/tests/test_daily_publication.py
+--- a/tests/test_daily_publication.py
++++ b/tests/test_daily_publication.py
+@@ -62,7 +62,8 @@
+         value = t.evaluate(daily('2026-09-11'), '2026-09-14T20:00:00+09:00', calendar(('2026-09-10', '2026-09-11'), version='fictional-holiday-v1'))
+         self.assertEqual(value['state'], 'fresh')
+         self.assertEqual(value['required_session'], '2026-09-11')
+-        self.assertEqual(e.temporal_policy(), {})  # No test calendar installed.
++        self.assertFalse(e.temporal_policy().get('calendars'))  # Editorial article policy is not a trading calendar.
++        self.assertEqual(e.temporal_policy()['contracts']['article']['max_age_seconds'],86400)
+ 
+     def test_us_session_is_not_korean_local_date(self):
+         c = calendar(('2026-09-08',), 'US')
+diff --git a/tests/test_investment_evidence_review.py b/tests/test_investment_evidence_review.py
+--- a/tests/test_investment_evidence_review.py
++++ b/tests/test_investment_evidence_review.py
+@@ -46,7 +46,8 @@
+         self.data['news']['issues'][0]['sources'][0]['summary'] = '다른 생산자의 더 긴 요약'
+         result = self.run_it()
+         self.assertNotEqual(result['state'], 'failed')
+-        snapshot = self.view()['snapshot']
++        snapshot = e.read_view(self.store,snapshot_id=result['snapshot_id'],at=AT)['snapshot']
++        self.assertNotIn('issues',{r['scope'] for r in self.view()['snapshot']['records']})
+         self.assertEqual(len(snapshot['sources']), 1)
+         self.assertEqual(len(snapshot['sources'][0]['metadata_variants']), 2)
+         self.assertIn('snippet', snapshot['sources'][0]['conflicting_fields'])
+@@ -60,7 +61,7 @@
+         issue['issue_id'] = 'kr_semiconductor_20260908_1210'
+         self.data['issues']['run_at'] = '2026-09-08T12:10:00Z'
+         result = self.run_it(at='2026-09-08T12:10:00Z')
+-        current = next(r for r in self.view()['snapshot']['records'] if r.get('type') == 'dynamic_market_issue_cluster')
++        current = next(r for r in self.view('2026-09-08T12:10:00Z')['snapshot']['records'] if r.get('type') == 'dynamic_market_issue_cluster')
+         self.assertEqual(current['id'], original['id'])
+         self.assertEqual(current['first_seen_at'], original['first_seen_at'])
+         self.assertEqual(result['metrics']['new_analyses'], 0)
+@@ -69,7 +70,8 @@
+         issue['issue_id'] = 'kr_semiconductor_20260909_1210'
+         self.data['issues']['run_at'] = '2026-09-09T12:10:00Z'
+         receipt = self.run_it(at='2026-09-09T12:10:00Z')
+-        current = next(r for r in self.view('2026-09-09T12:10:00Z')['snapshot']['records'] if r.get('type') == 'dynamic_market_issue_cluster')
++        self.assertNotIn('issues',{r['scope'] for r in self.view('2026-09-09T12:10:00Z')['snapshot']['records']})
++        current = next(r for r in e.read_view(self.store,snapshot_id=receipt['snapshot_id'],at='2026-09-09T12:10:00Z')['snapshot']['records'] if r.get('type') == 'dynamic_market_issue_cluster')
+         self.assertEqual(current['id'], original['id'])
+         self.assertEqual(current['first_seen_at'], original['first_seen_at'])
+         self.assertEqual(receipt['processing_state'], 'checked_no_change')
+@@ -139,8 +141,8 @@
+         original = self.data['issues']['issues'][0]
+         original['issue_id'] = 'kr_semiconductor_20260908_1200'
+         self.data['issues']['issues'].append(dict(copy.deepcopy(original), issue_id='kr_energy_20260908_1200', theme_hint='energy', label='다른 에너지 이슈'))
+-        self.run_it()
+-        rows = [r for r in self.view()['snapshot']['records'] if r.get('type') == 'dynamic_market_issue_cluster']
++        result=self.run_it(at='2026-09-09T12:11:00Z')
++        rows = [r for r in e.read_view(self.store,snapshot_id=result['snapshot_id'],at='2026-09-09T12:11:00Z')['snapshot']['records'] if r.get('type') == 'dynamic_market_issue_cluster']
+         self.assertEqual(len({r['id'] for r in rows}), 2)
+ 
+     def test_new_container_with_stale_technical_time_is_partial(self):
+@@ -153,7 +155,7 @@
+     def test_yesterday_last_complete_is_retained_but_not_current(self):
+         self.run_it()
+         original = self.view()['snapshot']['id']
+-        view = self.view('2026-09-09T00:00:00Z')
++        view = self.view('2026-09-09T12:00:01Z')  # Beyond the approved 24h article window as well as price expiry.
+         self.assertEqual(view['snapshot']['id'], original)
+         self.assertTrue(view['snapshot']['complete'])
+         self.assertFalse(view['snapshot']['current_usable'])
+diff --git a/tests/test_publication_recovery.py b/tests/test_publication_recovery.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_publication_recovery.py
+@@ -0,0 +1,180 @@
++"""Recovery regressions: real producer file writes, isolated SQLite and no network."""
++import ast
++import copy
++import io
++import json
++import os
++import sqlite3
++import tempfile
++import unittest
++from contextlib import redirect_stdout
++from datetime import datetime
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++from tools.agents.lib import agent_contract as ac, core_publication as core, investment_evidence as evidence
++from tools.agents.lib.feature_state import feature_state
++from tools.agents.lib.stage_manifest import load_pipeline_config, STAGE_DECLARATIONS, build_artifact_lineage
++from tools.agents.lib.pipeline_state import approval_counts, execution_counts, result_state
++from tools.agents import research_pipeline_agent as pipeline, recommendation_market_context_agent as context
++from tools.agents import market_news_issue_scout_agent as news, market_issue_narrative_agent as narrative, market_mover_seed_agent as mover
++from tools.agents.suborg_summary_agent import governance_health
++from test_investment_evidence import sample_inputs, AT
++from test_status_lifecycle import report_fixture, shadow_fixture
++
++ROOT = Path(__file__).resolve().parents[1]
++
++class RecoveryTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++        self.root = Path(self.tmp.name)
++
++    def produce_recommendation(self, packet, output, env):
++        # Execute actual main's generation identity and file serialization statements.
++        # Recommendation calculation has fixed synthetic outputs; no algorithm/DB/network runs.
++        tree = ast.parse((ROOT/'tools/agents/recommendation_agent.py').read_text())
++        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'main')
++        identity = next(n for n in fn.body if isinstance(n, ast.Expr) and 'packet.update(generation_identity())' == ast.unparse(n))
++        start = next(i for i,n in enumerate(fn.body) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='rendered_packet' for t in n.targets))
++        scope = {'packet':packet,'generation_identity':ac.generation_identity,'json':json,'Path':Path,
++                 'args':SimpleNamespace(output=str(output),publish_latest=True),'ROOT':self.root,
++                 'save_recommendation_run':lambda p,**kw: self.saved.append(copy.deepcopy(p)),
++                 'export_recommendations_status':lambda p:None}
++        (self.root/'static').mkdir(exist_ok=True)
++        with patch.dict(os.environ,env,clear=True), redirect_stdout(io.StringIO()):
++            exec(compile(ast.Module(body=[identity]+fn.body[start:],type_ignores=[]),'<actual recommendation producer tail>','exec'),scope)
++
++    def test_actual_producer_file_reread_pipeline_and_independent_publication(self):
++        inputs=sample_inputs(); report=report_fixture(); self.saved=[]
++        output=self.root/'recommendations_latest.json'
++        packet=copy.deepcopy(inputs['recommendations'])
++        def child(cmd, **kwargs):
++            self.produce_recommendation(packet,output,kwargs['env'])
++            return SimpleNamespace(returncode=0,stdout='',stderr='')
++        with patch.object(pipeline,'run_stage_process',side_effect=child), patch.object(pipeline,'runtime_artifact_snapshot',return_value={}), patch.object(pipeline,'latest_artifact',return_value=None), patch.object(pipeline,'save_agent_run_artifact'):
++            step=pipeline.run_agent('recommendation_agent',['synthetic producer'],[str(output)],cycle_started_at=datetime.fromisoformat(report['pipeline_run_id'].replace('Z','+00:00')))
++        loaded=json.loads(output.read_text())
++        cycle=datetime.fromisoformat(report['pipeline_run_id'].replace('Z','+00:00')).isoformat()
++        self.assertEqual(loaded['pipeline_run_id'],cycle)
++        self.assertEqual(loaded['stage_run_id'],step['started_at'])
++        self.assertEqual(self.saved[0]['pipeline_run_id'],cycle)
++        self.assertEqual(json.loads((self.root/'static/recommendations_latest.json').read_text()),loaded)
++        self.assertEqual(step['artifact_lineage'][str(output)]['pipeline_run_id'],cycle)
++        db=self.root/'evidence.sqlite3'
++        def load():
++            return {**copy.deepcopy(inputs),'recommendations':json.loads(output.read_text())}
++        first=core.publish(db,load,report['steps'],load_pipeline_config(),cycle,report['integrity_summary'],at=AT)
++        self.assertEqual(first['publication_state'],'published')
++        view=evidence.read_view(db,at=AT)
++        self.assertEqual(set(view['scope_publications']),{'recommendations','issues','gainers'})
++        for p in view['scope_publications'].values(): self.assertEqual(p['run_id'],cycle)
++        count=len(view['history'])
++        core.publish(db,load,report['steps'],load_pipeline_config(),cycle,report['integrity_summary'],at=AT)
++        self.assertEqual(len(evidence.read_view(db,at=AT)['history']),count)
++        # Rereading an old generation under a new cycle never stamps the old file.
++        before=output.read_bytes()
++        denied=core.publish(db,load,report['steps'],load_pipeline_config(),'2026-09-08T12:01:00Z',report['integrity_summary'],at='2026-09-08T12:01:00Z')
++        self.assertIn('recommendation_run_identity_unverified',denied['receipt']['publication_guard']['reason'])
++        self.assertEqual(output.read_bytes(),before)
++        self.assertEqual(denied['returncode'],0)
++        self.assertEqual(denied['semantic_status'],'partial')
++        self.assertEqual(evidence.read_view(db,at=AT)['scope_publications']['recommendations']['run_id'],cycle)
++
++    def test_disabled_mixed_history_and_unsafe_or_active_absence(self):
++        c=load_pipeline_config(); paths=STAGE_DECLARATIONS['shadow_recommendations']['produces']
++        data=shadow_fixture(); data[paths[0]]={'_missing':True}
++        self.assertEqual(feature_state(c,'shadow_recommendations',data)['status'],'ok')
++        self.assertFalse(feature_state(c,'shadow_recommendations',data)['current_included'])
++        self.assertEqual(feature_state(c,'shadow_recommendations',data,executed=True)['status'],'blocked')
++        for val in [None,True]:
++            unsafe=copy.deepcopy(data);unsafe[paths[1]]['policy']['external_publish']=val
++            self.assertEqual(feature_state(c,'shadow_recommendations',unsafe)['status'],'blocked')
++        c['agents']['shadow_recommendations']['execution']='normal'
++        self.assertEqual(feature_state(c,'shadow_recommendations',data)['status'],'blocked')
++
++    def test_approval_populations_deduplicate_and_preserve_unknown_zero(self):
++        g={'contract':{'status':'ok'},'approval_required':[],'pending_approval_items':[{'id':'a'},{'id':'a'},{'id':'b'}]}
++        self.assertEqual(approval_counts(g),{'new_approval_request_count':0,'ledger_pending_approval_count':2})
++        g['approval_required']=[{'id':'new'},{'id':'new'}]
++        self.assertEqual(approval_counts(g)['new_approval_request_count'],1)
++        self.assertIsNone(approval_counts({})['ledger_pending_approval_count'])
++        self.assertEqual(approval_counts({'contract':{'status':'ok'},'approval_required':[],'pending_approval_items':[]})['ledger_pending_approval_count'],0)
++
++    def test_semantics_health_and_process_failure_counts(self):
++        for value in ['watch','partial','failed']:
++            self.assertEqual(ac.stage_outcome(0,[value])['semantic_status'],value)
++        self.assertEqual(governance_health({'verdict':'watch','health_score':58},{'status':'failed','summary':{'problem_count':6}}),'failed')
++        self.assertEqual(governance_health({'verdict':'watch'},{'status':'ok','summary':{'problem_count':0}}),'watch')
++        self.assertEqual(governance_health({'verdict':'healthy'},{'status':'ok'}),'unknown')
++        self.assertEqual(governance_health({},{}),'unknown')
++        rows=[{'returncode':0,**ac.stage_outcome(0,[x])} for x in ['watch','partial','failed']]
++        rows.append({'returncode':124,**ac.stage_outcome(124,[])})
++        counts=execution_counts({'required_failures':[],'optional_failures':rows})
++        self.assertEqual((counts['failure_count'],counts['semantic_failure_count'],counts['partial_result_count']),(1,1,1))
++
++    def test_market_context_caches_identical_benchmark_and_emits_budget_state(self):
++        conn=sqlite3.connect(':memory:');self.addCleanup(conn.close);conn.row_factory=sqlite3.Row
++        conn.executescript('CREATE TABLE price_bars(symbol,date,timeframe,open,high,low,close,volume); CREATE TABLE disclosure_events(symbol,rcept_dt,report_nm,category,risk_level);')
++        for sym in ['ONE','TWO','SPY']:
++            conn.executemany('INSERT INTO price_bars VALUES(?,?,?,?,?,?,?,?)',[(sym,f'2026-08-{i:02d}','1d',i,i,i,i,100) for i in range(1,26)])
++        common={'items':[{'symbol':'ONE','market':'US'},{'symbol':'TWO','market':'US'}]}
++        with patch.object(context,'latest_bars',wraps=context.latest_bars) as reads:
++            packet=context.build_context(conn,common,[],[])
++        self.assertEqual(packet['status'],'ok');self.assertEqual(reads.call_count,3)
++        self.assertEqual(packet['summary']['benchmark_cache_hits'],1)
++        timed=context.build_context(conn,common,[],[],budget_seconds=0)
++        self.assertEqual(timed['status'],'partial');self.assertFalse(timed['summary']['complete'])
++        report=report_fixture();report['steps'].append({'agent':'recommendation_market_context','status':'degraded','returncode':0,'produces':['/tmp/recommendation_market_context_latest.json']})
++        self.assertEqual(result_state(report,load_pipeline_config())['required_gates'],'blocked')
++
++    def test_postflight_failure_keeps_actual_process_success_and_blocks_gate(self):
++        missing=self.root/'not-produced.json'
++        with patch.object(pipeline,'run_stage_process',return_value=SimpleNamespace(returncode=0,stdout='',stderr='')), patch.object(pipeline,'runtime_artifact_snapshot',return_value={}), patch.object(pipeline,'save_agent_run_artifact'):
++            step=pipeline.run_agent('synthetic_missing_output',['synthetic'],[str(missing)])
++        self.assertEqual(step['process_returncode'],0)
++        self.assertEqual(step['process_status'],'succeeded')
++        self.assertEqual(step['returncode'],1)  # legacy required-output gate stays closed
++        self.assertEqual(step['status'],'failed_required')
++        self.assertEqual(step['semantic_status'],'failed')
++        counts=execution_counts({'required_failures':[step],'optional_failures':[]})
++        self.assertEqual(counts['failure_count'],0)
++        self.assertEqual(counts['semantic_failure_count'],1)
++
++    def test_provider_precision_kept_and_missing_time_not_fabricated(self):
++        raw='Tue, 08 Sep 2026 12:34:56 +0900'
++        self.assertEqual(news.parse_pub_date(raw),'2026-09-08T03:34:56+00:00')
++        self.assertEqual(narrative.published_time(raw),news.parse_pub_date(raw))
++        self.assertIsNone(news.parse_pub_date('September 8, 2026'))
++        self.assertIsNone(mover.yahoo_source_time({})['provider_timestamp'])
++        self.assertEqual(mover.yahoo_source_time({'regularMarketTime':0})['provider_timestamp'],'1970-01-01T00:00:00+00:00')
++
++    def test_article_collection_change_preserves_analysis_and_records_collection_evidence(self):
++        inputs=sample_inputs();db=self.root/'collection.sqlite3'
++        for key in ('issues','news'): inputs[key]['issues'][0]['sources'][0]['fetched_at']=AT
++        first=evidence.run(db,lambda:inputs,at=AT)
++        for key in ('issues','news'): inputs[key]['issues'][0]['sources'][0]['fetched_at']='2026-09-08T12:01:00Z'
++        with patch.object(evidence,'build',side_effect=AssertionError('collection is not analysis')):
++            second=evidence.run(db,lambda:inputs,at='2026-09-08T12:01:00Z')
++        self.assertEqual(first['snapshot_id'],second['snapshot_id'])
++        self.assertEqual(second['processing_state'],'checked_no_change')
++        view=evidence.read_view(db,at='2026-09-08T12:01:00Z')
++        self.assertEqual(len(view['history']),1)
++        self.assertEqual({p.get('fetched_at') for p in view['provenance'] if p.get('fetched_at')},{AT,'2026-09-08T12:01:00Z'})
++
++    def test_real_narrative_writer_paths_are_declared_without_allowlist(self):
++        inp=self.root/'market_issue_scout_latest.json';out=self.root/'market_issue_narrative_latest.json'
++        inp.write_text(json.dumps({'run_at':AT,'issues':[]}))
++        before=inp.read_bytes()
++        with patch('sys.argv',['narrative','--input',str(inp),'--output',str(out),'--no-web']), patch.object(narrative,'write_json',side_effect=lambda p,v:Path(p).write_text(json.dumps(v))), redirect_stdout(io.StringIO()):
++            narrative.main()
++        self.assertTrue(out.exists());self.assertNotEqual(inp.read_bytes(),before)
++        self.assertEqual(json.loads(inp.read_text())['run_at'],AT)
++        declared=STAGE_DECLARATIONS['market_issue_narrative']['writes']
++        self.assertEqual({Path(p).name for p in declared},{inp.name,out.name})
++        audit=pipeline.runtime_writer_audit('market_issue_narrative',STAGE_DECLARATIONS['market_issue_narrative'],[],{}, {str(inp):{'size':1},str(out):{'size':2},'/tmp/unrelated.json':{'size':3}})
++        self.assertEqual(audit['unexpected_count'],1)
++        self.assertEqual(audit['unexpected_writes'],['/tmp/unrelated.json'])
++
++if __name__=='__main__': unittest.main()
+diff --git a/tests/test_recovery_ui.mjs b/tests/test_recovery_ui.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/test_recovery_ui.mjs
+@@ -0,0 +1,53 @@
++import fs from 'node:fs';
++import vm from 'node:vm';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++const source=fs.readFileSync(new URL('../static/monitor.js',import.meta.url),'utf8');
++function context(){
++  const nodes={};
++  const ctx={AGENT_STRATEGY_CATALOG:{},setHtml:(id,s)=>nodes[id]=s,escapeHtml:String,pct:String};
++  vm.createContext(ctx);
++  vm.runInContext(source.slice(source.indexOf('function fmtDateTimeShort('),source.indexOf('function fundLeagueAsOfView(')),ctx);
++  for(const name of ['normalizeAgentKey','humanizeAgentName','agentStrategyDescriptions','supervisorStatusClass','supervisorStatusLabel','isStrategyValidationWatchAgent','agentStatusBadge']){
++    const a=source.indexOf(`function ${name}(`),b=source.indexOf('\nfunction ',a+1);
++    vm.runInContext(source.slice(a,b),ctx);
++  }
++  vm.runInContext(source.slice(source.indexOf('function lifecycleStateText('),source.indexOf('const monitorFetchers')),ctx);
++  return {ctx,nodes};
++}
++test('actual domain/approval renderer preserves distinct populations and health',()=>{
++  const {ctx,nodes}=context();
++  ctx.renderOrgBrief({axes:[{id:'work_queue',metrics:{open:2,ledger_pending_approval_count:2,new_approval_request_count:0}}],domains:[{id:'governance',state:'failed',health_summary:'건강점수 58 · 무결성 문제 6'}]});
++  assert.match(nodes['org-axis-status'],/원장 승인 대기 2.*이번 검사 신규 승인 요구 0/);
++  assert.match(nodes['org-domain-summary'],/감독·무결성.*검사 실패.*건강점수 58 · 무결성 문제 6/);
++  ctx.renderOrgBrief({axes:[{id:'work_queue',metrics:{}}]});
++  assert.match(nodes['org-axis-status'],/원장 승인 대기 미확인.*신규 승인 요구 미확인/);
++});
++test('semantic failure with process exit zero is not flattened into quality degradation',()=>{
++  const {ctx}=context();
++  const row=ctx.agentStrategyDescriptions([{agent:'paper_trader_integrity',status:'degraded',returncode:0,process_status:'succeeded',semantic_status:'failed',ended_at:'2026-09-08T22:26:03Z'}])[0];
++  assert.equal(row.status,'failed');assert.equal(row.process_status,'succeeded');
++  assert.equal(ctx.agentStatusBadge(row.status).className,'bad');
++  assert.equal(ctx.agentStatusBadge(row.status).label,'실패');
++});
++test('skip is policy evaluation rather than last actual execution and labels remain Korean',()=>{
++  const {ctx}=context();
++  const row=ctx.agentStrategyDescriptions([{agent:'shadow_recommendations',status:'skipped',process_status:'not_executed',semantic_status:'not_evaluated',ended_at:'2026-09-08T22:15:00Z',execution_policy:'default_off',skip_reason:'기본 실행 제외'}])[0];
++  assert.equal(row.last_run,undefined);assert.equal(row.state_recorded_at,'2026-09-08T22:15:00Z');assert.equal(row.skip_reason,'기본 실행 제외');
++  for(const [state,label,color] of [['failed_optional','선택 단계 실행 실패','bad'],['partial','부분 완료','warn'],['skipped','이번 회차 실행 제외','neutral'],['unknown','미확인','neutral'],['watch','관찰','info']]){
++    assert.equal(ctx.agentStatusBadge(state).label,label);assert.equal(ctx.agentStatusBadge(state).className,color);
++  }
++});
++test('actual failed-integrity composition cannot claim all protections passed in the headline',()=>{
++  const {ctx,nodes}=context();
++  const fixture=JSON.parse(fs.readFileSync(new URL('../../artifacts/recovery/ui-state.json',import.meta.url),'utf8'));
++  ctx.renderOrgBrief(fixture.brief);
++  const html=nodes['org-brief-headline'],visible=html.split('<details>')[0];
++  assert.match(visible,/필수 단계 검사 통과/);assert.match(visible,/무결성 실패/);assert.match(visible,/게시 보류/);
++  assert.doesNotMatch(visible,/필수 보호 통과|\d{4}-\d\d-\d\dT/);
++  assert.match(visible,/KST/);assert.ok(html.includes(fixture.brief.state_model.last_attempt.completed_at));
++  ctx.renderOrgBrief({state_model:{result:{}}});
++  assert.match(nodes['org-brief-headline'],/필수 단계 검사 미확인.*무결성 미확인.*쓰기 확인 미확인/);
++  assert.equal(ctx.lifecycleTimeText('2026-09-08'),'2026-09-08');
++  assert.equal(ctx.lifecycleTimeText('2026-09-08T22:15:00'),'시각대 미확인');
++});
+diff --git a/tests/test_status_lifecycle.py b/tests/test_status_lifecycle.py
+--- a/tests/test_status_lifecycle.py
++++ b/tests/test_status_lifecycle.py
+@@ -111,7 +111,7 @@
+         import tempfile
+         with tempfile.TemporaryDirectory() as tmp:
+             output = str(Path(tmp) / 'missing.json')
+-            with patch.object(pipeline.subprocess, 'run', return_value=SimpleNamespace(returncode=0, stdout='', stderr='')), patch.object(pipeline, 'runtime_artifact_snapshot', return_value={}), patch.object(pipeline, 'save_agent_run_artifact'):
++            with patch.object(pipeline, 'run_stage_process', return_value=SimpleNamespace(returncode=0, stdout='', stderr='')), patch.object(pipeline, 'runtime_artifact_snapshot', return_value={}), patch.object(pipeline, 'save_agent_run_artifact'):
+                 step = pipeline.run_agent('synthetic_required', ['no-command-executed'], [output], required=True)
+             self.assertEqual(step['status'], 'failed_required')
+             self.assertNotEqual(step['returncode'], 0)
+diff --git a/tests/test_status_lifecycle_ui.mjs b/tests/test_status_lifecycle_ui.mjs
+--- a/tests/test_status_lifecycle_ui.mjs
++++ b/tests/test_status_lifecycle_ui.mjs
+@@ -9,6 +9,7 @@
+ function render(brief){
+   const nodes={};const escapeHtml=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+   const ctx={setHtml:(id,html)=>nodes[id]=html,escapeHtml,pct:x=>String(x)};
++  vm.runInNewContext(source.slice(source.indexOf('function fmtDateTimeShort('),source.indexOf('function fundLeagueAsOfView(')),ctx);
+   vm.runInNewContext(functions,ctx);ctx.renderOrgBrief(brief);return nodes;
+ }
+ test('empty/failed aggregation cannot render confirmed zero',()=>{
+@@ -26,7 +27,9 @@
+   const state={status:'failed',status_version:'synthetic-v1',last_attempt:{completed_at:'2026-09-08T18:15:03+09:00'},
+     last_valid_result:{completed_at:'2026-09-08T08:31:56Z'},result:{recommendation_count:0,required_gates:'blocked',publication:'blocked'}};
+   const text=render({state_model:state})['org-brief-headline'];
+-  assert.match(text,/마지막 시도: 실패.*18:15:03.*추천 0.*마지막 유효 결과.*08:31:56.*자료 기준 미확인/);
++  assert.match(text,/마지막 시도: 실패.*KST.*추천 0.*마지막 유효 결과.*자료 기준 미확인/);
++  assert.match(text,/<summary>정확한 원래 시각<\/summary>.*18:15:03.*08:31:56/);
++  assert.doesNotMatch(text.split('<details>')[0],/2026-09-08T/);
+ });
+ test('unknown count and hostile empty-state reason are rendered safely',()=>{
+   const n=render({queue_state:{reason:'<script>pwned()</script>'},axes:[{id:'work_queue',metrics:{open:null}}]});
+diff --git a/tests/test_writer_receipts.py b/tests/test_writer_receipts.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_writer_receipts.py
+@@ -0,0 +1,188 @@
++"""Real isolated child/external writes; no wrappers, networks or production DB."""
++import json
++import os
++import subprocess
++import sys
++import tempfile
++import time
++import unittest
++from concurrent.futures import ThreadPoolExecutor
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++from tools.agents.lib import writer_receipts as wr, core_publication as core
++from tools.agents import research_pipeline_agent as pipeline
++from tools.agents.lib.stage_manifest import load_pipeline_config
++from test_investment_evidence import sample_inputs, AT
++from test_status_lifecycle import report_fixture
++
++ROOT=Path(__file__).resolve().parents[1]
++WRITER="""
++import os,sys
++from pathlib import Path
++from tools.agents.lib.writer_receipts import recorded_write
++p=Path(sys.argv[1])
++with recorded_write(p): p.write_text(sys.argv[2])
++"""
++CHILD="""
++import os,sys,time
++from pathlib import Path
++from tools.agents.lib.writer_receipts import recorded_write
++p,ready,release=map(Path,sys.argv[1:4])
++if sys.argv[4]=='own':
++    with recorded_write(p): p.write_text('own')
++ready.write_text(str(os.getpid()))
++deadline=time.monotonic()+8
++while not release.exists():
++    if time.monotonic()>deadline: raise RuntimeError('fixture barrier timeout')
++    time.sleep(.01)
++"""
++
++class WriterReceiptTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
++        self.root=Path(self.tmp.name);self.target=self.root/'synthetic_latest.json'
++        self.env=patch.dict(os.environ,{'PT_WRITER_AUDIT_DIR':str(self.root/'audit'),
++                                     'PYTHONPATH':str(ROOT),'PYTHONDONTWRITEBYTECODE':'1'})
++        self.env.start();self.addCleanup(self.env.stop)
++
++    def capture(self): return wr.capture([self.root],lambda p:str(p.resolve()))
++
++    def simultaneous(self, own=False, external=False, unknown=False):
++        ready=self.root/'ready';release=self.root/'release'
++        with patch.object(pipeline,'runtime_artifact_snapshot',side_effect=self.capture),patch.object(pipeline,'save_agent_run_artifact'),ThreadPoolExecutor(max_workers=1) as pool:
++            future=pool.submit(pipeline.run_agent,'synthetic-stage',[sys.executable,'-c',CHILD,str(self.target),str(ready),str(release),'own' if own else 'none'],[],False,10)
++            deadline=time.monotonic()+5
++            while not ready.exists():
++                if time.monotonic()>deadline: self.fail('child did not reach barrier')
++                time.sleep(.01)
++            self.child_pid=int(ready.read_text())
++            if unknown: self.target.write_text('no receipt')
++            if external:
++                env=dict(os.environ);env.pop('PT_WRITER_STAGE_TOKEN',None)
++                subprocess.run([sys.executable,'-c',WRITER,str(self.target),'external'],env=env,check=True,timeout=5)
++            release.touch()
++            return future.result(timeout=5)
++
++    def publish(self, step):
++        report=report_fixture();inputs=sample_inputs()
++        inputs['recommendations']['pipeline_run_id']=report['pipeline_run_id']
++        return core.publish(self.root/'evidence.sqlite3',lambda:inputs,report['steps']+[step],load_pipeline_config(),report['pipeline_run_id'],report['integrity_summary'],at=AT)
++
++    def test_actual_external_write_is_verified_and_no_longer_blocks_publication(self):
++        step=self.simultaneous(external=True);audit=step['runtime_writer_audit']
++        self.assertEqual(audit['unexpected_count'],0)
++        self.assertEqual(audit['verified_external_count'],1)
++        rows=[json.loads(x) for p in (self.root/'audit').glob('*.jsonl') for x in p.read_text().splitlines()]
++        self.assertNotEqual(rows[0]['pid'],self.child_pid)
++        self.assertEqual(rows[0]['path'],str(self.target))
++        self.assertEqual(self.publish(step)['publication_state'],'published')
++
++    def test_actual_child_undeclared_write_still_blocks_warning_only(self):
++        step=self.simultaneous(own=True);a=step['runtime_writer_audit']
++        self.assertEqual(a['enforcement'],'warning_only')
++        self.assertEqual(a['child_undeclared_writes'],[str(self.target)])
++        self.assertIn('undeclared_writer',self.publish(step)['receipt']['publication_guard']['reason'])
++
++    def test_actual_uninstrumented_write_remains_unknown_and_blocks(self):
++        step=self.simultaneous(unknown=True)
++        self.assertEqual(step['runtime_writer_audit']['unattributed_writes'],[str(self.target)])
++        self.assertIn('undeclared_writer',self.publish(step)['receipt']['publication_guard']['reason'])
++
++    def test_external_final_write_cannot_hide_child_or_unknown_intermediate_change(self):
++        for own in (True,False):
++            with self.subTest(own=own):
++                for name in ('ready','release'):
++                    (self.root/name).unlink(missing_ok=True)
++                step=self.simultaneous(own=own,unknown=not own,external=True)
++                self.assertEqual(step['runtime_writer_audit']['unexpected_count'],1)
++                self.assertEqual(step['runtime_writer_audit']['verified_external_count'],0)
++
++    def test_corrupt_missing_or_stale_receipt_cannot_clear_changed_path(self):
++        before=self.capture()
++        with wr.recorded_write(self.target): self.target.write_text('external')
++        after=self.capture();rows=wr.interval_receipts(before,after)
++        self.assertEqual(wr.classify(self.target,None,after[str(self.target)],rows,'stage',os.getpid()+100000),'verified_external')
++        self.assertEqual(wr.classify(self.target,None,after[str(self.target)],rows,'stage',os.getpid()),'child_undeclared')
++        self.assertEqual(wr.classify(self.target,None,after[str(self.target)],rows,'stage'),'unattributed')
++        for bad in (None,[],[{**rows[0],'before':{'size':99}}],[{**rows[0],'pid':None}]):
++            self.assertEqual(wr.classify(self.target,None,after[str(self.target)],bad,'stage'),'unattributed')
++        self.target.write_text('later unknown')
++        newer=self.capture()
++        self.assertEqual(wr.classify(self.target,None,newer[str(self.target)],rows,'stage'),'unattributed')
++
++    def test_timeout_and_exception_do_not_emit_success_receipt_or_replace_source(self):
++        self.target.write_text('prior')
++        with wr.locked():
++            started=time.monotonic()
++            with self.assertRaises(TimeoutError):
++                with wr.locked(timeout=.03): self.fail('nested lock acquired')
++            self.assertLess(time.monotonic()-started,.5)
++        before=self.capture()
++        with self.assertRaises(RuntimeError):
++            with wr.recorded_write(self.target):
++                self.target.write_text('incomplete');raise RuntimeError('interrupted writer')
++        after=self.capture()
++        self.assertEqual(wr.classify(self.target,before[str(self.target)],after[str(self.target)],wr.interval_receipts(before,after),'stage'),'unattributed')
++
++    def test_real_shared_writer_and_static_state_mirrors_emit_exact_receipts(self):
++        from tools.agents.lib import runtime
++        with patch('app.database.save_latest_artifact'),patch.object(runtime,'ROOT',self.root):
++            runtime.write_json(self.root/'opendart_financials_latest.json',{'synthetic':True})
++            runtime.write_json_and_static(self.root/'data_steward_latest.json',{'synthetic':True})
++        rows=[json.loads(x) for p in (self.root/'audit').glob('*.jsonl') for x in p.read_text().splitlines()]
++        self.assertEqual(len(rows),4)
++        for r in rows:
++            self.assertEqual(r['after'],wr.signature(r['path']))
++            self.assertEqual(r['pid'],os.getpid())
++        wrapper=(ROOT/'scripts/run_market_data_freshness_cron.sh').read_text()
++        self.assertIn('with recorded_write(upper_latest):',wrapper)
++        self.assertIn('with recorded_write(upper_static):',wrapper)
++        # Existing independent wrapper locks remain untouched; no nested receipt
++        # acquisition encloses subprocess/network calls.
++        self.assertIn('flock -n "$LOCK" bash -c',wrapper)
++        self.assertIn('--skip-data-refresh',(ROOT/'scripts/run_research_org_cron.sh').read_text())
++
++    def test_timeout_stops_owned_child_session_and_records_actual_timeout(self):
++        child="import time;time.sleep(4)"
++        command="import subprocess,sys,time;subprocess.Popen([sys.executable,'-c',sys.argv[1]]);time.sleep(4)"
++        with patch.object(pipeline,'runtime_artifact_snapshot',side_effect=self.capture),patch.object(pipeline,'save_agent_run_artifact'):
++            started=time.monotonic()
++            step=pipeline.run_agent('timeout-fixture',[sys.executable,'-c',command,child],[],timeout_seconds=.1)
++        self.assertLess(time.monotonic()-started,2)
++        self.assertEqual(step['process_returncode'],124)
++        self.assertTrue(step['process_timed_out'])
++        self.assertEqual(step['process_status'],'failed')
++
++    def test_actual_upper_backfill_wrapper_serialization_has_both_receipts(self):
++        source=(ROOT/'scripts/run_market_data_freshness_cron.sh').read_text()
++        start=source.index('try:\n    upper_packet=')
++        end=source.index('price=read(',start)
++        (self.root/'static').mkdir()
++        namespace={'upper_latest':self.root/'upper_limit_backfill_latest.json',
++                   'upper_backfill':{'skipped':True,'reason':'synthetic','results':[]},
++                   'pathlib':SimpleNamespace(Path=lambda p:self.root/p),
++                   'json':json,'recorded_write':wr.recorded_write}
++        exec(compile(source[start:end],'<actual wrapper publication block>','exec'),namespace)
++        rows=[json.loads(x) for p in (self.root/'audit').glob('*.jsonl') for x in p.read_text().splitlines()]
++        self.assertEqual({r['path'] for r in rows},{str(self.root/'upper_limit_backfill_latest.json'),str(self.root/'static/upper_limit_backfill_latest.json')})
++        self.assertTrue(all(r['after']==wr.signature(r['path']) for r in rows))
++
++    def test_outer_wrapper_termination_forwards_to_owned_session(self):
++        marker=self.root/'late-write';ready=self.root/'signal-ready'
++        child="import pathlib,sys,time;pathlib.Path(sys.argv[1]).touch();time.sleep(.5);pathlib.Path(sys.argv[2]).touch()"
++        parent="import os,sys;from tools.agents.research_pipeline_agent import run_stage_process;run_stage_process([sys.executable,'-c',sys.argv[1],sys.argv[2],sys.argv[3]],cwd=os.getcwd(),text=True,capture_output=True,timeout=5,env=dict(os.environ))"
++        process=subprocess.Popen([sys.executable,'-c',parent,child,str(ready),str(marker)],env=dict(os.environ),stdout=subprocess.PIPE,stderr=subprocess.PIPE)
++        try:
++            deadline=time.monotonic()+4
++            while not ready.exists():
++                if time.monotonic()>deadline: self.fail('signal fixture not ready')
++                time.sleep(.01)
++            process.terminate();_,stderr=process.communicate(timeout=2)
++            time.sleep(.6)
++            self.assertFalse(marker.exists())
++            self.assertEqual(process.returncode,143,stderr.decode())
++        finally:
++            if process.poll() is None: process.kill();process.communicate()
++
++if __name__=='__main__': unittest.main()
+diff --git a/tools/agents/lib/agent_contract.py b/tools/agents/lib/agent_contract.py
+--- a/tools/agents/lib/agent_contract.py
++++ b/tools/agents/lib/agent_contract.py
+@@ -5,10 +5,34 @@
+ from datetime import datetime, timezone
+ from pathlib import Path
+ from typing import Any
++from tools.agents.lib.writer_receipts import recorded_write
+ 
+ 
+ def utc_now() -> str:
+     return datetime.now(timezone.utc).isoformat()
++
++
++def generation_identity() -> dict[str, Any]:
++    """Only call while creating a NEW generation, never when loading old output."""
++    cycle, stage = os.environ.get('PT_PIPELINE_RUN_ID'), os.environ.get('PT_STAGE_RUN_ID')
++    if not cycle or not stage:
++        return {}
++    for value in (cycle, stage):
++        try:
++            if datetime.fromisoformat(value.replace('Z', '+00:00')).tzinfo is None:
++                return {}
++        except ValueError:
++            return {}
++    return {'pipeline_run_id': cycle, 'stage_run_id': stage}
++
++
++def stage_outcome(returncode, contracts, *, executed=True) -> dict:
++    """Additive semantics; legacy stage.status stays available to old consumers."""
++    states = list(dict.fromkeys(str(s) for s in contracts if s))
++    semantic = next((s for s in ('failed', 'error', 'blocked', 'partial', 'degraded', 'needs_attention', 'watch') if s in states),
++                    'ok' if states and all(s == 'ok' for s in states) else 'unknown')
++    return {'process_status': ('succeeded' if returncode == 0 else 'failed') if executed else 'not_executed',
++            'semantic_status': semantic if executed else 'not_evaluated', 'executed': executed}
+ 
+ 
+ def contract(agent: str, status: str = "ok", inputs: dict[str, Any] | None = None, outputs: dict[str, Any] | None = None, warnings: list[str] | None = None, next_actions: list[str] | None = None, metrics: dict[str, Any] | None = None) -> dict[str, Any]:
+@@ -52,12 +76,13 @@
+         with os.fdopen(fd, "w", encoding="utf-8") as handle:
+             handle.write(data)
+         os.chmod(tmp_name, 0o666)
+-        os.replace(tmp_name, target)
+-        tmp_name = ""
+-        try:
+-            os.chmod(target, 0o666)
+-        except PermissionError:
+-            pass
++        with recorded_write(target):
++            os.replace(tmp_name, target)
++            tmp_name = ""
++            try:
++                os.chmod(target, 0o666)
++            except PermissionError:
++                pass
+     finally:
+         if tmp_name:
+             try:
+diff --git a/tools/agents/lib/article_publication.py b/tools/agents/lib/article_publication.py
+new file mode 100644
+--- /dev/null
++++ b/tools/agents/lib/article_publication.py
+@@ -0,0 +1,96 @@
++"""Record-level editorial admission; never price or recommendation authority."""
++from copy import deepcopy
++import hashlib
++import json
++from . import source_time
++
++VERSION = 'article_publication.v1'
++
++def selection(records, at, policy, *, confirmed_empty=False):
++    contracts = policy.get('contracts') if isinstance(policy, dict) else None
++    contracts = contracts if isinstance(contracts,dict) else {}
++    article_policy = contracts.get('article') if isinstance(contracts, dict) else None
++    article_policy = article_policy if isinstance(article_policy,dict) else None
++    policy_known = source_time.valid_age_policy(article_policy)
++    results=[]
++    duplicate_ids={r['id'] for r in records if sum(x['id']==r['id'] for x in records)>1}
++    for raw in records:
++        row=deepcopy(raw);reasons=[]
++        if row['id'] in duplicate_ids: reasons.append('article_record_identity_conflict')
++        if not row.get('articles'): reasons.append('article_evidence_missing')
++        if row.get('producer_status') not in ('ok','watch','ready','updated','completed'):
++            reasons.append('article_producer_unavailable')
++        if not source_time.instant(row.get('producer_at')) or not source_time.instant(at) or source_time.instant(row['producer_at']) > source_time.instant(at):
++            reasons.append('article_producer_time_unverified')
++        for article in row.get('articles', []):
++            if article['source_time'].get('source_kind')!='article': reasons.append('source_kind_unknown')
++            judgment=source_time.evaluate(article['source_time'],at,policy=article_policy or {})
++            article['current_validity']=judgment
++            if judgment['state']!='fresh': reasons.append(judgment['reason'])
++            if article.get('conflict'): reasons.append('article_source_conflict')
++        prices=[]
++        for obs in row.get('prices', []):
++            temporal=obs.get('source_time') or {}
++            calendars=policy.get('calendars') or {} if isinstance(policy,dict) else {}
++            calendars=calendars if isinstance(calendars,dict) else {}
++            quote_policy=(contracts or {}).get(temporal.get('source_kind')) or temporal.get('validity_contract')
++            prices.append(source_time.evaluate(temporal,at,calendars.get(temporal.get('market')),quote_policy))
++        row.update(eligible=not reasons,exclusion_reasons=sorted(set(reasons)),
++                   price_verified=bool(prices) and all(p['state']=='fresh' for p in prices),price_validity=prices)
++        results.append(row)
++    ids=sorted({r['id'] for r in results if r['eligible']})
++    return {'schema':VERSION,'as_of':at,'policy_version':(article_policy or {}).get('version'),
++            'policy_hash':source_time.policy_fingerprint(policy),'records':results,
++            'selected_record_ids':ids,'eligible_count':len(ids),'excluded_count':len({r['id'] for r in results})-len(ids),
++            'exclusion_reasons':sorted({reason for r in results for reason in r['exclusion_reasons']} | (set() if policy_known else {'provider_age_contract_missing'})),
++            'price_pending_count':sum(r['eligible'] and not r['price_verified'] for r in results),
++            'confirmed_empty':bool(confirmed_empty and not results),
++            'current_usable':bool(ids) or bool(confirmed_empty and not results and policy_known)}
++
++def prepare(data, inputs, observations, at, policy, confirmed_empty=False, *, source_key):
++    sources={s['id']:s for s in data['sources']}
++    bases=[]
++    for row in data['records']:
++        if row['scope']!='issues': continue
++        producer=row.get('producer_scope')
++        packet=inputs.get(producer) or {}
++        basis=deepcopy(row.get('publication_basis') or {})
++        current=next((r for r in packet.get('rows',[]) if r['semantic_id']==row['id']),None)
++        if current:
++            basis['articles']=[{'id':source_key(raw),'title':raw.get('title'),'source_time':dict(deepcopy(raw['source_time']),provider_value=raw.get('published_at'))} for raw in current['sources']]
++            basis['prices']=[o for o in observations(producer,[current]) if o['kind']!='source']
++        basis.update(id=row['id'],producer_status=packet.get('status'),producer_at=packet.get('as_of'))
++        for article in basis.get('articles',[]):
++            source=sources.get(article['id']) or {}
++            article.update(conflict=bool(source.get('conflicting_fields')) or source.get('source_quality')=='metadata_conflict',
++                           source_hash=hashlib.sha256(json.dumps(source,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),source_revision=source.get('revision'))
++        bases.append(basis)
++    return selection(bases,at,policy,confirmed_empty=confirmed_empty)
++
++def project_records(records, admitted):
++    """Read-only projection. Original analyses and unverified data stay auditable."""
++    verdicts={r['id']:r for r in (admitted or {}).get('records',[])}
++    unsafe_opposing={s for r in records if r.get('scope')=='issues' and not verdicts.get(r['id'],{}).get('price_verified') for s in r.get('opposing_evidence',[])[1:]}
++    result=deepcopy(records)
++    for row in result:
++        if row.get('scope')!='issues':
++            row['opposing_evidence']=[s for s in row.get('opposing_evidence',[]) if s not in unsafe_opposing]
++            for link in row.get('issue_links',[]):
++                link['price_reaction_verified']=verdicts.get(link['issue_id'],{}).get('price_verified',False)
++            continue
++        verdict=verdicts.get(row['id'],{})
++        row['article_publication']={k:verdict.get(k) for k in ('eligible','exclusion_reasons','price_verified')}
++        if verdict.get('price_verified'): continue
++        keys=('facts','opposing_evidence','reconsideration','narrative','label','importance','member_observations',
++              'avg_1d_return_pct','avg_5d_return_pct','avg_volume_spike','price_as_of')
++        row.setdefault('unverified_price_evidence',{k:row.get(k) for k in keys})
++        for k in ('avg_1d_return_pct','avg_5d_return_pct','avg_volume_spike','price_as_of','importance'): row[k]=None
++        row['member_observations']=[];row['narrative']=None
++        articles=verdict.get('articles') or []
++        row['label']='기사: '+str(articles[0].get('title') or '원문 확인 필요') if articles else '기사 근거 미확인 이슈'
++        row['facts']=['기사에 보고된 내용: '+str(a.get('title') or '제목 미제공') for a in articles]
++        row['interpretation']='기사 기반 분석 · 가격 반응 확인 필요. 기업 영향은 가설이며 투자 판단이나 수익 확인을 뜻하지 않습니다.'
++        row['opposing_evidence']=['기사 내용과 기업 관계만으로 실제 가격 영향이나 인과관계를 확정할 수 없습니다.']
++        row['reconsideration']=['기사 원문·정정 여부와 연결 기업의 실제 영향을 확인', '공급자 가격 시각과 거래 세션을 확인한 뒤 가격 반응 재검토']
++        row['unknowns']=list(dict.fromkeys(['가격 반응 확인 필요']+row.get('unknowns',[])))
++    return result
+diff --git a/tools/agents/lib/core_publication.py b/tools/agents/lib/core_publication.py
+--- a/tools/agents/lib/core_publication.py
++++ b/tools/agents/lib/core_publication.py
+@@ -35,8 +35,12 @@
+         return inputs
+ 
+     receipt = evidence.run(store, checked_inputs, at, policy=policy, guard=guard, before_commit=before_commit, clock=clock)
+-    return {'agent': 'core_daily_publication', 'status': 'ok' if receipt.get('current_usable') else 'failed_optional',
+-            'required': False, 'returncode': 0 if receipt.get('current_usable') else 1,
++    failed = receipt.get('state') == 'failed'
++    return {'agent': 'core_daily_publication', 'status': 'failed_optional' if failed else ('ok' if receipt.get('current_usable') else 'degraded'),
++            'required': False, 'returncode': 1 if failed else 0,
++            'process_status': 'failed' if failed else 'succeeded',
++            'semantic_status': 'failed' if failed else ('ok' if receipt.get('current_usable') else 'partial'),
++            'executed': True,
+             'run_id': run_id, 'run_at': at, 'receipt': receipt,
+             'started_at': at, 'ended_at': receipt.get('commit_completed_at') or (clock() if clock else at),
+             'publication_state': 'published' if receipt.get('current_usable') else 'partial_or_retained',
+diff --git a/tools/agents/lib/feature_state.py b/tools/agents/lib/feature_state.py
+--- a/tools/agents/lib/feature_state.py
++++ b/tools/agents/lib/feature_state.py
+@@ -28,6 +28,10 @@
+     if applicable:
+         for path in policy.get("produces", []):
+             payload = artifacts.get(path) or {}
++            # Inactive history may survive in only one mirror. Inspect every
++            # existing object, but absence alone is not an unsafe historical value.
++            if inactive and not executed and payload.get('_missing') is True:
++                continue
+             readable = not payload.get("_missing") and not payload.get("_read_error") and bool(payload)
+             checks.append({"name": f"{name}:{path}:readable", "ok": readable, "detail": payload.get("_read_error") or ("missing" if not readable else None)})
+             for field in policy.get("required_false", []):
+diff --git a/tools/agents/lib/investment_evidence.py b/tools/agents/lib/investment_evidence.py
+--- a/tools/agents/lib/investment_evidence.py
++++ b/tools/agents/lib/investment_evidence.py
+@@ -18,6 +18,7 @@
+ from . import source_time
+ 
+ VERSION = 'investment_evidence.v3_daily_publication'
++from . import article_publication
+ GAIN_MIN_PCT = 5.0  # Display-only sharp-rise criterion; never a trading threshold.
+ INPUTS = {'recommendations': ('recommendations_latest', 'items'),
+           'issues': ('market_issue_scout_latest', 'issues'),
+@@ -135,8 +136,11 @@
+             packet.pop('as_of', None)  # Producer wrapper time is attempt/provenance metadata.
+             packet.pop('publication_guard', None)
+             packet.pop('run_id', None)
++            packet.pop('stage_run_id', None)
+             # Policy reevaluation does not create another immutable analysis.
+             for row in packet['rows']:
++                for source in row.get('sources', []):
++                    source.pop('fetched_at', None)
+                 if row.get('record_kind') == 'observed_gainer' and row.get('as_of') == (row.get('source_time') or {}).get('fetched_at'):
+                     row.pop('as_of', None)
+                 for temporal in [row.get('source_time'), *[s.get('source_time') for s in row.get('sources', [])],
+@@ -144,7 +148,7 @@
+                     if temporal:
+                         temporal.pop('validity_contract', None)
+                         temporal.pop('fetched_at', None)
+-    return digest([VERSION, semantic])
++    return digest([VERSION, article_publication.VERSION, semantic])
+ 
+ 
+ def read_inputs(source_db: Path | None, mirrors: Path):
+@@ -197,7 +201,7 @@
+         projected = []
+         for row, origin in rows:
+             if scope in ('issues', 'news'):
+-                members = objects(row.get('members', []))
++                members = objects(row.get('members', [])) + objects((row.get('price_confirmation') or {}).get('symbols', []))
+                 relations = []
+                 for key in ('affected_symbols', 'mentioned_symbols'):
+                     if not isinstance(row.get(key, []), list):
+@@ -208,6 +212,8 @@
+                 for source in objects(row.get('sources', [])) + objects(row.get('narrative_sources', [])):
+                     projected_source = {k: text(source.get(k)) for k in ('source_id', 'id', 'revision', 'title', 'url', 'published_at', 'modified_at', 'fetched_at', 'content_hash', 'supersedes', 'first_seen_at', 'accepted_at', 'snippet', 'summary', 'source', 'domain', 'correction_note')}
+                     projected_source['source_time'] = source_time.contract(source, kind='article', value=source.get('published_at'))
++                    projected_source['provider_date_raw'] = text(source.get('provider_date_raw'))
++                    projected_source['title_date'] = text(source.get('title_date'))
+                     projected_source['snippet'] = projected_source['snippet'] or projected_source['summary']
+                     sources.append(projected_source)
+                 projected.append({
+@@ -260,6 +266,7 @@
+                 })
+         result[scope] = {'as_of': text(packet.get('run_at')), 'status': text(packet.get('status') or (packet.get('contract') or {}).get('status') or ('ok' if rows else 'unknown')),
+                          'run_id': text(packet.get('pipeline_run_id') or (packet.get('lineage') or {}).get('pipeline_run_id')),
++                         'stage_run_id': text(packet.get('stage_run_id')),
+                          'publication_guard': packet.get('publication_guard'),
+                          'rows': sorted({dumps(r): r for r in projected}.values(), key=dumps)}
+     return result
+@@ -285,7 +292,7 @@
+     old = conn.execute('SELECT revision, content_hash, first_seen_at, payload FROM revisions WHERE kind=? AND entity_id=? ORDER BY revision DESC LIMIT 1', (kind, entity_id)).fetchone()
+     def analysis_content(value):
+         if isinstance(value, dict):
+-            return {k: analysis_content(v) for k, v in value.items() if k not in ('validity_contract', 'time_class')}
++            return {k: analysis_content(v) for k, v in value.items() if k not in ('validity_contract', 'time_class', 'fetched_at')}
+         return [analysis_content(v) for v in value] if isinstance(value, list) else value
+     hashed = digest(analysis_content(content))
+     if old and old[1] == hashed:
+@@ -372,7 +379,7 @@
+             for key, label in [('avg_1d_return_pct', '구성종목 평균 1일 등락률 %'), ('avg_5d_return_pct', '구성종목 평균 5일 등락률 %'), ('avg_volume_spike', '구성종목 평균 거래량 배율')]:
+                 if row[key] is not None:
+                     facts.append(f'{label}: {row[key]}')
+-            facts.append('자료 수집 시각: ' + str(inputs[scope]['as_of'] or '미확인') + ' (개별 가격 관측시각과 다를 수 있음)')
++            facts.append('생산자 분석 기준 시각: ' + str(inputs[scope]['as_of'] or '미확인') + ' (원문 발행·수집·가격 관측시각과 별개)')
+             if row['avg_volume_spike'] is not None:
+                 facts.append('거래량 비교 기준: ' + ('당일 제외 직전 20 거래일 평균 대비' if row['type'] == 'dynamic_market_issue_cluster' else 'news scout: 확보된 직전 최대 21개 일봉 평균 대비; 실제 표본 수 미제공'))
+             for member in row['member_observations']:
+@@ -390,6 +397,10 @@
+             if any(sources[sid]['conflicting_fields'] for sid in refs):
+                 unknowns.append('연결 출처 일부 메타데이터 상충: 원문 해석은 보류하고 나머지 관측을 보존')
+             item = {k: v for k, v in row.items() if k != 'sources'}
++            item['producer_scope'] = scope
++            item['publication_basis'] = {
++                'articles': [{'id':source_key(s),'title':s.get('title'),'source_time':dict(s['source_time'],provider_value=s.get('published_at'))} for s in row['sources']],
++                'prices': [o for o in observations(scope,[row]) if o['kind'] != 'source']}
+             item['upstream_first_seen_at'] = row['first_seen_at']
+             item['upstream_accepted_at'] = row['accepted_at']
+             item.update(scope='issues', source_ids=refs, source_revisions={sid: sources[sid]['revision'] for sid in refs}, as_of=inputs[scope]['as_of'], facts=facts,
+@@ -446,7 +457,7 @@
+                 reconsider.append(f"다음 확정 종가·거래량 확보 후 현재 가격 {row['price'] if row['price'] is not None else '미확인'}와 비교")
+             for issue in issues:
+                 if any(link['issue_id'] == issue['id'] for link in links):
+-                    opposing.extend(issue['opposing_evidence'][1:])
++                    opposing.append('연결 기사의 예상 영향과 가격 반응은 원문·가격 시점 확인 후 별도로 검토합니다.')
+             interpretation = ('해석: 실제 등락률 5% 이상으로 관측된 상승 종목입니다. 추천 또는 사전 예측 성공이 아닙니다. 상승 원인은 미확인입니다.' if scope == 'gainers' else ('해석: 연구 관찰 후보입니다. 승인된 추천이 아니며 gate 미통과/제외 사유를 보존합니다.' if row['record_kind'] == 'research_watch' else '해석: 기존 추천 목록의 관측 자료입니다. 승인 여부는 보존한 trade_eligible와 gate 사유를 따릅니다.'))
+             opposing.extend('기존 gate/제외 사유: ' + reason for reason in row['gate_reasons'])
+             if scope == 'gainers' and links:
+@@ -510,10 +521,11 @@
+ 
+ 
+ def temporal_policy():
+-    # Optional application policy; no calendar installed or inferred by default.
++    # Shared cron/CLI/API editorial policy; no trading calendar is inferred.
+     path = Path(__file__).resolve().parents[3] / 'configs/research_pipeline.yaml'
+     try:
+-        policy = json.loads(path.read_text()).get('evidence_temporal') or {}
++        config = json.loads(path.read_text())
++        policy = config.get('evidence_temporal') if isinstance(config,dict) else None
+         return policy if isinstance(policy, dict) else {}
+     except (OSError, ValueError):
+         return {}
+@@ -521,14 +533,19 @@
+ 
+ def refresh_coverage(cov, at, policy=None):
+     policy = temporal_policy() if policy is None else policy
++    contracts=policy.get('contracts') if isinstance(policy,dict) else None
++    calendars=policy.get('calendars') if isinstance(policy,dict) else None
++    contracts=contracts if isinstance(contracts,dict) else {}
++    calendars=calendars if isinstance(calendars,dict) else {}
+     for value in cov.values():
+         for entry in value['inputs'].values():
+             entry.update(freshness(entry['as_of'], at))
+             for observation in entry.get('observations', []):
+                 temporal = observation.get('source_time') or source_time.contract({}, value=observation['as_of'])
+-                judgment = source_time.evaluate(temporal, at, (policy.get('calendars') or {}).get(temporal.get('market')),
+-                                               (policy.get('contracts') or {}).get(temporal.get('source_kind')) or temporal.get('validity_contract'))
++                judgment = source_time.evaluate(temporal, at, calendars.get(temporal.get('market')),
++                                               contracts.get(temporal.get('source_kind')) or temporal.get('validity_contract'))
+                 observation.update(state=judgment['state'], current_validity=judgment)
++            entry['limitation_reasons'] = sorted({o['current_validity']['reason'] for o in entry.get('observations', []) if o['state'] != 'fresh'})
+             entry['current_usable'] = (entry['availability'] != 'unavailable' and entry['upstream_status'] in ('ok', 'watch', 'ready', 'updated', 'completed')
+                                        and stamp(entry['as_of']) is not None and entry['state'] != 'future_time'
+                                        and (entry['state'] == 'fresh' if not entry.get('observations') else True)
+@@ -538,6 +555,12 @@
+         value['state'] = ('empty' if all(e['count'] == 0 for e in value['inputs'].values()) else 'available') if value['current_usable'] else ('partial' if present else 'unavailable')
+         if value.get('gate_reason'):
+             value.update(current_usable=False, state='unavailable')
++        value['limitation_reasons'] = sorted({reason for e in value['inputs'].values() for reason in e.get('limitation_reasons', [])})
++        if 'article_publication' in value:
++            old = value['article_publication']
++            value['article_publication'] = article_publication.selection(old['records'],at,policy,confirmed_empty=value['state']=='empty')
++            if not value['article_publication']['current_usable']:
++                value.update(current_usable=False,state='partial' if present else 'unavailable')
+     return cov
+ 
+ 
+@@ -576,6 +599,11 @@
+         for row in (inputs[scope] or {}).get('rows', []):
+             payload = {'entity_id': row['semantic_id'], 'producer': scope, 'upstream_id': row['upstream_id'], 'upstream_revision': row['upstream_revision'], 'producer_run_at': inputs[scope]['as_of']}
+             conn.execute('INSERT OR IGNORE INTO provenance VALUES(?,?,?)', (row['semantic_id'], digest(payload), dumps(dict(payload, first_recorded_at=at))))
++            for source in row.get('sources', []):
++                if source.get('fetched_at'):
++                    collected = {'entity_id': source_key(source), 'producer': scope, 'published_at': source.get('published_at'),
++                                 'fetched_at': source['fetched_at'], 'source_ref': source.get('url')}
++                    conn.execute('INSERT OR IGNORE INTO provenance VALUES(?,?,?)', (collected['entity_id'], digest(collected), dumps(dict(collected, first_recorded_at=at))))
+ 
+ 
+ def run(store, loader, at=None, *, policy=None, guard=None, before_commit=None, clock=None):
+@@ -606,12 +634,14 @@
+             data = build(conn, inputs, at, metrics, clock) if clock else build(conn, inputs, at, metrics)
+             processing_state = 'updated'
+         attach_source_errors(cov, data, at, policy)
++        cov['issues']['article_publication'] = article_publication.prepare(data,inputs,observations,at,policy,confirmed_empty=cov['issues']['state']=='empty',source_key=source_key)
++        refresh_coverage(cov,at,policy)
+         recommendation_guard = guard or (inputs.get('recommendations') or {}).get('publication_guard')
+         rec_rows = (inputs.get('recommendations') or {}).get('rows', [])
+         if recommendation_guard is not None or any(r.get('trade_eligible') for r in rec_rows):
+             if not isinstance(recommendation_guard, dict) or recommendation_guard.get('state') != 'passed':
+                 cov['recommendations'].update(current_usable=False, state='unavailable', gate_reason=(recommendation_guard or {}).get('reason') or 'required_protection_unverified')
+-        complete = all(v['current_usable'] for v in cov.values())
++        complete = all(v['current_usable'] for v in cov.values()) and cov['issues']['article_publication']['current_usable']
+         if not previous:
+             packet = dict(data, id=key, schema=VERSION, generated_at=at, complete=complete, current_usable=complete, analysis_complete=True, coverage=cov,
+                           analysis_started_at=at, analysis_completed_at=clock() if clock else at)
+@@ -625,11 +655,15 @@
+         publication_at = clock() if clock else at
+         for scope in SCOPES:
+             keys = ['issues', 'news'] if scope == 'issues' else [scope]
+-            provenance = {k: {'run_id': (inputs[k] or {}).get('run_id'), 'producer_run_at': (inputs[k] or {}).get('as_of')} for k in keys}
++            provenance = {k: {'run_id': (inputs[k] or {}).get('run_id'), 'producer_run_at': (inputs[k] or {}).get('as_of'), 'stage_run_id': (inputs[k] or {}).get('stage_run_id')} for k in keys}
+             scoped_records = [r for r in data['records'] if r['scope'] == scope]
+-            content_id = digest([VERSION, scope, [(r['id'], r['revision']) for r in scoped_records], provenance if not scoped_records else None])
++            subset = cov['issues']['article_publication'] if scope == 'issues' else None
++            if subset is not None:
++                scoped_records = [r for r in scoped_records if r['id'] in subset['selected_record_ids']]
++            content_id = digest([VERSION, scope, [(r['id'], r['revision']) for r in scoped_records], provenance if not scoped_records else None,
++                                 [subset['selected_record_ids'],subset['policy_hash'],[(r['id'],r['price_verified']) for r in subset['records'] if r['eligible']]] if subset is not None else None])
+             receipt['scope_content_ids'][scope] = content_id
+-            if not cov[scope]['current_usable']:
++            if not (subset['current_usable'] if subset is not None else cov[scope]['current_usable']):
+                 continue
+             prior = conn.execute('SELECT payload FROM scope_publications WHERE scope=?', (scope,)).fetchone()
+             if prior and json.loads(prior[0]).get('content_id') == content_id:
+@@ -639,6 +673,8 @@
+                            'run_id': (guard or {}).get('run_id'), 'input_provenance': provenance,
+                            'analysis_generated_at': max((r['analysis_generated_at'] for r in scoped_records), default=data.get('generated_at', at)), 'coverage': cov[scope],
+                            'validity_policy_hash': receipt['validity_policy_hash'], 'schema': VERSION}
++            if subset is not None:
++                publication.update(selected_record_ids=subset['selected_record_ids'],article_publication=subset)
+             # A repeated check does not rewrite publication identity or original time.
+             conn.execute('INSERT INTO scope_publications VALUES(?,?,?,?) ON CONFLICT(scope) DO UPDATE SET snapshot_id=excluded.snapshot_id,published_at=excluded.published_at,payload=excluded.payload',
+                          (scope, key, publication_at, dumps(publication)))
+@@ -660,6 +696,7 @@
+ 
+ 
+ def read_view(store, scope=None, sym=None, snapshot_id=None, at=None, *, policy=None):
++    at = at or now()
+     if scope and scope not in SCOPES:
+         raise ValueError('invalid_scope')
+     if sym is not None and not symbol(sym):
+@@ -707,6 +744,10 @@
+                 if not raw:
+                     continue
+                 scoped_packet = json.loads(raw[0])
++                prior_articles=(scoped_packet.get('coverage',{}).get('issues') or {}).get('article_publication')
++                if prior_articles and name != 'issues':
++                    checked_articles=article_publication.selection(prior_articles['records'],at,policy,confirmed_empty=prior_articles.get('confirmed_empty'))
++                    scoped_packet['records']=article_publication.project_records(scoped_packet['records'],checked_articles)
+                 scoped_packet['records'] = [r for r in scoped_packet['records'] if r['scope'] == name and (not sym or r.get('symbol') == symbol(sym) or any(link.get('symbol') == symbol(sym) for link in r.get('relations', [])))]
+                 source_ids = {sid for r in scoped_packet['records'] for sid in r['source_ids']}
+                 scoped_packet['sources'] = [s for s in scoped_packet['sources'] if s['id'] in source_ids]
+@@ -716,6 +757,22 @@
+                 meta.update(current_usable=cov[name]['current_usable'], checked_at=at or now(),
+                             current_validity=cov[name], reused_in_current_attempt=same_content,
+                             retained_from_previous_attempt=not same_content or not (status.get('coverage') or {}).get(name, {}).get('current_usable', False))
++                if name == 'issues':
++                    subset = cov[name].get('article_publication') or article_publication.selection([],at or now(),policy)
++                    current_ids = set(meta.get('selected_record_ids',[])) & set(subset['selected_record_ids'])
++                    subset = json.loads(dumps(subset))
++                    subset.update(selected_record_ids=sorted(current_ids),eligible_count=len(current_ids),
++                                  excluded_count=len({r['id'] for r in subset['records']})-len(current_ids),
++                                  price_pending_count=sum(r['id'] in current_ids and not r['price_verified'] for r in subset['records']))
++                    meta.update(article_publication=subset,current_usable=bool(current_ids) or (subset['current_usable'] and subset['confirmed_empty'] and not meta.get('selected_record_ids')))
++                    subset['current_usable']=meta['current_usable']
++                    meta['retained_from_previous_attempt']=not same_content or not ((status.get('coverage',{}).get('issues') or {}).get('article_publication') or {}).get('current_usable',False)
++                    meta['current_validity']=dict(cov[name],input_current_usable=cov[name]['current_usable'],
++                        current_usable=meta['current_usable'],state=('empty' if subset['confirmed_empty'] else 'available') if meta['current_usable'] else 'partial',article_publication=subset)
++                    scoped_packet['records'] = article_publication.project_records(scoped_packet['records'],subset)
++                    scoped_packet['records'] = [r for r in scoped_packet['records'] if r['id'] in current_ids]
++                    selected_sources={sid for r in scoped_packet['records'] for sid in r['source_ids']}
++                    scoped_packet['sources']=[s for s in scoped_packet['sources'] if s['id'] in selected_sources]
+                 scoped_packet.update(publication=meta, current_usable=meta['current_usable'])
+                 # Keep linked issue/source versions from this generation, never another scope's.
+                 publications[name] = meta
+@@ -723,6 +780,20 @@
+                     scope_snapshots[name] = scoped_packet
+         if scope and not snapshot_id and scope in scope_snapshots:
+             packet = scope_snapshots[scope]
++        if packet:
++            issue_cov=(packet.get('coverage') or {}).get('issues') or {}
++            subset=issue_cov.get('article_publication') or (status.get('coverage',{}).get('issues') or {}).get('article_publication')
++            if not (scope=='issues' and not snapshot_id and scope in scope_snapshots):
++                packet['records']=article_publication.project_records(packet['records'],subset)
++            if not snapshot_id:
++                # Current API never leaks excluded issue records via the full-snapshot fallback.
++                selected_issues={r['id']:r for r in (scope_snapshots.get('issues',{}).get('records',[]) if scope in (None,'issues') else [])}
++                prior_ids={r['id'] for r in packet['records']}
++                packet['records']=[selected_issues.get(r['id'],r) for r in packet['records'] if r['scope']!='issues' or r['id'] in selected_issues] + [r for rid,r in selected_issues.items() if rid not in prior_ids]
++                allowed={sid for r in packet['records'] for sid in r['source_ids']}
++                all_sources={s['id']:s for s in packet.get('sources',[])}
++                all_sources.update({s['id']:s for s in scope_snapshots.get('issues',{}).get('sources',[])})
++                packet['sources']=[s for sid,s in all_sources.items() if sid in allowed]
+         return {'status': status, 'snapshot': packet, 'history': history, 'corrections': corrections, 'provenance': provenance,
+                 'scope_publications': publications, 'scope_snapshots': scope_snapshots,
+                 'latest_attempt_snapshot_id': status.get('snapshot_id')}
+diff --git a/tools/agents/lib/pipeline_state.py b/tools/agents/lib/pipeline_state.py
+--- a/tools/agents/lib/pipeline_state.py
++++ b/tools/agents/lib/pipeline_state.py
+@@ -178,9 +178,42 @@
+         'optional_watch_count': len(result['optional_failures']),
+         'failed_agents': deepcopy(result['required_failures'] + result['optional_failures']),
+     })
++    out.update(execution_counts(result))
+     if isinstance(out.get("contract"), dict):
+         out["contract"] = {**out["contract"], "status": model["status"], "status_version": model["status_version"]}
+     return out
++
++
++def execution_counts(result):
++    rows = result.get('required_failures', []) + result.get('optional_failures', [])
++    def failed(row):
++        if row.get('process_status'):
++            return row['process_status'] == 'failed'
++        if row.get('agent') == 'core_daily_publication' and (row.get('receipt') or {}).get('state') in {'partial', 'superseded'}:
++            return False
++        return row.get('returncode') not in (0, None) or row.get('status') in FAILED
++    failures = [row for row in rows if failed(row)]
++    return {'counts_version': 'execution_semantics.v2', 'failure_count': len(failures),
++            'process_failure_count': len(failures),
++            'semantic_failure_count': sum(row.get('semantic_status') in {'failed', 'error', 'blocked'} for row in rows),
++            'partial_result_count': sum(row.get('semantic_status') == 'partial' or (row.get('receipt') or {}).get('state') == 'partial' for row in rows),
++            'watch_count': sum(row.get('semantic_status') in {'watch', 'degraded', 'needs_attention'} for row in rows),
++            'gate_problem_count': len(result.get('required_failures', [])) + len(result.get('required_consumer_failures', [])),
++            'process_failed_agents': deepcopy(failures)}
++
++
++def approval_counts(guardian):
++    """Different populations, never add ledger counts to current-cycle counts."""
++    summary = guardian.get('summary') or {}
++    succeeded = guardian.get('status', (guardian.get('contract') or {}).get('status')) == 'ok' and not guardian.get('_read_error')
++    rows = guardian.get('approval_required')
++    # Known identities deduplicate; anonymous entries do not collapse together.
++    def count_unique(items):
++        return len({str(row.get('id') or row.get('item_id') or row.get('finding_key') or ('anonymous', i)) for i, row in enumerate(items)})
++    new = count_unique(rows) if succeeded and isinstance(rows, list) else None
++    ledger = guardian.get('pending_approval_items')
++    pending = count_unique(ledger) if succeeded and isinstance(ledger, list) else (known_count(summary.get('awaiting_user_approval_count')) if succeeded else None)
++    return {'new_approval_request_count': new, 'ledger_pending_approval_count': pending}
+ 
+ 
+ def queue_state(guardian: dict, actions: list) -> dict:
+diff --git a/tools/agents/lib/source_time.py b/tools/agents/lib/source_time.py
+--- a/tools/agents/lib/source_time.py
++++ b/tools/agents/lib/source_time.py
+@@ -90,6 +90,14 @@
+     return (completed[-1], None) if completed else (None, 'completed_session_unknown')
+ 
+ 
++def valid_age_policy(policy):
++    return (isinstance(policy, dict)
++            and isinstance(policy.get('version'), str) and bool(policy['version'].strip())
++            and isinstance(policy.get('source_ref'), str) and bool(policy['source_ref'].strip())
++            and type(policy.get('max_age_seconds')) in (int, float)
++            and math.isfinite(policy['max_age_seconds']) and policy['max_age_seconds'] >= 0)
++
++
+ def evaluate(source, at, calendar=None, policy=None, intended_use='daily_analysis'):
+     current, supplied = instant(at), instant(source.get('provider_value'))
+     value, kind = source.get('provider_value'), source.get('source_kind')
+@@ -147,7 +155,7 @@
+         return result('unknown_time', 'provider_time_precision_insufficient')
+     if kind == 'intraday_price' and not source.get('market'):
+         return result('unknown_time', 'market_missing')
+-    if not isinstance(policy, dict) or not policy.get('version') or not policy.get('source_ref') or type(policy.get('max_age_seconds')) not in (int, float) or not math.isfinite(policy['max_age_seconds']) or policy['max_age_seconds'] < 0:
++    if not valid_age_policy(policy):
+         return result('unknown_time', 'provider_age_contract_missing')
+     if basis['age_seconds'] > policy['max_age_seconds']:
+         return result('stale', 'background_only' if kind == 'article' else 'provider_quote_expired')
+diff --git a/tools/agents/lib/stage_manifest.py b/tools/agents/lib/stage_manifest.py
+--- a/tools/agents/lib/stage_manifest.py
++++ b/tools/agents/lib/stage_manifest.py
+@@ -12,6 +12,13 @@
+ # research_pipeline_agent.py; this file centralizes metadata used by audit-only
+ # smoke/integrity reporting.
+ STAGE_DECLARATIONS: dict[str, dict[str, Any]] = {
++    "market_issue_narrative": {
++        "consumes": ["/tmp/market_issue_scout_latest.json"],
++        "produces": ["/tmp/market_issue_narrative_latest.json"],
++        # main writes the explanation packet AND merges into its scout input.
++        # Both mutations are exercised by the offline producer integration test.
++        "writes": ["/tmp/market_issue_narrative_latest.json", "/tmp/market_issue_scout_latest.json"],
++    },
+     "core_daily_publication": {
+         "consumes": ["/tmp/recommendations_latest.json", "/tmp/market_issue_scout_latest.json", "/tmp/market_news_issue_scout_latest.json", "/tmp/market_mover_seed_latest.json"],
+         "writes": ["state/investment_evidence.sqlite3"],
+@@ -388,8 +395,8 @@
+     return rows
+ 
+ 
+-def build_artifact_lineage(*, run_id: str, stage: str, produced_at: str, consumes: list[str] | None) -> dict[str, Any]:
+-    return {"schema": "paper_trader.artifact_lineage.v1", "run_id": run_id, "pipeline_run_id": run_id, "stage": stage, "produced_at": produced_at, "input_summary": compact_input_lineage(consumes)}
++def build_artifact_lineage(*, run_id: str, stage: str, produced_at: str, consumes: list[str] | None, pipeline_run_id: str | None = None) -> dict[str, Any]:
++    return {"schema": "paper_trader.artifact_lineage.v1", "run_id": run_id, "stage_run_id": run_id, "pipeline_run_id": pipeline_run_id, "stage": stage, "produced_at": produced_at, "input_summary": compact_input_lineage(consumes)}
+ 
+ 
+ def attach_artifact_lineage(payload: Any, lineage: dict[str, Any]) -> Any:
+diff --git a/tools/agents/lib/writer_receipts.py b/tools/agents/lib/writer_receipts.py
+new file mode 100644
+--- /dev/null
++++ b/tools/agents/lib/writer_receipts.py
+@@ -0,0 +1,108 @@
++"""Local, non-authoritative write evidence. No artifact payloads are logged.
++
++Cooperating writers and observer checkpoints share a short bounded lock. A
++complete signature chain is required to exclude external writes. Uninstrumented
++or interrupted changes remain unknown, never implicitly external. This detects
++concurrency, not malicious tampering by another process with the same OS account.
++"""
++import fcntl
++import json
++import os
++import time
++from contextlib import contextmanager
++from datetime import datetime, timezone
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[3]
++
++def audit_dir():
++    return Path(os.environ.get('PT_WRITER_AUDIT_DIR') or ROOT/'state/writer-audit')
++
++@contextmanager
++def locked(timeout=2.0):
++    directory = audit_dir(); directory.mkdir(parents=True, exist_ok=True)
++    with (directory/'receipt.lock').open('a') as handle:
++        deadline = time.monotonic()+timeout
++        while True:
++            try:
++                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB); break
++            except BlockingIOError:
++                if time.monotonic() >= deadline:
++                    raise TimeoutError('writer receipt lock unavailable')
++                time.sleep(0.01)
++        try: yield directory
++        finally: fcntl.flock(handle, fcntl.LOCK_UN)
++
++def signature(path):
++    try:
++        s=Path(path).stat()
++        return {'device':s.st_dev,'inode':s.st_ino,'mtime_ns':s.st_mtime_ns,
++                'ctime_ns':s.st_ctime_ns,'size':s.st_size}
++    except FileNotFoundError:
++        return None
++
++def checkpoint(directory):
++    return {p.name:p.stat().st_size for p in directory.glob('*.jsonl')}
++
++@contextmanager
++def recorded_write(path):
++    """Enclose only the final file write/rename; never SQL, model or network I/O."""
++    target=Path(path).resolve()
++    with locked() as directory:
++        before=signature(target)
++        yield
++        after=signature(target)
++        stamp=datetime.now(timezone.utc)
++        receipt={'version':1,'path':str(target),'before':before,'after':after,
++                 'pid':os.getpid(),'ppid':os.getppid(),'session_id':os.getsid(0),'at':stamp.isoformat(),
++                 'stage_token':os.environ.get('PT_WRITER_STAGE_TOKEN'),
++                 'pipeline_run_id':os.environ.get('PT_PIPELINE_RUN_ID'),
++                 'stage_run_id':os.environ.get('PT_STAGE_RUN_ID')}
++        with (directory/(stamp.date().isoformat()+'.jsonl')).open('a') as log:
++            log.write(json.dumps(receipt,separators=(',',':'))+'\n')
++            log.flush();os.fsync(log.fileno())
++
++class Snapshot(dict):
++    cursor = None
++
++def capture(roots, normalize):
++    rows=Snapshot()
++    with locked() as directory:
++        for root in roots:
++            for target in root.glob('*_latest.json'):
++                try:
++                    value=signature(target)
++                    if value is not None: rows[normalize(target)]=value
++                except OSError as exc: rows[normalize(target)]={'error':str(exc)}
++        rows.cursor=checkpoint(directory)
++    return rows
++
++def interval_receipts(before, after):
++    start=getattr(before,'cursor',None);end=getattr(after,'cursor',None)
++    if start is None or end is None: return None
++    rows=[]
++    try:
++        for name in sorted(set(start)|set(end)):
++            lo=start.get(name,0);hi=end.get(name,0)
++            if hi < lo: return None
++            if hi == lo: continue
++            with (audit_dir()/name).open('rb') as log:
++                log.seek(lo);raw=log.read(hi-lo)
++            if len(raw)!=hi-lo or not raw.endswith(b'\n'): return None
++            rows.extend(json.loads(line) for line in raw.splitlines())
++    except (OSError,ValueError): return None
++    return rows
++
++def classify(path, before, after, receipts, stage_token, stage_pid=None):
++    """Exact before->after chain, including intermediate self/unknown changes."""
++    if not stage_token or receipts is None: return 'unattributed'
++    chain=[r for r in receipts if r.get('path')==str(Path(path).resolve())]
++    if not chain: return 'unattributed'
++    current=before;own=False
++    for row in chain:
++        if row.get('version')!=1 or type(row.get('pid')) is not int or row['pid']<=0 or type(row.get('session_id')) is not int or row['session_id']<=0 or row.get('before')!=current:
++            return 'unattributed'
++        own |= row.get('stage_token')==stage_token or (stage_pid is not None and (row['pid']==stage_pid or row['session_id']==stage_pid))
++        current=row.get('after')
++    if current!=after: return 'unattributed'
++    return 'child_undeclared' if own else 'verified_external' if stage_pid else 'unattributed'
+diff --git a/tools/agents/market_issue_narrative_agent.py b/tools/agents/market_issue_narrative_agent.py
+--- a/tools/agents/market_issue_narrative_agent.py
++++ b/tools/agents/market_issue_narrative_agent.py
+@@ -4,6 +4,7 @@
+ from datetime import datetime, timezone
+ from pathlib import Path
+ from xml.etree import ElementTree
++from email.utils import parsedate_to_datetime
+ ROOT=Path(__file__).resolve().parents[2]
+ sys.path.insert(0,str(ROOT))
+ from tools.agents.lib.agent_contract import attach_contract
+@@ -11,6 +12,13 @@
+ 
+ def utc_now(): return datetime.now(timezone.utc).isoformat()
+ def strip_html(s): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s or '')).strip()
++
++def published_time(value):
++    try:
++        dt = parsedate_to_datetime(value)
++        return dt.astimezone(timezone.utc).isoformat() if dt.tzinfo is not None else None
++    except (TypeError, ValueError):
++        return None
+ 
+ def google_news_url(query, market='US'):
+     locale={'KR':('ko','KR','KR:ko'),'US':('en-US','US','US:en')}.get(str(market or 'US').upper(),('en-US','US','US:en'))
+@@ -28,7 +36,8 @@
+         title=strip_html(item.findtext('title') or '')
+         link=item.findtext('link') or url
+         if title:
+-            out.append({'title':title,'url':link.strip(),'source':'google_news_rss','market_locale':str(market or 'US').upper()})
++            out.append({'title':title,'url':link.strip(),'source':'google_news_rss','market_locale':str(market or 'US').upper(),
++                        'published_at':published_time(item.findtext('pubDate')), 'provider_date_raw':item.findtext('pubDate'), 'fetched_at':utc_now()})
+         if len(out)>=max_results: break
+     return out
+ 
+diff --git a/tools/agents/market_mover_seed_agent.py b/tools/agents/market_mover_seed_agent.py
+--- a/tools/agents/market_mover_seed_agent.py
++++ b/tools/agents/market_mover_seed_agent.py
+@@ -61,6 +61,16 @@
+     return rows
+ 
+ 
++def yahoo_source_time(quote):
++    value = quote.get('regularMarketTime')
++    try:
++        supplied = datetime.fromtimestamp(value, timezone.utc).isoformat() if type(value) in (int, float) else None
++    except (ValueError, OverflowError, OSError):
++        supplied = None
++    return {'provider_timestamp': supplied, 'provider_timestamp_raw': value,
++            'exchange_timezone': quote.get('exchangeTimezoneName'), 'source_kind': 'intraday_price'}
++
++
+ def parse_yahoo_us(limit, direction='gainer'):
+     scr_id=YAHOO_SCREENS[direction]
+     text=fetch(YAHOO_SCREENER_URL.format(scr_id=urllib.parse.quote(scr_id),count=limit), encoding='utf-8')
+@@ -77,6 +87,7 @@
+         price=q.get('regularMarketPrice')
+         volume=q.get('regularMarketVolume')
+         rows.append({'rank':rank,'code':sym,'symbol':sym,'name':q.get('shortName') or q.get('longName') or sym,'market':'US','exchange':q.get('fullExchangeName') or q.get('exchange'),'source':'yahoo_day_gainers' if direction=='gainer' else ('yahoo_day_losers' if direction=='loser' else 'yahoo_most_actives'),'direction':direction,'price':float(price) if price is not None else None,'change_pct':round(float(change),4) if change is not None else None,'volume':float(volume) if volume is not None else None,'probable_stock':True,'captured_at':now(),'data_timing':'intraday_or_delayed_provisional'})
++        rows[-1].update(yahoo_source_time(q))
+     return rows
+ 
+ def main():
+diff --git a/tools/agents/market_news_issue_scout_agent.py b/tools/agents/market_news_issue_scout_agent.py
+--- a/tools/agents/market_news_issue_scout_agent.py
++++ b/tools/agents/market_news_issue_scout_agent.py
+@@ -19,8 +19,8 @@
+ def parse_pub_date(text):
+  try:
+   dt=parsedate_to_datetime(strip(text or ''))
+-  if dt.tzinfo is None: dt=dt.replace(tzinfo=timezone.utc)
+-  return dt.astimezone(timezone.utc).date().isoformat()
++  if dt.tzinfo is None: return None
++  return dt.astimezone(timezone.utc).isoformat()
+  except Exception:
+   return None
+ def title_date(text):
+@@ -48,14 +48,14 @@
+      pm=re.search(r'<pubDate>(.*?)</pubDate>',item,re.S)
+      title=strip((tm.group(1) or tm.group(2)) if tm else '')
+      href=strip(lm.group(1) if lm else '')
+-     published_at=parse_pub_date(pm.group(1) if pm else '') or title_date(title)
+-     if title: out.append({'query':q,'title':title,'snippet':'','url':href,'domain':urllib.parse.urlparse(href).netloc or 'news.google.com','published_at':published_at,'source_age_days':days_since(published_at),'title_date':title_date(title)})
++     published_at=parse_pub_date(pm.group(1) if pm else '')
++     if title: out.append({'query':q,'title':title,'snippet':'','url':href,'domain':urllib.parse.urlparse(href).netloc or 'news.google.com','published_at':published_at,'provider_date_raw':pm.group(1) if pm else None,'fetched_at':utc_now(),'source_age_days':days_since(published_at),'title_date':title_date(title)})
+      if len(out)>=n: return out
+    else:
+     for m in re.finditer(r'<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>(.*?)</a>',html,re.S):
+      href=m.group(1); title=strip(m.group(2)); href=urllib.parse.unquote(re.sub(r'^.*uddg=','',href).split('&')[0]) if 'uddg=' in href else href
+-     published_at=title_date(title)
+-     if title: out.append({'query':q,'title':title,'snippet':'','url':href,'domain':urllib.parse.urlparse(href).netloc,'published_at':published_at,'source_age_days':days_since(published_at),'title_date':published_at})
++     published_at=None
++     if title: out.append({'query':q,'title':title,'snippet':'','url':href,'domain':urllib.parse.urlparse(href).netloc,'published_at':published_at,'fetched_at':utc_now(),'source_age_days':None,'title_date':title_date(title)})
+      if len(out)>=n: return out
+   except Exception:
+    continue
+@@ -75,7 +75,7 @@
+   if len(rows)<2: continue
+   ret=(float(rows[-1]['close'])/float(rows[-2]['close'])-1)*100 if rows[-2]['close'] else None
+   vols=[float(x['volume'] or 0) for x in rows[:-1]]; vavg=sum(vols)/len(vols) if vols else None
+-  vals.append({'symbol':s,'return_1d_pct':round(ret,2) if ret is not None else None,'volume_spike':round(float(rows[-1]['volume'] or 0)/vavg,2) if vavg else None})
++  vals.append({'symbol':s,'latest_date':rows[-1]['date'],'source_kind':'daily_bar','return_1d_pct':round(ret,2) if ret is not None else None,'volume_spike':round(float(rows[-1]['volume'] or 0)/vavg,2) if vavg else None})
+  rets=[v['return_1d_pct'] for v in vals if v.get('return_1d_pct') is not None]
+  vols=[v['volume_spike'] for v in vals if v.get('volume_spike') is not None]
+  return {'symbols':vals,'avg_1d_return_pct':round(sum(rets)/len(rets),2) if rets else None,'avg_volume_spike':round(sum(vols)/len(vols),2) if vols else None,'confirmed_count':sum(1 for v in vals if (v.get('return_1d_pct') or 0)>=3)}
+diff --git a/tools/agents/org_improvement_guardian_agent.py b/tools/agents/org_improvement_guardian_agent.py
+--- a/tools/agents/org_improvement_guardian_agent.py
++++ b/tools/agents/org_improvement_guardian_agent.py
+@@ -877,6 +877,7 @@
+         'patch_proposals':patch_proposals,
+         'action_queue':action_queue,
+         'approval_required':approval_required,
++        'pending_approval_items': [{ 'id': row.get('id'), 'state': 'approval_required'} for row in ledger.get('items', []) if row.get('state') == 'approval_required'],
+         'lifecycle_bottlenecks':lifecycle_gates,
+         'summary':{
+             'finding_count':len(findings),
+@@ -902,6 +903,8 @@
+     if any((x.get('autonomy') or {}).get('decision') == 'auto_eligible' for x in action_queue): next_actions.append('Scheduled Codex should implement auto_eligible queue items without another owner prompt, then attach frozen-evaluator and later-observation receipts.')
+     if approval_required: next_actions.append('Review approval_required items before structural changes.')
+     attach_contract(packet,'org_improvement_guardian',status='ok',outputs={'auto_applied_count':len(applied),'patch_proposal_count':len(patch_proposals),'action_queue_count':len(action_queue),'approval_required_count':len(approval_required)},metrics=packet['summary'],warnings=warnings,next_actions=next_actions)
++    from tools.agents.lib.pipeline_state import approval_counts
++    packet["summary"].update(approval_counts(packet))
+     write_json_and_static(OUT, packet)
+     append_history(packet)
+     print(json.dumps(packet,ensure_ascii=False,indent=2))
+diff --git a/tools/agents/recommendation_agent.py b/tools/agents/recommendation_agent.py
+--- a/tools/agents/recommendation_agent.py
++++ b/tools/agents/recommendation_agent.py
+@@ -9,7 +9,7 @@
+ sys.path.insert(0, str(ROOT))
+ from app.config import get_settings
+ from app.database import init_db, latest_artifact, latest_financial_quality, list_strategy_registry, list_universe_members, latest_investor_flow_for_symbol, save_recommendation_run
+-from tools.agents.lib.agent_contract import attach_contract
++from tools.agents.lib.agent_contract import generation_identity, attach_contract
+ from app.symbols import display_name
+ from tools.agents.lib.market_scope import filter_logics, filter_symbols, parse_markets, scope_summary
+ from tools.agents.lib.pipeline_context_contracts import compact_recommendation_item, compact_value
+@@ -4058,6 +4058,7 @@
+         aggregate_quality_notes.append({'code':'fund_recommendation_seeds_not_selected','label':'고수익 paper fund 후보가 최종 추천 컷에 들지 못함','detail':'fund seeds entered candidate universe and scoring, but no current strategy/review signal survived audit/risk prerequisites'})
+     strip_stale_watch_critic_warning(selected)
+     packet={'run_at':run_at,'mode':'검증결과_기반_현재_종목추천','org_profile':org_profile(),'real_trading':False,'recommendation_surface':surface_state,'active_strategy_count':len(strict_active_strategies),'repair_active_strategy_count':len(repair_lane_strategies),'effective_strategy_count':len(active_strategies),'repair_strategy_mode':repair_strategy_mode,'market_counts':selected_market_counts,'candidate_market_counts':candidate_market_counts,'committee_fund_universe_seed_count':len(committee_fund_universe_symbols),'fund_recommendation_seed_count':len(fund_recommendation_symbols),'fund_consensus_seed_count':len(fund_consensus_symbols),'fund_seed_source':fund_seed_source,'fund_recommendation_seed_selected_count':fund_seed_selected_count,'per_market_limit':args.per_market_limit,'market_scope':scope_summary(enabled_markets),'recommendation_changes':recommendation_changes,'aggregate_quality_notes':aggregate_quality_notes,'surface_policy':'main_excludes_rejected_non_positive_and_falling_knife_quarantine; zero eligible rows is an explicit safe abstention, not an execution failure','research_watch_count':len(research_watch_items),'research_watch_items':research_watch_items,'momentum_scout':{'candidate_count':momentum_scout.get('candidate_count',0),'top_items':momentum_scout.get('items',[])[:5],'artifact_path':'/tmp/momentum_scout_latest.json','authority':momentum_scout.get('authority')},'items':selected}
++    packet.update(generation_identity())
+     attach_contract(packet, 'recommendation_agent', status=status, inputs={'limit': args.limit, 'per_market_limit': args.per_market_limit, 'market_scope': scope_summary(enabled_markets)}, outputs={'item_count': len(selected), 'research_watch_count': len(research_watch_items), 'market_counts': selected_market_counts, 'candidate_market_counts': candidate_market_counts, 'recommendation_changes': recommendation_changes}, metrics={'active_strategy_count': len(strict_active_strategies), 'repair_active_strategy_count': len(repair_lane_strategies), 'effective_strategy_count': len(active_strategies), 'repair_strategy_mode': repair_strategy_mode, 'candidate_count': len(recs), 'selected_count': len(selected), 'research_watch_count': len(research_watch_items), 'falling_knife_quarantine_count': sum(1 for x in research_watch_items if 'falling_knife_quarantine' in (x.get('surface_exclusion_reasons') or [])), 'committee_fund_universe_seed_count': len(committee_fund_universe_symbols),'fund_consensus_seed_count': len(fund_consensus_symbols), 'missing_metadata_count': missing_meta, 'recommendation_change_count': recommendation_changes.get('change_count', 0), 'recommendation_bucket_change_count': len(recommendation_changes.get('bucket_changes') or [])}, warnings=warnings, next_actions=['Refresh fund consensus before recommendations; keep strategy candidates in research artifacts only.'] if not fund_seed_symbols else [])
+     if not args.publish_latest:
+         packet.setdefault('warnings', []).append('standalone_run_not_published_to_static_or_db_latest')
+diff --git a/tools/agents/recommendation_market_context_agent.py b/tools/agents/recommendation_market_context_agent.py
+--- a/tools/agents/recommendation_market_context_agent.py
++++ b/tools/agents/recommendation_market_context_agent.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ from __future__ import annotations
+-import json, math
++import json, math, sqlite3, time
+ from datetime import datetime, timezone
+ from pathlib import Path
+ import sys
+@@ -39,35 +39,64 @@
+         rows.append(dict(r))
+     return rows
+ 
++def build_context(conn, common, fund, recs, *, budget_seconds=45, clock=time.monotonic):
++    started = clock()
++    sources = {}
++    for it in (common.get("items") or []) + fund + recs:
++        if it.get("symbol"):
++            sources.setdefault(it["symbol"], it)
++    symbols = list(sources)
++    cache = {}
++    cache_hits = 0
++    def bars_for(sym):
++        nonlocal cache_hits
++        if sym in cache:
++            cache_hits += 1
++        else:
++            cache[sym] = latest_bars(conn, sym)
++        return cache[sym]
++    conn.set_progress_handler(lambda: int(clock() - started >= budget_seconds), 1000)
++    items=[]; warnings=[]
++    try:
++        for sym in symbols:
++            if clock() - started >= budget_seconds:
++                warnings.append("context_budget_exhausted")
++                break
++            bars=bars_for(sym)
++            if not bars:
++                warnings.append(f'no_price_bars:{sym}'); continue
++            market=sources[sym].get("market")
++            bench="^KS11" if market == "KR" else ("QQQ" if sym in ("QQQ","NVDA","AAPL","MSFT","AMD","TSLA","META","GOOGL","AMZN") else "SPY") if market == "US" else None
++            if bench is None: warnings.append("market_unverified:" + sym)
++            bbars=bars_for(bench) if bench else []
++            r5=ret(bars,5); r20=ret(bars,20); br5=ret(bbars,5); br20=ret(bbars,20)
++            ex5=round(r5-br5,2) if r5 is not None and br5 is not None else None
++            ex20=round(r20-br20,2) if r20 is not None and br20 is not None else None
++            vr=vol_ratio(bars)
++            disc=disclosures(conn,sym)
++            news_summary='최근 공시/뉴스 근거 부족'
++            if disc:
++                d=disc[0]; news_summary=f"{d.get('report_nm')} · {d.get('rcept_dt')} · risk {d.get('risk_level') or '-'}"
++            items.append({'symbol':sym,'market':market,'benchmark':bench,'latest_date':bars[-1]['date'],'latest_close':float(bars[-1]['close']),'return_5d_pct':r5,'return_20d_pct':r20,'benchmark_5d_pct':br5,'benchmark_20d_pct':br20,'excess_5d_pct':ex5,'excess_20d_pct':ex20,'relative_label_5d':label_excess(ex5),'relative_label_20d':label_excess(ex20),'volume_ratio_20d':vr,'volume_label':'거래량 증가' if (vr or 0)>=1.5 else ('거래량 위축' if vr is not None and vr<0.7 else '거래량 보통'),'news_summary':news_summary,'disclosures':disc,'context_line':f"지수 대비 5D {ex5 if ex5 is not None else '-'}%p · 20D {ex20 if ex20 is not None else '-'}%p · 거래량 {vr if vr is not None else '-'}x"})
++    except sqlite3.OperationalError as exc:
++        if "interrupt" not in str(exc).lower():
++            raise
++        warnings.append("context_budget_exhausted")
++    finally:
++        conn.set_progress_handler(None, 0)
++    packet={'run_at':datetime.now(timezone.utc).isoformat(),'mode':'recommendation_market_context','real_trading':False,'authority':'paper_only_context_not_recommendation_authority','item_count':len(items),'items':items,'summary':{'symbols':symbols[:20],'warnings':warnings[:10]},'warnings':warnings,'next_actions':['Use market/news context as evidence layer only; keep fund/risk gates separate.']}
++    attach_contract(packet,'recommendation_market_context_agent',status='degraded' if warnings else 'ok',outputs={'item_count':len(items)},metrics=packet['summary'],warnings=warnings,next_actions=packet['next_actions'])
++    packet["summary"].update(requested_count=len(symbols), processed_count=len(items), benchmark_cache_hits=cache_hits, budget_seconds=budget_seconds, complete=not warnings)
++    packet["status"] = "partial" if warnings else "ok"
++    packet["contract"]["status"] = packet["status"]
++    return packet
++
+ def main():
+     conn=get_connection()
+-    recs=read_json('/tmp/recommendations_latest.json').get('items') or []
+-    fund=read_json('/tmp/fund_recommendation_consensus_latest.json').get('items') or []
+-    symbols=[]
+-    common=read_json('/tmp/common_universe_latest.json')
+-    for it in (common.get('items') or []):
+-        sym=it.get('symbol')
+-        if sym and sym not in symbols: symbols.append(sym)
+-    for it in fund+recs:
+-        s=it.get('symbol')
+-        if s and s not in symbols: symbols.append(s)
+-    items=[]; warnings=[]
+-    for sym in symbols:
+-        bars=latest_bars(conn,sym)
+-        if not bars:
+-            warnings.append(f'no_price_bars:{sym}'); continue
+-        bench=bench_for(sym); bbars=latest_bars(conn,bench)
+-        r5=ret(bars,5); r20=ret(bars,20); br5=ret(bbars,5); br20=ret(bbars,20)
+-        ex5=round(r5-br5,2) if r5 is not None and br5 is not None else None
+-        ex20=round(r20-br20,2) if r20 is not None and br20 is not None else None
+-        vr=vol_ratio(bars)
+-        disc=disclosures(conn,sym)
+-        news_summary='최근 공시/뉴스 근거 부족'
+-        if disc:
+-            d=disc[0]; news_summary=f"{d.get('report_nm')} · {d.get('rcept_dt')} · risk {d.get('risk_level') or '-'}"
+-        items.append({'symbol':sym,'market':market_for(sym),'benchmark':bench,'latest_date':bars[-1]['date'],'latest_close':float(bars[-1]['close']),'return_5d_pct':r5,'return_20d_pct':r20,'benchmark_5d_pct':br5,'benchmark_20d_pct':br20,'excess_5d_pct':ex5,'excess_20d_pct':ex20,'relative_label_5d':label_excess(ex5),'relative_label_20d':label_excess(ex20),'volume_ratio_20d':vr,'volume_label':'거래량 증가' if (vr or 0)>=1.5 else ('거래량 위축' if vr is not None and vr<0.7 else '거래량 보통'),'news_summary':news_summary,'disclosures':disc,'context_line':f"지수 대비 5D {ex5 if ex5 is not None else '-'}%p · 20D {ex20 if ex20 is not None else '-'}%p · 거래량 {vr if vr is not None else '-'}x"})
+-    packet={'run_at':datetime.now(timezone.utc).isoformat(),'mode':'recommendation_market_context','real_trading':False,'authority':'paper_only_context_not_recommendation_authority','item_count':len(items),'items':items,'summary':{'symbols':symbols[:20],'warnings':warnings[:10]},'warnings':warnings,'next_actions':['Use market/news context as evidence layer only; keep fund/risk gates separate.']}
+-    attach_contract(packet,'recommendation_market_context_agent',status='degraded' if warnings else 'ok',outputs={'item_count':len(items)},metrics=packet['summary'],warnings=warnings,next_actions=packet['next_actions'])
++    try:
++        packet=build_context(conn, read_json("/tmp/common_universe_latest.json"), read_json("/tmp/fund_recommendation_consensus_latest.json").get("items") or [], read_json("/tmp/recommendations_latest.json").get("items") or [])
++    finally:
++        conn.close()
+     write_json_and_static('/tmp/recommendation_market_context_latest.json', packet)
+     print(json.dumps(packet,ensure_ascii=False,indent=2))
+ if __name__=='__main__': main()
+diff --git a/tools/agents/research_pipeline_agent.py b/tools/agents/research_pipeline_agent.py
+--- a/tools/agents/research_pipeline_agent.py
++++ b/tools/agents/research_pipeline_agent.py
+@@ -8,7 +8,7 @@
+ See configs/research_agents.yaml for the role manifest.
+ """
+ from __future__ import annotations
+-import argparse, fnmatch, hashlib, json, os, subprocess, sys
++import argparse, fnmatch, hashlib, json, os, signal, subprocess, sys, threading
+ from datetime import datetime, timezone, timedelta
+ from pathlib import Path
+ from zoneinfo import ZoneInfo
+@@ -16,7 +16,9 @@
+ ROOT=Path(__file__).resolve().parents[2]
+ sys.path.insert(0,str(ROOT))
+ from app.database import init_db, list_strategy_registry, validation_coverage, save_research_org_report, save_agent_run_artifact, save_latest_artifact, latest_artifact
+-from tools.agents.lib.agent_contract import write_json_shared
++from tools.agents.lib.agent_contract import write_json_shared, stage_outcome
++from tools.agents.lib import writer_receipts
++from uuid import uuid4
+ from tools.agents.lib.pipeline_context_contracts import build_context_goal_artifacts, build_fund_org_summary_artifact
+ from tools.agents.lib.stage_manifest import RUNTIME_WRITER_AUDIT_IGNORES, attach_artifact_lineage, build_artifact_lineage, declared_stage_metadata, normalize_artifact_path
+ from tools.agents.lib.market_scope import filter_logics, load_market_scope, scope_summary
+@@ -239,6 +241,9 @@
+         'role_summary': role_summary,
+         'status': 'skipped',
+         'contract_statuses': [],
++        **stage_outcome(0, [], executed=False),
++        'last_executed_at': None,
++        'state_recorded_at': cycle_started_at.isoformat(),
+         'required': False,
+         'failure_mode': policy.get('failure_mode') or 'degrade',
+         'timeout_seconds': int(policy.get('timeout_seconds') or 180),
+@@ -394,25 +399,15 @@
+ 
+ 
+ def runtime_artifact_snapshot() -> dict[str, dict]:
+-    rows = {}
+     roots = [Path('/tmp'), ROOT / 'static', ROOT / 'state' / 'latest']
+-    for root in roots:
+-        if not root.exists():
+-            continue
+-        for target in root.glob('*_latest.json'):
+-            try:
+-                stat = target.stat()
+-                rows[normalize_artifact_path(target)] = {'mtime_ns': stat.st_mtime_ns, 'size': stat.st_size}
+-            except Exception as exc:
+-                rows[normalize_artifact_path(target)] = {'error': str(exc)}
+-    return rows
++    return writer_receipts.capture(roots, normalize_artifact_path)
+ 
+ 
+ def changed_runtime_artifacts(before: dict[str, dict], after: dict[str, dict]) -> list[str]:
+     return [key for key in sorted(set(before) | set(after)) if before.get(key) != after.get(key)]
+ 
+ 
+-def runtime_writer_audit(name: str, stage_metadata: dict | None, outputs: list[str] | None, before: dict[str, dict], after: dict[str, dict]) -> dict:
++def runtime_writer_audit(name: str, stage_metadata: dict | None, outputs: list[str] | None, before: dict[str, dict], after: dict[str, dict], *, stage_token=None, stage_pid=None) -> dict:
+     declared = set()
+     for key in ('writes', 'produces'):
+         for item in (stage_metadata or {}).get(key) or []:
+@@ -428,18 +423,37 @@
+     patterns = [normalize_artifact_path(x) for x in ((stage_metadata or {}).get('write_patterns') or [])]
+     changed = changed_runtime_artifacts(before, after)
+     unexpected = []
++    external = []
++    child_writes = []
++    unattributed = []
++    receipts = writer_receipts.interval_receipts(before, after)
+     for item in changed:
+         base = Path(item).name
+         if item in declared or base in declared or item in ignored or base in ignored:
+             continue
+         if any(fnmatch.fnmatch(item, pattern) or fnmatch.fnmatch(base, pattern) for pattern in patterns):
+             continue
+-        unexpected.append(item)
++        absolute = item if Path(item).is_absolute() else ROOT / item
++        attribution = writer_receipts.classify(absolute, before.get(item), after.get(item), receipts, stage_token, stage_pid)
++        if attribution == 'verified_external':
++            external.append(item)
++        else:
++            unexpected.append(item)
++            (child_writes if attribution == 'child_undeclared' else unattributed).append(item)
+     enforce = bool((stage_metadata or {}).get('enforce_writes'))
+     return {
+         'mode': 'runtime_artifact_snapshot',
+         'stage': name,
+         'enforcement': 'block' if enforce else 'warning_only',
++        'attribution': 'verified_receipt_chain_or_hold',
++        'verified_external_writes': external,
++        'child_undeclared_writes': child_writes,
++        'unattributed_writes': unattributed,
++        'observed_unexpected_count': len(external) + len(unexpected),
++        'verified_external_count': len(external),
++        'stage_pid': stage_pid,
++        'receipt_checkpoints': {'before': getattr(before, 'cursor', None), 'after': getattr(after, 'cursor', None)},
++        'write_receipt_evidence': [r for r in (receipts or []) if normalize_artifact_path(r.get('path', '')) in set(external + unexpected)][:80],
+         'declared_writes': sorted(declared),
+         'ignored_writes': sorted(ignored),
+         'write_patterns': patterns,
+@@ -449,25 +463,75 @@
+     }
+ 
+ 
++def run_stage_process(cmd, *, cwd, text, capture_output, timeout, env):
++    # A dedicated OS session gives receipts an independently observed child PID.
++    # Kill the entire owned session on timeout, including inherited writers.
++    with subprocess.Popen(cmd, cwd=cwd, text=text, stdout=subprocess.PIPE,
++                          stderr=subprocess.PIPE, env=env, start_new_session=True) as child:
++        stopped = False
++        def stop_owned_child():
++            nonlocal stopped
++            if stopped: return
++            try: os.killpg(child.pid, signal.SIGKILL)
++            except ProcessLookupError: pass
++            stopped = True
++        def forward_stop(signum, frame):
++            stop_owned_child()
++            raise SystemExit(128 + signum)
++        handlers = {}
++        if threading.current_thread() is threading.main_thread():
++            for signum in (signal.SIGTERM, signal.SIGINT):
++                handlers[signum] = signal.signal(signum, forward_stop)
++        try:
++            stdout, stderr = child.communicate(timeout=timeout)
++        except subprocess.TimeoutExpired:
++            stop_owned_child()
++            stdout, stderr = child.communicate()
++            error = subprocess.TimeoutExpired(cmd, timeout, output=stdout, stderr=stderr)
++            error.pid = child.pid
++            raise error
++        except BaseException:
++            stop_owned_child()
++            child.communicate()
++            raise
++        finally:
++            for signum, handler in handlers.items(): signal.signal(signum, handler)
++        result = subprocess.CompletedProcess(cmd, child.returncode, stdout, stderr)
++        result.pid = child.pid
++        return result
++
++
+ def run_agent(name: str, cmd: list[str], outputs: list[str] | None = None, required: bool = True, timeout_seconds: int = 180, failure_mode: str = 'degrade', consumes: list[str] | None = None, cycle_started_at: datetime | None = None, stage_metadata: dict | None = None) -> dict:
+     started=utc_now()
+     timed_out = False
++    stage_token = uuid4().hex
++    stage_pid = None
+     preflight_warnings = input_artifact_warnings(consumes, cycle_started_at=cycle_started_at) if cycle_started_at else []
+     write_snapshot_before = runtime_artifact_snapshot()
+     try:
+-        p=subprocess.run(cmd,cwd=ROOT,text=True,capture_output=True,timeout=timeout_seconds)
++        child_env = dict(os.environ)
++        child_env.pop("PT_PIPELINE_RUN_ID", None)
++        child_env.pop("PT_STAGE_RUN_ID", None)
++        child_env['PT_WRITER_STAGE_TOKEN'] = stage_token
++        if cycle_started_at is not None:
++            child_env.update(PT_PIPELINE_RUN_ID=cycle_started_at.isoformat(), PT_STAGE_RUN_ID=started)
++        p=run_stage_process(cmd,cwd=ROOT,text=True,capture_output=True,timeout=timeout_seconds,env=child_env)
++        stage_pid = getattr(p, 'pid', None)
+         returncode = p.returncode
+         stdout = p.stdout
+         stderr = p.stderr
+     except subprocess.TimeoutExpired as exc:
++        stage_pid = getattr(exc, 'pid', None)
+         timed_out = True
+         returncode = 124
+         stdout = (exc.stdout or '') if isinstance(exc.stdout, str) else (exc.stdout or b'').decode('utf-8', errors='replace')
+         stderr = (exc.stderr or '') if isinstance(exc.stderr, str) else (exc.stderr or b'').decode('utf-8', errors='replace')
+         stderr = f"{stderr}\n{name} timed out after {timeout_seconds}s".strip()
++    # Preserve the child's exit independently from legacy postflight gate code.
++    process_returncode = returncode
+     ended=utc_now()
+     write_snapshot_after = runtime_artifact_snapshot()
+-    writer_audit = runtime_writer_audit(name, stage_metadata, outputs, write_snapshot_before, write_snapshot_after)
++    writer_audit = runtime_writer_audit(name, stage_metadata, outputs, write_snapshot_before, write_snapshot_after, stage_token=stage_token, stage_pid=stage_pid)
+     if writer_audit.get('unexpected_count') and writer_audit.get('enforcement') == 'block' and returncode == 0:
+         returncode = 1
+         stderr = f"{stderr}\n{name} wrote undeclared runtime artifacts: {writer_audit.get('unexpected_writes')}".strip()
+@@ -475,7 +539,7 @@
+     output_payloads={}
+     artifact_lineage={}
+     for path, payload in raw_output_payloads.items():
+-        lineage = build_artifact_lineage(run_id=started, stage=name, produced_at=ended, consumes=consumes or [])
++        lineage = build_artifact_lineage(run_id=started, stage=name, produced_at=ended, consumes=consumes or [], pipeline_run_id=cycle_started_at.isoformat() if cycle_started_at else None)
+         artifact_lineage[path] = lineage
+         output_payloads[path] = summarize_output(path, attach_artifact_lineage(payload, lineage))
+     contracts=[payload.get('contract') for payload in raw_output_payloads.values() if isinstance(payload, dict) and payload.get('contract')]
+@@ -484,6 +548,9 @@
+     if missing_outputs and returncode == 0:
+         returncode = 1
+         stderr = f"{stderr}\n{name} missing/unreadable required output(s): {missing_outputs}".strip()
++    semantic_contracts = contract_statuses + (['failed'] if missing_outputs or (writer_audit.get('unexpected_count') and writer_audit.get('enforcement') == 'block') else [])
++    outcome = {**stage_outcome(process_returncode, semantic_contracts),
++               'process_returncode': process_returncode, 'process_timed_out': timed_out}
+     status='ok' if returncode==0 else ('failed_required' if required else 'failed_optional')
+     if returncode==0 and any(x and x != 'ok' for x in contract_statuses):
+         status='degraded'
+@@ -522,7 +589,7 @@
+                     summary=str(summary_payload.get('summary') or '')[:1000],
+                     metrics=summary_payload.get('metrics') if isinstance(summary_payload.get('metrics'), dict) else {},
+                     warnings=warnings[:50],
+-                    payload=summary_payload,
++                    payload={**summary_payload, 'stage_outcome': outcome},
+                 )
+             except Exception as exc:
+                 warnings.append(f'{name} DB artifact index failed: {exc}')
+@@ -536,7 +603,7 @@
+                 ended_at=ended,
+                 returncode=returncode,
+                 warnings=warnings[:50],
+-                payload={'cmd': cmd, 'declared_outputs': outputs or []},
++                payload={'cmd': cmd, 'declared_outputs': outputs or [], 'stage_outcome': outcome},
+             )
+         except Exception as exc:
+             warnings.append(f'{name} DB run index failed: {exc}')
+@@ -557,6 +624,9 @@
+         'started_at': started,
+         'ended_at': ended,
+         'returncode': returncode,
++        **outcome,
++        'last_executed_at': ended,
++        'state_recorded_at': ended,
+         'stdout_tail': stdout[-3000:],
+         'stderr_tail': stderr[-3000:],
+         'outputs': output_payloads,
+diff --git a/tools/agents/suborg_summary_agent.py b/tools/agents/suborg_summary_agent.py
+--- a/tools/agents/suborg_summary_agent.py
++++ b/tools/agents/suborg_summary_agent.py
+@@ -197,6 +197,17 @@
+     }
+ 
+ 
++def governance_health(evaluation, integrity):
++    problems = (integrity.get('summary') or {}).get('problem_count')
++    if integrity.get('status') == 'failed' or (type(problems) is int and problems > 0):
++        return 'failed'
++    verdict = evaluation.get('verdict')
++    if not verdict or integrity.get('status') != 'ok' or type(problems) is not int or problems < 0:
++        return 'unknown'
++    return {'healthy': 'ok', 'watch': 'watch', 'needs_attention': 'needs_attention',
++            'needs_intervention': 'needs_attention', 'failed': 'failed'}.get(verdict, 'unknown')
++
++
+ def main() -> None:
+     run_at = now_utc()
+     data_quality = read_json("/tmp/data_quality_latest.json")
+@@ -374,7 +385,8 @@
+     governance_summary = {
+         "run_at": run_at,
+         "suborg": "governance_office",
+-        "status": "needs_attention" if (org_eval.get("verdict") == "needs_intervention") else "ok",
++        "status": governance_health(org_eval, integrity),
++        "generation_status": "ok",
+         "summary": {
+             "health_score": org_eval.get("health_score"),
+             "verdict": org_eval.get("verdict"),

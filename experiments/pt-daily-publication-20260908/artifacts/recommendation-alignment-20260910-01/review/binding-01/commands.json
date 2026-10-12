@@ -1,0 +1,47 @@
+[
+  {
+    "log": "fixture.log",
+    "command": [
+      "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+      "-B",
+      "-m",
+      "tests_terminal.build_research_plan_fixture",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-alignment-20260910-01/review/binding-01/generated"
+    ]
+  },
+  {
+    "log": "ui-fixture.log",
+    "command": [
+      "/Users/ivarhem/.nvm/versions/node/v24.15.0/bin/node",
+      "tests_terminal/ui_recommendations_fixture.mjs",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-alignment-20260910-01/review/binding-01/generated",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-alignment-20260910-01/review/binding-01/ui"
+    ]
+  },
+  {
+    "log": "node.log",
+    "command": [
+      "/Users/ivarhem/.nvm/versions/node/v24.15.0/bin/node",
+      "--test",
+      "tests_terminal/test_research_plan_ui.mjs"
+    ]
+  },
+  {
+    "log": "browser-syntax.log",
+    "command": [
+      "/Users/ivarhem/.nvm/versions/node/v24.15.0/bin/node",
+      "--check",
+      "tests_terminal/browser.mjs"
+    ]
+  },
+  {
+    "log": "render.log",
+    "command": [
+      "/Users/ivarhem/.nvm/versions/node/v24.15.0/bin/node",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-alignment-20260910-01/render.mjs",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-alignment-20260910-01/review/binding-01/ui",
+      "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/recommendation-alignment-20260910-01/review/binding-01/rendered"
+    ]
+  }
+]

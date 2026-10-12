@@ -1,0 +1,11 @@
+{
+  "schema": "pt.terminal.jobs.v1",
+  "state": "paused",
+  "reason": "전체 재설계 M5 통합 검증 및 operator 제한 회차 전까지 중지",
+  "operator_reference": null,
+  "jobs": {
+    "cycle": {"timeout_seconds": 1800, "purpose": "파일 어댑터 입력의 통합 분석·범주별 게시"},
+    "observe": {"timeout_seconds": 120, "purpose": "판단 이후 모의 관측과 성과 투영"},
+    "recover": {"timeout_seconds": 120, "manual_only": true, "purpose": "중간 게시 실패의 멱등 재시도"}
+  }
+}

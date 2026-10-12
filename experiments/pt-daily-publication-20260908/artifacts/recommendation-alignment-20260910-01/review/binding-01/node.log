@@ -1,0 +1,12 @@
+✔ actual published P/S/T and research meaning in overview list and detail (70.718458ms)
+✔ historical plan without bound observation cutoff is not silently upgraded in display (3.252625ms)
+✔ past keeps original levels; insufficient history differs from normal zero and 429 (33.304541ms)
+✔ filter/detail return and bounded overview remain available (7.391584ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 617.9325

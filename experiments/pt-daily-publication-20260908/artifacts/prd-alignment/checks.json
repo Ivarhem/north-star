@@ -1,0 +1,790 @@
+{
+  "phase": "prd_alignment_complete",
+  "recorded_at": "2026-09-09T10:57:29.618589+00:00",
+  "scope": "P0 documentation and requirements alignment only",
+  "prd_version": "0.1",
+  "acceptance": {
+    "canonical_prd_present": true,
+    "ten_original_requirements_unchanged": true,
+    "ten_complete_module_evidence_state_gap_rows": true,
+    "success_metrics_and_unknown_conditions_present": true,
+    "original_change_rules_preserved": true,
+    "prd_first_agents_readme_links": true,
+    "p1_minimum_spec_and_six_cases_present": true,
+    "p1_not_implemented": true,
+    "document_only_product_changes": true,
+    "existing_safety_guidance_unchanged": true,
+    "dated_operator_vs_local_evidence_separated": true,
+    "prior_progress_and_fixed_evidence_unchanged": true
+  },
+  "requirements": [
+    {
+      "id": "PT-001",
+      "modules_and_responsibility": "[domain](../terminal/domain.py)의 ID/버전, [analysis](../terminal/analysis.py)의 정책·입력 hash, [auto_performance](../terminal/auto_performance.py)의 `make_decisions` 비용·가격 기준 고정",
+      "existing_evidence": "[test_autonomy](../tests_terminal/test_autonomy.py) `test_cost_fixed_and_revision_holds_with_last_valid_result`; E1",
+      "implementation_state": "정책·판단 당시 비용·입력 연결은 구현. 평가 캠페인의 사전 기간·비교 기준·자금 고정은 미구현",
+      "observed_state": "E2의 게시 관측은 평가 계획 검증이 아님",
+      "gap": "평가 ID/전략/기간/비교 기준/비용·통화·초기자금 선언과 사후 변경의 새 평가 구분 필요",
+      "file_refs": [
+        "paper-trader/terminal/domain.py",
+        "paper-trader/terminal/analysis.py",
+        "paper-trader/terminal/auto_performance.py",
+        "paper-trader/tests_terminal/test_autonomy.py"
+      ],
+      "existing_test_names": [
+        "test_cost_fixed_and_revision_holds_with_last_valid_result"
+      ],
+      "tests_executed_in_p0": false
+    },
+    {
+      "id": "PT-002",
+      "modules_and_responsibility": "[acquisition](../terminal/acquisition.py), [news_entities](../terminal/news_entities.py), [events](../terminal/events.py), [producer](../terminal/producer.py), [query](../terminal/query.py)의 원문 이름·다대다·근거/판단 연결",
+      "existing_evidence": "[test_news_link](../tests_terminal/test_news_link.py) `test_real_rss_to_bidirectional_query_with_original_name_evidence`, `test_decision_uses_commit_observation_not_evaluation_and_rejects_intervening_bar`; E1",
+      "implementation_state": "세 범주 근거 연결·원문 시각·실제 게시 후 판단 시각 구현. 기업 이름 연결은 인과 확정이 아님",
+      "observed_state": "E2 뉴스300/기업연결8 관측. 실제 가격 추천과 완전한 거래 판단 연결은 미검증",
+      "gap": "주문까지 decision_id 연결 확장. 가격 제한으로 실가격 근거 경로의 운용 확인 남음",
+      "file_refs": [
+        "paper-trader/terminal/acquisition.py",
+        "paper-trader/terminal/news_entities.py",
+        "paper-trader/terminal/events.py",
+        "paper-trader/terminal/producer.py",
+        "paper-trader/terminal/query.py",
+        "paper-trader/tests_terminal/test_news_link.py"
+      ],
+      "existing_test_names": [
+        "test_real_rss_to_bidirectional_query_with_original_name_evidence",
+        "test_decision_uses_commit_observation_not_evaluation_and_rejects_intervening_bar"
+      ],
+      "tests_executed_in_p0": false
+    },
+    {
+      "id": "PT-003",
+      "modules_and_responsibility": "[analysis_store](../terminal/analysis_store.py) 분석/outbox, [publication](../terminal/publication.py) 짧은 조회 DB 트랜잭션·멱등 영수증, [query](../terminal/query.py) readonly",
+      "existing_evidence": "[test_publication](../tests_terminal/test_publication.py) `test_transaction_failure_last_good_and_outbox_recovery`, `test_query_while_analysis_write_locked_and_readonly_enforced`; [test_product](../tests_terminal/test_product.py) `test_http_auth_assets_root_path_and_pure_get`; E1/E3",
+      "implementation_state": "분리·원자 게시·마지막 유효 보존 구현 및 합성 검사. 전체 요구의 반복 운영 충족은 미검증",
+      "observed_state": "E2 부분 회차 게시. 저장 장애를 실제 운영에서 주입한 증거는 없음",
+      "gap": "P1 체결/평가 projection도 같은 원자 게시·재처리 경계 사용. 범주 만료 배너는 PT-010과 별도 보완",
+      "file_refs": [
+        "paper-trader/terminal/analysis_store.py",
+        "paper-trader/terminal/publication.py",
+        "paper-trader/terminal/query.py",
+        "paper-trader/tests_terminal/test_publication.py",
+        "paper-trader/tests_terminal/test_product.py"
+      ],
+      "existing_test_names": [
+        "test_transaction_failure_last_good_and_outbox_recovery",
+        "test_query_while_analysis_write_locked_and_readonly_enforced",
+        "test_http_auth_assets_root_path_and_pure_get"
+      ],
+      "tests_executed_in_p0": false
+    },
+    {
+      "id": "PT-004",
+      "modules_and_responsibility": "[qualification.evaluate](../terminal/qualification.py) 연구 자격, [service.cycle](../terminal/service.py) 분석/게시 조합. [execution.supervise](../terminal/execution.py)는 프로세스 관리",
+      "existing_evidence": "[test_prices](../tests_terminal/test_prices.py) `test_forged_pass_price_shortage_and_scope_failure`; [test_execution](../tests_terminal/test_execution.py) `test_semantic_blocked_is_not_process_failure_or_unknown`",
+      "implementation_state": "연구 recommend/hold/blocked와 배치 결과 구분은 있음. 매수·매도·보류→주문 의도→거래 실행 모드 검사는 미구현",
+      "observed_state": "배치 partial/잠금 해제(E2)는 주문 실행 증거가 아님",
+      "gap": "P1 paper 전용 주문 의도·위험 receipt·체결 상태 연결 필요. 배치 execution을 거래 실행기로 부르지 않음",
+      "file_refs": [
+        "paper-trader/terminal/qualification.py",
+        "paper-trader/terminal/service.py",
+        "paper-trader/terminal/execution.py",
+        "paper-trader/tests_terminal/test_prices.py",
+        "paper-trader/tests_terminal/test_execution.py"
+      ],
+      "existing_test_names": [
+        "test_forged_pass_price_shortage_and_scope_failure",
+        "test_semantic_blocked_is_not_process_failure_or_unknown"
+      ],
+      "tests_executed_in_p0": false
+    },
+    {
+      "id": "PT-005",
+      "modules_and_responsibility": "[qualification](../terminal/qualification.py) 가격·거래량·변동 위험, [policy](../terminal/policy.py) 자료 유효성, [execution](../terminal/execution.py) 배치 중지",
+      "existing_evidence": "[test_autonomy](../tests_terminal/test_autonomy.py) `test_stale_out_of_range_collection_contradiction_and_hash_forgery`; [test_execution](../tests_terminal/test_execution.py) `test_paused_missing_malformed_unknown_policy_never_starts_child`; E1",
+      "implementation_state": "자료/분석 보호 있음. 현금·포지션·미체결 예약 노출·손실 한도 기반 주문 위험 통제는 미구현",
+      "observed_state": "실제 사용자 한도/정지·취소 정책 미정. 분석 검사 통과로 갈음 불가",
+      "gap": "P1 합성 자금/노출/손실·예약액 검사와 정지 후 신규 위험 차단. 실거래 취소/위험 축소는 P3 별도 정책",
+      "file_refs": [
+        "paper-trader/terminal/qualification.py",
+        "paper-trader/terminal/policy.py",
+        "paper-trader/terminal/execution.py",
+        "paper-trader/tests_terminal/test_autonomy.py",
+        "paper-trader/tests_terminal/test_execution.py"
+      ],
+      "existing_test_names": [
+        "test_stale_out_of_range_collection_contradiction_and_hash_forgery",
+        "test_paused_missing_malformed_unknown_policy_never_starts_child"
+      ],
+      "tests_executed_in_p0": false
+    },
+    {
+      "id": "PT-006",
+      "modules_and_responsibility": "[paper_store](../terminal/paper_store.py) `capture/put_prices/save_results`는 판단·가격·정정·관측 결과 저장. 주문 의도/수량/현금/체결을 소유하는 모듈 없음",
+      "existing_evidence": "[test_autonomy](../tests_terminal/test_autonomy.py) `test_automatic_first_wait_next_completion_and_reexecution`; [test_news_link](../tests_terminal/test_news_link.py) `test_same_price_split_metadata_correction_blocks_but_unrelated_raw_change_does_not`; E1",
+      "implementation_state": "가격 관측 멱등 저장 있음. 모의 주문·체결/부분/미체결과 잔고 원장은 미구현",
+      "observed_state": "실제 체결 또는 모의 주문 실행 증거 없음. 과거 archive 행도 새 구현 증거 아님",
+      "gap": "P1의 주 대상: intent/fill/현금·포지션 변경·정정 이력·중복 방지",
+      "file_refs": [
+        "paper-trader/terminal/paper_store.py",
+        "paper-trader/tests_terminal/test_autonomy.py",
+        "paper-trader/tests_terminal/test_news_link.py"
+      ],
+      "existing_test_names": [
+        "test_automatic_first_wait_next_completion_and_reexecution",
+        "test_same_price_split_metadata_correction_blocks_but_unrelated_raw_change_does_not"
+      ],
+      "tests_executed_in_p0": false
+    },
+    {
+      "id": "PT-007",
+      "modules_and_responsibility": "[auto_performance.calculate](../terminal/auto_performance.py) 가정 종가 대비 후속 가격 변화, [performance.evaluate](../terminal/performance.py) 합성 수동 관측, [paper_store](../terminal/paper_store.py) bounded projection",
+      "existing_evidence": "[test_autonomy](../tests_terminal/test_autonomy.py) `test_normal_zero_is_not_missing_data_or_waiting`; [test_provider_throttle](../tests_terminal/test_provider_throttle.py) `test_price_limit_retains_last_good_original_identity_decisions_and_return`; E1",
+      "implementation_state": "왕복 비용을 뺀 관측 수익률 있음. 주문 기반 실현/미실현 손익·자본 수익률·최대 낙폭·거래 수·동일 범위 비교는 미구현",
+      "observed_state": "합성 4.8%는 테스트 결과. 실제 입력 성과·수익성은 미검증",
+      "gap": "P1 체결/잔고/equity 기반 평가. 외부 입출금 제외, 누락은 미평가, 기존 관측과 집계 분리",
+      "file_refs": [
+        "paper-trader/terminal/auto_performance.py",
+        "paper-trader/terminal/performance.py",
+        "paper-trader/terminal/paper_store.py",
+        "paper-trader/tests_terminal/test_autonomy.py",
+        "paper-trader/tests_terminal/test_provider_throttle.py"
+      ],
+      "existing_test_names": [
+        "test_normal_zero_is_not_missing_data_or_waiting",
+        "test_price_limit_retains_last_good_original_identity_decisions_and_return"
+      ],
+      "tests_executed_in_p0": false
+    },
+    {
+      "id": "PT-008",
+      "modules_and_responsibility": "[execution](../terminal/execution.py) 중지·잠금·timeout·종료 receipt, [provider_throttle](../terminal/provider_throttle.py) host 대기, [service.recover](../terminal/service.py) 게시 복구",
+      "existing_evidence": "[test_provider_throttle](../tests_terminal/test_provider_throttle.py) `test_twelve_quotes_stop_after_one_429_and_independent_rss_publishes`, `test_persisted_cooldown_in_new_cycle_then_one_normal_request_at_expiry`; [test_execution](../tests_terminal/test_execution.py) `test_old_report_is_not_new_success`; E1/E2",
+      "implementation_state": "배치·공급자 제한/부분 상태 구현. 거래 응답 불명 재조정 및 개입 시간/비용 측정은 미구현",
+      "observed_state": "E2 429 1회 뒤11요청 중지·잠금 해제·매일17:10 예약 활성. 다음 반복 회차는 관측하지 않음",
+      "gap": "P1 주문 commit/retry 복구를 멱등 검증. 저관리 수준은 P2 기간 관측 필요",
+      "file_refs": [
+        "paper-trader/terminal/execution.py",
+        "paper-trader/terminal/provider_throttle.py",
+        "paper-trader/terminal/service.py",
+        "paper-trader/tests_terminal/test_provider_throttle.py",
+        "paper-trader/tests_terminal/test_execution.py"
+      ],
+      "existing_test_names": [
+        "test_twelve_quotes_stop_after_one_429_and_independent_rss_publishes",
+        "test_persisted_cooldown_in_new_cycle_then_one_normal_request_at_expiry",
+        "test_old_report_is_not_new_success"
+      ],
+      "tests_executed_in_p0": false
+    },
+    {
+      "id": "PT-009",
+      "modules_and_responsibility": "[auth](../terminal/auth.py), [web](../terminal/web.py), [archive](../terminal/archive.py), [migration](../terminal/migration.py); `service.observe`는 수동 verified 입력을 격리 합성에 제한",
+      "existing_evidence": "[test_product](../tests_terminal/test_product.py) `test_http_auth_assets_root_path_and_pure_get`; [test_autonomy](../tests_terminal/test_autonomy.py) `test_no_manual_verified_flag_in_production`; [test_archive](../tests_terminal/test_archive.py); E1/E3",
+      "implementation_state": "readonly archive/기존 인증 형식/paper 경계 구현. 실거래 계정·권한·브로커/모드 전환은 미구현·미승인",
+      "observed_state": "E2 기존 인증500은 잔여 결함. 보호성 감시 보존은 경계 요구이며 P0에서 실행 상태를 재조회하지 않음",
+      "gap": "P1 paper 전용 namespace와 live 거절 유지. 실제 계정·실주문 조건은 P3에서 별도 확정",
+      "file_refs": [
+        "paper-trader/terminal/auth.py",
+        "paper-trader/terminal/web.py",
+        "paper-trader/terminal/archive.py",
+        "paper-trader/terminal/migration.py",
+        "paper-trader/tests_terminal/test_product.py",
+        "paper-trader/tests_terminal/test_autonomy.py",
+        "paper-trader/tests_terminal/test_archive.py"
+      ],
+      "existing_test_names": [
+        "test_http_auth_assets_root_path_and_pure_get",
+        "test_no_manual_verified_flag_in_production"
+      ],
+      "tests_executed_in_p0": false
+    },
+    {
+      "id": "PT-010",
+      "modules_and_responsibility": "[assets/components](../terminal/assets/components.js), [assets/views](../terminal/assets/views.js), [query](../terminal/query.py): 개요/근거/관측 성과/운영 표시",
+      "existing_evidence": "[test_ui](../tests_terminal/test_ui.mjs), [browser harness](../tests_terminal/browser.mjs), E1 renderer7/E3 과거 UI 검사",
+      "implementation_state": "근거·부분/실패/정상0·과거 게시 표현 구현. 주문·현금·포지션·포트폴리오 통제 UI는 미구현",
+      "observed_state": "E2 18:03 공개 UI 전환. 이슈 묶음 만료 배너 문제 남음. P0의 새 화면 검사는 없음",
+      "gap": "P1 기존 성과 화면 안에 paper 실행/잔고/평가 최소 표시. PT-003/008 연계 만료/상태 결함은 별도 후보",
+      "file_refs": [
+        "paper-trader/terminal/assets/components.js",
+        "paper-trader/terminal/assets/views.js",
+        "paper-trader/terminal/query.py",
+        "paper-trader/tests_terminal/test_ui.mjs",
+        "paper-trader/tests_terminal/browser.mjs"
+      ],
+      "existing_test_names": [],
+      "tests_executed_in_p0": false
+    }
+  ],
+  "document_links": [
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../../PRD_BASELINE_20260909.md",
+      "resolved": "PRD_BASELINE_20260909.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../../GOAL_BRIEF.md",
+      "resolved": "GOAL_BRIEF.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/domain.py",
+      "resolved": "paper-trader/terminal/domain.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/analysis.py",
+      "resolved": "paper-trader/terminal/analysis.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/auto_performance.py",
+      "resolved": "paper-trader/terminal/auto_performance.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_autonomy.py",
+      "resolved": "paper-trader/tests_terminal/test_autonomy.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/acquisition.py",
+      "resolved": "paper-trader/terminal/acquisition.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/news_entities.py",
+      "resolved": "paper-trader/terminal/news_entities.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/events.py",
+      "resolved": "paper-trader/terminal/events.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/producer.py",
+      "resolved": "paper-trader/terminal/producer.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/query.py",
+      "resolved": "paper-trader/terminal/query.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_news_link.py",
+      "resolved": "paper-trader/tests_terminal/test_news_link.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/analysis_store.py",
+      "resolved": "paper-trader/terminal/analysis_store.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/publication.py",
+      "resolved": "paper-trader/terminal/publication.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/query.py",
+      "resolved": "paper-trader/terminal/query.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_publication.py",
+      "resolved": "paper-trader/tests_terminal/test_publication.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_product.py",
+      "resolved": "paper-trader/tests_terminal/test_product.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/qualification.py",
+      "resolved": "paper-trader/terminal/qualification.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/service.py",
+      "resolved": "paper-trader/terminal/service.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/execution.py",
+      "resolved": "paper-trader/terminal/execution.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_prices.py",
+      "resolved": "paper-trader/tests_terminal/test_prices.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_execution.py",
+      "resolved": "paper-trader/tests_terminal/test_execution.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/qualification.py",
+      "resolved": "paper-trader/terminal/qualification.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/policy.py",
+      "resolved": "paper-trader/terminal/policy.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/execution.py",
+      "resolved": "paper-trader/terminal/execution.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_autonomy.py",
+      "resolved": "paper-trader/tests_terminal/test_autonomy.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_execution.py",
+      "resolved": "paper-trader/tests_terminal/test_execution.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/paper_store.py",
+      "resolved": "paper-trader/terminal/paper_store.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_autonomy.py",
+      "resolved": "paper-trader/tests_terminal/test_autonomy.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_news_link.py",
+      "resolved": "paper-trader/tests_terminal/test_news_link.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/auto_performance.py",
+      "resolved": "paper-trader/terminal/auto_performance.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/performance.py",
+      "resolved": "paper-trader/terminal/performance.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/paper_store.py",
+      "resolved": "paper-trader/terminal/paper_store.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_autonomy.py",
+      "resolved": "paper-trader/tests_terminal/test_autonomy.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_provider_throttle.py",
+      "resolved": "paper-trader/tests_terminal/test_provider_throttle.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/execution.py",
+      "resolved": "paper-trader/terminal/execution.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/provider_throttle.py",
+      "resolved": "paper-trader/terminal/provider_throttle.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/service.py",
+      "resolved": "paper-trader/terminal/service.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_provider_throttle.py",
+      "resolved": "paper-trader/tests_terminal/test_provider_throttle.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_execution.py",
+      "resolved": "paper-trader/tests_terminal/test_execution.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/auth.py",
+      "resolved": "paper-trader/terminal/auth.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/web.py",
+      "resolved": "paper-trader/terminal/web.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/archive.py",
+      "resolved": "paper-trader/terminal/archive.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/migration.py",
+      "resolved": "paper-trader/terminal/migration.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_product.py",
+      "resolved": "paper-trader/tests_terminal/test_product.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_autonomy.py",
+      "resolved": "paper-trader/tests_terminal/test_autonomy.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_archive.py",
+      "resolved": "paper-trader/tests_terminal/test_archive.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/assets/components.js",
+      "resolved": "paper-trader/terminal/assets/components.js",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/assets/views.js",
+      "resolved": "paper-trader/terminal/assets/views.js",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../terminal/query.py",
+      "resolved": "paper-trader/terminal/query.py",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/test_ui.mjs",
+      "resolved": "paper-trader/tests_terminal/test_ui.mjs",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../tests_terminal/browser.mjs",
+      "resolved": "paper-trader/tests_terminal/browser.mjs",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../../M5_PROVIDER_THROTTLE_IMPLEMENTATION_REPORT.md",
+      "resolved": "M5_PROVIDER_THROTTLE_IMPLEMENTATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../../artifacts/m5-provider-throttle/validation-results.json",
+      "resolved": "artifacts/m5-provider-throttle/validation-results.json",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../../artifacts/m5-provider-throttle/release-verification.json",
+      "resolved": "artifacts/m5-provider-throttle/release-verification.json",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../../artifacts/m5-provider-throttle/final-candidate/source-manifest.json",
+      "resolved": "artifacts/m5-provider-throttle/final-candidate/source-manifest.json",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../../GOAL_BRIEF.md",
+      "resolved": "GOAL_BRIEF.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../../artifacts/m5-provider-throttle/operator-reported-status.json",
+      "resolved": "artifacts/m5-provider-throttle/operator-reported-status.json",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../../M5_NEWS_LINK_IMPLEMENTATION_REPORT.md",
+      "resolved": "M5_NEWS_LINK_IMPLEMENTATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../../artifacts/m5-news-link/validation-results.json",
+      "resolved": "artifacts/m5-news-link/validation-results.json",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/docs/PRD.md",
+      "link": "../../M5_INTEGRATION_FIX_REPORT.md",
+      "resolved": "M5_INTEGRATION_FIX_REPORT.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/AGENTS.md",
+      "link": "docs/PRD.md",
+      "resolved": "paper-trader/docs/PRD.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/AGENTS.md",
+      "link": "docs/PRD.md#module-map",
+      "resolved": "paper-trader/docs/PRD.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "docs/PRD.md",
+      "resolved": "paper-trader/docs/PRD.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "docs/PRD.md#module-map",
+      "resolved": "paper-trader/docs/PRD.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "../PRD_ALIGNMENT_REPORT.md",
+      "resolved": "PRD_ALIGNMENT_REPORT.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "../artifacts/prd-alignment/checks.json",
+      "resolved": "artifacts/prd-alignment/checks.json",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "../GOAL_BRIEF.md",
+      "resolved": "GOAL_BRIEF.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "../artifacts/m5-provider-throttle/operator-reported-status.json",
+      "resolved": "artifacts/m5-provider-throttle/operator-reported-status.json",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "../MIGRATION_RUNBOOK.md",
+      "resolved": "MIGRATION_RUNBOOK.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "../artifacts/m5-integration-fix/OPERATOR.md",
+      "resolved": "artifacts/m5-integration-fix/OPERATOR.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "docs/m5-input-contracts.md",
+      "resolved": "paper-trader/docs/m5-input-contracts.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "docs/eod-research.md",
+      "resolved": "paper-trader/docs/eod-research.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "docs/eod-research.md",
+      "resolved": "paper-trader/docs/eod-research.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "docs/news-links.md",
+      "resolved": "paper-trader/docs/news-links.md",
+      "exists": true
+    },
+    {
+      "from": "paper-trader/README.md",
+      "link": "docs/provider-throttle.md",
+      "resolved": "paper-trader/docs/provider-throttle.md",
+      "exists": true
+    },
+    {
+      "from": "PRD_ALIGNMENT_REPORT.md",
+      "link": "GOAL_BRIEF.md",
+      "resolved": "GOAL_BRIEF.md",
+      "exists": true
+    },
+    {
+      "from": "PRD_ALIGNMENT_REPORT.md",
+      "link": "PRD_BASELINE_20260909.md",
+      "resolved": "PRD_BASELINE_20260909.md",
+      "exists": true
+    },
+    {
+      "from": "PRD_ALIGNMENT_REPORT.md",
+      "link": "paper-trader/docs/PRD.md",
+      "resolved": "paper-trader/docs/PRD.md",
+      "exists": true
+    },
+    {
+      "from": "PRD_ALIGNMENT_REPORT.md",
+      "link": "paper-trader/docs/PRD.md",
+      "resolved": "paper-trader/docs/PRD.md",
+      "exists": true
+    },
+    {
+      "from": "PRD_ALIGNMENT_REPORT.md",
+      "link": "paper-trader/AGENTS.md",
+      "resolved": "paper-trader/AGENTS.md",
+      "exists": true
+    },
+    {
+      "from": "PRD_ALIGNMENT_REPORT.md",
+      "link": "paper-trader/README.md",
+      "resolved": "paper-trader/README.md",
+      "exists": true
+    },
+    {
+      "from": "PRD_ALIGNMENT_REPORT.md",
+      "link": "artifacts/prd-alignment/checks.json",
+      "resolved": "artifacts/prd-alignment/checks.json",
+      "exists": true
+    },
+    {
+      "from": "PRD_ALIGNMENT_REPORT.md",
+      "link": "artifacts/prd-alignment/before.json",
+      "resolved": "artifacts/prd-alignment/before.json",
+      "exists": true
+    },
+    {
+      "from": "PRD_ALIGNMENT_REPORT.md",
+      "link": "artifacts/prd-alignment/checks.json",
+      "resolved": "artifacts/prd-alignment/checks.json",
+      "exists": true
+    }
+  ],
+  "source_changes": [
+    {
+      "path": "paper-trader/AGENTS.md",
+      "operation": "modify",
+      "baseline_sha256": "34b8b7439761e1e51ed1a99be3c7c14d9564ad80b59df2e694563cedcdb970ed",
+      "implemented_sha256": "02102b6f5a151a4fe6825727e1a285ca2d609b4e846f70e6d888f7438ef52804"
+    },
+    {
+      "path": "paper-trader/README.md",
+      "operation": "modify",
+      "baseline_sha256": "59cb0853c3480f505fe23c717caaa870dea3f7484997963c76b52557d5edefc1",
+      "implemented_sha256": "6847bca1db6b747ecc12b27825e75e3b42c1f9d4263429364d03d80c6101d504"
+    },
+    {
+      "path": "paper-trader/docs/PRD.md",
+      "operation": "add",
+      "baseline_sha256": null,
+      "implemented_sha256": "5b5a123e792cd5ba77dcc1a6dcdd9140fbce1528193e58a9ac532f6d713f5ce0"
+    }
+  ],
+  "unchanged_existing_source_count": 67,
+  "baseline_source_count": 69,
+  "new_prd_count": 1,
+  "protected_evidence_unchanged": {
+    "GOAL_BRIEF.md": "08788259ec4e973bcced1a6ef5c79fb9b3dde48db3dda8b0fc4e331ad2c8ba5b",
+    "PRD_BASELINE_20260909.md": "b8c01d1edcbfc775b170aa81523edf6b5a472852b79a91da3da3b0cf8e776cef",
+    "WHOLE_REFACTOR_PROGRESS.json": "d74dee6474f0650982ced7eaf44ec0d091ebcb95bbceefce1572d74c58208c43",
+    "M5_PROVIDER_THROTTLE_IMPLEMENTATION_REPORT.md": "daee8486479c7792ec04d97cdc413c8b9fa7cf21ee2356646a4ad8c9e0d88449",
+    "M5_PROVIDER_THROTTLE_CHANGED_FILES.json": "138717511af906b09afe4f57177cc7a4dcb1e0f2dd94776e09a23359a336424b",
+    "artifacts/m5-provider-throttle/final-candidate/source-manifest.json": "1569f6ca56ce4085a365f0d65908222cf493b4017ed291de1f3fdfe8cd60f761",
+    "artifacts/m5-provider-throttle/validation-results.json": "8ecc3b482d85aabf737aa54c1ff68eb2dea7493f46b31fb4095cae0c7d1e39ac"
+  },
+  "prior_frozen69_unchanged": true,
+  "planned_only_module_paths": [
+    "terminal/paper_risk.py",
+    "terminal/paper_execution.py",
+    "terminal/paper_order_store.py",
+    "terminal/paper_portfolio.py"
+  ],
+  "p0_runtime_tests_run": 0,
+  "p0_browser_tests_run": 0,
+  "runtime_modified": false,
+  "configuration_modified": false,
+  "tests_modified": false,
+  "p1_started": false,
+  "operational_access": false,
+  "external_requests": 0,
+  "account_access": false,
+  "orders": 0,
+  "schedule_changes": false,
+  "prior_local_validation_reused": {
+    "source": "artifacts/m5-provider-throttle/validation-results.json",
+    "python": 50,
+    "renderer_node": 7,
+    "rerun_in_p0": false
+  },
+  "investment_profitability_verified": false,
+  "product_complete": false
+}

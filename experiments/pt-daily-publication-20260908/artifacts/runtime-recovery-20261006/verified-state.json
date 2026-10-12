@@ -1,0 +1,80 @@
+{
+  "observed_at": "2026-10-06T13:36:33.035924+00:00",
+  "collection_state": "collected",
+  "errors": [],
+  "scopes": {
+    "recommendations": {
+      "state": "partial",
+      "visible_records": 10,
+      "expired_count": 0,
+      "last_attempt": {
+        "run_id": "20807439ac6740feae180b5b0ce3733a",
+        "outcome": "partial",
+        "attempted_at": "2026-10-06T13:31:22.041187+00:00"
+      },
+      "publication_at": "2026-10-06T13:31:22.097614+00:00"
+    },
+    "issues": {
+      "state": "partial",
+      "visible_records": 293,
+      "expired_count": 0,
+      "last_attempt": {
+        "run_id": "20807439ac6740feae180b5b0ce3733a",
+        "outcome": "partial",
+        "attempted_at": "2026-10-06T13:35:46.600362+00:00"
+      },
+      "publication_at": "2026-10-06T13:35:46.704280+00:00"
+    },
+    "gainers": {
+      "state": "partial",
+      "visible_records": 5,
+      "expired_count": 0,
+      "last_attempt": {
+        "run_id": "20807439ac6740feae180b5b0ce3733a",
+        "outcome": "partial",
+        "attempted_at": "2026-10-06T13:31:22.835378+00:00"
+      },
+      "publication_at": "2026-10-06T13:31:22.931050+00:00"
+    }
+  },
+  "last_attempt": {
+    "execution_id": "c30ac4dd5dd1472881d7e383958bd09c",
+    "pipeline_run_id": "20807439ac6740feae180b5b0ce3733a",
+    "state": "partial",
+    "semantic_status": "partial",
+    "started_at": "2026-10-06T13:35:35.188237+00:00",
+    "completed_at": "2026-10-06T13:35:46.936542+00:00",
+    "execution_started": true,
+    "cleanup_verified": true,
+    "lock_released": true,
+    "returncode": 0
+  },
+  "paper-trader-terminal.service": {
+    "ActiveState": "active",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0"
+  },
+  "paper-trader-terminal-cycle.service": {
+    "ActiveState": "inactive",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0"
+  },
+  "paper-trader-terminal-cycle.timer": {
+    "ActiveState": "active",
+    "NextElapseUSecRealtime": "Wed 2026-10-07 17:10:00 KST",
+    "Result": "success"
+  },
+  "paper-trader-evidence-monitor.service": {
+    "ActiveState": "inactive",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0"
+  },
+  "paper-trader-evidence-monitor.timer": {
+    "ActiveState": "active",
+    "NextElapseUSecRealtime": "Tue 2026-10-06 22:45:00 KST",
+    "Result": "success"
+  }
+}

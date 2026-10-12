@@ -1,0 +1,14 @@
+✔ C1 actual repeat and simulation projections retain independent accounting (56.012458ms)
+✔ C1 partial command processing is not terminal order completion (1.508875ms)
+✔ C1 waiting and price limit retain different explanations and last normal time (8.311459ms)
+✔ C1 recorded zero interventions is not zero observed management cost (1.558375ms)
+✔ B2/C1 interrupted and recovered observations are distinct and readonly (5.872208ms)
+✔ C2 export actual renderer HTML with existing tokens for operator geometry (21.992917ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 314.543125

@@ -1,0 +1,29 @@
+✔ actual domain/approval renderer preserves distinct populations and health (17.376583ms)
+✔ semantic failure with process exit zero is not flattened into quality degradation (12.861958ms)
+✔ skip is policy evaluation rather than last actual execution and labels remain Korean (6.530708ms)
+✔ actual failed-integrity composition cannot claim all protections passed in the headline (85.307542ms)
+✔ empty/failed aggregation cannot render confirmed zero (17.85275ms)
+✔ only successful zero aggregation renders no pending (1.664125ms)
+✔ later failed attempt remains visible alongside zero prior recommendation count and historical success (81.064125ms)
+✔ unknown count and hostile empty-state reason are rendered safely (3.980333ms)
+✔ all existing tabs and both monitor URLs retain same HTML (17.107583ms)
+✔ operating card cannot replace a later failure with quality-gated success (4.06725ms)
+✔ feature lifecycle displayed from API policy, independent of file absence (4.029833ms)
+✔ browser inPage evaluates selectors with quotes as arguments, not nested literals (24.14325ms)
+✔ browser resetScenario navigates to a new document, awaits render and resets request fixtures (5.765125ms)
+✔ four groups expose every original tab and detail, with one canonical panel (8.872667ms)
+✔ three visible scopes route to evidence and group return keeps destination (4.827416ms)
+✔ worker cadence is not evidence for scheduled execution; absent counts remain unknown (4.597958ms)
+✔ empty performance folds missing KPIs; rich data opens them; operator choice retained on repeat (5.465584ms)
+✔ failed endpoints settle, preserve valid cached input and expose retry; ordinary navigation reuses data (5.398ms)
+✔ both failed API and failed static snapshot reject, not silently become empty success (3.591125ms)
+✔ table headers and localized scroll have meaningful accessible names (6.350208ms)
+✔ performance price preserves decimal precision, declared unit and unknown vs zero (80.595125ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 488.094167

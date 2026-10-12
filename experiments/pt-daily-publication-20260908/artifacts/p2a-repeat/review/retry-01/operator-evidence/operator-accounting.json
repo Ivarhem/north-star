@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "synthetic_only": true,
+  "candidate": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/p2a-repeat/final-candidate/source",
+  "checks": [
+    {
+      "name": "accounting:cash",
+      "actual": "1817.000000",
+      "expected": "1817",
+      "passed": true
+    },
+    {
+      "name": "accounting:quantity",
+      "actual": "2",
+      "expected": "2",
+      "passed": true
+    },
+    {
+      "name": "accounting:cost_basis",
+      "actual": "201.000000",
+      "expected": "201",
+      "passed": true
+    },
+    {
+      "name": "accounting:realized_pnl",
+      "actual": "18.000000",
+      "expected": "18",
+      "passed": true
+    },
+    {
+      "name": "accounting:unrealized_pnl",
+      "actual": "15.000000",
+      "expected": "15",
+      "passed": true
+    },
+    {
+      "name": "accounting:fees",
+      "actual": "3.000000",
+      "expected": "3",
+      "passed": true
+    },
+    {
+      "name": "accounting:equity",
+      "actual": "2033.000000",
+      "expected": "2033",
+      "passed": true
+    },
+    {
+      "name": "accounting:total_pnl",
+      "actual": "33.000000",
+      "expected": "33",
+      "passed": true
+    },
+    {
+      "name": "accounting:net_return_pct",
+      "actual": "1.650000",
+      "expected": "1.65",
+      "passed": true
+    },
+    {
+      "name": "accounting:benchmark_return_pct",
+      "actual": "-10.000000",
+      "expected": "-10",
+      "passed": true
+    },
+    {
+      "name": "drawdown:six-decimal-rounding",
+      "actual": "0.196367",
+      "expected": "0.196367",
+      "passed": true
+    },
+    {
+      "name": "orders:fill-count",
+      "actual": "2",
+      "expected": "2",
+      "passed": true
+    },
+    {
+      "name": "orders:remaining-reservation",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "replay:events-unchanged",
+      "actual": "[('synthetic-eval', '2fed3d5c6a93261b0f5f6ecf4b9cdc164fcee0c587e47a1725ff5323a46bb67b', '71f2272dac6be9c7d9d83e4fb63338b9ca7b3b9b8862c76e1174e05982f43a2d', '{\"as_of\":\"2026-09-10T08:10:00+00:00\",\"command_id\":\"2fed3d5c6a93261b0f5f6ecf4b9cdc164fcee0c587e47a1725ff5323a46bb67b\",\"intent_id\":\"141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f\",\"reason\":\"simulated_fill\",\"state\":\"partial\"}'), ('synthetic-eval', '6180709c1a54e5873eecdc9762601e2df6c28cf86d9da4e2fa3e846a0a4232d1', '383421a52f6a014dce7c001bebaf0af2a2978dbdd94614cbb51125229c54e78c', '{\"as_of\":\"2026-09-11T08:10:00+00:00\",\"command_id\":\"6180709c1a54e5873eecdc9762601e2df6c28cf86d9da4e2fa3e846a0a4232d1\",\"reason\":\"paper_mark_recorded\",\"state\":\"completed\"}'), ('synthetic-eval', '67b560ef66a2379c973dd7caebde88d2cb19cdf451f942b03a29e21891d9a6e0', '0982be696103ddd900c557dae311b9c082663590fd1f7c6bfb22eb419de3933c', '{\"as_of\":\"2026-09-11T08:10:00+00:00\",\"command_id\":\"67b560ef66a2379c973dd7caebde88d2cb19cdf451f942b03a29e21891d9a6e0\",\"intent_id\":\"b0d63df7bc9622600f9f9299c701e2812030fe89c29b095aef9e1cffbd624bf8\",\"reason\":\"simulated_fill\",\"state\":\"filled\"}'), ('synthetic-eval', '7401ec2e94ab7a225d2f2a5d1875bd348d755d6e78906f033c1447d4cb459c08', '866bfad4ea9a5f85f61e36c50caff990c66099276b51c871d84029de0517b0ba', '{\"as_of\":\"2026-09-09T08:10:00+00:00\",\"command_id\":\"7401ec2e94ab7a225d2f2a5d1875bd348d755d6e78906f033c1447d4cb459c08\",\"intent_id\":\"141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f\",\"reason\":\"paper_intent_recorded\",\"state\":\"open\"}'), ('synthetic-eval', 'e73dfb925274b963679c45785754c40698a51ba3363c7a57a6dd2695fb2f829f', 'aac096ee4aee294925d86a9625a8f556719040e5707204140cede99dd3476dce', '{\"as_of\":\"2026-09-12T08:10:00+00:00\",\"command_id\":\"e73dfb925274b963679c45785754c40698a51ba3363c7a57a6dd2695fb2f829f\",\"reason\":\"paper_mark_recorded\",\"state\":\"completed\"}'), ('synthetic-eval', 'efeaf8da2217dbc6a94ca3f0f80e008f2edf9d31e85607428d587602331ead0f', '8417f1be157270831ff936721cb6a675a2bbd4801e5b75e03667ed01ddeed8b9', '{\"as_of\":\"2026-09-10T08:10:00+00:00\",\"command_id\":\"efeaf8da2217dbc6a94ca3f0f80e008f2edf9d31e85607428d587602331ead0f\",\"reason\":\"unfilled_reservation_released\",\"state\":\"cancelled\"}'), ('synthetic-eval', 'f0279584b9f7e59c45c3d70b173d6c903158e002d853c81c35bd29adaa11c390', '82cf2d98bf598695c5b8e80959cf47cbae578701a437b5936504e9ad73e460db', '{\"as_of\":\"2026-09-09T08:10:00+00:00\",\"command_id\":\"f0279584b9f7e59c45c3d70b173d6c903158e002d853c81c35bd29adaa11c390\",\"reason\":\"declaration_pinned\",\"state\":\"completed\"}'), ('synthetic-eval', 'fc22c6e1e2132f6e849ccd307fe2a9127d423252ec248141e968ea8d1fecd1ce', 'ace1d8aea9814d15880981bfc1f9fdd91d0d038a1149b28d566235a0b51b3266', '{\"as_of\":\"2026-09-10T08:10:00+00:00\",\"command_id\":\"fc22c6e1e2132f6e849ccd307fe2a9127d423252ec248141e968ea8d1fecd1ce\",\"reason\":\"paper_mark_recorded\",\"state\":\"completed\"}'), ('synthetic-eval', 'fc35b6a5b5c3722b97da7091432d84c479568f7a4e7ca8bd29bcfcb74cd5241f', '35482e91eac488d7b63994323e4e6f8e3c24ae8a6ff67b030219056797a5e57f', '{\"as_of\":\"2026-09-10T08:10:00+00:00\",\"command_id\":\"fc35b6a5b5c3722b97da7091432d84c479568f7a4e7ca8bd29bcfcb74cd5241f\",\"intent_id\":\"b0d63df7bc9622600f9f9299c701e2812030fe89c29b095aef9e1cffbd624bf8\",\"reason\":\"paper_intent_recorded\",\"state\":\"open\"}')]",
+      "expected": "[('synthetic-eval', '2fed3d5c6a93261b0f5f6ecf4b9cdc164fcee0c587e47a1725ff5323a46bb67b', '71f2272dac6be9c7d9d83e4fb63338b9ca7b3b9b8862c76e1174e05982f43a2d', '{\"as_of\":\"2026-09-10T08:10:00+00:00\",\"command_id\":\"2fed3d5c6a93261b0f5f6ecf4b9cdc164fcee0c587e47a1725ff5323a46bb67b\",\"intent_id\":\"141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f\",\"reason\":\"simulated_fill\",\"state\":\"partial\"}'), ('synthetic-eval', '6180709c1a54e5873eecdc9762601e2df6c28cf86d9da4e2fa3e846a0a4232d1', '383421a52f6a014dce7c001bebaf0af2a2978dbdd94614cbb51125229c54e78c', '{\"as_of\":\"2026-09-11T08:10:00+00:00\",\"command_id\":\"6180709c1a54e5873eecdc9762601e2df6c28cf86d9da4e2fa3e846a0a4232d1\",\"reason\":\"paper_mark_recorded\",\"state\":\"completed\"}'), ('synthetic-eval', '67b560ef66a2379c973dd7caebde88d2cb19cdf451f942b03a29e21891d9a6e0', '0982be696103ddd900c557dae311b9c082663590fd1f7c6bfb22eb419de3933c', '{\"as_of\":\"2026-09-11T08:10:00+00:00\",\"command_id\":\"67b560ef66a2379c973dd7caebde88d2cb19cdf451f942b03a29e21891d9a6e0\",\"intent_id\":\"b0d63df7bc9622600f9f9299c701e2812030fe89c29b095aef9e1cffbd624bf8\",\"reason\":\"simulated_fill\",\"state\":\"filled\"}'), ('synthetic-eval', '7401ec2e94ab7a225d2f2a5d1875bd348d755d6e78906f033c1447d4cb459c08', '866bfad4ea9a5f85f61e36c50caff990c66099276b51c871d84029de0517b0ba', '{\"as_of\":\"2026-09-09T08:10:00+00:00\",\"command_id\":\"7401ec2e94ab7a225d2f2a5d1875bd348d755d6e78906f033c1447d4cb459c08\",\"intent_id\":\"141b2f9cc43e8c8f19d3c6f9c06fb8156a9a14148bdac1c9516f24c46789eb8f\",\"reason\":\"paper_intent_recorded\",\"state\":\"open\"}'), ('synthetic-eval', 'e73dfb925274b963679c45785754c40698a51ba3363c7a57a6dd2695fb2f829f', 'aac096ee4aee294925d86a9625a8f556719040e5707204140cede99dd3476dce', '{\"as_of\":\"2026-09-12T08:10:00+00:00\",\"command_id\":\"e73dfb925274b963679c45785754c40698a51ba3363c7a57a6dd2695fb2f829f\",\"reason\":\"paper_mark_recorded\",\"state\":\"completed\"}'), ('synthetic-eval', 'efeaf8da2217dbc6a94ca3f0f80e008f2edf9d31e85607428d587602331ead0f', '8417f1be157270831ff936721cb6a675a2bbd4801e5b75e03667ed01ddeed8b9', '{\"as_of\":\"2026-09-10T08:10:00+00:00\",\"command_id\":\"efeaf8da2217dbc6a94ca3f0f80e008f2edf9d31e85607428d587602331ead0f\",\"reason\":\"unfilled_reservation_released\",\"state\":\"cancelled\"}'), ('synthetic-eval', 'f0279584b9f7e59c45c3d70b173d6c903158e002d853c81c35bd29adaa11c390', '82cf2d98bf598695c5b8e80959cf47cbae578701a437b5936504e9ad73e460db', '{\"as_of\":\"2026-09-09T08:10:00+00:00\",\"command_id\":\"f0279584b9f7e59c45c3d70b173d6c903158e002d853c81c35bd29adaa11c390\",\"reason\":\"declaration_pinned\",\"state\":\"completed\"}'), ('synthetic-eval', 'fc22c6e1e2132f6e849ccd307fe2a9127d423252ec248141e968ea8d1fecd1ce', 'ace1d8aea9814d15880981bfc1f9fdd91d0d038a1149b28d566235a0b51b3266', '{\"as_of\":\"2026-09-10T08:10:00+00:00\",\"command_id\":\"fc22c6e1e2132f6e849ccd307fe2a9127d423252ec248141e968ea8d1fecd1ce\",\"reason\":\"paper_mark_recorded\",\"state\":\"completed\"}'), ('synthetic-eval', 'fc35b6a5b5c3722b97da7091432d84c479568f7a4e7ca8bd29bcfcb74cd5241f', '35482e91eac488d7b63994323e4e6f8e3c24ae8a6ff67b030219056797a5e57f', '{\"as_of\":\"2026-09-10T08:10:00+00:00\",\"command_id\":\"fc35b6a5b5c3722b97da7091432d84c479568f7a4e7ca8bd29bcfcb74cd5241f\",\"intent_id\":\"b0d63df7bc9622600f9f9299c701e2812030fe89c29b095aef9e1cffbd624bf8\",\"reason\":\"paper_intent_recorded\",\"state\":\"open\"}')]",
+      "passed": true
+    },
+    {
+      "name": "replay:portfolio-revision",
+      "actual": "9",
+      "expected": "9",
+      "passed": true
+    },
+    {
+      "name": "replay:all-metrics",
+      "actual": "{'as_of': '2026-09-12T08:10:00+00:00', 'available_cash': '1817.000000', 'benchmark_definition': 'same_asset_buy_hold_before_fees', 'benchmark_return_pct': '-10.000000', 'cash': '1817.000000', 'cost_basis': '201.000000', 'currency': 'KRW', 'deposits': '0.000000', 'drawdown_reason': None, 'equity': '2033.000000', 'fees': '3.000000', 'fill_count': 2, 'filled_order_count': 2, 'mark_at': '2026-09-12T06:30:00+00:00', 'max_drawdown_pct': '0.196367', 'missing_valuation_slots': [], 'net_return_pct': '1.650000', 'quantity': 2, 'realized_pnl': '18.000000', 'reserved': '0.000000', 'return_reason': None, 'start_at': '2026-09-09T08:10:00+00:00', 'total_pnl': '33.000000', 'unrealized_pnl': '15.000000', 'valuation_reason': None}",
+      "expected": "{'as_of': '2026-09-12T08:10:00+00:00', 'available_cash': '1817.000000', 'benchmark_definition': 'same_asset_buy_hold_before_fees', 'benchmark_return_pct': '-10.000000', 'cash': '1817.000000', 'cost_basis': '201.000000', 'currency': 'KRW', 'deposits': '0.000000', 'drawdown_reason': None, 'equity': '2033.000000', 'fees': '3.000000', 'fill_count': 2, 'filled_order_count': 2, 'mark_at': '2026-09-12T06:30:00+00:00', 'max_drawdown_pct': '0.196367', 'missing_valuation_slots': [], 'net_return_pct': '1.650000', 'quantity': 2, 'realized_pnl': '18.000000', 'reserved': '0.000000', 'return_reason': None, 'start_at': '2026-09-09T08:10:00+00:00', 'total_pnl': '33.000000', 'unrealized_pnl': '15.000000', 'valuation_reason': None}",
+      "passed": true
+    }
+  ]
+}

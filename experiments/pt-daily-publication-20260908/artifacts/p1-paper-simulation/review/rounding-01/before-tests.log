@@ -1,0 +1,85 @@
+test_fee_rounding_both_sides_matches_stored_accounting (tests_terminal.test_paper_rounding.PaperRounding.test_fee_rounding_both_sides_matches_stored_accounting) ... ok
+test_operator_cash_reproduction_uses_stored_price (tests_terminal.test_paper_rounding.PaperRounding.test_operator_cash_reproduction_uses_stored_price) ... FAIL
+test_order_risk_and_reservation_use_rounded_reference_and_fee (tests_terminal.test_paper_rounding.PaperRounding.test_order_risk_and_reservation_use_rounded_reference_and_fee) ... FAIL
+test_rounded_fee_blocks_overspend_and_proceeds_below_fee (tests_terminal.test_paper_rounding.PaperRounding.test_rounded_fee_blocks_overspend_and_proceeds_below_fee) ... ok
+test_service_partial_fill_cancels_unaffordable_remainder_and_replays (tests_terminal.test_paper_rounding.PaperRounding.test_service_partial_fill_cancels_unaffordable_remainder_and_replays) ... FAIL
+test_slippage_is_applied_before_price_is_fixed (tests_terminal.test_paper_rounding.PaperRounding.test_slippage_is_applied_before_price_is_fixed) ... ok
+test_zero_after_rounding_is_rejected_before_division (tests_terminal.test_paper_rounding.PaperRounding.test_zero_after_rounding_is_rejected_before_division) ... 
+  test_zero_after_rounding_is_rejected_before_division (tests_terminal.test_paper_rounding.PaperRounding.test_zero_after_rounding_is_rejected_before_division) (price='0') ... ERROR
+  test_zero_after_rounding_is_rejected_before_division (tests_terminal.test_paper_rounding.PaperRounding.test_zero_after_rounding_is_rejected_before_division) (price='.00000049') ... FAIL
+
+======================================================================
+ERROR: test_zero_after_rounding_is_rejected_before_division (tests_terminal.test_paper_rounding.PaperRounding.test_zero_after_rounding_is_rejected_before_division) (price='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_rounding.py", line 45, in test_zero_after_rounding_is_rejected_before_division
+    self.assertNotIn('fill',self.fill(s,o,p))
+                            ~~~~~~~~~^^^^^^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_rounding.py", line 22, in fill
+    def fill(self,s,o,p):return execution.fill(s,o,[p],'2026-01-03T16:00:02Z')
+                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/terminal/paper_execution.py", line 27, in fill
+    qty=min(qty,max(0,int(((budget-decimal(d['fee_buy']))/price).to_integral_value(rounding=ROUND_FLOOR))))
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+decimal.DivisionByZero: [<class 'decimal.DivisionByZero'>]
+
+======================================================================
+FAIL: test_operator_cash_reproduction_uses_stored_price (tests_terminal.test_paper_rounding.PaperRounding.test_operator_cash_reproduction_uses_stored_price)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_rounding.py", line 27, in test_operator_cash_reproduction_uses_stored_price
+    self.assertEqual(f['quantity'],2);self.assertEqual(f['price'],'0.333335')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 2
+
+======================================================================
+FAIL: test_order_risk_and_reservation_use_rounded_reference_and_fee (tests_terminal.test_paper_rounding.PaperRounding.test_order_risk_and_reservation_use_rounded_reference_and_fee)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_rounding.py", line 33, in test_order_risk_and_reservation_use_rounded_reference_and_fee
+    self.assertIn('cash_or_reservation_limit',risk.assess(s,'buy',3,'.3333346'))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'cash_or_reservation_limit' not found in []
+
+======================================================================
+FAIL: test_service_partial_fill_cancels_unaffordable_remainder_and_replays (tests_terminal.test_paper_rounding.PaperRounding.test_service_partial_fill_cancels_unaffordable_remainder_and_replays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_rounding.py", line 84, in test_service_partial_fill_cancels_unaffordable_remainder_and_replays
+    doc=f.run('fill','2026-09-10T08:10:00+00:00',intent_id=oid,price_candidate_id=cid)
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/paper_simulation_fixture.py", line 48, in run
+    return service.simulate_paper(self.a,self.r,req,isolated=True,checkpoint=checkpoint)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/terminal/service.py", line 92, in simulate_paper
+    return run(analysis_db,read_db,request,isolated=isolated,checkpoint=checkpoint)
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/terminal/paper_simulation.py", line 167, in run
+    try:attempt=apply(a,db,s,request)
+                ~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/terminal/paper_simulation.py", line 129, in apply
+    f=outcome['fill'];portfolio.apply_fill(s,f);o['fills'].append(f);o['remaining']-=f['quantity'];s['mark']=values[-1]
+                      ~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/terminal/paper_portfolio.py", line 20, in apply_fill
+    assert decimal(state['cash'])>=0 and state['quantity']>=0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_zero_after_rounding_is_rejected_before_division (tests_terminal.test_paper_rounding.PaperRounding.test_zero_after_rounding_is_rejected_before_division) (price='.00000049')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_rounding.py", line 44, in test_zero_after_rounding_is_rejected_before_division
+    self.assertEqual(risk.assess(s,'buy',1,price),['price_invalid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['cash_or_reservation_limit'] != ['price_invalid']
+
+First differing element 0:
+'cash_or_reservation_limit'
+'price_invalid'
+
+- ['cash_or_reservation_limit']
++ ['price_invalid']
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.298s
+
+FAILED (failures=4, errors=1)

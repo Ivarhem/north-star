@@ -1,0 +1,160 @@
+{
+  "actual_runtime_observation": {
+    "already_excluded": [
+      "2026-05-01",
+      "2026-05-05",
+      "2026-05-25",
+      "2026-08-17"
+    ],
+    "calendar": "XKRX",
+    "date_sessions": {
+      "2026-06-03": {
+        "close_utc": "2026-06-03T06:30:00+00:00",
+        "included": true,
+        "open_utc": "2026-06-03T00:00:00+00:00"
+      },
+      "2026-07-17": {
+        "close_utc": "2026-07-17T06:30:00+00:00",
+        "included": true,
+        "open_utc": "2026-07-17T00:00:00+00:00"
+      }
+    },
+    "exchange_calendars": "4.13.2",
+    "module": "exchange_calendars.exchange_calendar_xkrx",
+    "observation_method": "Read-only installed-package introspection through Mac SSH; no market API.",
+    "python": "/service/services/paper_trader_releases/runtime-20260909-m5/bin/python"
+  },
+  "closure_dates": [
+    {
+      "calendar_key": "XKRX",
+      "date": "2026-06-03",
+      "markets": [
+        "KOSPI",
+        "KOSDAQ"
+      ],
+      "reason": "전국동시지방선거일"
+    },
+    {
+      "calendar_key": "XKRX",
+      "date": "2026-07-17",
+      "markets": [
+        "KOSPI",
+        "KOSDAQ"
+      ],
+      "reason": "제헌절"
+    }
+  ],
+  "corroborating_primary_sources": [
+    {
+      "confirmed_excerpt": "2026년 6월 3일(수), 2026년 7월 17일(금)",
+      "kind": "official_exchange_notice_for_KONEX_only",
+      "published_on": "2026-05-20",
+      "publisher": "한국거래소",
+      "scope_limitation": "Notice explicitly covers KONEX. Do not present this alone as a KOSPI/KOSDAQ notice.",
+      "source_url": "https://kind.krx.co.kr/common/disclsviewer.do?acptNo=20260520000110&docno=&method=searchInitInfo",
+      "title": "코넥스시장 휴장안내"
+    },
+    {
+      "confirmed_excerpt": "리플레이장으로 운영하오니 참고하시기 바랍니다.",
+      "kind": "official_simulation_operation_notice",
+      "published_on": "2026-06-01",
+      "publisher": "한국거래소",
+      "scope_limitation": "Replay market operation, not a standalone cash-market closure announcement.",
+      "source_url": "https://strn.krx.co.kr/corebbs5/BHPSTRN0401/view?bbsSeq=145",
+      "title": "2026년 6월 3일(수요일)은 지방선거일로 임시공휴일 입니다."
+    },
+    {
+      "kind": "official_simulation_operation_notice",
+      "published_on": "2026-07-10",
+      "publisher": "한국거래소",
+      "scope_limitation": "The body erroneously repeats the election-day wording; title identifies Constitution Day. Do not use body holiday label as authoritative.",
+      "source_url": "https://strn.krx.co.kr/corebbs5/BHPSTRN0401/view?bbsSeq=146",
+      "title": "2026년 7월 17일(금요일)은 제헌절 로 임시공휴일 입니다.",
+      "verified_facts": {
+        "date": "2026-07-17",
+        "replay_operation": true,
+        "title_reason": "제헌절"
+      }
+    },
+    {
+      "kind": "official_public_holiday_schedule",
+      "publisher": "한국은행",
+      "scope_limitation": "Bank public holidays corroborate dates; not themselves exchange session rules.",
+      "source_url": "https://www.bok.or.kr/eng/main/contents.do?menuNo=400373",
+      "title": "Holiday Schedule",
+      "verified_facts": {
+        "constitution_day": "2026-07-17",
+        "regional_election": "2026-06-03",
+        "year": 2026
+      }
+    },
+    {
+      "kind": "government_explanation_of_KRX_rules",
+      "publisher": "법제처 찾기쉬운 생활법령정보",
+      "source_url": "https://easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=1701&popMenu=ov",
+      "title": "매매거래일·거래시간 및 거래 원칙 등",
+      "verified_facts": {
+        "KOSDAQ_rule": "코스닥시장 업무규정 제5조제1항",
+        "KOSPI_rule": "유가증권시장 업무규정 제5조",
+        "public_holidays_excluded": true
+      }
+    }
+  ],
+  "diagnosis": {
+    "confirmed": "Installed XKRX schedule includes two dates that primary broker notices explicitly close for the stock market.",
+    "live_failed_response_dates_verified": false,
+    "mechanism": "Final kis_prices.parse requires the received chronological observations to equal the contiguous suffix of expected calendar sessions. An interior holiday included in that calendar but absent from valid daily bars causes kis_expected_session_missing even when 20 to 100 rows and all prices are otherwise valid.",
+    "old_window_note": "The previous 40-calendar-day/20-observation request did not reach June 3 or July 17 at September 15. The 180-day/100-session request does.",
+    "prior_qa_limit": "The earlier 37-check QA verified configuration, calendar generation, US holiday examples, and request plans. It did not validate historical Korean closures or parse real 100-row KR responses.",
+    "reason_not_fully_attributed": "universe_cycle does not retain response bodies or normalized sources after parse failure; root reported no saved failed bodies. The live-cycle exact missing-date set is not observable from preserved records."
+  },
+  "primary_cash_market_sources": [
+    {
+      "confirmed_excerpt": "2026년 6월 3일(지방선거일)",
+      "kind": "primary_broker_market_operation_notice",
+      "metadata_url": "https://www.samsungpop.com/customer/guide.do?MenuSeqNo=23996&cmd=notice_view&menuNo=020306",
+      "published_on": "2026-05-28",
+      "publisher": "삼성증권",
+      "source_url": "https://www.samsungpop.com/ux/kor/customer/notice/notice/noticeViewContent.do?MenuSeqNo=23996",
+      "title": "지방선거일(6.3) 증권 · 파생 · 일반상품시장 휴장 안내",
+      "verified_facts": {
+        "closure_date": "2026-06-03",
+        "includes_stock_market": true,
+        "listed_legal_basis": [
+          "유가증권시장업무규정 제5조",
+          "코스닥시장업무규정 제5조",
+          "코넥스시장업무규정 제5조"
+        ]
+      }
+    },
+    {
+      "confirmed_excerpt": "2026년 7월 17일(제헌절)",
+      "kind": "primary_broker_market_operation_notice",
+      "metadata_url": "https://www.samsungpop.com/customer/guide.do?MenuSeqNo=24145&cmd=notice_view&menuNo=020306",
+      "published_on": "2026-07-14",
+      "publisher": "삼성증권",
+      "source_url": "https://www.samsungpop.com/ux/kor/customer/notice/notice/noticeViewContent.do?MenuSeqNo=24145",
+      "title": "제헌절(7.17) 증권 · 파생 · 일반상품시장 휴장 안내",
+      "verified_facts": {
+        "closure_date": "2026-07-17",
+        "includes_stock_market": true,
+        "listed_legal_basis": [
+          "유가증권시장업무규정 제5조",
+          "코스닥시장업무규정 제5조",
+          "코넥스시장업무규정 제5조"
+        ]
+      }
+    }
+  ],
+  "prohibited_operations_performed": {
+    "active_cycle_changes": 0,
+    "credential_reads": 0,
+    "market_api_calls": 0,
+    "policy_edits": 0,
+    "product_edits": 0,
+    "production_database_writes": 0
+  },
+  "schema": "pt.calendar_official_closure_evidence.v1",
+  "scope": "Narrow primary-source evidence for XKRX domestic cash-equity closures on 2026-06-03 and 2026-07-17; no live policy or source changes.",
+  "verified_at": "2026-09-15T09:22:01.221986+00:00"
+}

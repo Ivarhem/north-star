@@ -1,0 +1,13 @@
+test_auth_http_business_failures_no_refresh_and_no_secret_text (tests_terminal.test_kis_transport.KISTransport.test_auth_http_business_failures_no_refresh_and_no_secret_text) ... ok
+test_exact_capabilities_no_account_environment_or_redirects (tests_terminal.test_kis_transport.KISTransport.test_exact_capabilities_no_account_environment_or_redirects) ... ok
+test_explicit_configuration_never_defaults_enabled_or_retries (tests_terminal.test_kis_transport.KISTransport.test_explicit_configuration_never_defaults_enabled_or_retries) ... ok
+test_http_business_rate_and_retry_after_preserved_without_body (tests_terminal.test_kis_transport.KISTransport.test_http_business_rate_and_retry_after_preserved_without_body) ... ok
+test_low_level_transport_also_refuses_other_routes_and_never_reads_error_body (tests_terminal.test_kis_transport.KISTransport.test_low_level_transport_also_refuses_other_routes_and_never_reads_error_body) ... ok
+test_success_quote_echoing_auth_material_is_never_returned (tests_terminal.test_kis_transport.KISTransport.test_success_quote_echoing_auth_material_is_never_returned) ... ok
+test_token_cache_single_issuance_reuse_expiry_lock_and_spacing (tests_terminal.test_kis_transport.KISTransport.test_token_cache_single_issuance_reuse_expiry_lock_and_spacing) ... ok
+test_token_failure_rate_bad_permissions_and_symlink_never_request_again (tests_terminal.test_kis_transport.KISTransport.test_token_failure_rate_bad_permissions_and_symlink_never_request_again) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.309s
+
+OK

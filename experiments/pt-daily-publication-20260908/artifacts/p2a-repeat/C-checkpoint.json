@@ -1,0 +1,8 @@
+{
+  "at": "2026-09-09T13:12:12.281943+00:00",
+  "checkpoint": "C",
+  "state": "implementation_and_local_validation_complete",
+  "source_manifest_sha256": "d090e703120e2b916c2fc910b3aa57ceb1fd48fd23dd3a5f6d50b929048e8738",
+  "validation": "validation-results.json",
+  "browser_operator_pending": true
+}

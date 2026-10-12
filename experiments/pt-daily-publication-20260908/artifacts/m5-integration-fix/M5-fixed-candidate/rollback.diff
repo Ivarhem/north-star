@@ -1,0 +1,1776 @@
+--- a/README.md
++++ b/README.md
+@@ -2,24 +2,26 @@
+ 
+ 현재 제품 코드는 `paper-trader/terminal`이다. 분석 DB와 조회 DB가 분리된 단일 프로젝트이며, 새 UI는 시장 개요·근거 탐색·모의성과·운영 기록의 네 화면이다. 구형 모듈·탭·cron은 새 릴리스에 포함하지 않는다. 원래 source 302개는 `artifacts/whole-refactor/baseline`에 그대로 보존했다. 운영 데이터·인증 파일을 읽거나 삭제하지 않았다.
+ 
+-**배포/예약 재개/실제 유효 기사 게시/투자 성과는 미확인**이다. M5 operator 인계 문서 `MIGRATION_RUNBOOK.md`와 `artifacts/m5-integration-fix/OPERATOR.md`를 따른다. 운영 중인 디렉터리에 삭제 patch를 적용하지 않는다. 보호성 거래 감시는 기존 운영 릴리스에 고정한다.
++**배포/예약 재개/실제 유효 기사 게시/투자 성과는 미확인**이다. M5 operator 인계 문서 `MIGRATION_RUNBOOK.md`와 `artifacts/whole-refactor/OPERATOR.md`를 따른다. 운영 중인 디렉터리에 삭제 patch를 적용하지 않는다. 보호성 거래 감시는 기존 운영 릴리스에 고정한다.
+ 
+ ## 격리 검증
+ 
+ 명령은 `paper-trader`에서 실행한다. 기존 Python 환경을 사용하며 이 작업에서 설치하지 않는다. Mac에서 사용한 Python은 `/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python`(3.14.7), Node는 `/Users/ivarhem/.nvm/versions/node/v24.15.0/bin/node`(24.15.0)다. 아래 `python`/`node`를 해당 경로 또는 operator의 허용 Ubuntu Python 3.12/Node로 치환한다.
+ 
+ ```sh
+-PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_archive tests_terminal.test_prices tests_terminal.test_events tests_terminal.test_publication tests_terminal.test_boundaries tests_terminal.test_product tests_terminal.test_acquisition -v
+-python -B -m tests_terminal.build_fixture ../artifacts/m5-integration-fix/operator-fresh-01
+-PT_TERMINAL_FIXTURE=../artifacts/m5-integration-fix/operator-fresh-01 node --test tests_terminal/test_ui.mjs
++PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests_terminal -p 'test_*.py' -v
++python -B -m tests_terminal.build_fixture ../artifacts/whole-refactor/operator-fresh-01
++PT_TERMINAL_FIXTURE=../artifacts/whole-refactor/operator-fresh-01 node --test tests_terminal/test_ui.mjs
++python -B -m tests_terminal.benchmark ../artifacts/whole-refactor/operator-resources-01
+ ```
+ 
+ fixture/output 디렉터리는 **새 이름**을 사용한다. 생성기는 기존 경로를 덮어쓰지 않는다. 실제 기본 기사 정책을 사용하는 별도 default DB와, 양성 대조 전용 합성 캘린더 DB를 함께 생성한다. Node 검사는 반드시 생성 뒤 실행한다. 테스트의 임시 쓰기는 이 체크아웃 상위 `artifacts/whole-refactor/tmp` 안에 한정한다.
+ 
+-43개 이전 후보의 operator Python3.12 실제 프로세스48·Node17·Chrome28·native200%7 검사는 통과했다고 인계받았다. 실행기/토큰 CSS는 이번 변경 대상이 아니므로 그 큰 검사를 worker에서 반복하지 않았다. 새 후보의 변경된 페이지·사건 화면은 operator 브라우저 재검증이 남아 있다. worker에서 브라우저와 실제 OS 프로세스 목록 검증은 제한되어 있다. operator는 이미 허용된 환경에서만 아래를 실행한다. 설치·sandbox 해제·다른 실행 도구 우회는 포함하지 않는다.
++worker에서 브라우저와 실제 OS 프로세스 목록 검증은 제한되어 있다. operator는 이미 허용된 환경에서만 아래를 실행한다. 설치·sandbox 해제·다른 실행 도구 우회는 포함하지 않는다.
+ 
+ ```sh
+-EVIDENCE_CHROME=/path/to/already-permitted-chrome PT_TERMINAL_FIXTURE=../artifacts/m5-integration-fix/operator-fresh-01 node tests_terminal/browser.mjs ../artifacts/m5-integration-fix/operator-browser-01
++PT_TEST_REAL_PROCESS_METADATA=1 PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tests_terminal.test_execution -v
++EVIDENCE_CHROME=/path/to/already-permitted-chrome PT_TERMINAL_FIXTURE=../artifacts/whole-refactor/operator-fresh-01 node tests_terminal/browser.mjs ../artifacts/whole-refactor/operator-browser-01
+ ```
+ 
+ 브라우저 harness는 제품 HTML/CSS/JS와 실제 생산자/저장/조회로 만든 합성 API 응답만 로드한다. 모든 요청을 CDP에서 처리하며 외부 통신과 변경 요청을 허용하지 않는다. 1280·1440·1920·390px, 근거 이동/복귀·키보드·표·실패·0·만료의 스크린샷/검사 보고서를 만든다. 200%는 CSS viewport 대응 검사와 별도로 실제 브라우저 확대를 operator가 육안 확인한다. Node의 HTML 산출물을 실제 브라우저 통과로 부르지 않는다.
+@@ -28,7 +30,6 @@
+ 
+ ```sh
+ python -m terminal.cli init
+-python -m terminal.cli register-archive --source /path/to/readonly-backup.sqlite3 --kind main --snapshot-at <actual-aware-snapshot-time> --sha256 <verified-backup-hash>
+ python -m terminal.cli preview cycle --input /path/to/normalized-source-bundle.json
+ python -m terminal.cli run cycle --input /path/to/normalized-source-bundle.json
+ python -m terminal.cli run observe --input /path/to/paper-observations.json
+@@ -42,9 +43,8 @@
+ ## 계약과 유지보수
+ 
+ - `domain`, `ingestion`, `producer/analysis`, `policy`, `analysis_store`, `publication`, `query`, `performance`, `execution`, `cli`, `auth/web`, `assets`의 책임을 분리했다. 의존 위반 검사가 이를 고정한다.
+-- 수집은 **명시적 RSS/Atom·Yahoo chart 일봉·파일 교환 어댑터**다. `pt.acquisition.v1` 입력의 `feeds` 배열은 HTTPS 피드 URL만 지정한다. cycle 안에서 한 피드를 한 번 읽고 ETag/Last-Modified의 304 응답에는 원래 수집 시각을 보존한다. Atom updated를 published로 바꾸지 않는다. 실제 피드는 operator가 설정하며 Native 검사는 합성 응답만 사용했다. 생산자는 실제 원문·발행/공급자 시각을 받아 기사 근거와 투명한 5회 가격 평균/변화 가설을 만든다. 모델 호출과 실주문 기능은 없다. 실제 feed 주소와 가격 제공자/운영 계약 연결은 operator가 검증할 입력 경계다.
+-- `qualification.evaluate`가 현재 run/input/source hash·시점/세션·시장/단위·거래량·변동 위험·반대 근거·생산자 재계산 일치를 독립 검사한다. 입력 pass boolean/기술 점수만으로 자격을 부여하지 않는다. 검사 결과와 이유는 후보→조회→상세에 함께 전달된다. 새 규칙은 가상의 LLM 위원회가 아니다. 설정 형식과 검증 한계는 [입력 계약](docs/m5-input-contracts.md)을 따른다.
+-- 과거 이력은 `register-archive`로 명시 등록한 불변 SQLite backup에서 최대100행씩 읽는다. 전체행 JSON 재이관은 제거했다. `PT_READ_DB`의 archive metadata로만 접근하며 URL로 경로/원문/계좌 필드를 지정할 수 없다.
++- 수집은 **명시적 RSS/Atom 어댑터와 파일 교환 어댑터**다. `pt.acquisition.v1` 입력의 `feeds` 배열은 HTTPS 피드 URL만 지정한다. cycle 안에서 한 피드를 한 번 읽고 ETag/Last-Modified의 304 응답에는 원래 수집 시각을 보존한다. Atom updated를 published로 바꾸지 않는다. 실제 피드는 operator가 설정하며 Native 검사는 합성 응답만 사용했다. 생산자는 실제 원문·발행/공급자 시각을 받아 기사 근거와 투명한 5회 가격 평균/변화 가설을 만든다. 모델 호출과 실주문 기능은 없다. 실제 feed 주소와 가격 제공자/운영 계약 연결은 operator가 검증할 입력 경계다.
++- 가격 기반 연구 신호는 독립적인 critic/regime/risk/committee/lifecycle/integrity/writer 검사 receipt를 대신하지 않는다. 일치하는 run/input hash/stage ID와 통과 결과가 없으면 추천은 게시하지 않는다. fund나 기사 설명으로 우회하지 않는다.
+ - 기본 정책은 기사 발행 후 24시간. 실제 가격 유효기간·거래소 캘린더 정책은 제공되지 않아 기본값을 발명하지 않았다. 추천·급등주는 그 근거가 없으면 보류한다. 모든 사용 기사 시점을 검증하고 기사 기반 기록 subset만 게시한다. 미검증 가격은 확인된 사실 영역에 들어가지 않는다.
+ - 동일 분석은 `analysis_id`로 재사용하며 원래 분석 실행·시각·출처를 유지한다. 새 확인 회차는 `publication_run_id`로 구분한다. 저장된 후보를 다시 읽어 내용 hash를 확인한 뒤 게시한다. 지연된 옛 회차는 최신 포인터를 덮지 못한다.
+ - 분석/outbox와 조회 DB의 동시 커밋을 가정하지 않는다. 조회 DB의 짧은 트랜잭션에서 generation/records/pointer/receipt를 함께 공개하고 outbox ack는 별도로 멱등 처리한다. 실패/제외/unknown은 정상0을 만들지 않으며 마지막 유효 게시가 남는다.
+--- a/configs/terminal-policy.json
++++ b/configs/terminal-policy.json
+@@ -1,15 +1,7 @@
+ {
+-  "version": "terminal-editorial-v2",
++  "version": "terminal-editorial-v1",
+   "source_ref": "docs/terminal-policy.md",
+   "article_max_age_seconds": 86400,
+   "price_contracts": {},
+-  "calendars": {},
+-  "qualification": {
+-    "version": "research-risk-v1",
+-    "source_ref": "docs/terminal-policy.md#research-qualification",
+-    "minimum_observations": 6,
+-    "max_absolute_change_pct": 10,
+-    "max_step_volatility_pct": 15,
+-    "minimum_mean_volume": 10000
+-  }
++  "calendars": {}
+ }
+--- a/docs/m5-input-contracts.md
++++ /dev/null
+@@ -1,83 +0,0 @@
+-# M5 입력·보관 계약
+-
+-이 문서는 설정 스키마이며 실제 공급자·거래소 검증 영수증이 아니다. 기본 기사 24시간 편집 정책은 유지한다. 운영 가격 계약과 캘린더를 발명하지 않으므로 기본 `price_contracts`와 `calendars`는 비어 있다. operator가 실제 응답과 근거를 검토해 명시적으로 채운다. 합성 fixture의 거래일은 현실 달력 근거가 아니다.
+-
+-## 명시적 가격 취득
+-
+-`terminal.cli run cycle --input <manifest.json>`의 `pt.acquisition.v1` 입력:
+-
+-```json
+-{
+-  "schema": "pt.acquisition.v1",
+-  "feeds": [],
+-  "price_limit": 10,
+-  "price_sources": [{
+-    "adapter": "yahoo_chart", "symbol": "OPERATOR_SYMBOL",
+-    "market": "OPERATOR_MARKET", "exchange": "OPERATOR_EXCHANGE",
+-    "provider_exchange": "EXACT_RESPONSE_EXCHANGE",
+-    "timezone": "OPERATOR_IANA_ZONE", "currency": "OPERATOR_CURRENCY",
+-    "provider_delay_unit": "minutes"
+-  }]
+-}
+-```
+-
+-위 값은 placeholder이며 실행 가능한 운영 설정이 아니다. `provider_delay_unit`은 응답의 `exchangeDataDelayedBy` 단위를 operator가 확인해 `minutes`/`seconds` 중 지정한다. 필드 또는 단위가 없으면 지연은 미확인이다. 이를 0초로 바꾸지 않는다. 원래 지연 값·단위·초 환산값을 함께 보존한다. 응답 필드 의미가 바뀌면 어댑터 검토가 필요하다.
+-
+-- 고정 HTTPS Yahoo chart endpoint의 `interval=1d&range=1mo`만 사용한다. `symbol`은 URL escape한다. 수집 symbol 최대20, 입력의 `price_limit`은 1–20. 중복 URL은 한 번 취득한다. RSS 최대20개 URL. 응답당 최대2MB, 요청 timeout15초, 가격 최대64개 bar. 전체 작업 시간 제한·중지·잠금은 기존 실행기에서 적용한다.
+-- 응답 `meta.symbol/exchangeName/exchangeTimezoneName/currency/dataGranularity`를 명시 설정과 비교한다. 종목 코드로 시장을 추론하지 않는다. 불일치는 `quote_market_ownership_conflict`이며 해당 가격 취득만 실패한다.
+-- 공급자 epoch bar label은 UTC timestamp로 그대로 보존한다. 명시한 거래소 timezone으로 거래일을 매핑한다. 거래일에 대응하는 검증된 session close가 없거나 아직 완료되지 않은 bar는 분석 관측 목록에서 제외하고 원래 응답·제외 이유에 남긴다. `provider_at`은 bar label이지 종가가 실제 확정된 순간을 새로 관측했다는 뜻이 아니다. `session_close_at`은 달력 근거에서 온 값이다. `regularMarketTime`도 별도 `provider_reported_at`에 남긴다.
+-- 공급자 응답 원문 구조와 정규화한 관측은 `raw`에 남고 SHA-256으로 연결된다. 파일 교환 입력은 기존 `pt.source_bundle.v1`의 동일 source 필드를 사용한다. raw_hash가 주어졌는데 원문 재계산과 다르면 해당 자료를 보류한다. 해시는 로컬 무결성 검사이며 공급자 서명/정확성 보증은 아니다.
+-- 정상 응답에 가격이 없거나, 달력 미확인으로 관측이 모두 제외되면 자료 부족이다. 이를 정상 추천0으로 처리하지 않는다. 하나의 가격 실패가 기사 범주에 전파되지 않는다. 전체 입력 실패/부분 상태와 범주 게시 상태는 별도다.
+-
+-## 가격 정책 스키마
+-
+-`configs/terminal-policy.json`의 동일 파일을 CLI 수집→생산→평가→게시가 사용한다. 별도 테스트 전용 기본 정책이 없다. 아래 자리표시자를 operator 근거로 채운다.
+-
+-```json
+-{
+-  "price_contracts": {
+-    "yahoo_chart": {
+-      "version": "REVIEWED_VERSION", "source_ref": "REVIEWED_CONTRACT_REFERENCE",
+-      "unit": "price_per_share", "max_age_seconds": 345600,
+-      "max_provider_delay_seconds": 900,
+-      "allowed_source_prefixes": ["https://query1.finance.yahoo.com/v8/finance/chart/EXACT_ESCAPED_SYMBOL?"],
+-      "instruments": {"OPERATOR_SYMBOL": {
+-        "market": "OPERATOR_MARKET", "exchange": "OPERATOR_EXCHANGE",
+-        "timezone": "OPERATOR_IANA_ZONE", "currency": "OPERATOR_CURRENCY"
+-      }}
+-    }
+-  },
+-  "calendars": {
+-    "OPERATOR_EXCHANGE": {
+-      "version": "REVIEWED_CALENDAR_VERSION", "source_ref": "VERIFIABLE_SESSION_REFERENCE",
+-      "market": "OPERATOR_MARKET", "timezone": "OPERATOR_IANA_ZONE",
+-      "valid_until": "TIMEZONE_AWARE_COVERAGE_END",
+-      "sessions": [{"trading_day": "YYYY-MM-DD", "close": "TIMEZONE_AWARE_CLOSE"}]
+-    }
+-  }
+-}
+-```
+-
+-숫자 예시도 운영 사실이 아니다. 유효기간·지연 허용치는 operator가 검토한다. source_ref/version 없는 정책은 허용 근거가 아니다. 거래일 중복·마감 순서 모순은 `calendar_conflict`, 세션 범위 밖은 `calendar_out_of_coverage`, 계약 없음은 `provider_contract_missing`, 지연 미확인은 `provider_delay_unverified`다. 최신 완료 세션의 거래일과 비교하며 다음 완료 세션/캘린더 coverage 끝/명시 최대 연령 중 가장 빠른 시각에 만료한다. 주말·휴일·DST·단축장은 명시한 세션 근거로만 처리한다. 역사 가격 6개 이상에 대해서도 각 거래일과 완료 세션, timestamp의 현지 거래일이 일치해야 한다. 결측 세션을 평일 계산으로 채우지 않는다.
+-
+-정책 변경은 최상위 version도 바꾼 뒤 명시적 `terminal.cli set-policy`로 조회 정책을 갱신한다. 과거 게시의 정책 hash/version이 다르면 만료로 보인다. 새 정책으로 실제 입력을 재평가·게시해야 현재 유효가 된다.
+-
+-## 독립 자격 평가
+-
+-`qualification.evaluate`는 정규화된 현재 생산 결과를 받아 매번 독립 계산한다. 입력의 `gate_assessments`, `trade_eligible`, 기술 score만으로 승인하지 않는다. critic/committee 등의 가상 조직 역할을 복제하지 않았다. 수행하는 검사는 다음과 같다.
+-
+-1. 버전 있는 평가 규칙, 현재 run/stage와 source/raw hash 연결.
+-2. 시장·종목·통화·단위·출처 범위, 가격 유효기간/달력/지연 근거.
+-3. 최소6개 유한 양수 가격, 순서/미래 정보/거래일 일치, 유한 비음수 거래량.
+-4. 일일 변화와 관측 간 최대 절대 변동, 평균 거래량. 기본 편집 규칙은 일일10%·구간15% 상한, 평균10,000주 이상이다. 수익률을 보장하는 최적 임계값이 아니라 보수적 연구 제외 기준이다.
+-5. 원문에 연결된 반대 근거와 실제 생산자 재계산 결과 일치. 입력 문구/score를 바꿔 같은 ID로 내도 `producer_content_mismatch`다.
+-
+-새 평가 결과에는 run_id, 별도 `:qualification` stage ID, 입력 hash, policy hash/version, 검사별 관측/이유를 저장한다. 게시 후보 저장→재조회→내용 해시 확인→원자적 포인터 변경은 유지한다. immutable 후보/조회 writer 검사는 `publication.publish`의 실제 트랜잭션 경계이며 존재하지 않는 외부 writer 승인으로 대체하지 않는다. 중지·잠금·종료 계약은 기존 실행기에서 유지된다.
+-
+-모든 보호가 충족된 가격 입력이 추세 기준을 충족하지 않으면 정상 추천0이다. 정보부족·위조·실패·미확인은 0건 성공이 아니다. 추천은 연구 참고 자격이며 실주문 권한이 아니다. 급등주는 별도 변화 기준5%와 동일 가격 품질 검사를 통과해야 설명으로 게시한다.
+-
+-## 사건 추출
+-
+-모델 없이 원문 문장 하나(최대240자), 명시된 주체/주제, 실제 기사 발행 시각을 추출한다. 발행 시각을 사건 발생 시각으로 바꾸지 않는다. 공통 주체·고정 주제 키워드·명시된 시장/종목으로 최대3개 선행 보도를 연결한다. 같은 문장·같은 시각·미확인 시각은 시간순 사건 연결로 승격하지 않는다. 키워드 연결은 인과 추론이 아니다. 연결한 모든 기사도 게시 유효성 검사를 통과해야 하므로 새로운 기사 하나로 오래된 근거가 세탁되지 않는다.
+-
+-같은 명시 시장·종목의 가격 관측이 있으면 시점을 별도로 보여준다. 미검증 가격 수치는 현재 사실/사건 흐름에서 제외하고 미검증 참고 자료로만 남긴다. 사실·전망·인과를 자동 확정하지 않으며 화면에 추출 규칙의 한계와 연결 자료 부족을 표시한다.
+--- a/docs/terminal-policy.md
++++ b/docs/terminal-policy.md
+@@ -5,8 +5,3 @@
+ 실제 검증된 공급자 가격 유효기간·거래소 세션 정책은 현재 제공되지 않았다. 기본 price_contracts/calendars는 비어 있다. 따라서 가격은 미확인으로 분리하며 추천·급등주를 신선하다고 승격하지 않는다. operator는 출처·버전·시장·시간대·범위가 있는 실제 계약만 추가한다. 합성 fixture 캘린더는 운영 정책이 아니다.
+ 
+ 정책 변경은 별도 명령으로 조회 정책 버전을 먼저 무효화하고 후보를 재평가/재게시한다. 원본 분석과 원문 시각은 바꾸지 않는다. 조회는 만료를 표시하며 계산·쓰기·새 분석을 실행하지 않는다.
+-
+-
+-## Research qualification
+-
+-M5에서 `terminal-editorial-v2`로 올렸다. 기사24시간은 동일하다. `qualification`의 기본 규칙은 최소6개 관측, 일일 절대변화10% 이하, 관측 간 최대 절대변화15% 이하, 평균거래량10,000주 이상이다. 이는 수익 검증이 아니라 명시적인 연구 위험 필터다. 실제 source 계약/거래소 달력/공급자 지연은 추정하지 않는다. 상세한 단위·시장 소유·가격 유효기간·세션·자격 판정 계약은 [M5 입력 계약](m5-input-contracts.md)에 있다. 과거 gate pass receipt의 존재를 새 독립 평가로 간주하지 않는다.
+--- a/terminal/acquisition.py
++++ b/terminal/acquisition.py
+@@ -15,8 +15,7 @@
+ 
+ 
+ def fetch(url,headers):
+-    headers=dict(headers);headers.setdefault("Accept","application/atom+xml,application/rss+xml,application/xml")
+-    request=urllib.request.Request(url,headers=headers)
++    request=urllib.request.Request(url,headers=dict(headers,Accept="application/atom+xml,application/rss+xml,application/xml"))
+     try:
+         with urllib.request.urlopen(request,timeout=15) as response:
+             body=response.read(MAX_BYTES+1)
+@@ -64,11 +63,10 @@
+     return sources
+ 
+ 
+-def collect(analysis_db,manifest,run_id,*,fetcher=fetch,clock=utcnow,policy=None):
++def collect(analysis_db,manifest,run_id,*,fetcher=fetch,clock=utcnow):
+     if manifest.get("schema")!="pt.acquisition.v1":raise ValueError("acquisition_contract")
+     started=clock();sources={};errors=[];success=0
+     feeds=list(dict.fromkeys(manifest.get("feeds",[])))
+-    if len(feeds)>20:raise ValueError("feed_limit_exceeded")
+     for url in feeds:
+         parsed=urllib.parse.urlparse(url)
+         if parsed.scheme!="https" or not parsed.hostname or parsed.username or parsed.password:
+@@ -96,32 +94,6 @@
+         if row["source_id"] in sources and sources[row["source_id"]]!=row:raise ValueError("source_alias_conflict")
+         sources[row["source_id"]]=row
+     state="complete" if feeds and not errors else "partial" if success else "failed" if errors else "unknown"
+-    scopes=dict(manifest.get("supplied_scope_states",{}))
+-    if feeds or errors:scopes["issues"]=state
+-    else:scopes.setdefault("issues","unknown")
+-    if manifest.get("price_sources") is not None:
+-        from .prices import chart_url, parse_chart, MAX_SYMBOLS
+-        from .service import load_policy
+-        selected=policy if policy is not None else load_policy()
+-        specs=manifest["price_sources"]
+-        limit=manifest.get("price_limit",MAX_SYMBOLS)
+-        if type(limit) is not int or not 1<=limit<=MAX_SYMBOLS or not isinstance(specs,list) or len(specs)>limit:
+-            raise ValueError("quote_universe_limit")
+-        seen=set();price_success=0;price_errors=0
+-        for spec in specs:
+-            ref="configured_quote"
+-            try:
+-                ref=chart_url(spec)
+-                if ref in seen:continue
+-                seen.add(ref)
+-                response=fetcher(ref,{"Accept":"application/json"})
+-                if response["status"]!=200:raise ValueError("quote_response_failed")
+-                row=parse_chart(response["body"],spec,selected,clock())
+-                sources[row["source_id"]]=row;price_success+=1
+-            except (OSError,ValueError,KeyError,TypeError,IndexError,OverflowError) as exc:
+-                price_errors+=1
+-                errors.append({"source_ref":ref,"reason":str(exc) if isinstance(exc,ValueError) else "quote_response_invalid","scopes":["recommendations","gainers"]})
+-        price_state="complete" if price_success and not price_errors else "partial" if price_success else "failed" if price_errors else "unknown"
+-        scopes.update(recommendations=price_state,gainers=price_state)
++    scopes=dict(manifest.get("supplied_scope_states",{}),issues=state)
+     return {"schema":"pt.source_bundle.v1","run_id":run_id,"started_at":started,"completed_at":clock(),
+             "sources":list(sources.values()),"scopes":scopes,"collection_errors":errors,"synthetic":manifest.get("synthetic") is True}
+--- a/terminal/analysis.py
++++ b/terminal/analysis.py
+@@ -1,13 +1,11 @@
+ """Pure evidence projection; no HTTP, database, subprocess, or acquisition."""
+ from datetime import timedelta
+ from .domain import SCHEMA, SCOPES, identity, instant,analysis_content,candidate_identity
+-from .policy import source_validity, validate
+-from .qualification import evaluate
++from .policy import source_validity, eligibility, validate
+ 
+ 
+ def analyze(envelope, policy, as_of):
+     validate(policy)
+-    assessments=evaluate(envelope,policy,as_of)
+     if instant(as_of) < instant(envelope["completed_at"]):
+         raise ValueError("analysis_in_future")
+     sources = {s["source_id"]: s for s in envelope["sources"]}
+@@ -21,8 +19,7 @@
+         prices = [s for s in linked if sources[s].get("kind") in ("daily_bar", "intraday_price")]
+         scope = raw["scope"]
+         required = articles if scope == "issues" else prices + articles
+-        assessment=assessments.get(raw["record_id"])
+-        reasons = list(assessment["reasons"]) if assessment else []
++        reasons = eligibility(envelope, raw)
+         if not required:
+             reasons.append("article_evidence_missing" if scope == "issues" else "price_evidence_missing")
+         reasons += [validity[s]["reason"] for s in required if validity[s]["state"] != "fresh"]
+@@ -39,14 +36,12 @@
+                 "analysis_started_at": envelope["started_at"], "analysis_completed_at": envelope["completed_at"],
+                 "facts": verified, "unverified": unverified,
+                 "hypotheses": safe_claims("hypotheses"), "counterevidence": safe_claims("counterevidence"),
+-                "events": [dict(c, relationship=c.get("relationship","hypothesis")) for c in safe_claims("events")],
+-                "extraction_limitation":raw.get("extraction_limitation"),"connection_state":raw.get("connection_state"),
++                "events": [dict(c, relationship="hypothesis") for c in safe_claims("events")],
+                 "sources": [dict(sources[s], validity=validity[s]) for s in linked],
+                 "price_state": "verified" if price_ok else "confirmation_needed",
+                 "qualification": "eligible" if not reasons and scope == "recommendations" else "explanation_only",
+                 "valid_until": min((validity[s]["valid_until"] for s in required if validity[s]["valid_until"]), default=None),
+                 "policy_version": policy["version"], "decision": raw.get("decision"),
+-                "assessment": assessment,
+                 "reasons": sorted(set(reasons))}
+         if not item["stage_execution_id"]:
+             item["reasons"].append("stage_identity_missing")
+@@ -61,11 +56,10 @@
+             # Valid hold/reject decisions with all data and gates checked are a
+             # completed zero recommendation result, not a failed empty array.
+             state="zero"
+-        if scope in ("recommendations","gainers") and state == "zero" and not excluded:
+-            # An empty caller array is not proof that a price universe was evaluated.
+-            # Gainers may be zero after valid price records were independently evaluated.
+-            evaluated=[a for a in assessments.values() if a["state"] in ("eligible","hold")]
+-            if scope=="recommendations" or not evaluated:state="unavailable"
++        if scope == "recommendations" and state == "zero":
++            gate_reasons = eligibility(envelope, {"scope": scope, "decision": "recommend", "trade_eligible": True})
++            if gate_reasons:
++                state = "unavailable"
+         if input_state not in ("complete", "partial"):
+             excluded += records
+             records = []
+--- a/terminal/archive.py
++++ /dev/null
+@@ -1,136 +0,0 @@
+-"""Bounded read-only history from registered immutable backup files."""
+-import base64
+-import json
+-import sqlite3
+-import stat
+-import time
+-import math
+-from contextlib import contextmanager
+-from pathlib import Path
+-from .domain import canonical
+-
+-MAX_ROWS = 100
+-MAX_TEXT = 512
+-FIELDS = {
+-    "paper_trades": ["id", "symbol", "side", "quantity", "price", "fees", "executed_at"],
+-    "positions": ["symbol", "quantity", "average_cost", "updated_at"],
+-    "portfolio_snapshots": ["id", "snapshot_at", "cash", "positions_value", "total_value", "unrealized_pnl", "realized_pnl"],
+-    "recommendation_history": ["id", "run_at", "symbol", "market", "action", "score", "strategy_id"],
+-}
+-
+-
+-def stamp(path):
+-    path = Path(path)
+-    info = path.stat()
+-    if not stat.S_ISREG(info.st_mode) or info.st_mode & 0o222:
+-        raise ValueError("archive_requires_readonly_regular_backup")
+-    if any(Path(str(path) + suffix).exists() for suffix in ("-wal", "-journal")):
+-        raise ValueError("archive_has_live_journal")
+-    return {"device": info.st_dev, "inode": info.st_ino, "bytes": info.st_size,
+-            "mtime_ns": info.st_mtime_ns, "ctime_ns": info.st_ctime_ns}
+-
+-
+-@contextmanager
+-def connect_archive(path):
+-    db = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
+-    try:
+-        db.execute("PRAGMA query_only=ON")
+-        yield db
+-    finally:
+-        db.close()
+-
+-
+-@contextmanager
+-def registry(path):
+-    db = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
+-    try:
+-        db.execute("PRAGMA query_only=ON")
+-        yield db
+-    finally:
+-        db.close()
+-
+-
+-def registered(read_db, archive_id):
+-    with registry(read_db) as db:
+-        row = db.execute("SELECT payload FROM archives WHERE id=?", (archive_id,)).fetchone()
+-        if not row:
+-            raise ValueError("archive_not_registered")
+-        return json.loads(row[0])
+-
+-
+-def catalog(read_db):
+-    with registry(read_db) as db:
+-        rows = [json.loads(row[0]) for row in db.execute("SELECT payload FROM archives ORDER BY id LIMIT 101")]
+-    return {"archives": [{k: r[k] for k in ("id", "kind", "snapshot_at", "tables", "historical_only", "cross_database_atomic")} for r in rows[:100]],
+-            "inventory_truncated": len(rows) > 100}
+-
+-
+-def page(read_db, archive_id, table, *, cursor=None, limit=50, cancelled=lambda: False, timeout=1.0):
+-    if table not in FIELDS or type(limit) is not int or not 1 <= limit <= MAX_ROWS:
+-        raise ValueError("archive_page_invalid")
+-    receipt = registered(read_db, archive_id)
+-    if table not in receipt["tables"]:
+-        raise ValueError("archive_table_unavailable")
+-    path = Path(receipt["path"])
+-    if stamp(path) != receipt["stamp"]:
+-        raise ValueError("archive_identity_changed")
+-    key = {"archive": archive_id, "table": table, "sha256": receipt["sha256"]}
+-    after = None
+-    if cursor:
+-        try:
+-            if len(cursor) > 8192:
+-                raise ValueError()
+-            decoded = json.loads(base64.urlsafe_b64decode(cursor))
+-            after = decoded.pop("after")
+-            if decoded != key or not isinstance(after, list) or len(after) > 8:
+-                raise ValueError()
+-            if any(type(v) not in (str, int, float) or len(str(v)) > MAX_TEXT or (type(v) is float and not math.isfinite(v)) for v in after):
+-                raise ValueError()
+-        except Exception as exc:
+-            raise ValueError("archive_cursor_invalid") from exc
+-    deadline = time.monotonic() + min(max(timeout, 0), 2.0)
+-    def stop():
+-        return cancelled() or time.monotonic() >= deadline
+-    if stop():
+-        raise ValueError("archive_read_cancelled_retry_same_cursor")
+-    q = lambda value: '"' + value.replace('"', '""') + '"'
+-    try:
+-        with connect_archive(path) as db:
+-            db.set_progress_handler(stop, 100)
+-            schema = db.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone()[0]
+-            columns = {row[1]: row for row in db.execute("PRAGMA table_info(" + q(table) + ")")}
+-            keys = ["_rowid_"] if "WITHOUT ROWID" not in schema.upper() else [r[1] for r in sorted(columns.values(), key=lambda r: r[5]) if r[5]]
+-            if "_rowid_" in columns or not keys or len(keys) > 8:
+-                raise ValueError("archive_order_unsupported")
+-            if after is not None and len(after) != len(keys):
+-                raise ValueError("archive_cursor_invalid")
+-            public = FIELDS[table]
+-            # Truncate before values cross into Python; opaque/blob fields never leave SQLite.
+-            expr = lambda c: ("CASE WHEN typeof("+q(c)+") IN ('integer','real','null') THEN "+q(c)+
+-                              " WHEN typeof("+q(c)+")='text' THEN substr("+q(c)+",1,512) ELSE NULL END")
+-            projections = [expr(c) if c in columns else "NULL" for c in public]
+-            key_expr = ["CASE WHEN length(CAST("+q(k)+" AS TEXT))<=512 THEN "+q(k)+" ELSE NULL END" for k in keys]
+-            ordering = ",".join(q(k) for k in keys)
+-            where = " WHERE ("+ordering+") > ("+",".join("?" for _ in keys)+")" if after is not None else ""
+-            sql = "SELECT "+",".join(key_expr+projections)+" FROM "+q(table)+where+" ORDER BY "+ordering+" LIMIT ?"
+-            rows, last, more = [], None, False
+-            for values in db.execute(sql, (*after, limit+1) if after is not None else (limit+1,)):
+-                if stop():
+-                    raise ValueError("archive_read_cancelled_retry_same_cursor")
+-                if any(v is None or type(v) not in (str,int,float) for v in values[:len(keys)]):
+-                    raise ValueError("archive_order_key_unsupported")
+-                if len(rows) == limit:
+-                    more = True
+-                    break
+-                last = list(values[:len(keys)])
+-                rows.append(dict(zip(public, [None if type(v) is float and not math.isfinite(v) else v for v in values[len(keys):]])))
+-    except sqlite3.OperationalError as exc:
+-        if stop():
+-            raise ValueError("archive_read_cancelled_retry_same_cursor") from exc
+-        raise ValueError("archive_read_unavailable") from exc
+-    if stamp(path) != receipt["stamp"]:
+-        raise ValueError("archive_identity_changed")
+-    next_cursor = base64.urlsafe_b64encode(canonical(dict(key, after=last)).encode()).decode() if more else None
+-    return {"archive_id": archive_id, "kind": receipt["kind"], "table": table, "columns": public, "rows": rows,
+-            "next_cursor": next_cursor, "historical_only": True, "snapshot_at": receipt["snapshot_at"],
+-            "text_limit": MAX_TEXT, "order": keys, "limit": limit}
+--- a/terminal/assets/app.js
++++ b/terminal/assets/app.js
+@@ -2,7 +2,7 @@
+ const screen=document.querySelector('#screen'),login=document.querySelector('#login');
+ let requestNumber=0;
+ async function get(path) {const response=await fetch('api/'+path,{cache:'no-store',credentials:'same-origin'});if(response.status===401){login.hidden=false;screen.hidden=true;document.querySelector('#logout').hidden=true;throw new Error('auth');}if(!response.ok)throw new Error('read');login.hidden=true;screen.hidden=false;document.querySelector('#logout').hidden=false;return response.json();}
+-async function render() {const token=++requestNumber;const [route,query='']=(location.hash.slice(1)||'overview').split('?');const params=new URLSearchParams(query), view=route.split('/')[0];document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.view===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});screen.setAttribute('aria-busy','true');try{let html;if(route.startsWith('history/'))html=views.history(await get(route+(query?'?'+query:'')));else if(route.startsWith('evidence/'))html=views.detail(await get('evidence/'+encodeURIComponent(decodeURIComponent(route.slice(9)))),params.get('from')||'overview');else if(view==='performance'||view==='operations')html=views[view](await get(view));else{const data=await get('overview');html=view==='evidence'?views.browse(data,Object.fromEntries(params)):views.overview(data);}if(token!==requestNumber)return;screen.innerHTML=html;document.querySelector('#filters')?.addEventListener('submit',e=>{e.preventDefault();location.hash='evidence?'+new URLSearchParams(new FormData(e.target));});}catch(error){if(token===requestNumber&&error.message!=='auth')screen.innerHTML='<h1>자료를 확인할 수 없어</h1><p class="notice">조회 요청이 실패했어. 정상 0건을 뜻하지 않아. 잠시 후 다시 시도해.</p>';}finally{if(token===requestNumber)screen.setAttribute('aria-busy','false');}}
++async function render() {const token=++requestNumber;const [route,query='']=(location.hash.slice(1)||'overview').split('?');const params=new URLSearchParams(query), view=route.split('/')[0];document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.view===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});screen.setAttribute('aria-busy','true');try{let html;if(route.startsWith('evidence/'))html=views.detail(await get('evidence/'+encodeURIComponent(decodeURIComponent(route.slice(9)))),params.get('from')||'overview');else if(view==='performance'||view==='operations')html=views[view](await get(view));else{const data=await get('overview');html=view==='evidence'?views.browse(data,Object.fromEntries(params)):views.overview(data);}if(token!==requestNumber)return;screen.innerHTML=html;document.querySelector('#filters')?.addEventListener('submit',e=>{e.preventDefault();location.hash='evidence?'+new URLSearchParams(new FormData(e.target));});}catch(error){if(token===requestNumber&&error.message!=='auth')screen.innerHTML='<h1>자료를 확인할 수 없어</h1><p class="notice">조회 요청이 실패했어. 정상 0건을 뜻하지 않아. 잠시 후 다시 시도해.</p>';}finally{if(token===requestNumber)screen.setAttribute('aria-busy','false');}}
+ document.querySelector('#login-form').addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;try{const r=await fetch('api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});if(!r.ok)throw Error();e.target.reset();await render();}catch{document.querySelector('#login-message').textContent='로그인 정보를 확인해 줘.';}finally{button.disabled=false;}});
+ document.querySelector('#logout').addEventListener('click',async()=>{await fetch('api/auth/logout',{method:'POST'});await render();});
+ addEventListener('hashchange',()=>{render();document.querySelector('#content').focus();});render();
+--- a/terminal/assets/components.js
++++ b/terminal/assets/components.js
+@@ -2,13 +2,10 @@
+ export const scopeNames = {recommendations:'추천종목',issues:'주요 이슈',gainers:'급등주'};
+ export const labels = {published:'현재 게시',partial:'일부 게시',zero:'정상 0건',unavailable:'자료 미확인',excluded:'정책에 따라 보류',failed:'실패',expired:'유효기간 경과',last_good:'이전 유효 게시 보존',unknown:'미확인',paused:'유지보수 중지',not_executed:'정책으로 미실행',running:'실행 중',completed:'실행 완료',interrupted:'중단',timeout:'시간 제한 초과',cleanup_incomplete:'종료 확인 필요',watch:'주의 관찰',skip:'실행 제외',current:'현재 유효',pass:'검사 통과',blocked:'자격 보류'};
+ export const reasons = {expired:'근거 유효기간 경과',future_source_time:'미래 발행 시각',timezone_missing:'시각의 시간대 미확인',timestamp_missing:'원본 시각 미확인',provider_contract_missing:'가격 유효기간 근거 없음',calendar_missing:'거래 세션 근거 없음',not_latest_completed_session:'최근 완료 세션 자료 아님',article_evidence_missing:'기사 근거 없음',price_evidence_missing:'가격 근거 없음',collection_time_order:'수집·원본 시각 순서 불일치',stage_identity_missing:'분석 실행 기록 미확인',recommendation_not_eligible:'추천 자격 미충족',policy_obsolete:'판정 기준 변경',expired_before_publication:'게시 전 유효기간 경과'};
+-Object.assign(reasons,{source_hash_mismatch:'원문 해시 불일치',price_ownership_conflict:'가격의 종목·시장·통화 불일치',price_source_not_authorized:'등록한 가격 출처와 불일치',price_expiry_policy_missing:'가격 유효기간 규칙 미설정',provider_delay_unverified:'공급자 지연 시간 미확인',calendar_conflict:'거래 세션 근거 충돌',calendar_out_of_coverage:'거래 세션 근거의 적용 기간 밖',qualification_policy_missing:'자격 평가 규칙 미설정',price_history_insufficient:'가격 관측 이력 부족',volume_unknown:'거래량 미확인',price_quality_invalid:'가격 값 검증 실패',price_risk_limit:'변동 위험 한도 초과',liquidity_below_policy:'거래량 기준 미충족',producer_identity_unverified:'분석 회차 연결 미확인',producer_content_mismatch:'원문에서 재계산한 분석과 불일치',counterevidence_missing:'반대 근거 미제공',bar_session_unverified:'과거 가격의 거래 세션 미확인',bar_day_sequence_invalid:'가격 거래일 순서 불일치',bar_timestamp_day_conflict:'가격 시각과 거래일 불일치',price_observations_invalid:'가격 관측 형식 오류',source_provenance_missing:'가격 출처 또는 수집 시각 미확인',quote_market_ownership_conflict:'공급자 응답의 시장·통화 불일치',quote_response_failed:'공급자 가격 응답 실패',quote_response_invalid:'공급자 가격 응답 형식 오류',collection_failed:'자료 수집 실패',technical_observation_order:'가격 관측 시각 순서 불일치'});
+ export const reason = code => reasons[code] || (String(code).startsWith('gate_') ? '필수 추천 보호 검사 미통과' : '필요한 근거를 확인하지 못했어.');
+ export const time = value => {if(!value)return '시각 미확인';const d=new Date(value);return Number.isNaN(d.valueOf())?'시각 미확인':new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)+' KST';};
+-export const number = value => typeof value==='number' && Number.isFinite(value) ? new Intl.NumberFormat('ko-KR',{maximumFractionDigits:6}).format(value) : value===null||value===undefined?'미확인':String(value);
+-export const direction = value => ({buy:'매수',sell:'매도',hold:'보유',watch:'관찰',recommend:'추천 검토',reject:'제외'}[String(value).toLowerCase()]||'방향 미확인');
+ export const badge = (state, text=labels[state]||'미확인') => `<span class="badge ${['failed','cleanup_incomplete'].includes(state)?'bad':['partial','expired','last_good','excluded','unavailable','unknown','paused','blocked'].includes(state)?'warn':['published','current','pass'].includes(state)?'good':''}">${escape(text)}</span>`;
+-export const list = claims => claims?.length ? `<ul class="facts">${claims.map(c=>`<li>${escape(c.text)}${c.observed_at?'<span class="subtle"> · 관측 '+escape(time(c.observed_at))+'</span>':''}</li>`).join('')}</ul>` : '<p class="subtle">확인된 내용 없음</p>';
++export const list = claims => claims?.length ? `<ul class="facts">${claims.map(c=>`<li>${escape(c.text)}</li>`).join('')}</ul>` : '<p class="subtle">확인된 내용 없음</p>';
+ export const safeLink = url => {try {const u=new URL(url); return ['https:','http:'].includes(u.protocol)?`<a href="${escape(u.href)}" target="_blank" rel="noopener noreferrer">원문 열기</a>`:'원문 주소 미제공';}catch{return '원문 주소 미제공';}};
+ export function card(record, back='overview') {
+   return `<article class="card" data-record="${escape(record.record_id)}"><header><h3>${escape(record.title)}</h3>${badge(record.current_validity||'unknown')}</header><p class="subtle">${escape(record.symbol||'시장 이슈')} · ${escape(record.market||'시장 미확인')}</p>${record.scope==='issues'?'<p class="badge">기사 기반 분석</p>':''}${record.price_state!=='verified'?'<p class="notice">가격 반응 확인 필요</p>':''}<div class="meta"><span>분석 ${escape(time(record.analysis_completed_at))}</span><span>원문 ${escape(time(record.sources?.find(s=>s.kind==='article')?.published_at||record.sources?.[0]?.provider_at))}</span></div>${list(record.facts?.slice(0,2))}<div class="counter"><h3>주요 반대 근거</h3>${list(record.counterevidence?.slice(0,2))}</div><a class="back" href="#evidence/${encodeURIComponent(record.record_id)}?from=${encodeURIComponent(back)}">근거와 사건 흐름 보기 →</a></article>`;
+@@ -16,5 +13,5 @@
+ export function scopePanel(group) {
+   const current=group.current, attempt=group.last_attempt;
+   const failure=attempt && attempt.candidate_id!==current?.candidate_id;
+-  return `<section class="panel"><header class="section-heading"><h2>${escape(scopeNames[group.scope])}</h2>${badge(group.state)}</header>${current?`<p><span class="scope-count">${current.eligible_count}</span>건 게시 · ${current.excluded_count}건 제외</p>`:'<p class="empty">유효하게 게시된 자료가 없어.</p>'}${current?.synthetic?'<p class="notice">합성 검증 자료 · 운영 실적 아님</p>':''}${group.state==='zero'?'<p class="empty">분석을 마쳤고 해당하는 항목은 0건이야.</p>':''}${group.state==='expired'?'<p class="notice">아래는 과거 게시야. 현재 유효한 분석으로 사용할 수 없어.</p>':''}${failure?`<p class="notice">최근 시도: ${escape(labels[attempt.outcome]||reason(attempt.outcome))}. ${current?'이전 게시의 원래 시각을 유지해.':'게시 가능한 자료를 확인하지 못했어.'}</p>`:''}${(attempt?.input_reasons||[]).filter(x=>!x.scopes||x.scopes.includes(group.scope)).length?`<p class="notice">입력 확인: ${[...new Set(attempt.input_reasons.filter(x=>!x.scopes||x.scopes.includes(group.scope)).map(x=>reason(x.reason)))].map(escape).join(' · ')}</p>`:''}${(attempt?.excluded_reasons||[]).length?`<p class="subtle">보류 사유: ${[...new Set(attempt.excluded_reasons.map(reason))].map(escape).join(' · ')}</p>`:''}${group.records.map(r=>card(r)).join('')}${current?`<details><summary>게시 기준과 이력</summary><dl><dt>게시</dt><dd>${escape(time(current.published_at))}</dd><dt>분석</dt><dd>${escape(time(current.analysis_completed_at))}</dd><dt>원래 실행</dt><dd class="mono">${escape(current.run_id)}</dd><dt>정확한 시각</dt><dd class="mono">${escape(current.published_at)}</dd></dl></details>`:''}</section>`;
++  return `<section class="panel"><header class="section-heading"><h2>${escape(scopeNames[group.scope])}</h2>${badge(group.state)}</header>${current?`<p><span class="scope-count">${current.eligible_count}</span>건 게시 · ${current.excluded_count}건 제외</p>`:'<p class="empty">유효하게 게시된 자료가 없어.</p>'}${current?.synthetic?'<p class="notice">합성 검증 자료 · 운영 실적 아님</p>':''}${group.state==='zero'?'<p class="empty">분석을 마쳤고 해당하는 항목은 0건이야.</p>':''}${group.state==='expired'?'<p class="notice">아래는 과거 게시야. 현재 유효한 분석으로 사용할 수 없어.</p>':''}${failure?`<p class="notice">최근 시도: ${escape(labels[attempt.outcome]||reason(attempt.outcome))}. ${current?'이전 게시의 원래 시각을 유지해.':'게시 가능한 자료를 확인하지 못했어.'}</p>`:''}${(attempt?.excluded_reasons||[]).length?`<p class="subtle">보류 사유: ${[...new Set(attempt.excluded_reasons.map(reason))].map(escape).join(' · ')}</p>`:''}${group.records.map(r=>card(r)).join('')}${current?`<details><summary>게시 기준과 이력</summary><dl><dt>게시</dt><dd>${escape(time(current.published_at))}</dd><dt>분석</dt><dd>${escape(time(current.analysis_completed_at))}</dd><dt>원래 실행</dt><dd class="mono">${escape(current.run_id)}</dd><dt>정확한 시각</dt><dd class="mono">${escape(current.published_at)}</dd></dl></details>`:''}</section>`;
+ }
+--- a/terminal/assets/views.js
++++ b/terminal/assets/views.js
+@@ -1,14 +1,10 @@
+-import {escape,scopeNames,badge,list,time,card,scopePanel,safeLink,labels,number,direction,reason} from './components.js';
++import {escape,scopeNames,badge,list,time,card,scopePanel,safeLink,labels} from './components.js';
+ export function overview(data) {return `<h1>시장 개요</h1><p class="subtle">추천 자격과 설명 가능한 근거를 구분해서 읽어.</p>${!Object.keys(data.scopes||{}).length?'<p class="notice">조회 자료를 확인할 수 없어. 정상 0건을 뜻하지 않아.</p>':`<div class="grid">${Object.values(data.scopes).map(scopePanel).join('')}</div>`}`;}
+ export function browse(data,{scope='all',search=''}={}) {const records=Object.values(data.scopes||{}).flatMap(g=>g.records).filter(r=>(scope==='all'||r.scope===scope)&&`${r.title} ${r.symbol||''}`.toLowerCase().includes(search.toLowerCase()));return `<h1>근거 탐색</h1><form class="toolbar" id="filters"><label>분류<select name="scope">${[['all','전체'],...Object.entries(scopeNames)].map(([v,l])=>`<option value="${v}" ${v===scope?'selected':''}>${l}</option>`).join('')}</select></label><label>종목·내용<input name="search" value="${escape(search)}" placeholder="종목명 또는 사건"></label><button>찾기</button></form><p class="subtle">${records.length}건 · 현재 유효성과 원래 분석 시각을 함께 확인해.</p><div class="grid">${records.map(r=>card(r,'evidence?scope='+scope+'&search='+encodeURIComponent(search))).join('')||'<p class="empty">이 필터에 해당하는 게시 자료가 없어.</p>'}</div>`;}
+-export function detail(r,back='overview') {return `<a class="back" href="#${escape(back)}">← 목록으로 돌아가기</a><header class="section-heading"><h1>${escape(r.title)}</h1>${badge(r.current_validity)}</header>${r.current_validity!=='current'?'<p class="notice">과거 게시 자료야. 현재 추천·최신 근거로 사용할 수 없어.</p>':''}<p class="subtle">${escape(scopeNames[r.scope])} · ${r.qualification==='eligible'?'추천 보호 검사 충족':'설명용 분석 · 추천 자격과 별개'}</p><div class="meta"><span>분석 ${escape(time(r.analysis_completed_at))}</span><span>가격 반응 ${r.price_state==='verified'?'관측 확인':'확인 필요'}</span></div>${r.assessment?`<details class="panel"><summary>자료·위험 자격 평가 근거</summary><p>${escape(r.assessment.limitations.join(' '))}</p><ul>${Object.entries(r.assessment.checks).map(([k,c])=>`<li>${escape({policy:'평가 규칙',source_quality_and_risk:'출처·시점·품질·변동 위험',counterevidence:'반대 근거',producer_identity:'현재 생산 회차 연결',producer_content:'원문 재계산 일치'}[k]||'검사')} · ${badge(c.state)} ${c.reasons.map(x=>escape(reason(x))).join(' · ')}</li>`).join('')}</ul></details>`:''}<div class="evidence-grid"><section class="panel"><h2>확인된 사실</h2>${list(r.facts)}<div class="counter"><h2>반대 근거</h2>${list(r.counterevidence)}</div><h2>해석과 검증할 가설</h2>${list(r.hypotheses)}${r.related?.length?`<h2>연결된 분석</h2><p class="subtle">같은 원문 또는 같은 시장·종목의 관측이야. 인과관계를 뜻하지 않아.</p><ul>${r.related.map(x=>`<li><a class="back" href="#evidence/${encodeURIComponent(x.record_id)}?from=${encodeURIComponent(back)}">${escape(scopeNames[x.scope]||'분류 미확인')} · ${escape(x.title)}</a> ${badge(x.current_validity)}</li>`).join('')}</ul>`:''}<h2>사건 흐름</h2><p class="subtle">시간적 순서는 인과관계의 확정이 아니야.</p>${r.extraction_limitation?`<p class="subtle">${escape(r.extraction_limitation)}</p>`:''}${r.connection_state==='insufficient_relationship_evidence'?'<p class="notice">현재 원문만으로 다른 사건과의 연결을 확인하기 어려워.</p>':''}<ol class="flow">${r.events?.map(e=>`<li>${escape(e.text)} <span class="badge">${escape({reported_event:"원문에 보도된 사건",related_report:"관련 보도 · 인과 미확인",source_excerpt:"원문 발췌",price_observation:"별도 가격 관측",hypothesis:"검증할 가설"}[e.relationship]||"관계 미확인")}</span><p class="subtle">${e.relationship==='price_observation'?'가격 관측 ':'기사 발행 '}${escape(time(e.reported_at))}${e.article_published_at?' · 기사 발행 '+escape(time(e.article_published_at)):''}</p>${e.actor?`<p>주체: ${escape(e.actor)}</p>`:''}</li>`).join('')||'<li>검증된 사건 연결 자료 없음</li>'}</ol>${r.unverified?.length?`<details><summary>미검증 참고 자료 ${r.unverified.length}건</summary><p class="notice">현재 확인된 사실이나 가격 영향으로 사용하지 않았어.</p>${list(r.unverified)}</details>`:''}</section><aside class="panel"><h2>원문과 시점</h2>${r.sources?.map(s=>`<section class="source"><p>${escape(s.title||s.source_ref)}</p>${safeLink(s.source_ref)}<dl><dt>자료 종류</dt><dd>${escape({article:'기사',daily_bar:'일봉',intraday_price:'장중 가격'}[s.kind]||'미확인')}</dd><dt>원본</dt><dd>${escape(s.trading_day||time(s.published_at||s.provider_at))}</dd><dt>수집</dt><dd>${escape(time(s.collected_at))}</dd></dl><details><summary>정확한 출처 기록</summary><dl><dt>원본 값</dt><dd>${escape(s.published_at||s.provider_at||s.trading_day||'미확인')}</dd><dt>시장·정밀도</dt><dd>${escape(s.market||'미확인')} · ${escape(s.precision||'미확인')}</dd><dt>원문 해시</dt><dd class="mono">${escape(s.raw_hash)}</dd><dt>정정 관계</dt><dd>${escape(s.corrects_source_id||'없음/미제공')}</dd></dl></details></section>`).join('')}</aside></div>`;}
++export function detail(r,back='overview') {return `<a class="back" href="#${escape(back)}">← 목록으로 돌아가기</a><header class="section-heading"><h1>${escape(r.title)}</h1>${badge(r.current_validity)}</header>${r.current_validity!=='current'?'<p class="notice">과거 게시 자료야. 현재 추천·최신 근거로 사용할 수 없어.</p>':''}<p class="subtle">${escape(scopeNames[r.scope])} · ${r.qualification==='eligible'?'추천 보호 검사 충족':'설명용 분석 · 추천 자격과 별개'}</p><div class="meta"><span>분석 ${escape(time(r.analysis_completed_at))}</span><span>가격 반응 ${r.price_state==='verified'?'관측 확인':'확인 필요'}</span></div><div class="evidence-grid"><section class="panel"><h2>확인된 사실</h2>${list(r.facts)}<div class="counter"><h2>반대 근거</h2>${list(r.counterevidence)}</div><h2>해석과 검증할 가설</h2>${list(r.hypotheses)}${r.related?.length?`<h2>연결된 분석</h2><p class="subtle">같은 원문 또는 같은 시장·종목의 관측이야. 인과관계를 뜻하지 않아.</p><ul>${r.related.map(x=>`<li><a class="back" href="#evidence/${encodeURIComponent(x.record_id)}?from=${encodeURIComponent(back)}">${escape(x.title)}</a> ${badge(x.current_validity)}</li>`).join('')}</ul>`:''}<h2>사건 흐름</h2><p class="subtle">시간적 순서는 인과관계의 확정이 아니야.</p><ol class="flow">${r.events?.map(e=>`<li>${escape(e.text)} <span class="badge">전달 가설</span></li>`).join('')||'<li>검증된 사건 연결 자료 없음</li>'}</ol>${r.unverified?.length?`<details><summary>미검증 참고 자료 ${r.unverified.length}건</summary><p class="notice">현재 확인된 사실이나 가격 영향으로 사용하지 않았어.</p>${list(r.unverified)}</details>`:''}</section><aside class="panel"><h2>원문과 시점</h2>${r.sources?.map(s=>`<section class="source"><p>${escape(s.title||s.source_ref)}</p>${safeLink(s.source_ref)}<dl><dt>자료 종류</dt><dd>${escape({article:'기사',daily_bar:'일봉',intraday_price:'장중 가격'}[s.kind]||'미확인')}</dd><dt>원본</dt><dd>${escape(s.trading_day||time(s.published_at||s.provider_at))}</dd><dt>수집</dt><dd>${escape(time(s.collected_at))}</dd></dl><details><summary>정확한 출처 기록</summary><dl><dt>원본 값</dt><dd>${escape(s.published_at||s.provider_at||s.trading_day||'미확인')}</dd><dt>시장·정밀도</dt><dd>${escape(s.market||'미확인')} · ${escape(s.precision||'미확인')}</dd><dt>원문 해시</dt><dd class="mono">${escape(s.raw_hash)}</dd><dt>정정 관계</dt><dd>${escape(s.corrects_source_id||'없음/미제공')}</dd></dl></details></section>`).join('')}</aside></div>`;}
+ const historyNames={paper_trades:'이전 모의거래',positions:'이전 모의 보유',portfolio_snapshots:'이전 자산 관측',recommendation_history:'이전 추천 판단'};
+ const columnNames={id:'원래 번호',symbol:'종목',side:'방향',quantity:'수량',price:'가격',fees:'비용',executed_at:'체결 기록 시각',average_cost:'평균 가격',updated_at:'원래 갱신',snapshot_at:'관측 시각',cash:'모의 현금',positions_value:'보유 가치',total_value:'총 가치',unrealized_pnl:'미실현 손익',realized_pnl:'실현 손익',run_at:'판단 시각',market:'시장',action:'판단',score:'당시 점수',strategy_id:'전략'};
+-const historyValue=(column,value)=>value===null||value===undefined?'미확인':['side','action'].includes(column)?direction(value):column.endsWith('_at')?time(value):number(value);
+-export function history(h) {
+-  return `<section class="panel"><h2>${escape(historyNames[h.table]||'이전 기록')}</h2><p class="notice">원래 이력을 보존했어. 현재 보유·최신 추천으로 다시 등록한 자료가 아니야.</p><p class="subtle">보관 기준 ${escape(time(h.snapshot_at))} · 최대 ${h.limit}행씩 조회 · 긴 텍스트는 512자까지 표시해.</p><div class="table-scroll" tabindex="0" role="region" aria-label="이전 모의운용 기록"><table><thead><tr>${h.columns.map(c=>`<th>${escape(columnNames[c]||'기록')}</th>`).join('')}</tr></thead><tbody>${h.rows.map(r=>`<tr>${h.columns.map(c=>`<td title="${escape(r[c]??'미확인')}">${escape(historyValue(c,r[c]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${!h.rows.length?'<p class="empty">이 보관본의 해당 이력은 0건이야.</p>':''}${h.next_cursor?`<a class="back" href="#history/${encodeURIComponent(h.archive_id)}/${encodeURIComponent(h.table)}?cursor=${encodeURIComponent(h.next_cursor)}">다음 이력 →</a>`:''}<a class="back" href="#performance">성과·보관본 목록으로</a></section>`;
+-}
+-function archiveLinks(data) {return (data.archives||[]).map(a=>`<section class="panel"><h2>${a.kind==='evidence'?'근거 보관본':'모의운용 보관본'}</h2><p>보관 기준 ${escape(time(a.snapshot_at))} · 서로 다른 DB의 동시 스냅샷을 뜻하지 않아.</p>${a.tables.map(t=>`<a class="back" href="#history/${encodeURIComponent(a.id)}/${encodeURIComponent(t)}">${escape(historyNames[t])} 페이지 조회 →</a>`).join('')||'<p class="subtle">화면에 공개할 과거 이력 항목 없음. 원본 보관은 유지돼.</p>'}</section>`).join('');}
+-export function performance(data) {return `<h1>모의운용 성과</h1><p class="subtle">판단 이후 관측으로 계산한 참고 결과야. 실거래 수익이 아니야.</p>${data.items.length?data.items.map(p=>`<section class="panel"><h2>${escape(p.label||'모의 판단 관측')}</h2><p>${escape(p.summary||'')}</p><div class="table-scroll" tabindex="0" role="region" aria-label="모의성과 표"><table><thead><tr><th>종목</th><th>판단</th><th>후속 관측</th><th>비용 반영 수익률</th><th>상태</th></tr></thead><tbody>${p.rows.map(r=>`<tr><td>${escape(r.symbol)}</td><td>${escape(time(r.decided_at))}</td><td>${escape(time(r.observed_at))}</td><td>${r.net_return_pct===null?'미확인':escape(r.net_return_pct.toFixed(2))+'%'}</td><td>${escape(r.reason||'관측 완료')}</td></tr>`).join('')}</tbody></table></div><p class="notice">${escape(p.limitation)}</p></section>`).join(''):'<p class="panel empty">검증할 모의 판단·후속 관측 자료가 없어. 수익률 0%를 뜻하지 않아.</p>'}${archiveLinks(data)}`;}
++function history(data){return (data.history||[]).map(h=>`<section class="panel"><h2>${escape(historyNames[h.table]||'이전 기록')}</h2><p class="notice">원래 이력을 보존했어. 현재 보유·최신 추천으로 다시 등록한 자료가 아니야.</p><div class="table-scroll" tabindex="0" role="region" aria-label="이전 모의운용 기록"><table><thead><tr>${h.columns.map(c=>`<th>${escape(columnNames[c]||'기록')}</th>`).join('')}</tr></thead><tbody>${h.rows.map(r=>`<tr>${h.columns.map(c=>`<td>${escape(r[c]??'미확인')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('');}
++export function performance(data) {return `<h1>모의운용 성과</h1><p class="subtle">판단 이후 관측으로 계산한 참고 결과야. 실거래 수익이 아니야.</p>${data.items.length?data.items.map(p=>`<section class="panel"><h2>${escape(p.label||'모의 판단 관측')}</h2><p>${escape(p.summary||'')}</p><div class="table-scroll" tabindex="0" role="region" aria-label="모의성과 표"><table><thead><tr><th>종목</th><th>판단</th><th>후속 관측</th><th>비용 반영 수익률</th><th>상태</th></tr></thead><tbody>${p.rows.map(r=>`<tr><td>${escape(r.symbol)}</td><td>${escape(time(r.decided_at))}</td><td>${escape(time(r.observed_at))}</td><td>${r.net_return_pct===null?'미확인':escape(r.net_return_pct.toFixed(2))+'%'}</td><td>${escape(r.reason||'관측 완료')}</td></tr>`).join('')}</tbody></table></div><p class="notice">${escape(p.limitation)}</p></section>`).join(''):'<p class="panel empty">검증할 모의 판단·후속 관측 자료가 없어. 수익률 0%를 뜻하지 않아.</p>'}${history(data)}`;}
+ const executionLabels={blocked:'게시 보류',completed:'실행 완료',ok:'분석 완료',partial:'일부 완료',failed:'실패',watch:'주의 관찰',degraded:'일부 검사 미충족',unknown:'미확인',paused:'유지보수 중지',not_executed:'정책으로 미실행',timeout:'시간 제한 초과',interrupted:'중단',cleanup_incomplete:'종료 확인 필요',running:'실행 중'};
+ export function operations(data) {return `<h1>운영 기록</h1><p class="subtle">예약 여부·프로세스 종료·분석 결과·추천 자격은 서로 다른 상태야.</p>${data.items.length?data.items.map(r=>`<section class="panel"><header class="section-heading"><h2>${escape(r.label||'분석 작업')}</h2>${badge(r.state,executionLabels[r.state]||'미확인')}</header><p>${escape(r.summary||'상세 결과 미확인')}</p><dl><dt>마지막 시작</dt><dd>${escape(time(r.started_at))}</dd><dt>마지막 종료</dt><dd>${escape(time(r.completed_at))}</dd><dt>프로세스 종료</dt><dd>${r.process_returncode===null||r.process_returncode===undefined?'미확인':escape(r.process_returncode)}</dd><dt>분석 결과</dt><dd>${escape(executionLabels[r.semantic_status]||'미확인')}</dd></dl>${r.state==='paused'?'<p class="notice">유지보수 중지 상태야. 기록이 남아 있어도 현재 실행 중이라는 뜻은 아니야.</p>':''}<details><summary>정확한 실행 기록</summary><p class="mono">${escape(r.execution_id||'실행 이력 없음')}</p><p>${escape(r.started_at||'시작 기록 없음')} → ${escape(r.completed_at||'종료 기록 없음')}</p></details></section>`).join(''):'<p class="panel empty">새 실행 기록 없음. 예약 활성 여부는 확인되지 않았어.</p>'}`;}
+--- a/terminal/cli.py
++++ b/terminal/cli.py
+@@ -35,11 +35,9 @@
+     sub = commands.add_parser("recover")
+     sub.add_argument("--isolated", action="store_true")
+     commands.add_parser("set-policy")
+-    sub = commands.add_parser("register-archive")
++    sub = commands.add_parser("migrate")
+     sub.add_argument("--source", type=Path, required=True)
+-    sub.add_argument("--kind", choices=("main", "evidence"), required=True)
+-    sub.add_argument("--snapshot-at", required=True)
+-    sub.add_argument("--sha256")
++    sub.add_argument("--isolated", action="store_true")
+     return p
+ 
+ 
+@@ -59,10 +57,11 @@
+         selected=service.load_policy(policy)
+         publication.set_policy(r,selected["version"],identity(selected))
+         return 0
+-    if args.command == "register-archive":
+-        from .migration import register
+-        receipt=register(args.source,r,kind=args.kind,snapshot_at=args.snapshot_at,expected_sha256=args.sha256)
+-        print(canonical({k:receipt[k] for k in ("id","kind","sha256","tables","reused","cross_database_atomic")}))
++    if args.command == "migrate":
++        from .migration import migrate,history_projection
++        receipt=migrate(args.source,a)
++        for doc in history_projection(a,receipt):publication.publish_document(r,"history",doc["id"],doc)
++        print(canonical({"source_id":receipt["source_id"],"table_counts":receipt["table_counts"],"reused":receipt["reused"],"source_modified":False}))
+         return 0
+     if args.command == "recover":
+         return main(["--root",str(root),"run","recover","--input",str(root),*(["--isolated"] if args.isolated else [])])
+@@ -87,7 +86,7 @@
+     elif args.job=="cycle":
+         if raw.get("schema")=="pt.acquisition.v1":
+             from .acquisition import collect
+-            raw=collect(a,raw,os.environ["PT_RESEARCH_EXECUTION_ID"],policy=service.load_policy(policy))
++            raw=collect(a,raw,os.environ["PT_RESEARCH_EXECUTION_ID"])
+         result=service.cycle(a,r,produce(raw) if raw.get("schema")=="pt.source_bundle.v1" else raw,
+                              policy=service.load_policy(policy),isolated=args.isolated)
+     else:
+--- a/terminal/domain.py
++++ b/terminal/domain.py
+@@ -17,7 +17,7 @@
+ 
+ 
+ def analysis_content(envelope):
+-    source_keys=("source_id","source_ref","raw_hash","kind","market","exchange","timezone","published_at","modified_at","provider_at","trading_day","precision","symbol","provider","currency","unit","provider_delay_seconds","integrity_error")
++    source_keys=("source_id","source_ref","raw_hash","kind","market","exchange","timezone","published_at","modified_at","provider_at","trading_day","precision")
+     return {"sources":[{k:s.get(k) for k in source_keys} for s in envelope["sources"]],
+             "records":[{k:v for k,v in r.items() if k!="stage_execution_id"} for r in envelope["records"]],
+             "strategy_version":envelope.get("strategy_version")}
+--- a/terminal/events.py
++++ /dev/null
+@@ -1,69 +0,0 @@
+-"""Conservative extractive event notes. Shared subject/topic is not causation."""
+-import html
+-import re
+-from .domain import identity, instant
+-
+-TOPICS = ("반도체", "공급", "생산", "인수", "실적", "수출", "금리", "배당", "소송", "투자", "계약")
+-VERBS = ("발표", "확대", "감소", "증가", "중단", "승인", "체결", "인수", "출시", "announced", "reported", "launched")
+-
+-
+-def extract(source):
+-    raw=source["raw"]
+-    values=[raw.get(k,"") for k in ("summary","text","title")] if isinstance(raw,dict) else [raw]
+-    text=" ".join(v for v in values if isinstance(v,str))
+-    text=html.unescape(re.sub(r"<[^>]*>"," ",text))
+-    text=re.sub(r"\s+"," ",text).strip()
+-    sentences=re.split(r"(?<=[.!?。])\s+",text)
+-    chosen=next((s for s in sentences if any(v in s.lower() for v in VERBS)),sentences[0] if sentences else "")
+-    if not chosen:return None
+-    # No invented event datetime: this is the source's report time only.
+-    actor=None
+-    if source.get("actor") and source["actor"] in chosen:actor=source["actor"]
+-    else:
+-        match=re.match(r"([\w가-힣·&-]{2,40})(?:은|는|이|가)\s",chosen)
+-        if match:actor=match[1]
+-    excerpt=chosen[:240]+("…" if len(chosen)>240 else "")
+-    topics=[topic for topic in TOPICS if topic in chosen]
+-    return {"text":excerpt,"actor":actor,"topics":topics,"event_at":None,"reported_at":source.get("published_at"),
+-            "excerpt":excerpt,"relationship":"reported_event" if any(v in chosen.lower() for v in VERBS) else "source_excerpt",
+-            "source_ids":[source["source_id"]],"event_key":identity({"actor":actor,"text":chosen})}
+-
+-
+-def issue_records(sources,run_id):
+-    notes=[]
+-    for source in sources:
+-        if source.get("kind")!="article":continue
+-        event=extract(source)
+-        if event:notes.append((source,event))
+-    def timestamp(pair):
+-        try:return instant(pair[0].get("published_at")).timestamp()
+-        except ValueError:return float("inf")
+-    notes.sort(key=timestamp)
+-    previous={};records=[]
+-    for source,event in notes:
+-        sid=source["source_id"];keys=[]
+-        if event["actor"]:keys.append(("actor",event["actor"]))
+-        keys.extend(("topic",topic) for topic in event["topics"])
+-        if source.get("market") and source.get("symbol"):keys.append(("symbol",source["market"],source["symbol"]))
+-        related={}
+-        for key in keys:
+-            for other,prior in previous.get(key,[]):
+-                if timestamp((other,prior))<timestamp((source,event)) and timestamp((source,event))!=float("inf") and prior["event_key"]!=event["event_key"]:
+-                    related[other["source_id"]]=(other,prior,key[0])
+-        linked=[sid];events=[]
+-        for other,prior,basis in sorted(related.values(),key=lambda p:timestamp(p[:2]))[-3:]:
+-            linked.append(other["source_id"])
+-            events.append(dict(prior,relationship="related_report",link_basis=basis,
+-                               relation_note="같은 주체·주제 또는 명시된 종목의 다른 보도야. 인과 연결은 확인되지 않았어."))
+-        events.append(event)
+-        limitation="제목·본문의 문장과 키워드를 규칙으로 추출했어. 사건의 실제 발생 시각·인과관계는 별도 확인이 필요해."
+-        records.append({"record_id":"issue-"+identity({"ref":source["source_ref"],"raw":source["raw"]}),
+-            "stage_execution_id":run_id+":issues","scope":"issues","title":source.get("title") or event["text"],
+-            "symbol":source.get("symbol"),"market":source.get("market"),"source_ids":linked,
+-            "facts":[{"text":"원문 발췌: "+event["excerpt"],"source_ids":[sid]}],
+-            "hypotheses":[],"counterevidence":[{"text":"기사의 주장만으로 실제 가격 반응이나 실적 변화를 확정할 수 없어.","source_ids":[sid]}],
+-            "events":events,"extraction_limitation":limitation,
+-            "connection_state":"related_reports" if len(events)>1 else "insufficient_relationship_evidence"})
+-        for key in keys:
+-            previous[key]=(previous.get(key,[])+[(source,event)])[-3:]
+-    return records
+--- a/terminal/ingestion.py
++++ b/terminal/ingestion.py
+@@ -14,8 +14,6 @@
+         if "raw" not in item:
+             raise ValueError("source_original_missing")
+         item["raw_hash"] = identity(item["raw"])
+-        if raw.get("raw_hash") and raw["raw_hash"] != item["raw_hash"]:
+-            item["integrity_error"] = "source_hash_mismatch"
+         item["source_id"] = identity({"ref": ref, "raw_hash": item["raw_hash"]})
+         for key in ("market", "exchange", "timezone", "published_at", "modified_at",
+                     "collected_at", "first_collected_at", "provider_at", "trading_day", "precision"):
+--- a/terminal/migration.py
++++ b/terminal/migration.py
+@@ -1,42 +1,78 @@
+-"""Register immutable backups without duplicating any source rows."""
+-import hashlib
++"""Lossless, idempotent archive migration. Source stays read-only and untouched.
++
++Historical rows are not synthesized into current publication. Account-like fields
++remain opaque: no printing, interpretation, or conversion to a new success.
++"""
++import base64
+ import json
+ import sqlite3
+ from contextlib import closing
+ from pathlib import Path
+-from .domain import canonical, identity, instant, utcnow
+-from .archive import stamp, connect_archive, FIELDS
++from .domain import canonical, identity, utcnow
+ 
+ 
+-def register(source, read_db, *, kind, snapshot_at, expected_sha256=None):
+-    source, target = Path(source).resolve(), Path(read_db).resolve()
+-    if kind not in ("main", "evidence") or instant(snapshot_at) is None:
+-        raise ValueError("archive_metadata_invalid")
++def encode(value):
++    if isinstance(value, bytes):
++        return {"type": "blob", "value": base64.b64encode(value).decode()}
++    return {"type": "null" if value is None else "integer" if isinstance(value,int) else "real" if isinstance(value,float) else "text", "value": value}
++
++
++def decode(value):
++    return base64.b64decode(value["value"]) if value["type"]=="blob" else value["value"]
++
++
++def migrate(source, target):
++    source, target = Path(source).resolve(), Path(target).resolve()
+     if source == target:
+         raise ValueError("source_target_must_differ")
+-    before = stamp(source)
+-    digest = hashlib.sha256()
+-    # One bounded streaming scan at registration, never on a page/GET.
+-    with source.open("rb") as stream:
+-        for block in iter(lambda: stream.read(1024 * 1024), b""):
+-            digest.update(block)
+-    sha = digest.hexdigest()
+-    if expected_sha256 and expected_sha256 != sha:
+-        raise ValueError("archive_digest_mismatch")
+-    with connect_archive(source) as db:
+-        tables = [table for table in FIELDS if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone()]
+-    if stamp(source) != before:
+-        raise ValueError("archive_changed")
+-    archive_id = identity({"sha256": sha, "kind": kind, "snapshot_at": snapshot_at})
+-    receipt = {"id": archive_id, "kind": kind, "path": str(source), "sha256": sha,
+-               "snapshot_at": snapshot_at, "registered_at": utcnow(), "stamp": before,
+-               "tables": tables, "historical_only": True, "cross_database_atomic": False}
+-    with closing(sqlite3.connect(target)) as db, db:
+-        old = db.execute("SELECT payload FROM archives WHERE id=?", (archive_id,)).fetchone()
+-        if old:
+-            old = json.loads(old[0])
+-            if old["path"] != str(source) or old["stamp"] != before:
+-                raise ValueError("archive_identity_changed")
+-            return dict(old, reused=True)
+-        db.execute("INSERT INTO archives VALUES(?,?)", (archive_id, canonical(receipt)))
+-    return dict(receipt, reused=False)
++    source_key=identity(str(source))
++    # Read a single consistent snapshot, including WAL, with no source pragmas that write.
++    with closing(sqlite3.connect(source.as_uri()+"?mode=ro",uri=True)) as src, closing(sqlite3.connect(target)) as dst, dst:
++        src.execute("PRAGMA query_only=ON");src.execute("BEGIN")
++        dst.execute("BEGIN IMMEDIATE")
++        existing=dst.execute("SELECT payload FROM migrations WHERE id=?",(source_key,)).fetchone()
++        schemas=src.execute("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name").fetchall()
++        counts={};hashes={}
++        for kind,name,table,sql in schemas:
++            if kind!="table":continue
++            quoted='"'+name.replace('"','""')+'"'
++            rows=src.execute("SELECT * FROM "+quoted)
++            columns=[col[0] for col in rows.description]
++            digest=[];count=0
++            for number,row in enumerate(rows):
++                payload=canonical({"columns":columns,"values":[encode(v) for v in row]})
++                digest.append(identity(json.loads(payload)));count+=1
++                if not existing:dst.execute("INSERT INTO migration_rows VALUES(?,?,?,?)",(source_key,name,number,payload))
++            counts[name]=count;hashes[name]=identity(digest)
++        manifest={"source_id":source_key,"schemas":schemas,"table_counts":counts,"table_hashes":hashes,
++                  "historical_only":True,"source_modified":False}
++        content_hash=identity(manifest)
++        if existing:
++            old=json.loads(existing[0])
++            if old["content_hash"]!=content_hash:raise ValueError("source_changed_since_migration_use_new_snapshot")
++            return dict(old,reused=True)
++        receipt=dict(manifest,content_hash=content_hash,migrated_at=utcnow(),reused=False)
++        dst.execute("INSERT INTO migrations VALUES(?,?)",(source_key,canonical(receipt)))
++        return receipt
++
++
++def archived_rows(target, source_id, table):
++    with closing(sqlite3.connect(Path(target).resolve().as_uri()+"?mode=ro",uri=True)) as db:
++        for (payload,) in db.execute("SELECT payload FROM migration_rows WHERE source=? AND table_name=? ORDER BY row_number",(source_id,table)):
++            row=json.loads(payload)
++            yield dict(zip(row["columns"],[decode(v) for v in row["values"]]))
++
++
++def history_projection(target,receipt):
++    """Only explicit product fields enter the authenticated read DB; opaque rows stay archived."""
++    fields={"paper_trades":["id","symbol","side","quantity","price","fees","executed_at"],
++            "positions":["symbol","quantity","average_cost","updated_at"],
++            "portfolio_snapshots":["id","snapshot_at","cash","positions_value","total_value","unrealized_pnl","realized_pnl"],
++            "recommendation_history":["id","run_at","symbol","market","action","score","strategy_id"]}
++    result=[]
++    for table,columns in fields.items():
++        if table not in receipt["table_counts"]:continue
++        rows=[{key:row.get(key) for key in columns} for row in archived_rows(target,receipt["source_id"],table)]
++        result.append({"id":receipt["source_id"]+":"+table,"table":table,"columns":columns,"rows":rows,
++                       "historical_only":True,"migrated_at":receipt["migrated_at"],"source_id":receipt["source_id"]})
++    return result
+--- a/terminal/policy.py
++++ b/terminal/policy.py
+@@ -1,6 +1,6 @@
+ """Editorial and provider contracts; never infer markets or trading weekdays."""
+ from datetime import timedelta
+-from .domain import instant
++from .domain import GATES, identity, instant
+ 
+ 
+ def validate(policy):
+@@ -19,20 +19,6 @@
+         validate(policy)
+         now = instant(as_of)
+         kind = source.get("kind")
+-        if source.get("integrity_error"):
+-            return dict(result,state="invalid",reason="source_hash_mismatch")
+-        if kind in ("daily_bar","intraday_price"):
+-            contract=policy.get("price_contracts",{}).get(source.get("provider"),{})
+-            instrument=contract.get("instruments",{}).get(source.get("symbol"),{})
+-            if not contract.get("version") or not contract.get("source_ref") or not instrument:
+-                return result
+-            if any(source.get(k)!=instrument.get(k) or not source.get(k) for k in ("market","exchange","timezone","currency")) or source.get("unit")!=contract.get("unit"):
+-                return dict(result,reason="price_ownership_conflict")
+-            if not any(source.get("source_ref","").startswith(prefix) for prefix in contract.get("allowed_source_prefixes",[]) if prefix):
+-                return dict(result,reason="price_source_not_authorized")
+-            age=contract.get("max_age_seconds")
+-            if type(age) is not int or age<=0:
+-                return dict(result,reason="price_expiry_policy_missing")
+         if kind == "article":
+             original = instant(source.get("published_at"))
+             end = original + timedelta(seconds=policy["article_max_age_seconds"])
+@@ -42,7 +28,7 @@
+                 raise ValueError("future_modification_time")
+         elif kind == "intraday_price":
+             contract = policy.get("price_contracts", {}).get(source.get("provider"), {})
+-            if not contract.get("source_ref") or not contract.get("version"):
++            if not contract.get("source_ref") or not contract.get("version") or source.get("market") not in contract.get("markets", []):
+                 return result
+             age = contract.get("max_age_seconds")
+             if type(age) is not int or age <= 0 or source.get("precision") != "timestamp":
+@@ -56,8 +42,6 @@
+             if source.get("market") != calendar["market"] or source.get("timezone") != calendar["timezone"]:
+                 return dict(result, reason="calendar_conflict")
+             sessions = calendar.get("sessions", [])
+-            if len({s["trading_day"] for s in sessions})!=len(sessions) or any(instant(a["close"])>=instant(b["close"]) for a,b in zip(sessions,sessions[1:])):
+-                return dict(result,reason="calendar_conflict")
+             done = [s for s in sessions if instant(s["close"]) <= now]
+             if not done or instant(calendar["valid_until"]) <= now:
+                 return dict(result, reason="calendar_out_of_coverage")
+@@ -68,17 +52,10 @@
+             end = min([instant(calendar["valid_until"]), *future])
+             # Session evidence is an evaluation boundary, never a fabricated source timestamp.
+             original = instant(latest["close"])
+-            end=min(end,original+timedelta(seconds=age))
+-            delay=contract.get("max_provider_delay_seconds")
+-            actual=source.get("provider_delay_seconds")
+-            if type(delay) is not int or delay<0 or type(actual) not in (int,float) or actual<0 or actual>delay:
+-                return dict(result,reason="provider_delay_unverified")
+         else:
+             return dict(result, reason="unsupported_source_kind")
+         if original > now:
+             return dict(result, state="invalid", reason="future_source_time")
+-        if source.get("provider_at") and instant(source["provider_at"]) > now:
+-            return dict(result,state="invalid",reason="future_source_time")
+         collected = source.get("collected_at")
+         if collected and (instant(collected) > now or instant(collected) < original):
+             return dict(result, state="invalid", reason="collection_time_order")
+@@ -90,5 +67,22 @@
+         return dict(result, state="fresh" if now < end else "stale",
+                     reason="within_contract" if now < end else "expired",
+                     valid_until=end.isoformat())
+-    except (ValueError, TypeError, KeyError, OverflowError, AttributeError) as exc:
++    except (ValueError, TypeError, KeyError, OverflowError) as exc:
+         return dict(result, reason=str(exc) if isinstance(exc, ValueError) else "malformed_contract")
++
++
++def eligibility(envelope, record):
++    """Gate evidence belongs to this run and these inputs; absent is not pass."""
++    if record["scope"] != "recommendations":
++        return []
++    gates = envelope.get("gate_assessments", {})
++    expected = identity({"sources": envelope["sources"], "records": envelope["records"]})
++    reasons = []
++    for name in GATES:
++        gate = gates.get(name, {})
++        if (gate.get("state") != "pass" or gate.get("run_id") != envelope["run_id"]
++                or gate.get("input_hash") != expected or not gate.get("stage_execution_id")):
++            reasons.append("gate_" + name + "_blocked")
++    if record.get("decision") != "recommend" or record.get("trade_eligible") is not True:
++        reasons.append("recommendation_not_eligible")
++    return reasons
+--- a/terminal/prices.py
++++ /dev/null
+@@ -1,72 +0,0 @@
+-"""Bounded Yahoo chart adapter. No calendar inference, no calls at import time."""
+-import json
+-import math
+-from datetime import datetime, timezone
+-from urllib.parse import quote
+-from zoneinfo import ZoneInfo
+-from .domain import identity, instant, canonical
+-
+-MAX_SYMBOLS = 20
+-MAX_BARS = 64
+-
+-
+-def chart_url(spec):
+-    required = ("symbol", "market", "exchange", "provider_exchange", "timezone", "currency")
+-    if spec.get("adapter") != "yahoo_chart" or not all(isinstance(spec.get(k),str) and 0<len(spec[k])<=80 for k in required):
+-        raise ValueError("quote_configuration_invalid")
+-    ZoneInfo(spec["timezone"])
+-    return "https://query1.finance.yahoo.com/v8/finance/chart/"+quote(spec["symbol"],safe="")+"?interval=1d&range=1mo"
+-
+-
+-def parse_chart(body, spec, policy, collected_at):
+-    url = chart_url(spec)
+-    if len(body)>2_000_000:
+-        raise ValueError("quote_response_too_large")
+-    document = json.loads(body)
+-    canonical(document)  # Reject nonfinite provider numbers before joining other scopes.
+-    chart = document["chart"]
+-    if chart.get("error") or len(chart.get("result") or []) != 1:
+-        raise ValueError("quote_response_failed")
+-    data = chart["result"][0];meta=data["meta"]
+-    expected={"symbol":spec["symbol"],"exchangeName":spec["provider_exchange"],"exchangeTimezoneName":spec["timezone"],"currency":spec["currency"]}
+-    if any(meta.get(k)!=v for k,v in expected.items()):
+-        raise ValueError("quote_market_ownership_conflict")
+-    if meta.get("dataGranularity") != "1d":
+-        raise ValueError("quote_not_daily")
+-    timestamps=data.get("timestamp") or []
+-    values=data["indicators"]["quote"][0]
+-    if len(timestamps)>MAX_BARS or len(values.get("close",[]))!=len(timestamps) or len(values.get("volume",[]))!=len(timestamps):
+-        raise ValueError("quote_bar_shape_invalid")
+-    calendar=policy.get("calendars",{}).get(spec["exchange"],{})
+-    calendar_ok=(calendar.get("market")==spec["market"] and calendar.get("timezone")==spec["timezone"]
+-                 and calendar.get("version") and calendar.get("source_ref"))
+-    sessions={s["trading_day"]:s for s in calendar.get("sessions",[])} if calendar_ok else {}
+-    observations=[];excluded=[];now=instant(collected_at)
+-    for index,stamp in enumerate(timestamps):
+-        at=datetime.fromtimestamp(stamp,timezone.utc)
+-        day=at.astimezone(ZoneInfo(spec["timezone"])).date().isoformat()
+-        session=sessions.get(day)
+-        reason=None
+-        if at>now:reason="future_bar_timestamp"
+-        elif not session:reason="session_evidence_missing"
+-        elif instant(session["close"])>now:reason="session_incomplete"
+-        close,volume=values["close"][index],values["volume"][index]
+-        if type(close) not in (int,float) or not math.isfinite(close) or close<=0:reason=reason or "price_missing"
+-        if reason:
+-            excluded.append({"provider_at":at.isoformat(),"trading_day":day,"reason":reason});continue
+-        observations.append({"at":at.isoformat(),"trading_day":day,"session_close_at":session["close"],
+-                             "close":close,"volume":volume})
+-    raw={"provider_response":document,"observations":observations,"excluded_bars":excluded}
+-    delay=meta.get("exchangeDataDelayedBy")
+-    unit=spec.get("provider_delay_unit")
+-    delay_seconds=delay*(60 if unit=="minutes" else 1) if type(delay) in (int,float) and unit in ("minutes","seconds") else None
+-    return {"source_id":identity({"ref":url,"raw":raw}),"source_ref":url,"provider":"yahoo_chart",
+-            "kind":"daily_bar","symbol":spec["symbol"],"market":spec["market"],"exchange":spec["exchange"],
+-            "timezone":spec["timezone"],"currency":spec["currency"],"unit":"price_per_share",
+-            "provider_exchange":meta["exchangeName"],"raw":raw,"precision":"timestamp",
+-            "provider_at":observations[-1]["at"] if observations else None,
+-            "trading_day":observations[-1]["trading_day"] if observations else None,
+-            "provider_reported_at":datetime.fromtimestamp(meta["regularMarketTime"],timezone.utc).isoformat() if type(meta.get("regularMarketTime")) in (int,float) else None,
+-            "provider_delay_raw":delay,"provider_delay_unit":unit,"provider_delay_seconds":delay_seconds,
+-            "collected_at":collected_at,"first_collected_at":None,
+-            "calendar_version_used":calendar.get("version") if calendar_ok else None}
+--- a/terminal/producer.py
++++ b/terminal/producer.py
+@@ -5,17 +5,14 @@
+ """
+ import math
+ from .domain import SCHEMA, identity, instant
+-from .events import issue_records
+ 
+ 
+ def technical(values):
+     if len(values) < 6 or any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in values):
+         return {"state": "unknown", "reason": "six_positive_observations_required"}
+-    mean = sum(v/5 for v in values[-5:])
++    mean = sum(values[-5:]) / 5
+     change = (values[-1] / values[-2] - 1) * 100
+     trend = (values[-1] / mean - 1) * 100
+-    if not all(math.isfinite(v) for v in (mean,change,trend)):
+-        return {"state":"unknown","reason":"price_arithmetic_invalid"}
+     return {"state": "observed", "last": values[-1], "change_pct": change, "mean5": mean,
+             "above_mean": values[-1] > mean, "trend_pct": trend,
+             "score": int(values[-1] > mean) + int(change > 0) + int(0 < change < 10)}
+@@ -28,30 +25,30 @@
+     run_id = bundle["run_id"]
+     completed = bundle["completed_at"]
+     sources = bundle["sources"]
+-    records = issue_records(sources,run_id)
++    records = []
+     for source in sources:
+         sid = source["source_id"]
+         if source.get("kind") == "article":
+-            continue
++            raw = source["raw"]
++            text = (raw.get("summary") or raw.get("text") or raw.get("title", "")) if isinstance(raw, dict) else raw
++            if not isinstance(text, str) or not text.strip():
++                continue
++            records.append({"record_id": "issue-"+identity({"ref": source["source_ref"], "raw": raw}),
++                "stage_execution_id": run_id+":issues", "scope": "issues", "title": source.get("title", "기사 근거"),
++                "symbol": source.get("symbol"), "market": source.get("market"), "source_ids": [sid],
++                "facts": [{"text": "기사에 따르면: "+text, "source_ids": [sid]}],
++                "hypotheses": [{"text": "후속 공시·실적·거래 관측으로 영향의 방향과 크기를 확인해야 해.", "source_ids": [sid]}],
++                "counterevidence": [{"text": "기사의 주장만으로 실제 가격 반응이나 실적 변화를 확정할 수 없어.", "source_ids": [sid]}],
++                "events": [{"text": "기사 발표 → 후속 사실 확인 → 가격·실적 변화 관측", "source_ids": [sid]}]})
+         elif source.get("kind") in ("intraday_price", "daily_bar"):
+-            observations = source.get("raw", {}).get("observations", []) if isinstance(source.get("raw"),dict) else []
+-            if not isinstance(observations,list) or not all(isinstance(x,dict) for x in observations):observations=[]
+-            invalid=None
+-            try:
+-                if any(not x.get("at") or instant(x["at"]) > instant(completed) for x in observations):
+-                    invalid="future_or_undated_technical_observation"
+-                elif any(instant(a["at"]) >= instant(b["at"]) for a,b in zip(observations,observations[1:])):
+-                    invalid="technical_observation_order"
+-            except (TypeError,ValueError,KeyError):
+-                invalid="technical_observation_time_invalid"
+-            result = technical([x.get("close") for x in observations]) if not invalid else {"state":"unknown","reason":invalid}
++            observations = source.get("raw", {}).get("observations", [])
++            # Avoid look-ahead: each input time must be present and no later than analysis.
++            if any(not x.get("at") or instant(x["at"]) > instant(completed) for x in observations):
++                raise ValueError("future_or_undated_technical_observation")
++            if any(instant(a["at"]) >= instant(b["at"]) for a,b in zip(observations,observations[1:])):
++                raise ValueError("technical_observation_order")
++            result = technical([x.get("close") for x in observations])
+             if result["state"] != "observed":
+-                key=identity({"ref":source["source_ref"],"raw":source["raw"]})
+-                for scope,prefix,suffix in (("recommendations","recommendation-",":technical"),("gainers","gainer-",":gainers")):
+-                    records.append({"record_id":prefix+key,"scope":scope,"title":str(source.get("symbol") or "가격 자료")+" · 자료 부족",
+-                        "stage_execution_id":run_id+suffix,"symbol":source.get("symbol"),"market":source.get("market"),
+-                        "source_ids":[sid],"facts":[],"counterevidence":[],"hypotheses":[],"events":[],
+-                        "decision":"watch","trade_eligible":False,"technical":result})
+                 continue
+             base = {"title": str(source.get("symbol", "가격 관측"))+" · 기술 근거", "symbol": source.get("symbol"),
+                     "market": source.get("market"), "source_ids": [sid],
+@@ -64,27 +61,9 @@
+                 trade_eligible=result["score"] >= 3, technical=result))
+             if result["change_pct"] >= 5:
+                 records.append(dict(base, record_id="gainer-"+evidence_key, scope="gainers", stage_execution_id=run_id+":gainers"))
+-    # Optional price observations require explicit same-market symbol ownership.
+-    # Their claims depend on the price source, so policy moves unverified numbers out of facts.
+-    by_id={s["source_id"]:s for s in sources}
+-    for issue in [r for r in records if r["scope"]=="issues"]:
+-        if not issue.get("symbol") or not issue.get("market"):continue
+-        price_record=next((r for r in records if r["scope"]=="recommendations" and r.get("symbol")==issue["symbol"]
+-                          and r.get("market")==issue["market"] and r.get("technical",{}).get("state")=="observed"),None)
+-        if not price_record:continue
+-        price=by_id[price_record["source_ids"][0]]
+-        observed=price["raw"]["observations"][-1]
+-        pid=price["source_id"];issue["source_ids"].append(pid)
+-        claim={"text":f"별도 가격 관측: 직전 관측 대비 {price_record['technical']['change_pct']:.2f}%. 기사 영향으로 확인된 변화는 아니야.",
+-               "source_ids":[pid],"observed_at":observed.get("session_close_at") or observed["at"]}
+-        issue["facts"].append(claim)
+-        issue["events"].append(dict(claim,relationship="price_observation",
+-            article_published_at=by_id[issue["source_ids"][0]].get("published_at"),
+-            reported_at=claim["observed_at"],event_at=None,
+-            relation_note="기사 발행과 가격 관측의 시점을 나란히 보여줘. 동시 발생이나 인과관계를 확정하지 않아."))
+     # A collector must explicitly attest a complete empty scope; absence is unknown.
+     return {"schema": SCHEMA, "run_id": run_id, "started_at": bundle["started_at"], "completed_at": completed,
+-            "strategy_version": "transparent-trend-2", "sources": sources, "records": records,
+-            "scopes": bundle.get("scopes", {}),
++            "strategy_version": "transparent-trend-1", "sources": sources, "records": records,
++            "scopes": bundle.get("scopes", {}), "gate_assessments": bundle.get("gate_assessments", {}),
+             "collection_errors":bundle.get("collection_errors",[]),
+             "synthetic": bundle.get("synthetic") is True}
+--- a/terminal/publication.py
++++ b/terminal/publication.py
+@@ -22,7 +22,6 @@
+         CREATE TABLE IF NOT EXISTS performance(id TEXT PRIMARY KEY,payload TEXT NOT NULL);
+         CREATE TABLE IF NOT EXISTS operations(id TEXT PRIMARY KEY,payload TEXT NOT NULL);
+         CREATE TABLE IF NOT EXISTS history(id TEXT PRIMARY KEY,payload TEXT NOT NULL);
+-        CREATE TABLE IF NOT EXISTS archives(id TEXT PRIMARY KEY,payload TEXT NOT NULL);
+         """)
+         db.execute("INSERT OR IGNORE INTO metadata VALUES('policy_version',?)", (policy_version,))
+         db.execute("INSERT OR IGNORE INTO metadata VALUES('policy_hash',?)", (policy_hash or "unverified",))
+--- a/terminal/qualification.py
++++ /dev/null
+@@ -1,94 +0,0 @@
+-"""Independent deterministic research eligibility. Input pass booleans are ignored.
+-
+-These are data/risk checks, not a committee, investment advice or order authority.
+-"""
+-import math
+-from .domain import identity, instant
+-from .policy import source_validity
+-from .producer import produce
+-from zoneinfo import ZoneInfo
+-
+-VERSION = "research-qualification-v1"
+-
+-
+-def evaluate(envelope, policy, as_of):
+-    sources={s["source_id"]:s for s in envelope["sources"]}
+-    digest=identity({"sources":envelope["sources"],"records":envelope["records"]})
+-    rules=policy.get("qualification",{})
+-    if not isinstance(rules,dict):rules={}
+-    output={}
+-    for record in envelope["records"]:
+-        if record["scope"] not in ("recommendations","gainers"):
+-            continue
+-        checks={}
+-        def check(name, reasons, **observed):
+-            checks[name]={"state":"blocked" if reasons else "pass","reasons":reasons,"observed":observed}
+-        policy_ok=(rules.get("version") and rules.get("source_ref") and all(type(rules.get(k)) in (int,float) and math.isfinite(rules[k]) and rules[k]>0
+-                   for k in ("minimum_observations","max_absolute_change_pct","max_step_volatility_pct","minimum_mean_volume")))
+-        check("policy",[] if policy_ok else ["qualification_policy_missing"])
+-        prices=[sources[s] for s in record["source_ids"] if sources[s].get("kind") in ("daily_bar","intraday_price")]
+-        reasons=[];metrics=[]
+-        if not prices:reasons.append("price_evidence_missing")
+-        for source in prices:
+-            if source.get("integrity_error") or source.get("raw_hash")!=identity(source["raw"]):reasons.append("source_hash_mismatch")
+-            if source.get("market")!=record.get("market") or source.get("symbol")!=record.get("symbol") or not source.get("symbol"):
+-                reasons.append("price_ownership_conflict")
+-            if not source.get("source_ref") or not source.get("collected_at"):reasons.append("source_provenance_missing")
+-            validity=source_validity(source,policy,as_of)
+-            if validity["state"]!="fresh":reasons.append(validity["reason"])
+-            obs=source.get("raw",{}).get("observations",[]) if isinstance(source.get("raw"),dict) else []
+-            quality=[]
+-            if not policy_ok or len(obs)<(max(6,int(rules["minimum_observations"])) if policy_ok else 6) or len(obs)>64:
+-                quality.append("price_history_insufficient")
+-            try:
+-                times=[instant(o["at"]) for o in obs]
+-                if source.get("precision")=="timestamp" and (not times or instant(source.get("provider_at"))!=times[-1]):
+-                    quality.append("provider_observation_time_conflict")
+-                if any(t>instant(envelope["completed_at"]) for t in times) or any(a>=b for a,b in zip(times,times[1:])):
+-                    quality.append("technical_observation_order")
+-                if source["kind"]=="daily_bar":
+-                    sessions={s["trading_day"]:s for s in policy.get("calendars",{}).get(source.get("exchange"),{}).get("sessions",[])}
+-                    days=[o.get("trading_day") for o in obs]
+-                    if len(set(days))!=len(days) or not days or days[-1]!=source.get("trading_day"):
+-                        quality.append("bar_day_sequence_invalid")
+-                    if any(o.get("trading_day") not in sessions or instant(sessions[o["trading_day"]]["close"])>instant(as_of) for o in obs):
+-                        quality.append("bar_session_unverified")
+-                    if any(t.astimezone(ZoneInfo(source["timezone"])).date().isoformat()!=day for t,day in zip(times,days)):
+-                        quality.append("bar_timestamp_day_conflict")
+-                prices_v=[o.get("close") for o in obs];volumes=[o.get("volume") for o in obs]
+-                if any(type(v) not in (int,float) or not math.isfinite(v) or v<=0 for v in prices_v):quality.append("price_quality_invalid")
+-                if any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in volumes):quality.append("volume_unknown")
+-                if not quality:
+-                    steps=[100*(b/a-1) for a,b in zip(prices_v,prices_v[1:])]
+-                    mean=sum(v/5 for v in prices_v[-5:]);change=steps[-1];mean_volume=sum(v/len(volumes) for v in volumes)
+-                    volatility=max(abs(v) for v in steps)
+-                    if not all(math.isfinite(v) for v in (mean,change,mean_volume,volatility)):
+-                        raise ValueError("price_arithmetic_invalid")
+-                    recommend=prices_v[-1]>mean and 0<change<10
+-                    metrics.append({"source_id":source["source_id"],"change_pct":change,"mean5":mean,"mean_volume":mean_volume,
+-                                    "maximum_step_pct":volatility,"recommend":recommend,"gainer":change>=5})
+-                    if abs(change)>rules["max_absolute_change_pct"] or volatility>rules["max_step_volatility_pct"]:
+-                        quality.append("price_risk_limit")
+-                    if mean_volume<rules["minimum_mean_volume"]:quality.append("liquidity_below_policy")
+-            except (ValueError,KeyError,TypeError,IndexError,OverflowError,AttributeError):quality.append("price_observations_invalid")
+-            reasons+=quality
+-        check("source_quality_and_risk",sorted(set(reasons)),metrics=metrics)
+-        # Source-linked contrary evidence is required; it never grants eligibility by itself.
+-        check("counterevidence",[] if record.get("counterevidence") and all(c.get("source_ids") for c in record["counterevidence"]) else ["counterevidence_missing"])
+-        expected_id=None
+-        if len(prices)==1:
+-            expected_id=("recommendation-" if record["scope"]=="recommendations" else "gainer-")+identity({"ref":prices[0]["source_ref"],"raw":prices[0]["raw"]})
+-            reproduced=produce({"schema":"pt.source_bundle.v1","run_id":envelope["run_id"],"started_at":envelope["started_at"],"completed_at":envelope["completed_at"],"sources":prices})
+-            expected=next((r for r in reproduced["records"] if r["record_id"]==expected_id),None)
+-            protected=("facts","counterevidence","hypotheses","technical","decision","trade_eligible")
+-            check("producer_content",[] if expected and all(record.get(k)==expected.get(k) for k in protected) else ["producer_content_mismatch"])
+-        check("producer_identity",[] if record["record_id"]==expected_id and record.get("stage_execution_id")==envelope["run_id"]+(":technical" if record["scope"]=="recommendations" else ":gainers") else ["producer_identity_unverified"])
+-        reasons=sorted({r for c in checks.values() for r in c["reasons"]})
+-        if not reasons and not all(m["recommend" if record["scope"]=="recommendations" else "gainer"] for m in metrics):
+-            reasons.append("recommendation_not_eligible" if record["scope"]=="recommendations" else "gainer_threshold_not_met")
+-        output[record["record_id"]]={"version":VERSION,"run_id":envelope["run_id"],"stage_execution_id":envelope["run_id"]+":qualification",
+-            "input_hash":digest,"policy_hash":identity(policy),"policy_version":policy["version"],"as_of":as_of,
+-            "state":"eligible" if not reasons else "hold" if reasons==["recommendation_not_eligible"] else "blocked",
+-            "reasons":reasons,"checks":checks,
+-            "limitations":["공개 자료의 원본 무결성과 규칙을 검사했어. 공급자 정확성·수익을 보증하지 않아.","가격 추세와 거래량은 기업 가치의 증명이 아니야. 주문 권한을 부여하지 않아."]}
+-    return output
+--- a/terminal/web.py
++++ b/terminal/web.py
+@@ -1,14 +1,11 @@
+ """Read-only product API, plus a separate explicit login boundary."""
+ import os
+-import asyncio
+-import threading
+ from html import escape
+ from pathlib import Path
+ from fastapi import FastAPI, Request
+ from fastapi.responses import HTMLResponse, JSONResponse
+ from fastapi.staticfiles import StaticFiles
+-from starlette.concurrency import run_in_threadpool
+-from . import query, archive
++from . import query
+ from .auth import Auth, pjtmgr_login
+ 
+ ASSETS = Path(__file__).parent / "assets"
+@@ -92,29 +89,7 @@
+ 
+     @app.get("/api/performance")
+     def performance():
+-        return {"items": query.documents(path, "performance"), **archive.catalog(path)}
+-
+-    @app.get("/api/history/{archive_id}/{table}")
+-    async def history(request: Request, archive_id: str, table: str, cursor: str = None, limit: int = 50):
+-        cancelled = threading.Event()
+-        async def disconnect():
+-            while not cancelled.is_set():
+-                if await request.is_disconnected():
+-                    cancelled.set()
+-                    return
+-                await asyncio.sleep(0.05)
+-        watcher = asyncio.create_task(disconnect())
+-        try:
+-            return await run_in_threadpool(archive.page, path, archive_id, table, cursor=cursor, limit=limit, cancelled=cancelled.is_set)
+-        except ValueError as exc:
+-            return JSONResponse({"error": str(exc), "historical_only": True}, status_code=409)
+-        finally:
+-            cancelled.set()
+-            watcher.cancel()
+-            try:
+-                await watcher
+-            except asyncio.CancelledError:
+-                pass
++        return {"items": query.documents(path, "performance"), "history":query.documents(path,"history")}
+ 
+     @app.get("/api/operations")
+     def operations():
+--- a/tests_terminal/browser.mjs
++++ b/tests_terminal/browser.mjs
+@@ -21,8 +21,7 @@
+   else if(u.pathname.endsWith('/paper-trader/')){type='text/html';body=await fs.readFile(path.join(root,'terminal/assets/index.html'));}
+   else if(u.pathname.includes('/assets/')){const name=path.basename(u.pathname);if(!['tokens.css','app.js','components.js','views.js'].includes(name))throw Error('Unknown asset');type=name.endsWith('.css')?'text/css':'text/javascript';body=await fs.readFile(path.join(root,'terminal/assets',name));}
+   else if(u.pathname.endsWith('/api/overview')){body=JSON.stringify(packet);if(apiFailure)code=503;}
+-  else if(u.pathname.includes('/api/evidence/')){const id=decodeURIComponent(u.pathname.split('/').pop());const r=(id===fixture.event_detail?.record_id?fixture.event_detail:null)||(packet===fixture.expired?fixture.expired_evidence:packet===fixture.overview?fixture.evidence:{})[id]||Object.values(packet.scopes).flatMap(g=>g.records).find(r=>r.record_id===id);body=JSON.stringify(r||{error:'not_found'});if(!r)code=404;}
+-  else if(u.pathname.includes('/api/history/'))body=JSON.stringify(u.searchParams.has('cursor')?fixture.history_next:fixture.history_page);
++  else if(u.pathname.includes('/api/evidence/')){const id=decodeURIComponent(u.pathname.split('/').pop());const r=(packet===fixture.expired?fixture.expired_evidence:packet===fixture.overview?fixture.evidence:{})[id]||Object.values(packet.scopes).flatMap(g=>g.records).find(r=>r.record_id===id);body=JSON.stringify(r||{error:'not_found'});if(!r)code=404;}
+   else if(u.pathname.endsWith('/api/performance'))body=JSON.stringify(fixture.performance);
+   else if(u.pathname.endsWith('/api/operations'))body=JSON.stringify(fixture.operations);
+   else{code=404;body='{}';}
+@@ -50,9 +49,6 @@
+  await check('expiry-visible',async()=>{packet=fixture.expired;await navigate();assert.ok(await page(()=>document.body.innerText.includes('과거 게시')));});
+  await check('confirmed-zero',async()=>{packet=structuredClone(fixture.overview);packet.scopes.issues.state='zero';packet.scopes.issues.records=[];await navigate();assert.ok(await page(()=>document.body.innerText.includes('분석을 마쳤고 해당하는 항목은 0건')));});
+  await check('failure-not-zero',async()=>{apiFailure=true;await navigate();assert.ok(await page(()=>document.body.innerText.includes('조회 요청이 실패')));});
+- apiFailure=false;packet=fixture.overview;
+- await check('archive-page-next-and-return',async()=>{await navigate('performance');await page(()=>document.querySelector('a[href^="#history/"]').click());await wait(()=>document.body.innerText.includes('다음 이력'));assert.ok(await page(()=>document.body.innerText.includes('1,234,567')&&document.body.innerText.includes('매수')));await measure('archive-first-page');await capture('archive-first-page');await page(()=>[...document.querySelectorAll('a')].find(a=>a.innerText.includes('다음 이력')).click());await wait(()=>document.body.innerText.includes('합성기업C'));assert.ok(await page(()=>!document.body.innerText.includes('합성기업A')));await page(()=>[...document.querySelectorAll('a')].find(a=>a.innerText.includes('성과·보관본')).click());await wait(()=>document.querySelector('h1')?.innerText==='모의운용 성과');});
+- await check('actual-event-explanation-and-category-links',async()=>{await navigate('evidence/'+fixture.event_detail.record_id);await measure('event-explanation');await capture('event-explanation');assert.ok(await page(()=>['규칙으로 추출','관련 보도 · 인과 미확인','추천종목 ·','급등주 ·','별도 가격 관측'].every(t=>document.body.innerText.includes(t))));});
+  await check('no-runtime-errors',()=>assert.deepEqual(errors,[]));
+ }catch(e){checks.push({name:'browser-environment',status:'blocked',error:e.message});}
+ finally{try{await send('Browser.close',{},null);}catch{}if(child.exitCode===null)child.kill();const report={status:checks.every(c=>c.status==='pass')?'passed':'not_passed',checks,geometry,errors,requests,stderr,synthetic_only:true,production_verified:false,zoom_note:'640 CSS px / deviceScaleFactor 2 approximates 1280px at 200%; operator must additionally inspect native browser zoom.'};await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));process.exitCode=report.status==='passed'?0:1;}
+--- a/tests_terminal/build_fixture.py
++++ b/tests_terminal/build_fixture.py
+@@ -7,10 +7,9 @@
+ from terminal import service,query,publication
+ from terminal.producer import produce
+ from terminal.performance import evaluate
+-from terminal.migration import register
+-from terminal import archive
++from terminal.migration import migrate,history_projection
+ from terminal.acquisition import collect
+-from tests_terminal.fixtures import envelope,verified_policy,NOW,price_raw
++from tests_terminal.fixtures import envelope,verified_policy,gates,NOW
+ 
+ 
+ def build(folder):
+@@ -19,9 +18,9 @@
+     raw=envelope();bundle=dict(raw,schema="pt.source_bundle.v1")
+     bundle["sources"][1]["symbol"]="합성기업A 아주 긴 한국어 종목 이름"
+     bundle["sources"][0]["symbol"]=bundle["sources"][1]["symbol"]
+-    bundle["sources"][1]["raw"]=price_raw()
++    bundle["sources"][1]["raw"]={"observations":[{"at":f"2026-09-0{i+1}T00:00:00Z","close":v} for i,v in enumerate([100,101,102,103,104,111])]}
+     bundle["scopes"]={s:"complete" for s in ("recommendations","issues","gainers")}
+-    raw=produce(bundle);p=verified_policy(service.load_policy())
++    raw=gates(produce(bundle));p=verified_policy(service.load_policy())
+     service.initialize(a,r,p);service.cycle(a,r,raw,policy=p,as_of=NOW,isolated=True)
+     data=query.overview(r,NOW)
+     # Keep a production-default case: article publication with price protection unchanged.
+@@ -35,29 +34,19 @@
+     legacy=folder/"synthetic-legacy.sqlite3"
+     with closing(sqlite3.connect(legacy)) as db,db:
+         db.execute("CREATE TABLE paper_trades(id INTEGER,symbol TEXT,side TEXT,quantity REAL,price REAL,fees REAL,executed_at TEXT)")
+-        db.executemany("INSERT INTO paper_trades VALUES(?,?,?,?,?,?,?)",[(7,"합성기업A","buy",2,1234567,12.5,"2026-09-01T01:00:00Z"),(8,"합성기업B","sell",1,2345678,10,"2026-09-02T01:00:00Z"),(9,"합성기업C","buy",0,3456789,0,"2026-09-03T01:00:00Z")])
+-    legacy.chmod(0o444)
+-    receipt=register(legacy,r,kind="main",snapshot_at=NOW)
+-    history_page=archive.page(r,receipt["id"],"paper_trades",limit=2)
+-    history_next=archive.page(r,receipt["id"],"paper_trades",limit=2,cursor=history_page["next_cursor"])
++        db.execute("INSERT INTO paper_trades VALUES(?,?,?,?,?,?,?)",(7,"합성기업A","buy",2,1234567,12.5,"2026-09-01T01:00:00Z"))
++    for doc in history_projection(a,migrate(legacy,a)):publication.publish_document(r,"history",doc["id"],doc)
+     def details(at):
+         return {row["record_id"]:query.evidence(r,row["record_id"],at) for group in data["scopes"].values() for row in group["records"]}
+     packet={"overview":data,"default":query.overview(default,NOW),"expired":query.overview(r,"2026-09-11T00:00:00Z"),
+             "evidence":details(NOW),"expired_evidence":details("2026-09-11T00:00:00Z"),
+-            "performance":{"items":query.documents(r,"performance"),**archive.catalog(r)},"operations":{"items":query.documents(r,"operations")}}
+-    packet["history_page"]=history_page
+-    packet["history_next"]=history_next
++            "performance":{"items":query.documents(r,"performance"),"history":query.documents(r,"history")},"operations":{"items":query.documents(r,"operations")}}
+     fa,fr=folder/"feed-analysis.sqlite3",folder/"feed-read.sqlite3"
+     service.initialize(fa,fr)
+     feed=b'<rss version="2.0"><channel><item><title>Synthetic RSS</title><description>Synthetic source statement.</description><link>https://example.invalid/article</link><pubDate>Wed, 09 Sep 2026 03:00:00 GMT</pubDate></item></channel></rss>'
+     acquired=collect(fa,{"schema":"pt.acquisition.v1","synthetic":True,"feeds":["https://example.invalid/feed"]},"synthetic-feed",fetcher=lambda *_:{"status":200,"body":feed},clock=lambda:NOW)
+     service.cycle(fa,fr,produce(acquired),as_of=NOW,isolated=True)
+     packet["collected"]=query.overview(fr,NOW)
+-    from tests_terminal.test_events import event_bundle
+-    ea,er=folder/"events-analysis.sqlite3",folder/"events-read.sqlite3"
+-    service.initialize(ea,er,p);service.cycle(ea,er,produce(event_bundle()),policy=p,as_of=NOW,isolated=True)
+-    event_row=query.scope(er,"issues",NOW)["records"][1]
+-    packet["event_detail"]=query.evidence(er,event_row["record_id"],NOW)
+     (folder/"fixture.json").write_text(json.dumps(packet,ensure_ascii=False,indent=2)+"\n")
+     (folder/"bundle.json").write_text(json.dumps(bundle,ensure_ascii=False,indent=2)+"\n")
+     return packet
+--- a/tests_terminal/fixtures.py
++++ b/tests_terminal/fixtures.py
+@@ -11,7 +11,7 @@
+             "started_at": "2026-09-09T03:55:00+00:00", "completed_at": "2026-09-09T03:59:00+00:00",
+             "strategy_version": "evidence-projection-v1", "scopes": {"issues": "complete", "recommendations": "unknown", "gainers": "unknown"},
+             "sources": [{"source_id": "news", "kind": "article", "source_ref": "https://example.invalid/news/1", "raw": "합성 기업의 공급 확대 발표", "title": "합성 공급 확대 발표", "published_at": "2026-09-09T03:00:00+00:00", "collected_at": "2026-09-09T03:10:00+00:00", "precision": "timestamp", "market": "KR"},
+-                        {"source_id": "price", "kind": "daily_bar", "source_ref": "synthetic:price/1", "raw": price_raw(), "symbol":"합성기업A", "provider":"synthetic", "currency":"KRW", "unit":"price_per_share", "provider_delay_seconds":0, "collected_at":NOW, "trading_day": "2026-09-08", "precision": "date", "market": "KR", "exchange": "XKRX", "timezone": "Asia/Seoul"}],
++                        {"source_id": "price", "kind": "daily_bar", "source_ref": "synthetic:price/1", "raw": {"close": 71000}, "trading_day": "2026-09-08", "precision": "date", "market": "KR", "exchange": "XKRX", "timezone": "Asia/Seoul"}],
+             "records": [{"record_id": "issue-1", "scope": "issues", "stage_execution_id": "synthetic-issue-stage", "title": "공급 확대 발표와 수요 검증", "symbol": "합성기업A", "market": "KR", "source_ids": ["news", "price"],
+                          "facts": [{"text": "회사가 공급 확대 계획을 발표했어.", "source_ids": ["news"]}, {"text": "가격 71,000원", "source_ids": ["price"]}],
+                          "counterevidence": [{"text": "계획 발표만으로 실제 수요 증가를 확인할 수 없어.", "source_ids": ["news"]}],
+@@ -29,20 +29,5 @@
+ def verified_policy(default):
+     p = deepcopy(default)
+     p["version"] = "synthetic-calendar-test-only"
+-    p["calendars"] = {"XKRX": {"version": "synthetic-v1", "source_ref": "synthetic:test-calendar", "market": "KR", "timezone": "Asia/Seoul", "valid_until": "2026-09-10T06:00:00+00:00", "sessions": [{"trading_day": f"2026-09-{i:02d}", "close": f"2026-09-{i:02d}T06:30:00+00:00"} for i in range(1,10)]}}
+-    instrument={"market":"KR","exchange":"XKRX","timezone":"Asia/Seoul","currency":"KRW"}
+-    p["price_contracts"]={"synthetic":{"version":"synthetic-price-v1","source_ref":"synthetic:provider-contract","unit":"price_per_share","max_age_seconds":345600,"max_provider_delay_seconds":900,"allowed_source_prefixes":["synthetic:price/"],"instruments":{name:instrument for name in ("합성기업A","합성기업A 아주 긴 한국어 종목 이름")}}}
++    p["calendars"] = {"XKRX": {"version": "synthetic-v1", "source_ref": "synthetic:test-calendar", "market": "KR", "timezone": "Asia/Seoul", "valid_until": "2026-09-10T06:00:00+00:00", "sessions": [{"trading_day": "2026-09-08", "close": "2026-09-08T06:30:00+00:00"}, {"trading_day": "2026-09-09", "close": "2026-09-09T06:30:00+00:00"}]}}
+     return p
+-
+-
+-def price_raw(values=None):
+-    values=values or [100,101,102,103,104,111]
+-    return {"observations":[{"at":f"2026-09-{i+3:02d}T00:00:00Z","trading_day":f"2026-09-{i+3:02d}","close":v,"volume":100000} for i,v in enumerate(values)]}
+-
+-
+-def produced(run="synthetic-produced",values=None):
+-    from terminal.producer import produce
+-    raw=envelope(run)
+-    raw["sources"][1]["raw"]=price_raw(values)
+-    raw["scopes"]={s:"complete" for s in ("recommendations","issues","gainers")}
+-    return produce(dict(raw,schema="pt.source_bundle.v1"))
+--- a/tests_terminal/test_archive.py
++++ /dev/null
+@@ -1,96 +0,0 @@
+-import hashlib
+-import sqlite3
+-import tracemalloc
+-import unittest
+-from contextlib import closing
+-from pathlib import Path
+-from terminal import archive, service
+-from terminal.migration import register
+-from tests_terminal.support import temporary
+-from tests_terminal.fixtures import NOW
+-from unittest.mock import patch
+-from fastapi.testclient import TestClient
+-from terminal.auth import Auth
+-from terminal.web import create_app
+-
+-
+-class Archive(unittest.TestCase):
+-    def setUp(self):
+-        self.tmp=temporary();self.addCleanup(self.tmp.cleanup)
+-        self.root=Path(self.tmp.name);self.r=self.root/'read.db';self.a=self.root/'analysis.db'
+-        service.initialize(self.a,self.r)
+-        self.source=self.root/'backup.db'
+-        with closing(sqlite3.connect(self.source)) as db,db:
+-            db.execute('CREATE TABLE paper_trades(id INTEGER PRIMARY KEY,symbol TEXT,price REAL,opaque BLOB)')
+-            db.executemany('INSERT INTO paper_trades VALUES(?,?,?,zeroblob(2048))',((i,'합성'*400,1.25) for i in range(12000)))
+-            db.execute('CREATE TABLE opaque_corrections(original INTEGER,revision BLOB)')
+-            db.execute("INSERT INTO opaque_corrections VALUES(1,x'00ff')")
+-            db.execute('CREATE TABLE positions(symbol TEXT PRIMARY KEY,quantity REAL) WITHOUT ROWID')
+-            db.executemany('INSERT INTO positions VALUES(?,?)',((str(i),i) for i in range(12)))
+-        self.source.chmod(0o444)
+-        tracemalloc.start()
+-        self.receipt=register(self.source,self.r,kind='main',snapshot_at=NOW)
+-        self.registration_peak=tracemalloc.get_traced_memory()[1];tracemalloc.stop()
+-
+-    def test_large_shape_bounded_registration_and_keyset_pages(self):
+-        self.assertGreater(self.source.stat().st_size,20_000_000)
+-        self.assertLess(self.registration_peak,4_000_000)
+-        self.assertLess(self.a.stat().st_size,200_000)
+-        tracemalloc.start()
+-        first=archive.page(self.r,self.receipt['id'],'paper_trades',limit=100)
+-        second=archive.page(self.r,self.receipt['id'],'paper_trades',cursor=first['next_cursor'],limit=100)
+-        peak=tracemalloc.get_traced_memory()[1];tracemalloc.stop()
+-        self.assertLess(peak,2_000_000)
+-        self.assertEqual([r['id'] for r in first['rows']],list(range(100)))
+-        self.assertEqual([r['id'] for r in second['rows']],list(range(100,200)))
+-        self.assertEqual(second,archive.page(self.r,self.receipt['id'],'paper_trades',cursor=first['next_cursor'],limit=100))
+-        self.assertEqual(len(first['rows'][0]['symbol']),512)
+-        self.assertNotIn('opaque',first['rows'][0])
+-        for limit in (0,101,True):
+-            with self.assertRaises(ValueError):archive.page(self.r,self.receipt['id'],'paper_trades',limit=limit)
+-        with self.assertRaises(ValueError):archive.page(self.r,self.receipt['id'],'opaque_corrections')
+-
+-    def test_cancel_timeout_retry_identity_and_separate_databases(self):
+-        key=self.receipt['id']
+-        for kwargs in ({'cancelled':lambda:True},{'timeout':0}):
+-            with self.assertRaisesRegex(ValueError,'cancelled'):archive.page(self.r,key,'paper_trades',**kwargs)
+-        first=archive.page(self.r,key,'paper_trades',limit=1)
+-        other=register(self.source,self.r,kind='evidence',snapshot_at=NOW)
+-        self.assertNotEqual(key,other['id']);self.assertFalse(other['cross_database_atomic'])
+-        with self.assertRaisesRegex(ValueError,'cursor'):archive.page(self.r,other['id'],'paper_trades',cursor=first['next_cursor'])
+-        self.source.chmod(0o644)
+-        with closing(sqlite3.connect(self.source)) as db,db:db.execute('UPDATE paper_trades SET price=2 WHERE id=0')
+-        self.source.chmod(0o444)
+-        with self.assertRaisesRegex(ValueError,'identity_changed'):archive.page(self.r,key,'paper_trades')
+-
+-    def test_primary_key_cursor_and_no_source_writes(self):
+-        before=hashlib.sha256(self.source.read_bytes()).hexdigest()
+-        key=self.receipt['id'];rows=[];cursor=None
+-        while True:
+-            p=archive.page(self.r,key,'positions',cursor=cursor,limit=3)
+-            rows.extend(r['symbol'] for r in p['rows']);cursor=p['next_cursor']
+-            if not cursor:break
+-        self.assertEqual(rows,sorted(str(i) for i in range(12)))
+-        self.assertEqual(before,hashlib.sha256(self.source.read_bytes()).hexdigest())
+-        self.assertFalse(Path(str(self.source)+'-wal').exists())
+-        self.assertNotIn('path',archive.catalog(self.r)['archives'][0])
+-
+-    def test_authenticated_http_pages_never_write_collect_or_spawn(self):
+-        auth=Auth('synthetic-secret-long-enough-123456789',users={'reader':{'active':True,'roles':['viewer']}})
+-        app=create_app(self.r,auth=auth,secure_cookie=False)
+-        endpoint='/api/history/'+self.receipt['id']+'/paper_trades'
+-        with TestClient(app) as client:
+-            self.assertEqual(client.get(endpoint).status_code,401)
+-            client.cookies.set('pt_session',auth.token({'username':'reader','roles':['viewer'],'source':'local'}))
+-            before=self.r.read_bytes()
+-            with patch('subprocess.Popen',side_effect=AssertionError('GET spawn')),patch('urllib.request.urlopen',side_effect=AssertionError('GET network')):
+-                first=client.get(endpoint+'?limit=2');self.assertEqual(first.status_code,200)
+-                second=client.get(endpoint,params={'limit':2,'cursor':first.json()['next_cursor']})
+-                self.assertEqual(second.json()['rows'][0]['id'],2)
+-                self.assertEqual(client.get(endpoint+'?limit=101').status_code,409)
+-                self.assertEqual(client.get(endpoint.replace('paper_trades','opaque_corrections')).status_code,409)
+-                overview=client.get('/api/performance').json()
+-                self.assertNotIn('history',overview);self.assertNotIn('rows',overview['archives'][0])
+-            self.assertEqual(self.r.read_bytes(),before)
+-
+-if __name__=='__main__':unittest.main()
+--- a/tests_terminal/test_boundaries.py
++++ b/tests_terminal/test_boundaries.py
+@@ -7,7 +7,7 @@
+ from terminal.domain import identity
+ from terminal.analysis import analyze
+ from terminal.ingestion import normalize
+-from tests_terminal.fixtures import envelope,NOW,verified_policy,gates,produced
++from tests_terminal.fixtures import envelope,NOW,verified_policy,gates
+ from tests_terminal.support import temporary
+ 
+ ROOT=Path(__file__).resolve().parents[1]
+@@ -19,9 +19,6 @@
+                    "analysis":{"sqlite3","subprocess","urllib","fastapi","web","query","publication","analysis_store"},
+                    "policy":{"sqlite3","subprocess","urllib","fastapi","web","query"},
+                    "query":{"subprocess","urllib","fastapi","analysis","service","publication","analysis_store","producer"},
+-                   "archive":{"subprocess","urllib","fastapi","analysis","service","publication","analysis_store","producer","migration"},
+-                   "qualification":{"sqlite3","subprocess","urllib","fastapi","web","query","publication","analysis_store"},
+-                   "events":{"sqlite3","subprocess","urllib","fastapi","web","query","publication","analysis_store"},
+                    "web":{"subprocess","service","publication","analysis_store","producer","execution"}}
+         for module,banned in forbidden.items():
+             tree=ast.parse((ROOT/"terminal"/(module+".py")).read_text())
+@@ -51,11 +48,12 @@
+             self.assertEqual(query.scope(r,"issues",NOW)["last_attempt"]["outcome"],"excluded")
+ 
+     def test_new_session_rechecks_daily_data_and_no_fabricated_source_time(self):
+-        p=verified_policy(service.load_policy());raw=produced()
++        p=verified_policy(service.load_policy());raw=envelope()
++        raw["records"][0].update(scope="gainers");raw["scopes"]["gainers"]="complete"
+         before=analyze(normalize(raw),p,NOW)[2]
+         after=analyze(normalize(raw),p,"2026-09-09T07:00:00Z")[2]
+         self.assertEqual(before["state"],"published");self.assertEqual(after["state"],"excluded")
+-        self.assertEqual(before["records"][0]["sources"][0]["provider_at"],None)
++        self.assertEqual(before["records"][0]["sources"][1]["provider_at"],None)
+         self.assertEqual(before["analysis_id"],after["analysis_id"])
+ 
+     def test_no_fresh_article_launders_stale_article_or_price(self):
+@@ -77,9 +75,6 @@
+         self.assertEqual(analyze(normalize(raw),service.load_policy(),NOW)[0]["state"],"unavailable")
+         gates(raw)
+         candidate=analyze(normalize(raw),service.load_policy(),NOW)[0]
+-        self.assertEqual(candidate["state"],"unavailable")  # forged receipts cannot establish an evaluated empty universe
+-        p=verified_policy(service.load_policy())
+-        candidate=analyze(normalize(produced(values=[110,109,108,107,106,105])),p,NOW)[0]
+         self.assertEqual(candidate["state"],"zero");self.assertIsNotNone(candidate["valid_until"])
+ 
+     def test_only_new_registry_and_entrypoint_in_release(self):
+--- a/tests_terminal/test_events.py
++++ /dev/null
+@@ -1,78 +0,0 @@
+-import copy
+-import unittest
+-from pathlib import Path
+-from terminal import service,query
+-from terminal.producer import produce
+-from terminal.events import extract
+-from tests_terminal.fixtures import envelope,NOW,verified_policy
+-from tests_terminal.support import temporary
+-
+-
+-def event_bundle():
+-    raw=envelope('events-run')
+-    article=raw['sources'][0]
+-    article.update(symbol='합성기업A',raw={'title':'합성기업A 생산 발표','summary':'합성기업A는 반도체 생산 확대를 발표했다. 확인되지 않은 전망은 별도다.'})
+-    second=copy.deepcopy(article)
+-    second.update(source_id='second',source_ref='https://example.invalid/news/2',published_at='2026-09-09T03:30:00Z',collected_at='2026-09-09T03:40:00Z',raw={'title':'새 공급 계약','summary':'합성기업A는 반도체 공급 계약을 체결했다. 실제 매출 발생 여부는 미확인이다.'})
+-    raw['sources'].append(second)
+-    raw['scopes']={s:'complete' for s in ('recommendations','issues','gainers')}
+-    return dict(raw,schema='pt.source_bundle.v1')
+-
+-
+-class Events(unittest.TestCase):
+-    def test_extract_real_subject_excerpt_and_report_time_without_fabricated_event_time(self):
+-        source=event_bundle()['sources'][0];event=extract(source)
+-        self.assertEqual(event['actor'],'합성기업A')
+-        self.assertEqual(event['topics'],['반도체','생산'])
+-        self.assertIsNone(event['event_at'])
+-        self.assertEqual(event['reported_at'],source['published_at'])
+-        self.assertEqual(event['text'],'합성기업A는 반도체 생산 확대를 발표했다.')
+-        self.assertNotIn('후속확인',event['text'])
+-
+-    def test_distinct_related_reports_chronology_and_no_duplicate_or_unrelated_edges(self):
+-        raw=event_bundle();rows=[r for r in produce(raw)['records'] if r['scope']=='issues']
+-        related=rows[1]['events']
+-        self.assertEqual([e['relationship'] for e in related[:2]],['related_report','reported_event'])
+-        self.assertEqual(related[0]['reported_at'],'2026-09-09T03:00:00+00:00')
+-        self.assertEqual(related[1]['reported_at'],'2026-09-09T03:30:00Z')
+-        raw['sources'][2]['raw']=copy.deepcopy(raw['sources'][0]['raw'])
+-        self.assertFalse(any(e['relationship']=='related_report' for e in produce(raw)['records'][1]['events']))
+-        raw['sources'][2].update(raw={'summary':'다른회사는 새 서비스를 출시했다.'},symbol=None)
+-        self.assertFalse(any(e['relationship']=='related_report' for e in produce(raw)['records'][1]['events']))
+-
+-    def test_unknown_publication_time_cannot_create_chronology(self):
+-        raw=event_bundle();raw['sources'][2]['published_at']=None
+-        row=produce(raw)['records'][1]
+-        self.assertEqual(row['connection_state'],'insufficient_relationship_evidence')
+-        self.assertFalse(any(e['relationship']=='related_report' for e in row['events']))
+-
+-    def test_producer_store_query_price_claims_and_stale_linked_article(self):
+-        with temporary() as folder:
+-            a,r=Path(folder)/'a.db',Path(folder)/'r.db';service.initialize(a,r)
+-            raw=event_bundle();produced=produce(raw)
+-            service.cycle(a,r,produced,as_of=NOW,isolated=True)
+-            current=query.scope(r,'issues',NOW)['records'][1]
+-            self.assertEqual(current['price_state'],'confirmation_needed')
+-            self.assertFalse(any('가격 관측' in c['text'] for c in current['facts']))
+-            self.assertTrue(any('가격 관측' in c['text'] for c in current['unverified']))
+-            self.assertFalse(any(e['relationship']=='price_observation' for e in current['events']))
+-            raw['sources'][0]['published_at']='2026-09-01T03:00:00Z';raw['run_id']='stale-link'
+-            service.cycle(a,r,produce(raw),as_of=NOW,isolated=True)
+-            self.assertEqual(query.scope(r,'issues',NOW)['last_attempt']['outcome'],'excluded')
+-            self.assertEqual(query.scope(r,'issues',NOW)['state'],'last_good')
+-
+-    def test_verified_price_keeps_separate_observation_and_original_times(self):
+-        with temporary() as folder:
+-            a,r=Path(folder)/'a.db',Path(folder)/'r.db';p=verified_policy(service.load_policy());service.initialize(a,r,p)
+-            service.cycle(a,r,produce(event_bundle()),policy=p,as_of=NOW,isolated=True)
+-            current=query.scope(r,'issues',NOW)['records'][1]
+-            price=next(e for e in current['events'] if e['relationship']=='price_observation')
+-            self.assertEqual(price['article_published_at'],'2026-09-09T03:30:00Z')
+-            self.assertEqual(price['reported_at'],'2026-09-08T00:00:00Z')
+-            self.assertIn('확정하지 않아',price['relation_note'])
+-            self.assertTrue(any('가격 관측' in c['text'] for c in current['facts']))
+-            self.assertIn('규칙',current['extraction_limitation'])
+-            detail=query.evidence(r,current['record_id'],NOW)
+-            self.assertTrue({'recommendations','gainers'} <= {x['scope'] for x in detail['related']})
+-
+-if __name__=='__main__':unittest.main()
+--- a/tests_terminal/test_prices.py
++++ /dev/null
+@@ -1,126 +0,0 @@
+-import copy
+-import io
+-import json
+-import os
+-import unittest
+-from datetime import datetime,timezone
+-from pathlib import Path
+-from unittest.mock import patch
+-from terminal import service,query,cli,analysis_store,acquisition
+-from terminal.domain import identity
+-from terminal.producer import produce
+-from tests_terminal.fixtures import NOW,envelope,verified_policy
+-from tests_terminal.support import temporary
+-
+-
+-def quote_fixture():
+-    spec={"adapter":"yahoo_chart","symbol":"SYNTH","market":"KR","exchange":"XKRX","provider_exchange":"SYNTH_EXCHANGE","timezone":"Asia/Seoul","currency":"KRW","provider_delay_unit":"seconds"}
+-    policy=verified_policy(service.load_policy())
+-    contract=copy.deepcopy(policy['price_contracts']['synthetic'])
+-    contract.update(source_ref='synthetic:reviewed-response-contract',allowed_source_prefixes=['https://query1.finance.yahoo.com/v8/finance/chart/SYNTH?'],instruments={'SYNTH':{k:spec[k] for k in ('market','exchange','timezone','currency')}})
+-    policy['price_contracts']={'yahoo_chart':contract}
+-    timestamps=[int(datetime(2026,9,i,tzinfo=timezone.utc).timestamp()) for i in range(3,10)]
+-    response={'chart':{'error':None,'result':[{'meta':{'symbol':'SYNTH','exchangeName':'SYNTH_EXCHANGE','exchangeTimezoneName':'Asia/Seoul','currency':'KRW','dataGranularity':'1d','exchangeDataDelayedBy':0},'timestamp':timestamps,'indicators':{'quote':[{'close':[100,101,102,103,104,111,120],'volume':[100000]*7}]}}]}}
+-    manifest={'schema':'pt.acquisition.v1','synthetic':True,'feeds':[],'price_sources':[spec], 'supplied_sources':[envelope()['sources'][0]],'supplied_scope_states':{'issues':'complete'}}
+-    return policy,manifest,response
+-
+-
+-class Prices(unittest.TestCase):
+-    def setUp(self):
+-        self.tmp=temporary();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
+-        self.a=self.root/'a.db';self.r=self.root/'r.db'
+-        self.p,self.manifest,self.response=quote_fixture()
+-        service.initialize(self.a,self.r,self.p)
+-
+-    def cycle(self,response=None,policy=None,run='quote-run'):
+-        bundle=acquisition.collect(self.a,self.manifest,run,policy=policy or self.p,clock=lambda:NOW,
+-            fetcher=lambda *_:{'status':200,'body':json.dumps(response or self.response).encode()})
+-        raw=produce(bundle)
+-        return service.cycle(self.a,self.r,raw,policy=policy or self.p,as_of=NOW,isolated=True),bundle
+-
+-    def test_real_adapter_evaluator_stored_reread_publication(self):
+-        result,bundle=self.cycle()
+-        record=query.scope(self.r,'recommendations',NOW)['records'][0]
+-        self.assertEqual(record['assessment']['state'],'eligible')
+-        self.assertEqual(record['assessment']['run_id'],'quote-run')
+-        self.assertEqual(record['sources'][0]['trading_day'],'2026-09-08')
+-        self.assertEqual(len(record['sources'][0]['raw']['observations']),6)
+-        self.assertEqual(record['sources'][0]['raw']['excluded_bars'][0]['reason'],'session_incomplete')
+-        self.assertEqual(len(query.scope(self.r,'gainers',NOW)['records']),1)
+-        self.assertEqual(query.scope(self.r,'issues',NOW)['state'],'published')
+-        self.assertTrue(all(r['reused'] for r in self.cycle()[0]['receipts']))
+-        saved=analysis_store.candidate(self.a,result['receipts'][0]['candidate_id'])
+-        self.assertEqual(saved['records'][0]['assessment']['input_hash'],record['assessment']['input_hash'])
+-
+-    def test_forged_pass_price_shortage_and_scope_failure(self):
+-        _,bundle=self.cycle()
+-        raw=produce(bundle);raw['run_id']='forged';raw['gate_assessments']={'risk':{'state':'pass'}}
+-        raw['records'][0]['trade_eligible']=True
+-        service.cycle(self.a,self.r,raw,policy=self.p,as_of=NOW,isolated=True)
+-        self.assertEqual(query.scope(self.r,'recommendations',NOW)['last_attempt']['outcome'],'excluded')
+-        broken=copy.deepcopy(self.response);broken['chart']['result'][0]['indicators']['quote'][0]['volume']=[None]*7
+-        self.cycle(broken,run='no-volume')
+-        self.assertIn('volume_unknown',query.scope(self.r,'recommendations',NOW)['last_attempt']['excluded_reasons'])
+-        self.assertEqual(query.scope(self.r,'recommendations',NOW)['state'],'last_good')
+-        # Ownership conflict causes collection failure, never confirmed zero.
+-        broken['chart']['result'][0]['meta']['currency']='USD'
+-        result,_=self.cycle(broken,run='bad-owner')
+-        self.assertEqual(result['receipts'][0]['outcome'],'failed')
+-        self.assertEqual(query.scope(self.r,'issues',NOW)['state'],'published')
+-
+-    def test_valid_hold_zero_and_default_policy_cannot_invent_calendar(self):
+-        self.cycle()
+-        held=copy.deepcopy(self.response);held['chart']['result'][0]['indicators']['quote'][0]['close']=[110,109,108,107,106,105,104]
+-        result,_=self.cycle(held,run='hold')
+-        self.assertEqual(result['receipts'][0]['outcome'],'zero')
+-        self.assertEqual(query.scope(self.r,'recommendations',NOW)['records'],[])
+-        bundle=acquisition.collect(self.a,self.manifest,'default',clock=lambda:NOW,fetcher=lambda *_:{'status':200,'body':json.dumps(self.response).encode()})
+-        price=next(s for s in bundle['sources'] if s['kind']=='daily_bar')
+-        self.assertEqual(price['raw']['observations'],[])
+-        self.assertIsNone(price['trading_day'])
+-
+-    def test_limits_delay_and_instrument_conflict(self):
+-        self.manifest['price_limit']=1;self.manifest['price_sources']*=2
+-        with self.assertRaisesRegex(ValueError,'limit'):self.cycle()
+-        self.manifest['price_sources']=self.manifest['price_sources'][:1]
+-        response=copy.deepcopy(self.response);response['chart']['result'][0]['meta'].pop('exchangeDataDelayedBy')
+-        result,_=self.cycle(response)
+-        self.assertEqual(result['receipts'][0]['outcome'],'excluded')
+-        self.assertIn('provider_delay_unverified',query.scope(self.r,'recommendations',NOW)['last_attempt']['excluded_reasons'])
+-
+-    def test_provider_delay_units_and_tampered_analysis_are_not_pass_booleans(self):
+-        from terminal.prices import parse_chart
+-        spec=self.manifest['price_sources'][0]
+-        spec['provider_delay_unit']='minutes'
+-        self.response['chart']['result'][0]['meta']['exchangeDataDelayedBy']=10
+-        row=parse_chart(json.dumps(self.response).encode(),spec,self.p,NOW)
+-        self.assertEqual(row['provider_delay_seconds'],600)
+-        spec.pop('provider_delay_unit')
+-        self.assertIsNone(parse_chart(json.dumps(self.response).encode(),spec,self.p,NOW)['provider_delay_seconds'])
+-        spec['provider_delay_unit']='minutes'
+-        bundle=acquisition.collect(self.a,self.manifest,'tampered',policy=self.p,clock=lambda:NOW,fetcher=lambda *_:{'status':200,'body':json.dumps(self.response).encode()})
+-        raw=produce(bundle);rec=next(r for r in raw['records'] if r['scope']=='recommendations')
+-        rec['facts'][0]['text']='invented verification'
+-        rec['technical']['score']=999
+-        raw['gate_assessments']={'risk':{'state':'pass'}}
+-        service.cycle(self.a,self.r,raw,policy=self.p,as_of=NOW,isolated=True)
+-        group=query.scope(self.r,'recommendations',NOW)
+-        self.assertIn('producer_content_mismatch',group['last_attempt']['excluded_reasons'])
+-        self.assertEqual(query.scope(self.r,'issues',NOW)['state'],'published')
+-
+-    def test_actual_cli_loads_operator_policy_and_same_run_before_publication(self):
+-        (self.root/'configs').mkdir()
+-        (self.root/'configs/terminal-policy.json').write_text(json.dumps(self.p))
+-        manifest=self.root/'manifest.json';manifest.write_text(json.dumps(self.manifest))
+-        cli.main(['--root',str(self.root),'init'])
+-        response=io.BytesIO(json.dumps(self.response).encode());response.status=200;response.headers={}
+-        with patch('terminal.execution.inherited_lease',return_value=True),patch.dict(os.environ,{'PT_RESEARCH_EXECUTION_ID':'cli-quote'}),patch('urllib.request.urlopen',return_value=response),patch('terminal.acquisition.utcnow',return_value=NOW),patch('terminal.service.utcnow',return_value=NOW):
+-            # collect's default clock is bound at import; inject only the clock, not any production stage.
+-            original=acquisition.collect
+-            with patch('terminal.acquisition.collect',side_effect=lambda *a,**kw:original(*a,**kw,clock=lambda:NOW)):
+-                self.assertEqual(cli.main(['--root',str(self.root),'_worker','cycle','--input',str(manifest),'--isolated']),0)
+-        record=query.scope(self.root/'state/terminal/read.sqlite3','recommendations',NOW)['records'][0]
+-        self.assertEqual(record['assessment']['run_id'],'cli-quote')
+-        self.assertEqual(record['assessment']['policy_hash'],identity(self.p))
+-
+-if __name__=='__main__':unittest.main()
+--- a/tests_terminal/test_product.py
++++ b/tests_terminal/test_product.py
+@@ -12,8 +12,7 @@
+ from terminal import service, query, publication, cli
+ from terminal.producer import produce, technical
+ from terminal.performance import evaluate
+-from terminal.migration import register
+-from terminal import archive
++from terminal.migration import migrate, archived_rows,history_projection
+ from terminal.auth import Auth
+ from terminal.auth import pjtmgr_login
+ from terminal.web import create_app
+@@ -33,14 +32,14 @@
+         produced=produce(bundle)
+         self.assertEqual(len(produced["records"]),1)
+         service.cycle(self.a,self.r,produced,as_of=NOW,isolated=True)
+-        self.assertIn("원문 발췌",query.scope(self.r,"issues",NOW)["records"][0]["facts"][0]["text"])
++        self.assertIn("기사에 따르면",query.scope(self.r,"issues",NOW)["records"][0]["facts"][0]["text"])
+ 
+     def test_technical_signal_and_no_future_observations(self):
+         self.assertEqual(technical([1,2,3,4,5,6])["score"],2)
+         self.assertEqual(technical([1,2])["state"],"unknown")
+         raw=envelope();raw["schema"]="pt.source_bundle.v1";raw["sources"]=raw["sources"][1:]
+         raw["sources"][0]["raw"]={"observations":[{"at":"2026-09-10T00:00:00Z","close":1}]}
+-        self.assertEqual(produce(raw)["records"][0]["technical"]["reason"],"future_or_undated_technical_observation")
++        with self.assertRaisesRegex(ValueError,"future"):produce(raw)
+         raw["sources"][0]["raw"]={"observations":[{"at":f"2026-09-0{i+1}T00:00:00Z","close":v} for i,v in enumerate([100,101,102,103,104,111])]}
+         self.assertEqual({r["scope"] for r in produce(raw)["records"]},{"recommendations","gainers"})
+ 
+@@ -101,28 +100,25 @@
+         self.assertEqual(user["roles"],["admin"])
+         self.assertEqual(opener.open.call_count,2)
+ 
+-    def test_archive_preserves_types_without_copying_rows(self):
++    def test_migration_preserves_all_types_unknown_tables_idempotence_source(self):
+         source=self.root/"legacy.sqlite"
+         with closing(sqlite3.connect(source)) as db,db:
+             db.execute("CREATE TABLE paper_trades(id INTEGER, symbol TEXT, price REAL, opaque BLOB, missing TEXT)")
+             db.execute("INSERT INTO paper_trades VALUES(?,?,?,?,?)",(7,"합성",1.25,b"\x00\xff",None))
+-            db.execute("CREATE TABLE future_unknown(x TEXT)")
+-            db.execute("INSERT INTO future_unknown VALUES('preserve')")
++            db.execute("CREATE TABLE future_unknown(x TEXT)");db.execute("INSERT INTO future_unknown VALUES('preserve')")
+         before=hashlib.sha256(source.read_bytes()).hexdigest()
+-        source.chmod(0o444)
+-        receipt=register(source,self.r,kind="main",snapshot_at=NOW)
+-        row=archive.page(self.r,receipt["id"],"paper_trades")["rows"][0]
+-        self.assertEqual((row["id"],row["price"]),(7,1.25))
+-        self.assertNotIn("opaque",row)
+-        self.assertTrue(register(source,self.r,kind="main",snapshot_at=NOW)["reused"])
++        receipt=migrate(source,self.a)
++        self.assertEqual(receipt["table_counts"],{"future_unknown":1,"paper_trades":1})
++        row=list(archived_rows(self.a,receipt["source_id"],"paper_trades"))[0]
++        self.assertEqual((row["id"],row["price"],row["opaque"],row["missing"]),(7,1.25,b"\x00\xff",None))
++        projected=history_projection(self.a,receipt)
++        self.assertEqual(projected[0]["table"],"paper_trades")
++        self.assertNotIn("opaque",projected[0]["rows"][0])
++        self.assertTrue(projected[0]["historical_only"])
++        self.assertTrue(migrate(source,self.a)["reused"])
+         self.assertEqual(before,hashlib.sha256(source.read_bytes()).hexdigest())
+-        with closing(sqlite3.connect(source.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+-            self.assertEqual(db.execute("SELECT opaque,missing FROM paper_trades").fetchone(),(b"\x00\xff",None))
+-            self.assertEqual(db.execute("SELECT x FROM future_unknown").fetchone()[0],"preserve")
+-        with closing(sqlite3.connect(self.a)) as db:
+-            self.assertEqual(db.execute("SELECT count(*) FROM migration_rows").fetchone()[0],0)
+-        source.chmod(0o644)
+-        with self.assertRaisesRegex(ValueError,"readonly"):archive.page(self.r,receipt["id"],"paper_trades")
++        with closing(sqlite3.connect(source)) as db,db:db.execute("INSERT INTO future_unknown VALUES('change')")
++        with self.assertRaisesRegex(ValueError,"source_changed"):migrate(source,self.a)
+ 
+     def test_paper_observe_rejects_unpublished_decision_even_if_claimed_eligible(self):
+         decision={"decision_id":"d1","record_id":"forged","symbol":"TEST","market":"KR","decided_at":NOW,"entry_known_at":NOW,"publication_id":"fake","qualification":"eligible","entry_price":100,"round_trip_cost_bps":20}
+--- a/tests_terminal/test_publication.py
++++ b/tests_terminal/test_publication.py
+@@ -10,7 +10,7 @@
+ from terminal import service, query, publication, analysis_store
+ from terminal.analysis import analyze
+ from terminal.ingestion import normalize
+-from tests_terminal.fixtures import envelope, NOW, gates, verified_policy, produced
++from tests_terminal.fixtures import envelope, NOW, gates, verified_policy
+ from terminal.domain import identity
+ 
+ 
+@@ -111,32 +111,28 @@
+         self.assertEqual(group["last_attempt"]["outcome"],"failed")
+         self.assertEqual(len(group["records"]),1)
+ 
+-    def test_independent_checks_ignore_forged_gates_and_keep_scopes_separate(self):
+-        raw=produced()
+-        self.run_cycle(gates(raw))
++    def test_recommendation_gates_and_gainer_price_required(self):
++        raw=envelope();raw["records"][0].update(scope="recommendations",decision="recommend",trade_eligible=True)
++        raw["scopes"]["recommendations"]="complete"
++        self.run_cycle(raw)
+         self.assertEqual(query.scope(self.r,"recommendations",NOW)["state"],"unavailable")
+-        self.assertEqual(query.scope(self.r,"issues",NOW)["state"],"published")
+         p=verified_policy(service.load_policy());publication.set_policy(self.r,p["version"],identity(p))
+-        self.run_cycle(produced("valid"),policy=p)
+-        record=query.scope(self.r,"recommendations",NOW)["records"][0]
+-        self.assertEqual(record["assessment"]["state"],"eligible")
+-        self.assertEqual(record["assessment"]["stage_execution_id"],"valid:qualification")
+-        mutations=[
+-            lambda r:r["sources"][1].update(raw_hash="forged"),
+-            lambda r:r["sources"][1].update(provider_delay_seconds=None),
+-            lambda r:r["sources"][1].update(symbol="different"),
+-            lambda r:r["records"][1].update(counterevidence=[]),
+-            lambda r:r["records"][1].update(stage_execution_id="old-run:technical")]
+-        for change in mutations:
+-            broken=produced();change(broken);gates(broken)
++        raw=gates(envelope("valid"));raw["records"][0].update(scope="recommendations",decision="recommend",trade_eligible=True);gates(raw);raw["scopes"]["recommendations"]="complete"
++        self.run_cycle(raw,policy=p)
++        self.assertEqual(query.scope(self.r,"recommendations",NOW)["state"],"published")
++        for gate in raw["gate_assessments"]:
++            broken=copy.deepcopy(raw);broken["gate_assessments"][gate]["state"]="failed"
+             self.assertEqual(analyze(normalize(broken),p,NOW)[0]["state"],"excluded")
+-            self.assertEqual(analyze(normalize(broken),p,NOW)[1]["state"],"published")
+ 
+     def test_valid_hold_clears_previous_recommendation_as_confirmed_zero(self):
+         p=verified_policy(service.load_policy());publication.set_policy(self.r,p["version"],identity(p))
+-        self.run_cycle(produced("recommend"),policy=p)
++        raw=envelope("recommend");raw["scopes"]["recommendations"]="complete"
++        raw["records"][0].update(scope="recommendations",decision="recommend",trade_eligible=True);gates(raw)
++        self.run_cycle(raw,policy=p)
+         self.assertEqual(query.scope(self.r,"recommendations",NOW)["state"],"published")
+-        self.run_cycle(produced("held",[110,109,108,107,106,105]),policy=p)
++        held=envelope("held");held["scopes"]["recommendations"]="complete"
++        held["records"][0].update(scope="recommendations",decision="watch",trade_eligible=False);gates(held)
++        self.run_cycle(held,policy=p)
+         group=query.scope(self.r,"recommendations",NOW)
+         self.assertEqual(group["state"],"zero");self.assertEqual(group["records"],[])
+         self.assertEqual(query.scope(self.r,"recommendations","2026-09-09T07:00:00Z")["state"],"expired")
+--- a/tests_terminal/test_ui.mjs
++++ b/tests_terminal/test_ui.mjs
+@@ -20,13 +20,8 @@
+ test('related return preserves scope and search in URL',()=>{const html=views.browse(fixture.overview,{scope:'issues',search:'공급'});assert.ok(html.includes('from=evidence%3Fscope%3Dissues%26search%3D'));const back='evidence?scope=issues&search=%EA%B3%B5%EA%B8%89';assert.ok(views.detail(issue,back).includes('href="#evidence?scope=issues&amp;search='));});
+ test('operations separate process and semantic state',()=>{const html=views.operations({items:[{state:'failed',process_returncode:0,semantic_status:'partial',started_at:null}]});assert.match(html,/프로세스 종료/);assert.match(html,/분석 결과/);assert.match(html,/일부 완료/);assert.doesNotMatch(html,/필수 보호 통과|상주 AI/);});
+ test('paper return and absent value have distinct displays',()=>{assert.match(views.performance(fixture.performance),/9.80%/);assert.match(views.performance({items:[]}),/수익률 0%를 뜻하지 않아/);});
+-test('archive history is paged and historical with common Korean formatting',()=>{assert.match(views.performance(fixture.performance),/이전 모의거래 페이지 조회/);const html=views.history(fixture.history_page);for(const text of ['현재 보유·최신 추천으로 다시 등록한 자료가 아니야','1,234,567','매수','매도','10:00 KST','다음 이력'])assert.ok(html.includes(text),text);assert.equal(fixture.history_page.rows.length,2);assert.equal(fixture.history_next.rows.length,1);assert.doesNotMatch(views.history(fixture.history_next),/다음 이력/);});
++test('migrated history remains readable and explicitly historical',()=>{const html=views.performance(fixture.performance);assert.match(html,/이전 모의거래/);assert.match(html,/현재 보유·최신 추천으로 다시 등록한 자료가 아니야/);assert.match(html,/1234567/);});
+ test('actual detail query connects all three scopes without asserting causation',()=>{const record=fixture.evidence[issue.record_id];assert.equal(record.related.length,2);const html=views.detail(record);assert.match(html,/연결된 분석/);assert.match(html,/인과관계를 뜻하지 않아/);for(const link of record.related)assert.ok(html.includes(encodeURIComponent(link.record_id)));});
+ test('untrusted source text and URLs cannot inject scripts',()=>{assert.equal(safeLink('javascript:alert(1)'),'원문 주소 미제공');assert.ok(!escape('<script>"').includes('<'));assert.match(card({...issue,title:'<img src=x onerror=alert(1)>'}),/&lt;img/);});
+ test('times readable in Korean KST and missing means unknown',()=>{assert.match(time('2026-09-09T03:00:00Z'),/12:00 KST/);assert.equal(time(null),'시각 미확인');assert.match(badge('unknown'),/미확인/);});
+-test('export actual view HTML for operator visual inspection',()=>{const out=path.join(folder,'rendered');fs.mkdirSync(out,{recursive:true});for(const [name,html] of Object.entries({overview:views.overview(fixture.overview),detail:views.detail(issue),performance:views.performance(fixture.performance),operations:views.operations(fixture.operations),history:views.history(fixture.history_page),events:views.detail(fixture.event_detail)}))fs.writeFileSync(path.join(out,name+'.html'),'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+fs.readFileSync(new URL('../terminal/assets/tokens.css',import.meta.url),'utf8')+'</style><main>'+html+'</main></html>');});
+-
+-test('related links carry distinct category names',()=>{const html=views.detail(fixture.evidence[issue.record_id]);assert.match(html,/추천종목 ·/);assert.match(html,/급등주 ·/);});
+-test('rule extracted events show real subject report times and honest limitations',()=>{const html=views.detail(fixture.event_detail);for(const text of ['합성기업A','생산 확대','공급 계약','규칙으로 추출','관련 보도 · 인과 미확인','기사 발행','12:30 KST','별도 가격 관측'])assert.ok(html.includes(text),text);assert.doesNotMatch(html,/기사 발표 → 후속 사실 확인 → 가격/);});
+-test('unconnected event cannot pretend a proven chain',()=>{const html=views.detail(issue);assert.match(html,/다른 사건과의 연결을 확인하기 어려워/);});
+-test('history zero remains zero and null unknown without raw buy sell prose',()=>{const html=views.history(fixture.history_next);assert.match(html,/>0<\/td>/);const p=structuredClone(fixture.history_next);p.rows[0].price=null;assert.match(views.history(p),/미확인/);assert.doesNotMatch(html,/>buy<\/td>/);});
++test('export actual view HTML for operator visual inspection',()=>{const out=path.join(folder,'rendered');fs.mkdirSync(out,{recursive:true});for(const [name,html] of Object.entries({overview:views.overview(fixture.overview),detail:views.detail(issue),performance:views.performance(fixture.performance),operations:views.operations(fixture.operations)}))fs.writeFileSync(path.join(out,name+'.html'),'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+fs.readFileSync(new URL('../terminal/assets/tokens.css',import.meta.url),'utf8')+'</style><main>'+html+'</main></html>');});

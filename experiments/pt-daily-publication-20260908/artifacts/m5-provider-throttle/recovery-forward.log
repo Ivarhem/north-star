@@ -1,0 +1,3 @@
+patching file README.md
+patching file 'docs/provider-throttle.md'
+patching file 'tests_terminal/test_provider_throttle.py'

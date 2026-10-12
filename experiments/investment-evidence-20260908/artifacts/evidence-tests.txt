@@ -1,0 +1,30 @@
+test_actual_original_review_output_survives_failed_evidence_stage (test_investment_evidence.EvidenceTests.test_actual_original_review_output_survives_failed_evidence_stage) ... ok
+test_aftermarket_review_succeeds_even_when_evidence_fails (test_investment_evidence.EvidenceTests.test_aftermarket_review_succeeds_even_when_evidence_fails) ... ok
+test_allowlist_and_readonly_latest_artifact_adapter (test_investment_evidence.EvidenceTests.test_allowlist_and_readonly_latest_artifact_adapter) ... ok
+test_concurrent_calls_publish_once (test_investment_evidence.EvidenceTests.test_concurrent_calls_publish_once) ... ok
+test_conflicting_same_source_revision_fails_without_partial_publication (test_investment_evidence.EvidenceTests.test_conflicting_same_source_revision_fails_without_partial_publication) ... ok
+test_corrupted_input_or_analysis_failure_preserves_previous_snapshot (test_investment_evidence.EvidenceTests.test_corrupted_input_or_analysis_failure_preserves_previous_snapshot) ... ok
+test_gainer_unknown_cause_exact_symbol_and_no_implicit_recommendation (test_investment_evidence.EvidenceTests.test_gainer_unknown_cause_exact_symbol_and_no_implicit_recommendation) ... ok
+test_later_news_unknown_dates_and_historical_sources_never_forecast (test_investment_evidence.EvidenceTests.test_later_news_unknown_dates_and_historical_sources_never_forecast) ... ok
+test_missing_empty_stale_future_are_distinct_and_last_complete_preserved (test_investment_evidence.EvidenceTests.test_missing_empty_stale_future_are_distinct_and_last_complete_preserved) ... ok
+test_nine_daily_calls_only_analyze_once (test_investment_evidence.EvidenceTests.test_nine_daily_calls_only_analyze_once) ... ok
+test_not_run_and_degraded_producer (test_investment_evidence.EvidenceTests.test_not_run_and_degraded_producer) ... ok
+test_positive_importance_negative_impact_and_news_price_disagreement (test_investment_evidence.EvidenceTests.test_positive_importance_negative_impact_and_news_price_disagreement) ... ok
+test_return_to_prior_input_does_not_reanalyze (test_investment_evidence.EvidenceTests.test_return_to_prior_input_does_not_reanalyze) ... ok
+test_revisions_history_and_original_rationale_preserved (test_investment_evidence.EvidenceTests.test_revisions_history_and_original_rationale_preserved) ... ok
+test_shared_source_once_and_three_connected_scopes (test_investment_evidence.EvidenceTests.test_shared_source_once_and_three_connected_scopes) ... ok
+test_simultaneous_first_run_schema_creation_is_safe (test_investment_evidence.EvidenceTests.test_simultaneous_first_run_schema_creation_is_safe) ... ok
+test_source_aliases_and_missing_optional_metadata_merge_once (test_investment_evidence.EvidenceTests.test_source_aliases_and_missing_optional_metadata_merge_once) ... ok
+test_technical_actual_values_and_missing_not_fabricated (test_investment_evidence.EvidenceTests.test_technical_actual_values_and_missing_not_fabricated) ... ok
+test_unrelated_payload_changes_do_not_trigger_analysis (test_investment_evidence.EvidenceTests.test_unrelated_payload_changes_do_not_trigger_analysis) ... ok
+test_untrusted_urls_and_owner_correction_append_only (test_investment_evidence.EvidenceTests.test_untrusted_urls_and_owner_correction_append_only) ... ok
+test_scopes_history_validation_and_root_path (test_investment_evidence_routes.EvidenceHTTPTests.test_scopes_history_validation_and_root_path) ... skipped 'FastAPI/httpx unavailable locally; run on operator staging runtime'
+test_router_is_integrated_into_existing_app_not_auth_exempt (test_investment_evidence_routes.RouteWiringTests.test_router_is_integrated_into_existing_app_not_auth_exempt) ... /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106659300>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.671s
+
+OK (skipped=1)

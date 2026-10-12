@@ -1,0 +1,15 @@
+{
+  "source": "artifacts/recovery-baseline/paper-trader/tools/agents/recommendation_agent.py",
+  "sha256": "da406d8d85fb9f74bdc65a07d69dd7fc26105bd5e2da84e75da3bea6aae69d16",
+  "ranges": {
+    "optimizer_and_auditor": "2350-2373",
+    "target_aggregation": "2541-2544",
+    "market_and_volatility_caps": "2548-2598",
+    "stop_fund_consensus_normalization": "2599-2606"
+  },
+  "current_strategy": "transparent-trend-2",
+  "compatible_formula_and_inputs_present": false,
+  "legacy_financial_or_fund_data_read": false,
+  "executed_legacy_code": false,
+  "action": "null levels with explicit unavailable reason; no cross-strategy formula reuse"
+}

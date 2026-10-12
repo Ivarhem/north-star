@@ -1,0 +1,31 @@
+{
+  "at": "2026-09-15T00:27:46.495252+00:00",
+  "kind": "operator_compatibility_observation",
+  "product_source_mutated": false,
+  "native_active_snapshot_only": true,
+  "transport_snapshot_sha256": "48403b1ca7fa24a4b1ed94ce564e4bbfe6c56724d42424b534292740367255bb",
+  "findings": [
+    {
+      "id": "legacy_token_cache",
+      "priority": "deployment_blocker_if_unchanged",
+      "evidence": "Existing legacy KisClient token cache schema is access_token, expires_at_epoch, issued_at. Probe02 reused it successfully. It has no base_url or ISO expires_at fields. No cache contents or values were exported.",
+      "requirement": "Support explicit readonly reuse of the known existing cache schema with regular-file/owner/mode/expiry checks, without changing the shared cache. Do not demand new token issuance to recover prices. A new private .lock does not coordinate the legacy protective watcher; do not concurrently rotate its token. Explicit existing-cache-only mode is acceptable."
+    },
+    {
+      "id": "readonly_flag",
+      "priority": "operator_config_compatibility",
+      "evidence": "Existing service launcher uses KIS_ENABLE_READONLY=true. Current draft accepts only1. Operator can explicitly use1 for newservice, or accept existing true as well. Secretfile explicitfalse must not be overridden."
+    },
+    {
+      "id": "probe_shape",
+      "priority": "implementation_evidence",
+      "evidence": "See W/PRICE_RECOVERY_OPERATOR_OBSERVATION.json and B/OPERATOR_PROVIDER_PROBE.json. 2GETs succeeded,0tokenPOSTs. US rsymDNASNVDA. No currency echo. Request-bound instrument contract must be honest about source ofcurrency; do not fabricate field. ProbeUSlastday9/11 is deliberatelycutoff9/13, not latestavailability."
+    },
+    {
+      "id": "request_provenance",
+      "priority": "narrow_boundary_fix",
+      "evidence": "Draft acquisition creates a KIS request with clock1 and parser recreates it with clock2. At a completed-session/grace boundary the reconstructed date parameters can differ from the actual HTTP request.",
+      "requirement": "Pass actual request snapshot or exact request_at into parser; keep latest-session validity evaluated separately. Preserve source_ref and raw.request equality with the request actually made. Boundary synthetic test suffices; no extra live requests."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "checks": [
+    {
+      "name": "python",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "tests_terminal.test_kis_research_levels.KISResearchLevels",
+        "tests_terminal.test_research_price_plan.ResearchPlan",
+        "tests_terminal.test_kis_prices.KISPrices.test_stale_grace_future_calendar_missing_and_adjusted_basis",
+        "tests_terminal.test_kis_prices.KISPrices.test_twenty_bars_both_markets_atomic_reread_readonly_references",
+        "-v"
+      ],
+      "env": {},
+      "started_at": "2026-09-16T03:00:53.981863+00:00",
+      "finished_at": "2026-09-16T03:01:07.060068+00:00",
+      "exit_code": 0,
+      "log": "python.log"
+    },
+    {
+      "name": "adjusted-fixture",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "-B",
+        "-m",
+        "tests_terminal.build_kis_research_fixture",
+        "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-20260916-01/adjusted-fixture"
+      ],
+      "env": {},
+      "started_at": "2026-09-16T03:01:07.133856+00:00",
+      "finished_at": "2026-09-16T03:01:08.260327+00:00",
+      "exit_code": 0,
+      "log": "adjusted-fixture.log"
+    },
+    {
+      "name": "original-fixture",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "-B",
+        "-m",
+        "tests_terminal.build_kis_fixture",
+        "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-20260916-01/original-fixture"
+      ],
+      "env": {},
+      "started_at": "2026-09-16T03:01:08.261603+00:00",
+      "finished_at": "2026-09-16T03:01:09.436628+00:00",
+      "exit_code": 0,
+      "log": "original-fixture.log"
+    },
+    {
+      "name": "yahoo-fixture",
+      "command": [
+        "/Users/ivarhem/backups/polestar-investment-evidence-20260908/qa-venv/bin/python",
+        "-B",
+        "-m",
+        "tests_terminal.build_research_plan_fixture",
+        "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-20260916-01/yahoo-fixture"
+      ],
+      "env": {},
+      "started_at": "2026-09-16T03:01:09.437781+00:00",
+      "finished_at": "2026-09-16T03:01:11.435506+00:00",
+      "exit_code": 0,
+      "log": "yahoo-fixture.log"
+    },
+    {
+      "name": "renderer",
+      "command": [
+        "/Users/ivarhem/.nvm/versions/node/v24.15.0/bin/node",
+        "--test",
+        "tests_terminal/test_kis_research_ui.mjs",
+        "tests_terminal/test_kis_ui.mjs",
+        "tests_terminal/test_research_plan_ui.mjs"
+      ],
+      "env": {
+        "PT_KIS_RESEARCH_FIXTURE": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-20260916-01/adjusted-fixture",
+        "PT_KIS_FIXTURE": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-20260916-01/original-fixture",
+        "PT_RESEARCH_PLAN_FIXTURE": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/artifacts/research-levels-20260916-01/yahoo-fixture"
+      },
+      "started_at": "2026-09-16T03:01:11.436626+00:00",
+      "finished_at": "2026-09-16T03:01:11.909027+00:00",
+      "exit_code": 1,
+      "log": "renderer.log"
+    }
+  ],
+  "synthetic_only": true,
+  "browser_executed": false,
+  "production_deployed": false
+}

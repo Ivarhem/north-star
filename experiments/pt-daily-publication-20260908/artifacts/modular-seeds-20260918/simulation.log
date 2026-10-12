@@ -1,0 +1,13 @@
+...................E...........
+======================================================================
+ERROR: test_S6_explicit_cli_and_actual_readonly_http_projection (tests_terminal.test_paper_simulation.PaperSimulation.test_S6_explicit_cli_and_actual_readonly_http_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_paper_simulation.py", line 134, in test_S6_explicit_cli_and_actual_readonly_http_projection
+    from fastapi.testclient import TestClient
+ModuleNotFoundError: No module named 'fastapi'
+
+----------------------------------------------------------------------
+Ran 31 tests in 2.583s
+
+FAILED (errors=1)

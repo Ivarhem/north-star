@@ -1,0 +1,7 @@
+{
+  "version": "terminal-editorial-v1",
+  "source_ref": "docs/terminal-policy.md",
+  "article_max_age_seconds": 86400,
+  "price_contracts": {},
+  "calendars": {}
+}

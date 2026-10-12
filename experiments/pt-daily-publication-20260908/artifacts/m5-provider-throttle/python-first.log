@@ -1,0 +1,25 @@
+test_actual_http_error_adapter_does_not_read_body_or_add_disguise (tests_terminal.test_provider_throttle.ProviderThrottle.test_actual_http_error_adapter_does_not_read_body_or_add_disguise) ... ok
+test_cooldown_storage_failure_stops_collection_instead_of_forgetting_limit (tests_terminal.test_provider_throttle.ProviderThrottle.test_cooldown_storage_failure_stops_collection_instead_of_forgetting_limit) ... ok
+test_delta_and_http_date_preserve_response_evidence (tests_terminal.test_provider_throttle.ProviderThrottle.test_delta_and_http_date_preserve_response_evidence) ... ok
+test_missing_invalid_past_or_overflow_header_uses_explicit_application_fallback (tests_terminal.test_provider_throttle.ProviderThrottle.test_missing_invalid_past_or_overflow_header_uses_explicit_application_fallback) ... ok
+test_news_limit_does_not_implicate_prices_or_other_news_host (tests_terminal.test_provider_throttle.ProviderThrottle.test_news_limit_does_not_implicate_prices_or_other_news_host) ... ok
+test_normal_zero_remains_distinct_from_rate_limit (tests_terminal.test_provider_throttle.ProviderThrottle.test_normal_zero_remains_distinct_from_rate_limit) ... ok
+test_partial_prices_keep_eligible_records_with_explicit_missing_input (tests_terminal.test_provider_throttle.ProviderThrottle.test_partial_prices_keep_eligible_records_with_explicit_missing_input) ... ok
+test_persisted_cooldown_in_new_cycle_then_one_normal_request_at_expiry (tests_terminal.test_provider_throttle.ProviderThrottle.test_persisted_cooldown_in_new_cycle_then_one_normal_request_at_expiry) ... ok
+test_price_limit_retains_last_good_original_identity_decisions_and_return (tests_terminal.test_provider_throttle.ProviderThrottle.test_price_limit_retains_last_good_original_identity_decisions_and_return) ... FAIL
+test_same_cycle_stops_even_after_zero_retry_or_clock_crosses_expiry (tests_terminal.test_provider_throttle.ProviderThrottle.test_same_cycle_stops_even_after_zero_retry_or_clock_crosses_expiry) ... ok
+test_twelve_quotes_stop_after_one_429_and_independent_rss_publishes (tests_terminal.test_provider_throttle.ProviderThrottle.test_twelve_quotes_stop_after_one_429_and_independent_rss_publishes) ... ok
+
+======================================================================
+FAIL: test_price_limit_retains_last_good_original_identity_decisions_and_return (tests_terminal.test_provider_throttle.ProviderThrottle.test_price_limit_retains_last_good_original_identity_decisions_and_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908/paper-trader/tests_terminal/test_provider_throttle.py", line 138, in test_price_limit_retains_last_good_original_identity_decisions_and_return
+    self.assertTrue(any(r['net_return_pct']==4.8 for r in performance['rows']))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.218s
+
+FAILED (failures=1)
