@@ -550,7 +550,7 @@
     },
     "hourly_proposal_policy": {
       "schema": "north_star.hourly_proposals.v2",
-      "state_revision": 32574,
+      "state_revision": 32585,
       "enabled": true,
       "delivery_channel": "telegram",
       "timezone": "Asia/Seoul",
@@ -2787,7 +2787,7 @@
         "task_kind": "implementation",
         "thread_id": "01a080dd-1220-77e3-ac1b-ec1166f6e41e",
         "goal_id": "01a080dd-1220-77e3-ac1b-ec1166f6e41e",
-        "status": "completed",
+        "status": "blocked",
         "assigned_at": "2026-09-08T11:52:46.138Z",
         "authority_ref": "owner_chatgpt_20260908_continue_pt_daily_publication",
         "workspace": "/Users/ivarhem/projects/north-star/experiments/pt-daily-publication-20260908",
@@ -2810,8 +2810,8 @@
         "native_thread_status": "notLoaded",
         "tokens_used": 7446904,
         "time_used_seconds": 29668,
-        "last_checked_at": "2026-10-12T19:24:54.802Z",
-        "next_check_at": "2026-10-12T19:25:54.802Z",
+        "last_checked_at": "2026-10-12T19:35:23.362Z",
+        "next_check_at": "2026-10-12T19:36:23.362Z",
         "phase": "implemented_deployed_observation_pending",
         "decision_request": null,
         "artifact_refs": [
@@ -2828,8 +2828,8 @@
           "artifacts/investment-loop-20261006/post-cycle.json",
           "artifacts/investment-loop-20261006/final-readback.json"
         ],
-        "blocker": null,
-        "blocked_reason": null,
+        "blocker": "Native Goal adapter stopped; execution is not confirmed. Existing session is retained, with no automatic restart turn.",
+        "blocked_reason": "Native Goal adapter stopped; execution is not confirmed. Existing session is retained, with no automatic restart turn.",
         "review_request_error": "Native review requires a fresh request within five minutes"
       },
       "revenue_campaign": {
