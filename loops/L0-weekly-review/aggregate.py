@@ -1,18 +1,20 @@
 import json
 import sys
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import yaml
-from lib.common import read, stamp, write
+from lib.common import TZ, read, stamp, write
 
 
-def records(path, field, start, end):
+def records(path, field, start, end, *, end_exclusive=False):
     if not path.exists():
         return []
     return [row for line in path.read_text().splitlines() if line.strip()
-            for row in [json.loads(line)] if start <= stamp(row[field]) <= end]
+            for row in [json.loads(line)]
+            if start <= stamp(row[field]) and
+            (stamp(row[field]) < end if end_exclusive else stamp(row[field]) <= end)]
 
 
 def total(rows, field):
@@ -80,6 +82,41 @@ def objective(path, asof, revisit_days):
         return dict(error=code, decision_due=True, decision_due_reason='invalid_objective')
 
 
+COMPLETION_DEFINITION = "무인 완료율 = 무인으로 측정까지 끝난 회차(ok, escalated) / (타이머 등록 후 예정 회차 - 장 없는 날 skipped(no_new_session) 회차). 수동 회차 제외. 2026-10-19 사용자 결정"
+
+
+def completion(path, config, start, end):
+    lower = max(start, stamp(str(config['registered_at'])))
+    slot = config['slot']
+    day = lower.date()
+    slot_days = set()
+    while day <= end.date():
+        at = datetime.combine(day, time.fromisoformat(slot['time']), TZ)
+        if day.weekday() in slot['weekdays'] and lower <= at < end:
+            slot_days.add(day)
+        day += timedelta(days=1)
+    rows = records(path, 'started', lower, end, end_exclusive=True)
+    excluded, completed = set(), set()
+    for row in rows:
+        if row['unattended'] is not True:
+            continue
+        day = stamp(row['started']).date()
+        if day not in slot_days:
+            continue
+        if row['status'] in ('ok', 'escalated') or (
+                row['status'] == 'skipped' and row.get('reason') not in ('no_new_session', 'halted')):
+            completed.add(day)
+        elif row['status'] == 'skipped' and row.get('reason') == 'no_new_session':
+            excluded.add(day)
+    excluded -= completed
+    scheduled = len(slot_days)
+    denominator = scheduled - len(excluded)
+    return dict(scheduled_runs=scheduled, excluded_no_session=len(excluded),
+                denominator=denominator, unattended_completed=len(completed),
+                unattended_completion_rate=len(completed) / denominator if denominator else None,
+                completion_definition=COMPLETION_DEFINITION)
+
+
 def aggregate(folder, run, asof):
     root = folder.parents[1]
     knobs = yaml.safe_load((folder / 'spec.yaml').read_text())['knobs']
@@ -98,17 +135,11 @@ def aggregate(folder, run, asof):
         changes = [r for r in ledger if r.get('metric_delta') is not None]
         state = read(home / 'state.json', {})
         spec = yaml.safe_load((home / 'spec.yaml').read_text())
-        expected = registry[loop]['expected_runs_per_7d'] * knobs['aggregate_days'] / 7
-        completed = len({stamp(r['started']).date() for r in ledger
-                         if r['unattended'] is True and r['status'] != 'failed'
-                         and r.get('reason') != 'halted'}) if ledger else None
         result['loops'][loop] = dict(
             spec={key: spec[key] for key in ('purpose', 'success_metric', 'knobs')},
             runs=len(ledger) if ledger else None,
-            expected_runs=expected,
-            unattended_completed=completed,
+            **completion(home / 'ledger.jsonl', registry[loop], start, end),
             statuses=dict(Counter(r['status'] for r in ledger)) if ledger else None,
-            unattended_completion_rate=min(completed / expected, 1.0) if completed is not None and expected > 0 else None,
             escalations={level: sum((r.get('escalation') or {}).get('level') == level for r in ledger) if ledger else None for level in ('D1', 'D2')},
             verify_disagreement_rate=sum(disagreements) / len(disagreements) if disagreements and complete else None,
             model_calls=total(measures, 'model_calls') if complete else None,

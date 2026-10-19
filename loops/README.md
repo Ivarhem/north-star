@@ -19,7 +19,7 @@
 - L1 관측 시각은 17:45:00 KST, max_input_age_hours는 2시간을 초기값으로 둔다. 운영 저널은 휴장일·주말에도 매일 1건 남으므로 전날 요약만 있으면 input_stale(D1)이다.
 - 정해진 시각이 아닌 때 수동 실행하면 input_stale 이 난다.
 - limits의 값은 knobs의 키를 참조한다. 무성과 한도는 베이스라인대로 L1·L0 모두 3회다. 초기 설정 중 명세에 없던 lookback 14일, 전체 10분, 모델 2회, 저널 60초는 구현상의 보수적 설정이며 관측된 최적값이 아니다.
-- 무인 완료율은 사람 개입 없이 측정까지 끝난 회차 / 예정 회차다. unattended=true이고 failed·halted가 아닌 회차를 started의 KST 날짜당 최대 1회 센다(escalated 포함). 분모는 registry의 expected_runs_per_7d(L1 7, L0 1)에 aggregate_days/7을 곱하며 비율은 최대 1이다. aggregate에는 runs, expected_runs, unattended_completed, unattended_completion_rate를 기록한다. 원장이 없으면 예정 회차만 계산하고 관측값은 null로 남긴다.
+- 무인 완료율은 예정 슬롯의 KST 날짜 단위로 집계한다. lower=max(start, registry의 registered_at)로 두고 registry의 slot(요일·시각) 중 lower <= 슬롯 시각 < end인 날짜 집합 D를 만든다(끝 시각 제외). scheduled_runs는 D의 크기다. 원장은 lower <= started < end인 unattended=true 회차 중 시작 KST 날짜가 D에 있는 것만 사용한다. 날짜마다 ① ok 또는 escalated, 또는 reason이 no_new_session·halted가 아닌 skipped가 하나라도 있으면 완료 ② 그렇지 않고 skipped(no_new_session)이 있으면 휴장 제외 ③ 나머지(failed만 있음, halted, 회차 없음)는 미완료로 분류한다. 같은 날 완료와 휴장 회차가 함께 있으면 완료가 우선하며, 각 날짜는 한 분류에만 속한다. 수동 회차와 슬롯 날짜가 창 밖인 회차는 무시한다. denominator = scheduled_runs - excluded_no_session, unattended_completion_rate = unattended_completed / denominator이며 분모가 0이면 null이다. 완료 수는 항상 분모 이하이므로 비율 상한 캡을 쓰지 않는다. 원장이 없으면 완료·제외는 0이다. aggregate에는 scheduled_runs, excluded_no_session, denominator, unattended_completed, unattended_completion_rate, completion_definition을 기록한다. 2026-10-19 사용자 결정.
 - 수익률 대조는 `(equity / initial_capital - 1) * 100`과 보고된 수익률의 percentage-point 차이다.
 - 연속 실패는 failed 회차, 무성과는 metric_delta 없는 연속 ok 회차를 센다. skipped는 두 카운터를 그대로 보존한다.
 - 하나의 회차에 이상이 여럿이면 check.json에 모두 남기고 D1 우선의 대표 코드로 outbox 1개를 쓴다. 정지 한도에 닿으면 그 코드가 우선한다.

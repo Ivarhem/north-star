@@ -355,49 +355,169 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(aggregate['objective']['decision_due_reason'], 'unset')
         l1, l0 = aggregate['loops']['L1-pt-observe'], aggregate['loops']['L0-weekly-review']
         self.assertEqual(l1['runs'], 4)
-        self.assertEqual(l1['expected_runs'], 7)
-        self.assertEqual(l1['unattended_completed'], 2)
-        self.assertEqual(l1['unattended_completion_rate'], 2 / 7)
+        self.assertEqual(l1['scheduled_runs'], 0)
+        self.assertEqual(l1['unattended_completed'], 0)
+        self.assertIsNone(l1['unattended_completion_rate'])
         self.assertEqual(l1['escalations'], {'D1': 1, 'D2': 0})
         self.assertIsNone(l1['tokens'])
         self.assertIsNone(l1['verify_disagreement_rate'])
         self.assertIsNone(l1['model_calls'])
         self.assertIsNone(l0['runs'])
-        self.assertEqual(l0['expected_runs'], 1)
-        self.assertIsNone(l0['unattended_completed'])
+        self.assertEqual(l0['scheduled_runs'], 0)
+        self.assertEqual(l0['unattended_completed'], 0)
         self.assertIsNone(l0['unattended_completion_rate'])
         self.assertIsNone(l0['metric_delta'])
         self.assertEqual(self.ledger('L0-weekly-review')[0]['status'], 'skipped')
         self.assertEqual(self.ledger(), ledger)
 
-    def test_aggregate_completed_dates_and_scaled_schedule(self):
+    def completion_result(self, rows, end='2026-10-19T09:00:00+09:00', days=7):
         home = self.root / 'loops/L0-weekly-review'
-        module = load_module('aggregate_test', home / 'aggregate.py')
-        cases = [
-            ('2026-10-10T15:00:00Z', 'escalated', True, None),
-            ('2026-10-11T23:00:00+09:00', 'ok', True, None),
-            ('2026-10-12T00:00:00+09:00', 'skipped', True, 'no_new_session'),
-            ('2026-10-09T17:00:00+09:00', 'failed', True, None),
-            ('2026-10-08T17:00:00+09:00', 'skipped', True, 'halted'),
-            ('2026-10-07T17:00:00+09:00', 'ok', False, None),
-        ]
-        rows = [dict(run_id=str(i), started=started, ended=started, status=status,
-                     unattended=unattended, reason=reason)
-                for i, (started, status, unattended, reason) in enumerate(cases)]
-        for folder in (self.home, home):
-            (folder / 'ledger.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
-        for days in (7, 14, 3.5):
-            with self.subTest(days=days):
-                spec = yaml.safe_load((home / 'spec.yaml').read_text())
-                spec['knobs']['aggregate_days'] = days
-                (home / 'spec.yaml').write_text(yaml.safe_dump(spec))
-                module.aggregate(home, home / 'runs/test', '2026-10-13T09:00:00+09:00')
-                result = json.loads((home / 'runs/test/aggregate.json').read_text())['loops']
-                for loop, weekly in [('L1-pt-observe', 7), ('L0-weekly-review', 1)]:
-                    data = result[loop]
-                    self.assertEqual(data['unattended_completed'], 2)
-                    self.assertEqual(data['expected_runs'], weekly * days / 7)
-                    self.assertEqual(data['unattended_completion_rate'], min(2 / (weekly * days / 7), 1))
+        spec = yaml.safe_load((home / 'spec.yaml').read_text())
+        spec['knobs']['aggregate_days'] = days
+        (home / 'spec.yaml').write_text(yaml.safe_dump(spec))
+        (self.home / 'ledger.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+        module = load_module('completion_test', home / 'aggregate.py')
+        module.aggregate(home, home / 'runs/test', end)
+        return json.loads((home / 'runs/test/aggregate.json').read_text())['loops']
+
+    def week_rows(self):
+        rows = [dict(run_id='manual', started='2026-10-13T06:10:00+09:00',
+                     ended='2026-10-13T06:11:00+09:00', status='ok', unattended=False)]
+        for day in range(13, 19):
+            at = f'2026-10-{day}T17:45:00+09:00'
+            rows.append(dict(run_id=str(day), started=at, ended=at, unattended=True,
+                             status='ok' if day < 17 else 'skipped',
+                             reason=None if day < 17 else 'no_new_session'))
+        return rows
+
+    def assert_completion(self, data, scheduled, excluded, completed, rate):
+        self.assertEqual(data['scheduled_runs'], scheduled)
+        self.assertEqual(data['excluded_no_session'], excluded)
+        self.assertEqual(data['denominator'], scheduled - excluded)
+        self.assertGreaterEqual(data['denominator'], 0)
+        self.assertLessEqual(data['unattended_completed'], data['denominator'])
+        self.assertEqual(data['unattended_completed'], completed)
+        self.assertEqual(data['unattended_completion_rate'], rate)
+        self.assertNotIn('expected_runs', data)
+        self.assertEqual(data['completion_definition'], '무인 완료율 = 무인으로 측정까지 끝난 회차(ok, escalated) / (타이머 등록 후 예정 회차 - 장 없는 날 skipped(no_new_session) 회차). 수동 회차 제외. 2026-10-19 사용자 결정')
+
+    def test_completion_first_week_and_l0_end_slot_excluded(self):
+        result = self.completion_result(self.week_rows())
+        self.assert_completion(result['L1-pt-observe'], 6, 2, 4, 1.0)
+        self.assert_completion(result['L0-weekly-review'], 0, 0, 0, None)
+
+    def test_completion_l0_previous_week_escalated(self):
+        home = self.root / 'loops/L0-weekly-review'
+        row = dict(run_id='weekly', started='2026-10-19T09:00:00+09:00',
+                   ended='2026-10-19T09:01:00+09:00', status='escalated',
+                   unattended=True)
+        (home / 'ledger.jsonl').write_text(json.dumps(row) + '\n')
+        current = self.completion_result([])
+        self.assert_completion(current['L0-weekly-review'], 0, 0, 0, None)
+        result = self.completion_result([], end='2026-10-26T09:00:00+09:00')
+        self.assert_completion(result['L0-weekly-review'], 1, 0, 1, 1.0)
+
+    def test_completion_missed_day(self):
+        rows = [r for r in self.week_rows() if r['run_id'] != '16']
+        self.assert_completion(self.completion_result(rows)['L1-pt-observe'], 6, 2, 3, .75)
+
+    def test_completion_statuses(self):
+        for status, reason, completed in [('failed', None, 3), ('escalated', None, 4),
+                ('skipped', 'halted', 3), ('ok', 'halted', 4),
+                ('skipped', 'report_not_generated', 4)]:
+            with self.subTest(status=status, reason=reason):
+                rows = self.week_rows()
+                rows[3].update(status=status, reason=reason)
+                self.assert_completion(self.completion_result(rows)['L1-pt-observe'],
+                                       6, 2, completed, completed / 4)
+
+    def test_completion_registration_manual_and_kst_duplicates(self):
+        rows = self.week_rows()
+        for status, reason in [('ok', None), ('skipped', 'no_new_session')]:
+            rows.append(dict(rows[0], unattended=True, status=status, reason=reason))
+            rows.append(dict(rows[1], started='2026-10-19T08:00:00+09:00',
+                             ended='2026-10-19T08:01:00+09:00', unattended=False,
+                             status=status, reason=reason))
+        rows.extend([dict(rows[1], started='2026-10-13T08:45:00Z'),
+                     dict(rows[-3], started='2026-10-17T08:45:00Z',
+                          status='skipped', reason='no_new_session', unattended=True)])
+        self.assert_completion(self.completion_result(rows)['L1-pt-observe'], 6, 2, 4, 1.0)
+
+    def test_completion_window_uses_started_and_exclusive_end(self):
+        rows = self.week_rows()
+        rows[1]['started'] = '2026-10-12T08:59:59+09:00'
+        rows[2]['started'] = '2026-10-19T09:00:01+09:00'
+        rows[3]['ended'] = '2026-10-19T10:00:00+09:00'
+        rows[4]['started'] = '2026-10-19T09:00:00+09:00'
+        self.assert_completion(self.completion_result(rows)['L1-pt-observe'], 6, 2, 1, .25)
+        rows = [dict(rows[4], started='2026-10-16T09:00:00+09:00')]
+        self.assert_completion(self.completion_result(rows, days=3)['L1-pt-observe'], 3, 0, 1, 1/3)
+
+    def test_completion_empty_ledger_and_before_registration(self):
+        self.assert_completion(self.completion_result([])['L1-pt-observe'], 6, 0, 0, 0.0)
+        result = self.completion_result([], end='2026-10-13T08:50:00+09:00')
+        self.assert_completion(result['L1-pt-observe'], 0, 0, 0, None)
+
+    def test_completion_slot_end_boundary(self):
+        for end, scheduled, completed, rate in [
+                ('2026-10-13T17:44:59+09:00', 0, 0, None),
+                ('2026-10-13T17:45:00+09:00', 0, 0, None),
+                ('2026-10-13T17:45:01+09:00', 1, 1, 1.0)]:
+            with self.subTest(end=end):
+                result = self.completion_result(self.week_rows(), end=end)
+                self.assert_completion(result['L1-pt-observe'], scheduled, 0, completed, rate)
+
+    def test_completion_same_day_priority(self):
+        for status, excluded, completed in [('ok', 2, 4), ('failed', 3, 3)]:
+            for reverse in (False, True):
+                with self.subTest(status=status, reverse=reverse):
+                    rows = self.week_rows()
+                    rows[3]['status'] = status
+                    rows.append(dict(rows[3], status='skipped', reason='no_new_session'))
+                    if reverse:
+                        rows.reverse()
+                    result = self.completion_result(rows)['L1-pt-observe']
+                    self.assert_completion(result, 6, excluded, completed,
+                                           completed / (6 - excluded))
+
+    def test_completion_runs_on_date_without_window_slot_are_ignored(self):
+        for status, reason in [('ok', None), ('skipped', 'no_new_session')]:
+            with self.subTest(status=status):
+                outside = dict(self.week_rows()[1], started='2026-10-19T08:00:00+09:00',
+                               ended='2026-10-19T08:01:00+09:00', status=status, reason=reason)
+                result = self.completion_result(self.week_rows() + [outside])
+                self.assert_completion(result['L1-pt-observe'], 6, 2, 4, 1.0)
+                empty = self.completion_result([outside], days=.1)
+                self.assert_completion(empty['L1-pt-observe'], 0, 0, 0, None)
+
+    def test_completion_started_at_end_counts_only_in_next_window(self):
+        # The date has a slot in this window: exclusion must come from started == end.
+        boundary = '2026-10-15T18:00:00+09:00'
+        row = dict(self.week_rows()[1], started=boundary, ended=boundary)
+        current = self.completion_result([row], end=boundary, days=1)
+        self.assert_completion(current['L1-pt-observe'], 1, 0, 0, 0.0)
+        # The next weekly window includes the boundary date's slot.
+        boundary = '2026-10-19T09:00:00+09:00'
+        row = dict(row, started=boundary, ended=boundary)
+        self.assert_completion(self.completion_result([row])['L1-pt-observe'], 6, 0, 0, 0.0)
+        following = self.completion_result([row], end='2026-10-26T09:00:00+09:00')
+        self.assert_completion(following['L1-pt-observe'], 7, 0, 1, 1/7)
+
+    def test_completion_uses_kst_date_across_utc_midnight(self):
+        rows = self.week_rows()
+        rows[2]['status'] = 'failed'
+        rows.append(dict(rows[1], started='2026-10-13T16:00:00Z'))
+        self.assert_completion(self.completion_result(rows)['L1-pt-observe'], 6, 2, 4, 1.0)
+
+    def test_completion_start_minus_second_before_registration_is_ignored(self):
+        before = dict(self.week_rows()[1], started='2026-10-12T08:59:59+09:00')
+        result = self.completion_result([before])
+        self.assert_completion(result['L1-pt-observe'], 6, 0, 0, 0.0)
+
+    def test_completion_all_slots_excluded_has_zero_denominator(self):
+        rows = [dict(row, status='skipped', reason='no_new_session')
+                for row in self.week_rows()[1:]]
+        self.assert_completion(self.completion_result(rows)['L1-pt-observe'], 6, 6, 0, None)
 
     def test_aggregate_only_incomplete_runs(self):
         row = dict(run_id='failed', started='2026-10-12T17:00:00+09:00',
@@ -406,7 +526,7 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(self.execute('L0-weekly-review').returncode, 0)
         data = json.loads((self.root / 'loops/L0-weekly-review/runs/2026-10-13/aggregate.json').read_text())['loops']['L1-pt-observe']
         self.assertEqual(data['unattended_completed'], 0)
-        self.assertEqual(data['unattended_completion_rate'], 0)
+        self.assertIsNone(data['unattended_completion_rate'])
 
     def test_spec_description_and_baseline_limits(self):
         fields = {'id', 'purpose', 'owner', 'cadence', 'inputs', 'allowed_actions',

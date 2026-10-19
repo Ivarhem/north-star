@@ -1,3 +1,11 @@
 loops:
-  L1-pt-observe: {active: true, version: 0.1.0, expected_runs_per_7d: 7}
-  L0-weekly-review: {active: true, version: 0.1.0, expected_runs_per_7d: 1}
+  L1-pt-observe:
+    active: true
+    version: 0.1.0
+    registered_at: '2026-10-13T08:51:00+09:00'
+    slot: {weekdays: [0, 1, 2, 3, 4, 5, 6], time: '17:45:00'}
+  L0-weekly-review:
+    active: true
+    version: 0.1.0
+    registered_at: '2026-10-13T08:51:00+09:00'
+    slot: {weekdays: [0], time: '09:00:00'}
