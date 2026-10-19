@@ -1,0 +1,14 @@
+# target_monthly_nonlabor_net_cashflow_krw: 목표 월 비노동 순현금흐름(원).
+# deadline: 목표 달성 기한(YYYY-MM-DD).
+# status: unset(미정), deferred(보류), set(결정).
+# decided_at: status를 바꾼 날(YYYY-MM-DD).
+# revisit_after: 보류 후 다시 묻기 시작하는 날(YYYY-MM-DD).
+# 미지정 시 decided_at + L0-weekly-review/spec.yaml의 knobs.objective_revisit_days.
+# source: 목표 결정의 출처.
+# 사람(또는 원격 세션)이 사용자 결정을 받아 고친다. 실행기는 읽기만 한다
+target_monthly_nonlabor_net_cashflow_krw: null
+deadline: null
+status: unset
+decided_at: null
+revisit_after: null
+source: "베이스라인 4절"

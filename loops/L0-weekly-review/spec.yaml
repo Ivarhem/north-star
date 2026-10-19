@@ -20,6 +20,7 @@ review: 매 회차 agy가 주간 보고의 제안이 aggregate.json 근거와 �
 knobs:
   retention_days: 56
   aggregate_days: 7
+  objective_revisit_days: 28
   max_decision_requests: 3
   verify_weekday: 0
   observation_time: '09:00:00'

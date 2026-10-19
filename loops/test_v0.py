@@ -42,6 +42,7 @@ class LoopTests(unittest.TestCase):
                 (folder / 'ledger.jsonl').touch()
                 write(folder / 'state.json', dict(halted=False, consecutive_failures=0, acts_without_outcome=0))
         shutil.copy(HERE / 'registry.yaml', self.root / 'loops/registry.yaml')
+        shutil.copy(HERE / 'objective.yaml', self.root / 'loops/objective.yaml')
         (self.root / 'loops/outbox').mkdir()
         (self.root / 'metrics').mkdir()
         (self.root / 'metrics/operating.jsonl').touch()
@@ -233,6 +234,115 @@ class LoopTests(unittest.TestCase):
         for name in ('keep/2000-01-01', '2000-99-99', '2000-01-02'):
             self.assertTrue((runs / name).exists())
 
+    def aggregate_objective(self, content, asof='2026-10-19T00:00:00+09:00', days=28):
+        home = self.root / 'loops/L0-weekly-review'
+        path = self.root / 'loops/objective.yaml'
+        if content is not None:
+            path.write_text(content)
+        else:
+            path.unlink(missing_ok=True)
+        spec = yaml.safe_load((home / 'spec.yaml').read_text())
+        spec['knobs']['objective_revisit_days'] = days
+        (home / 'spec.yaml').write_text(yaml.safe_dump(spec))
+        module = load_module('aggregate_objective_test', home / 'aggregate.py')
+        module.aggregate(home, home / 'runs/test', asof)
+        if content is not None:
+            self.assertEqual(path.read_text(), content)
+        return json.loads((home / 'runs/test/aggregate.json').read_text())['objective']
+
+    def test_objective_unset(self):
+        content = (HERE / 'objective.yaml').read_text()
+        result = self.aggregate_objective(content)
+        self.assertEqual(result, dict(yaml.safe_load(content), revisit_days=28, decision_due=True, decision_due_reason='unset'))
+
+    def test_objective_set_complete(self):
+        result = self.aggregate_objective('status: set\ntarget_monthly_nonlabor_net_cashflow_krw: 100\ndeadline: 2027-01-01\n')
+        self.assertFalse(result['decision_due'])
+        self.assertEqual(result['decision_due_reason'], 'set')
+        self.assertEqual(result['deadline'], '2027-01-01')
+
+    def test_objective_set_incomplete(self):
+        for fields in ('deadline: 2027-01-01', 'target_monthly_nonlabor_net_cashflow_krw: 100',
+                       'deadline: null\ntarget_monthly_nonlabor_net_cashflow_krw: null'):
+            with self.subTest(fields=fields):
+                result = self.aggregate_objective('status: set\n' + fields)
+                self.assertTrue(result['decision_due'])
+                self.assertEqual(result['decision_due_reason'], 'set_incomplete')
+
+    def test_objective_deferred_before_revisit(self):
+        result = self.aggregate_objective('status: deferred\nrevisit_after: 2026-10-20\n')
+        self.assertFalse(result['decision_due'])
+        self.assertEqual(result['decision_due_reason'], 'deferred_until_2026-10-20')
+
+    def test_objective_deferred_revisit_day_kst(self):
+        for asof in ('2026-10-18T15:00:00Z', '2026-10-20T00:00:00+09:00'):
+            with self.subTest(asof=asof):
+                result = self.aggregate_objective('status: deferred\nrevisit_after: 2026-10-19\n', asof)
+                self.assertTrue(result['decision_due'])
+                self.assertEqual(result['decision_due_reason'], 'revisit_due')
+
+    def test_objective_deferred_default_revisit(self):
+        content = 'status: deferred\ndecided_at: 2026-09-22\nrevisit_after: null\n'
+        for days, due, reason in ((28, False, 'deferred_until_2026-10-20'), (27, True, 'revisit_due')):
+            with self.subTest(days=days):
+                result = self.aggregate_objective(content, days=days)
+                self.assertEqual(result['revisit_days'], days)
+                self.assertEqual(result['decision_due'], due)
+                self.assertEqual(result['decision_due_reason'], reason)
+
+    def test_objective_deferred_without_date(self):
+        result = self.aggregate_objective('status: deferred\n')
+        self.assertTrue(result['decision_due'])
+        self.assertEqual(result['decision_due_reason'], 'deferred_without_date')
+
+    def test_objective_missing(self):
+        self.assertIsNone(self.aggregate_objective(None))
+
+    def test_objective_invalid(self):
+        cases = [
+            ('status: unknown', 'invalid_status'),
+            ('status: [unset]', 'invalid_status'),
+            ('status: [', 'invalid_yaml'),
+            ('[]', 'invalid_mapping'), ('', 'invalid_mapping'),
+            ('status: unset\ndeadline: 2026-02-30', 'invalid_yaml'),
+            ('status: unset\ndeadline: "20261019"', 'invalid_deadline'),
+            ('status: deferred\ndecided_at: "bad"', 'invalid_decided_at'),
+            ('status: deferred\nrevisit_after: "2026-1-01"', 'invalid_revisit_after'),
+            ('status: unset\nextra: null', 'invalid_key'),
+        ]
+        for target in ('"100"', 'true', 'false', '-1', '0', '1.5'):
+            cases.append(('status: unset\ntarget_monthly_nonlabor_net_cashflow_krw: ' + target,
+                          'invalid_target'))
+        for source in ('123', 'true', '[]', '{}', '!!binary YQ=='):
+            cases.append(('status: unset\nsource: ' + source, 'invalid_source'))
+        for content, code in cases:
+            with self.subTest(content=content):
+                result = self.aggregate_objective(content)
+                self.assertEqual(set(result), {'error', 'decision_due', 'decision_due_reason'})
+                self.assertEqual(result, dict(error=code, decision_due=True,
+                                              decision_due_reason='invalid_objective'))
+
+    def test_objective_nonserializable(self):
+        module = load_module('objective_serialization_test',
+                             self.root / 'loops/L0-weekly-review/aggregate.py')
+        for days in ({28}, b'28'):
+            with self.subTest(days=days):
+                result = module.objective(self.root / 'loops/objective.yaml',
+                                          stamp('2026-10-19T00:00:00+09:00'), days)
+                self.assertEqual(set(result), {'error', 'decision_due', 'decision_due_reason'})
+                self.assertEqual(result, dict(error='invalid_format', decision_due=True,
+                                              decision_due_reason='invalid_objective'))
+
+    def test_objective_prompt_rules(self):
+        prompt = (HERE / 'L0-weekly-review/prompts/propose.md').read_text()
+        for text in ('objective.decision_due', '## 결정 요청 1', 'false이면 목표 결정 요청을 만들지 않는다',
+                     '이 판단을 스스로 다시 하지 않는다', 'invalid_objective', '목표 파일 형식 오류, 확인 필요',
+                     '직접 입력', '월 재무 점검 후 결정', '(3) 보류', '추천은 근거와 함께 하나만',
+                     '각 선택의 결과에', '일 뒤까지 다시 묻지 않는다', 'objective.revisit_days', 'deferred_without_date',
+                     '같은 결정 요청을 반복하지 말고',
+                     '보류 날짜가 기록되지 않음. objective.yaml 의 decided_at 또는 revisit_after 확인 필요'):
+            self.assertIn(text, prompt)
+
     def test_l0_aggregate_nulls_and_rate(self):
         ledger = [dict(run_id=str(i), started=f'2026-10-{9+i:02}T17:00:00+09:00', ended='2026-10-12T17:30:00+09:00', status=status, unattended=unattended,
                        escalation=escalation, metric_delta=None) for i, (status, unattended, escalation) in enumerate([
@@ -240,6 +350,9 @@ class LoopTests(unittest.TestCase):
         (self.home / 'ledger.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in ledger))
         self.assertEqual(self.execute('L0-weekly-review').returncode, 0)
         aggregate = json.loads((self.root / 'loops/L0-weekly-review/runs/2026-10-13/aggregate.json').read_text())
+        self.assertEqual(aggregate['objective']['status'], 'unset')
+        self.assertIs(aggregate['objective']['decision_due'], True)
+        self.assertEqual(aggregate['objective']['decision_due_reason'], 'unset')
         l1, l0 = aggregate['loops']['L1-pt-observe'], aggregate['loops']['L0-weekly-review']
         self.assertEqual(l1['runs'], 4)
         self.assertEqual(l1['expected_runs'], 7)
@@ -519,7 +632,7 @@ class LoopTests(unittest.TestCase):
         (self.root / 'loops/outbox/broken.json').write_text('{broken')
         self.assertEqual(self.execute('L0-weekly-review').returncode, 0)
         data = json.loads((self.root / 'loops/L0-weekly-review/runs/2026-10-13/aggregate.json').read_text())
-        self.assertEqual(set(data), {'start', 'end', 'loops'})
+        self.assertEqual(set(data), {'start', 'end', 'loops', 'objective'})
 
     def test_outbox_too_large_fails_without_truncation(self):
         report = 'VERDICT: report_ready\n' + '가' * 22000

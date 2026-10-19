@@ -1,7 +1,7 @@
 import json
 import sys
 from collections import Counter
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import yaml
@@ -20,6 +20,66 @@ def total(rows, field):
     return sum(values) if values and all(v is not None for v in values) else None
 
 
+def objective(path, asof, revisit_days):
+    try:
+        if not path.exists():
+            return None
+        try:
+            value = yaml.safe_load(path.read_text())
+        except (yaml.YAMLError, ValueError):
+            raise ValueError('invalid_yaml') from None
+        if not isinstance(value, dict):
+            raise ValueError('invalid_mapping')
+        if value.keys() - {'target_monthly_nonlabor_net_cashflow_krw', 'deadline',
+                           'status', 'decided_at', 'revisit_after', 'source'}:
+            raise ValueError('invalid_key')
+        target = value.get('target_monthly_nonlabor_net_cashflow_krw')
+        if target is not None and (type(target) is not int or target <= 0):
+            raise ValueError('invalid_target')
+        if value.get('source') is not None and not isinstance(value['source'], str):
+            raise ValueError('invalid_source')
+        if value.get('status') not in ('unset', 'deferred', 'set'):
+            raise ValueError('invalid_status')
+        dates = {}
+        for field in ('deadline', 'decided_at', 'revisit_after'):
+            raw = value.get(field)
+            if raw is None:
+                dates[field] = None
+                continue
+            text = raw.isoformat() if type(raw) is date else str(raw)
+            try:
+                parsed = date.fromisoformat(text)
+                if parsed.isoformat() != text:
+                    raise ValueError()
+            except ValueError:
+                raise ValueError('invalid_' + field) from None
+            dates[field] = parsed
+            value[field] = text
+        status = value['status']
+        due, reason = True, 'unset'
+        if status == 'set':
+            due = any(value.get(field) is None for field in
+                      ('target_monthly_nonlabor_net_cashflow_krw', 'deadline'))
+            reason = 'set_incomplete' if due else 'set'
+        elif status == 'deferred':
+            revisit = dates['revisit_after']
+            if revisit is None and dates['decided_at'] is not None:
+                revisit = dates['decided_at'] + timedelta(days=revisit_days)
+            due = revisit is None or asof.date() >= revisit
+            reason = ('deferred_without_date' if revisit is None else
+                      'revisit_due' if due else 'deferred_until_' + revisit.isoformat())
+        result = dict(value, revisit_days=revisit_days, decision_due=due, decision_due_reason=reason)
+        try:
+            json.dumps(result)
+        except (TypeError, ValueError, OverflowError, RecursionError):
+            raise ValueError('invalid_format') from None
+        return result
+    except (yaml.YAMLError, ValueError, TypeError, OverflowError, OSError, RecursionError) as error:
+        code = (str(error) if type(error) is ValueError else
+                'invalid_yaml' if isinstance(error, yaml.YAMLError) else 'invalid_format')
+        return dict(error=code, decision_due=True, decision_due_reason='invalid_objective')
+
+
 def aggregate(folder, run, asof):
     root = folder.parents[1]
     knobs = yaml.safe_load((folder / 'spec.yaml').read_text())['knobs']
@@ -28,6 +88,7 @@ def aggregate(folder, run, asof):
     registry = yaml.safe_load((root / 'loops/registry.yaml').read_text())['loops']
     operating = records(root / 'metrics/operating.jsonl', 'ts', start, end)
     result = dict(start=start.isoformat(), end=end.isoformat(), loops={})
+    result['objective'] = objective(root / 'loops/objective.yaml', end, knobs['objective_revisit_days'])
     for loop in registry:
         home = root / 'loops' / loop
         ledger = records(home / 'ledger.jsonl', 'ended', start, end)
