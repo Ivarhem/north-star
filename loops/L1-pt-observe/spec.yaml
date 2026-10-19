@@ -9,7 +9,7 @@ inputs:
 allowed_actions:
   - 요약 수집 및 규칙 검사, Claude 원인 분석과 agy 읽기 전용 독립 검증
   - 로컬 회차 산출물·원장·상태·운영 지표·에스컬레이션 기록
-success_metric: arm별 net_return_pct와 max_drawdown_pct; 실행기 무인 완료율 = 무인 측정 완료(ok, escalated) / (타이머 등록 후 예정 회차 - skipped(no_new_session)); 수동·halted 제외, 그 외 skipped는 기존대로 완료 포함 (2026-10-19 사용자 결정)
+success_metric: arm별 net_return_pct와 max_drawdown_pct; 실행기 무인 완료율 = 무인 측정 완료(ok, escalated) / (타이머 등록 후 예정 회차 - skipped(no_new_session)); 수동 회차는 분자·분모 모두 제외, halted·failed·누락된 날은 미완료로 분모에 남음, no_new_session이 아닌 skipped는 기존대로 완료 포함 (2026-10-19 사용자 결정)
 health_metrics: [runtime_seconds, model_calls, tokens, escalation_level, verify_disagreed]
 escalate_when:
   D1: [input_missing, input_stale, league_failure, mode_violation, ledger_mismatch, zero_fills_streak, session_regression, max_consecutive_failures, max_acts_without_outcome]
