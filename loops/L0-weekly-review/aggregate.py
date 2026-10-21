@@ -22,7 +22,108 @@ def total(rows, field):
     return sum(values) if values and all(v is not None for v in values) else None
 
 
-def objective(path, asof, revisit_days):
+def month_date(value):
+    if not isinstance(value, str):
+        raise ValueError('invalid_month')
+    parsed = date.fromisoformat(value + '-01')
+    if parsed.isoformat()[:7] != value:
+        raise ValueError('invalid_month')
+    return parsed
+
+
+def next_month(day):
+    return date(day.year + day.month // 12, day.month % 12 + 1, 1)
+
+
+def validate_stage1(stage, root):
+    if not isinstance(stage, dict):
+        raise ValueError('invalid_stage1')
+    if stage.get('metric') != 'monthly_net_cashflow_krw':
+        raise ValueError('invalid_metric')
+    target = stage.get('target')
+    if not isinstance(target, dict) or type(target.get('threshold_krw')) is not int:
+        raise ValueError('invalid_threshold')
+    count = target.get('consecutive_months')
+    if type(count) is not int or count < 1:
+        raise ValueError('invalid_consecutive_months')
+    window = stage.get('window')
+    if not isinstance(window, dict):
+        raise ValueError('invalid_window')
+    first, last = month_date(window.get('from')), month_date(window.get('to'))
+    if first > last:
+        raise ValueError('invalid_window')
+    source = stage.get('input')
+    if not isinstance(source, str) or '\0' in source:
+        raise ValueError('invalid_input')
+    relative = Path(source)
+    if (relative.is_absolute() or len(relative.parts) < 2 or relative.parts[0] != 'loops'
+            or '..' in relative.parts
+            or not (root / relative).resolve().is_relative_to((root / 'loops').resolve())):
+        raise ValueError('invalid_input')
+    baseline = stage.get('baseline')
+    if isinstance(baseline, dict) and type(baseline.get('through')) is date:
+        baseline['through'] = baseline['through'].isoformat()
+
+
+def monthly_progress(stage, root, asof, grace_days):
+    source = root / stage['input']
+    rows, errors = {}, []
+    fields = {'month', 'income_krw', 'expense_krw', 'loan_repayment_krw',
+              'loan_balance_krw', 'unit_input', 'recorded_at', 'source'}
+    lines = source.read_bytes().splitlines() if source.exists() else []
+    for number, line in enumerate(lines, 1):
+        try:
+            row = json.loads(line.decode('utf-8'))
+            if not isinstance(row, dict) or fields - row.keys():
+                raise ValueError('invalid_row')
+            month_date(row['month'])
+            if any(type(row[key]) is not int for key in ('income_krw', 'expense_krw', 'loan_repayment_krw')):
+                raise ValueError('invalid_amount')
+            if row['loan_balance_krw'] is not None and type(row['loan_balance_krw']) is not int:
+                raise ValueError('invalid_balance')
+            if row['unit_input'] != '만원' or not isinstance(row['source'], str):
+                raise ValueError('invalid_source')
+            recorded = row['recorded_at']
+            if not isinstance(recorded, str) or len(recorded) <= 10:
+                raise ValueError('invalid_recorded_at')
+            datetime.fromisoformat(recorded)
+            rows[row['month']] = row
+        except (ValueError, TypeError, OverflowError, RecursionError):
+            errors.append(number)
+    months, overdue = [], []
+    day, last = month_date(stage['window']['from']), month_date(stage['window']['to'])
+    today = asof.astimezone(TZ).date()
+    while day <= last:
+        month = day.isoformat()[:7]
+        row = rows.get(month)
+        net = row['income_krw'] - row['expense_krw'] if row is not None else None
+        months.append(dict(month=month, net_krw=net,
+                           meets=net >= stage['target']['threshold_krw'] if net is not None else None))
+        following = next_month(day)
+        if row is None and today > following + timedelta(days=grace_days - 1):
+            overdue.append(month)
+        day = following
+    consecutive = 0
+    for month in months:
+        if month['meets'] is not True:
+            break
+        consecutive += 1
+    if any(month['meets'] is False for month in months):
+        state = 'missed'
+    elif consecutive == len(months) and consecutive >= stage['target']['consecutive_months']:
+        state = 'achieved'
+    elif all(month['meets'] is None for month in months):
+        state = 'awaiting_input'
+    else:
+        state = 'on_track'
+    auxiliary = [dict(month=month, income_krw=rows[month]['income_krw'],
+                      loan_balance_krw=rows[month]['loan_balance_krw']) for month in sorted(rows)[-3:]]
+    return dict(months=months, consecutive_met=consecutive, state=state,
+                final=state in ('missed', 'achieved'), overdue_months=overdue,
+                input_overdue=bool(overdue), input_errors=errors, auxiliary=auxiliary)
+
+
+def objective(path, asof, revisit_days, monthly_input_grace_days):
     try:
         if not path.exists():
             return None
@@ -32,18 +133,15 @@ def objective(path, asof, revisit_days):
             raise ValueError('invalid_yaml') from None
         if not isinstance(value, dict):
             raise ValueError('invalid_mapping')
-        if value.keys() - {'target_monthly_nonlabor_net_cashflow_krw', 'deadline',
-                           'status', 'decided_at', 'revisit_after', 'source'}:
+        if value.keys() - {'status', 'decided_at', 'revisit_after', 'source',
+                           'long_term_direction', 'stage1', 'auxiliary'}:
             raise ValueError('invalid_key')
-        target = value.get('target_monthly_nonlabor_net_cashflow_krw')
-        if target is not None and (type(target) is not int or target <= 0):
-            raise ValueError('invalid_target')
         if value.get('source') is not None and not isinstance(value['source'], str):
             raise ValueError('invalid_source')
         if value.get('status') not in ('unset', 'deferred', 'set'):
             raise ValueError('invalid_status')
         dates = {}
-        for field in ('deadline', 'decided_at', 'revisit_after'):
+        for field in ('decided_at', 'revisit_after'):
             raw = value.get(field)
             if raw is None:
                 dates[field] = None
@@ -58,10 +156,12 @@ def objective(path, asof, revisit_days):
             dates[field] = parsed
             value[field] = text
         status = value['status']
+        stage = value.get('stage1')
+        if stage is not None:
+            validate_stage1(stage, path.parent.parent)
         due, reason = True, 'unset'
         if status == 'set':
-            due = any(value.get(field) is None for field in
-                      ('target_monthly_nonlabor_net_cashflow_krw', 'deadline'))
+            due = stage is None
             reason = 'set_incomplete' if due else 'set'
         elif status == 'deferred':
             revisit = dates['revisit_after']
@@ -71,6 +171,8 @@ def objective(path, asof, revisit_days):
             reason = ('deferred_without_date' if revisit is None else
                       'revisit_due' if due else 'deferred_until_' + revisit.isoformat())
         result = dict(value, revisit_days=revisit_days, decision_due=due, decision_due_reason=reason)
+        result['progress'] = (monthly_progress(stage, path.parent.parent, asof, monthly_input_grace_days)
+                              if status == 'set' and stage is not None else None)
         try:
             json.dumps(result)
         except (TypeError, ValueError, OverflowError, RecursionError):
@@ -125,7 +227,8 @@ def aggregate(folder, run, asof):
     registry = yaml.safe_load((root / 'loops/registry.yaml').read_text())['loops']
     operating = records(root / 'metrics/operating.jsonl', 'ts', start, end)
     result = dict(start=start.isoformat(), end=end.isoformat(), loops={})
-    result['objective'] = objective(root / 'loops/objective.yaml', end, knobs['objective_revisit_days'])
+    result['objective'] = objective(root / 'loops/objective.yaml', end, knobs['objective_revisit_days'],
+                                    knobs['monthly_input_grace_days'])
     for loop in registry:
         home = root / 'loops' / loop
         ledger = records(home / 'ledger.jsonl', 'ended', start, end)

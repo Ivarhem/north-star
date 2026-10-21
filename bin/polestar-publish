@@ -11,7 +11,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 ROOT = Path(os.environ.get('POLESTAR_ROOT', Path(__file__).resolve().parents[1])).resolve()
-PUBLISH_PATHS = ('loops/outbox', 'loops/inbox', 'loops/*/ledger.jsonl',
+PUBLISH_PATHS = ('loops/outbox', 'loops/inbox', 'loops/inputs', 'loops/*/ledger.jsonl',
                  'loops/*/state.json', 'metrics/operating.jsonl')
 
 

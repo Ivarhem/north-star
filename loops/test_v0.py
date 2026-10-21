@@ -234,7 +234,8 @@ class LoopTests(unittest.TestCase):
         for name in ('keep/2000-01-01', '2000-99-99', '2000-01-02'):
             self.assertTrue((runs / name).exists())
 
-    def aggregate_objective(self, content, asof='2026-10-19T00:00:00+09:00', days=28):
+    def aggregate_objective(self, content, asof='2026-10-19T00:00:00+09:00', days=28,
+                            grace_days=10):
         home = self.root / 'loops/L0-weekly-review'
         path = self.root / 'loops/objective.yaml'
         if content is not None:
@@ -243,6 +244,7 @@ class LoopTests(unittest.TestCase):
             path.unlink(missing_ok=True)
         spec = yaml.safe_load((home / 'spec.yaml').read_text())
         spec['knobs']['objective_revisit_days'] = days
+        spec['knobs']['monthly_input_grace_days'] = grace_days
         (home / 'spec.yaml').write_text(yaml.safe_dump(spec))
         module = load_module('aggregate_objective_test', home / 'aggregate.py')
         module.aggregate(home, home / 'runs/test', asof)
@@ -250,20 +252,55 @@ class LoopTests(unittest.TestCase):
             self.assertEqual(path.read_text(), content)
         return json.loads((home / 'runs/test/aggregate.json').read_text())['objective']
 
+    def objective_spec(self):
+        return dict(status='set', decided_at='2026-10-21', revisit_after=None,
+                    source='synthetic owner decision', long_term_direction='synthetic direction',
+                    stage1=dict(metric='monthly_net_cashflow_krw',
+                                baseline=dict(mean_krw=-842588, median_krw=-905217,
+                                              surplus_months=2, months=11,
+                                              through='2026-07-29', source='synthetic baseline'),
+                                target=dict(threshold_krw=0, consecutive_months=3),
+                                window={'from': '2026-11', 'to': '2027-01'},
+                                input='loops/inputs/monthly-cashflow.jsonl'),
+                    auxiliary=['monthly_income_krw', 'loan_balance_krw'])
+
+    def monthly_row(self, month, net=0, **changes):
+        row = dict(month=month, income_krw=2000000 + net, expense_krw=2000000,
+                   loan_repayment_krw=300000, loan_balance_krw=None, unit_input='만원',
+                   recorded_at='2026-12-01T12:00:00+09:00', source='synthetic monthly total')
+        row.update(changes)
+        return row
+
+    def monthly_input(self, rows):
+        path = self.root / 'loops/inputs/monthly-cashflow.jsonl'
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(''.join((row if isinstance(row, str) else json.dumps(row)) + '\n'
+                                for row in rows))
+        return path
+
+    def objective_progress(self, rows, asof='2026-12-05T00:00:00+09:00', **knobs):
+        self.monthly_input(rows)
+        return self.aggregate_objective(yaml.safe_dump(self.objective_spec()), asof, **knobs)['progress']
+
     def test_objective_unset(self):
-        content = (HERE / 'objective.yaml').read_text()
+        content = 'status: unset\ndecided_at: null\nrevisit_after: null\nsource: null\n'
         result = self.aggregate_objective(content)
-        self.assertEqual(result, dict(yaml.safe_load(content), revisit_days=28, decision_due=True, decision_due_reason='unset'))
+        self.assertEqual(result, dict(yaml.safe_load(content), revisit_days=28, decision_due=True,
+                                      decision_due_reason='unset', progress=None))
 
     def test_objective_set_complete(self):
-        result = self.aggregate_objective('status: set\ntarget_monthly_nonlabor_net_cashflow_krw: 100\ndeadline: 2027-01-01\n')
+        content = yaml.safe_dump(self.objective_spec()).replace("'2026-10-21'", '2026-10-21').replace(
+            "'2026-07-29'", '2026-07-29')
+        result = self.aggregate_objective(content)
         self.assertFalse(result['decision_due'])
         self.assertEqual(result['decision_due_reason'], 'set')
-        self.assertEqual(result['deadline'], '2027-01-01')
+        self.assertEqual(result['decided_at'], '2026-10-21')
+        self.assertEqual(result['stage1']['baseline']['through'], '2026-07-29')
+        self.assertEqual(result['auxiliary'], ['monthly_income_krw', 'loan_balance_krw'])
+        self.assertEqual(result['revisit_days'], 28)
 
     def test_objective_set_incomplete(self):
-        for fields in ('deadline: 2027-01-01', 'target_monthly_nonlabor_net_cashflow_krw: 100',
-                       'deadline: null\ntarget_monthly_nonlabor_net_cashflow_krw: null'):
+        for fields in ('', 'stage1: null'):
             with self.subTest(fields=fields):
                 result = self.aggregate_objective('status: set\n' + fields)
                 self.assertTrue(result['decision_due'])
@@ -304,15 +341,14 @@ class LoopTests(unittest.TestCase):
             ('status: [unset]', 'invalid_status'),
             ('status: [', 'invalid_yaml'),
             ('[]', 'invalid_mapping'), ('', 'invalid_mapping'),
-            ('status: unset\ndeadline: 2026-02-30', 'invalid_yaml'),
-            ('status: unset\ndeadline: "20261019"', 'invalid_deadline'),
+            ('status: unset\ndecided_at: 2026-02-30', 'invalid_yaml'),
+            ('status: unset\ndecided_at: "20261019"', 'invalid_decided_at'),
             ('status: deferred\ndecided_at: "bad"', 'invalid_decided_at'),
             ('status: deferred\nrevisit_after: "2026-1-01"', 'invalid_revisit_after'),
             ('status: unset\nextra: null', 'invalid_key'),
+            ('status: unset\ndeadline: 2027-01-01', 'invalid_key'),
+            ('status: unset\ntarget_monthly_nonlabor_net_cashflow_krw: 100', 'invalid_key'),
         ]
-        for target in ('"100"', 'true', 'false', '-1', '0', '1.5'):
-            cases.append(('status: unset\ntarget_monthly_nonlabor_net_cashflow_krw: ' + target,
-                          'invalid_target'))
         for source in ('123', 'true', '[]', '{}', '!!binary YQ=='):
             cases.append(('status: unset\nsource: ' + source, 'invalid_source'))
         for content, code in cases:
@@ -328,10 +364,208 @@ class LoopTests(unittest.TestCase):
         for days in ({28}, b'28'):
             with self.subTest(days=days):
                 result = module.objective(self.root / 'loops/objective.yaml',
-                                          stamp('2026-10-19T00:00:00+09:00'), days)
+                                          stamp('2026-10-19T00:00:00+09:00'), days, 10)
                 self.assertEqual(set(result), {'error', 'decision_due', 'decision_due_reason'})
                 self.assertEqual(result, dict(error='invalid_format', decision_due=True,
                                               decision_due_reason='invalid_objective'))
+
+    def test_objective_stage1_validation(self):
+        changes = [
+            ('stage1', []), ('stage1', 'monthly'), ('metric', 'income_krw'),
+            ('target', None), ('target', []), ('window', None), ('window', []),
+            ('threshold_krw', True), ('threshold_krw', False), ('threshold_krw', '0'),
+            ('threshold_krw', 0.5), ('consecutive_months', 0),
+            ('consecutive_months', True), ('consecutive_months', 1.5),
+            ('consecutive_months', '3'), ('from', '2026-1'), ('from', '2026-13'),
+            ('to', '2026-10'), ('to', None), ('input', '/tmp/monthly.jsonl'),
+            ('input', '../monthly.jsonl'), ('input', 'loops/../monthly.jsonl'),
+            ('input', 'loops-other/monthly.jsonl'), ('input', 'loops'), ('input', None),
+        ]
+        for field, value in changes:
+            with self.subTest(field=field, value=value):
+                spec = self.objective_spec()
+                if field == 'stage1':
+                    spec[field] = value
+                elif field in ('threshold_krw', 'consecutive_months'):
+                    spec['stage1']['target'][field] = value
+                elif field in ('from', 'to'):
+                    spec['stage1']['window'][field] = value
+                else:
+                    spec['stage1'][field] = value
+                result = self.aggregate_objective(yaml.safe_dump(spec))
+                self.assertTrue(result['decision_due'])
+                self.assertEqual(result['decision_due_reason'], 'invalid_objective')
+                self.assertIn('error', result)
+
+    def test_objective_input_symlink_cannot_leave_loops(self):
+        outside = self.root / 'outside-monthly.jsonl'
+        outside.write_text(json.dumps(self.monthly_row('2026-11')) + '\n')
+        inputs = self.root / 'loops/inputs'
+        inputs.mkdir()
+        (inputs / 'monthly-cashflow.jsonl').symlink_to(outside)
+        result = self.aggregate_objective(yaml.safe_dump(self.objective_spec()))
+        self.assertTrue(result['decision_due'])
+        self.assertEqual(result['decision_due_reason'], 'invalid_objective')
+
+    def test_objective_progress_missing_and_empty_input(self):
+        for exists in (False, True):
+            with self.subTest(exists=exists):
+                if exists:
+                    self.monthly_input([])
+                result = self.aggregate_objective(yaml.safe_dump(self.objective_spec()))
+                self.assertFalse(result['decision_due'])
+                self.assertEqual(result['progress'], dict(
+                    months=[dict(month=month, net_krw=None, meets=None)
+                            for month in ('2026-11', '2026-12', '2027-01')],
+                    consecutive_met=0, state='awaiting_input', final=False, overdue_months=[],
+                    input_overdue=False, input_errors=[], auxiliary=[]))
+
+    def test_objective_progress_on_track_includes_loan_once(self):
+        progress = self.objective_progress([self.monthly_row('2026-11', 100000)])
+        self.assertEqual(progress['months'][0], dict(month='2026-11', net_krw=100000, meets=True))
+        self.assertEqual(progress['months'][1], dict(month='2026-12', net_krw=None, meets=None))
+        self.assertEqual((progress['consecutive_met'], progress['state']), (1, 'on_track'))
+        self.assertIs(progress['final'], False)
+        self.assertIs(progress['input_overdue'], False)
+        self.assertEqual(progress['input_errors'], [])
+
+    def test_objective_progress_missed(self):
+        progress = self.objective_progress([self.monthly_row('2026-11', -1)])
+        self.assertEqual(progress['months'][0], dict(month='2026-11', net_krw=-1, meets=False))
+        self.assertEqual((progress['consecutive_met'], progress['state']), (0, 'missed'))
+        self.assertIs(progress['final'], True)
+        self.assertIs(progress['input_overdue'], False)
+
+    def test_objective_progress_achieved(self):
+        progress = self.objective_progress([self.monthly_row(month, net) for month, net in
+                                           [('2026-11', 0), ('2026-12', 1), ('2027-01', 10000)]],
+                                          '2027-02-11T00:00:00+09:00')
+        self.assertEqual((progress['consecutive_met'], progress['state']), (3, 'achieved'))
+        self.assertIs(progress['final'], True)
+        self.assertIs(progress['input_overdue'], False)
+        self.assertEqual(progress['overdue_months'], [])
+        self.assertTrue(all(month['meets'] for month in progress['months']))
+
+    def test_objective_progress_consecutive_starts_at_window_start(self):
+        cases = [(['2026-12', '2027-01'], 0), (['2026-11', '2027-01'], 1)]
+        for months, consecutive in cases:
+            with self.subTest(months=months):
+                progress = self.objective_progress([self.monthly_row(month) for month in months],
+                                                  '2026-12-05T00:00:00+09:00')
+                self.assertEqual(progress['consecutive_met'], consecutive)
+                self.assertEqual(progress['state'], 'on_track')
+
+    def test_objective_progress_nonzero_threshold(self):
+        spec = self.objective_spec()
+        spec['stage1']['target']['threshold_krw'] = -10000
+        self.monthly_input([self.monthly_row('2026-11', -10000)])
+        result = self.aggregate_objective(yaml.safe_dump(spec), '2026-12-05T00:00:00+09:00')
+        self.assertEqual(result['progress']['months'][0]['meets'], True)
+        self.assertEqual(result['progress']['state'], 'on_track')
+
+    def test_objective_progress_last_valid_correction_wins(self):
+        progress = self.objective_progress([
+            self.monthly_row('2026-11', -50000),
+            self.monthly_row('2026-11', 0, recorded_at='2026-11-30T01:00:00Z'),
+            self.monthly_row('2026-11', -50000, income_krw=True),
+        ])
+        self.assertEqual(progress['months'][0]['net_krw'], 0)
+        self.assertEqual((progress['consecutive_met'], progress['state']), (1, 'on_track'))
+        self.assertEqual(progress['input_errors'], [3])
+
+    def test_objective_progress_invalid_input_rows(self):
+        invalid = ['{broken', '[]', 'null', 'true']
+        for field, value in [('month', '2026-13'), ('month', '202611'),
+                             ('income_krw', True), ('income_krw', 1.5),
+                             ('expense_krw', False), ('expense_krw', '2000000'),
+                             ('loan_repayment_krw', True), ('loan_repayment_krw', None),
+                             ('loan_balance_krw', False), ('loan_balance_krw', 1.5),
+                             ('unit_input', '원'), ('unit_input', 10000),
+                             ('recorded_at', '2026-12-01'), ('recorded_at', 'invalid'),
+                             ('recorded_at', None), ('source', 1), ('source', None)]:
+            row = self.monthly_row('2026-11')
+            row[field] = value
+            invalid.append(row)
+        for field in self.monthly_row('2026-11'):
+            row = self.monthly_row('2026-11')
+            del row[field]
+            invalid.append(row)
+        progress = self.objective_progress(invalid + [self.monthly_row('2026-11')])
+        self.assertEqual(progress['input_errors'], list(range(1, len(invalid) + 1)))
+        self.assertEqual(progress['months'][0]['net_krw'], 0)
+        self.assertEqual(progress['state'], 'on_track')
+
+    def test_objective_progress_auxiliary_recent_recorded_months(self):
+        progress = self.objective_progress([
+            self.monthly_row('2026-10', income_krw=100, loan_balance_krw=1000),
+            self.monthly_row('2026-07', income_krw=50, loan_balance_krw=1500),
+            self.monthly_row('2026-09', income_krw=90, loan_balance_krw=1100),
+            self.monthly_row('2026-08', income_krw=80, loan_balance_krw=1200),
+            self.monthly_row('2026-09', income_krw=95, loan_balance_krw=None),
+        ])
+        self.assertEqual(progress['state'], 'awaiting_input')
+        self.assertEqual(progress['auxiliary'], [
+            dict(month='2026-08', income_krw=80, loan_balance_krw=1200),
+            dict(month='2026-09', income_krw=95, loan_balance_krw=None),
+            dict(month='2026-10', income_krw=100, loan_balance_krw=1000),
+        ])
+
+    def test_objective_progress_grace_boundary_in_kst(self):
+        for asof, overdue in [('2026-12-10T14:59:59Z', False),
+                              ('2026-12-10T15:00:00Z', True)]:
+            with self.subTest(asof=asof):
+                progress = self.objective_progress([], asof)
+                self.assertEqual(progress['state'], 'awaiting_input')
+                self.assertIs(progress['final'], False)
+                self.assertIs(progress['input_overdue'], overdue)
+                self.assertEqual(progress['overdue_months'],
+                                 ['2026-11'] if overdue else [])
+
+    def test_objective_progress_nondefault_grace_knob(self):
+        spec = yaml.safe_load((HERE / 'L0-weekly-review/spec.yaml').read_text())
+        self.assertEqual(spec['knobs']['monthly_input_grace_days'], 10)
+        for asof, overdue in [('2026-12-03T23:59:59+09:00', False),
+                              ('2026-12-04T00:00:00+09:00', True)]:
+            with self.subTest(asof=asof):
+                progress = self.objective_progress([], asof, grace_days=3)
+                self.assertEqual(progress['state'], 'awaiting_input')
+                self.assertIs(progress['final'], False)
+                self.assertIs(progress['input_overdue'], overdue)
+                self.assertEqual(progress['overdue_months'], ['2026-11'] if overdue else [])
+
+    def test_objective_progress_missed_and_input_overdue_coexist(self):
+        progress = self.objective_progress([self.monthly_row('2026-12', -1)],
+                                          '2027-02-11T00:00:00+09:00')
+        self.assertEqual(progress['state'], 'missed')
+        self.assertIs(progress['final'], True)
+        self.assertIs(progress['input_overdue'], True)
+        self.assertEqual(progress['overdue_months'], ['2026-11', '2027-01'])
+        self.assertEqual(progress['months'][1]['meets'], False)
+        result = self.aggregate_objective(yaml.safe_dump(self.objective_spec()),
+                                          '2027-02-11T00:00:00+09:00')
+        self.assertFalse(result['decision_due'])
+        self.assertEqual(result['decision_due_reason'], 'set')
+
+    def test_objective_progress_on_track_and_input_overdue_coexist(self):
+        progress = self.objective_progress([self.monthly_row('2026-11')],
+                                          '2027-01-11T00:00:00+09:00')
+        self.assertEqual(progress['state'], 'on_track')
+        self.assertIs(progress['final'], False)
+        self.assertIs(progress['input_overdue'], True)
+        self.assertEqual(progress['overdue_months'], ['2026-12'])
+
+    def test_l0_real_objective_no_models(self):
+        content = (HERE / 'objective.yaml').read_text()
+        self.assertEqual((self.root / 'loops/objective.yaml').read_text(), content)
+        result = self.execute('L0-weekly-review', '2026-10-21')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        aggregate = json.loads((self.root / 'loops/L0-weekly-review/runs/2026-10-21/aggregate.json').read_text())
+        objective = aggregate['objective']
+        self.assertEqual((objective['status'], objective['decision_due_reason']), ('set', 'set'))
+        self.assertIs(objective['decision_due'], False)
+        self.assertEqual(objective['stage1']['target'], dict(threshold_krw=0, consecutive_months=3))
+        self.assertEqual(objective['progress']['state'], 'awaiting_input')
+        self.assertEqual((self.root / 'loops/objective.yaml').read_text(), content)
 
     def test_objective_prompt_rules(self):
         prompt = (HERE / 'L0-weekly-review/prompts/propose.md').read_text()
@@ -343,6 +577,23 @@ class LoopTests(unittest.TestCase):
                      '보류 날짜가 기록되지 않음. objective.yaml 의 decided_at 또는 revisit_after 확인 필요'):
             self.assertIn(text, prompt)
 
+    def test_objective_progress_prompt_rules(self):
+        prompt = (HERE / 'L0-weekly-review/prompts/propose.md').read_text()
+        for text in ('objective.decision_due가 false이고 objective.progress가 있으면',
+                     '"목표 지표 변화"', 'stage1.target', 'stage1.window',
+                     'progress.months', 'progress.consecutive_met',
+                     '창 안 입력이 하나도 없으면 상태만 적고 수치를 만들지 않는다',
+                     'progress.state가 missed이면 progress.months에서 meets가 false인 월이 어느 달인지 적는다',
+                     'progress.final이 true인 missed·achieved는 해당 창의 최종 목표 상태다',
+                     '목표 상태(progress.state)와 입력 지연 알림(progress.input_overdue)을 둘 다 적는다',
+                     'objective.progress.input_overdue가 true이면 progress.overdue_months의 각 월',
+                     '"<월> 월 숫자 입력이 없음"이라는 알림 문장 한 줄',
+                     '입력 지연 알림으로 목표 상태를 대체하지 않는다',
+                     '같은 내용을 결정 요청으로 만들지 않는다',
+                     '모의운용 성과를 목표 진행으로 쓰지 않는다'):
+            self.assertIn(text, prompt)
+        self.assertNotIn('progress.state가 input_overdue', prompt)
+
     def test_l0_aggregate_nulls_and_rate(self):
         ledger = [dict(run_id=str(i), started=f'2026-10-{9+i:02}T17:00:00+09:00', ended='2026-10-12T17:30:00+09:00', status=status, unattended=unattended,
                        escalation=escalation, metric_delta=None) for i, (status, unattended, escalation) in enumerate([
@@ -350,9 +601,9 @@ class LoopTests(unittest.TestCase):
         (self.home / 'ledger.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in ledger))
         self.assertEqual(self.execute('L0-weekly-review').returncode, 0)
         aggregate = json.loads((self.root / 'loops/L0-weekly-review/runs/2026-10-13/aggregate.json').read_text())
-        self.assertEqual(aggregate['objective']['status'], 'unset')
-        self.assertIs(aggregate['objective']['decision_due'], True)
-        self.assertEqual(aggregate['objective']['decision_due_reason'], 'unset')
+        self.assertEqual(aggregate['objective']['status'], 'set')
+        self.assertIs(aggregate['objective']['decision_due'], False)
+        self.assertEqual(aggregate['objective']['decision_due_reason'], 'set')
         l1, l0 = aggregate['loops']['L1-pt-observe'], aggregate['loops']['L0-weekly-review']
         self.assertEqual(l1['runs'], 4)
         self.assertEqual(l1['scheduled_runs'], 0)
