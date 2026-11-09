@@ -234,7 +234,7 @@ class LoopTests(unittest.TestCase):
         for name in ('keep/2000-01-01', '2000-99-99', '2000-01-02'):
             self.assertTrue((runs / name).exists())
 
-    def aggregate_objective(self, content, asof='2026-10-19T00:00:00+09:00', days=28,
+    def aggregate_objective(self, content, asof='2026-10-19T09:00:00+09:00', days=28,
                             grace_days=10):
         home = self.root / 'loops/L0-weekly-review'
         path = self.root / 'loops/objective.yaml'
@@ -312,11 +312,15 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(result['decision_due_reason'], 'deferred_until_2026-10-20')
 
     def test_objective_deferred_revisit_day_kst(self):
-        for asof in ('2026-10-18T15:00:00Z', '2026-10-20T00:00:00+09:00'):
+        for asof, due in [('2026-10-18T15:00:00Z', False),
+                          ('2026-10-19T08:59:59+09:00', False),
+                          ('2026-10-19T00:00:00Z', True),
+                          ('2026-10-20T00:00:00+09:00', True)]:
             with self.subTest(asof=asof):
                 result = self.aggregate_objective('status: deferred\nrevisit_after: 2026-10-19\n', asof)
-                self.assertTrue(result['decision_due'])
-                self.assertEqual(result['decision_due_reason'], 'revisit_due')
+                self.assertIs(result['decision_due'], due)
+                self.assertEqual(result['decision_due_reason'],
+                                 'revisit_due' if due else 'deferred_until_2026-10-19')
 
     def test_objective_deferred_default_revisit(self):
         content = 'status: deferred\ndecided_at: 2026-09-22\nrevisit_after: null\n'
@@ -512,7 +516,9 @@ class LoopTests(unittest.TestCase):
 
     def test_objective_progress_grace_boundary_in_kst(self):
         for asof, overdue in [('2026-12-10T14:59:59Z', False),
-                              ('2026-12-10T15:00:00Z', True)]:
+                              ('2026-12-10T15:00:00Z', False),
+                              ('2026-12-10T23:59:59Z', False),
+                              ('2026-12-11T00:00:00Z', True)]:
             with self.subTest(asof=asof):
                 progress = self.objective_progress([], asof)
                 self.assertEqual(progress['state'], 'awaiting_input')
@@ -525,7 +531,9 @@ class LoopTests(unittest.TestCase):
         spec = yaml.safe_load((HERE / 'L0-weekly-review/spec.yaml').read_text())
         self.assertEqual(spec['knobs']['monthly_input_grace_days'], 10)
         for asof, overdue in [('2026-12-03T23:59:59+09:00', False),
-                              ('2026-12-04T00:00:00+09:00', True)]:
+                              ('2026-12-04T00:00:00+09:00', False),
+                              ('2026-12-04T08:59:59+09:00', False),
+                              ('2026-12-04T09:00:00+09:00', True)]:
             with self.subTest(asof=asof):
                 progress = self.objective_progress([], asof, grace_days=3)
                 self.assertEqual(progress['state'], 'awaiting_input')
@@ -535,20 +543,20 @@ class LoopTests(unittest.TestCase):
 
     def test_objective_progress_missed_and_input_overdue_coexist(self):
         progress = self.objective_progress([self.monthly_row('2026-12', -1)],
-                                          '2027-02-11T00:00:00+09:00')
+                                          '2027-02-11T09:00:00+09:00')
         self.assertEqual(progress['state'], 'missed')
         self.assertIs(progress['final'], True)
         self.assertIs(progress['input_overdue'], True)
         self.assertEqual(progress['overdue_months'], ['2026-11', '2027-01'])
         self.assertEqual(progress['months'][1]['meets'], False)
         result = self.aggregate_objective(yaml.safe_dump(self.objective_spec()),
-                                          '2027-02-11T00:00:00+09:00')
+                                          '2027-02-11T09:00:00+09:00')
         self.assertFalse(result['decision_due'])
         self.assertEqual(result['decision_due_reason'], 'set')
 
     def test_objective_progress_on_track_and_input_overdue_coexist(self):
         progress = self.objective_progress([self.monthly_row('2026-11')],
-                                          '2027-01-11T00:00:00+09:00')
+                                          '2027-01-11T09:00:00+09:00')
         self.assertEqual(progress['state'], 'on_track')
         self.assertIs(progress['final'], False)
         self.assertIs(progress['input_overdue'], True)
@@ -621,10 +629,12 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(self.ledger('L0-weekly-review')[0]['status'], 'skipped')
         self.assertEqual(self.ledger(), ledger)
 
-    def completion_result(self, rows, end='2026-10-19T09:00:00+09:00', days=7):
+    def completion_result(self, rows, end='2026-10-19T09:00:00+09:00', days=7,
+                          observation_time='09:00:00'):
         home = self.root / 'loops/L0-weekly-review'
         spec = yaml.safe_load((home / 'spec.yaml').read_text())
         spec['knobs']['aggregate_days'] = days
+        spec['knobs']['observation_time'] = observation_time
         (home / 'spec.yaml').write_text(yaml.safe_dump(spec))
         (self.home / 'ledger.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
         module = load_module('completion_test', home / 'aggregate.py')
@@ -667,6 +677,92 @@ class LoopTests(unittest.TestCase):
         self.assert_completion(current['L0-weekly-review'], 0, 0, 0, None)
         result = self.completion_result([], end='2026-10-26T09:00:00+09:00')
         self.assert_completion(result['L0-weekly-review'], 1, 0, 1, 1.0)
+
+    def test_aggregate_window_anchors_to_latest_observation_time(self):
+        cases = [
+            ('2026-10-26T09:00:00+09:00', '09:00:00', '2026-10-26T09:00:00+09:00'),
+            ('2026-11-09T09:00:02.7+09:00', '09:00:00', '2026-11-09T09:00:00+09:00'),
+            ('2026-10-26T08:00:00+09:00', '09:00:00', '2026-10-25T09:00:00+09:00'),
+            ('2026-10-25T23:00:00Z', '09:00:00', '2026-10-25T09:00:00+09:00'),
+            ('2026-10-26T00:00:00.54Z', '09:00:00', '2026-10-26T09:00:00+09:00'),
+            ('2026-10-26T09:00:03+09:00', '10:15:30', '2026-10-25T10:15:30+09:00'),
+            ('2026-10-26T10:15:31+09:00', '10:15:30', '2026-10-26T10:15:30+09:00'),
+        ]
+        for asof, observation_time, end in cases:
+            with self.subTest(asof=asof, observation_time=observation_time):
+                self.completion_result([], end=asof, days=3, observation_time=observation_time)
+                data = json.loads((self.root / 'loops/L0-weekly-review/runs/test/aggregate.json').read_text())
+                self.assertEqual(data['asof'], stamp(asof).isoformat())
+                self.assertEqual(data['end'], end)
+                self.assertEqual(data['start'], (stamp(end) - timedelta(days=3)).isoformat())
+
+    def test_completion_l0_delayed_weekly_start(self):
+        home = self.root / 'loops/L0-weekly-review'
+        for day in ('2026-10-26', '2026-11-02', '2026-11-09'):
+            end = stamp(day + 'T09:00:00+09:00')
+            started = end - timedelta(days=7) + timedelta(seconds=.34)
+            row = dict(run_id='weekly', started=started.isoformat(),
+                       ended=(started + timedelta(minutes=1)).isoformat(),
+                       status='escalated', unattended=True)
+            (home / 'ledger.jsonl').write_text(json.dumps(row) + '\n')
+            for delay in (.54, 3):
+                with self.subTest(day=day, delay=delay):
+                    result = self.completion_result([], end=(end + timedelta(seconds=delay)).isoformat())
+                    self.assert_completion(result['L0-weekly-review'], 1, 0, 1, 1.0)
+
+    def test_completion_l1_delayed_asof_matches_previous_window(self):
+        home = self.root / 'loops/L0-weekly-review'
+        module = load_module('completion_previous_window', home / 'aggregate.py')
+        config = yaml.safe_load((self.root / 'loops/registry.yaml').read_text())['loops']['L1-pt-observe']
+        rows = self.week_rows()
+        for day, scheduled, completed in [('2026-10-19', 6, 4), ('2026-10-26', 7, 5)]:
+            if day == '2026-10-26':
+                rows = [dict(row, **{field: (stamp(row[field]) + timedelta(days=7)).isoformat()
+                                    for field in ('started', 'ended')}) for row in rows]
+                rows.append(dict(rows[1], run_id='19', started='2026-10-19T17:45:00+09:00',
+                                 ended='2026-10-19T17:45:00+09:00'))
+            end = stamp(day + 'T09:00:00+09:00')
+            anchored = self.completion_result(rows, end=end.isoformat())['L1-pt-observe']
+            for delay in (.54, 3):
+                with self.subTest(day=day, delay=delay):
+                    asof = end + timedelta(seconds=delay)
+                    result = self.completion_result(rows, end=asof.isoformat())['L1-pt-observe']
+                    previous = module.completion(self.home / 'ledger.jsonl', config,
+                                                 asof - timedelta(days=7), asof)
+                    self.assertEqual({key: result[key] for key in previous}, previous)
+                    self.assertEqual(result, anchored)
+                    self.assert_completion(result, scheduled, 2, completed, 1.0)
+
+    def test_aggregate_counts_and_operating_use_anchored_half_open_window(self):
+        times = ['2026-10-19T08:59:59+09:00', '2026-10-19T09:00:00+09:00',
+                 '2026-10-26T08:59:59+09:00', '2026-10-26T09:00:00+09:00',
+                 '2026-10-26T09:00:01+09:00']
+        rows = [dict(run_id=str(i), started=at, ended=at, unattended=True,
+                     status='escalated', escalation={'level': 'D1' if i == 1 else 'D2'},
+                     metric_delta={'sample': i}) for i, at in enumerate(times)]
+        measures = [dict(ts=at, loop='L1-pt-observe', run_id=str(i),
+                         model_calls=i + 1, tokens=10 * (i + 1), runtime_seconds=i + .5,
+                         verify_disagreed=i == 1) for i, at in enumerate(times)]
+        (self.root / 'metrics/operating.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in measures))
+        result = self.completion_result(rows, end='2026-10-26T09:00:03+09:00')['L1-pt-observe']
+        self.assertEqual(result['runs'], 2)
+        self.assertEqual(result['statuses'], {'escalated': 2})
+        self.assertEqual(result['escalations'], {'D1': 1, 'D2': 1})
+        self.assertEqual(result['model_calls'], 5)
+        self.assertEqual(result['tokens'], 50)
+        self.assertEqual(result['runtime_seconds'], 4)
+        self.assertEqual(result['verify_disagreement_rate'], .5)
+        self.assertEqual(result['metric_delta'], {'sample': 2})
+        # A matching run does not admit an operating measurement at/after the anchor.
+        for ts in times[-2:]:
+            with self.subTest(ts=ts):
+                measures[2]['ts'] = ts
+                (self.root / 'metrics/operating.jsonl').write_text(
+                    ''.join(json.dumps(r) + '\n' for r in measures))
+                result = self.completion_result(rows, end='2026-10-26T09:00:03+09:00')['L1-pt-observe']
+                self.assertEqual(result['runs'], 2)
+                for field in ('model_calls', 'tokens', 'runtime_seconds', 'verify_disagreement_rate'):
+                    self.assertIsNone(result[field])
 
     def test_completion_missed_day(self):
         rows = [r for r in self.week_rows() if r['run_id'] != '16']
@@ -713,7 +809,10 @@ class LoopTests(unittest.TestCase):
         for end, scheduled, completed, rate in [
                 ('2026-10-13T17:44:59+09:00', 0, 0, None),
                 ('2026-10-13T17:45:00+09:00', 0, 0, None),
-                ('2026-10-13T17:45:01+09:00', 1, 1, 1.0)]:
+                ('2026-10-13T17:45:01+09:00', 0, 0, None),
+                ('2026-10-14T08:59:59+09:00', 0, 0, None),
+                ('2026-10-14T09:00:00+09:00', 1, 1, 1.0),
+                ('2026-10-14T09:00:01+09:00', 1, 1, 1.0)]:
             with self.subTest(end=end):
                 result = self.completion_result(self.week_rows(), end=end)
                 self.assert_completion(result['L1-pt-observe'], scheduled, 0, completed, rate)
@@ -745,7 +844,7 @@ class LoopTests(unittest.TestCase):
         # The date has a slot in this window: exclusion must come from started == end.
         boundary = '2026-10-15T18:00:00+09:00'
         row = dict(self.week_rows()[1], started=boundary, ended=boundary)
-        current = self.completion_result([row], end=boundary, days=1)
+        current = self.completion_result([row], end=boundary, days=1, observation_time='18:00:00')
         self.assert_completion(current['L1-pt-observe'], 1, 0, 0, 0.0)
         # The next weekly window includes the boundary date's slot.
         boundary = '2026-10-19T09:00:00+09:00'
@@ -1003,7 +1102,7 @@ class LoopTests(unittest.TestCase):
         (self.root / 'loops/outbox/broken.json').write_text('{broken')
         self.assertEqual(self.execute('L0-weekly-review').returncode, 0)
         data = json.loads((self.root / 'loops/L0-weekly-review/runs/2026-10-13/aggregate.json').read_text())
-        self.assertEqual(set(data), {'start', 'end', 'loops', 'objective'})
+        self.assertEqual(set(data), {'asof', 'start', 'end', 'loops', 'objective'})
 
     def test_outbox_too_large_fails_without_truncation(self):
         report = 'VERDICT: report_ready\n' + '가' * 22000

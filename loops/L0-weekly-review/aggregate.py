@@ -222,16 +222,19 @@ def completion(path, config, start, end):
 def aggregate(folder, run, asof):
     root = folder.parents[1]
     knobs = yaml.safe_load((folder / 'spec.yaml').read_text())['knobs']
-    end = stamp(asof)
+    asof = stamp(asof)
+    end = datetime.combine(asof.date(), time.fromisoformat(knobs['observation_time']), TZ)
+    if end > asof:
+        end -= timedelta(days=1)
     start = end - timedelta(days=knobs['aggregate_days'])
     registry = yaml.safe_load((root / 'loops/registry.yaml').read_text())['loops']
-    operating = records(root / 'metrics/operating.jsonl', 'ts', start, end)
-    result = dict(start=start.isoformat(), end=end.isoformat(), loops={})
+    operating = records(root / 'metrics/operating.jsonl', 'ts', start, end, end_exclusive=True)
+    result = dict(asof=asof.isoformat(), start=start.isoformat(), end=end.isoformat(), loops={})
     result['objective'] = objective(root / 'loops/objective.yaml', end, knobs['objective_revisit_days'],
                                     knobs['monthly_input_grace_days'])
     for loop in registry:
         home = root / 'loops' / loop
-        ledger = records(home / 'ledger.jsonl', 'ended', start, end)
+        ledger = records(home / 'ledger.jsonl', 'ended', start, end, end_exclusive=True)
         measures = [r for r in operating if r['loop'] == loop and r['run_id'] in {x['run_id'] for x in ledger}]
         complete = len(measures) == len(ledger)
         disagreements = [r['verify_disagreed'] for r in measures if r.get('verify_disagreed') is not None]
