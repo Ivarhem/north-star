@@ -1,0 +1,1 @@
+{"run_id": "ea59013aee834d3c84d73377823cae72", "loop": "L0-weekly-review", "level": "D1", "code": "max_consecutive_failures", "created": "2026-11-30T09:00:02.234422+09:00", "summary": "model_failed:propose", "detail": {"consecutive_failures": 3, "acts_without_outcome": 0}}
