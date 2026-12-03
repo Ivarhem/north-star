@@ -1,0 +1,1 @@
+{"run_id": "ab76fcfac5414c9783ffd9d497efe956", "loop": "L1-pt-observe", "level": "D1", "code": "max_consecutive_failures", "created": "2026-12-03T17:45:01.670674+09:00", "summary": "model_failed:analyze", "detail": {"consecutive_failures": 3, "acts_without_outcome": 0}}
