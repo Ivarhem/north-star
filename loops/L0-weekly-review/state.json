@@ -1,1 +1,1 @@
-{"halted":true,"halt_reason":"max_consecutive_failures","consecutive_failures":3,"acts_without_outcome":0,"last_run_id":"ea59013aee834d3c84d73377823cae72","last_status":"failed"}
+{"halted":true,"halt_reason":"max_consecutive_failures","consecutive_failures":3,"acts_without_outcome":0,"last_run_id":"7973f68cd78b45bdbef40e81e8952c8c","last_status":"skipped"}
